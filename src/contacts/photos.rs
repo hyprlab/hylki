@@ -6,9 +6,9 @@ use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::{Duration, SystemTime};
 
-use super::read::{open_book_db, CACHED_BOOKS, EDS_LAYOUTS, LOCAL_BOOKS};
+use super::read::{open_book_db, EdsLayout, LAYOUTS, LOCAL_BOOKS};
 use super::registry::registry_books;
-use super::vcard::{vcard_photo, vcard_photo_with};
+use super::vcard::vcard_photo_with;
 
 /// Photo bytes and the EDS database state they came from. The inexpensive
 /// fingerprint check lets a long-running Hylki notice CardDAV synchronizations
@@ -17,7 +17,7 @@ use super::vcard::{vcard_photo, vcard_photo_with};
 struct PhotoLocation {
     db: PathBuf,
     uid: String,
-    cached_book: bool,
+    layout: &'static EdsLayout,
     /// The photo lives in the local Hylki book (`db` is unused).
     local: bool,
 }
@@ -200,7 +200,7 @@ fn photo_db_fingerprint() -> DbFingerprint {
 }
 
 fn photo_db_paths() -> Vec<PathBuf> {
-    let mut dbs: Vec<PathBuf> = EDS_LAYOUTS.iter().flat_map(|l| l.dbs()).collect();
+    let mut dbs: Vec<PathBuf> = LAYOUTS.iter().flat_map(|l| l.dbs()).collect();
     dbs.sort();
     dbs
 }
@@ -209,7 +209,7 @@ fn load_contact_photo_index() -> HashMap<String, Vec<PhotoLocation>> {
     let mut photos = HashMap::new();
     // A book switched off, in EDS or for Hylki, lends no faces.
     let active = registry_books();
-    for layout in EDS_LAYOUTS {
+    for layout in LAYOUTS {
         let sql = format!(
             "SELECT e.value, c.{uid} FROM {cards} c JOIN {emails} e ON c.{uid} = e.uid \
              WHERE c.{vcard} LIKE '%PHOTO%'",
@@ -219,7 +219,7 @@ fn load_contact_photo_index() -> HashMap<String, Vec<PhotoLocation>> {
             vcard = layout.vcard,
         );
         for db in layout.wanted_dbs(&active, false) {
-            read_photo_locations(&db, &sql, layout.cached, &mut photos);
+            read_photo_locations(&db, &sql, layout, &mut photos);
         }
     }
     add_local_photo_locations(&mut photos);
@@ -243,7 +243,7 @@ fn add_local_photo_locations(photos: &mut HashMap<String, Vec<PhotoLocation>>) {
         let location = PhotoLocation {
             db: PathBuf::new(),
             uid,
-            cached_book: false,
+            layout: &LOCAL_BOOKS,
             local: true,
         };
         photos.entry(email).or_default().push(location);
@@ -272,7 +272,7 @@ pub(crate) fn local_changed() {
 fn read_photo_locations(
     path: &std::path::Path,
     query: &str,
-    cached_book: bool,
+    layout: &'static EdsLayout,
     photos: &mut HashMap<String, Vec<PhotoLocation>>,
 ) {
     let conn = match open_book_db(path) {
@@ -304,7 +304,7 @@ fn read_photo_locations(
             let location = PhotoLocation {
                 db: path.to_path_buf(),
                 uid,
-                cached_book,
+                layout,
                 local: false,
             };
             photos.entry(key).or_default().push(location);
@@ -318,11 +318,7 @@ fn read_photo_at(location: &PhotoLocation) -> Option<Vec<u8>> {
         return vcard_photo_with(&vcard, false);
     }
     let conn = open_book_db(&location.db).ok()?;
-    let layout = if location.cached_book {
-        &CACHED_BOOKS
-    } else {
-        &LOCAL_BOOKS
-    };
+    let layout = location.layout;
     let query = format!(
         "SELECT {} FROM {} WHERE {} = ?1",
         layout.vcard, layout.cards, layout.uid
@@ -330,7 +326,7 @@ fn read_photo_at(location: &PhotoLocation) -> Option<Vec<u8>> {
     let vcard: Option<String> = conn
         .query_row(&query, [&location.uid], |row| row.get(0))
         .ok()?;
-    vcard.as_deref().and_then(vcard_photo)
+    vcard_photo_with(&vcard?, layout.photo_files())
 }
 
 pub(super) fn find_dbs(root: &std::path::Path, file: &str) -> Vec<PathBuf> {

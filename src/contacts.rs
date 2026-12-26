@@ -1,9 +1,10 @@
-//! GNOME Contacts integration via Evolution Data Server (EDS).
+//! The address books: those GNOME Contacts has too, kept by Evolution Data
+//! Server (EDS), and those on a server that Hylki syncs itself where there
+//! is no EDS ([`online`]).
 //!
-//! Reading is done straight from the EDS address-book SQLite caches (covers
-//! both the local address book and CardDAV books, which EDS mirrors locally).
-//! Writing goes through the EDS D-Bus API so changes are tracked by EDS and
-//! synced back to CardDAV servers.
+//! Reading is done straight from the books' SQLite files, EDS's own and
+//! Hylki's alike. Writing to an EDS book goes through its D-Bus API, so EDS
+//! tracks the changes and syncs them back to CardDAV servers.
 //!
 //! It is also the parent of the other places contacts come from: Hylki's own
 //! address book, LDAP directories, CardDAV accounts, the Microsoft 365
@@ -14,6 +15,7 @@ use std::sync::Arc;
 
 use crate::i18n::ni18n_f;
 
+mod book;
 mod categories;
 mod csv_import;
 mod demo;
@@ -22,6 +24,7 @@ mod duck;
 mod edit;
 mod eds_write;
 mod names;
+pub(crate) mod online;
 mod photos;
 mod read;
 mod registry;

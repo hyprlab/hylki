@@ -1,4 +1,5 @@
-//! The EDS source registry: which books are live, what they and their
+//! The sources of address books, those of the EDS registry and of the
+//! accounts Hylki syncs itself: which books are live, what they and their
 //! accounts are called, and how each keeps its groups.
 
 use std::collections::HashMap;
@@ -34,14 +35,63 @@ pub(super) fn registry_books_and_formats() -> (Option<HashMap<String, String>>, 
     }
 }
 
-/// The registry's sources by UID.
-fn source_map() -> Option<HashMap<String, String>> {
+/// The registry's sources by UID, with none of Hylki's own.
+pub(super) fn eds_sources() -> Option<HashMap<String, String>> {
     Some(
         registry_sources()?
             .into_iter()
             .map(|(_, uid, data)| (uid, data))
             .collect(),
     )
+}
+
+/// The key file that stands for the address book Evolution keeps on this
+/// computer, where EDS is gone but the book's file is still there.
+const LEFT_BOOK: &str = "[Data Source]\nEnabled=true\n\n[Address Book]\nBackendName=local\n";
+
+/// Every source of address books by UID: the registry's, and the accounts
+/// Hylki syncs itself ([`super::online`]). `None` when EDS is there but
+/// does not answer.
+pub(super) fn source_map() -> Option<HashMap<String, String>> {
+    let mut all = if eds_present() {
+        eds_sources()?
+    } else {
+        let left = super::read::LOCAL_BOOKS
+            .books()
+            .into_iter()
+            .filter(|(_, uid)| uid == "system-address-book")
+            .map(|(_, uid)| (uid, LEFT_BOOK.to_string()));
+        left.collect()
+    };
+    for (uid, data) in super::online::sources() {
+        // An account both keep is Evolution's.
+        all.entry(uid).or_insert(data);
+    }
+    Some(all)
+}
+
+/// The registry's bus name, before its version.
+const SOURCES: &str = "org.gnome.evolution.dataserver.Sources";
+
+/// Whether Evolution Data Server is installed. When the session bus gives
+/// no answer it is taken to be: it is then only not reached. The answer is kept a
+/// moment, as every read of the address books asks.
+pub(crate) fn eds_present() -> bool {
+    use std::time::{Duration, Instant};
+    static KNOWN: std::sync::Mutex<Option<(bool, Instant)>> = std::sync::Mutex::new(None);
+    if super::eds_write::left_out() {
+        return false;
+    }
+    if let Some((present, at)) = KNOWN.lock().ok().and_then(|k| *k) {
+        if at.elapsed() < Duration::from_secs(10) {
+            return present;
+        }
+    }
+    let present = sources_dest().is_some() || !super::eds_write::bus_lacks(SOURCES);
+    if let Ok(mut k) = KNOWN.lock() {
+        *k = Some((present, Instant::now()));
+    }
+    present
 }
 
 fn books_from(sources: &HashMap<String, String>) -> HashMap<String, String> {
@@ -258,10 +308,7 @@ pub(super) fn data_source_disabled(data: &str) -> bool {
 
 /// Discover the versioned Sources registry bus name (e.g. `…Sources5`).
 pub(crate) fn sources_dest() -> Option<String> {
-    remembered(
-        "org.gnome.evolution.dataserver.Sources",
-        sources_dest_from_files,
-    )
+    remembered(SOURCES, sources_dest_from_files)
 }
 
 /// Fallback: read the name from the host's D-Bus service files (works outside

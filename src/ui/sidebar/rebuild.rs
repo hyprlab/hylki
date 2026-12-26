@@ -547,6 +547,10 @@ impl Sidebar {
                     let Some(widget) = gesture.widget() else {
                         return;
                     };
+                    // GNOME Contacts is never there without Evolution's.
+                    if !crate::contacts::eds_present() {
+                        return;
+                    }
                     let s2 = s.clone();
                     show_context_menu(
                         &widget,

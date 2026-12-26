@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Contacts of your online accounts, without Evolution or GNOME Contacts**
+  (#882, asked for by mfreeman72). Where Evolution Data Server is not
+  installed, Hylki now syncs the address books of GNOME Online Accounts itself:
+  Google, Nextcloud, iCloud, WebDAV and Microsoft 365. **Add Address Book…**
+  works there too, for any CardDAV server. Contacts are read, added, changed
+  and deleted, with their photos and groups. A change made offline is sent
+  later, and a contact changed in two places is never overwritten.
 - **The next messages stay in sight as you move through the list with the
   keyboard** (PR #864, by Gabriele Monaco). The arrow keys, Page Up and Page
   Down and the single keys keep two more rows in view past the one you reach,

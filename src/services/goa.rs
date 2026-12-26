@@ -17,6 +17,7 @@ const GOA_DEST: &str = "org.gnome.OnlineAccounts";
 const GOA_PATH: &str = "/org/gnome/OnlineAccounts";
 const IFACE_ACCOUNT: &str = "org.gnome.OnlineAccounts.Account";
 const IFACE_MAIL: &str = "org.gnome.OnlineAccounts.Mail";
+const IFACE_CONTACTS: &str = "org.gnome.OnlineAccounts.Contacts";
 const IFACE_PASSWORD: &str = "org.gnome.OnlineAccounts.PasswordBased";
 const IFACE_OAUTH2: &str = "org.gnome.OnlineAccounts.OAuth2Based";
 
@@ -449,6 +450,84 @@ pub(crate) fn contacts_accounts() -> HashMap<String, GoaContactsAccount> {
     list().unwrap_or_else(|e| {
         tracing::debug!("GOA accounts unavailable: {e}");
         HashMap::new()
+    })
+}
+
+/// A GNOME Online Account that has an address book, for Hylki to sync itself
+/// where Evolution Data Server does not (#882).
+#[derive(Debug, Clone)]
+pub(crate) struct GoaBooksAccount {
+    pub(crate) id: String,
+    /// GOA's `ProviderType`, as in [`GoaContactsAccount`].
+    pub(crate) provider_type: String,
+    /// The account as GOA shows it.
+    pub(crate) identity: String,
+    /// The user name GOA signs in with.
+    pub(crate) user: String,
+    /// Where its CardDAV server is; empty for Microsoft 365, which has none,
+    /// and for an account whose Contacts are switched off.
+    pub(crate) uri: String,
+    /// The user accepted the server's certificate as it is.
+    pub(crate) any_certificate: bool,
+    /// Contacts is switched off for the account in GNOME Settings.
+    pub(crate) disabled: bool,
+}
+
+/// The GNOME Online Accounts that have an address book. An error means they
+/// are not known, not that there are none. Blocking.
+pub(crate) fn books_accounts() -> Result<Vec<GoaBooksAccount>, String> {
+    let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
+    let reply = conn
+        .call_method(
+            Some(GOA_DEST),
+            GOA_PATH,
+            Some("org.freedesktop.DBus.ObjectManager"),
+            "GetManagedObjects",
+            &(),
+        )
+        .map_err(|e| e.to_string())?;
+    let (objects,): (ManagedObjects,) = reply.body().deserialize().map_err(|e| e.to_string())?;
+    Ok(objects.values().filter_map(books_account).collect())
+}
+
+fn books_account(ifaces: &HashMap<String, HashMap<String, OwnedValue>>) -> Option<GoaBooksAccount> {
+    let account = ifaces.get(IFACE_ACCOUNT)?;
+    let contacts = ifaces.get(IFACE_CONTACTS);
+    let provider_type = get_str(account, "ProviderType");
+    let disabled = get_bool(account, "ContactsDisabled");
+    // GOA takes the Contacts interface off an account switched off, and
+    // gives a Microsoft 365 one none though its token reaches them.
+    let has_books = contacts.is_some()
+        || (provider_type == "ms_graph" && ifaces.contains_key(IFACE_OAUTH2))
+        || disabled;
+    let id = get_str(account, "Id");
+    if !has_books || id.is_empty() {
+        return None;
+    }
+    Some(GoaBooksAccount {
+        id,
+        provider_type,
+        identity: get_str(account, "PresentationIdentity"),
+        user: get_str(account, "Identity"),
+        uri: contacts.map(|c| get_str(c, "Uri")).unwrap_or_default(),
+        any_certificate: contacts.is_some_and(|c| get_bool(c, "AcceptSslErrors")),
+        disabled,
+    })
+}
+
+/// The password GOA keeps for an account that is not a mail one (Nextcloud,
+/// WebDAV). Blocking.
+pub(crate) fn account_password(goa_id: &str) -> Option<String> {
+    let conn = zbus::blocking::Connection::session().ok()?;
+    let path = format!("/org/gnome/OnlineAccounts/Accounts/{goa_id}");
+    let read = || {
+        ["password", "", goa_id]
+            .iter()
+            .find_map(|id| password_by_id(&conn, &path, id))
+    };
+    read().or_else(|| {
+        ensure_credentials(&conn, &path);
+        read()
     })
 }
 

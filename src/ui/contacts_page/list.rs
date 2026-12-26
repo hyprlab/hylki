@@ -460,7 +460,8 @@ impl ContactsPage {
         c: &ContactDetails,
         s: &relm4::Sender<ContactsPageInput>,
     ) -> Vec<Vec<MenuEntry>> {
-        let local = crate::contacts::is_local_book(&c.book_uid);
+        let hylki_alone = crate::contacts::is_local_book(&c.book_uid)
+            || crate::contacts::online::is_own_uid(&c.book_uid);
         let group = c.is_group();
         let (se, sd, sg) = (s.clone(), s.clone(), s.clone());
         let mut first = vec![MenuEntry::new(i18n("Edit"), move || {
@@ -529,8 +530,9 @@ impl ContactsPage {
                 .enabled(self.can_move_any(&[idx])),
             );
         }
-        // GNOME Contacts knows nothing of the Hylki book, nor of groups.
-        if !local && !group {
+        // GNOME Contacts knows nothing of the books Hylki keeps, nor of
+        // groups.
+        if !hylki_alone && !group {
             first.push(
                 MenuEntry::new(i18n("Open in GNOME Contacts"), move || {
                     let _ = sg.send(ContactsPageInput::OpenInGnome(idx));

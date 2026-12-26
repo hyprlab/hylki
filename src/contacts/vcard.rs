@@ -71,6 +71,7 @@ pub(super) fn vcard_display_name(vcard: &str) -> Option<String> {
 /// Decode an embedded vCard PHOTO. Handles both Nextcloud's escaped data URI
 /// form and the conventional `PHOTO;ENCODING=b` form. Remote PHOTO URLs are
 /// deliberately not fetched, both for privacy and to avoid tracking.
+#[cfg(test)]
 pub(super) fn vcard_photo(vcard: &str) -> Option<Vec<u8>> {
     vcard_photo_with(vcard, true)
 }

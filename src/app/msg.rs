@@ -785,7 +785,12 @@ pub(crate) enum AppMsg {
     /// Right-click on the sidebar's Contacts row: the external app.
     LaunchGnomeContacts,
     /// Contact editor writes (run on a background thread against EDS).
-    SaveContact { book_uid: String, vcard: String },
+    SaveContact {
+        book_uid: String,
+        /// The card as the editor opened with it.
+        from: String,
+        vcard: String,
+    },
     /// A new contact, into the book picked in the editor (`None`: the
     /// default one).
     CreateContact {

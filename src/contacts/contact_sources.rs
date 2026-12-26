@@ -233,7 +233,8 @@ pub(crate) struct Source {
     pub(crate) on: bool,
     /// Why the switch cannot be turned on here, when it cannot.
     pub(crate) paused: Option<String>,
-    /// A CardDAV account's sign-in, for its row.
+    /// The sign-in of a CardDAV account, or of an online one Hylki syncs
+    /// itself, for its row.
     pub(crate) status: Option<crate::contacts::carddav::Status>,
 }
 
@@ -297,11 +298,18 @@ fn books_line(books: &[Book]) -> String {
 /// Every source Hylki can read contacts from, the Hylki book first, then
 /// this computer's books, then the accounts by name, and whether Evolution
 /// Data Server answered. Blocking: it asks EDS, GNOME Online Accounts and
-/// the keyring. Without EDS, only the Hylki book.
+/// the keyring.
 pub(crate) fn list_with_eds() -> (Vec<Source>, bool) {
     let sources = list();
     let eds = crate::contacts::registry_sources().is_some();
     (sources, eds)
+}
+
+impl Source {
+    /// Whether it is an online account whose books Hylki syncs itself.
+    pub(crate) fn synced_here(&self) -> bool {
+        matches!(self.kind, Kind::Online) && self.status.is_some()
+    }
 }
 
 impl Book {
@@ -338,25 +346,20 @@ pub(crate) fn list() -> Vec<Source> {
 fn list_own() -> Vec<Source> {
     let off = off();
     let mut out = vec![hylki_source(&off)];
-    let Some(registry) = crate::contacts::registry_sources() else {
+    let Some(sources) = crate::contacts::source_map() else {
         return out;
     };
-    let sources: HashMap<String, String> = registry
-        .iter()
-        .map(|(_, uid, data)| (uid.clone(), data.clone()))
-        .collect();
     let online = crate::services::goa::contacts_accounts();
     let carddav: HashMap<String, crate::contacts::carddav::Account> =
-        crate::contacts::carddav::list()
-            .unwrap_or_default()
+        crate::contacts::carddav::with_contacts()
             .into_iter()
-            // Those kept for their calendars alone are Settings → Calendars'.
-            .filter(|a| a.contacts)
             .map(|a| (a.uid.clone(), a))
             .collect();
+    let synced_here = crate::contacts::online::online_uids();
 
     let mut accounts = Vec::new();
-    for (id, books) in books_by_group(&sources, &carddav, &off) {
+    let bookless = carddav.keys().chain(&synced_here);
+    for (id, books) in books_by_group(&sources, bookless, &off) {
         let (books, all_eds_off) = sorted_books(books);
         let on = !off.contains(&id);
         if id == THIS_COMPUTER {
@@ -370,14 +373,17 @@ fn list_own() -> Vec<Source> {
         let source = if !goa_id.is_empty() {
             let identity = key_of(&kf, "Collection", "Identity");
             let goa = online.get(&goa_id);
+            let status = synced_here
+                .contains(&id)
+                .then(|| crate::contacts::online::status(&id));
             online_source(
                 id,
-                books,
+                (books, all_eds_off),
                 on,
-                all_eds_off,
                 goa,
                 [identity, display],
                 &sources,
+                status,
             )
         } else if let Some(account) = carddav.get(&id) {
             carddav_source(id, books, on, account, &data)
@@ -425,11 +431,11 @@ fn hylki_source(off: &HashSet<String>) -> Source {
 }
 
 /// The address books by the source they are grouped under, LDAP aside,
-/// each with whether EDS has it on. A CardDAV account still looking for
-/// its books is listed all the same.
-fn books_by_group(
+/// each with whether EDS has it on. An account of `bookless`, which may
+/// still be looking for its books, is listed all the same.
+fn books_by_group<'a>(
     sources: &HashMap<String, String>,
-    carddav: &HashMap<String, crate::contacts::carddav::Account>,
+    bookless: impl Iterator<Item = &'a String>,
     off: &HashSet<String>,
 ) -> HashMap<String, Vec<(Book, bool)>> {
     let mut groups: HashMap<String, Vec<(Book, bool)>> = HashMap::new();
@@ -459,7 +465,7 @@ fn books_by_group(
             .or_default()
             .push((book, eds_on));
     }
-    for uid in carddav.keys() {
+    for uid in bookless {
         groups.entry(uid.clone()).or_default();
     }
     groups
@@ -501,16 +507,17 @@ fn this_computer_source(id: String, books: Vec<Book>, on: bool) -> Source {
     }
 }
 
-/// The row of a GNOME Online Accounts account. `names` are the
+/// The row of a GNOME Online Accounts account: its books and whether all of
+/// them are off, as `sorted_books` gives them, and in `names` the
 /// collection's identity and display name, looked through for an address.
 fn online_source(
     id: String,
-    books: Vec<Book>,
+    (books, all_eds_off): (Vec<Book>, bool),
     on: bool,
-    all_eds_off: bool,
     goa: Option<&crate::services::goa::GoaContactsAccount>,
     names: [String; 2],
     sources: &HashMap<String, String>,
+    status: Option<crate::contacts::carddav::Status>,
 ) -> Source {
     let host = books
         .iter()
@@ -546,7 +553,14 @@ fn online_source(
     Source {
         own_title: String::new(),
         given: None,
-        detail: format!("{provider} · {}", books_line(&books)),
+        detail: match status.as_ref().and_then(|s| s.problem()) {
+            Some(problem) if paused.is_none() => problem,
+            _ if books.is_empty() && status.is_some() && paused.is_none() => {
+                i18n("Looking for address books…")
+            }
+            _ if books.is_empty() => provider,
+            _ => format!("{provider} · {}", books_line(&books)),
+        },
         mark,
         id,
         kind: Kind::Online,
@@ -555,7 +569,7 @@ fn online_source(
         on: on && paused.is_none(),
         books,
         paused,
-        status: None,
+        status,
     }
 }
 
@@ -573,7 +587,7 @@ fn carddav_source(
         _ if books.is_empty() => i18n("Looking for address books…"),
         _ => format!("CardDAV · {}", books_line(&books)),
     };
-    let origin = if is_hylki_made(data) {
+    let origin = if account.own || is_hylki_made(data) {
         Origin::Hylki
     } else {
         Origin::Evolution

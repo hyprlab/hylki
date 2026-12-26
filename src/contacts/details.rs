@@ -3,11 +3,11 @@
 
 use std::collections::{HashMap, HashSet};
 
-use super::read::{local_details, open_book_db, EDS_LAYOUTS};
+use super::read::{local_details, open_book_db, EdsLayout, LAYOUTS};
 use super::registry::{book_uid_active, book_uid_name, registry_books_and_formats};
 use super::vcard::{
     escape_vcard_value, property_name, split_unescaped, split_vcard_line, unescape_vcard_text,
-    unfold_vcard, vcard_photo, vcard_photo_with,
+    unfold_vcard, vcard_photo_with,
 };
 
 // ---------------------------------------------------------------------------
@@ -287,14 +287,14 @@ pub(crate) fn read_contact_details() -> Vec<ContactDetails> {
     let (active, formats) = registry_books_and_formats();
     // Walk the book directories directly (like `writable_books`) so each
     // contact remembers which book it belongs to.
-    for layout in EDS_LAYOUTS {
+    for layout in LAYOUTS {
         let sql = format!("SELECT {} FROM {}", layout.vcard, layout.cards);
         for (db, uid) in layout.books() {
             if !book_uid_active(&uid, &active) {
                 continue;
             }
             let name = book_uid_name(&uid, &active, layout.unnamed);
-            read_detail_db(&db, &sql, &uid, &name, &mut out, &mut seen);
+            read_detail_db(&db, &sql, layout, (&uid, &name), &mut out, &mut seen);
         }
     }
     super::categories::add_category_groups(&mut out, &formats);
@@ -320,8 +320,8 @@ pub(crate) fn photo_key(bytes: &[u8]) -> u64 {
 fn read_detail_db(
     path: &std::path::Path,
     query: &str,
-    book_uid: &str,
-    book_name: &str,
+    layout: &EdsLayout,
+    (book_uid, book_name): (&str, &str),
     out: &mut Vec<ContactDetails>,
     seen: &mut HashSet<String>,
 ) {
@@ -343,7 +343,7 @@ fn read_detail_db(
     let Ok(rows) = rows else { return };
     let mut book: Vec<ContactDetails> = Vec::new();
     for vcard in rows.flatten() {
-        let Some(mut c) = parse_vcard_details(&vcard) else {
+        let Some(mut c) = parse_vcard_details(&vcard, layout.photo_files()) else {
             continue;
         };
         c.book_uid = book_uid.to_string();
@@ -435,11 +435,11 @@ pub(super) fn pretty_birthday(raw: &str) -> String {
 }
 
 /// Parse the fields the Contacts view shows out of one vCard, its photo
-/// included. Returns `None` for contact lists and entries with neither a name
+/// included, from a file it names only with `photo_files`. Returns `None` for contact lists and entries with neither a name
 /// nor an address.
-pub(super) fn parse_vcard_details(vcard: &str) -> Option<ContactDetails> {
+pub(super) fn parse_vcard_details(vcard: &str, photo_files: bool) -> Option<ContactDetails> {
     let mut c = parse_vcard_fields(vcard)?;
-    c.photo = vcard_photo(vcard);
+    c.photo = vcard_photo_with(vcard, photo_files);
     Some(c)
 }
 
@@ -480,7 +480,10 @@ pub(crate) fn parse_vcard_fields(vcard: &str) -> Option<ContactDetails> {
             "NICKNAME" if c.nickname.is_empty() => c.nickname = value,
             "ORG" => {
                 // ORG is org;department;… — the org alone reads best.
-                c.org = value.split(';').next().unwrap_or("").trim().to_string();
+                c.org = split_unescaped(raw_value.trim(), ';')
+                    .first()
+                    .map(|org| unescape_vcard_text(org).trim().to_string())
+                    .unwrap_or_default();
             }
             "TITLE" if c.title.is_empty() => c.title = value,
             "BDAY" => {

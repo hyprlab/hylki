@@ -254,9 +254,15 @@ fn contacts_page_output_msg(out: ContactsPageOutput) -> AppMsg {
         ContactsPageOutput::ComposeBcc(field) => AppMsg::ComposeBcc(field),
         ContactsPageOutput::ToggleSidebar => AppMsg::ToggleSidebar,
         ContactsPageOutput::SidebarButtonRest(w) => AppMsg::SidebarButtonRest(w),
-        ContactsPageOutput::SaveContact { book_uid, vcard } => {
-            AppMsg::SaveContact { book_uid, vcard }
-        }
+        ContactsPageOutput::SaveContact {
+            book_uid,
+            from,
+            vcard,
+        } => AppMsg::SaveContact {
+            book_uid,
+            from,
+            vcard,
+        },
         ContactsPageOutput::CreateContact { book_uid, vcard } => {
             AppMsg::CreateContact { book_uid, vcard }
         }

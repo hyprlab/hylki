@@ -442,6 +442,9 @@ impl AppModel {
         match msg {
             AppMsg::Refresh => {
                 self.resend_launcher_count();
+                if self.showing_contacts && !demo_mode() {
+                    super::contacts::sync_contact_books(&sender, true, 0);
+                }
                 // The monitor can be wrong about the network (one with no
                 // default route): a Refresh asked for while it says offline
                 // tries the servers anyway (#442).
@@ -508,6 +511,7 @@ impl AppModel {
                     return;
                 }
                 self.reconnect_workers(&sender);
+                super::contacts::sync_own_contact_books(&sender);
                 // The network monitor can lag the wake by a moment and call a
                 // dead network up; one more pass shortly after catches that.
                 let input = sender.input_sender().clone();
@@ -521,6 +525,7 @@ impl AppModel {
                 // Errors from while it was down say nothing about now.
                 self.notifications.emit(NotifyInput::ClearConnectivity);
                 self.reconnect_workers(&sender);
+                super::contacts::sync_own_contact_books(&sender);
                 // What waited in the Outbox goes now. An IMAP account sends
                 // it as its session comes back, but JMAP, Graph and POP3 only
                 // send when asked, so their mail sat there until a manual

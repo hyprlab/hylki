@@ -315,6 +315,7 @@ impl ContactsPage {
                 let vcard = crate::contacts::patched_vcard(&c.raw_vcard, &edit);
                 let _ = sender.output(ContactsPageOutput::SaveContact {
                     book_uid: c.book_uid.clone(),
+                    from: c.raw_vcard.clone(),
                     vcard,
                 });
             }

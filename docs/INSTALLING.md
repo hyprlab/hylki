@@ -195,11 +195,11 @@ works on every distribution) or [build from source](BUILDING.md).
 ## Runtime requirements
 
 A Secret Service provider (e.g. gnome-keyring, preinstalled on GNOME) is needed
-for password storage. Address books other than Hylki's own (GNOME Contacts,
-[CardDAV accounts](DOCUMENTATION.md#carddav-accounts) and LDAP directories)
-are kept by Evolution Data Server, which GNOME installs; on other desktops
+for password storage. Online calendars, task lists and LDAP directories are
+kept by Evolution Data Server, which GNOME installs; on other desktops
 install the `evolution-data-server` package. The Flatpak uses the system's,
-so it is needed there too. Everything else the Flatpak carries; a source, RPM
+so it is needed there too. Address books work
+[without it](DOCUMENTATION.md#address-books-without-evolution). Everything else the Flatpak carries; a source, RPM
 or Debian install also wants `gnupg2` (`gnupg` on Debian) for
 [OpenPGP](DOCUMENTATION.md#openpgp-encrypted-and-signed-mail),
 `gnupg2-smime` (`gpgsm` on Debian) for [S/MIME](DOCUMENTATION.md#smime) and

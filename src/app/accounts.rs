@@ -430,6 +430,7 @@ impl AppModel {
             }
 
             AppMsg::GoaChanged(live) => {
+                super::contacts::sync_own_contact_books(&sender);
                 // An account added there shows in Settings' import list.
                 if let Some(acc) = &self.accounts_win {
                     acc.emit(crate::ui::accounts::AccountsInput::RefreshGoa);

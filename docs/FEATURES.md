@@ -241,6 +241,10 @@ The full list. The [README](../README.md) carries a shorter one.
   Recognized on your computer, in English, German, French, Spanish, Italian,
   Dutch and Chinese mail. See [Verification codes](DOCUMENTATION.md#verification-codes).
 - **GNOME Contacts:** names and photos from your address book, optional.
+- **Address books without Evolution:** the contacts of Google, Microsoft 365,
+  Nextcloud, iCloud and CardDAV accounts, synced by Hylki itself where
+  Evolution Data Server is not installed. See
+  [Address books without Evolution](DOCUMENTATION.md#address-books-without-evolution).
 - **Hylki address book:** a book of your own, beside the ones Evolution Data
   Server keeps, with vCard (`.vcf`) and CSV import, and import straight from
   Thunderbird's address books. It works without GNOME.
@@ -257,8 +261,8 @@ The full list. The [README](../README.md) carries a shorter one.
   [Tasks](DOCUMENTATION.md#tasks).
 - **CalDAV and CardDAV accounts:** the calendars and address books of
   Nextcloud, iCloud, Fastmail or any CalDAV and CardDAV server, set up in
-  Hylki, through Evolution Data Server, listed with the mail accounts in
-  Settings → Accounts. See
+  Hylki and listed with the mail accounts in Settings → Accounts. Calendars
+  go through Evolution Data Server. See
   [CardDAV accounts](DOCUMENTATION.md#carddav-accounts) and
   [CalDAV accounts](DOCUMENTATION.md#caldav-accounts).
 - **Contact groups:** a name for several people that the composer offers

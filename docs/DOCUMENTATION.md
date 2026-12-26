@@ -14,6 +14,7 @@ keyboard.
 - [Cloud attachments (Nextcloud, OneDrive, Dropbox, Seafile)](#cloud-attachments-nextcloud-onedrive-dropbox-seafile)
 - [Address books](#address-books)
 - [CardDAV accounts](#carddav-accounts)
+- [Address books without Evolution](#address-books-without-evolution)
 - [LDAP directories](#ldap-directories)
 - [Translating messages](#translating-messages)
 - [Grammar checking](#grammar-checking)
@@ -858,8 +859,9 @@ with **Remove**.
 **Add Address Book…** offers a CardDAV server, iCloud, Nextcloud, Fastmail,
 Yahoo and an LDAP directory, set up in Hylki, and Google and Microsoft 365,
 which are added in GNOME Online Accounts and then listed here; the refresh
-button beside it looks again for one just added there. Every kind but the
-Hylki book is kept by Evolution Data Server; without it, the page says so.
+button beside it looks again for one just added there. LDAP directories need
+Evolution Data Server; the rest work without it (see
+[Address books without Evolution](#address-books-without-evolution)).
 **Save new contacts in**, at the foot of the page, sets the book a contact
 made in Hylki goes to.
 
@@ -1155,8 +1157,8 @@ Hylki knows a Nextcloud book by its address, which has `/remote.php/` in it.
 
 A filter condition can be **Sender is in Contacts** or **Sender is not in
 Contacts**, under **Settings → Filters**. They take no text. The sender's
-address is looked up in the address books Evolution Data Server keeps and
-in the Hylki book. Books that fill themselves from mail you exchange are
+address is looked up in the address books of your accounts and in the
+Hylki book. Books that fill themselves from mail you exchange are
 left out, so writing to someone once does not make them a contact: they are
 recognised by an English name such as "Collected Addresses", "Recently
 contacted" or "Other contacts", and a book named in another language may
@@ -1191,7 +1193,8 @@ form asks for:
 - **Calendars**, on by default: the account's calendars are kept too, over
   CalDAV, and show in [Calendar](#calendar). iCloud, Fastmail and Yahoo keep
   calendars on a server of their own, which Hylki fills in; on other servers
-  Evolution Data Server finds them on the same one.
+  Evolution Data Server finds them on the same one. Without Evolution Data
+  Server the switch is greyed out: online calendars need it.
 
 Saving looks for the address books and says how many it found, or why it
 found none (a password the server refused, a server it could not reach). The
@@ -1204,18 +1207,52 @@ Google and Microsoft 365 address books are added in GNOME Online Accounts
 instead, which **Add Address Book…** points to: Google takes no password over
 CardDAV, and Microsoft 365 has no CardDAV.
 
-An account is kept by Evolution Data Server, the service GNOME Contacts and
-Evolution keep their address books in, as one of Evolution's own collection
-accounts. Hylki adds no CardDAV client of its own, so an account set up in
-Evolution's collection accounts is listed here as well, and one added here
-shows in Evolution and GNOME Contacts. Evolution Data Server keeps the
+Where Evolution Data Server is installed it keeps the account. It is the
+service GNOME Contacts and Evolution keep their address books in, and an
+account is one of Evolution's own collection accounts there: one set up in
+Evolution is listed here as well, and one added here shows in Evolution and
+GNOME Contacts. Evolution Data Server keeps the
 password in the keyring, signs in with it by itself and syncs the address
 books. While Hylki runs it keeps every address book that syncs with a server
 open, so they stay up to date on desktops with no GNOME Contacts to do it,
 and opening Contacts fetches what changed if that was more than five minutes
-ago. Away from GNOME, Evolution Data Server has to be installed: it is the
-`evolution-data-server` package on every major distribution and runs without
-GNOME. Without it, the page says so.
+ago. The refresh button does so at once while Contacts is open.
+
+### Address books without Evolution
+
+On a desktop without Evolution Data Server, such as Linux Mint without GNOME
+Contacts, Hylki syncs the address books itself. Nothing has to be set up:
+
+- **GNOME Online Accounts**: the address books of Google, Nextcloud, iCloud
+  and other WebDAV accounts, and the contacts and contact folders of
+  Microsoft 365. Hylki signs in with what GNOME Online Accounts holds.
+- **CardDAV accounts** added in Hylki. Their password is in the system
+  keyring.
+
+Contacts are added, changed, moved and deleted, with their photos, as in any
+other book. The books are synced when Hylki starts, every 15 minutes, when
+the network comes back, and when Contacts is opened or refreshed.
+
+A change made offline is kept and sent at the next sync, also after a
+restart. When a contact was changed on the server in the meantime, both
+changes are kept if they touch different fields. If both changed the same
+field, the server's contact stays as it is and yours is saved beside it as a
+second contact. A contact deleted in one place and changed in the other is
+kept. A notice says so each time.
+
+The contacts are kept in `~/.local/share/hylki/addressbooks/`, one folder for
+each address book.
+
+If Evolution Data Server is installed later, it takes over the accounts of
+GNOME Online Accounts, once Hylki has sent what was still waiting. CardDAV
+accounts added in Hylki before that stay with Hylki. LDAP directories, online
+calendars and task lists need Evolution Data Server, the
+`evolution-data-server` package on every major distribution, which runs
+without GNOME. Microsoft 365 does not let an app remove a contact's photo, so
+a photo removed there comes back, with a notice.
+
+To try this with Evolution Data Server installed, start Hylki with
+`HYLKI_NO_EDS=1` set. Calendars and directories are then left out too.
 
 ### Calendar
 
