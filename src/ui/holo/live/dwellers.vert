@@ -9,7 +9,7 @@ void squid(float all, inout vec3 p, inout vec3 n) {
     // It presses the water out at once, and draws it in slowly. In between
     // it only breathes.
     float shut = strong * smoothstep(0.0, 0.10, f) * smoothstep(0.62, 0.12, f), fills = strong * smoothstep(0.30, 0.65, f) * smoothstep(1.0, 0.75, f);
-    float full = 0.022 * hangs * sin(2.6 * gSecs + own) + 0.07 * fills - 0.22 * shut;
+    float full = 0.045 * hangs * (smoothstep(0.0, 0.7, fract(0.62 * gSecs + own * 1.114)) - 0.5) * (1.0 - smoothstep(0.94, 1.0, fract(0.62 * gSecs + own * 1.114))) + 0.07 * fills - 0.22 * shut;
     float behind = max(0.02 - p.x, 0.0);
     if (part == BODY) p.yz *= 1.0 + full * smoothstep(0.05, 0.45, t);
     else if (part == FIN) {
@@ -25,13 +25,13 @@ void squid(float all, inout vec3 p, inout vec3 n) {
         // Held together as it shoots along; hanging, they part and droop.
         p.yz *= 1.0 + t * (0.75 * hangs - 0.30 * shut);
         p.z -= loose * (0.050 * hangs);
-        p.y += loose * (0.012 + 0.026 * hangs) * sin(0.9 * gSecs + mine * 1.7 + own - 2.6 * t);
-        p.z += loose * (0.010 + 0.024 * hangs) * sin(0.8 * gSecs + mine * 2.9 + own - 2.6 * t);
+        p.y += loose * (0.012 + 0.040 * hangs) * sin(0.9 * gSecs + mine * 1.7 + own - 2.6 * t);
+        p.z += loose * (0.010 + 0.038 * hangs) * sin(0.8 * gSecs + mine * 2.9 + own - 2.6 * t);
         n.yz += 0.4 * loose * hangs * p.yz;
     }
     // Its head and its arms come round after the mantle, and nod with it.
     float bends = 1.15 * gBend * behind * behind * 2.4;
-    p.y += bends;
+    p.y += bends + hangs * (0.10 * behind * behind * sin(0.53 * gSecs + 1.7 * own) + 0.012 * sin(0.8 * gSecs + own - 5.0 * p.x));
     p.z += behind * behind * (0.35 * sin(0.7 * gSecs + own) * hangs - 0.30 * shut);
     n.x += 5.5 * gBend * behind * n.y;
     n = normalize(n);
@@ -60,10 +60,11 @@ vec3 chain(int first, int nodes, float s, out vec3 ahead, out vec3 under) {
 }
 
 // Its body from the root of its arms, 0, to the end of the mantle, 1.
-vec3 trunk(vec3 at, vec4 root, vec3 mantle, vec3 side, float size, float u, float a, out vec3 along_) {
-    vec3 p0 = at - 0.03 * size * root.xyz, p1 = at + 0.165 * size * root.xyz, p2 = p1 + 0.43 * size * mantle;
+vec3 trunk(vec3 at, vec4 root, vec3 mantle, vec4 side, float size, float u, float a, out vec3 along_) {
+    // Full it is round, and empty it is long.
+    vec3 p0 = at - 0.03 * size * root.xyz, p1 = at + 0.165 * size * root.xyz, p2 = p1 + (0.43 - 0.22 * root.w) * size * mantle;
     along_ = normalize((1.0 - u) * (p1 - p0) + u * (p2 - p1));
-    vec3 across = normalize(side - along_ * dot(side, along_)), front = cross(across, along_);
+    vec3 across = normalize(side.xyz - along_ * dot(side.xyz, along_)), front = cross(across, along_);
     float r = mix(0.104, 0.112, smoothstep(0.0, 0.20, u));
     r = mix(r, 0.084, smoothstep(0.24, 0.42, u));
     r = mix(r, 0.150 * (1.0 + root.w), smoothstep(0.42, 0.70, u));
@@ -71,8 +72,13 @@ vec3 trunk(vec3 at, vec4 root, vec3 mantle, vec3 side, float size, float u, floa
     // The eyes stand up out of the head.
     float off = abs(abs(a > PI_ ? a - TAU : a) - 0.92);
     r *= 1.0 + 0.36 * exp(-pow((u - 0.27) / 0.075, 2.0) - off * off * 7.0);
+    // A bag without a bone in it: it is never quite even, and sags.
+    float bag = smoothstep(0.38, 0.72, u), soft = 1.0 - 0.7 * side.w;
+    r *= 1.0 + bag * soft * (0.035 * sin(2.0 * a + 7.0 * u - 0.9 * gSecs + 4.0 * size) + 0.030 * sin(3.0 * a - 5.0 * u + 0.61 * gSecs));
     vec3 p = (1.0 - u) * (1.0 - u) * p0 + 2.0 * u * (1.0 - u) * p1 + u * u * p2;
-    return p + size * r * (front * cos(a) * 0.94 + across * sin(a));
+    p = p + size * r * (front * cos(a) * 0.94 + across * sin(a));
+    p.z -= soft * bag * size * (0.030 + 0.25 * max(dot(p - at, vec3(0.0, 0.0, 1.0)) / size - 0.16, 0.0));
+    return p;
 }
 
 vec3 octopus(vec4 place, vec4 how, out vec3 n) {
@@ -107,7 +113,7 @@ vec3 octopus(vec4 place, vec4 how, out vec3 n) {
     if (part == EYE) {
         vec3 along_, unused;
         float a = 0.92 * aTint.y;
-        vec3 on = trunk(place.xyz, root, mantle.xyz, side.xyz, size, 0.27, a < 0.0 ? a + TAU : a, along_);
+        vec3 on = trunk(place.xyz, root, mantle.xyz, side, size, 0.27, a < 0.0 ? a + TAU : a, along_);
         vec3 across = normalize(side.xyz - along_ * dot(side.xyz, along_)), front = cross(across, along_);
         vec3 axis = front * cos(a) + across * sin(a), one = along_, two = cross(axis, one);
         float deep = t * 1.9;
@@ -117,17 +123,17 @@ vec3 octopus(vec4 place, vec4 how, out vec3 n) {
     }
     if (part == SIPHON) {
         vec3 along_;
-        vec3 on = trunk(place.xyz, root, mantle.xyz, side.xyz, size, 0.44, 2.15, along_);
+        vec3 on = trunk(place.xyz, root, mantle.xyz, side, size, 0.44, 2.15, along_);
         vec3 out_ = normalize(on - place.xyz - along_ * dot(on - place.xyz, along_));
         vec3 way = normalize(out_ - 0.9 * along_), one = normalize(cross(way, along_)), two = cross(way, one);
         n = one * cos(round_) + two * sin(round_);
         return on + size * (way * (0.105 * t - 0.02) + n * (0.028 - 0.010 * t) * (1.0 + 0.6 * root.w));
     }
     vec3 along_, unused;
-    vec3 p = trunk(place.xyz, root, mantle.xyz, side.xyz, size, t, round_, along_);
+    vec3 p = trunk(place.xyz, root, mantle.xyz, side, size, t, round_, along_);
     float to = t < 0.97 ? 0.012 : -0.012;
-    vec3 down = trunk(place.xyz, root, mantle.xyz, side.xyz, size, t + to, round_, unused) - p;
-    vec3 about = trunk(place.xyz, root, mantle.xyz, side.xyz, size, min(t, 0.985), mod(round_ + 0.05, TAU), unused) - trunk(place.xyz, root, mantle.xyz, side.xyz, size, min(t, 0.985), round_, unused);
+    vec3 down = trunk(place.xyz, root, mantle.xyz, side, size, t + to, round_, unused) - p;
+    vec3 about = trunk(place.xyz, root, mantle.xyz, side, size, min(t, 0.985), mod(round_ + 0.05, TAU), unused) - trunk(place.xyz, root, mantle.xyz, side, size, min(t, 0.985), round_, unused);
     n = normalize(cross(about, down) * sign(to) + 1e-9);
     if (t > 0.985) n = along_;
     return p;
@@ -139,7 +145,7 @@ void garden(float beat, inout vec3 p) {
     float up = smoothstep(0.92, 0.0, aTint.y), quick = 0.8 + 0.4 * gOwn;
     p.y += up * (0.10 * sin(0.62 * gSecs + 0.35 * beat - 1.8 * up) + 0.045 * sin(1.31 * quick * gSecs + beat - 2.6 * up));
     p.x += up * (0.07 * sin(0.43 * gSecs + 0.6 * beat - 1.5 * up) + 0.030 * sin(1.07 * quick * gSecs + 2.0 * beat - 2.2 * up));
-    p.z -= 0.62 * smoothstep(0.80, 0.98, sin(0.13 * gSecs + 5.0 * beat));
+    p.z -= max(0.62 * smoothstep(0.80, 0.98, sin(0.13 * gSecs + 5.0 * beat)), 0.95 * gBend);
 }
 
 vec3 moray(vec4 how, out vec3 n) {

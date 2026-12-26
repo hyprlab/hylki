@@ -16,7 +16,7 @@ use super::crabs::crab;
 use super::garden::Taken;
 use super::eels::{garden, moray};
 use super::ground::{Ground, Make};
-use super::octopus::{octopus, SEATS};
+use super::octopus::{octopus, DENS};
 use super::sea::{jelly, manta, squid};
 use super::shape::{faces, mix, rough, step, unit, Dice, Shape, PARTS};
 use super::sky::program;
@@ -120,14 +120,18 @@ fn grow() -> (Crowd, Ground) {
     (crowd, ground)
 }
 
+/// Stones on the floor for the octopuses to hide behind: where, and how
+/// large.
+const COVER: [(f32, f32, f32); 4] = [(3.0, 8.7, 1.8), (1.28, 8.94, 0.80), (1.52, 12.35, 0.90), (-1.70, 10.62, 0.75)];
+
 /// Find each of the `near` kinds its places.
 pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
-    // Nothing grows on the stones the octopuses sit on.
-    let seats = || SEATS.iter().flat_map(|(_, seats)| seats.iter());
+    // Nothing grows where an octopus hides.
+    let dens = || DENS.iter().flat_map(|(_, dens)| dens.iter());
     let mut put = |kind: usize, place: Place| {
         let ([x, y, ..], size) = (place[0], place[1][0]);
         let grows = !(ROCKS..CLAM).contains(&kind);
-        if !grows || seats().all(|([a, b], stone)| (a - x).hypot(b - y) > 0.42 * stone + 0.62 * size * near[kind].reach) {
+        if !grows || dens().all(|[a, b]| (a - x).hypot(b - y) > 0.20 + 0.62 * size * near[kind].reach) {
             put(kind, place);
         }
     };
@@ -222,9 +226,9 @@ pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
             set(&mut dice, kind, (x, y), size, turn, hue);
         }
     }
-    for (n, ([x, y], size)) in seats().enumerate() {
+    for (n, (x, y, size)) in COVER.into_iter().enumerate() {
         let hue = f32::from(near[ROCKS].hues[0]) + 0.5;
-        put(ROCKS + n % 2, [[*x, *y, bed(*x, *y) - 0.05, 1.3 * n as f32], [*size, hue, lean(*x, *y, 0.35), 0.0]]);
+        put(ROCKS + n % 2, [[x, y, bed(x, y) - 0.05, 1.3 * n as f32], [size, hue, lean(x, y, 0.35), 0.0]]);
     }
 }
 

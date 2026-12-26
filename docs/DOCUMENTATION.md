@@ -3122,11 +3122,11 @@ computer yet are not downloaded for it while Hylki
 - **Rainforest:** palms, tree ferns, lianas and flowers along a brook. The rain
   comes on and lets up again.
 - **Coral Reef:** beams of light from the waves above on corals, sponges, sea
-  fans and anemones that sway in the water. Fish, rays, turtles, squid and white
-  and pink jellyfish come and go. Two octopuses live there: they creep about on
-  bare stones and now and then swim to another one. Morays look out of the reef
-  and sometimes swim a round over it, and crabs and garden eels keep to the
-  sand.
+  fans and anemones that sway in the water. Fish, rays, turtles and white and
+  pink jellyfish come and go. Two octopuses and a few squid live down on the
+  floor. They mostly stay between the stones and corals, and move on to another
+  spot now and then. Morays look out of the reef and sometimes swim a round over
+  it, and crabs and garden eels keep to the sand.
 
 All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars

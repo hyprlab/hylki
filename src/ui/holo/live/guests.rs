@@ -1,4 +1,4 @@
-//! Who lives in the reef: small fish, eels, crabs and octopuses that are
+//! Who lives in the reef: small fish, eels, crabs, squid and octopuses that are
 //! always there, and visitors that come out of the blue, pass, and are gone,
 //! never the same two times over.
 
@@ -80,7 +80,7 @@ struct Sort {
     off: (f32, f32),
 }
 
-const SORTS: [Sort; 15] = [
+const SORTS: [Sort; 14] = [
     Sort { shape: TURTLE, size: (1.15, 1.4), many: (1, 1), room: [0.0; 3], speed: 0.50, deep: (-6.2, -3.9), off: (4.6, 8.0) },
     Sort { shape: MANTA, size: (2.6, 3.4), many: (1, 2), room: [3.0, 2.5, 1.2], speed: 0.95, deep: (-4.4, -2.6), off: (8.5, 14.0) },
     Sort { shape: SHARK, size: (2.1, 2.7), many: (1, 1), room: [0.0; 3], speed: 1.0, deep: (-7.2, -4.8), off: (8.5, 15.0) },
@@ -95,7 +95,6 @@ const SORTS: [Sort; 15] = [
     Sort { shape: CHROMIS, size: (0.20, 0.25), many: (40, 80), room: [2.2, 1.4, 0.8], speed: 0.95, deep: (-6.0, -3.6), off: (5.0, 10.0) },
     Sort { shape: ANTHIAS, size: (0.22, 0.27), many: (30, 60), room: [2.0, 1.2, 0.8], speed: 0.85, deep: (-6.4, -4.0), off: (5.0, 9.0) },
     Sort { shape: JELLY, size: (0.60, 1.05), many: (2, 5), room: [2.7, 2.6, 1.3], speed: 0.16, deep: (-7.4, -6.4), off: (4.2, 7.5) },
-    Sort { shape: SQUID, size: (0.62, 0.80), many: (4, 9), room: [1.5, 1.3, 0.35], speed: 0.48, deep: (-6.6, -4.8), off: (4.6, 7.5) },
 ];
 
 /// A visitor on its way: it comes from `from`, turns by `by` and leaves
@@ -108,8 +107,6 @@ struct Guest {
     way: [V3; 3],
     since: f32,
     takes: f32,
-    /// Squid each swim for themselves.
-    squid: Option<School>,
 }
 
 pub(super) struct Guests {
@@ -117,10 +114,11 @@ pub(super) struct Guests {
     shoals: Shoals,
     octopuses: Octopuses,
     morays: Morays,
+    squid: School,
     crabs: Crabs,
     /// Those that stay where they are: which they are, their place and turn,
-    /// and their size and number.
-    stay: Vec<(usize, [f32; 4], [f32; 2])>,
+    /// their size and number, and how far they have drawn back.
+    stay: Vec<(usize, [f32; 4], [f32; 2], f32)>,
     here: Vec<Guest>,
     /// Until somebody comes again.
     next: f32,
@@ -145,25 +143,21 @@ impl Guests {
         for ([x, y], many, wide) in GARDENS {
             for _ in 0..many {
                 let (x, y) = (x + dice.about(wide), y + dice.about(wide));
-                stay.push((GARDEN, [x, y, bed(x, y), 2.7 + dice.about(0.35)], [dice.between(0.62, 0.95), dice.roll() * 0.98]));
+                stay.push((GARDEN, [x, y, bed(x, y), 2.7 + dice.about(0.35)], [dice.between(0.62, 0.95), dice.roll() * 0.98], 0.0));
             }
         }
-        let mut all = Self { dice: Dice::new(20), shoals: Shoals::new(&HOMES), morays: Morays::new(&ground), octopuses: Octopuses::new(ground), crabs: Crabs::new(), stay, here: Vec::new(), next: 5.0 };
+        let mut all = Self { dice: Dice::new(20), shoals: Shoals::new(&HOMES), morays: Morays::new(&ground), squid: School::new(&ground, 7, 4, 0.55), octopuses: Octopuses::new(ground), crabs: Crabs::new(), stay, here: Vec::new(), next: 5.0 };
         // Some are there from the start: at the sides, where they show.
         for (sort, way, since) in [
             (0, [[-14.0, 8.5, -3.8], [-3.0, 5.0, -2.6], [15.0, 14.0, -2.8]], 0.39),
             (3, [[13.0, 12.0, -4.6], [6.0, 9.5, -3.4], [-9.0, 30.0, -4.0]], 0.24),
             (1, [[-22.0, 16.0, -3.4], [0.0, 12.5, -2.5], [21.0, 19.0, -3.8]], 0.42),
             (13, [[9.0, 7.0, -7.4], [2.6, 5.6, -7.0], [0.4, 6.6, 1.2]], 0.16),
-            (14, [[-11.0, 8.0, -5.2], [-2.0, 5.6, -5.0], [14.0, 9.0, -5.6]], 0.36),
         ] {
             let mut guest = all.guest(sort);
             guest.way = way;
             guest.takes = long(&way) / SORTS[sort].speed;
             guest.since = guest.takes * since;
-            if sort == 14 {
-                guest.squid = Some(School::new(&all.octopuses.ground, guest.seed, guest.many, guest.size, along(&way, since)));
-            }
             if sort == 1 {
                 guest.many = 1;
             }
@@ -202,23 +196,35 @@ impl Guests {
         }
         let many = (s.many.0 + (dice.roll() * (s.many.1 - s.many.0 + 1) as f32) as usize).min(s.many.1);
         let seed = (dice.roll() * 1e6) as u32;
-        let squid = (s.shape == SQUID).then(|| School::new(&self.octopuses.ground, seed, many, size, along(&way, 0.0)));
-        Guest { sort, many, size, seed, way, since: 0.0, takes: long(&way) / s.speed, squid }
+        Guest { sort, many, size, seed, way, since: 0.0, takes: long(&way) / s.speed }
     }
 
     pub(super) fn go_on(&mut self, secs: f32) {
+        self.live(secs);
+        self.visit(secs);
+    }
+
+    /// Those that are always there.
+    fn live(&mut self, secs: f32) {
         self.shoals.go_on(&HOMES, secs);
         self.octopuses.go_on(secs);
         self.morays.go_on(&self.octopuses.ground, secs);
-        self.crabs.go_on(&self.octopuses.ground, secs);
+        let feared = self.octopuses.places();
+        self.squid.go_on(&self.octopuses.ground, secs, &feared);
+        self.crabs.go_on(&self.octopuses.ground, secs, &feared.map(|[x, y, _]| [x, y]));
+        // Garden eels draw back into the sand from an octopus, and take their
+        // time to come out again.
+        for (_, at, _, shy) in &mut self.stay {
+            let near = feared.iter().map(|o| (o[0] - at[0]).hypot(o[1] - at[1])).fold(9.0, f32::min);
+            let to = super::shape::step(1.5, 0.9, near);
+            *shy += (to - *shy) * (secs * if to > *shy { 3.5 } else { 0.30 }).min(1.0);
+        }
+    }
+
+    /// Those that come and go.
+    fn visit(&mut self, secs: f32) {
         for guest in &mut self.here {
-            let Some(school) = &mut guest.squid else {
-                guest.since += secs;
-                continue;
-            };
-            // They stop and go, and so does where they are on their way.
-            let (way, takes) = (guest.way, guest.takes);
-            school.go_on(&self.octopuses.ground, secs, &mut guest.since, |since| along(&way, since / takes));
+            guest.since += secs;
         }
         self.here.retain(|g| g.since < g.takes);
         self.next -= secs;
@@ -262,8 +268,11 @@ impl Guests {
                 let own = fish.own[1].min(0.99) + (fish.bend() * 100.0).round();
                 last = put(at, turn, fish.size, fish.own[0] * TAU, fish.steep, own);
             }
-            for (_, at, how) in self.stay.iter().filter(|s| s.0 == shape) {
-                last = put([at[0], at[1], at[2]], at[3], how[0], 9.0 * how[1] + 0.7 * at[0], 0.0, how[1]);
+            for (_, at, how, shy) in self.stay.iter().filter(|s| s.0 == shape) {
+                last = put([at[0], at[1], at[2]], at[3], how[0], 9.0 * how[1] + 0.7 * at[0], 0.0, how[1] + (100.0 * shy).round());
+            }
+            if shape == SQUID {
+                self.squid.places(|at, turn, size, beat, steep, own| last = put(at, turn, size, beat, steep, own));
             }
             let long = match shape {
                 OCTOPUS => &octopuses[..],
@@ -276,10 +285,6 @@ impl Guests {
             }
             for guest in self.here.iter().filter(|g| SORTS[g.sort].shape == shape) {
                 let sort = &SORTS[guest.sort];
-                if let Some(school) = &guest.squid {
-                    school.places(|at, turn, size, beat, steep, own| last = put(at, turn, size, beat, steep, own));
-                    continue;
-                }
                 let mut dice = Dice::new(guest.seed);
                 for k in 0..guest.many {
                     let own = dice.roll() * TAU;
@@ -350,9 +355,10 @@ mod tests {
         let mut fours = Vec::new();
         let mut crowds = Vec::new();
         for n in 0..40_000 {
-            guests.go_on(0.1);
+            guests.visit(0.1);
             guests.here.iter().for_each(|g| seen[g.sort] = true);
             if n % 100 == 0 {
+                guests.live(0.1);
                 let runs = guests.places(n as f32 * 0.1, &mut fours);
                 let all: i32 = runs.iter().map(|r| r.1).sum();
                 assert!((all as usize) < LAST, "{all}");

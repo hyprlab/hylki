@@ -29,7 +29,7 @@ const float TAU = 6.2831853, PI_ = 3.1415927;
 // The places along an arm of an octopus and along a moray, as octopus.rs and
 // morays.rs have them. At the end of the table are the two octopuses,
 // before them the four morays, and before those the crabs.
-const int NODES = 18, LONG = 24, SOFT = 2 * (8 * NODES + 2), CRABS = SOFT + 4 * LONG;
+const int NODES = 22, LONG = 24, SOFT = 2 * (8 * NODES + 2), CRABS = SOFT + 4 * LONG;
 
 mat2 turn(float a) {
     float s = sin(a), c = cos(a);

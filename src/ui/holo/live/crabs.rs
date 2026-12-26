@@ -21,6 +21,9 @@ const HIGH: f32 = 0.105;
 const HOMES: [(V2, f32); 5] = [([1.0, 8.9], 0.64), ([0.0, 9.8], 0.56), ([-0.6, 9.0], 0.50), ([1.5, 10.8], 0.62), ([-0.2, 11.8], 0.60)];
 pub(super) const MANY: usize = HOMES.len();
 
+/// So near it does not let an octopus come.
+const SHY: f32 = 0.95;
+
 /// How many columns of the table one takes: its feet, two to a column, how it
 /// lies and what its eyes do, and its claws. dwellers.vert has it as well.
 pub(super) const SPAN: usize = 6;
@@ -175,18 +178,41 @@ impl Crab {
 
     /// Whether something stands in the way toward `way`, or it is far from
     /// home and that leads farther off.
-    fn is_barred(&self, way: V2, ground: &Ground, others: &[V2]) -> bool {
+    fn is_barred(&self, way: V2, ground: &Ground, others: &[V2], fears: &[V2]) -> bool {
         let off = [self.at[0] - self.home[0], self.at[1] - self.home[1]];
         let ahead = 0.5 * self.size + 0.10;
         let there = [self.at[0] + way[0] * ahead, self.at[1] + way[1] * ahead];
-        off[0].hypot(off[1]) > 0.95 && off[0] * way[0] + off[1] * way[1] > 0.0
+        off[0].hypot(off[1]) > if fears.is_empty() { 0.95 } else { 1.25 } && off[0] * way[0] + off[1] * way[1] > 0.0
             || ground.at(there) > bed(there[0], there[1]) + 0.10
             || !ground.is_bare(there, 0.06)
             || others.iter().any(|o| far(*o, there) < 0.42 * self.size && far(*o, there) < far(*o, [self.at[0], self.at[1]]))
+            || fears.iter().any(|o| far(*o, there) < SHY && far(*o, there) < far(*o, [self.at[0], self.at[1]]))
+    }
+
+    /// Away from what it is afraid of, as fast as it can: to its side, as
+    /// ever.
+    fn flees(&mut self, from: V2, ground: &Ground, others: &[V2]) {
+        let away = [self.at[0] - from[0], self.at[1] - from[1]];
+        let [left, _] = self.axes();
+        let side = if left[0] * away[0] + left[1] * away[1] > 0.0 { 1.0 } else { -1.0 };
+        if self.is_barred(left.map(|c| c * side), ground, others, &[from]) {
+            // It cannot, and shows its claws.
+            (self.wish, self.veers) = ([0.0; 2], 0.0);
+            if self.does == Does::Threatens {
+                self.turns();
+            } else {
+                (self.does, self.left) = (Does::Threatens, self.dice.between(0.8, 1.6));
+            }
+            return;
+        }
+        let to = away[1].atan2(away[0]) - side * PI * 0.5;
+        self.wish = [side * self.dice.between(0.38, 0.55), 0.0];
+        self.veers = (1.5 * ((to - self.turn + PI).rem_euclid(TAU) - PI)).clamp(-1.0, 1.0);
+        (self.does, self.left) = (Does::Walks, self.dice.between(0.35, 0.7));
     }
 
     /// Something else to do.
-    fn decide(&mut self, ground: &Ground, others: &[V2]) {
+    fn decide(&mut self, ground: &Ground, others: &[V2], fears: &[V2]) {
         let was = self.does;
         self.wish = [0.0; 2];
         self.veers = 0.0;
@@ -195,7 +221,7 @@ impl Crab {
         if rested && r < 0.72 {
             let [left, _] = self.axes();
             let side = if self.dice.roll() < 0.72 && self.pace[0] != 0.0 { self.pace[0].signum() } else { -self.pace[0].signum() };
-            let barred = |side: f32| self.is_barred(left.map(|c| c * side), ground, others);
+            let barred = |side: f32| self.is_barred(left.map(|c| c * side), ground, others, fears);
             let side = if !barred(side) {
                 side
             } else if !barred(-side) {
@@ -237,21 +263,24 @@ impl Crab {
         self.does = Does::Turns;
     }
 
-    fn go_on(&mut self, ground: &Ground, others: &[V2]) {
+    fn go_on(&mut self, ground: &Ground, others: &[V2], fears: &[V2]) {
         let by = STEP;
         self.secs += by;
         self.left -= by;
         let t = self.secs;
         let near = others.iter().map(|o| far(*o, [self.at[0], self.at[1]])).fold(9.0, f32::min);
-        if near < 0.95 * self.size && self.does != Does::Threatens && self.dice.roll() < by * 0.9 {
+        let fears_it = fears.iter().copied().find(|o| far(*o, [self.at[0], self.at[1]]) < SHY);
+        if let (Some(from), true) = (fears_it, self.left <= 0.0 || !matches!(self.does, Does::Threatens | Does::Walks)) {
+            self.flees(from, ground, others);
+        } else if near < 0.95 * self.size && self.does != Does::Threatens && self.dice.roll() < by * 0.9 {
             (self.does, self.left) = (Does::Threatens, self.dice.between(1.2, 2.8));
             (self.wish, self.veers) = ([0.0; 2], 0.0);
         } else if self.left <= 0.0 {
-            self.decide(ground, others);
+            self.decide(ground, others, fears);
         } else if self.does == Does::Walks {
             let goes = self.goes();
             let fast = goes[0].hypot(goes[1]);
-            if fast > 0.02 && self.is_barred(goes.map(|c| c / fast), ground, others) {
+            if fast > 0.02 && self.is_barred(goes.map(|c| c / fast), ground, others, fears) {
                 self.wish = [0.0; 2];
                 self.turns();
             }
@@ -383,14 +412,15 @@ impl Crabs {
         Self { all: (0..MANY).map(Crab::new).collect(), owed: 0.0 }
     }
 
-    pub(super) fn go_on(&mut self, ground: &Ground, secs: f32) {
+    /// `fears` is where those are that eat crabs.
+    pub(super) fn go_on(&mut self, ground: &Ground, secs: f32, fears: &[V2]) {
         self.owed += secs;
         while self.owed >= STEP {
             self.owed -= STEP;
             let places: Vec<V2> = self.all.iter().map(|c| [c.at[0], c.at[1]]).collect();
             for (n, crab) in self.all.iter_mut().enumerate() {
                 let others: Vec<V2> = places.iter().enumerate().filter(|(k, _)| *k != n).map(|(_, p)| *p).collect();
-                crab.go_on(ground, &others);
+                crab.go_on(ground, &others, fears);
             }
         }
     }
@@ -514,7 +544,7 @@ mod tests {
         let mut did = std::collections::HashSet::new();
         for _ in 0..60 * 300 {
             let was = crabs.all.clone();
-            crabs.go_on(&ground, STEP);
+            crabs.go_on(&ground, STEP, &[]);
             for ((crab, was), went) in crabs.all.iter().zip(&was).zip(&mut went) {
                 let off = far([crab.at[0], crab.at[1]], crab.home);
                 *went = went.max(off);

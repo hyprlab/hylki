@@ -24,6 +24,8 @@ pub(super) struct Ground {
     soft: Vec<f32>,
     /// Whether nothing lives on top there: it is stone or sand.
     bare: Vec<bool>,
+    /// How much lives round about: 0 to 1.
+    wild: Vec<f32>,
 }
 
 impl Ground {
@@ -63,7 +65,11 @@ impl Ground {
         for _ in 0..2 {
             soft = Self::blurred(&soft, 5);
         }
-        Self { high, soft, bare }
+        let mut wild: Vec<f32> = bare.iter().map(|b| f32::from(u8::from(!b))).collect();
+        for _ in 0..2 {
+            wild = Self::blurred(&wild, 2);
+        }
+        Self { high, soft, bare, wild }
     }
 
     fn cell([x, y]: V2) -> V2 {
@@ -144,10 +150,60 @@ impl Ground {
         })
     }
 
-    /// The highest of all from above one place to above another, and a little
-    /// around it.
-    pub(super) fn clear(&self, from: V3, to: V3) -> f32 {
-        (0..=4).map(|n| n as f32 / 4.0).map(|t| self.top([mix(from[0], to[0], t), mix(from[1], to[1], t)], 0.35)).fold(f32::MIN, f32::max)
+    /// Which way less lives, and how much less.
+    pub(super) fn barer(&self, [x, y]: V2) -> V2 {
+        let (by, wild) = (0.08, |at: V2| Self::read(&self.wild, at));
+        [(wild([x - by, y]) - wild([x + by, y])) / (2.0 * by), (wild([x, y - by]) - wild([x, y + by])) / (2.0 * by)]
+    }
+
+    /// The easiest way from one place to another over the ground, in steps of
+    /// `PACE`. `costs` says how hard a place is to cross, if one can at all.
+    pub(super) fn way(&self, from: V2, to: V2, costs: impl Fn(V2) -> Option<f32>) -> Option<Vec<V2>> {
+        const PACE: f32 = 0.15;
+        let (wide, deep) = ((Self::WIDE as f32 * Self::CELL / PACE) as usize, (Self::DEEP as f32 * Self::CELL / PACE) as usize);
+        let cell = |at: V2| {
+            let [i, j] = [0, 1].map(|c| ((at[c] - Self::FROM[c]) / PACE).round().max(0.0) as usize);
+            j.min(deep - 1) * wide + i.min(wide - 1)
+        };
+        let place = |n: usize| [Self::FROM[0] + (n % wide) as f32 * PACE, Self::FROM[1] + (n / wide) as f32 * PACE];
+        let (start, end) = (cell(from), cell(to));
+        let mut known: Vec<Option<Option<f32>>> = vec![None; wide * deep];
+        let mut best = vec![f32::MAX; wide * deep];
+        let mut came = vec![usize::MAX; wide * deep];
+        let mut next = std::collections::BinaryHeap::from([(std::cmp::Reverse(0_u32), start)]);
+        best[start] = 0.0;
+        while let Some((_, n)) = next.pop() {
+            if n == end {
+                let mut way = vec![to];
+                let mut n = came[end];
+                while n != usize::MAX && n != start {
+                    way.push(place(n));
+                    n = came[n];
+                }
+                way.push(from);
+                way.reverse();
+                return Some(way);
+            }
+            let (i, j) = ((n % wide) as i32, (n / wide) as i32);
+            for (dx, dy) in [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (1, -1), (-1, 1), (-1, -1)] {
+                let (x, y) = (i + dx, j + dy);
+                if x < 0 || y < 0 || x >= wide as i32 || y >= deep as i32 {
+                    continue;
+                }
+                let m = y as usize * wide + x as usize;
+                let cost = *known[m].get_or_insert_with(|| costs(place(m)));
+                let Some(cost) = cost.or((m == end).then_some(1.0)) else {
+                    continue;
+                };
+                let climbs = (self.at(place(m)) - self.at(place(n))).abs();
+                let all = best[n] + ((dx * dx + dy * dy) as f32).sqrt() * PACE * cost + 1.5 * climbs;
+                if all < best[m] {
+                    (best[m], came[m]) = (all, n);
+                    next.push((std::cmp::Reverse((all * 10_000.0) as u32), m));
+                }
+            }
+        }
+        None
     }
 
     /// The highest of all as far as `r` around a place.
@@ -175,6 +231,10 @@ mod tests {
         let ground = Ground::new(|_, _| -9.0, [(&ball, &stone, Make::Stone), (&ball, &coral, Make::Coral)].into_iter());
         assert!((ground.at([1.0, 6.0]) + 7.5).abs() < 0.05, "{}", ground.at([1.0, 6.0]));
         assert!((ground.at([1.0, 7.0]) + 9.0).abs() < 1e-4);
+        // Round what cannot be crossed, and over what can.
+        let way = |x: f32| ground.way([x - 1.5, 6.0], [x + 1.5, 6.0], |at| ground.is_bare(at, 0.1).then_some(1.0)).expect("a way");
+        assert!(way(4.0).iter().all(|at| ground.is_bare(*at, 0.0)) && way(4.0).iter().any(|at| (at[1] - 6.0).abs() > 0.55));
+        assert!(ground.barer([3.4, 6.0])[0] < -0.5 && ground.barer([1.0, 6.0])[0].abs() < 0.1);
         assert!(ground.is_bare([1.0, 6.0], 0.8) && !ground.is_bare([4.0, 6.0], 0.1) && !ground.is_bare([3.0, 6.0], 0.8));
     }
 }
