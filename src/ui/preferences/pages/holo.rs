@@ -11,7 +11,7 @@ use super::super::rows::no_truncate;
 use super::super::{PrefInput, Preferences, ViewSender};
 use crate::config::{HoloQuality, HoloTheme, RELAX_MINUTES};
 use crate::i18n::i18n;
-use crate::ui::holo::{theme_picture, traces_rays};
+use crate::ui::holo::{power_mark, takes_power, theme_picture, traces_rays};
 use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
 /// How many themes stand side by side, and the least a picture of one is
@@ -29,6 +29,8 @@ pub(in crate::ui::preferences) struct HoloPage {
     enabled: adw::SwitchRow,
     theme: adw::PreferencesRow,
     themes: gtk::FlowBox,
+    /// On the pictures of the themes that ask much of the graphics card.
+    marks: Vec<gtk::Image>,
     background: adw::SwitchRow,
     resolution: adw::ComboRow,
     quality: adw::ComboRow,
@@ -50,7 +52,7 @@ fn combo<T>(title: &str, choices: &[(&str, T)], on_pick: impl Fn(u32) + 'static)
 }
 
 /// One card per theme, in the order of [`HoloTheme::ALL`].
-fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
+fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> (gtk::FlowBox, Vec<gtk::Image>) {
     let grid = gtk::FlowBox::new();
     grid.add_css_class("icon-gallery");
     grid.add_css_class("holo-gallery");
@@ -62,6 +64,7 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
     grid.set_column_spacing(2);
     grid.set_row_spacing(2);
     grid.set_hexpand(true);
+    let mut marks = Vec::new();
     for theme in HoloTheme::ALL {
         let name = i18n(theme.label());
         let picture = gtk::Picture::new();
@@ -69,13 +72,19 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
         picture.set_content_fit(gtk::ContentFit::Cover);
         picture.set_can_shrink(true);
         picture.set_size_request(PICTURE_MIN_W, PICTURE_H);
-        picture.set_overflow(gtk::Overflow::Hidden);
-        picture.add_css_class("holo-theme");
+        let view = gtk::Overlay::new();
+        view.set_child(Some(&picture));
+        view.set_overflow(gtk::Overflow::Hidden);
+        view.add_css_class("holo-theme");
+        if let Some(mark) = power_mark(theme) {
+            view.add_overlay(&mark);
+            marks.push(mark);
+        }
         let label = gtk::Label::new(Some(&name));
         label.set_ellipsize(gtk::pango::EllipsizeMode::End);
         label.add_css_class("icon-gallery-label");
         let cell = gtk::Box::new(gtk::Orientation::Vertical, 6);
-        cell.append(&picture);
+        cell.append(&view);
         cell.append(&label);
         let child = gtk::FlowBoxChild::new();
         child.set_child(Some(&cell));
@@ -88,7 +97,7 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
             on_pick(*theme);
         }
     });
-    grid
+    (grid, marks)
 }
 
 impl HoloPage {
@@ -112,7 +121,7 @@ impl HoloPage {
         group.add(&enabled);
 
         let s = sender.clone();
-        let themes = gallery(Rc::new(move |theme| s.input(PrefInput::SetHoloTheme(theme))));
+        let (themes, marks) = gallery(Rc::new(move |theme| s.input(PrefInput::SetHoloTheme(theme))));
         let title = gtk::Label::new(Some(&i18n("Theme")));
         title.set_xalign(0.0);
         title.add_css_class("title");
@@ -171,7 +180,7 @@ impl HoloPage {
         page.add(&drawing);
 
         let can_trace = Rc::new(Cell::new(None));
-        let page = Self { page, enabled, theme, themes, background, resolution, quality, ray_tracing, can_trace, relax, relax_after };
+        let page = Self { page, enabled, theme, themes, marks, background, resolution, quality, ray_tracing, can_trace, relax, relax_after };
         page.update_view(model);
         page
     }
@@ -194,6 +203,9 @@ impl HoloPage {
         self.resolution.set_sensitive(shown);
         self.quality.set_selected(index_of(HOLO_QUALITIES, &model.holo.quality));
         self.quality.set_sensitive(shown);
+        for mark in &self.marks {
+            mark.set_visible(takes_power(model.holo.quality));
+        }
         let ultra = shown && model.holo.quality == HoloQuality::Ultra;
         self.ray_tracing.set_active(model.holo.ray_tracing);
         self.ray_tracing.set_sensitive(ultra && self.can_trace.get() != Some(false));

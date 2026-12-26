@@ -3091,7 +3091,9 @@ keys as usual.
   out of its way, and they spring back once it is shut. Where there is no room
   beside it they go out of sight until then.
 - The handle on the top edge opens into the themes. A click on one changes what
-  is behind the messages, and the drawer stays while the pointer is on it.
+  is behind the messages, and the drawer stays while the pointer is on it. The
+  **Settings** tile among them opens **Settings → Holo Mode** over the mode, which
+  stays on: what you change there shows behind it at once.
 - <kbd>Esc</kbd> or **Exit** at the bottom left puts the window together again.
 
 #### The message list in Holo Mode
@@ -3144,7 +3146,7 @@ computer yet are not downloaded for it while Hylki
 
 #### Themes and settings
 
-**Settings → Holo Mode** has the eight themes:
+**Settings → Holo Mode** has the seven themes:
 
 - **Space:** thousands of stars and thin clouds of gas, which slowly change
   shape and go through the colors of your accounts. Dust drifts by. Going to
@@ -3158,9 +3160,6 @@ computer yet are not downloaded for it while Hylki
 - **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
   between them and a trail that leads away. Snow drifts down, and now and then a
   bough lets go of its load.
-- **Vaporwave:** a glowing grid on a polished floor, a sun cut into stripes,
-  palms, marble columns and the head of Michelangelo's David in front of a neon
-  ring. Chrome balls, a crystal and other shapes float about and mirror it all.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes
   others with it, and leaves a clear track and a bead here and there.
@@ -3179,6 +3178,10 @@ All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars
 rush past.
 
+**Rainforest** and **Coral Reef** are far more work for the graphics card than the
+others when **Quality** is **High** or **Ultra**, or when **Automatic** has chosen
+**High**. Their pictures then have a graphics card icon in the corner.
+
 **Show the background** there turns all of it off, for a plain dark background
 with nothing moving in it. The background also stands still with power saver on.
 
@@ -3187,8 +3190,8 @@ three idle minutes, or as many as you set from 1 to 120, the messages and all
 the controls sink away and only the scene is left. Moving the mouse, a key, a
 click or the wheel brings everything back as it was, a reply being written
 included. The key or click that does so does nothing else, except that a letter
-typed into a reply is written there. Hylki waits while a menu or a dialog is
-open. The timer is off until you turn it on, and needs **Show the background**.
+typed into a reply is written there. Hylki waits while a menu, a dialog or
+Settings is open. The timer is off until you turn it on, and needs **Show the background**.
 
 While Holo Mode is on, the system does not blank or lock the screen for lack of
 input. It may again when the mode ends, or while the window is minimized or

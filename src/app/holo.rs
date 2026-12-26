@@ -247,6 +247,10 @@ impl AppModel {
             HoloEvent::Theme(theme) => {
                 self.set_holo_settings(config::HoloSettings { theme, background: true, ..self.holo.settings });
             }
+            HoloEvent::Settings => {
+                self.open_settings_window(sender, false, false);
+                sender.input(AppMsg::ShowSettingsPage("holo".into()));
+            }
             HoloEvent::List(list) => {
                 self.set_holo_settings(config::HoloSettings { list, ..self.holo.settings });
             }

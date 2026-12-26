@@ -58,6 +58,15 @@ impl Place {
         }
     }
 
+    /// The same on a card too slow for High.
+    pub(super) fn lighter(self) -> Self {
+        match self {
+            Place::FineForest => Place::Forest,
+            Place::FineReef => Place::Reef,
+            _ => self,
+        }
+    }
+
     /// What a sheet far off fades into.
     pub(super) fn air(self) -> [f32; 3] {
         match self {
@@ -167,6 +176,12 @@ impl Room {
         Ok(self.ready)
     }
 
+    /// The place it is now that it is ready: the card may have been too slow
+    /// for the one asked for.
+    pub(super) fn turned_out(&self) -> Place {
+        if self.world.as_ref().is_some_and(World::is_lightened) { self.place.lighter() } else { self.place }
+    }
+
     /// Whether nothing in it moves for want of a quicker card.
     pub(super) fn stands_still(&self, moment: Moment) -> bool {
         self.world.as_ref().map_or(self.photo.is_some(), |world| world.stands_still(moment))
@@ -221,6 +236,15 @@ mod tests {
         for theme in HoloTheme::ALL {
             assert_eq!(Place::of(&HoloSettings { theme, background: false, ..Default::default() }), Place::Plain);
             assert_ne!(Place::of(&HoloSettings { theme, ..Default::default() }), Place::Plain);
+        }
+    }
+
+    #[test]
+    fn a_heavy_theme_has_a_lighter_place_which_is_that_of_medium() {
+        for theme in HoloTheme::ALL {
+            let of = |quality| Place::of(&HoloSettings { theme, quality, ..Default::default() });
+            assert_eq!(of(HoloQuality::Auto).lighter(), of(HoloQuality::Medium));
+            assert_eq!(of(HoloQuality::High) != of(HoloQuality::Medium), theme.is_heavy());
         }
     }
 }

@@ -8,9 +8,10 @@ use std::time::{Duration, Instant};
 use gtk::prelude::*;
 use gtk::graphene;
 
-use crate::config::{HoloSettings, HoloTheme};
+use crate::config::{HoloQuality, HoloSettings, HoloTheme};
 
-use super::live::{Hues, Moment, Wants};
+use super::gallery::takes_power;
+use super::live::{self, Hues, Moment, Wants};
 use super::place::{Made, Place};
 use super::{HoloEvent, HoloStage, State};
 
@@ -28,6 +29,10 @@ const FROM: (f32, f32) = (0.5, 0.04);
 #[derive(Default)]
 pub(super) struct Scenery {
     wanted: std::cell::Cell<Place>,
+    /// What Settings had when that was made up.
+    picked: std::cell::Cell<Option<(HoloTheme, HoloQuality)>>,
+    /// Automatic makes do with less, as the card is known to be slow.
+    makes_do: std::cell::Cell<bool>,
     /// How finely, and how much of it.
     pub(super) wants: std::cell::Cell<Wants>,
     /// Being built, or refused by the card.
@@ -50,13 +55,21 @@ impl Scenery {
 impl HoloStage {
     /// The theme, and whether it shows at all.
     pub(crate) fn set_settings(&self, settings: &HoloSettings) {
-        self.0.scenery.wanted.set(Place::of(settings));
-        self.0.scenery.wants.set(Wants { resolution: settings.resolution, quality: settings.quality, rays: settings.ray_tracing });
+        let scenery = &self.0.scenery;
+        let picked = Some((settings.theme, settings.quality));
+        // Not for anything else in Settings: the place would change by itself.
+        if scenery.picked.replace(picked) != picked {
+            scenery.makes_do.set(settings.quality == HoloQuality::Auto && live::is_slow());
+        }
+        let place = Place::of(settings);
+        scenery.wanted.set(if scenery.makes_do.get() { place.lighter() } else { place });
+        scenery.wants.set(Wants { resolution: settings.resolution, quality: settings.quality, rays: settings.ray_tracing });
         self.set_relax(settings);
         self.want_list(settings.list);
         // Drawn anew at once, not when the next picture is due.
         self.0.drawn.set(0);
         self.0.gallery.mark(settings.background.then_some(settings.theme));
+        self.mark_power();
         if self.0.state.get() != State::Off {
             self.build_place();
             self.wake();
@@ -73,6 +86,35 @@ impl HoloStage {
         // GTK took the mark off a card clicked again.
         self.0.gallery.mark(Some(theme));
         self.emit(HoloEvent::Theme(theme));
+    }
+
+    /// The card among the themes that leads to Settings.
+    pub(super) fn wire_gallery(&self) {
+        let weak = Rc::downgrade(&self.0);
+        self.0.gallery.settings.connect_clicked(move |_| {
+            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                inner.gallery.drawer().close();
+                (inner.emit)(HoloEvent::Settings);
+            }
+        });
+    }
+
+    /// Automatic may have found out about the card.
+    fn mark_power(&self) {
+        self.0.gallery.mark_power(takes_power(self.0.scenery.wants.get().quality));
+    }
+
+    /// `place` is ready, or what the card can do of it, which is then what
+    /// Automatic wants.
+    fn settle_for(&self, place: Place, painter: &mut super::draw::Painter) -> Place {
+        let is = painter.turned_out(place);
+        let scenery = &self.0.scenery;
+        if is != place && scenery.wanted.get() == place {
+            scenery.wanted.set(is);
+            scenery.makes_do.set(true);
+        }
+        self.mark_power();
+        is
     }
 
     /// Have the place wanted built, unless it is under way.
@@ -145,6 +187,8 @@ impl HoloStage {
         let built = kept.as_ref().filter(|(p, _)| *p == place).and_then(|(_, built)| built.as_ref());
         if painter.furnish(place, built, moment)? {
             kept.take();
+            let is = self.settle_for(place, painter);
+            self.0.scene.borrow_mut().stand_in(is);
             return Ok(true);
         }
         if self.0.raised.get().elapsed() > PATIENCE {
@@ -189,6 +233,10 @@ impl HoloStage {
             Some(Ok(true)) => {
                 tracing::debug!(target: "hylki::holo", "{wanted:?} ready after {:?}", scenery.since.take().map(|t| t.elapsed()).unwrap_or_default());
                 scenery.built.replace(None);
+                let wanted = self.with_painter(|p| self.settle_for(wanted, p)).unwrap_or(wanted);
+                if wanted == now {
+                    return false;
+                }
                 self.0.scene.borrow_mut().turn_to(wanted, scenery.from.take().unwrap_or(FROM), self.still_life());
                 self.dress_for_place();
                 // Without a wave to follow it this is the only frame that has

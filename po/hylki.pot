@@ -2105,9 +2105,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 msgid "Rainy Window"
 msgstr ""
 
@@ -6524,6 +6521,9 @@ msgid ""
 "• Right-click the link, copy it, and open it in your browser\n"
 "• Updating “xdg-desktop-portal” and logging back in may fix opening links "
 "directly"
+msgstr ""
+
+msgid "Requires powerful GPU"
 msgstr ""
 
 msgid "Switch to light"

@@ -2342,9 +2342,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 #, fuzzy
 msgid "Rainy Window"
 msgstr "Yeni bir pencerede ileti oluştur"
@@ -7366,6 +7363,9 @@ msgstr ""
 "• Bağlantıya sağ tıklayın, kopyalayın ve tarayıcınızda açın\n"
 "• “xdg-desktop-portal” paketini güncellemek ve yeniden oturum açmak, "
 "bağlantıların doğrudan açılması sorununu çözebilir"
+
+msgid "Requires powerful GPU"
+msgstr ""
 
 #, fuzzy
 msgid "Switch to light"

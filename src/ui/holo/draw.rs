@@ -368,6 +368,19 @@ impl Painter {
         self.rooms[at].ready_next(&self.gl, moment)
     }
 
+    /// What `place` has become now that it is ready, by which it goes from
+    /// here on.
+    pub(super) fn turned_out(&mut self, place: Place) -> Place {
+        let Some(at) = self.rooms.iter().position(|r| r.place == place) else { return place };
+        let is = self.rooms[at].turned_out();
+        if is != place && self.has_room(is) {
+            self.rooms.swap_remove(at).close(&self.gl);
+        } else {
+            self.rooms[at].place = is;
+        }
+        is
+    }
+
     pub(super) fn has_room(&self, place: Place) -> bool {
         self.rooms.iter().any(|r| r.place == place)
     }

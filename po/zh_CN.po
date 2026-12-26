@@ -2102,9 +2102,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 #, fuzzy
 msgid "Rainy Window"
 msgstr "在窗口中回复"
@@ -6590,6 +6587,9 @@ msgstr ""
 "\n"
 "• 右键单击链接，复制后在浏览器中打开\n"
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
+
+msgid "Requires powerful GPU"
+msgstr ""
 
 #, fuzzy
 msgid "Switch to light"

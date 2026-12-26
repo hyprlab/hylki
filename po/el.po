@@ -2398,9 +2398,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 #, fuzzy
 msgid "Rainy Window"
 msgstr "Σύνταξη σε νέο παράθυρο"
@@ -7469,6 +7466,9 @@ msgstr ""
 "πρόγραμμα περιήγησής σας\n"
 "• Η ενημέρωση του «xdg-desktop-portal» και η εκ νέου σύνδεση ενδέχεται να "
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
+
+msgid "Requires powerful GPU"
+msgstr ""
 
 #, fuzzy
 msgid "Switch to light"

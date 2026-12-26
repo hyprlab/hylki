@@ -26,7 +26,7 @@ pub(crate) enum HoloTheme {
     Island,
     /// Snow coming down among the firs.
     Snowfall,
-    /// A grid, a low sun and marble columns.
+    /// A grid, a low sun and marble columns. Kept, but no longer offered.
     Vaporwave,
     /// Drops on the glass, and mountains in the mist beyond it.
     Rain,
@@ -38,12 +38,11 @@ pub(crate) enum HoloTheme {
 
 impl HoloTheme {
     /// The ones to pick from.
-    pub(crate) const ALL: [HoloTheme; 8] = [
+    pub(crate) const ALL: [HoloTheme; 7] = [
         HoloTheme::Space,
         HoloTheme::Meadow,
         HoloTheme::Island,
         HoloTheme::Snowfall,
-        HoloTheme::Vaporwave,
         HoloTheme::Rain,
         HoloTheme::Forest,
         HoloTheme::Reef,
@@ -57,11 +56,16 @@ impl HoloTheme {
             HoloTheme::Bliss => "Bliss",
             HoloTheme::Island => i18n_noop("Tropical Island"),
             HoloTheme::Snowfall => i18n_noop("Winter Woods"),
-            HoloTheme::Vaporwave => i18n_noop("Vaporwave"),
+            HoloTheme::Vaporwave => "Vaporwave",
             HoloTheme::Rain => i18n_noop("Rainy Window"),
             HoloTheme::Forest => i18n_noop("Rainforest"),
             HoloTheme::Reef => i18n_noop("Coral Reef"),
         }
+    }
+
+    /// Whether it is far more work above Medium than the others are.
+    pub(crate) fn is_heavy(self) -> bool {
+        matches!(self, HoloTheme::Forest | HoloTheme::Reef)
     }
 }
 
@@ -195,10 +199,12 @@ mod tests {
     }
 
     #[test]
-    fn the_old_bliss_is_there_but_not_offered() {
-        assert!(!HoloTheme::ALL.contains(&HoloTheme::Bliss));
-        let holo: HoloSettings = toml::from_str("theme = \"old-bliss\"").unwrap();
-        assert_eq!(holo.theme, HoloTheme::Bliss);
-        assert_eq!(toml::from_str::<HoloSettings>(&toml::to_string(&holo).unwrap()).unwrap(), holo);
+    fn retired_themes_are_there_but_not_offered() {
+        for (name, theme) in [("old-bliss", HoloTheme::Bliss), ("vaporwave", HoloTheme::Vaporwave)] {
+            assert!(!HoloTheme::ALL.contains(&theme));
+            let holo: HoloSettings = toml::from_str(&format!("theme = \"{name}\"")).unwrap();
+            assert_eq!(holo.theme, theme);
+            assert_eq!(toml::from_str::<HoloSettings>(&toml::to_string(&holo).unwrap()).unwrap(), holo);
+        }
     }
 }

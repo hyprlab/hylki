@@ -2287,9 +2287,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 #, fuzzy
 msgid "Rainy Window"
 msgstr "Rispondi in una finestra"
@@ -7148,6 +7145,9 @@ msgstr ""
 "• Fai clic destro sul link, copialo e aprilo nel browser\n"
 "• Aggiornare “xdg-desktop-portal” e rieseguire l'accesso potrebbe risolvere "
 "l'apertura diretta dei link"
+
+msgid "Requires powerful GPU"
+msgstr ""
 
 #, fuzzy
 msgid "Switch to light"

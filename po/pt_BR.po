@@ -2280,9 +2280,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 #, fuzzy
 msgid "Rainy Window"
 msgstr "Responder em uma janela"
@@ -7080,6 +7077,9 @@ msgstr ""
 "• Clique com o botão direito no link, copie-o e abra-o no navegador\n"
 "• Atualizar o “xdg-desktop-portal” e iniciar a sessão novamente pode "
 "corrigir a abertura direta de links"
+
+msgid "Requires powerful GPU"
+msgstr ""
 
 #, fuzzy
 msgid "Switch to light"

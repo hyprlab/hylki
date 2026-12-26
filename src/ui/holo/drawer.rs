@@ -154,3 +154,16 @@ impl Drawer {
         });
     }
 }
+
+/// The folder picked in the sidebar under `widget`, if its row is on screen.
+pub(super) fn picked_row(widget: &gtk::Widget) -> Option<gtk::ListBoxRow> {
+    let mut child = widget.first_child();
+    while let Some(c) = child {
+        let row = c.downcast_ref::<gtk::ListBoxRow>().filter(|r| r.is_selected() && r.is_mapped()).cloned();
+        if let Some(row) = row.or_else(|| picked_row(&c)) {
+            return Some(row);
+        }
+        child = c.next_sibling();
+    }
+    None
+}

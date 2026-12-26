@@ -26,17 +26,18 @@
   keys, and it unfolds from the list. What you scroll past collects in a pile
   at the top or the bottom. Holo Mode comes on the way
   you left it, with the list or with the stack.
-- **New: eight themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
+- **New: seven themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
   thousands of stars and thin clouds of gas that slowly change shape and go
   through the colors of your accounts, which you fly further into with every
   message; **Meadow**, grass and wildflowers before snowy mountains;
   **Tropical Island**, a beach at sunset; **Winter Woods**, snowy trees and a
-  low sun; **Vaporwave**, a glowing grid, palms and the head of David; **Rainy
-  Window**, drops running down the glass in front of misty mountains;
+  low sun; **Rainy Window**, drops running down the glass in front of misty mountains;
   **Rainforest**; and **Coral Reef**, with fish and jellyfish that come and
   go, octopuses, squid, eels, sea horses and crabs. Pick one in
   **Settings → Holo Mode** or from the handle on the top edge of the mode itself:
-  the new scene spreads out from there behind a wave of light. **Show the
+  the new scene spreads out from there behind a wave of light. The **Settings**
+  tile there opens that page over the mode, and what you change in it shows at
+  once. An icon marks the scenes that need a powerful graphics card. **Show the
   background** in Settings turns the scene off, and **Use Holo Mode** the whole
   mode, with its button and shortcut. **Resolution** and **Quality** fit the
   scene to the graphics card by themselves, at 1080p at most, or as you choose.

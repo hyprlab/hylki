@@ -2331,9 +2331,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 #, fuzzy
 msgid "Rainy Window"
 msgstr "Odpovědět v okně"
@@ -7176,6 +7173,9 @@ msgstr ""
 "prohlížeči\n"
 "• Aktualizace „xdg-desktop-portal“ a opětovné přihlášení může opravit přímé "
 "otevírání odkazů"
+
+msgid "Requires powerful GPU"
+msgstr ""
 
 #, fuzzy
 msgid "Switch to light"

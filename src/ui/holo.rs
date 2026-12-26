@@ -68,7 +68,7 @@ pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
 pub(crate) use slip::Marks;
 use drawer::Drawer;
-pub(crate) use gallery::theme_picture;
+pub(crate) use gallery::{power_mark, takes_power, theme_picture};
 pub(in crate::ui) use live::traces_rays;
 use gallery::Gallery;
 use panel::Panel;
@@ -105,6 +105,8 @@ pub(crate) enum HoloEvent {
     Mails,
     /// A theme was picked.
     Theme(HoloTheme),
+    /// To the page of the mode in Settings, over it.
+    Settings,
     /// What is being written can be written on.
     DeskReady,
     /// The room is up and the reader on its sheet.
@@ -504,6 +506,7 @@ impl HoloStage {
         let this = Self(inner);
         this.place_children(&strip, &close);
         this.wire(&close);
+        this.wire_gallery();
         // It lies over the stack's farthest sheets.
         this.wire_area(&strip);
         let weak = Rc::downgrade(&this.0);
@@ -597,7 +600,7 @@ impl HoloStage {
         let glass = inner.glass.downgrade();
         inner.side.open_for_keys(move || {
             let Some(glass) = glass.upgrade() else { return };
-            if !picked_row(glass.upcast_ref()).is_some_and(|row| row.grab_focus()) {
+            if !drawer::picked_row(glass.upcast_ref()).is_some_and(|row| row.grab_focus()) {
                 glass.child_focus(gtk::DirectionType::TabForward);
             }
         });
@@ -973,19 +976,6 @@ fn on_stage(focus: Option<&gtk::Widget>, root: &gtk::Overlay) -> bool {
         at = w.parent();
     }
     false
-}
-
-/// The folder picked in the sidebar under `widget`, if its row is on screen.
-fn picked_row(widget: &gtk::Widget) -> Option<gtk::ListBoxRow> {
-    let mut child = widget.first_child();
-    while let Some(c) = child {
-        let row = c.downcast_ref::<gtk::ListBoxRow>().filter(|r| r.is_selected() && r.is_mapped()).cloned();
-        if let Some(row) = row.or_else(|| picked_row(&c)) {
-            return Some(row);
-        }
-        child = c.next_sibling();
-    }
-    None
 }
 
 fn arrow_button(name: &str) -> gtk::Button {

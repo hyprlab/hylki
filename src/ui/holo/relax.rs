@@ -227,7 +227,7 @@ impl HoloStage {
                 return this.relax();
             }
             match this.0.relax.left() {
-                Some(left) if left.is_zero() && this.may_relax() => this.relax(),
+                Some(left) if left.is_zero() && !this.has_window_over() && this.may_relax() => this.relax(),
                 Some(left) if left.is_zero() => this.wait(Some(AGAIN)),
                 left => this.wait(left),
             }
@@ -268,6 +268,14 @@ impl HoloStage {
             && !inner.wall.borrow().flying()
             && !inner.listing.reel.borrow().moving()
             && !window.is_some_and(|w| crate::ui::has_open_popover(w.upcast_ref()))
+    }
+
+    /// Whether another window of the app's, such as Settings, is open over
+    /// this one: who is busy there is not away.
+    fn has_window_over(&self) -> bool {
+        let Some(window) = self.0.root.root().and_downcast::<gtk::Window>() else { return false };
+        let windows = gtk::Window::list_toplevels();
+        windows.iter().filter_map(|w| w.downcast_ref::<gtk::Window>()).any(|w| w.is_visible() && w.transient_for().as_ref() == Some(&window))
     }
 
     fn relax(&self) {

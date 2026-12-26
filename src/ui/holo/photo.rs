@@ -45,7 +45,15 @@ pub(super) fn is_all_there_is() -> bool {
     thread_local! {
         static SOFTWARE: OnceCell<bool> = const { OnceCell::new() };
     }
-    SOFTWARE.with(|s| *s.get_or_init(|| ask().unwrap_or(false)))
+    SOFTWARE.with(|s| {
+        *s.get_or_init(|| {
+            let software = ask().unwrap_or(false);
+            if software {
+                super::live::found_slow();
+            }
+            software
+        })
+    })
 }
 
 /// The part of a picture as wide and high as `picture` that fills a window

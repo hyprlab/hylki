@@ -2205,9 +2205,6 @@ msgstr ""
 msgid "Winter Woods"
 msgstr ""
 
-msgid "Vaporwave"
-msgstr ""
-
 #, fuzzy
 msgid "Rainy Window"
 msgstr "別ウィンドウで返信"
@@ -6958,6 +6955,9 @@ msgstr ""
 "• リンクを右クリックしてコピーし、ブラウザーで開いてください。\n"
 "• xdg-desktop-portal を更新して再度ログインすると、リンクを直接開けるようにな"
 "ることがあります。"
+
+msgid "Requires powerful GPU"
+msgstr ""
 
 #, fuzzy
 msgid "Switch to light"

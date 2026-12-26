@@ -7,10 +7,11 @@ use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use gtk::{gdk, glib};
 
-use crate::config::HoloTheme;
+use crate::config::{HoloQuality, HoloTheme};
 use crate::i18n::i18n;
 
 use super::drawer::{Drawer, EDGE};
+use super::live;
 
 /// How wide it is where there is room.
 const WIDE: i32 = 700;
@@ -106,10 +107,59 @@ pub(crate) fn theme_picture(theme: HoloTheme) -> Option<gdk::Texture> {
     gdk::Texture::from_bytes(&glib::Bytes::from_static(file)).ok()
 }
 
+/// The mark on the picture of a theme that is a lot of work, or none.
+pub(crate) fn power_mark(theme: HoloTheme) -> Option<gtk::Image> {
+    theme.is_heavy().then(|| {
+        let mark = gtk::Image::from_icon_name("hylki-gpu-symbolic");
+        mark.set_halign(gtk::Align::End);
+        mark.set_valign(gtk::Align::Start);
+        mark.set_tooltip_text(Some(&i18n("Requires powerful GPU")));
+        mark.add_css_class("holo-power");
+        mark
+    })
+}
+
+/// Whether that is so at `quality`: not on Medium, nor where Automatic has
+/// found the card too slow for High.
+pub(crate) fn takes_power(quality: HoloQuality) -> bool {
+    match quality {
+        HoloQuality::Medium => false,
+        HoloQuality::Auto => !live::is_slow(),
+        HoloQuality::High | HoloQuality::Ultra => true,
+    }
+}
+
+/// Where the card that leads to Settings stands among the themes.
+const SETTINGS_AT: usize = 4;
+
+/// How large the pictures are, for one that has none.
+const PICTURE: (i32, i32) = (320, 180);
+
+/// What a card shows: something as large as a picture, and its name.
+fn cell(view: &gtk::Overlay, name: &str) -> gtk::Box {
+    view.set_overflow(gtk::Overflow::Hidden);
+    view.add_css_class("holo-scene");
+    let label = gtk::Label::new(Some(name));
+    label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    let cell = gtk::Box::new(gtk::Orientation::Vertical, 7);
+    cell.append(view);
+    cell.append(&label);
+    cell
+}
+
+fn picture(of: &impl IsA<gdk::Paintable>) -> gtk::Picture {
+    let picture = gtk::Picture::for_paintable(of);
+    picture.set_content_fit(gtk::ContentFit::Cover);
+    picture
+}
+
 pub(super) struct Gallery {
     drawer: Drawer,
     all: gtk::Box,
     cards: Vec<(HoloTheme, gtk::ToggleButton)>,
+    /// Leads to the page in Settings.
+    pub(super) settings: gtk::Button,
+    marks: Vec<gtk::Image>,
 }
 
 impl Gallery {
@@ -118,20 +168,19 @@ impl Gallery {
         let pick = Rc::new(pick);
         let all = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         all.set_layout_manager(Some(glib::Object::new::<Rows>()));
+        let mut marks = Vec::new();
         let cards = HoloTheme::ALL.map(|theme| {
             let name = i18n(theme.label());
-            let picture = gtk::Picture::new();
-            picture.set_paintable(theme_picture(theme).as_ref());
-            picture.set_content_fit(gtk::ContentFit::Cover);
-            picture.set_overflow(gtk::Overflow::Hidden);
-            picture.add_css_class("holo-scene");
-            let label = gtk::Label::new(Some(&name));
-            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-            let cell = gtk::Box::new(gtk::Orientation::Vertical, 7);
-            cell.append(&picture);
-            cell.append(&label);
+            let view = gtk::Overlay::new();
+            if let Some(texture) = theme_picture(theme) {
+                view.set_child(Some(&picture(&texture)));
+            }
+            if let Some(mark) = power_mark(theme) {
+                view.add_overlay(&mark);
+                marks.push(mark);
+            }
             let card = gtk::ToggleButton::new();
-            card.set_child(Some(&cell));
+            card.set_child(Some(&cell(&view, &name)));
             card.add_css_class("flat");
             card.set_focus_on_click(false);
             card.update_property(&[gtk::accessible::Property::Label(&name)]);
@@ -140,11 +189,23 @@ impl Gallery {
             all.append(&card);
             (theme, card)
         });
+        let view = gtk::Overlay::new();
+        view.set_child(Some(&picture(&gdk::Paintable::new_empty(PICTURE.0, PICTURE.1))));
+        let gear = gtk::Image::from_icon_name("emblem-system-symbolic");
+        gear.set_pixel_size(28);
+        view.add_overlay(&gear);
+        let settings = gtk::Button::new();
+        settings.set_child(Some(&cell(&view, &i18n("Settings"))));
+        settings.add_css_class("flat");
+        settings.add_css_class("holo-to-settings");
+        settings.set_focus_on_click(false);
+        settings.update_property(&[gtk::accessible::Property::Label(&i18n("Settings"))]);
+        settings.insert_after(&all, Some(&cards[SETTINGS_AT - 1].1));
         let scroller = gtk::ScrolledWindow::new();
         scroller.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
         scroller.set_child(Some(&all));
         scroller.add_css_class("holo-gallery-drawer");
-        Self { drawer: Drawer::new(&scroller, gtk::PositionType::Top), all, cards: cards.into() }
+        Self { drawer: Drawer::new(&scroller, gtk::PositionType::Top), all, cards: cards.into(), settings, marks }
     }
 
     pub(super) fn drawer(&self) -> &Drawer {
@@ -171,6 +232,13 @@ impl Gallery {
     pub(super) fn mark(&self, shows: Option<HoloTheme>) {
         for (theme, card) in &self.cards {
             card.set_active(Some(*theme) == shows);
+        }
+    }
+
+    /// Tell which themes ask much of the graphics card, or none.
+    pub(super) fn mark_power(&self, much: bool) {
+        for mark in &self.marks {
+            mark.set_visible(much);
         }
     }
 

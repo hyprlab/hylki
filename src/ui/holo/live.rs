@@ -179,6 +179,19 @@ fn is_able() -> bool {
     ABLE.load(Ordering::Relaxed)
 }
 
+/// Whether the card takes too long for High, which Automatic then does
+/// without. It holds for every scene until one shows otherwise.
+static SLOW: AtomicBool = AtomicBool::new(false);
+
+pub(super) fn is_slow() -> bool {
+    SLOW.load(Ordering::Relaxed)
+}
+
+/// There is no card, or none worth the name.
+pub(super) fn found_slow() {
+    SLOW.store(true, Ordering::Relaxed);
+}
+
 /// How far getting a scene ready has come.
 enum Ready {
     More,
@@ -227,6 +240,8 @@ pub(super) struct World {
     set: Box<dyn Set>,
     /// The lighter scene that is to take its place, being built.
     lighter: Option<std::thread::JoinHandle<Built>>,
+    /// It has taken it.
+    lightened: bool,
     picture: Option<Canvas>,
     samples: i32,
     tries: u32,
@@ -293,6 +308,7 @@ impl World {
         Ok(Self {
             set,
             lighter: None,
+            lightened: false,
             picture: None,
             samples: 0,
             // Without a card one picture is all there is time for.
@@ -313,7 +329,7 @@ impl World {
         if let Some(lighter) = self.lighter.take_if(|l| l.is_finished()) {
             let built = lighter.join().map_err(|_| "the lighter scene broke off")?;
             std::mem::replace(&mut self.set, on_the_card(gl, &built)?).close(gl);
-            (self.tries, self.cost.ms) = (0, f32::MAX);
+            (self.tries, self.cost.ms, self.lightened) = (0, f32::MAX, true);
         }
         if self.lighter.is_some() {
             return Ok(false);
@@ -324,6 +340,7 @@ impl World {
             Ready::Hopeless if self.tries < TRIES => {
                 tracing::info!(target: "hylki::holo", "the card is too slow for more than a still picture");
                 (self.tries, self.poor) = (TRIES, true);
+                found_slow();
             }
             _ => {}
         }
@@ -349,6 +366,10 @@ impl World {
         self.taken = None;
         // Once slow, it is still slow for what is lighter.
         self.cost.slow |= settled && self.cost.ms > TOO_HEAVY;
+        // What Ultra takes says nothing about High.
+        if settled && moment.wants.quality != HoloQuality::Ultra && (self.cost.slow || self.set.is_fine()) {
+            SLOW.store(self.cost.slow, Ordering::Relaxed);
+        }
         if let Some(site) = self.set.lighter().filter(|_| settled && self.cost.slow && moment.wants.quality == HoloQuality::Auto) {
             tracing::info!(target: "hylki::holo", "a picture takes {:.1} ms, a lighter scene takes its place", self.cost.ms);
             self.lighter = Some(std::thread::spawn(move || {
@@ -366,6 +387,11 @@ impl World {
             tracing::info!(target: "hylki::holo", "a picture of {}x{} takes {:.1} ms, the scene {how}", frame.size.0, frame.size.1, self.cost.ms);
         }
         Ok(settled)
+    }
+
+    /// Whether the lighter scene stands here, for want of a quicker card.
+    pub(super) fn is_lightened(&self) -> bool {
+        self.lightened
     }
 
     /// Take the picture for `moment`, unless the one there is still does.
