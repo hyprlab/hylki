@@ -65,8 +65,8 @@ pub(super) fn lean(x: f32, y: f32, part: f32) -> f32 {
 const CHOSEN: [(usize, f32, f32, f32, f32, usize); 18] = [
     (FAN_A, -3.35, 3.9, 1.25, 0.30, 0),
     (FAN_A, 3.85, 4.5, 1.55, -0.30, 3),
-    (ANEMONE, 4.3, 6.6, 1.25, 0.0, 0),
-    (ANEMONE, -3.3, 5.4, 1.15, 0.0, 1),
+    (ANEMONE, 4.75, 7.35, 1.35, 0.0, 0),
+    (ANEMONE, -3.3, 6.6, 1.25, 0.0, 1),
     (STAGHORN, -2.35, 2.75, 1.05, 0.0, 0),
     (TREE, -1.85, 3.55, 0.95, 0.0, 0),
     (CUSHION, 1.62, 3.75, 0.80, 0.0, 0),
@@ -119,12 +119,15 @@ pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
     };
     // What stands nearest is put there, not left to chance.
     for (kind, x, y, size, turn, hue) in CHOSEN {
-        taken.take(x, y, size * near[kind].reach * 0.8, 0.0);
+        let room = if kind == ANEMONE { 1.3 } else { 0.8 };
+        taken.take(x, y, size * near[kind].reach * room, 0.0);
         if kind == ANEMONE {
-            // Nothing in front of it: its clownfish are to be seen.
-            for part in [0.86, 0.72, 0.58] {
-                taken.take(x * part, y * part, 0.75, 0.0);
+            // Nothing in front of it, nor where its clownfish swim: they are
+            // to be seen, and not to swim into a rock.
+            for part in [0.93, 0.86, 0.72, 0.58] {
+                taken.take(x * part, y * part, 0.80, 0.0);
             }
+            taken.take(x - 0.6 * x.signum(), y, 0.75, 0.0);
         }
         set(&mut dice, kind, (x, y), size, turn, hue);
     }
@@ -158,6 +161,10 @@ pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
             let hue = (hue.rem_euclid(1.0) * k.hues.len() as f32) as usize;
             let turn = if (FAN_A..=FAN_B).contains(&kind) { dice.about(0.6) } else { dice.roll() * TAU };
             let size = mix(k.sizes.0, k.sizes.1, dice.between(small, large)) * (1.0 + 0.02 * y);
+            // Right before the eye a fan is but a sheet full of holes.
+            if (FAN_A..=FAN_B).contains(&kind) && y < 7.5 && x.abs() < 0.3 * y {
+                continue;
+            }
             // A steep place has more room than it seems from above.
             if taken.take(x, y, (size * k.reach * mix(0.35, 1.0, steep)).min(0.95), close) {
                 set(&mut dice, kind, (x, y), size, turn, hue);
@@ -402,5 +409,20 @@ mod tests {
         assert_eq!(crowd.kinds.len(), crowd.places.runs.len());
         assert!(crowd.places.all.len() > 1500, "{}", crowd.places.all.len());
         assert!(crowd.places.all.iter().all(|[at, how]| at[2] + 1.2 * how[0] < -0.5));
+    }
+
+    #[test]
+    fn a_clownfish_lives_by_an_anemone_and_clear_of_the_rocks() {
+        let mut stands = Vec::new();
+        settle(&colony::kinds(false), |kind, place| stands.push((kind, place[0], place[1][0])));
+        for home in guests::HOMES.iter().filter(|h| h.shape == guests::CLOWN) {
+            let [x, y, z] = home.at;
+            let off = |at: &[f32; 4]| ((at[0] - x).powi(2) + (at[1] - y).powi(2) + (at[2] - z).powi(2)).sqrt();
+            assert!(stands.iter().any(|(kind, at, _)| *kind == ANEMONE && off(at) < 0.9), "{:?}", home.at);
+            for (kind, at, size) in stands.iter().filter(|(kind, ..)| (ROCKS..CLAM).contains(kind)) {
+                assert!(off(at) > 0.62 * size + home.room[0], "{kind} at {at:?} by {:?}", home.at);
+            }
+            assert!(z - bed(x, y) > 2.0 * home.room[2], "{:?}", home.at);
+        }
     }
 }

@@ -87,7 +87,7 @@ fn reach(kind: usize) -> (f32, f32) {
         colony::TABLE | colony::TABLES => (6.6, 12.0),
         colony::LEATHER | colony::BRAIN => (5.0, 14.0),
         colony::TREE => (6.0, 11.0),
-        11 | colony::ANEMONE => (7.0, 11.0),
+        11 | colony::ANEMONE => (8.5, 11.0),
         0 | 1 => (6.0, 10.0),
         colony::BARREL | colony::PIPES => (9.0, 14.0),
         ROCKS | 18 => (8.0, 13.0),

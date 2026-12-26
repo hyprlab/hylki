@@ -27,10 +27,10 @@ pub(super) const SHAPES: usize = 15;
 /// How many there may be of all, and in a row of the table that says where.
 pub(super) const ROW: usize = 1024;
 
-const HOMES: [Home; 14] = [
-    // By the anemones in front.
-    Home { shape: CLOWN, size: 0.24, at: [4.15, 6.25, -8.25], room: [0.36, 0.22, 0.14], many: 4 },
-    Home { shape: CLOWN, size: 0.22, at: [-3.1, 5.1, -7.85], room: [0.34, 0.20, 0.14], many: 4 },
+pub(super) const HOMES: [Home; 14] = [
+    // By the anemones, and nowhere else.
+    Home { shape: CLOWN, size: 0.27, at: [4.24, 6.95, -8.43], room: [0.32, 0.22, 0.14], many: 5 },
+    Home { shape: CLOWN, size: 0.25, at: [-2.88, 6.15, -8.21], room: [0.32, 0.20, 0.14], many: 4 },
     Home { shape: ANTHIAS, size: 0.21, at: [-3.0, 4.6, -5.9], room: [1.3, 1.2, 0.8], many: 44 },
     Home { shape: ANTHIAS, size: 0.20, at: [5.0, 8.4, -5.3], room: [2.0, 2.0, 0.9], many: 52 },
     Home { shape: CHROMIS, size: 0.18, at: [3.5, 5.2, -5.7], room: [1.4, 1.3, 0.8], many: 42 },
