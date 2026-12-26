@@ -44,6 +44,10 @@ void squid_coat(vec3 dir, inout vec3 n, out vec3 base, inout float gloss, inout 
     vec3 film = 0.5 + 0.5 * cos(TAU * (vec3(0.0, 0.33, 0.62) + 1.3 * toward + 1.5 * vOn.x + 0.4 * vOwn));
     base = mix(base, film * vec3(0.55, 0.95, 0.90) + 0.12, 0.34 * (part == FIN ? 0.5 : 1.0) * smoothstep(0.1, 0.9, block(vOn * 2.4 + vOwn).g + 0.25));
     if (part == FIN) base = mix(base, vec3(0.45, 0.85, 0.95), 0.6 * smoothstep(0.86, 0.97, vTint.z));
+#ifdef MADE
+    // So near a light it would bleach.
+    base = pow(base, vec3(1.0, 1.35, 1.30)) * 0.62;
+#endif
     gloss = 0.32;
     through = part == FIN ? 0.75 : 0.55;
 }

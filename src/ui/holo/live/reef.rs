@@ -142,7 +142,7 @@ pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
         }
     }
     // Nothing grows where an octopus hides.
-    let dens = || DENS.iter().flat_map(|(_, dens)| dens.iter());
+    let dens = || DENS.iter().flat_map(|(_, dens, ledges)| dens.iter().map(|at| (at, 0.90)).chain(ledges.iter().map(|at| (at, 0.45))));
     let mut put = |kind: usize, place: Place| {
         let ([x, y, ..], size) = (place[0], place[1][0]);
         let grows = !(ROCKS..CLAM).contains(&kind);
@@ -160,7 +160,7 @@ pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
         }) {
             return;
         }
-        if !grows || dens().all(|[a, b]| (a - x).hypot(b - y) > 0.20 + 0.90 * size * near[kind].reach) {
+        if !grows || dens().all(|([a, b], leaf)| (a - x).hypot(b - y) > 0.20 + if matches!(kind, FAN_A | FAN_B) { leaf } else { 0.90 } * size * near[kind].reach) {
             put(kind, place);
         }
     };
@@ -255,7 +255,9 @@ pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
             set(&mut dice, kind, (x, y), size, turn, hue);
         }
     }
-    for (n, (x, y, size)) in COVER.into_iter().enumerate() {
+    // And one on each ledge they go up to.
+    let ledges = DENS.into_iter().flat_map(|(_, _, ledges)| ledges).map(|[x, y]| (*x, *y, 1.25));
+    for (n, (x, y, size)) in COVER.into_iter().chain(ledges).enumerate() {
         let hue = f32::from(near[ROCKS].hues[0]) + 0.5;
         put(ROCKS + n % 2, [[x, y, bed(x, y) - 0.05, 1.3 * n as f32], [size, hue, lean(x, y, 0.35), 0.0]]);
     }

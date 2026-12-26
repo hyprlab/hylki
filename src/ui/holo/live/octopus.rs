@@ -29,14 +29,14 @@ const EYE: f32 = 5.0;
 
 /// How large each of them is, as long as its arms, and where it hides: on the
 /// floor beside a stone, and never on coral. The first is where it is at the
-/// start.
-pub(super) const DENS: [(f32, &[V2]); MANY] = [
-    (1.02, &[[1.42, 9.45], [0.85, 10.25], [0.95, 8.35], [1.62, 12.90]]),
-    (0.92, &[[-1.30, 9.68], [-2.30, 9.62], [-1.82, 11.12]]),
+/// start. Then the ledges in the walls that it goes up to: bare stones too.
+pub(super) const DENS: [(f32, &[V2], &[V2]); MANY] = [
+    (1.02, &[[1.42, 9.45], [0.85, 10.25], [0.95, 8.35], [1.62, 12.90]], &[[4.60, 8.90], [5.70, 9.95]]),
+    (0.92, &[[-1.30, 9.68], [-2.30, 9.62], [-1.82, 11.12]], &[[-2.70, 4.45], [-4.40, 9.82]]),
 ];
 
-/// It never climbs higher than that.
-const FLOOR: f32 = -8.75;
+/// Neither do they cross anything higher than that.
+const CEILING: f32 = -5.4;
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum Does {
@@ -64,7 +64,10 @@ impl Swing {
 
 struct Octopus {
     dice: Dice,
-    dens: &'static [V2],
+    /// The places it knows: first its dens, `low` of them, and then its
+    /// ledges.
+    dens: Vec<V2>,
+    low: usize,
     den: usize,
     size: f32,
     does: Does,
@@ -123,24 +126,25 @@ fn off(from: f32, to: f32) -> f32 {
 fn creeps(ground: &Ground, at: V2) -> Option<f32> {
     let high = ground.at(at);
     let open = step(0.45, 0.10, ground.top(at, 0.40) - high);
-    (high < FLOOR && ground.is_bare(at, 0.11)).then_some(1.0 + 0.9 * open)
+    (high < CEILING && ground.is_bare(at, 0.15)).then_some(1.0 + 0.9 * open)
 }
 
 /// How hard it is to swim over a place: the lower the easier.
 fn swims(ground: &Ground, at: V2) -> Option<f32> {
     let high = ground.crown(at, 0.18);
-    (high < FLOOR).then_some(1.0 + 2.5 * (high + 10.1).max(0.0))
+    (high < CEILING).then_some(1.0 + 0.8 * (high + 10.1).max(0.0))
 }
 
 impl Octopus {
     fn new(n: usize, ground: &Ground) -> Self {
-        let (size, dens) = DENS[n];
+        let (size, dens, ledges) = DENS[n];
         let mut dice = Dice::new(900 + n as u32);
         let mark = dens[0];
         let at = [mark[0], mark[1], ground.at(mark) + 0.09 * size];
         let turn = (-mark[1]).atan2(-mark[0]) + dice.about(0.5);
         let mut one = Self {
-            dens,
+            dens: [dens, ledges].concat(),
+            low: dens.len(),
             den: 0,
             size,
             does: Does::Hides,
@@ -209,22 +213,26 @@ impl Octopus {
     fn decide(&mut self, ground: &Ground) {
         self.left = self.dice.between(4.0, 9.0);
         let how = self.dice.roll();
-        if how < 0.30 {
+        if how < 0.22 {
             // Only a little aside.
             let den = self.dens[self.den];
             for _ in 0..12 {
                 let to = [den[0] + self.dice.about(0.30), den[1] + self.dice.about(0.30)];
-                if (to[0] - self.at[0]).hypot(to[1] - self.at[1]) > 0.14 && ground.is_bare(to, 0.15) && ground.at(to) < FLOOR {
+                if (to[0] - self.at[0]).hypot(to[1] - self.at[1]) > 0.14 && ground.is_bare(to, 0.15) && (ground.at(to) - ground.at(den)).abs() < 0.30 {
                     self.sets_out(&[self.mark, to]);
                     break;
                 }
             }
             return;
         }
-        let first = 1 + (self.dice.roll() * (self.dens.len() - 1) as f32) as usize;
-        let den = |k: usize| (self.den + 1 + (first + k) % (self.dens.len() - 1)) % self.dens.len();
-        if how < 0.80 {
-            for den in (0..self.dens.len() - 1).map(den) {
+        // Up to a ledge from below as often as not, and from there down, or
+        // over to another.
+        let up = self.dice.roll() < if self.den < self.low { 0.45 } else { 0.20 };
+        let (from, many) = if up { (self.low, self.dens.len() - self.low) } else { (0, self.low) };
+        let first = (self.dice.roll() * many as f32) as usize;
+        let mut others = (0..many).map(|k| from + (first + k) % many).filter(|den| *den != self.den);
+        if how < 0.50 {
+            for den in others.clone() {
                 if let Some(way) = ground.way(self.mark, self.dens[den], |at| creeps(ground, at)) {
                     self.den = den;
                     self.sets_out(&way);
@@ -232,15 +240,20 @@ impl Octopus {
                 }
             }
         }
-        let den = den(0);
+        let Some(den) = others.next() else { return };
         let to = self.dens[den];
         if let Some(way) = ground.way(self.mark, to, |at| swims(ground, at)) {
             self.den = den;
-            // Close over all that stands in its way, and no higher.
+            // Over all that stands in its way: now close, and now up through
+            // the open water.
             let (from, end) = (self.at, self.rests(ground, to));
+            let rise = if self.dice.roll() < 0.55 { self.dice.between(0.7, 1.6) } else { self.dice.between(0.0, 0.3) };
             let over = |at: V2| {
                 let near = (at[0] - from[0]).hypot(at[1] - from[1]).min((at[0] - end[0]).hypot(at[1] - end[1]));
-                [at[0], at[1], (ground.crown(at, 0.16) + 0.30 * self.size).max(mix(from[2].min(end[2]), -20.0, step(0.0, 0.4, near)))]
+                let rests = (at[0] - end[0]).hypot(at[1] - end[1]) / (from[0] - end[0]).hypot(from[1] - end[1]).max(0.1);
+                let flies = mix(end[2], from[2], rests.min(1.0)) + 0.35 * self.size;
+                let floats = rise * (PI * rests.clamp(0.0, 1.0)).sin();
+                [at[0], at[1], (ground.crown(at, 0.16) + 0.30 * self.size).max(mix(from[2].min(end[2]), flies, step(0.0, 0.5, near))) + floats]
             };
             let mut places = vec![from];
             places.extend(way.iter().skip(3).step_by(4).filter(|at| (at[0] - end[0]).hypot(at[1] - end[1]) > 0.35).map(|at| over(*at)));
@@ -328,7 +341,7 @@ impl Octopus {
                 quick = 0.75;
                 tall += 0.012 * (t * 1.55 + 0.8).sin();
                 if left < 0.02 {
-                    self.settles(18.0, 45.0);
+                    self.settles(16.0, 38.0);
                 }
             }
             Does::Readies => {
@@ -362,16 +375,20 @@ impl Octopus {
                 }
                 let (p, part) = (*since, *since / *takes);
                 // Each stroke throws it ahead, and then it glides.
-                let throws = 3.6 * *strong * step(0.0, 0.12, p) * (-p / 0.26).exp();
+                // On a long way it makes more of each.
+                let much = step(2.0, 4.5, self.track.long());
+                let throws = mix(3.6, 4.8, much) * *strong * step(0.0, 0.12, p) * (-p / 0.26).exp();
                 self.pace += (throws - 1.2 * self.pace) * by;
+                let way = self.track.way(self.on);
                 let most = 0.12 + 0.60 * left;
+                let most = most.min(mix(9.0, 0.42, step(0.30, 0.60, -way[2])));
                 self.pace += ((most - self.pace).min(0.0) * 4.0 + (0.17 - self.pace).max(0.0) * 4.0) * by;
                 self.on = (self.on + self.pace * by).min(self.track.long());
-                let way = self.track.way(self.on);
                 let level = way[0].hypot(way[1]);
                 // At the end it rights itself, spreads its arms and lets
                 // itself sink on them.
-                let sinks = step(1.3 * self.size, 0.35 * self.size, left);
+                // So it does wherever it goes down steeply.
+                let sinks = step(1.3 * self.size, 0.35 * self.size, left).max(step(0.22, 0.50, -way[2]));
                 quick = 1.2;
                 looks = if level > 0.35 && sinks < 0.5 { (-way[1]).atan2(-way[0]) } else { self.turn + 0.5 * self.spin };
                 stands = mix(0.24 + 0.5 * way[2].asin().max(-0.2), 1.25, sinks);
@@ -390,7 +407,7 @@ impl Octopus {
                     }
                 }
                 if left < 0.02 {
-                    self.settles(20.0, 48.0);
+                    self.settles(18.0, 40.0);
                 }
             }
         }
@@ -661,26 +678,31 @@ mod tests {
 
     #[test]
     fn it_has_places_to_hide_and_gets_from_each_to_each() {
-        for (ground, (_, dens)) in grounds().iter().flat_map(|g| DENS.map(|d| (g, d))) {
+        for (ground, (_, dens, ledges)) in grounds().iter().flat_map(|g| DENS.map(|d| (g, d))) {
             for den in dens {
                 assert!(ground.at(*den) < -9.2 && ground.is_bare(*den, 0.15), "{den:?} {}", ground.at(*den));
                 // Something taller is right beside it.
                 let beside = ground.crown(*den, 0.60) - ground.at(*den);
                 assert!(beside > 0.20, "{den:?} {beside}");
-                for to in dens {
+                for to in dens.iter().chain(ledges) {
                     assert!(ground.way(*den, *to, |at| swims(ground, at)).is_some(), "{den:?} {to:?}");
                 }
+            }
+            for ledge in ledges {
+                assert!(ground.at(*ledge) > -8.95 && ground.is_bare(*ledge, 0.15), "{ledge:?} {}", ground.at(*ledge));
+                assert!(ground.way(*ledge, dens[0], |at| swims(ground, at)).is_some(), "{ledge:?}");
             }
             assert!(dens[1..].iter().filter(|to| ground.way(dens[0], **to, |at| creeps(ground, at)).is_some()).count() > 1, "{dens:?}");
         }
     }
 
     #[test]
-    fn it_keeps_to_the_floor_and_moves_like_something_soft() {
+    fn it_gets_about_and_moves_like_something_soft() {
         for (ground, n) in grounds().iter().flat_map(|g| (0..MANY).map(move |n| (g, n))) {
             let mut one = Octopus::new(n, ground);
             let mut did = [0.0_f32; 4];
             let mut dens = vec![0];
+            let mut up = 0.0;
             let (mut calm, mut went) = (0.0, vec![[0.0; 3]; ARMS * NODES]);
             let (mut goes, mut held, mut lives) = (one.goes, 0, 0);
             for _ in 0..60 * 300 {
@@ -690,20 +712,21 @@ mod tests {
                 if !dens.contains(&one.den) {
                     dens.push(one.den);
                 }
-                assert!(long(sub(one.at, at)) / STEP < 1.3, "{:?} {}", one.does, long(sub(one.at, at)) / STEP);
-                assert!(long(sub(one.goes, goes)) / STEP < 7.0, "{:?} {:?}", one.does, sub(one.goes, goes));
+                assert!(long(sub(one.at, at)) / STEP < 1.6, "{:?} {}", one.does, long(sub(one.at, at)) / STEP);
+                assert!(long(sub(one.goes, goes)) / STEP < 9.0, "{:?} {:?}", one.does, sub(one.goes, goes));
                 goes = one.goes;
                 let over = one.at[2] - ground.top([one.at[0], one.at[1]], 0.35);
-                assert!(over < 0.55 * one.size && one.at[2] < -8.2, "{:?} {over} {:?}", one.does, one.at);
+                up += if one.at[2] > -8.7 { STEP } else { 0.0 };
+                assert!(over < if one.does == Does::Swims { 3.6 } else { 0.55 * one.size } && one.at[2] < -4.5, "{:?} {over} {:?}", one.does, one.at);
                 assert!(one.does == Does::Swims || ground.is_bare([one.at[0], one.at[1]], 0.0), "{:?} {:?}", one.does, one.at);
                 // It never stands on its head, and swings round slowly.
-                assert!(one.lies.iter().all(|l| l[2] > -0.35), "{:?} {:?}", one.does, one.lies);
+                assert!(one.lies.iter().all(|l| l[2] > -0.25), "{:?} {:?}", one.does, one.lies);
                 let swings = one.lies.iter().zip(&was).map(|(a, b)| long(sub(*a, *b)) / STEP).fold(0.0, f32::max);
                 assert!(swings < 2.6 && one.spin.abs() < 1.3 && one.full.at.abs() < 0.4, "{:?} {swings}", one.does);
                 calm = if one.does == Does::Hides { calm + STEP } else { 0.0 };
                 for (a, arm) in one.arms.iter().enumerate() {
                     let whole: f32 = arm.now.windows(2).map(|w| long(sub(w[1], w[0]))).sum();
-                    assert!((0.70..1.55).contains(&(whole / arm.long)), "{:?} {}", one.does, whole / arm.long);
+                    assert!((0.70..1.60).contains(&(whole / arm.long)), "{:?} {}", one.does, whole / arm.long);
                     for (m, (p, q)) in arm.now.iter().zip(&arm.was).enumerate() {
                         // Its arms are slow, and neither start nor stop at
                         // once.
@@ -712,7 +735,7 @@ mod tests {
                         let (fast, hard) = if calm > 3.0 { (0.75, 9.0) } else { (3.0, 60.0) };
                         assert!(m == 0 || long(v) < fast && jerks < hard, "{:?} {m} {} {jerks}", one.does, long(v));
 
-                        assert!(p.iter().all(|v| v.is_finite()) && p[2] > ground.at([p[0], p[1]]) - 0.60 && p[2] < -7.6, "{:?} {p:?} {}", one.does, ground.at([p[0], p[1]]));
+                        assert!(p.iter().all(|v| v.is_finite()) && p[2] > ground.at([p[0], p[1]]) - 0.60 && p[2] < -4.0, "{:?} {p:?} {}", one.does, ground.at([p[0], p[1]]));
                         assert!(long(sub(*p, *q)) / STEP < 7.0, "{:?} {p:?} {q:?}", one.does);
                     }
                     for hold in arm.holds.iter().flatten() {
@@ -722,8 +745,8 @@ mod tests {
                 }
             }
             assert!(held > 100_000 && lives * 200 < held, "{n}: {lives} of {held}");
-            // Mostly it hides, and seldom swims.
-            assert!(did[0] > 130.0 && did[1] > 15.0 && did[3] < 40.0 && dens.len() > 1, "{n}: {did:?} {dens:?}");
+            // Mostly it sits, and a good part of the time not on the floor.
+            assert!(did[0] > 100.0 && did[3] < 115.0 && dens.len() > 2 && up > 45.0, "{n}: {did:?} {dens:?} {up}");
         }
     }
 }

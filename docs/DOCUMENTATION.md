@@ -3123,11 +3123,11 @@ computer yet are not downloaded for it while Hylki
   comes on and lets up again.
 - **Coral Reef:** beams of light from the waves above on corals, sponges, sea
   fans and anemones that sway in the water. Fish, rays, turtles and white and
-  pink jellyfish come and go. Two octopuses and a few squid live down on the
-  floor. They mostly stay between the stones and corals, and move on to another
-  spot now and then. Morays look out of the reef and sometimes swim a round over
-  it. Sea horses hold on to corals and fans with their tails, and crabs walk on
-  the sand.
+  pink jellyfish come and go. Two octopuses sit between the stones on the floor
+  or on ledges in the reef, and creep or swim from one place to another. A few
+  squid live between the corals and now and then come up close to you. Morays
+  look out of the reef and sometimes swim a round over it. Sea horses hold on to
+  corals and fans with their tails, and crabs walk on the sand.
 
 All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars

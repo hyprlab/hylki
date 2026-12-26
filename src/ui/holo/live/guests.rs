@@ -285,7 +285,9 @@ impl Guests {
         self.morays.go_on(&self.octopuses.ground, secs);
         self.horses.go_on(&self.octopuses.ground, secs);
         let feared = self.octopuses.places();
-        self.squid.go_on(&self.octopuses.ground, secs, &feared);
+        // They make way for an octopus, and do not swim into the eye.
+        let [a, b] = feared;
+        self.squid.go_on(&self.octopuses.ground, secs, &[a, b, EYE]);
         self.crabs.go_on(&self.octopuses.ground, secs, &feared.map(|[x, y, _]| [x, y]));
     }
 

@@ -39,13 +39,18 @@ struct Squid {
 /// Where they like to be: low over the floor, with something to hide behind.
 const SPOTS: [V2; 5] = [[0.10, 9.75], [1.00, 11.80], [-2.05, 10.45], [0.10, 13.10], [-0.85, 10.35]];
 
+/// And where they come to have a look at whoever looks at them: right before
+/// the eye, to its sides.
+const CLOSE: [V3; 4] = [[-1.50, 2.45, -6.85], [1.55, 2.55, -7.00], [-1.15, 2.05, -7.05], [1.20, 2.00, -6.75]];
+
 /// So high over all that is below them they keep.
 const OVER: f32 = 0.26;
 
 pub(super) struct School {
     dice: Dice,
     all: Vec<Squid>,
-    /// Which of the spots they are at, or on their way to.
+    /// Which of the spots they are at, or on their way to: those after the
+    /// last of `SPOTS` are `CLOSE`.
     spot: usize,
     /// The way there, if they are on it, and how far along it they are.
     way: Option<Track>,
@@ -140,19 +145,39 @@ impl School {
             self.stays -= STEP;
             // They turn a little, now this way and now that.
             self.lies += 0.05 * (0.11 * self.secs).sin() * STEP;
+            if self.spot >= SPOTS.len() {
+                // Close by they show their side.
+                let side = if self.lies.rem_euclid(TAU) < PI * 0.5 || self.lies.rem_euclid(TAU) > PI * 1.5 { 0.3 } else { PI - 0.3 };
+                self.lies += (0.5 * ((side - self.lies + PI).rem_euclid(TAU) - PI)).clamp(-0.3, 0.3) * STEP;
+            }
             if self.stays <= 0.0 {
-                let to = (self.spot + 1 + (self.dice.roll() * (SPOTS.len() - 1) as f32) as usize) % SPOTS.len();
                 let from = [self.at[0], self.at[1]];
-                if let Some(way) = ground.way(from, SPOTS[to], |at| costs(ground, at)) {
+                let near = self.spot >= SPOTS.len();
+                if !near && self.dice.roll() < 0.55 || near && self.dice.roll() < 0.25 {
+                    // Up through the open water between the walls.
+                    let to = (self.dice.roll() * CLOSE.len() as f32) as usize % CLOSE.len();
+                    let end = CLOSE[to];
+                    let on = |t: f32, up: f32| [mix(self.at[0], end[0], t), mix(self.at[1], end[1], t), mix(self.at[2], end[2], t) + up];
+                    let up = self.dice.between(-0.3, 0.5);
+                    self.goes(ground, &[self.at, on(0.35, up), on(0.7, 0.5 * up), end]);
+                    self.spot = SPOTS.len() + to;
+                    self.stays = self.dice.between(9.0, 20.0);
+                    return;
+                }
+                let to = (self.spot + 1 + (self.dice.roll() * (SPOTS.len() - 1) as f32) as usize) % SPOTS.len();
+                if near {
+                    let [x, y] = SPOTS[to];
+                    let end = [x, y, ground.crown([x, y], 0.20) + OVER];
+                    self.goes(ground, &[self.at, std::array::from_fn(|c| mix(self.at[c], end[c], 0.5)), end]);
+                } else if let Some(way) = ground.way(from, SPOTS[to], |at| costs(ground, at)) {
                     let over = |[x, y]: V2| [x, y, ground.crown([x, y], 0.20) + OVER];
                     let mut places = vec![self.at];
                     places.extend(way.iter().skip(3).step_by(3).filter(|at| (at[0] - SPOTS[to][0]).hypot(at[1] - SPOTS[to][1]) > 0.3).map(|at| over(*at)));
                     places.push(over(SPOTS[to]));
-                    self.way = Some(Track::new(&places, |p| [p[0], p[1], p[2].max(ground.crown([p[0], p[1]], 0.12) + OVER)]));
-                    (self.on, self.left) = (0.0, 0.0);
+                    self.goes(ground, &places);
                 }
                 self.spot = to;
-                self.stays = self.dice.between(18.0, 46.0);
+                self.stays = self.dice.between(14.0, 34.0);
             }
             return;
         };
@@ -173,6 +198,12 @@ impl School {
         if left < 0.02 {
             (self.way, self.pace) = (None, 0.0);
         }
+    }
+
+    /// Off through these places, over what is there.
+    fn goes(&mut self, ground: &Ground, places: &[V3]) {
+        self.way = Some(Track::new(places, |p| [p[0], p[1], p[2].max(ground.crown([p[0], p[1]], 0.12) + OVER)]));
+        (self.on, self.left) = (0.0, 0.0);
     }
 
     /// Where each of them is, as guests.rs has it for all.
@@ -270,37 +301,43 @@ impl Squid {
 
 #[cfg(test)]
 mod tests {
+    use super::super::reef::EYE;
     use super::*;
 
     #[test]
-    fn they_keep_low_and_together_and_none_turns_in_no_time() {
+    fn they_keep_together_and_none_turns_in_no_time() {
         for ground in super::super::ultra::grounds() {
-            keeps_low(ground);
+            get_about(ground);
         }
     }
 
-    fn keeps_low(ground: &Ground) {
+    fn get_about(ground: &Ground) {
         for from in SPOTS {
             assert!(SPOTS.iter().all(|to| ground.way(from, *to, |at| costs(ground, at)).is_some()), "{from:?}");
         }
         let mut school = School::new(ground, 7, 4, 0.55);
-        let (mut strokes, mut hung, mut spots) = (0, 0, vec![0]);
+        let (mut strokes, mut hung, mut spots, mut close, mut calm) = (0, 0, vec![0], 0, 0.0);
         for _ in 0..60 * 300 {
             let was: Vec<_> = school.all.iter().map(|s| (s.goes, s.spin, s.stroke)).collect();
-            school.go_on(ground, STEP, &[]);
+            school.go_on(ground, STEP, &[EYE]);
+            close += usize::from(school.at[1] < 3.0);
             if !spots.contains(&school.spot) {
                 spots.push(school.spot);
             }
             for (one, (goes, spin, stroke)) in school.all.iter().zip(was) {
                 assert!(one.at.iter().all(|v| v.is_finite()) && long(sub(one.at, school.at)) < 1.9, "{:?} {:?}", one.at, school.at);
                 let over = one.at[2] - ground.crown([one.at[0], one.at[1]], 0.3);
-                assert!(over < 1.0 && one.at[2] < -8.2 && one.at[2] > ground.at([one.at[0], one.at[1]]) + 0.03, "{over} {:?}", one.at);
+                let low = school.spot < SPOTS.len() && school.way.is_none();
+                calm = if low { calm + STEP } else { 0.0 };
+                assert!((over < 1.0 && one.at[2] < -7.8 || calm < 60.0) && one.at[2] < -5.6 && one.at[2] > ground.at([one.at[0], one.at[1]]) + 0.03, "{over} {:?}", one.at);
                 assert!(long(one.goes) < 1.6 && long(sub(one.goes, goes)) / STEP < 6.0, "{:?}", one.goes);
                 assert!(one.spin.abs() < 1.1 && (one.spin - spin).abs() / STEP < 6.0 && one.steep.abs() < 0.7);
+                // Close, but never into the eye.
+                assert!(long(sub(one.at, EYE)) > 0.85, "{:?}", one.at);
                 strokes += usize::from(one.stroke < stroke);
                 hung += usize::from(one.hangs > 0.6);
             }
         }
-        assert!(strokes > 20 && hung > 40_000 && spots.len() > 2, "{strokes} {hung} {spots:?}");
+        assert!(strokes > 20 && hung > 40_000 && spots.len() > 2 && close > 60 * 20, "{strokes} {hung} {spots:?} {close}");
     }
 }

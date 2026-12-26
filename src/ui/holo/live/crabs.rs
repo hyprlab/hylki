@@ -18,7 +18,7 @@ const CLAW: f32 = 4.0;
 const HIGH: f32 = 0.105;
 
 /// Where they are about, and how large they are over their legs.
-const HOMES: [(V2, f32); 5] = [([1.0, 8.9], 0.64), ([0.0, 9.8], 0.56), ([-0.6, 9.0], 0.50), ([1.5, 10.8], 0.62), ([-0.2, 11.8], 0.60)];
+const HOMES: [(V2, f32); 3] = [([1.0, 8.9], 0.64), ([-0.6, 9.1], 0.52), ([0.3, 10.9], 0.60)];
 pub(super) const MANY: usize = HOMES.len();
 
 /// So near it does not let an octopus come.
