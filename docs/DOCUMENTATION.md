@@ -3154,14 +3154,14 @@ screen.
   they say, but never more than the window. On a window taller than it is wide
   they count across.
 - **Quality:** how much there is in the scene, such as stars, grass and leaves.
-  **High** is the default. It draws **Coral Reef** with finer corals and animals,
-  and sunlight that the waves gather into a moving net. **Medium** has less of
+  **Automatic** is **High**, except on a graphics card that is very slow, where it
+  is **Medium**. **High** draws **Coral Reef** with finer corals and animals, and
+  sunlight that the waves gather into a moving net. **Medium** has less of
   everything, and a simpler reef. **Ultra** has the reef of **High** with smoother
-  shadows, and ray tracing. It is for a strong graphics card. The other themes
-  look the same on **Ultra** as on **High**. With **Resolution** on automatic the
-  scene gets fewer lines when the card cannot keep up. When that is not enough,
-  **Medium** and **High** also have less in them, and **High** draws the simpler
-  reef.
+  shadows, and ray tracing. It is for a strong graphics card and never picked by
+  **Automatic**. The other themes look the same on **Ultra** as on **High**. With
+  **Resolution** on automatic the scene gets fewer lines when the card cannot keep
+  up.
 - **Ray tracing:** in **Ultra**, shadows, the light that things throw on each
   other and what is mirrored in the water's surface are traced on the graphics
   card. It is on by default and can only be changed while **Quality** is
@@ -3171,7 +3171,7 @@ screen.
 
 A computer without a graphics card shows a finished picture of the theme instead,
 1920 by 1080 pixels large, on which nothing moves. So does one with a very slow
-card, unless **Resolution** is on something other than automatic, and some scenes
+card, unless both settings are on something other than automatic, and some scenes
 are too much for it even then. In the picture the clouds of **Space** do not have
 the colors of your accounts.
 

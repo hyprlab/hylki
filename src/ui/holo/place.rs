@@ -28,7 +28,8 @@ pub(super) enum Place {
     Rain,
     Forest,
     Reef,
-    /// The same reef with every polyp there, for High.
+    /// The same reef with every polyp there, for High and, on
+    /// all but a slow card, Automatic.
     FineReef,
     /// And with the light followed on its way.
     UltraReef,
@@ -47,8 +48,8 @@ impl Place {
             HoloTheme::Rain => Place::Rain,
             HoloTheme::Forest => Place::Forest,
             HoloTheme::Reef if settings.quality == HoloQuality::Ultra => Place::UltraReef,
-            HoloTheme::Reef if settings.quality == HoloQuality::High => Place::FineReef,
-            HoloTheme::Reef => Place::Reef,
+            HoloTheme::Reef if settings.quality == HoloQuality::Medium => Place::Reef,
+            HoloTheme::Reef => Place::FineReef,
         }
     }
 

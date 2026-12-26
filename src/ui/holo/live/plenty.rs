@@ -8,6 +8,9 @@ pub(super) const BUDGET: f32 = 7.0;
 /// And what it may when Ultra was asked for, which leaves the rest of the
 /// window enough of 60 pictures a second.
 const ULTRA_BUDGET: f32 = 12.0;
+/// A card that takes longer than this over a picture with everything in it is
+/// a slow one.
+pub(super) const TOO_HEAVY: f32 = 3.0 * BUDGET;
 /// A card slower than this, with as little as there is, gets a picture that
 /// stands still.
 const TOO_SLOW: f32 = 45.0;
@@ -28,6 +31,8 @@ pub(in crate::ui::holo) struct Wants {
 pub(super) struct Cost {
     pub(super) ms: f32,
     pub(super) pixels: f32,
+    /// It took too long for High, so what goes by the card is Medium.
+    pub(super) slow: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -43,8 +48,8 @@ pub(super) struct Plenty {
 /// How much of everything Medium has.
 const MEDIUM: f32 = 0.60;
 
-/// The least there is of everything.
-const LEAST: Plenty = Plenty { scale: 0.5, detail: 0.22, still: false };
+/// The fewest pixels a picture gets by itself, a side, of those it should have.
+const LEAST: f32 = 0.5;
 
 /// What a card that is no card at all has to make do with.
 pub(super) const POOR: Plenty = Plenty { scale: 0.4, detail: 0.12, still: true };
@@ -76,20 +81,21 @@ impl Plenty {
             HoloResolution::P720 => (fitted(size, 720.0), false),
             HoloResolution::P540 => (fitted(size, 540.0), false),
         };
-        let detail = if wants.quality == HoloQuality::Medium { MEDIUM } else { 1.0 };
+        let detail = match wants.quality {
+            HoloQuality::Medium => MEDIUM,
+            HoloQuality::Auto if cost.slow => MEDIUM,
+            _ => 1.0,
+        };
         let pixels = size.0 as f32 * size.1 as f32 * scale * scale;
         // The ground and the sky are there however little stands on them.
         let ms = cost.ms * pixels / cost.pixels.max(1.0) * (0.4 + 0.6 * detail);
         let over = (if ultra { ULTRA_BUDGET } else { BUDGET } / ms.max(0.01)).min(1.0);
-        let finer = if by_itself { over.sqrt().max(LEAST.scale) } else { 1.0 };
-        let ms = ms * finer * finer;
-        // Where fewer pixels do not help enough, there is less in it too.
-        let thin = by_itself && !ultra;
+        let finer = if by_itself { over.sqrt().max(LEAST) } else { 1.0 };
         Self {
             scale: scale * finer,
-            detail: if thin { (detail * BUDGET / ms.max(0.01)).clamp(LEAST.detail, detail) } else { detail },
-            // Who chose the resolution wants it to move all the same.
-            still: by_itself && ms > TOO_SLOW,
+            detail,
+            // Who chose both wants it to move all the same.
+            still: (by_itself || wants.quality == HoloQuality::Auto) && ms * finer * finer > TOO_SLOW,
         }
     }
 
@@ -111,7 +117,7 @@ mod tests {
     }
 
     fn quick() -> Cost {
-        Cost { ms: 2.0, pixels: FULL_HD }
+        Cost { ms: 2.0, pixels: FULL_HD, slow: false }
     }
 
     #[test]
@@ -127,7 +133,7 @@ mod tests {
     fn what_is_chosen_is_what_there_is() {
         use HoloQuality as Q;
         use HoloResolution as R;
-        let slow = Cost { ms: 60.0, pixels: FULL_HD };
+        let slow = Cost { ms: 60.0, pixels: FULL_HD, slow: false };
         for (resolution, scale) in [(R::Native, 1.0), (R::P1440, 2.0 / 3.0), (R::P1080, 0.5), (R::P720, 1.0 / 3.0), (R::P540, 0.25)] {
             for (quality, detail) in [(Q::Medium, MEDIUM), (Q::High, 1.0)] {
                 for cost in [quick(), slow] {
@@ -148,23 +154,19 @@ mod tests {
     fn a_slow_card_gets_less_of_what_is_left_to_it() {
         use HoloQuality as Q;
         use HoloResolution as R;
-        let slow = Cost { ms: 20.0, pixels: FULL_HD };
+        let slow = Cost { ms: 20.0, pixels: FULL_HD, slow: false };
         let size = (1920, 1080);
         let medium = Plenty::of(wants(R::Auto, Q::Medium), slow, size);
         assert!(medium.scale < 0.75 && medium.detail > 0.99 * MEDIUM && !medium.still);
         let rich = Plenty::of(wants(R::Auto, Q::High), slow, size);
-        assert!(rich.scale < 0.7 && rich.detail > 0.99);
+        assert!(rich.scale < 0.7 && rich.detail == 1.0);
         // With less in it, it can be finer.
         assert!(medium.scale > rich.scale);
-        // It thins out where that is not enough, but not Ultra, nor on a
-        // resolution that was chosen.
-        let slower = Cost { ms: 80.0, pixels: FULL_HD };
-        for quality in [Q::Medium, Q::High] {
-            let plenty = Plenty::of(wants(R::Auto, quality), slower, size);
-            assert!(plenty.scale == LEAST.scale && plenty.detail < 0.4 && !plenty.still);
-        }
-        assert_eq!(Plenty::of(wants(R::Native, Q::High), slower, size).detail, 1.0);
-        assert_eq!(Plenty::of(wants(R::Auto, Q::Ultra), slower, size).detail, 1.0);
-        assert!(Plenty::of(Wants::default(), Cost { ms: 400.0, pixels: FULL_HD }, size).still);
+        // By itself it is High, and Medium on a card that is slow.
+        assert_eq!(Plenty::of(Wants::default(), slow, size), rich);
+        let old = Cost { slow: true, ..slow };
+        assert_eq!(Plenty::of(Wants::default(), old, size), medium);
+        assert_eq!(Plenty::of(wants(R::Auto, Q::High), old, size), rich);
+        assert!(Plenty::of(Wants::default(), Cost { ms: 400.0, pixels: FULL_HD, slow: false }, size).still);
     }
 }

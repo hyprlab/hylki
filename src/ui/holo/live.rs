@@ -42,10 +42,10 @@ use std::time::Instant;
 use glow::HasContext;
 
 use super::gl::{Canvas, Gl, Uniforms};
-use crate::config::HoloResolution;
+use crate::config::HoloQuality;
 use eye::Eye;
 pub(super) use plenty::Wants;
-use plenty::{Cost, Plenty, BUDGET, POOR};
+use plenty::{Cost, Plenty, BUDGET, POOR, TOO_HEAVY};
 pub(in crate::ui) use ultra::able as traces_rays;
 
 /// What a scene is built of, put together off the main thread.
@@ -153,10 +153,6 @@ const FINE_REST_MS: u128 = 12;
 /// A card that was idle has to wake up first, which it does by and by.
 const TRIES: u32 = 5;
 const WAKES_MS: u128 = 220;
-
-/// A card that takes longer than this for the reef as High has it gets the
-/// lighter one.
-const TOO_HEAVY: f32 = 3.0 * BUDGET;
 
 /// Whether the card has shown that it has time to spare, in any scene since
 /// Hylki was started. One that is busy with something else when the next is
@@ -275,7 +271,7 @@ impl World {
             // Without a card one picture is all there is time for.
             tries: if gl.software { TRIES - 1 } else { 0 },
             tried: None,
-            cost: Cost { ms: f32::MAX, pixels: 1.0 },
+            cost: Cost { ms: f32::MAX, pixels: 1.0, slow: false },
             poor: gl.software,
             told: None,
             // Not from nothing, or the first clouds are all noise's zero.
@@ -316,7 +312,7 @@ impl World {
         // SAFETY: as above.
         unsafe { gl.raw.finish() };
         let ms = from.elapsed().as_secs_f32() * 1000.0 * self.set.heavier();
-        self.cost = Cost { ms: self.cost.ms.min(ms), pixels: frame.size.0 as f32 * frame.size.1 as f32 };
+        self.cost = Cost { ms: self.cost.ms.min(ms), pixels: frame.size.0 as f32 * frame.size.1 as f32, ..self.cost };
         let awake = gl.software || self.tried.get_or_insert(from).elapsed().as_millis() >= WAKES_MS;
         if self.tries + 1 < TRIES || awake {
             self.tries += 1;
@@ -324,7 +320,9 @@ impl World {
         // The first ones also stand for what the driver puts off.
         let settled = self.cost.ms < BUDGET || self.tries == TRIES;
         self.taken = None;
-        if settled && self.cost.ms > TOO_HEAVY && self.set.has_a_lighter() && moment.wants.resolution == HoloResolution::Auto {
+        // Once slow, it is still slow for what is lighter.
+        self.cost.slow |= settled && self.cost.ms > TOO_HEAVY;
+        if settled && self.cost.slow && self.set.has_a_lighter() && moment.wants.quality == HoloQuality::Auto {
             tracing::info!(target: "hylki::holo", "a picture takes {:.1} ms, the lighter reef takes its place", self.cost.ms);
             self.lighter = Some(std::thread::spawn(|| {
                 step_back();

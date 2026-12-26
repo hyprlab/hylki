@@ -28,9 +28,8 @@
   **Settings → Holo Mode** or from the handle on the top edge of the mode itself:
   the new scene spreads out from there behind a wave of light. **Show the
   background** in Settings turns the scene off, and **Use Holo Mode** the whole
-  mode, with its button and shortcut. **Resolution** fits the
-  scene to the graphics card by itself, at 1080p at most, or is what you choose,
-  and **Quality** is **Medium**, **High** or **Ultra**.
+  mode, with its button and shortcut. **Resolution** and **Quality** fit the
+  scene to the graphics card by themselves, at 1080p at most, or as you choose.
   A computer that is too slow for a scene shows a picture of it.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
   cards, and for **Coral Reef** so far: corals with every polyp, fish with
