@@ -682,7 +682,7 @@ impl Reef {
 
     fn draw_animals(&self, frame: &Frame, u: &Uniforms, runs: &[(i32, i32); SHAPES], which: impl Fn(usize) -> bool) {
         let now = (self.taken % 2) as usize;
-        u.table("uPlaces", 0, self.places[now]).table("uPlacesWas", 1, self.places[1 - now]).table("uBlock", 2, self.block).f("uGlow", 1.35);
+        u.table("uPlaces", 0, self.places[now]).table("uPlacesWas", 1, self.places[1 - now]).table("uBlock", 2, self.block).f("uGlow", 0.52);
         for (shape, (mesh, (first, count))) in self.animals.iter().zip(runs).enumerate() {
             if *count > 0 && which(shape) {
                 let (was, many) = self.runs.map_or((*first, *count), |runs| runs[shape]);

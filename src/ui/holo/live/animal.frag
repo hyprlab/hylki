@@ -496,17 +496,17 @@ void main() {
         // A jellyfish: from milk white with a breath of pink in it to a deep
         // rose with white frills, and all that lies between.
         float down = vTint.z, a = vTint.y, rim = pow(max(1.0 - abs(dot(n, dir)), 0.0), 1.7);
-        vec3 white = vec3(1.00, 0.95, 0.96), pale = vec3(1.00, 0.62, 0.76), rose = vec3(1.00, 0.17, 0.42), wine = vec3(0.72, 0.03, 0.22);
+        vec3 white = vec3(1.00, 0.80, 0.87), pale = vec3(1.00, 0.46, 0.66), rose = vec3(0.98, 0.11, 0.38), wine = vec3(0.66, 0.02, 0.24);
         vec3 body = vOwn < 0.5 ? mix(white, pale, 1.6 * vOwn) : mix(pale, rose, 2.0 * vOwn - 1.0);
-        vec3 deep = mix(rose, wine, smoothstep(0.15, 0.95, vOwn)), lace = mix(pale, white, smoothstep(0.1, 0.6, vOwn));
+        vec3 deep = mix(rose, wine, smoothstep(0.15, 0.95, vOwn)), lace = mix(mix(white, pale, 0.45), mix(pale, rose, 0.45), smoothstep(0.35, 0.75, vOwn));
         float grain = block(vec3(a * 2.0, down * 0.8, vOwn)).g;
         if (part == BELL) {
             // Bands that widen toward the rim, freckles, and a dark hem.
             float band = abs(fract(a * 16.0) - 0.5) * 2.0;
             float bands = smoothstep(0.95 - 0.55 * down, 1.0, band) * smoothstep(0.22, 0.60, down);
             float hem = smoothstep(0.90, 0.97, down);
-            base = mix(mix(body, vec3(1.0), 0.14 * rim), deep, clamp(0.12 + 0.75 * bands + 0.40 * hem, 0.0, 1.0));
-            cover = 0.20 + 0.66 * rim + 0.34 * bands + 0.24 * hem + 0.16 * smoothstep(0.52, 0.66, grain);
+            base = mix(body, deep, clamp(0.14 + 0.78 * bands + 0.50 * hem, 0.0, 1.0));
+            cover = 0.13 + 0.50 * rim + 0.34 * bands + 0.26 * hem + 0.12 * smoothstep(0.52, 0.66, grain);
             // Light catches on the wet dome.
             gloss = 0.9 * pow(max(dot(reflect(dir, n), LIGHT), 0.0), 18.0);
         } else if (part == LINING) {
@@ -514,16 +514,20 @@ void main() {
             float fine = pow(abs(cos(a * TAU * 16.0 + 0.7 * sin(down * 9.0))), 14.0) * smoothstep(0.30, 0.55, down);
             vec2 q = vec2(down - 0.26, (fract(a * 4.0) - 0.5) * 1.57 * down);
             float shoe = smoothstep(0.045, 0.020, abs(length(q) - 0.095)) * smoothstep(0.075, 0.035, q.x);
-            base = mix(mix(body, vec3(1.0), 0.35), deep * 1.3, shoe * 0.7);
-            cover = 0.12 + 0.26 * rim + 0.24 * fine + 0.55 * shoe;
+            base = mix(mix(body, vec3(1.0, 0.85, 0.90), 0.25), deep * 1.2, 0.8 * shoe);
+            cover = 0.07 + 0.20 * rim + 0.20 * fine + 0.55 * shoe;
         } else if (part == FRILL) {
             float side = abs(vTint.w > 0.0 ? vTint.w - 4.0 : vTint.w + 4.0);
             base = mix(lace, deep, 0.42 * smoothstep(0.75, 0.0, side));
-            cover = (0.34 + 0.36 * smoothstep(0.45, 1.0, side) + 0.22 * rim + 0.25 * (grain - 0.4)) * smoothstep(0.0, 0.05, down) * (1.0 - 0.75 * down);
+            cover = (0.22 + 0.36 * smoothstep(0.45, 1.0, side) + 0.18 * rim + 0.25 * (grain - 0.4)) * smoothstep(0.0, 0.05, down) * (1.0 - 0.75 * down);
         } else {
             base = mix(lace, deep, 0.35 * (1.0 - down));
-            cover = 0.62 * (1.0 - 0.80 * down);
+            cover = 0.52 * (1.0 - 0.80 * down);
         }
+#ifndef MADE
+        // The water is brighter here, and they would be lost in it.
+        cover *= 1.35;
+#endif
         cover = clamp(cover, 0.0, 0.95);
         // It holds the light it is in, most of all what comes from behind it.
         vec3 light = base * (vec3(0.70, 0.86, 0.96) + 0.60 * waves + 0.45 * pow(max(dot(dir, LIGHT), 0.0), 2.0) + 0.25 * max(n.z, 0.0));
@@ -533,6 +537,10 @@ void main() {
 #ifndef MADE
         oColor = vec4(shown(watery(light, off)) * cover, cover);
 #elif defined(CLEAR)
+        // The water takes the red first, and with that all their color: some
+        // of it is given back.
+        vec3 lost = left_after(far);
+        light *= pow(max(lost.g, lost.b) / max(lost, 0.02), vec3(0.90));
         oColor = vec4(through_water(light * uGlow, dir, far, vAt.z) * cover, cover);
 #endif
         return;

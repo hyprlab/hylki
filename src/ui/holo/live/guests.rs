@@ -175,9 +175,8 @@ impl Guest {
                     let there = [place[0] + ahead[0] * down * s, place[1] + ahead[1] * down * s];
                     place[2] = higher(place[2], ground.steep_lid(there) + down * c + 0.08);
                 }
-                // Of them every other one is white, and those between are
-                // pink.
-                put(place, turn, size, own, steep, 0.36 * mark + 0.62 * (k % 2) as f32);
+                // Of them every other one is rose, and those between are pale.
+                put(place, turn, size, own, steep, if k % 2 == 0 { 0.62 + 0.36 * mark } else { 0.34 * mark });
                 continue;
             }
             // Over the reef where that is in their way, not through it.
