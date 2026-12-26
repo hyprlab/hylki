@@ -14,6 +14,9 @@ use crate::i18n::{i18n, i18n_f, ni18n_f};
 /// and the count says enough.
 const SHOWN: usize = 50;
 
+/// How wide the dialog's content is where the window has the room.
+const WIDE: i32 = 460;
+
 impl CalendarPage {
     pub(super) fn import_dialog(&self, sender: &ComponentSender<Self>) {
         let Some(importer) = self.importer(sender) else {
@@ -142,6 +145,18 @@ impl Importer {
         let bx = gtk::Box::new(gtk::Orientation::Vertical, 12);
         bx.append(&pick);
         bx.append(&preview(&entries));
+        // The dialog is no wider than its buttons ask, which squeezed the
+        // events (#862). Asked on its first frame: a window opened for the
+        // file has no width before, and a phone's has no more to give.
+        bx.add_tick_callback(|bx, _| {
+            let Some(width) = bx.root().map(|w| w.width()).filter(|w| *w > 0) else {
+                return gtk::glib::ControlFlow::Continue;
+            };
+            if width > WIDE + 100 {
+                bx.set_width_request(WIDE);
+            }
+            gtk::glib::ControlFlow::Break
+        });
         d.set_extra_child(Some(&bx));
         d.connect_response(Some("import"), move |_, _| {
             let Some(cal) = targets.get(pick.selected() as usize).cloned() else {
@@ -172,6 +187,8 @@ impl Importer {
 /// The file's events: one in full, several as a list of what and when.
 fn preview(entries: &[Entry]) -> gtk::ScrolledWindow {
     let list = gtk::Box::new(gtk::Orientation::Vertical, 14);
+    // Clear of the scrollbar, which lies over the text.
+    list.set_margin_end(12);
     for e in entries.iter().take(SHOWN) {
         list.append(&event(e, entries.len() == 1));
     }

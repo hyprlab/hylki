@@ -18,6 +18,9 @@
   field, where it starts, the key did nothing.
 - **Fixed: Escape closes the Settings window.** It only closed the search
   there.
+- **Fixed: the import window was too narrow for an event** (#862, reported by
+  rsx-xp). Dates and links were broken over several lines and the scrollbar lay
+  over the text. It is wider where the window has the room.
 
 ## 2.3.0 — 2026-12-24
 
