@@ -14,6 +14,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "gpgsm did not sign the message."
+msgstr ""
+
+msgid "Nothing here proves this came from {from}, or that it did not."
+msgstr ""
+
+msgid "These checks are not known to come from your mail provider"
+msgstr ""
+
+msgid "The sender’s name says “{claimed}” but the address is {from}"
+msgstr ""
+
+msgid "{used} of {limit} used"
+msgstr ""
+
+msgid "{free} free ({pct}%)"
+msgstr ""
+
+msgid "A folder needs a name."
+msgstr ""
+
 msgid "A folder name cannot contain “{c}” on this account."
 msgstr ""
 
@@ -243,82 +321,4 @@ msgid "Enter the LanguageTool server’s address in Settings → Composing."
 msgstr ""
 
 msgid "Enter the server’s address first."
-msgstr ""
-
-msgid "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again."
-msgstr ""
-
-msgid "Microsoft 365 has no mailbox at {address}."
-msgstr ""
-
-msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
-msgstr ""
-
-msgid "Microsoft 365 could not be reached. Try again later."
-msgstr ""
-
-msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
-msgstr ""
-
-msgid "The service’s answer could not be read."
-msgstr ""
-
-msgid "The service could not be reached: {e}"
-msgstr ""
-
-msgid "The service did not accept the key."
-msgstr ""
-
-msgid "This month’s allowance is used up."
-msgstr ""
-
-msgid "The service refused the request (error {code})."
-msgstr ""
-
-msgid "Enter the LibreTranslate server’s address in Settings → Translation."
-msgstr ""
-
-msgid "Choose a translation service in Settings → Translation first."
-msgstr ""
-
-msgid "No key for {service}: add one in Settings → Translation."
-msgstr ""
-
-msgid "There is no text to translate."
-msgstr ""
-
-msgid "This message is too long to send for translation."
-msgstr ""
-
-msgid "This text is too long to send for translation."
-msgstr ""
-
-msgid "Mail"
-msgstr ""
-
-msgid "Use this account"
-msgstr ""
-
-msgid "Shared mailbox, opened with a GNOME Online Account"
-msgstr ""
-
-msgid "Paused: Mail is switched off for this account in GNOME Settings"
-msgstr ""
-
-msgid "Forward to"
-msgstr ""
-
-msgid "forwards to {to}"
-msgstr ""
-
-msgid "marked as read"
-msgstr ""
-
-msgid "deleted for good"
-msgstr ""
-
-msgid "Add Action"
-msgstr ""
-
-msgid "Remove action"
 msgstr ""

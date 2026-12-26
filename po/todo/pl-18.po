@@ -14,6 +14,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "Always notify about codes"
+msgstr ""
+
+msgid "Even with desktop notifications off."
+msgstr ""
+
+msgid "After copying from a notification"
+msgstr ""
+
+msgid "Leave as is"
+msgstr ""
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+msgid "Automatic uses single lines in wide windows."
+msgstr ""
+
+msgid "Resize the list with the window"
+msgstr ""
+
+msgid "Off, it keeps its width and the reader resizes."
+msgstr ""
+
+msgid "Off also stops downloading previews."
+msgstr ""
+
+msgid "Group by date"
+msgstr ""
+
+msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr ""
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr ""
+
+msgid "Gives the subject its full width."
+msgstr ""
+
+msgid "Tint tagged messages"
+msgstr ""
+
+msgid "In the color of its first tag."
+msgstr ""
+
+msgid "Search and Selection"
+msgstr ""
+
+msgid "Search field position"
+msgstr ""
+
+msgid "Search starts in"
+msgstr ""
+
+msgid "Selection bar position"
+msgstr ""
+
+msgid "Swipe Actions"
+msgstr ""
+
+msgid "Left deletes, right archives. Drag with the mouse or swipe with two fingers."
+msgstr ""
+
+msgid "Raise it if swipes stop short. Mouse drags are unaffected."
+msgstr ""
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
 msgid "Columns"
 msgstr ""
 
@@ -229,95 +316,3 @@ msgstr ""
 
 msgid "No suggestions"
 msgstr ""
-
-msgid "Remove Link"
-msgstr ""
-
-msgid "Spelling Language"
-msgstr ""
-
-msgid "Heading 1"
-msgstr ""
-
-msgid "Heading 2"
-msgstr ""
-
-msgid "Heading 3"
-msgstr ""
-
-msgid "Preformatted"
-msgstr ""
-
-msgid "Decrease indent"
-msgstr ""
-
-msgid "Increase indent"
-msgstr ""
-
-msgid "Insert emoji"
-msgstr ""
-
-msgid "Insert picture"
-msgstr ""
-
-msgid "Paragraph style"
-msgstr ""
-
-msgid "Font"
-msgstr ""
-
-msgid "Font size"
-msgstr ""
-
-msgid "Text color"
-msgstr ""
-
-msgid "Highlight"
-msgstr ""
-
-msgid "No highlight"
-msgstr ""
-
-msgid "Fewer formatting tools"
-msgstr ""
-
-msgid "More formatting tools"
-msgstr ""
-
-msgid "Pictures"
-msgstr ""
-
-msgid "Insert Picture"
-msgstr ""
-
-msgid "Could not read the task lists: {e}"
-msgstr ""
-
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
-msgid "All Tasks"
-msgstr ""
-
-msgid "Next due {date}"
-msgstr ""
-
-msgid "Task completed"
-msgstr ""
-
-msgid "Task moved"
-msgstr ""
-
-msgid "Task deleted"
-msgstr ""
-
-msgid "Task Lists"
-msgstr ""
-
-msgid "Show Only This List"
-msgstr ""
-
-msgid "Task Lists: {n} hidden"
-msgid_plural "Task Lists: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""

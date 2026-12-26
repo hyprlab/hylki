@@ -14,6 +14,96 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
+msgstr ""
+
+msgid "Set Shortcut"
+msgstr ""
+
+msgid "Remove Key"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
+msgstr ""
+
+msgid "Restore the Default Shortcuts?"
+msgstr ""
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Save the CalDAV Account?"
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
+msgid "Drafts an agent prepared. You accept each edit."
+msgstr ""
+
+msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
+msgid "Every folder but Trash and Junk."
+msgstr ""
+
+msgid "Trash and Junk are hidden until you allow them."
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Fold the sidebar"
+msgstr ""
+
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
+
 msgid "Also play while the window is in front"
 msgstr ""
 
@@ -230,96 +320,4 @@ msgid "Delete Old Messages…"
 msgstr ""
 
 msgid "Downloads"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Videos"
-msgstr ""
-
-msgid "Projects"
-msgstr ""
-
-msgid "Envelope"
-msgstr ""
-
-msgid "Paper plane"
-msgstr ""
-
-msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
-msgstr ""
-
-msgid "Bookmark"
-msgstr ""
-
-msgid "Conversation"
-msgstr ""
-
-#. People and places.
-msgid "Person"
-msgstr ""
-
-msgid "People"
-msgstr ""
-
-msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
-msgstr ""
-
-msgid "Food"
-msgstr ""
-
-msgid "Nature"
-msgstr ""
-
-msgid "Activities"
-msgstr ""
-
-msgid "Games"
-msgstr ""
-
-msgid "Bell"
-msgstr ""
-
-#. Work and things.
-msgid "Document"
-msgstr ""
-
-msgid "Spreadsheet"
-msgstr ""
-
-msgid "Presentation"
-msgstr ""
-
-msgid "Pencil"
-msgstr ""
-
-msgid "Book"
-msgstr ""
-
-msgid "Certificate"
-msgstr ""
-
-msgid "Package"
-msgstr ""
-
-msgid "Printer"
 msgstr ""

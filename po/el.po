@@ -605,6 +605,99 @@ msgstr "Χώρα"
 msgid "Hylki Address Book"
 msgstr "Βιβλίο διευθύνσεων Hylki"
 
+msgid "Enter the password to sign in."
+msgstr "Εισαγάγετε τον κωδικό πρόσβασης για σύνδεση."
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "Ο διακομιστής δεν αποδέχθηκε το όνομα χρήστη ή τον κωδικό πρόσβασης."
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "Δεν ήταν δυνατή η επαλήθευση του πιστοποιητικού του διακομιστή."
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "Σε αυτόν τον υπολογιστή"
 
@@ -619,15 +712,6 @@ msgstr "Το «{text}» δεν είναι διεύθυνση διακομιστ�
 
 msgid "The address must start with https:// or http://."
 msgstr "Η διεύθυνση πρέπει να αρχίζει με https:// ή http://."
-
-msgid "Enter the password to sign in."
-msgstr "Εισαγάγετε τον κωδικό πρόσβασης για σύνδεση."
-
-msgid "The server did not accept the user name or password."
-msgstr "Ο διακομιστής δεν αποδέχθηκε το όνομα χρήστη ή τον κωδικό πρόσβασης."
-
-msgid "The server’s certificate could not be verified."
-msgstr "Δεν ήταν δυνατή η επαλήθευση του πιστοποιητικού του διακομιστή."
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr ""
@@ -6192,6 +6276,9 @@ msgstr "Βιβλίο διευθύνσεων"
 msgid "Server"
 msgstr "Διακομιστής"
 
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
 msgid "Its calendars show in Calendar."
 msgstr "Τα ημερολόγιά του εμφανίζονται στην εφαρμογή Ημερολόγιο."
 
@@ -6269,6 +6356,11 @@ msgstr "Άνοιγμα Διαδικτυακών λογαριασμών"
 msgid "Add Address Book"
 msgstr "Προσθήκη καταλόγου διευθύνσεων"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "Προστέθηκε στους Διαδικτυακούς λογαριασμούς GNOME"
 
@@ -6310,6 +6402,9 @@ msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Διατηρείται από το Evolution Data Server και ρυθμίζεται στο Evolution ή στις "
 "Επαφές GNOME"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6375,15 +6470,6 @@ msgstr "Νέα αναζήτηση καταλόγων διευθύνσεων"
 msgid "Add Address Book…"
 msgstr "Προσθήκη καταλόγου διευθύνσεων…"
 
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"Οι κατάλογοι διευθύνσεων απαιτούν το Evolution Data Server, που δεν είναι "
-"εγκατεστημένο. Εγκαταστήστε το πακέτο evolution-data-server (λειτουργεί και "
-"χωρίς GNOME) και ανοίξτε ξανά αυτήν τη σελίδα."
-
 msgid "New Contacts"
 msgstr "Νέες επαφές"
 
@@ -6446,14 +6532,17 @@ msgstr "Δεν υπάρχουν επαφές"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "Προσθέστε επαφές στην προβολή Επαφές για να εμφανιστούν εδώ."
 
-msgid "Rename Address Book"
-msgstr "Μετονομασία καταλόγου διευθύνσεων"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
 "Το όνομα χρησιμοποιείται μόνο εδώ. Οι Επαφές GNOME και το Evolution "
 "διατηρούν το όνομα του δικού τους καταλόγου."
+
+msgid "Rename Address Book"
+msgstr "Μετονομασία καταλόγου διευθύνσεων"
 
 msgid "Use Its Own Name"
 msgstr "Χρήση του δικού του ονόματος"
@@ -6796,10 +6885,8 @@ msgstr "Φόρτωση επαφών…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
-"Προσθέστε μια επαφή με το κουμπί + ή εισαγάγετε αρχεία vCard ή CSV. Εδώ "
-"εμφανίζονται επίσης οι κατάλογοι διευθύνσεων των Επαφών GNOME."
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "Αναζήτηση επαφών (Ctrl+F)"

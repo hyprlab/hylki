@@ -14,6 +14,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "{name} could not be saved on the server and is now in the Hylki Address Book. {reason}"
+msgstr ""
+
+msgid "{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid "Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
+msgid "The address must start with https:// or http://."
+msgstr ""
+
+msgid "The directory needs a sign-in. Add one in Settings → Contacts."
+msgstr ""
+
+msgid "No Thunderbird address books were found in this folder"
+msgstr ""
+
+msgid "Personal Address Book"
+msgstr ""
+
+msgid "Collected Addresses"
+msgstr ""
+
+msgid "This is not a Thunderbird address book"
+msgstr ""
+
+msgid "Turn on Console mode in Settings → System."
+msgstr ""
+
+msgid "Insert Template"
+msgstr ""
+
+msgid "The template goes in where the cursor is."
+msgstr ""
+
+msgid "Template saved to {folder} in {account}"
+msgstr ""
+
+msgid "Could not load the template."
+msgstr ""
+
 msgid "Message discarded"
 msgstr ""
 
@@ -274,81 +352,3 @@ msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "The messages could not be counted."
-msgstr ""
-
-msgid "Messages in “{name}” older than this move to Trash. Starred messages stay."
-msgstr ""
-
-msgid "On Gmail they lose their other labels too."
-msgstr ""
-
-msgid "Delete Old Messages"
-msgstr ""
-
-msgid "Delete automatically"
-msgstr ""
-
-msgid "Keeps checking this folder for old messages"
-msgstr ""
-
-msgid "The old messages could not be moved now. They will be at a later check."
-msgstr ""
-
-msgid "The old messages could not be moved."
-msgstr ""
-
-msgid "This message is encrypted. Edit it to read it."
-msgstr ""
-
-msgid "Could not decrypt the message: {e}"
-msgstr ""
-
-msgid "Open or fold a conversation in the list"
-msgstr ""
-
-msgid "Insert an emoji at the cursor"
-msgstr ""
-
-msgid "Open the highlighted attachment"
-msgstr ""
-
-msgid "Go Back"
-msgstr ""
-
-msgid "Go Forward"
-msgstr ""
-
-msgid "Expand or Collapse the Sidebar"
-msgstr ""
-
-msgid "Show Reading Pane on the Right"
-msgstr ""
-
-msgid "Show Reading Pane Below the List"
-msgstr ""
-
-msgid "Hide Reading Pane"
-msgstr ""
-
-msgid "Turn Conversation Grouping Off"
-msgstr ""
-
-msgid "Turn Conversation Grouping On"
-msgstr ""
-
-msgid "Calendars"
-msgstr ""
-
-msgid "Customize…"
-msgstr ""
-
-msgid "Customize Shortcuts"
-msgstr ""
-
-msgid "Show Status Bar"
-msgstr ""
-
-msgid "Back"
-msgstr ""

@@ -292,35 +292,36 @@ msgstr ""
 msgid "PO box"
 msgstr ""
 
-msgid "The address must start with https:// or http://."
+msgid "The system keyring did not answer."
 msgstr ""
 
-msgid "The directory needs a sign-in. Add one in Settings → Contacts."
+msgid "GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
 msgstr ""
 
-msgid "No Thunderbird address books were found in this folder"
+msgid "No address books were found at this address."
 msgstr ""
 
-msgid "Personal Address Book"
+msgid "The server did not take it."
 msgstr ""
 
-msgid "Collected Addresses"
+msgid "This account does not let Hylki use its contacts."
 msgstr ""
 
-msgid "This is not a Thunderbird address book"
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
 msgstr ""
 
-msgid "Turn on Console mode in Settings → System."
+msgid "The server is not available right now."
 msgstr ""
 
-msgid "Insert Template"
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
 msgstr ""
 
-msgid "The template goes in where the cursor is."
+msgid "It is not on the server any more."
 msgstr ""
 
-msgid "Template saved to {folder} in {account}"
+msgid "The server sent Hylki on to {address}, which is not secure."
 msgstr ""
 
-msgid "Could not load the template."
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
 msgstr ""

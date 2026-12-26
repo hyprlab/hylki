@@ -16,6 +16,84 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Use this account"
+msgstr ""
+
+msgid "Shared mailbox, opened with a GNOME Online Account"
+msgstr ""
+
+msgid "Paused: Mail is switched off for this account in GNOME Settings"
+msgstr ""
+
+msgid "Forward to"
+msgstr ""
+
+msgid "forwards to {to}"
+msgstr ""
+
+msgid "marked as read"
+msgstr ""
+
+msgid "deleted for good"
+msgstr ""
+
+msgid "Add Action"
+msgstr ""
+
+msgid "Remove action"
+msgstr ""
+
+msgid "Addresses, separated by commas"
+msgstr ""
+
+msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Kept on the server; change it in your provider’s webmail."
+msgstr ""
+
+msgid "Edit Alias"
+msgstr ""
+
+msgid "Add Alias"
+msgstr ""
+
+msgid "Default From address"
+msgstr ""
+
+msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
+msgstr ""
+
+msgid "Only when this server files sent mail in this account."
+msgstr ""
+
+msgid "Names that share an address send through this account’s server."
+msgstr ""
+
+msgid "Separate alternatives with commas."
+msgstr ""
+
+msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
+msgstr ""
+
+msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
+msgstr ""
+
+msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
+msgstr ""
+
+msgid "From address"
+msgstr ""
+
+msgid "To or Cc"
+msgstr ""
+
+msgid "Reply-To address"
+msgstr ""
+
+msgid "Message body"
+msgstr ""
+
 msgid "Sender is in Contacts"
 msgstr ""
 
@@ -238,95 +316,4 @@ msgid "With no text, any label matches."
 msgstr ""
 
 msgid "The preview each message has in the list"
-msgstr ""
-
-msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
-msgstr ""
-
-msgid "Download"
-msgstr ""
-
-msgid "Sort A to Z"
-msgstr ""
-
-msgid "Sort Z to A"
-msgstr ""
-
-msgid "Open “{name}”?"
-msgstr ""
-
-msgid "This attachment is a program or a script. Opening it can run it with your permissions. Open it only if you expected it and trust where it came from."
-msgstr ""
-
-msgid "Open Anyway"
-msgstr ""
-
-#. No Flatseal toggle can help here: portal access is not a
-#. permission, and the failure is inside the portal's own launcher.
-#. Offer the steps that actually work.
-msgid ""
-"The desktop portal reported: {error}\n"
-"\n"
-"• Download the file, then open it from Files\n"
-"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
-msgstr ""
-
-msgid "Unknown"
-msgstr ""
-
-#. Deliberately counts messages, not attachments: until a message has
-#. been described there is no telling how many files it holds.
-msgid "Indexing {n} message…"
-msgid_plural "Indexing {n} messages…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} version"
-msgid_plural "{n} versions"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Version {n}"
-msgstr ""
-
-msgid "No preview available"
-msgstr ""
-
-msgid "Type"
-msgstr ""
-
-msgid "Group file versions"
-msgstr ""
-
-msgid "File"
-msgstr ""
-
-msgid "Sort and filter attachments"
-msgstr ""
-
-msgid "Size"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
-msgstr ""
-
-msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
-msgstr ""
-
-msgid "Checking the copy"
-msgstr ""
-
-msgid "Encrypting Stored Mail"
-msgstr ""
-
-msgid "Decrypting Stored Mail"
-msgstr ""
-
-msgid "Store Unencrypted…"
-msgstr ""
-
-msgid "Reset Cache…"
-msgstr ""
-
-msgid "Keyring Unavailable"
 msgstr ""

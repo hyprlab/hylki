@@ -14,6 +14,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Go to Inbox"
+msgstr ""
+
+msgid "Go to Starred"
+msgstr ""
+
+msgid "Go to Sent"
+msgstr ""
+
+msgid "Go to Drafts"
+msgstr ""
+
+msgid "Go to Archive"
+msgstr ""
+
+msgid "Go to Contacts"
+msgstr ""
+
+msgid "Select every row, or none"
+msgstr ""
+
+msgid "Select the read or the unread conversations"
+msgstr ""
+
+msgid "Select the starred or the unstarred conversations"
+msgstr ""
+
+msgid "Action"
+msgstr ""
+
+msgid "Reply to All"
+msgstr ""
+
+msgid "Delete Permanently"
+msgstr ""
+
+msgid "Star or Remove Star"
+msgstr ""
+
+msgid "Mark as Read or Unread"
+msgstr ""
+
+msgid "Move to Folder"
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Go Forward"
+msgstr ""
+
+msgid "Check for New Mail"
+msgstr ""
+
+msgid "Expand or Collapse the Sidebar"
+msgstr ""
+
+msgid "Show Reading Pane on the Right"
+msgstr ""
+
+msgid "Show Reading Pane Below the List"
+msgstr ""
+
+msgid "Hide Reading Pane"
+msgstr ""
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+msgid "Turn Conversation Grouping On"
+msgstr ""
+
+msgid "New Smart Folder…"
+msgstr ""
+
+msgid "About Hylki"
+msgstr ""
+
 msgid "Turn Focus Mode On"
 msgstr ""
 
@@ -297,82 +375,4 @@ msgid "Skip This Version"
 msgstr ""
 
 msgid "Copy Command"
-msgstr ""
-
-msgid "Updating to {version}"
-msgstr ""
-
-msgid "Updating Hylki"
-msgstr ""
-
-msgid "Hide"
-msgstr ""
-
-msgid "Updated to {version}"
-msgstr ""
-
-msgid "Restart to use it."
-msgstr ""
-
-msgid "Restart to Update"
-msgstr ""
-
-msgid "A newer version of Hylki is installed. Restart to use it."
-msgstr ""
-
-msgid "Close the messages you are writing first."
-msgstr ""
-
-msgid "Hylki Is Up to Date"
-msgstr ""
-
-msgid "Version {version} is the newest."
-msgstr ""
-
-msgid "Could not restart automatically. Quit and open Hylki again to use the new version."
-msgstr ""
-
-msgid "Update Available…"
-msgstr ""
-
-msgid "Updating…"
-msgstr ""
-
-msgid "Restart to Update…"
-msgstr ""
-
-msgid "Check for Updates…"
-msgstr ""
-
-msgid "Could Not Check for Updates"
-msgstr ""
-
-msgid "Software, or flatpak update in a terminal, can install it instead."
-msgstr ""
-
-msgid "Could Not Update"
-msgstr ""
-
-msgid "The connection to {account} stopped after an internal error and was restarted. Mail that was being sent is in the Outbox."
-msgstr ""
-
-msgid "The connection to {account} stopped after an internal error and was restarted."
-msgstr ""
-
-msgid "The connection to {account} keeps stopping after an internal error. Mail that was being sent is in the Outbox. Restart Hylki to connect again."
-msgstr ""
-
-msgid "The connection to {account} keeps stopping after an internal error. Restart Hylki to connect again."
-msgstr ""
-
-msgid "Cached mail is not shown: it could not be matched to the accounts"
-msgstr ""
-
-msgid "Replied"
-msgstr ""
-
-msgid "Correspondents"
-msgstr ""
-
-msgid "Attachment"
 msgstr ""

@@ -14,6 +14,87 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Low"
+msgstr ""
+
+msgid "Translate what you wrote"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "No Signature"
+msgstr ""
+
+msgid "Insert Before the Text"
+msgstr ""
+
+msgid "Insert After the Text"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
+msgid "Show Original"
+msgstr ""
+
+msgid "Show Translation"
+msgstr ""
+
+msgid "{language} (the quoted message)"
+msgstr ""
+
+msgid "Other Languages"
+msgstr ""
+
+msgid "Translate into"
+msgstr ""
+
+msgid "Not Translated"
+msgstr ""
+
+msgid "This message is set to be encrypted, so its text is not sent for translation."
+msgstr ""
+
 msgid "Nothing to Translate Yet"
 msgstr ""
 
@@ -110,6 +191,9 @@ msgstr ""
 msgid "Server"
 msgstr ""
 
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
 msgid "Its calendars show in Calendar."
 msgstr ""
 
@@ -173,6 +257,9 @@ msgstr ""
 msgid "Add Address Book"
 msgstr ""
 
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr ""
 
@@ -206,6 +293,9 @@ msgstr ""
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 
+msgid "Nothing on the server changes."
+msgstr ""
+
 msgid "Evolution and other apps stop seeing it too. Nothing on the server changes."
 msgstr ""
 
@@ -231,91 +321,4 @@ msgid "CalDAV and CardDAV Server"
 msgstr ""
 
 msgid "The server’s address is usually enough. Two-step verification needs an app password."
-msgstr ""
-
-msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
-msgstr ""
-
-msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
-msgstr ""
-
-msgid "LDAP Directory"
-msgstr ""
-
-msgid "Off removes it from the sidebar."
-msgstr ""
-
-msgid "Look again for address books"
-msgstr ""
-
-msgid "Add Address Book…"
-msgstr ""
-
-msgid "Address books need Evolution Data Server, which is not installed. Install the evolution-data-server package (it runs without GNOME) and reopen this page."
-msgstr ""
-
-msgid "New Contacts"
-msgstr ""
-
-msgid "Save new contacts in"
-msgstr ""
-
-msgid "Unless another is picked when the contact is made."
-msgstr ""
-
-msgid "In Mail"
-msgstr ""
-
-msgid "Show names from Contacts"
-msgstr ""
-
-msgid "Saved addresses show the contact’s name, not the mail’s."
-msgstr ""
-
-msgid "Show the Reply-To sender"
-msgstr ""
-
-msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "Keep the search field open"
-msgstr ""
-
-msgid "Address Book"
-msgstr ""
-
-msgid "Looking for address books on {name}…"
-msgstr ""
-
-msgid "Edit Group"
-msgstr ""
-
-msgid "Delete Group…"
-msgstr ""
-
-msgid "New Group"
-msgstr ""
-
-msgid "Rename…"
-msgstr ""
-
-msgid "Show or hide"
-msgstr ""
-
-msgid "Add contacts in the Contacts view to see them here."
-msgstr ""
-
-msgid "Rename Address Book"
-msgstr ""
-
-msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
-msgstr ""
-
-msgid "Use Its Own Name"
-msgstr ""
-
-msgid "Move Contact?"
-msgstr ""
-
-msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
 msgstr ""

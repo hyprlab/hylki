@@ -14,6 +14,94 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Bottom of the sidebar"
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Single line"
+msgstr ""
+
+msgid "Top of the list"
+msgstr ""
+
+msgid "Bottom of the list"
+msgstr ""
+
+msgid "Under the text"
+msgstr ""
+
+msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "F11 switches fullscreen on and off."
+msgstr ""
+
+msgid "A year"
+msgstr ""
+
+msgid "90 days"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "Bottom of the window"
+msgstr ""
+
+msgid "Top of the window"
+msgstr ""
+
+#. Above every group, as it is about them all.
+msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
+msgstr ""
+
+msgid "Restore Default"
+msgstr ""
+
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
+msgstr ""
+
+msgid "Set Shortcut"
+msgstr ""
+
+msgid "Remove Key"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
+msgstr ""
+
+msgid "Restore the Default Shortcuts?"
+msgstr ""
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Translation"
+msgstr ""
+
+msgid "MCP"
+msgstr ""
+
+msgid "Your changes are lost if you discard them."
+msgstr ""
+
 msgid "Save the Smart Folder?"
 msgstr ""
 
@@ -225,91 +313,4 @@ msgid "Also play while the window is in front"
 msgstr ""
 
 msgid "Verification Codes"
-msgstr ""
-
-msgid "Recognize verification codes"
-msgstr ""
-
-msgid "Mail is read on this computer. Nothing is sent anywhere."
-msgstr ""
-
-msgid "Always notify about codes"
-msgstr ""
-
-msgid "Even with desktop notifications off."
-msgstr ""
-
-msgid "After copying from a notification"
-msgstr ""
-
-msgid "Leave as is"
-msgstr ""
-
-msgid "Ignore senders (addresses or domains)"
-msgstr ""
-
-msgid "Automatic uses single lines in wide windows."
-msgstr ""
-
-msgid "Resize the list with the window"
-msgstr ""
-
-msgid "Off, it keeps its width and the reader resizes."
-msgstr ""
-
-msgid "Off also stops downloading previews."
-msgstr ""
-
-msgid "Group by date"
-msgstr ""
-
-msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Avatars and Tags"
-msgstr ""
-
-msgid "Show sender avatars"
-msgstr ""
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr ""
-
-msgid "Gives the subject its full width."
-msgstr ""
-
-msgid "Tint tagged messages"
-msgstr ""
-
-msgid "In the color of its first tag."
-msgstr ""
-
-msgid "Search and Selection"
-msgstr ""
-
-msgid "Search field position"
-msgstr ""
-
-msgid "Search starts in"
-msgstr ""
-
-msgid "Selection bar position"
-msgstr ""
-
-msgid "Swipe Actions"
-msgstr ""
-
-msgid "Left deletes, right archives. Drag with the mouse or swipe with two fingers."
-msgstr ""
-
-msgid "Raise it if swipes stop short. Mouse drags are unaffected."
-msgstr ""
-
-msgid "Show actions in the message list"
-msgstr ""
-
-msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
 msgstr ""

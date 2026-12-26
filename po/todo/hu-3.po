@@ -16,6 +16,86 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "trash"
+msgstr ""
+
+msgid "destination"
+msgstr ""
+
+msgid "A folder cannot be moved into itself."
+msgstr ""
+
+msgid "Could not read {names}, so it was not attached."
+msgid_plural "Could not read {n} files, so they were not attached: {names}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{names} ({size}). Attach to a new message, a reply or a draft?"
+msgstr ""
+
+msgid "The account has to connect before its folders can change."
+msgstr ""
+
+msgid "This invitation names no organizer to answer."
+msgstr ""
+
+msgid "Search Messages"
+msgstr ""
+
+msgid "Recently Read (Ctrl+H)"
+msgstr ""
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr ""
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Waiting for the Keyring"
+msgstr ""
+
+msgid "Could Not Read the Password"
+msgstr ""
+
+msgid "The keyring gave an error for {accounts}: {error}"
+msgstr ""
+
+msgid "The keyring has not answered for {accounts}. Mail connects once it does."
+msgstr ""
+
+msgid "Unlock the keyring, for example the Login keyring in Passwords and Keys."
+msgstr ""
+
+msgid "Unlock the keyring, for example the Login keyring in Passwords and Keys, then choose Retry."
+msgstr ""
+
+msgid "Date (Newest First)"
+msgstr ""
+
+msgid "Date (Oldest First)"
+msgstr ""
+
+msgid "Unread First"
+msgstr ""
+
+msgid "Starred First"
+msgstr ""
+
+msgid "Clear Dates"
+msgstr ""
+
+msgid "Any Date"
+msgstr ""
+
+msgid "{from} to {to}"
+msgstr ""
+
 msgid "Since {date}"
 msgstr ""
 
@@ -255,82 +335,4 @@ msgid "Go to Starred"
 msgstr ""
 
 msgid "Go to Sent"
-msgstr ""
-
-msgid "Go to Drafts"
-msgstr ""
-
-msgid "Go to Archive"
-msgstr ""
-
-msgid "Go to Contacts"
-msgstr ""
-
-msgid "Select every row, or none"
-msgstr ""
-
-msgid "Select the read or the unread conversations"
-msgstr ""
-
-msgid "Select the starred or the unstarred conversations"
-msgstr ""
-
-msgid "Action"
-msgstr ""
-
-msgid "Reply to All"
-msgstr ""
-
-msgid "Delete Permanently"
-msgstr ""
-
-msgid "Star or Remove Star"
-msgstr ""
-
-msgid "Mark as Read or Unread"
-msgstr ""
-
-msgid "Move to Folder"
-msgstr ""
-
-msgid "Go Back"
-msgstr ""
-
-msgid "Go Forward"
-msgstr ""
-
-msgid "Check for New Mail"
-msgstr ""
-
-msgid "Expand or Collapse the Sidebar"
-msgstr ""
-
-msgid "Show Reading Pane on the Right"
-msgstr ""
-
-msgid "Show Reading Pane Below the List"
-msgstr ""
-
-msgid "Hide Reading Pane"
-msgstr ""
-
-msgid "Turn Conversation Grouping Off"
-msgstr ""
-
-msgid "Turn Conversation Grouping On"
-msgstr ""
-
-msgid "New Smart Folder…"
-msgstr ""
-
-msgid "About Hylki"
-msgstr ""
-
-msgid "Turn Focus Mode On"
-msgstr ""
-
-msgid "Calendars"
-msgstr ""
-
-msgid "Tag"
 msgstr ""

@@ -563,6 +563,99 @@ msgstr "País"
 msgid "Hylki Address Book"
 msgstr "Llibreta d'adreces de l'Hylki"
 
+msgid "Enter the password to sign in."
+msgstr "Introdueix la contrasenya per iniciar sessió."
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "El servidor no ha acceptat el nom d'usuari o la contrasenya."
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "No s'ha pogut verificar el certificat del servidor."
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "En aquest ordinador"
 
@@ -577,15 +670,6 @@ msgstr "«{text}» no és una adreça de servidor."
 
 msgid "The address must start with https:// or http://."
 msgstr ""
-
-msgid "Enter the password to sign in."
-msgstr "Introdueix la contrasenya per iniciar sessió."
-
-msgid "The server did not accept the user name or password."
-msgstr "El servidor no ha acceptat el nom d'usuari o la contrasenya."
-
-msgid "The server’s certificate could not be verified."
-msgstr "No s'ha pogut verificar el certificat del servidor."
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "No s'ha pogut verificar el certificat del servidor: {error}"
@@ -5736,6 +5820,9 @@ msgstr "Llibreta d'adreces"
 msgid "Server"
 msgstr "Servidor"
 
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
 msgid "Its calendars show in Calendar."
 msgstr ""
 
@@ -5814,6 +5901,11 @@ msgstr "Obre els comptes en línia"
 msgid "Add Address Book"
 msgstr "Afegeix una llibreta d'adreces"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "Afegida als comptes en línia del GNOME"
 
@@ -5852,6 +5944,9 @@ msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Mantinguda per l'Evolution Data Server, configurada a l'Evolution o als "
 "contactes del GNOME"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -5908,15 +6003,6 @@ msgstr "Torna a cercar llibretes d'adreces"
 
 msgid "Add Address Book…"
 msgstr "Afegeix una llibreta d'adreces…"
-
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"Les llibretes d'adreces necessiten l'Evolution Data Server, que no està "
-"instal·lat. Instal·la el paquet evolution-data-server (funciona sense el "
-"GNOME) i reobre aquesta pàgina."
 
 msgid "New Contacts"
 msgstr "Contactes nous"
@@ -5978,12 +6064,15 @@ msgstr "No hi ha contactes"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "Afegeix contactes a la vista de contactes per veure'ls aquí."
 
-msgid "Rename Address Book"
-msgstr "Canvia el nom de la llibreta d'adreces"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
+
+msgid "Rename Address Book"
+msgstr "Canvia el nom de la llibreta d'adreces"
 
 msgid "Use Its Own Name"
 msgstr "Utilitza el seu propi nom"
@@ -6311,7 +6400,7 @@ msgstr "S'estan carregant els contactes…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
 
 msgid "Search contacts (Ctrl+F)"

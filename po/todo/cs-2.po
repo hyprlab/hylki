@@ -14,6 +14,90 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
 msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
 
@@ -35,7 +119,22 @@ msgstr[2] ""
 msgid "Send Unencrypted"
 msgstr ""
 
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
 msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
 msgstr ""
 
 msgid "One Color"
@@ -229,99 +328,4 @@ msgid "Show actions in the message list"
 msgstr ""
 
 msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
-msgid "Could Not Print"
-msgstr ""
-
-msgid "Remove Link"
-msgstr ""
-
-msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Downloads"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Videos"
-msgstr ""
-
-msgid "Projects"
-msgstr ""
-
-msgid "Envelope"
-msgstr ""
-
-msgid "Paper plane"
-msgstr ""
-
-msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
-msgstr ""
-
-msgid "Bookmark"
-msgstr ""
-
-msgid "Conversation"
-msgstr ""
-
-#. People and places.
-msgid "Person"
-msgstr ""
-
-msgid "People"
-msgstr ""
-
-msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
-msgstr ""
-
-msgid "Food"
-msgstr ""
-
-msgid "Nature"
-msgstr ""
-
-msgid "Activities"
-msgstr ""
-
-msgid "Games"
-msgstr ""
-
-msgid "Bell"
-msgstr ""
-
-#. Work and things.
-msgid "Document"
-msgstr ""
-
-msgid "Spreadsheet"
 msgstr ""

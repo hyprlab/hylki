@@ -16,6 +16,86 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Translate into"
+msgstr ""
+
+msgid "Not Translated"
+msgstr ""
+
+msgid "This message is set to be encrypted, so its text is not sent for translation."
+msgstr ""
+
+msgid "Nothing to Translate Yet"
+msgstr ""
+
+msgid "Write something first, or select the text to translate."
+msgstr ""
+
+msgid "Could Not Translate"
+msgstr ""
+
+msgid "Save to Templates"
+msgstr ""
+
+msgid "More ways to save"
+msgstr ""
+
+msgid "Keep a copy in Templates to start new messages from"
+msgstr ""
+
+msgid "Save as Template"
+msgstr ""
+
+msgid "Send options"
+msgstr ""
+
+msgid "Look in"
+msgstr ""
+
+msgid "All Mail"
+msgstr ""
+
+msgid "Import from Mail"
+msgstr ""
+
+msgid "Import into"
+msgstr ""
+
+msgid "Search names and addresses"
+msgstr ""
+
+msgid "Select All"
+msgstr ""
+
+msgid "Select None"
+msgstr ""
+
+msgid "{n} selected"
+msgid_plural "{n} selected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Reading your mail…"
+msgstr ""
+
+msgid "No One New"
+msgstr ""
+
+msgid "Everyone in this mail is in Contacts already."
+msgstr ""
+
+msgid "No Results Found"
+msgstr ""
+
+msgid "Match a column to a name, an email address or a phone number."
+msgstr ""
+
+msgid "Import Contacts"
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
 msgid "Not imported"
 msgstr ""
 
@@ -35,6 +115,9 @@ msgid "Rename a book here, or switch it off to leave it out."
 msgstr ""
 
 msgid "Use this address book"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
@@ -73,6 +156,9 @@ msgstr ""
 msgid "Add Address Book"
 msgstr ""
 
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr ""
 
@@ -104,6 +190,9 @@ msgid "From GNOME Online Accounts"
 msgstr ""
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
+msgstr ""
+
+msgid "Nothing on the server changes."
 msgstr ""
 
 msgid "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -142,9 +231,6 @@ msgid "Look again for address books"
 msgstr ""
 
 msgid "Add Address Book…"
-msgstr ""
-
-msgid "Address books need Evolution Data Server, which is not installed. Install the evolution-data-server package (it runs without GNOME) and reopen this page."
 msgstr ""
 
 msgid "New Contacts"
@@ -198,10 +284,13 @@ msgstr ""
 msgid "Add contacts in the Contacts view to see them here."
 msgstr ""
 
-msgid "Rename Address Book"
+msgid "The name is used here only."
 msgstr ""
 
 msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
+msgstr ""
+
+msgid "Rename Address Book"
 msgstr ""
 
 msgid "Use Its Own Name"
@@ -233,98 +322,4 @@ msgid "S/MIME Certificates"
 msgstr ""
 
 msgid "Members"
-msgstr ""
-
-msgid "No email address"
-msgstr ""
-
-msgid "No one is in this group yet."
-msgstr ""
-
-msgid "Changed in the app it came from"
-msgstr ""
-
-msgid "Its members are listed by contact, which cannot be edited here."
-msgstr ""
-
-msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
-msgstr ""
-
-msgid "Groups here hold addresses, so people with no email address are left out."
-msgstr ""
-
-msgid "Group"
-msgstr ""
-
-msgid "Send as Bcc"
-msgstr ""
-
-msgid "Members do not see each other’s addresses."
-msgstr ""
-
-#. An Apple group (iCloud's) or a category (Nextcloud's) holds
-#. cards of its own book.
-msgid "Groups in this address book hold its own contacts: anyone added who is not in it yet is added to it."
-msgstr ""
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr ""
-
-msgid "Organization"
-msgstr ""
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-
-msgid "No label"
-msgstr ""
-
-msgid "Label"
-msgstr ""
-
-msgid "Add address"
-msgstr ""
-
-msgid "No birthday"
-msgstr ""
-
-msgid "Change Photo…"
-msgstr ""
-
-msgid "Remove Photo"
-msgstr ""
-
-msgid "Choose a Photo"
-msgstr ""
-
-msgid "In Directories"
-msgstr ""
-
-msgid "Type three letters or more to search the directory."
-msgstr ""
-
-msgid "Nobody in the directory matches."
-msgstr ""
-
-msgid "Remove from Group"
-msgstr ""
-
-msgid "Add to Group"
-msgstr ""
-
-msgid "Move to Address Book…"
-msgstr ""
-
-msgid "{n} Group Selected"
-msgid_plural "{n} Groups Selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} Contact Selected"
-msgid_plural "{n} Contacts Selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Move to another address book"
 msgstr ""

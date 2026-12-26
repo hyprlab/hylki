@@ -16,6 +16,88 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+msgid "Could Not Check for Updates"
+msgstr ""
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+msgid "Could Not Update"
+msgstr ""
+
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+msgid "encrypts"
+msgstr ""
+
+msgid "authenticates"
+msgstr ""
+
+msgid "No usage set"
+msgstr ""
+
+msgid "The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+
+msgid "OpenPGP v{version}"
+msgstr ""
+
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr ""
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+msgid "There is no home directory."
+msgstr ""
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
 msgid "Wrong password. Try again."
 msgstr ""
 
@@ -242,86 +324,4 @@ msgid "Due {date}"
 msgstr ""
 
 msgid "Due Today"
-msgstr ""
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
-
-msgid "No Due Date"
-msgstr ""
-
-msgid "New Task Here"
-msgstr ""
-
-msgid "Tasks"
-msgstr ""
-
-msgid "Show tasks in the calendar"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
-msgstr ""
-
-msgid "Show completed tasks"
-msgstr ""
-
-msgid "Show overdue tasks on today"
-msgstr ""
-
-msgid "Disabled when tasks are not shown in the calendar"
-msgstr ""
-
-msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
-msgstr ""
-
-msgid "{n} week"
-msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day"
-msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Coming Up shows"
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr ""
-
-msgid "Each message would need its recipient’s key. Turn off encryption to merge."
-msgstr ""
-
-msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
-msgstr ""
-
-msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
-msgstr ""
-
-msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
-msgstr ""
-
-msgid "OpenPGP Key"
 msgstr ""

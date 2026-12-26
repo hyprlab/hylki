@@ -14,6 +14,90 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Could not decrypt the message: {e}"
+msgstr ""
+
+msgid "Insert an emoji at the cursor"
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Go Forward"
+msgstr ""
+
+msgid "Expand or Collapse the Sidebar"
+msgstr ""
+
+msgid "Show Reading Pane on the Right"
+msgstr ""
+
+msgid "Show Reading Pane Below the List"
+msgstr ""
+
+msgid "Hide Reading Pane"
+msgstr ""
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+msgid "Turn Conversation Grouping On"
+msgstr ""
+
+msgid "Calendars"
+msgstr ""
+
+msgid "Customize…"
+msgstr ""
+
+msgid "Customize Shortcuts"
+msgstr ""
+
+msgid "Show Status Bar"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Could not load the formatted message."
+msgstr ""
+
+msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgid_plural "{n} mail accounts, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The new renderer applies after app restarts."
+msgstr ""
+
+msgid "The new language applies after app restarts."
+msgstr ""
+
+msgid "Quote Selection"
+msgstr ""
+
+msgid "Send All"
+msgstr ""
+
+msgid "This is a read receipt for the message sent to {to} on {date} with the subject “{subject}”."
+msgstr ""
+
+msgid "Fetching the message to save…"
+msgstr ""
+
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Expand Sidebar"
+msgstr ""
+
 msgid "Collapse Sidebar"
 msgstr ""
 
@@ -264,82 +348,4 @@ msgid "Cancelled."
 msgstr ""
 
 msgid "gpg-agent did not answer."
-msgstr ""
-
-msgid "That key is not in your keyring."
-msgstr ""
-
-msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
-msgstr ""
-
-msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
-msgstr ""
-
-msgid "The server did not answer."
-msgstr ""
-
-msgid "The server’s answer is not LDAP."
-msgstr ""
-
-msgid "Decrypted with your certificate."
-msgstr ""
-
-msgid "gpgsm is not installed, so this message cannot be read."
-msgstr ""
-
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-
-msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
-msgstr ""
-
-msgid "Encrypted to a certificate you do not have."
-msgstr ""
-
-msgid "The encrypted message is damaged."
-msgstr ""
-
-msgid "gpgsm could not check the signature."
-msgstr ""
-
-msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr ""
-
-msgid "Issued by {name}."
-msgstr ""
-
-msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
-msgstr ""
-
-msgid "The certificate expired on {expired}."
-msgstr ""
-
-msgid "The authority that issued the certificate is not trusted on this computer."
-msgstr ""
-
-msgid "A certificate between the sender’s and a trusted authority is missing."
-msgstr ""
-
-msgid "not trusted on this computer"
-msgstr ""
-
-msgid "its issuer’s certificate is missing"
-msgstr ""
-
-msgid "revoked"
-msgstr ""
-
-msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
-msgstr ""
-
-msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is only for signing."
 msgstr ""

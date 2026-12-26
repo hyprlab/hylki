@@ -16,6 +16,93 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
+msgid "Look up recipients’ keys"
+msgstr ""
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr ""
+
+msgid "Search by name, address or key ID"
+msgstr ""
+
+msgid "Unchecked keys you encrypt to"
+msgstr ""
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+
+msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
+msgstr ""
+
+msgid "GnuPG {version} found."
+msgstr ""
+
+msgid "GnuPG was not found. Install the gnupg package to read encrypted mail and check signatures."
+msgstr ""
+
+msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
+msgstr ""
+
+msgid "Compare the fingerprint with the one {uid} gives you in person or another way. Trusting an unchecked key lets an impostor’s signature pass."
+msgstr ""
+
+msgid "Folds into ⋯ when narrow"
+msgstr ""
+
+msgid "Shown"
+msgstr ""
+
+msgid "Left to right"
+msgstr ""
+
+msgid "Drop a column here to hide it"
+msgstr ""
+
+msgid "All unread inbox mail"
+msgstr ""
+
+msgid "New since the window was last in front"
+msgstr ""
+
+msgid "Downloading: {done} of {total}"
+msgstr ""
+
+msgid "Not available for this computer."
+msgstr ""
+
+msgid "Version {version}, on this computer."
+msgstr ""
+
+msgid "Not downloaded yet. The download is {size}."
+msgstr ""
+
+msgid "The files could not be removed."
+msgstr ""
+
+msgid "The download stopped unexpectedly."
+msgstr ""
+
+msgid "Grammar"
+msgstr ""
+
+msgid "Check grammar and style"
+msgstr ""
+
+msgid "Right-click a marked phrase for suggestions."
+msgstr ""
+
+msgid "Checker"
+msgstr ""
+
 msgid "Harper"
 msgstr ""
 
@@ -232,91 +319,4 @@ msgid "Agents can also save copies, which are kept for a day."
 msgstr ""
 
 msgid "Prepare messages"
-msgstr ""
-
-msgid "Each opens in a window for you to check and send."
-msgstr ""
-
-msgid "Add and remove stars"
-msgstr ""
-
-msgid "Add and remove tags"
-msgstr ""
-
-msgid "Move and archive"
-msgstr ""
-
-msgid "See open conversation"
-msgstr ""
-
-msgid "The one you are reading, as you read it."
-msgstr ""
-
-msgid "Read and edit open drafts"
-msgstr ""
-
-msgid "Drafts an agent prepared. You accept each edit."
-msgstr ""
-
-msgid "Include drafts you started"
-msgstr ""
-
-msgid "What you are writing, unsaved text too."
-msgstr ""
-
-msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
-msgstr ""
-
-msgid "Allow AI agent access"
-msgstr ""
-
-msgid "Recent activity"
-msgstr ""
-
-msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
-msgstr ""
-
-msgid "Command for the agent"
-msgstr ""
-
-msgid "Address books and directories"
-msgstr ""
-
-msgid "People in your mail"
-msgstr ""
-
-msgid "From every account, shared or not."
-msgstr ""
-
-msgid "Full access"
-msgstr ""
-
-msgid "Every folder but Trash and Junk."
-msgstr ""
-
-msgid "Trash and Junk are hidden until you allow them."
-msgstr ""
-
-msgid "Reset Permissions?"
-msgstr ""
-
-msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
-msgstr ""
-
-msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
-msgstr ""
-
-msgid "Replaces everything in place. Do not remove accounts first: that deletes their passwords."
-msgstr ""
-
-msgid "Off, a conversation’s messages show only in the reading pane."
-msgstr ""
-
-msgid "Show replies as a tree"
-msgstr ""
-
-msgid "In the one-line list, under the message each one answers."
-msgstr ""
-
-msgid "Move conversations up when you reply"
 msgstr ""

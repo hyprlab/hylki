@@ -16,6 +16,90 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "gpgsm did not sign the message."
+msgstr ""
+
+msgid "Nothing here proves this came from {from}, or that it did not."
+msgstr ""
+
+msgid "These checks are not known to come from your mail provider"
+msgstr ""
+
+msgid "The sender’s name says “{claimed}” but the address is {from}"
+msgstr ""
+
+msgid "A folder needs a name."
+msgstr ""
+
+msgid "A folder name cannot contain “{c}” on this account."
+msgstr ""
+
+msgid "just now"
+msgstr ""
+
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "an hour ago"
+msgstr ""
+
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Queued {ago}"
 msgstr ""
 
@@ -236,82 +320,4 @@ msgid "This text is too long to send for translation."
 msgstr ""
 
 msgid "Mail"
-msgstr ""
-
-msgid "Use this account"
-msgstr ""
-
-msgid "Shared mailbox, opened with a GNOME Online Account"
-msgstr ""
-
-msgid "Paused: Mail is switched off for this account in GNOME Settings"
-msgstr ""
-
-msgid "Forward to"
-msgstr ""
-
-msgid "forwards to {to}"
-msgstr ""
-
-msgid "marked as read"
-msgstr ""
-
-msgid "deleted for good"
-msgstr ""
-
-msgid "Add Action"
-msgstr ""
-
-msgid "Remove action"
-msgstr ""
-
-msgid "Addresses, separated by commas"
-msgstr ""
-
-msgid "Permanently deletes the message."
-msgstr ""
-
-msgid "Kept on the server; change it in your provider’s webmail."
-msgstr ""
-
-msgid "Edit Alias"
-msgstr ""
-
-msgid "Add Alias"
-msgstr ""
-
-msgid "Default From address"
-msgstr ""
-
-msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
-msgstr ""
-
-msgid "Only when this server files sent mail in this account."
-msgstr ""
-
-msgid "Names that share an address send through this account’s server."
-msgstr ""
-
-msgid "Separate alternatives with commas."
-msgstr ""
-
-msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
-msgstr ""
-
-msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
-msgstr ""
-
-msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
-msgstr ""
-
-msgid "From address"
-msgstr ""
-
-msgid "To or Cc"
-msgstr ""
-
-msgid "Reply-To address"
-msgstr ""
-
-msgid "Message body"
 msgstr ""

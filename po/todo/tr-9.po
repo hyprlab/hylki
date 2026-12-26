@@ -14,6 +14,98 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Check mark"
+msgstr ""
+
+msgid "Information"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
 msgid "Question"
 msgstr ""
 
@@ -243,98 +335,4 @@ msgid "Shown from {place}"
 msgstr ""
 
 msgid "Add Account"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
-msgstr ""
-
-msgid "Looking for calendars on {name}…"
-msgstr ""
-
-msgid "No calendars were found on {name} yet."
-msgstr ""
-
-msgid "Found {n} calendar on {name}"
-msgid_plural "Found {n} calendars on {name}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "CalDAV Server"
-msgstr ""
-
-msgid "Look again for calendars"
-msgstr ""
-
-msgid "Add a CalDAV server"
-msgstr ""
-
-msgid "No accounts with calendars"
-msgstr ""
-
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
-msgid "From Your Mail Accounts"
-msgstr ""
-
-msgid "Their calendars are not added yet."
-msgstr ""
-
-msgid "Show its calendars"
-msgstr ""
-
-msgid "Show its calendars and task lists"
-msgstr ""
-
-msgid "A CardDAV account in Settings → Contacts"
-msgstr ""
-
-msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
-msgstr ""
-
-msgid "Looking for calendars…"
-msgstr ""
-
-msgid "{n} calendar"
-msgid_plural "{n} calendars"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Drag buttons between the groups."
-msgstr ""
-
-msgid "Composer"
-msgstr ""
-
-msgid "Keep compose windows above the main window"
-msgstr ""
-
-msgid "Composer appearance"
-msgstr ""
-
-msgid "Formatting"
-msgstr ""
-
-msgid "Replies and Signatures"
-msgstr ""
-
-msgid "Ask before sending without a subject"
-msgstr ""
-
-msgid "Read Receipts"
-msgstr ""
-
-msgid "Applies after app restarts."
-msgstr ""
-
-msgid "Mark as read when moved to Trash"
-msgstr ""
-
-msgid "Scale wide messages to fit the reading pane"
-msgstr ""
-
-msgid "Open messages in one window"
-msgstr ""
-
-msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""

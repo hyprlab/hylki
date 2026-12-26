@@ -17,6 +17,84 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "These checks are not known to come from your mail provider"
+msgstr ""
+
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, but the signature does not match: the message may have been altered"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
 msgid "The S/MIME signature does not match; the message may have been altered"
 msgstr ""
 
@@ -245,86 +323,4 @@ msgid "Duplicate"
 msgstr ""
 
 msgid "Email Attendees"
-msgstr ""
-
-msgid "New Event Here"
-msgstr ""
-
-msgid "Go to Today"
-msgstr ""
-
-msgid "No Events Found"
-msgstr ""
-
-msgid "Try other words."
-msgstr ""
-
-msgid "Overdue"
-msgstr ""
-
-msgid "Loading the calendar list"
-msgstr ""
-
-msgid "Loading calendar: {names}"
-msgid_plural "Loading calendars: {names}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not save the change to {calendar}: {e}"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "{n} minutes after"
-msgstr ""
-
-msgid "Time zone"
-msgstr ""
-
-msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Others who share the calendar see only that you are busy."
-msgstr ""
-
-msgid "URL"
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Kept on this computer."
-msgstr ""
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-msgid "Now, until {time}"
-msgstr ""
-
-msgid "{every} on day {days}"
-msgstr ""
-
-msgid "Set Alias…"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
-msgstr ""
-
-msgid "Show overdue tasks on today"
-msgstr ""
-
-msgid "Disabled when tasks are not shown in the calendar"
-msgstr ""
-
-msgid "Off removes it from the sidebar and stops its reminders."
-msgstr ""
-
-msgid "Dim past events"
 msgstr ""

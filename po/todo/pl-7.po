@@ -14,6 +14,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again."
+msgstr ""
+
+msgid "Microsoft 365 has no mailbox at {address}."
+msgstr ""
+
+msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
+msgstr ""
+
+msgid "Microsoft 365 could not be reached. Try again later."
+msgstr ""
+
+msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
+msgstr ""
+
+msgid "The service’s answer could not be read."
+msgstr ""
+
+msgid "The service could not be reached: {e}"
+msgstr ""
+
+msgid "The service did not accept the key."
+msgstr ""
+
+msgid "This month’s allowance is used up."
+msgstr ""
+
+msgid "The service refused the request (error {code})."
+msgstr ""
+
+msgid "Enter the LibreTranslate server’s address in Settings → Translation."
+msgstr ""
+
+msgid "Choose a translation service in Settings → Translation first."
+msgstr ""
+
+msgid "No key for {service}: add one in Settings → Translation."
+msgstr ""
+
+msgid "There is no text to translate."
+msgstr ""
+
+msgid "This message is too long to send for translation."
+msgstr ""
+
+msgid "This text is too long to send for translation."
+msgstr ""
+
+msgid "Mail"
+msgstr ""
+
+msgid "Use this account"
+msgstr ""
+
+msgid "Shared mailbox, opened with a GNOME Online Account"
+msgstr ""
+
+msgid "Paused: Mail is switched off for this account in GNOME Settings"
+msgstr ""
+
+msgid "Forward to"
+msgstr ""
+
+msgid "forwards to {to}"
+msgstr ""
+
+msgid "marked as read"
+msgstr ""
+
+msgid "deleted for good"
+msgstr ""
+
+msgid "Add Action"
+msgstr ""
+
+msgid "Remove action"
+msgstr ""
+
 msgid "Addresses, separated by commas"
 msgstr ""
 
@@ -237,82 +315,4 @@ msgid "Open with"
 msgstr ""
 
 msgid "Could Not Add Mailbox"
-msgstr ""
-
-msgid "{address} is already in Mail Accounts."
-msgstr ""
-
-msgid "Signature {n}"
-msgstr ""
-
-msgid "All but Trash and Junk"
-msgstr ""
-
-msgid "Remove smart folder"
-msgstr ""
-
-msgid "Not starred"
-msgstr ""
-
-msgid "Unread"
-msgstr ""
-
-msgid "Read"
-msgstr ""
-
-msgid "Has attachments"
-msgstr ""
-
-msgid "Tagged"
-msgstr ""
-
-msgid "Not tagged"
-msgstr ""
-
-msgid "Gmail label"
-msgstr ""
-
-msgid "Message preview"
-msgstr ""
-
-msgid "does not contain"
-msgstr ""
-
-msgid "is not"
-msgstr ""
-
-msgid "does not start with"
-msgstr ""
-
-msgid "does not end with"
-msgstr ""
-
-msgid "Edit Smart Folder"
-msgstr ""
-
-msgid "Add Smart Folder"
-msgstr ""
-
-msgid "“All accounts” means those in All Inboxes."
-msgstr ""
-
-msgid "Any tag"
-msgstr ""
-
-msgid "With no text, any label matches."
-msgstr ""
-
-msgid "The preview each message has in the list"
-msgstr ""
-
-msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
-msgstr ""
-
-msgid "Download"
-msgstr ""
-
-msgid "Sort A to Z"
-msgstr ""
-
-msgid "Sort Z to A"
 msgstr ""

@@ -16,6 +16,92 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every second"
+msgid_plural "Every {n} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every weekday"
+msgstr ""
+
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{rule}, until {date}"
+msgstr ""
+
+msgid "Show All"
+msgstr ""
+
+msgid "Add Calendar"
+msgstr ""
+
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "New Calendar…"
+msgstr ""
+
+msgid "Subscribe to Calendar…"
+msgstr ""
+
+msgid "Import Events…"
+msgstr ""
+
+msgid "Add CalDAV Account…"
+msgstr ""
+
+msgid "Show Only This Calendar"
+msgstr ""
+
+msgid "Name and Color…"
+msgstr ""
+
+msgid "Color…"
+msgstr ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "Delete Calendar…"
+msgstr ""
+
+msgid "Overdue since {date}"
+msgstr ""
+
+msgid "Due {date}"
+msgstr ""
+
+msgid "Due Today"
+msgstr ""
+
 msgid "Due Tomorrow"
 msgstr ""
 
@@ -255,84 +341,4 @@ msgid ""
 msgstr ""
 
 msgid "Files already uploaded and links sent stay active on the provider’s service."
-msgstr ""
-
-msgid "links expire after {n} day"
-msgid_plural "links expire after {n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Verification Code"
-msgstr ""
-
-msgid "Code copied"
-msgstr ""
-
-msgid "The code could not be copied"
-msgstr ""
-
-msgid "Command Palette"
-msgstr ""
-
-msgid "Type an action, a folder or a tag, or > for actions only"
-msgstr ""
-
-msgid "An AI agent prepared this message. Check who it goes to before you send it."
-msgstr ""
-
-msgid "It has no recipients yet."
-msgstr ""
-
-msgid "Bcc, hidden from the others:"
-msgstr ""
-
-msgid "In Bcc: the other recipients will not see this address"
-msgstr ""
-
-msgid "Outside your own domains"
-msgstr ""
-
-msgid "Not now"
-msgstr ""
-
-msgid "Accept or reject the AI agent’s suggested changes first."
-msgstr ""
-
-msgid "Wait for the translation to come back, then accept the changes."
-msgstr ""
-
-msgid "Changes suggested by an AI agent"
-msgstr ""
-
-msgid "Nothing changes until you accept them."
-msgstr ""
-
-msgid "Reject"
-msgstr ""
-
-msgid "To:"
-msgstr ""
-
-msgid "Cc:"
-msgstr ""
-
-msgid "Subject:"
-msgstr ""
-
-msgid "Accepting removes this text’s formatting, links and pictures."
-msgstr ""
-
-msgid "Taken out"
-msgstr ""
-
-msgid "Added in Bcc: the other recipients will not see this address"
-msgstr ""
-
-msgid "Added, outside your own domains"
-msgstr ""
-
-msgid "Added"
-msgstr ""
-
-msgid "Send Without an Attachment?"
 msgstr ""

@@ -14,6 +14,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "That key is not in your keyring."
+msgstr ""
+
+msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
+msgid "Issued by {name}."
+msgstr ""
+
+msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
+msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
 msgid "The S/MIME certificate for {address} has expired."
 msgstr ""
 
@@ -248,82 +326,4 @@ msgid "Edit Task"
 msgstr ""
 
 msgid "No calendar here takes new events."
-msgstr ""
-
-msgid "Added “{title}”"
-msgstr ""
-
-msgid "Event saved"
-msgstr ""
-
-msgid "Moved to {calendar}"
-msgstr ""
-
-msgid "This calendar is read-only."
-msgstr ""
-
-msgid "Untitled"
-msgstr ""
-
-msgid "Deleted “{title}”"
-msgstr ""
-
-msgid "Answered up to {date}. Later dates keep your old answer."
-msgstr ""
-
-msgid "Change a Repeating Event?"
-msgstr ""
-
-msgid "Change only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Delete a Repeating Event?"
-msgstr ""
-
-msgid "Delete only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Answer a Repeating Event?"
-msgstr ""
-
-msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Only This Event"
-msgstr ""
-
-msgid "This and Following"
-msgstr ""
-
-msgid "All Events"
-msgstr ""
-
-msgid "Edit…"
-msgstr ""
-
-msgid "Details…"
-msgstr ""
-
-msgid "Duplicate"
-msgstr ""
-
-msgid "Email Attendees"
-msgstr ""
-
-msgid "New Event Here"
-msgstr ""
-
-msgid "Go to Today"
-msgstr ""
-
-msgid "No Events Found"
-msgstr ""
-
-msgid "Try other words."
-msgstr ""
-
-msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
 msgstr ""

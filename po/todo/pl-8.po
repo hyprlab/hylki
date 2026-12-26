@@ -14,6 +14,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "{address} is already in Mail Accounts."
+msgstr ""
+
+msgid "Signature {n}"
+msgstr ""
+
+msgid "All but Trash and Junk"
+msgstr ""
+
+msgid "Remove smart folder"
+msgstr ""
+
+msgid "Not starred"
+msgstr ""
+
+msgid "Unread"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Has attachments"
+msgstr ""
+
+msgid "Tagged"
+msgstr ""
+
+msgid "Not tagged"
+msgstr ""
+
+msgid "Gmail label"
+msgstr ""
+
+msgid "Message preview"
+msgstr ""
+
+msgid "does not contain"
+msgstr ""
+
+msgid "is not"
+msgstr ""
+
+msgid "does not start with"
+msgstr ""
+
+msgid "does not end with"
+msgstr ""
+
+msgid "Edit Smart Folder"
+msgstr ""
+
+msgid "Add Smart Folder"
+msgstr ""
+
+msgid "“All accounts” means those in All Inboxes."
+msgstr ""
+
+msgid "Any tag"
+msgstr ""
+
+msgid "With no text, any label matches."
+msgstr ""
+
+msgid "The preview each message has in the list"
+msgstr ""
+
+msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Sort A to Z"
+msgstr ""
+
+msgid "Sort Z to A"
+msgstr ""
+
 msgid "Open “{name}”?"
 msgstr ""
 
@@ -262,85 +340,4 @@ msgid "Answer a Repeating Event?"
 msgstr ""
 
 msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Only This Event"
-msgstr ""
-
-msgid "This and Following"
-msgstr ""
-
-msgid "All Events"
-msgstr ""
-
-msgid "Edit…"
-msgstr ""
-
-msgid "Details…"
-msgstr ""
-
-msgid "Duplicate"
-msgstr ""
-
-msgid "Email Attendees"
-msgstr ""
-
-msgid "New Event Here"
-msgstr ""
-
-msgid "Go to Today"
-msgstr ""
-
-msgid "No Events Found"
-msgstr ""
-
-msgid "Try other words."
-msgstr ""
-
-msgid "Today"
-msgstr ""
-
-msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
-msgstr ""
-
-msgid "Mark as Completed"
-msgstr ""
-
-msgid "Overdue"
-msgstr ""
-
-msgid "Loading the calendar list"
-msgstr ""
-
-msgid "Could not read the calendars: {e}"
-msgstr ""
-
-msgid "Loading calendar: {names}"
-msgid_plural "Loading calendars: {names}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Could not save the change to {calendar}: {e}"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "{n} minutes after"
-msgstr ""
-
-msgid "Edit Event"
-msgstr ""
-
-msgid "Event"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "Time zone"
 msgstr ""

@@ -16,6 +16,93 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Each opens in a window for you to check and send."
+msgstr ""
+
+msgid "Add and remove stars"
+msgstr ""
+
+msgid "Add and remove tags"
+msgstr ""
+
+msgid "Move and archive"
+msgstr ""
+
+msgid "See open conversation"
+msgstr ""
+
+msgid "The one you are reading, as you read it."
+msgstr ""
+
+msgid "Read and edit open drafts"
+msgstr ""
+
+msgid "Drafts an agent prepared. You accept each edit."
+msgstr ""
+
+msgid "Include drafts you started"
+msgstr ""
+
+msgid "What you are writing, unsaved text too."
+msgstr ""
+
+msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
+msgstr ""
+
+msgid "Allow AI agent access"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
+msgid "Command for the agent"
+msgstr ""
+
+msgid "Address books and directories"
+msgstr ""
+
+msgid "People in your mail"
+msgstr ""
+
+msgid "From every account, shared or not."
+msgstr ""
+
+msgid "Full access"
+msgstr ""
+
+msgid "Every folder but Trash and Junk."
+msgstr ""
+
+msgid "Trash and Junk are hidden until you allow them."
+msgstr ""
+
+msgid "Reset Permissions?"
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
+msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
+msgstr ""
+
+msgid "Replaces everything in place. Do not remove accounts first: that deletes their passwords."
+msgstr ""
+
+msgid "Off, a conversation’s messages show only in the reading pane."
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
 msgid "Only when sorted newest first."
 msgstr ""
 
@@ -228,91 +315,4 @@ msgstr ""
 
 #. Not "On This Computer": that names an account kind.
 msgid "Stored Mail"
-msgstr ""
-
-msgid "Encrypt stored mail"
-msgstr ""
-
-msgid "Encrypt Stored Mail?"
-msgstr ""
-
-msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
-msgstr ""
-
-msgid "Encrypt"
-msgstr ""
-
-msgid "Classic layout"
-msgstr ""
-
-msgid "Show accounts"
-msgstr ""
-
-msgid "Show New Message button"
-msgstr ""
-
-msgid "Refresh button position"
-msgstr ""
-
-msgid "Show folders on long press in rail"
-msgstr ""
-
-msgid "Disabled when sidebar is expanded"
-msgstr ""
-
-msgid "Off starts every launch folded up."
-msgstr ""
-
-msgid "Show the sidebar when hovering its button"
-msgstr ""
-
-msgid "Unread dots instead of counts on rail"
-msgstr ""
-
-msgid "Dragging a folder switches to Custom Order."
-msgstr ""
-
-msgid "Fold accounts with one click"
-msgstr ""
-
-msgid "Off, only the chevron or a double click folds an account."
-msgstr ""
-
-msgid "Show message totals"
-msgstr ""
-
-msgid "Beside each folder's unread count."
-msgstr ""
-
-msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "Highlight only new unread mail"
-msgstr ""
-
-msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Shown only with more than one account."
-msgstr ""
-
-msgid "Show unified section"
-msgstr ""
-
-msgid "Snoozed"
-msgstr ""
-
-msgid "Shown only while mail is snoozed."
-msgstr ""
-
-msgid "Favorites"
-msgstr ""
-
-msgid "Shown on the unified rows while they are folded up."
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Every account’s attachments in one place."
 msgstr ""

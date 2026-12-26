@@ -26,6 +26,85 @@ msgstr ""
 msgid "Google did not take the color ({e})"
 msgstr ""
 
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid "GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "{name} could not be saved on the server and is now in the Hylki Address Book. {reason}"
+msgstr ""
+
+msgid "{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid "Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "The directory needs a sign-in. Add one in Settings → Contacts."
 msgstr ""
 
@@ -253,82 +332,4 @@ msgid "The certificate is not for {addr}, the address this message is from, so t
 msgstr ""
 
 msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
-msgstr ""
-
-msgid "The certificate expired on {expired}."
-msgstr ""
-
-msgid "The authority that issued the certificate is not trusted on this computer."
-msgstr ""
-
-msgid "A certificate between the sender’s and a trusted authority is missing."
-msgstr ""
-
-msgid "not trusted on this computer"
-msgstr ""
-
-msgid "its issuer’s certificate is missing"
-msgstr ""
-
-msgid "revoked"
-msgstr ""
-
-msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
-msgstr ""
-
-msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is only for signing."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
-msgstr ""
-
-msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}."
-msgstr ""
-
-msgid "The certificate directory could not be asked: {error}"
-msgstr ""
-
-msgid "gpgsm did not encrypt the message: {error}"
-msgstr ""
-
-msgid "Whether the certificate has been revoked could not be checked."
-msgstr ""
-
-msgid "These checks are not known to come from your mail provider"
-msgstr ""
-
-msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Encrypted, but the signature does not match: the message may have been altered"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "Encrypted with S/MIME"
-msgstr ""
-
-msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""

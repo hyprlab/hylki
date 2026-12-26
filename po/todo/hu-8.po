@@ -16,6 +16,97 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Sort A to Z"
+msgstr ""
+
+msgid "Sort Z to A"
+msgstr ""
+
+msgid "Open “{name}”?"
+msgstr ""
+
+msgid "This attachment is a program or a script. Opening it can run it with your permissions. Open it only if you expected it and trust where it came from."
+msgstr ""
+
+msgid "Open Anyway"
+msgstr ""
+
+#. No Flatseal toggle can help here: portal access is not a
+#. permission, and the failure is inside the portal's own launcher.
+#. Offer the steps that actually work.
+msgid ""
+"The desktop portal reported: {error}\n"
+"\n"
+"• Download the file, then open it from Files\n"
+"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+#. Deliberately counts messages, not attachments: until a message has
+#. been described there is no telling how many files it holds.
+msgid "Indexing {n} message…"
+msgid_plural "Indexing {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "No preview available"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Sort and filter attachments"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
+msgstr ""
+
+msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
+msgstr ""
+
+msgid "Checking the copy"
+msgstr ""
+
+msgid "Encrypting Stored Mail"
+msgstr ""
+
+msgid "Decrypting Stored Mail"
+msgstr ""
+
+msgid "Store Unencrypted…"
+msgstr ""
+
+msgid "Reset Cache…"
+msgstr ""
+
+msgid "Keyring Unavailable"
+msgstr ""
+
 msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
 msgstr ""
 
@@ -247,83 +338,4 @@ msgid "Could not delete “{title}”: {calendar} kept it"
 msgstr ""
 
 msgid "{n} minutes after"
-msgstr ""
-
-msgid "Edit Event"
-msgstr ""
-
-msgid "Event"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "Time zone"
-msgstr ""
-
-msgid "Repeat"
-msgstr ""
-
-msgid "End repeat"
-msgstr ""
-
-msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Last day"
-msgstr ""
-
-msgid "Times"
-msgstr ""
-
-msgid "Alert"
-msgstr ""
-
-msgid "Second alert"
-msgstr ""
-
-msgid "Show as"
-msgstr ""
-
-msgid "Busy"
-msgstr ""
-
-msgid "Free"
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-msgid "Confirmed"
-msgstr ""
-
-msgid "Tentative"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Others who share the calendar see only that you are busy."
-msgstr ""
-
-#. Who is invited.
-msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
-msgstr ""
-
-msgid "URL"
-msgstr ""
-
-msgid "Notes"
-msgstr ""
-
-msgid "Delete Event"
 msgstr ""

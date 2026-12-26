@@ -16,6 +16,84 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Restart to use it."
+msgstr ""
+
+msgid "Restart to Update"
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+msgid "Close the messages you are writing first."
+msgstr ""
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+msgid "Version {version} is the newest."
+msgstr ""
+
+msgid "Could not restart automatically. Quit and open Hylki again to use the new version."
+msgstr ""
+
+msgid "Update Available…"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+msgid "Could Not Check for Updates"
+msgstr ""
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+msgid "Could Not Update"
+msgstr ""
+
+msgid "The connection to {account} stopped after an internal error and was restarted. Mail that was being sent is in the Outbox."
+msgstr ""
+
+msgid "The connection to {account} stopped after an internal error and was restarted."
+msgstr ""
+
+msgid "The connection to {account} keeps stopping after an internal error. Mail that was being sent is in the Outbox. Restart Hylki to connect again."
+msgstr ""
+
+msgid "The connection to {account} keeps stopping after an internal error. Restart Hylki to connect again."
+msgstr ""
+
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgid "Replied"
+msgstr ""
+
+msgid "Correspondents"
+msgstr ""
+
+msgid "Attachment"
+msgstr ""
+
+msgid "Importance"
+msgstr ""
+
+msgid "Due Date"
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Newest messages"
+msgstr ""
+
 msgid "Last week"
 msgstr ""
 
@@ -243,87 +321,3 @@ msgstr ""
 
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
-
-msgid "not trusted on this computer"
-msgstr ""
-
-msgid "its issuer’s certificate is missing"
-msgstr ""
-
-msgid "revoked"
-msgstr ""
-
-msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
-msgstr ""
-
-msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is only for signing."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
-msgstr ""
-
-msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}."
-msgstr ""
-
-msgid "The certificate directory could not be asked: {error}"
-msgstr ""
-
-msgid "gpgsm did not encrypt the message: {error}"
-msgstr ""
-
-msgid "Whether the certificate has been revoked could not be checked."
-msgstr ""
-
-msgid "gpgsm did not sign the message."
-msgstr ""
-
-msgid "Nothing here proves this came from {from}, or that it did not."
-msgstr ""
-
-msgid "These checks are not known to come from your mail provider"
-msgstr ""
-
-msgid "The sender’s name says “{claimed}” but the address is {from}"
-msgstr ""
-
-msgid "A folder needs a name."
-msgstr ""
-
-msgid "A folder name cannot contain “{c}” on this account."
-msgstr ""
-
-msgid "just now"
-msgstr ""
-
-msgid "{n} minute ago"
-msgid_plural "{n} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "an hour ago"
-msgstr ""
-
-msgid "{n} hour ago"
-msgid_plural "{n} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day ago"
-msgid_plural "{n} days ago"
-msgstr[0] ""
-msgstr[1] ""

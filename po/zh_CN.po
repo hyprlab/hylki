@@ -584,6 +584,99 @@ msgstr "国家"
 msgid "Hylki Address Book"
 msgstr "Hylki 地址簿"
 
+msgid "Enter the password to sign in."
+msgstr "请输入密码以登录。"
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "服务器未接受该用户名或密码。"
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "无法验证服务器的证书。"
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "本机"
 
@@ -598,15 +691,6 @@ msgstr "“{text}”不是服务器地址。"
 
 msgid "The address must start with https:// or http://."
 msgstr "地址必须以 https:// 或 http:// 开头。"
-
-msgid "Enter the password to sign in."
-msgstr "请输入密码以登录。"
-
-msgid "The server did not accept the user name or password."
-msgstr "服务器未接受该用户名或密码。"
-
-msgid "The server’s certificate could not be verified."
-msgstr "无法验证服务器的证书。"
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "无法验证服务器的证书：{error}"
@@ -5628,6 +5712,9 @@ msgstr "地址簿"
 msgid "Server"
 msgstr "服务器"
 
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
 msgid "Its calendars show in Calendar."
 msgstr "其日历会显示在“日历”中。"
 
@@ -5701,6 +5788,11 @@ msgstr "打开在线账户"
 msgid "Add Address Book"
 msgstr "添加地址簿"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "在 GNOME 在线账户中添加"
 
@@ -5737,6 +5829,9 @@ msgstr "来自 GNOME 在线账户"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr "由 Evolution Data Server 保存，在 Evolution 或 GNOME 联系人中设置"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -5792,14 +5887,6 @@ msgstr "重新查找地址簿"
 
 msgid "Add Address Book…"
 msgstr "添加地址簿…"
-
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"地址簿需要 Evolution Data Server，但它尚未安装。请安装 evolution-data-server "
-"软件包（它无需 GNOME 即可运行），然后重新打开此页面。"
 
 msgid "New Contacts"
 msgstr "新建联系人"
@@ -5861,13 +5948,16 @@ msgstr "没有联系人"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "在“联系人”视图中添加联系人后即可在此看到。"
 
-msgid "Rename Address Book"
-msgstr "重命名地址簿"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
 "该名称仅在 Hylki 中使用；GNOME 联系人和 Evolution 仍保留地址簿自身的名称。"
+
+msgid "Rename Address Book"
+msgstr "重命名地址簿"
 
 msgid "Use Its Own Name"
 msgstr "使用其自身名称"
@@ -6172,10 +6262,8 @@ msgstr "正在加载联系人…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
-"使用 + 按钮添加联系人，或导入 vCard、CSV 文件。GNOME 联系人的地址簿也会列在这"
-"里。"
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "搜索联系人（Ctrl+F）"

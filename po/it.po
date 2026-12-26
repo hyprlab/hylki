@@ -601,6 +601,99 @@ msgstr "Paese"
 msgid "Hylki Address Book"
 msgstr "Rubrica Hylki"
 
+msgid "Enter the password to sign in."
+msgstr "Inserire la password per accedere."
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "Il server non ha accettato il nome utente o la password."
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "Il certificato del server non può essere verificato."
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "Su questo dispositivo"
 
@@ -615,15 +708,6 @@ msgstr "“{text}” non è un indirizzo server."
 
 msgid "The address must start with https:// or http://."
 msgstr "L'indirizzo deve iniziare con https:// o http://."
-
-msgid "Enter the password to sign in."
-msgstr "Inserire la password per accedere."
-
-msgid "The server did not accept the user name or password."
-msgstr "Il server non ha accettato il nome utente o la password."
-
-msgid "The server’s certificate could not be verified."
-msgstr "Il certificato del server non può essere verificato."
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "Il certificato del server non può essere verificato: {error}"
@@ -5851,6 +5935,9 @@ msgstr "Rubrica"
 msgid "Server"
 msgstr "Server"
 
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
 msgid "Its calendars show in Calendar."
 msgstr ""
 
@@ -5929,6 +6016,11 @@ msgstr "Apri Account online"
 msgid "Add Address Book"
 msgstr "Aggiungi rubrica"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "Aggiunto in GNOME Account online"
 
@@ -5966,6 +6058,9 @@ msgstr "Da GNOME Account online"
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Tenuto da Evolution Data Server, configurato in Evolution o GNOME Contatti"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6020,15 +6115,6 @@ msgstr "Cerca di nuovo rubriche"
 
 msgid "Add Address Book…"
 msgstr "Aggiungere rubrica…"
-
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"Le rubriche richiedono Evolution Data Server, che non è installato. "
-"Installare il pacchetto evolution-data-server (funziona anche senza GNOME) e "
-"riaprire questa pagina."
 
 msgid "New Contacts"
 msgstr "Nuovi contatti"
@@ -6090,12 +6176,15 @@ msgstr "Nessun contatto"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "Aggiungere contatti in Contatti per vederli qui."
 
-msgid "Rename Address Book"
-msgstr "Rinomina rubrica"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
+
+msgid "Rename Address Book"
+msgstr "Rinomina rubrica"
 
 msgid "Use Its Own Name"
 msgstr "Usare il nome originale"
@@ -6422,7 +6511,7 @@ msgstr "Caricamento contatti in corso…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
 
 msgid "Search contacts (Ctrl+F)"

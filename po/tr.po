@@ -565,6 +565,99 @@ msgstr "Ülke"
 msgid "Hylki Address Book"
 msgstr "Hylki Kişi Defteri"
 
+msgid "Enter the password to sign in."
+msgstr "Oturum açmak için parolayı girin."
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "Sunucu kullanıcı adını veya parolayı kabul etmedi."
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "Sunucunun sertifikası doğrulanamadı."
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "Bu Bilgisayarda"
 
@@ -579,15 +672,6 @@ msgstr "“{text}” bir sunucu adresi değil."
 
 msgid "The address must start with https:// or http://."
 msgstr ""
-
-msgid "Enter the password to sign in."
-msgstr "Oturum açmak için parolayı girin."
-
-msgid "The server did not accept the user name or password."
-msgstr "Sunucu kullanıcı adını veya parolayı kabul etmedi."
-
-msgid "The server’s certificate could not be verified."
-msgstr "Sunucunun sertifikası doğrulanamadı."
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "Sunucunun sertifikası doğrulanamadı: {error}"
@@ -5853,6 +5937,9 @@ msgstr "Adres Defteri"
 msgid "Server"
 msgstr "Sunucu"
 
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
 msgid "Its calendars show in Calendar."
 msgstr ""
 
@@ -5930,6 +6017,11 @@ msgstr "Çevrimiçi Hesaplar'ı Aç"
 msgid "Add Address Book"
 msgstr "Adres Defteri Ekle"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "GNOME Çevrimiçi Hesaplar üzerinden eklendi"
 
@@ -5969,6 +6061,9 @@ msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Evolution Data Server tarafından yönetilir; Evolution veya GNOME Kişiler "
 "üzerinden yapılandırılır."
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6025,15 +6120,6 @@ msgstr "Adres defterlerini yeniden ara"
 
 msgid "Add Address Book…"
 msgstr "Adres Defteri Ekle…"
-
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"Adres defterleri için gereken Evolution Data Server yüklü değil. evolution-"
-"data-server paketini yükleyin (GNOME olmadan da çalışır) ve bu sayfayı "
-"yeniden açın."
 
 msgid "New Contacts"
 msgstr "Yeni Kişiler"
@@ -6095,12 +6181,15 @@ msgstr "Kişi Yok"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "Burada görüntülemek için Kişiler görünümünden kişi ekleyin."
 
-msgid "Rename Address Book"
-msgstr "Adres Defterini Yeniden Adlandır"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
+
+msgid "Rename Address Book"
+msgstr "Adres Defterini Yeniden Adlandır"
 
 msgid "Use Its Own Name"
 msgstr "Kendi Adını Kullan"
@@ -6431,7 +6520,7 @@ msgstr "Kişiler Yükleniyor…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
 
 msgid "Search contacts (Ctrl+F)"

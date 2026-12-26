@@ -14,6 +14,84 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by another address"
+msgstr ""
+
+msgid "Harper is not available for this computer."
+msgstr ""
+
+msgid "Harper is not downloaded. Download it in Settings → Composing."
+msgstr ""
+
+msgid "Harper could not be started: {e}"
+msgstr ""
+
+msgid "Harper’s answer could not be read."
+msgstr ""
+
+msgid "There is no folder to install to."
+msgstr ""
+
+msgid "There is not enough free space: {size} is needed."
+msgstr ""
+
+msgid "The download could not start: {e}"
+msgstr ""
+
+msgid "The download was canceled."
+msgstr ""
+
+msgid "The download stopped: {e}"
+msgstr ""
+
+msgid "The downloaded file is not the one expected, so it was not installed."
+msgstr ""
+
+msgid "The download could not be unpacked: {e}"
+msgstr ""
+
+msgid "The files could not be written: {e}"
+msgstr ""
+
+msgid "{n} MB"
+msgstr ""
+
+msgid "The server’s answer could not be read."
+msgstr ""
+
+msgid "Nothing answers at that address. Check that the server is running."
+msgstr ""
+
 msgid "The server’s name could not be found."
 msgstr ""
 
@@ -248,83 +326,3 @@ msgid "Indexing {n} message…"
 msgid_plural "Indexing {n} messages…"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "{n} version"
-msgid_plural "{n} versions"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Version {n}"
-msgstr ""
-
-msgid "No preview available"
-msgstr ""
-
-msgid "Group file versions"
-msgstr ""
-
-msgid "Sort and filter attachments"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
-msgstr ""
-
-msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
-msgstr ""
-
-msgid "Checking the copy"
-msgstr ""
-
-msgid "Encrypting Stored Mail"
-msgstr ""
-
-msgid "Decrypting Stored Mail"
-msgstr ""
-
-msgid "Store Unencrypted…"
-msgstr ""
-
-msgid "Reset Cache…"
-msgstr ""
-
-msgid "Keyring Unavailable"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
-msgstr ""
-
-msgid "Mail Cache Key Missing"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted, and the keyring no longer holds its key. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail Cache Cannot Be Unlocked"
-msgstr ""
-
-msgid "The key in the keyring does not open the mail kept on this computer. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail Cache Not Converted"
-msgstr ""
-
-msgid "The mail kept on this computer could not be converted, and was left as it was. Check that the disk has free space, then try again."
-msgstr ""
-
-msgid "Mail Cache Unreadable"
-msgstr ""
-
-msgid "The mail kept on this computer could not be read. Try again, or reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail that exists only on this computer is lost: a POP3 account’s mail, and unsent mail in the Outbox."
-msgstr ""
-
-msgid "Mail kept on this computer is deleted and downloaded again from the server."
-msgstr ""
-
-msgid "Reset the Mail Cache?"
-msgstr ""
-
-msgid "Reset"
-msgstr ""

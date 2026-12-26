@@ -13,6 +13,92 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+#. Deliberately counts messages, not attachments: until a message has
+#. been described there is no telling how many files it holds.
+msgid "Indexing {n} message…"
+msgid_plural "Indexing {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "Sort and filter attachments"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Edit Task"
+msgstr ""
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+msgid "Moved to {calendar}"
+msgstr ""
+
+msgid "This calendar is read-only."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Deleted “{title}”"
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Change a Repeating Event?"
+msgstr ""
+
+msgid "Change only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Delete a Repeating Event?"
+msgstr ""
+
+msgid "Delete only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid "Answer for only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Only This Event"
+msgstr ""
+
+msgid "This and Following"
+msgstr ""
+
+msgid "All Events"
+msgstr ""
+
 msgid "Edit…"
 msgstr ""
 
@@ -246,91 +332,4 @@ msgid "Kept on this computer."
 msgstr ""
 
 msgid "Could not add the calendar: {e}"
-msgstr ""
-
-msgid "Subscribe to a Calendar"
-msgstr ""
-
-msgid "The address of a published calendar, such as a webcal:// or .ics link. It is checked for changes every hour."
-msgstr ""
-
-msgid "Subscribe"
-msgstr ""
-
-msgid "Could not subscribe: {e}"
-msgstr ""
-
-msgid "Unsubscribe from {name}?"
-msgstr ""
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-msgid "Delete {name}?"
-msgstr ""
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
-
-msgid "{name} Cannot Be Deleted"
-msgstr ""
-
-msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
-msgstr ""
-
-msgid "Open Settings"
-msgstr ""
-
-msgid "Previous Day"
-msgstr ""
-
-msgid "Next Day"
-msgstr ""
-
-msgid "Coming Up"
-msgstr ""
-
-msgid "No events in the week ahead."
-msgstr ""
-
-msgid "No events in the next {n} day."
-msgid_plural "No events in the next {n} days."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Nothing Coming Up"
-msgstr ""
-
-msgid "More Details…"
-msgstr ""
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-msgid "New Event…"
-msgstr ""
-
-msgid "In {n} hour"
-msgid_plural "In {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "In {n} minute"
-msgid_plural "In {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{when}, at {time}"
-msgstr ""
-
-msgid "Now, until {time}"
-msgstr ""
-
-msgid "Every Day"
 msgstr ""

@@ -14,6 +14,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
+msgid "Primary key"
+msgstr ""
+
+msgid "Subkey"
+msgstr ""
+
+msgid "created {date}"
+msgstr ""
+
+msgid "Not valid"
+msgstr ""
+
+msgid "secret key available"
+msgstr ""
+
+msgid "Fingerprint"
+msgstr ""
+
+msgid "Copy Fingerprint"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Sequoia’s key store"
+msgstr ""
+
+msgid "Sequoia’s certificate store"
+msgstr ""
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+msgid "Key Details"
+msgstr ""
+
+msgid "Forget Passphrase"
+msgstr ""
+
+msgid "gpgsm {version} found."
+msgstr ""
+
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr ""
+
+msgid "No certificate of your own"
+msgstr ""
+
 msgid "Import one with gpgsm --import."
 msgstr ""
 
@@ -233,92 +320,4 @@ msgid "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main
 msgstr ""
 
 msgid "Off leaves only the unified section."
-msgstr ""
-
-msgid "Top of the sidebar"
-msgstr ""
-
-msgid "Bottom of the sidebar"
-msgstr ""
-
-msgid "Cards"
-msgstr ""
-
-msgid "Single line"
-msgstr ""
-
-msgid "Top of the list"
-msgstr ""
-
-msgid "Bottom of the list"
-msgstr ""
-
-msgid "Under the text"
-msgstr ""
-
-msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
-msgstr ""
-
-msgid "Software"
-msgstr ""
-
-msgid "F11 switches fullscreen on and off."
-msgstr ""
-
-msgid "A year"
-msgstr ""
-
-msgid "90 days"
-msgstr ""
-
-msgid "30 days"
-msgstr ""
-
-msgid "Bottom of the window"
-msgstr ""
-
-msgid "Top of the window"
-msgstr ""
-
-#. Above every group, as it is about them all.
-msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
-msgstr ""
-
-msgid "Restore Default"
-msgstr ""
-
-msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-
-msgid "Press a key for “{action}”."
-msgstr ""
-
-msgid "Set Shortcut"
-msgstr ""
-
-msgid "Remove Key"
-msgstr ""
-
-msgid "Replace"
-msgstr ""
-
-msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
-msgstr ""
-
-msgid "Restore the Default Shortcuts?"
-msgstr ""
-
-msgid "Every key changed here goes back to its default."
-msgstr ""
-
-msgid "Restore"
-msgstr ""
-
-msgid "Translation"
-msgstr ""
-
-msgid "MCP"
-msgstr ""
-
-msgid "Your changes are lost if you discard them."
 msgstr ""

@@ -14,6 +14,93 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
+msgid "LDAP Directory"
+msgstr ""
+
+msgid "Off removes it from the sidebar."
+msgstr ""
+
+msgid "Look again for address books"
+msgstr ""
+
+msgid "Add Address Book…"
+msgstr ""
+
+msgid "New Contacts"
+msgstr ""
+
+msgid "Save new contacts in"
+msgstr ""
+
+msgid "Unless another is picked when the contact is made."
+msgstr ""
+
+msgid "In Mail"
+msgstr ""
+
+msgid "Show names from Contacts"
+msgstr ""
+
+msgid "Saved addresses show the contact’s name, not the mail’s."
+msgstr ""
+
+msgid "Show the Reply-To sender"
+msgstr ""
+
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "Keep the search field open"
+msgstr ""
+
+msgid "Address Book"
+msgstr ""
+
+msgid "Looking for address books on {name}…"
+msgstr ""
+
+msgid "Edit Group"
+msgstr ""
+
+msgid "Delete Group…"
+msgstr ""
+
+msgid "New Group"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "Show or hide"
+msgstr ""
+
+msgid "Add contacts in the Contacts view to see them here."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
+msgstr ""
+
+msgid "Rename Address Book"
+msgstr ""
+
+msgid "Use Its Own Name"
+msgstr ""
+
+msgid "Move Contact?"
+msgstr ""
+
+msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
+msgstr ""
+
 msgid "Move {n} Contact?"
 msgid_plural "Move {n} Contacts?"
 msgstr[0] ""
@@ -248,7 +335,7 @@ msgstr[2] ""
 msgid "New contact or group"
 msgstr ""
 
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of GNOME Contacts are listed here too."
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
 msgstr ""
 
 msgid "Search contacts (Ctrl+F)"
@@ -265,90 +352,3 @@ msgid_plural "{n} messages"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "Import All…"
-msgstr ""
-
-msgid "Search senders and subjects"
-msgstr ""
-
-msgid "{sender}, {subject}, {date}"
-msgstr ""
-
-msgid "Icon"
-msgstr ""
-
-msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
-msgstr ""
-
-msgid "Writing"
-msgstr ""
-
-msgid "Move down the list without opening"
-msgstr ""
-
-msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Open the message the cursor is on"
-msgstr ""
-
-msgid "Close the conversation, back to the list"
-msgstr ""
-
-msgid "Expand every message of the conversation"
-msgstr ""
-
-msgid "Collapse every message of the conversation"
-msgstr ""
-
-msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
-msgstr ""
-
-msgid "Go forward again"
-msgstr ""
-
-msgid "Switch to the message read before, and back"
-msgstr ""
-
-msgid "Reply in a window"
-msgstr ""
-
-msgid "Reply to all in a window"
-msgstr ""
-
-msgid "Forward in a window"
-msgstr ""
-
-msgid "Archive the conversation"
-msgstr ""
-
-msgid "Archive the conversation and open the older one"
-msgstr ""
-
-msgid "Archive the conversation and open the newer one"
-msgstr ""
-
-msgid "Delete permanently, without going to Trash"
-msgstr ""
-
-msgid "Star or remove star"
-msgstr ""
-
-msgid "Mark the conversation as read"
-msgstr ""
-
-msgid "Mark the conversation as unread and close it"
-msgstr ""
