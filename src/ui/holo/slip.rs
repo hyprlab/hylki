@@ -29,32 +29,47 @@ const BESIDE_FACE: f32 = 13.0;
 const DOT: f32 = 8.0;
 const ICON: f32 = 13.0;
 
-/// How much of its account's color is in the open message's slip.
-const OPEN: f32 = 0.24;
+/// What the open message's slip wears: the desktop's accent, as the selected
+/// row of the message list does.
+#[derive(Clone, Copy)]
+pub(super) struct Accent {
+    ground: gdk::RGBA,
+    ink: gdk::RGBA,
+}
 
-/// What `page`'s slip was drawn from, as a number.
-pub(super) fn mark(page: &Page, open: bool, width: f32, inks: &Inks, scale: f32) -> u64 {
+impl Accent {
+    #[allow(deprecated)] // lookup_color: named theme colors have no successor yet
+    pub(super) fn of(widget: &gtk::Widget) -> Self {
+        let style = widget.style_context();
+        let ground = style.lookup_color("accent_bg_color").unwrap_or_else(|| adw::StyleManager::default().accent_color_rgba());
+        Self { ground, ink: style.lookup_color("accent_fg_color").unwrap_or(gdk::RGBA::WHITE) }
+    }
+}
+
+/// What `page`'s slip was drawn from, as a number. One with an accent is that
+/// of the open message.
+pub(super) fn mark(page: &Page, open: Option<Accent>, width: f32, inks: &Inks, scale: f32) -> u64 {
     let mut h = std::hash::DefaultHasher::new();
-    (&page.sender, &page.subject, &page.short, page.marks, open, page.face.is_some()).hash(&mut h);
+    (&page.sender, &page.subject, &page.short, page.marks, open.is_some(), page.face.is_some()).hash(&mut h);
     page.begins.hash(&mut h);
     [width, scale, inks.paper.red(), inks.ink.red(), page.color.red(), page.color.green(), page.color.blue()].map(f32::to_bits).hash(&mut h);
+    if let Some(Accent { ground, ink }) = open {
+        [ground.red(), ground.green(), ground.blue(), ink.red()].map(f32::to_bits).hash(&mut h);
+    }
     h.finish()
 }
 
 /// The slip of `page`, `width` window pixels wide, that of the `open` message
 /// or another.
-pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, open: bool, inks: &Inks, width: f32, scale: f32) -> gdk::Texture {
+pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, open: Option<Accent>, inks: &Inks, width: f32, scale: f32) -> gdk::Texture {
     let snap = gtk::Snapshot::new();
     snap.scale(scale, scale);
     let size = (width, HIGH);
     let ground = graphene::Rect::new(0.0, 0.0, size.0, size.1);
-    snap.append_color(&inks.paper, &ground);
-    if open {
-        let mut tint = page.color;
-        tint.set_alpha(OPEN);
-        snap.append_color(&tint, &ground);
-    }
-    let faint = |a: f32| gdk::RGBA::new(inks.ink.red(), inks.ink.green(), inks.ink.blue(), a);
+    snap.append_color(&open.map_or(inks.paper, |o| o.ground), &ground);
+    let ink = open.map_or(inks.ink, |o| o.ink);
+    // On the accent the small print must be stronger to be read as well.
+    let faint = |a: f32| gdk::RGBA::new(ink.red(), ink.green(), ink.blue(), if open.is_some() { a.max(0.85) } else { a });
     let put = |layout: &pango::Layout, x: f32, y: f32, color: &gdk::RGBA| {
         snap.save();
         snap.translate(&graphene::Point::new(x, y));
@@ -72,7 +87,7 @@ pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, 
     let Marks { unread, starred, files, count, .. } = page.marks;
 
     if unread {
-        disc((LEFT - DOT) / 2.0, (HIGH - DOT) / 2.0, DOT, &page.color);
+        disc((LEFT - DOT) / 2.0, (HIGH - DOT) / 2.0, DOT, &if open.is_some() { ink } else { page.color });
     }
     let circle = graphene::Rect::new(LEFT, (HIGH - FACE) / 2.0, FACE, FACE);
     match &page.face {
@@ -112,9 +127,9 @@ pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, 
     };
     if starred {
         to -= ICON + 6.0;
-        icon("starred-symbolic", to, y + (lines[0] - ICON) / 2.0, gdk::RGBA::new(0.96, 0.72, 0.16, 1.0));
+        icon("starred-symbolic", to, y + (lines[0] - ICON) / 2.0, if open.is_some() { ink } else { gdk::RGBA::new(0.96, 0.72, 0.16, 1.0) });
     }
-    put(&who(to), left, y, &inks.ink);
+    put(&who(to), left, y, &ink);
     y += lines[0] + 1.0;
 
     let mut to = right;
@@ -122,9 +137,9 @@ pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, 
         let many = set(widget, &count.to_string(), 11.0, pango::Weight::Bold, 1, 60.0);
         let chip = graphene::Rect::new(to - (wide(&many) + 12.0).max(18.0), y + (lines[1] - 16.0) / 2.0, (wide(&many) + 12.0).max(18.0), 16.0);
         snap.push_rounded_clip(&gsk::RoundedRect::from_rect(chip, 8.0));
-        snap.append_color(&faint(0.13), &chip);
+        snap.append_color(&if open.is_some() { ink } else { faint(0.13) }, &chip);
         snap.pop();
-        put(&many, chip.x() + (chip.width() - wide(&many)) / 2.0, chip.y() + (16.0 - high(&many)) / 2.0, &faint(0.80));
+        put(&many, chip.x() + (chip.width() - wide(&many)) / 2.0, chip.y() + (16.0 - high(&many)) / 2.0, &open.map_or(faint(0.80), |o| o.ground));
         to = chip.x();
     }
     if files {

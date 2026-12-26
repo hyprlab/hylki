@@ -344,13 +344,15 @@ impl HoloStage {
         let inks = inner.look.borrow().as_ref().map(|(_, i)| *i);
         let (Some(renderer), Some(inks)) = (native.renderer(), inks) else { return (false, false) };
         let scale = native.surface().map_or(1.0, |s| s.scale()) as f32 * LARGER;
+        // Asked for each time, as the desktop can change it at any moment.
+        let accent = slip::Accent::of(inner.stage.upcast_ref());
         let since = Instant::now();
         let mut set = false;
         for index in seen.clone().chain(all.clone()) {
             let (key, page, open, mark) = {
                 let wall = inner.wall.borrow();
                 let Some(tile) = wall.tile(index) else { continue };
-                let open = inner.listing.reel.borrow().is_open(tile.key);
+                let open = inner.listing.reel.borrow().is_open(tile.key).then_some(accent);
                 let mark = slip::mark(&tile.page, open, column.list.w, &inks, scale);
                 if inner.painter.borrow().as_ref().is_none_or(|p| p.has_slip(tile.key, mark)) {
                     continue;

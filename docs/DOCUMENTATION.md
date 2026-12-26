@@ -3100,7 +3100,8 @@ keys as usual.
 
 Each slip of the list says who wrote, when, what about and how it begins, with a
 dot on unread mail and the star, paperclip and number of messages that the
-message list has. The slip of the open message is tinted and stands forward.
+message list has. The slip of the open message has your desktop's accent color and stands
+forward.
 
 - A click on a slip unfolds its message into the middle of the window, and the one
   before folds back into its own slip.
