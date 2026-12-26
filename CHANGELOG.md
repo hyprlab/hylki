@@ -23,7 +23,7 @@
   over the text. It is wider where the window has the room.
 
 - **Translations:** Greek (PR #886 by Yiannis Ioannides), 3259 of 3259 strings
-  translated.
+  translated; Japanese (PR #881 by inryoku), 3259 of 3259.
 
 ## 2.3.0 — 2026-12-24
 
