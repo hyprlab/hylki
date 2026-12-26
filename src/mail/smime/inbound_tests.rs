@@ -411,7 +411,18 @@ fn a_failed_key_of_ones_own_is_no_missing_certificate() {
     );
     let missing = "Encrypted to a certificate you do not have.";
     // Someone else's certificate that is in the keybox, without its key.
-    assert_eq!(says("EF01", "No SmartCard daemon"), missing);
+    // gpgsm names the missing smart card daemon or device differently from
+    // one setup to another, and says nothing about a certificate it found.
+    for reason in ["No SmartCard daemon", "No such device"] {
+        let log = format!(
+            "gpgsm: encrypted to rsa4096 key EF01\n\
+             gpgsm: error decrypting session key: {reason}\n\
+             gpgsm: decrypting session key failed: {reason}\n\
+             [GNUPG:] DECRYPTION_FAILED\n\
+             gpgsm: message decryption failed: {reason} <SCD>\n"
+        );
+        assert_eq!(why_not_decrypted(&log, "", own), missing);
+    }
     let none = "gpgsm: failed to find the certificate: Not found\n";
     assert_eq!(why_not_decrypted(none, "", own), missing);
 }

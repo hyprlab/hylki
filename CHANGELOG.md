@@ -5,6 +5,10 @@
 - **Fixed: two or three preview lines were cut off** (#885, reported by
   yioannides). With **Preview Lines** set above one, the rows in the message
   list stayed one line tall. They grow to fit again.
+- **Fixed: the reason an S/MIME message can't be opened on Arch Linux** (PR
+  #883 by bjesus). A message encrypted to a certificate you don't have the key
+  of said "No such device" with some versions of GnuPG. The tests that
+  stopped 2.3.0 from building there pass again.
 
 ## 2.3.0 — 2026-12-24
 
