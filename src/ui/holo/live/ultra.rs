@@ -3,11 +3,13 @@
 //! light is traced or guessed for each point of that, gathered over the
 //! pictures that follow each other, and only then made into one.
 
-mod card;
+pub(super) mod card;
 mod growth;
-mod rays;
+pub(super) mod rays;
+pub(super) mod settle;
 mod skins;
-mod targets;
+pub(super) mod targets;
+pub(super) mod tracer;
 
 use std::sync::Arc;
 
@@ -28,8 +30,10 @@ use super::shape::{cross, dot, faces, step, unit, Dice, Shape, PARTS, POINT, V3}
 use super::sky::program;
 use super::stand::{stands, Crowd, Place, Stand};
 use super::{Frame, Ready, Set};
-use rays::{Rays, Scene, Stands, Thing, BEAST, BEASTLY, HUES, LIVES, SAND};
-use targets::{depths, sheet, soften, Of, Target};
+use rays::{Follows, Rays, Scene, Stands, Thing, BEAST, BEASTLY, HUES, LIVES, SAND};
+use settle::{Film, Settle, Shade, Sheets, Shot};
+use targets::{sheet, soften, Of, Target};
+use tracer::Tracer;
 
 const TAU: &str = "const float TAU = 6.2831853;\n";
 const WATER: &str = include_str!("ultra/water.glsl");
@@ -214,7 +218,8 @@ impl Built {
             let run = &self.crowd.places.all[*first as usize..(first + count) as usize];
             things.extend(run.iter().map(|p| Thing { shape: Self::solid(n), hue: p[1][1] as u32, stands: stands(p) }));
         }
-        Rays::new(on, &shapes, &things, ROW)
+        let how = Follows { code: rays::compiled(), told: size_of::<Scene>(), tint: |[open, how, out, young]| [open, how / 16.0, out, young], list: Vec::new() };
+        Rays::new(on, &shapes, &things, ROW, &how)
     }
 }
 
@@ -312,14 +317,9 @@ struct Programs {
     animal: Program,
     clear: Program,
     guess: Program,
-    gather: Program,
-    smooth: Program,
     light: Program,
     beams: Program,
-    add: Program,
-    resolve: Program,
     motes: Program,
-    finish: Program,
 }
 
 impl Programs {
@@ -340,139 +340,17 @@ impl Programs {
             animal: beast("animals", "", &[&[MADE], &coats[..]].concat())?,
             clear: beast("jellyfish", "#define CLEAR\nout vec4 oColor;\n", &coats)?,
             guess: over("guessed light", &[include_str!("ultra/guess.frag")])?,
-            gather: over("gathered light", &[include_str!("ultra/gather.frag")])?,
-            smooth: over("smoothed light", &[include_str!("ultra/smooth.frag")])?,
             light: over("light", &["const float TILE = 14.0;\nconst float SHINY = 2.0;\n", include_str!("ultra/light.frag")])?,
             beams: over("beams", &["const float TILE = 14.0;\n", include_str!("ultra/beams.frag")])?,
-            add: over("one on the other", &["in vec2 vUv;\nuniform highp sampler2D uNow;\nout vec4 oColor;\nvoid main() {\n    oColor = vec4(textureLod(uNow, vUv, 0.0).rgb, 0.0);\n}\n"])?,
-            resolve: over("edges", &[include_str!("ultra/resolve.frag")])?,
             motes: program(gl, "motes", &[include_str!("ultra/motes.vert")], &[TAU, WATER, include_str!("ultra/motes.frag")])?,
-            finish: over("the picture", &[include_str!("ultra/finish.frag")])?,
         })
     }
 
     fn close(self, gl: &Gl) {
-        let Self { net, above, beasts_above, open, stand, fans, coat, animal, clear, guess, gather, smooth, light, beams, add, resolve, motes, finish } = self;
-        for p in [net, above, beasts_above, open, stand, fans, coat, animal, clear, guess, gather, smooth, light, beams, add, resolve, motes, finish] {
+        let Self { net, above, beasts_above, open, stand, fans, coat, animal, clear, guess, light, beams, motes } = self;
+        for p in [net, above, beasts_above, open, stand, fans, coat, animal, clear, guess, light, beams, motes] {
             gl.drop_program(p);
         }
-    }
-}
-
-/// All that is as large as the picture.
-struct Sheets {
-    size: (i32, i32),
-    traced: bool,
-    /// Of the first pass: which thing is there and where on it, as the
-    /// colors and the way it faces are for all but what stands.
-    which: [Picture; 2],
-    /// Color, faces, then what Vulkan reads as well.
-    base: Picture,
-    faces: Picture,
-    glow: Picture,
-    place: Picture,
-    /// The light of this picture alone.
-    sun: Picture,
-    light: Picture,
-    /// Those gathered, this time's and last time's: the sun, the light, how
-    /// old they are, and the places they are for.
-    kept: [[Picture; 4]; 2],
-    soft: [[Picture; 2]; 2],
-    lit: Picture,
-    beams: Picture,
-    held: [Picture; 2],
-    done: Picture,
-    depth: glow::Renderbuffer,
-    first: Target,
-    coat: Target,
-    guess: Option<Target>,
-    gather: [Target; 2],
-    smooth: [Target; 2],
-    lights: Target,
-    beam: Target,
-    resolve: [Target; 2],
-    finish: Target,
-}
-
-impl Sheets {
-    /// `shared` are those that Vulkan has too, when it traces.
-    fn new(gl: &Gl, size: (i32, i32), shared: Option<[Picture; 4]>) -> Result<Self, String> {
-        let points = || sheet(gl, size, Of::Points);
-        let traced = shared.is_some();
-        let [place, glow, sun, light] = match shared {
-            Some(all) => all,
-            None => [sheet(gl, size, Of::Places)?, points()?, points()?, points()?],
-        };
-        let (base, faces, which) = (points()?, points()?, [points()?, points()?]);
-        let kept = || -> Result<_, String> { Ok([points()?, points()?, points()?, sheet(gl, size, Of::Places)?]) };
-        let kept = [kept()?, kept()?];
-        let soft = [[points()?, points()?], [points()?, points()?]];
-        let half = ((size.0 + 1) / 2, (size.1 + 1) / 2);
-        let (lit, beams, done) = (sheet(gl, size, Of::Light)?, sheet(gl, half, Of::Light)?, sheet(gl, size, Of::Soft)?);
-        let held = [sheet(gl, size, Of::Light)?, sheet(gl, size, Of::Light)?];
-        let depth = depths(gl, size)?;
-        let on = |pictures: &[Picture]| Target::new(gl, pictures, None);
-        Ok(Self {
-            size,
-            traced,
-            first: Target::new(gl, &[which[0], which[1], glow, place], Some(depth))?,
-            coat: on(&[base, faces])?,
-            guess: if traced { None } else { Some(on(&[sun, light])?) },
-            gather: [on(&kept[0][..3])?, on(&kept[1][..3])?],
-            smooth: [on(&soft[0])?, on(&soft[1])?],
-            lights: Target::new(gl, &[lit], Some(depth))?,
-            beam: on(&[beams])?,
-            resolve: [on(&[held[0]])?, on(&[held[1]])?],
-            finish: on(&[done])?,
-            which,
-            base,
-            faces,
-            glow,
-            place,
-            sun,
-            light,
-            kept,
-            soft,
-            lit,
-            beams,
-            held,
-            done,
-            depth,
-        })
-    }
-
-    fn close(self, gl: &Gl) {
-        let mut own = vec![self.which[0], self.which[1], self.base, self.faces, self.lit, self.beams, self.done];
-        own.extend(self.kept.into_iter().flatten().chain(self.soft.into_iter().flatten()).chain(self.held));
-        if !self.traced {
-            own.extend([self.glow, self.place, self.sun, self.light]);
-        }
-        own.into_iter().for_each(|p| gl.drop_picture(p));
-        let targets = [self.first, self.coat, self.lights, self.beam, self.finish].into_iter().chain(self.gather).chain(self.smooth).chain(self.resolve).chain(self.guess);
-        targets.for_each(|t| t.close(gl));
-        // SAFETY: the name is this context's, and is not used again.
-        unsafe { gl.raw.delete_renderbuffer(self.depth) };
-    }
-}
-
-/// What the sun sees: a picture of the heights of all that stands first.
-struct Shade {
-    picture: Picture,
-    depth: glow::Renderbuffer,
-    target: Target,
-}
-
-impl Shade {
-    fn new(gl: &Gl, side: i32) -> Result<Self, String> {
-        let (picture, depth) = (sheet(gl, (side, side), Of::Depth)?, depths(gl, (side, side))?);
-        Ok(Self { picture, depth, target: Target::new(gl, &[picture], Some(depth))? })
-    }
-
-    fn close(self, gl: &Gl) {
-        self.target.close(gl);
-        gl.drop_picture(self.picture);
-        // SAFETY: as above.
-        unsafe { gl.raw.delete_renderbuffer(self.depth) };
     }
 }
 
@@ -486,17 +364,6 @@ fn from_sun() -> [f32; 16] {
     // What is nearest to the sun is in front.
     let rows = [row(side, wide), row(other, high), row(SUN.map(|c| -c), deep), [0.0, 0.0, 0.0, 1.0]];
     std::array::from_fn(|n| rows[n % 4][n / 4])
-}
-
-/// Numbers spread evenly, for where a picture is taken from.
-fn halton(mut n: u32, base: u32) -> f32 {
-    let (mut sum, mut part) = (0.0, 1.0);
-    while n > 0 {
-        part /= base as f32;
-        sum += part * (n % base) as f32;
-        n /= base;
-    }
-    sum
 }
 
 pub(super) struct Reef {
@@ -517,11 +384,8 @@ pub(super) struct Reef {
     shade: Shade,
     beasts: Shade,
     sheets: Option<Sheets>,
-    rays: Option<Rays>,
-    /// Those that are being got ready.
-    coming: Option<std::thread::JoinHandle<Result<Rays, String>>>,
-    /// Whether it has been tried to trace rays, or to do without.
-    tried: Option<bool>,
+    settle: Settle,
+    tracer: Tracer,
     guests: Guests,
     /// Where the animals are, and where they were in the last picture.
     places: [Table; 2],
@@ -562,9 +426,8 @@ impl Reef {
             shade: Shade::new(gl, SHADE)?,
             beasts: Shade::new(gl, SHADE / 2)?,
             sheets: None,
-            rays: None,
-            coming: None,
-            tried: None,
+            settle: Settle::new(gl, &Film { vivid: 1.12, bright: 1.85 })?,
+            tracer: Tracer::default(),
             guests: Guests::new(built.ground.clone()),
             places: [table()?, table()?],
             runs: None,
@@ -577,83 +440,20 @@ impl Reef {
     }
 
     /// Trace rays or do without, as the settings have it and the card can.
-    /// Until they are there it goes on without.
     fn choose(&mut self, gl: &Gl, wanted: bool) {
-        if self.tried != Some(wanted) {
-            self.tried = Some(wanted);
-            if wanted && self.coming.is_none() {
-                match Shares::of(gl) {
-                    Ok(on) => {
-                        let built = self.built.clone();
-                        self.coming = Some(std::thread::spawn(move || {
-                            super::step_back();
-                            built.rays(on)
-                        }));
-                    }
-                    Err(e) => tracing::info!(target: "hylki::holo", "no ray tracing: {e}"),
-                }
-            }
-            if self.rays.is_some() {
-                self.trace_with(gl, None);
-            }
-        }
-        if let Some(coming) = self.coming.take_if(|c| c.is_finished()) {
-            match coming.join().unwrap_or_else(|_| Err("it broke off".into())) {
-                Ok(rays) if wanted => {
-                    tracing::info!(target: "hylki::holo", "the card traces rays");
-                    self.trace_with(gl, Some(rays));
-                }
-                Ok(rays) => rays.close(gl),
-                Err(e) => tracing::info!(target: "hylki::holo", "no ray tracing: {e}"),
-            }
-        }
-    }
-
-    /// The pictures are shared with those that trace, and go with them.
-    fn trace_with(&mut self, gl: &Gl, rays: Option<Rays>) {
-        if let Some(sheets) = self.sheets.take() {
-            sheets.close(gl);
-        }
-        if let Some(rays) = std::mem::replace(&mut self.rays, rays) {
-            rays.close(gl);
-        }
+        let built = &self.built;
+        let build = || {
+            let built = built.clone();
+            move |on| built.rays(on)
+        };
+        self.tracer.choose(gl, &mut self.sheets, wanted, build);
     }
 
     fn fit(&mut self, gl: &Gl, size: (i32, i32)) -> Result<(), String> {
-        if self.sheets.as_ref().is_some_and(|s| s.size == size) {
-            return Ok(());
+        if self.tracer.fit(gl, &mut self.sheets, size)? {
+            self.since = 0;
         }
-        if let Some(sheets) = self.sheets.take() {
-            sheets.close(gl);
-        }
-        self.since = 0;
-        let mut shared = None;
-        if let Some(mut rays) = self.rays.take() {
-            match rays.fit(gl, size) {
-                Ok(s) => {
-                    shared = Some([s.place.picture, s.faces.picture, s.sun.picture, s.light.picture]);
-                    self.rays = Some(rays);
-                }
-                Err(e) => {
-                    tracing::warn!(target: "hylki::holo", "no ray tracing at {size:?}: {e}");
-                    rays.close(gl);
-                }
-            }
-        }
-        self.sheets = Some(Sheets::new(gl, size, shared)?);
         Ok(())
-    }
-
-    fn with<'a>(&self, frame: &'a Frame, program: &'a Program, shift: [f32; 2]) -> Uniforms<'a> {
-        let u = frame.gl.use_program(program);
-        frame.eye.show(&u, false);
-        u.f("uSecs", frame.secs)
-            .f("uBefore", self.secs.unwrap_or(frame.secs))
-            .v2("uShift", shift[0], shift[1])
-            .v2("uSize", frame.size.0 as f32, frame.size.1 as f32)
-            .f("uTurn", (self.taken % 4096) as f32)
-            .f("uFresh", if self.since == 0 { 1.0 } else { 0.0 });
-        u
     }
 
     /// The net of light the waves make just now.
@@ -693,18 +493,18 @@ impl Reef {
     }
 
     /// What is where: the first pass.
-    fn draw_first(&self, frame: &Frame, sheets: &Sheets, runs: &[(i32, i32); SHAPES], shift: [f32; 2]) {
-        let gl = frame.gl;
+    fn draw_first(&self, shot: &Shot, sheets: &Sheets, runs: &[(i32, i32); SHAPES]) {
+        let (frame, gl) = (shot.frame, shot.frame.gl);
         sheets.first.onto(gl, 0.0);
         // SAFETY: plain state on the current context.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
-        self.with(frame, &self.programs.open, shift);
+        shot.with(&self.programs.open);
         gl.draw(&self.square);
         // SAFETY: as above.
         unsafe { gl.raw.enable(glow::DEPTH_TEST) };
-        let u = self.with(frame, &self.programs.animal, shift);
+        let u = shot.with(&self.programs.animal);
         self.draw_animals(frame, &u, runs, |shape| shape != guests::JELLY);
-        let u = self.with(frame, &self.programs.stand, shift);
+        let u = shot.with(&self.programs.stand);
         self.stand.show(&u, 0);
         // SAFETY: as above. The faces are laid outward, so the far side of
         // what is closed can be left out.
@@ -715,13 +515,13 @@ impl Reef {
         self.stand.draw_some(gl, &u, 1.0, |n| Built::sides(n) == Sides::Both);
         u.i("uFirst", -1);
         gl.draw(&self.bed);
-        let u = self.with(frame, &self.programs.fans, shift);
+        let u = shot.with(&self.programs.fans);
         self.stand.show(&u, 0);
         u.table("uLeaves", 1, self.leaves);
         self.stand.draw_some(gl, &u, 1.0, |n| Built::sides(n) == Sides::Picture);
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
-        let u = self.with(frame, &self.programs.coat, shift);
+        let u = shot.with(&self.programs.coat);
         for (unit, (name, picture)) in [("uBase", sheets.which[0]), ("uFaces", sheets.which[1]), ("uFolded", sheets.glow), ("uPlace", sheets.place)].into_iter().enumerate() {
             u.picture(name, unit as u32, Some(&picture));
         }
@@ -731,10 +531,10 @@ impl Reef {
     }
 
     /// What of the sun and of all that is around gets to each point.
-    fn find_light(&mut self, frame: &Frame, runs: &[(i32, i32); SHAPES], sun: &[f32; 16]) -> Result<(), String> {
-        let gl = frame.gl;
+    fn find_light(&mut self, shot: &Shot, runs: &[(i32, i32); SHAPES], sun: &[f32; 16]) -> Result<(), String> {
+        let (frame, gl) = (shot.frame, shot.frame.gl);
         let (w, h) = frame.size;
-        if let Some(rays) = &mut self.rays {
+        if let Some(rays) = &mut self.tracer.rays {
             let mut scene = Scene { eye: [0.0; 4], size: [w, h, (self.taken % 65_536) as i32, 1], living: [[0.0; 4]; 3 * HUES], beasts: [[0.0; 4]; BEASTLY] };
             scene.eye[..3].copy_from_slice(&frame.eye.at);
             for (to, from) in scene.living.iter_mut().zip(living()) {
@@ -757,13 +557,13 @@ impl Reef {
         // SAFETY: plain state on the current context.
         unsafe { gl.raw.enable(glow::DEPTH_TEST) };
         self.beasts.target.onto(gl, -1000.0);
-        let u = self.with(frame, &self.programs.beasts_above, [0.0; 2]);
+        let u = shot.flat(&self.programs.beasts_above);
         u.matrix("uSee", sun);
         self.draw_animals(frame, &u, runs, |shape| shape != guests::JELLY);
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
         if let Some(guess) = &sheets.guess {
-            let u = self.with(frame, &self.programs.guess, [0.0; 2]);
+            let u = shot.flat(&self.programs.guess);
             u.picture("uPlace", 0, Some(&sheets.place))
                 .picture("uFaces", 1, Some(&sheets.glow))
                 .picture("uBase", 2, Some(&sheets.base))
@@ -775,41 +575,6 @@ impl Reef {
             guess.fill(gl, &self.square);
         }
         Ok(())
-    }
-
-    /// Gather the light over the pictures and smooth it. Which of the smooth
-    /// ones it ends up on.
-    fn gather(&self, frame: &Frame, s: &Sheets, now: usize) -> usize {
-        let gl = frame.gl;
-        let (is, was) = (&s.kept[now], &s.kept[1 - now]);
-        let u = self.with(frame, &self.programs.gather, [0.0; 2]);
-        for (unit, (name, picture)) in
-            [("uSunNow", s.sun), ("uLightNow", s.light), ("uFaces", s.glow), ("uPlace", s.place), ("uSunWas", was[0]), ("uLightWas", was[1]), ("uAgeWas", was[2]), ("uPlaceWas", was[3])].into_iter().enumerate()
-        {
-            u.picture(name, unit as u32, Some(&picture));
-        }
-        s.gather[now].fill(gl, &self.square);
-        // Where all of it was, for the next one.
-        // SAFETY: plain calls on the current context, between two pictures
-        // of one size and make.
-        unsafe {
-            gl.raw.bind_texture(glow::TEXTURE_2D, Some(is[3].id));
-            gl.raw.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(s.first.frame()));
-            gl.raw.read_buffer(glow::COLOR_ATTACHMENT3);
-            gl.raw.copy_tex_sub_image_2d(glow::TEXTURE_2D, 0, 0, 0, 0, 0, s.size.0, s.size.1);
-            gl.raw.read_buffer(glow::COLOR_ATTACHMENT0);
-        }
-        let mut from = [is[0], is[1]];
-        let mut on = 0;
-        let steps: &[i32] = if self.lean { &[1, 3] } else { &[1, 2, 4, 8] };
-        for (n, step) in steps.iter().enumerate() {
-            on = n % 2;
-            let u = self.with(frame, &self.programs.smooth, [0.0; 2]);
-            u.picture("uSunNow", 0, Some(&from[0])).picture("uLightNow", 1, Some(&from[1])).picture("uFaces", 2, Some(&s.glow)).picture("uPlace", 3, Some(&s.place)).picture("uAge", 4, Some(&is[2])).i("uStep", *step);
-            s.smooth[on].fill(gl, &self.square);
-            from = s.soft[on];
-        }
-        on
     }
 }
 
@@ -833,7 +598,7 @@ impl Set for Reef {
 
     fn heavier(&self) -> f32 {
         // With the rays, by what cards take that trace them.
-        if self.coming.is_some() { 1.7 } else { 1.0 }
+        self.tracer.heavier()
     }
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
@@ -850,9 +615,7 @@ impl Set for Reef {
             gl.change_table(self.places[1 - now], ROW as i32, 2, &fours);
         }
         self.fours = fours;
-        let n = self.taken % 16 + 1;
-        let (w, h) = (frame.size.0 as f32, frame.size.1 as f32);
-        let shift = [(halton(n, 2) - 0.5) * 2.0 / w, (halton(n, 3) - 0.5) * 2.0 / h];
+        let shot = Shot::new(frame, self.secs, self.taken, self.since);
         let sun = from_sun();
         // SAFETY: plain state on the current context.
         unsafe {
@@ -866,7 +629,7 @@ impl Set for Reef {
             // SAFETY: as above.
             unsafe { gl.raw.enable(glow::DEPTH_TEST) };
             self.shade.target.onto(gl, -1000.0);
-            let u = self.with(frame, &self.programs.above, [0.0; 2]);
+            let u = shot.flat(&self.programs.above);
             u.matrix("uSee", &sun);
             self.stand.show(&u, 0);
             u.table("uLeaves", 1, self.leaves);
@@ -877,13 +640,13 @@ impl Set for Reef {
             unsafe { gl.raw.disable(glow::DEPTH_TEST) };
         }
         if let Some(sheets) = &self.sheets {
-            self.draw_first(frame, sheets, &runs, shift);
+            self.draw_first(&shot, sheets, &runs);
         }
-        self.find_light(frame, &runs, &sun)?;
+        self.find_light(&shot, &runs, &sun)?;
         let Some(s) = &self.sheets else { return Ok(()) };
-        let on = self.gather(frame, s, now);
+        let on = self.settle.gather(&shot, s, &self.square, self.lean);
 
-        let u = self.with(frame, &self.programs.light, shift);
+        let u = shot.with(&self.programs.light);
         for (unit, (name, picture)) in [("uBase", s.base), ("uFaces", s.faces), ("uPlace", s.place), ("uSunNow", s.soft[on][0]), ("uLightNow", s.soft[on][1]), ("uNet", self.net)].into_iter().enumerate() {
             u.picture(name, unit as u32, Some(&picture));
         }
@@ -896,7 +659,7 @@ impl Set for Reef {
             gl.raw.enable(glow::BLEND);
             gl.raw.blend_func(glow::ONE, glow::ONE_MINUS_SRC_ALPHA);
         }
-        let u = self.with(frame, &self.programs.clear, shift);
+        let u = shot.with(&self.programs.clear);
         self.draw_animals(frame, &u, &runs, |shape| shape == guests::JELLY);
         // SAFETY: as above.
         unsafe {
@@ -904,36 +667,21 @@ impl Set for Reef {
             gl.raw.disable(glow::DEPTH_TEST);
             gl.raw.disable(glow::BLEND);
         }
-        let u = self.with(frame, &self.programs.beams, shift);
+        let u = shot.with(&self.programs.beams);
         u.picture("uPlace", 0, Some(&s.place)).picture("uNet", 1, Some(&self.net)).picture("uShade", 2, Some(&self.shade.picture)).matrix("uFromSun", &sun);
         s.beam.fill(gl, &self.square);
-        // SAFETY: as above.
-        unsafe {
-            gl.raw.enable(glow::BLEND);
-            gl.raw.blend_func(glow::ONE, glow::ONE);
-        }
-        self.with(frame, &self.programs.add, [0.0; 2]).picture("uNow", 0, Some(&s.beams));
-        s.lights.fill(gl, &self.square);
-        // SAFETY: as above.
-        unsafe { gl.raw.disable(glow::BLEND) };
-        let u = self.with(frame, &self.programs.resolve, [0.0; 2]);
-        u.picture("uNow", 0, Some(&s.lit)).picture("uWas", 1, Some(&s.held[1 - now])).picture("uFaces", 2, Some(&s.glow)).picture("uPlace", 3, Some(&s.place));
-        s.resolve[now].fill(gl, &self.square);
-        self.with(frame, &self.programs.add, [0.0; 2]).picture("uNow", 0, Some(&s.held[now]));
-        s.finish.fill(gl, &self.square);
+        self.settle.add(&shot, s, &self.square, &s.beams);
+        self.settle.resolve(&shot, s, &self.square);
         // SAFETY: as above.
         unsafe {
             gl.raw.enable(glow::BLEND);
             gl.raw.blend_func(glow::ONE, glow::ONE_MINUS_SRC_ALPHA);
         }
-        self.with(frame, &self.programs.motes, [0.0; 2]).picture("uPlace", 0, Some(&s.place));
+        shot.flat(&self.programs.motes).picture("uPlace", 0, Some(&s.place));
         gl.draw_strips(&self.square, 4, 1020);
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::BLEND) };
-        soften(gl, s.done);
-        gl.over(picture);
-        self.with(frame, &self.programs.finish, [0.0; 2]).picture("uNow", 0, Some(&s.done)).picture("uSoft", 1, Some(&s.done));
-        gl.draw(&self.square);
+        self.settle.finish(&shot, s, &self.square, picture);
         self.secs = Some(frame.secs);
         self.runs = Some(runs);
         self.taken = self.taken.wrapping_add(1);
@@ -953,8 +701,8 @@ impl Set for Reef {
         if let Some(sheets) = self.sheets {
             sheets.close(gl);
         }
-        let coming = self.coming.and_then(|c| c.join().ok()?.ok());
-        self.rays.into_iter().chain(coming).for_each(|rays| rays.close(gl));
+        self.tracer.close(gl);
+        self.settle.close(gl);
         self.programs.close(gl);
         self.nets.close(gl);
         gl.drop_picture(self.net);

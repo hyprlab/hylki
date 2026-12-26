@@ -28,11 +28,11 @@ const OPAQUE_FD: u32 = 0x9586;
 const LAYOUT_GENERAL: u32 = 0x958D;
 
 /// Which card it is, and which driver.
-pub(super) type Ids = [[u8; 16]; 2];
+pub(in super::super) type Ids = [[u8; 16]; 2];
 
 /// The calls glow does not know.
 #[derive(Clone, Copy)]
-pub(super) struct Shares {
+pub(in super::super) struct Shares {
     make_memory: unsafe extern "C" fn(i32, *mut u32),
     drop_memory: unsafe extern "C" fn(i32, *const u32),
     tell_memory: unsafe extern "C" fn(u32, u32, *const i32),

@@ -7,7 +7,7 @@ use super::super::super::gl::{Gl, Mesh, Picture};
 
 /// How a picture keeps its points, and how it is read.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub(super) enum Of {
+pub(in super::super) enum Of {
     /// Half floats, read in between.
     Light,
     /// The same, read point by point.
@@ -22,7 +22,7 @@ pub(super) enum Of {
     Soft,
 }
 
-pub(super) fn sheet(gl: &Gl, (width, height): (i32, i32), of: Of) -> Result<Picture, String> {
+pub(in super::super) fn sheet(gl: &Gl, (width, height): (i32, i32), of: Of) -> Result<Picture, String> {
     let (inner, format, kind) = match of {
         Of::Places => (glow::RGBA32F, glow::RGBA, glow::FLOAT),
         Of::Depth => (glow::R32F, glow::RED, glow::FLOAT),
@@ -47,7 +47,7 @@ pub(super) fn sheet(gl: &Gl, (width, height): (i32, i32), of: Of) -> Result<Pict
 }
 
 /// Make a picture's smaller copies.
-pub(super) fn soften(gl: &Gl, picture: Picture) {
+pub(in super::super) fn soften(gl: &Gl, picture: Picture) {
     // SAFETY: plain calls on the current context.
     unsafe {
         gl.raw.bind_texture(glow::TEXTURE_2D, Some(picture.id));
@@ -56,7 +56,7 @@ pub(super) fn soften(gl: &Gl, picture: Picture) {
 }
 
 /// A buffer of depths that several frames can share.
-pub(super) fn depths(gl: &Gl, (w, h): (i32, i32)) -> Result<glow::Renderbuffer, String> {
+pub(in super::super) fn depths(gl: &Gl, (w, h): (i32, i32)) -> Result<glow::Renderbuffer, String> {
     // SAFETY: plain calls on the current context.
     unsafe {
         let id = gl.raw.create_renderbuffer()?;
@@ -67,13 +67,13 @@ pub(super) fn depths(gl: &Gl, (w, h): (i32, i32)) -> Result<glow::Renderbuffer, 
 }
 
 /// Draws on all of its pictures at once. They are not its own.
-pub(super) struct Target {
+pub(in super::super) struct Target {
     frame: glow::Framebuffer,
     size: (i32, i32),
 }
 
 impl Target {
-    pub(super) fn new(gl: &Gl, pictures: &[Picture], depth: Option<glow::Renderbuffer>) -> Result<Self, String> {
+    pub(in super::super) fn new(gl: &Gl, pictures: &[Picture], depth: Option<glow::Renderbuffer>) -> Result<Self, String> {
         // SAFETY: plain calls on the current context.
         unsafe {
             let frame = gl.raw.create_framebuffer()?;
@@ -99,12 +99,12 @@ impl Target {
     }
 
     /// To be read from.
-    pub(super) fn frame(&self) -> glow::Framebuffer {
+    pub(in super::super) fn frame(&self) -> glow::Framebuffer {
         self.frame
     }
 
     /// Draw on it from here, over what is there.
-    pub(super) fn over(&self, gl: &Gl) {
+    pub(in super::super) fn over(&self, gl: &Gl) {
         // SAFETY: plain calls on the current context.
         unsafe {
             gl.raw.bind_framebuffer(glow::FRAMEBUFFER, Some(self.frame));
@@ -113,7 +113,7 @@ impl Target {
     }
 
     /// And cleared to `v`.
-    pub(super) fn onto(&self, gl: &Gl, v: f32) {
+    pub(in super::super) fn onto(&self, gl: &Gl, v: f32) {
         self.over(gl);
         // SAFETY: as above.
         unsafe {
@@ -122,12 +122,12 @@ impl Target {
         }
     }
 
-    pub(super) fn fill(&self, gl: &Gl, square: &Mesh) {
+    pub(in super::super) fn fill(&self, gl: &Gl, square: &Mesh) {
         self.over(gl);
         gl.draw(square);
     }
 
-    pub(super) fn close(self, gl: &Gl) {
+    pub(in super::super) fn close(self, gl: &Gl) {
         // SAFETY: the name is this context's, and is not used again.
         unsafe { gl.raw.delete_framebuffer(self.frame) }
     }

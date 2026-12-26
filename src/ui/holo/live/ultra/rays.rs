@@ -10,33 +10,45 @@ use super::card::{Buffer, Card, Ids, Shared, Shares, Signal};
 
 /// How a shape is colored: as what lives does, by its hue; as sand; or as
 /// this one of the animals.
-pub(super) const LIVES: u32 = 0;
-pub(super) const SAND: u32 = 31;
-pub(super) const BEAST: u32 = 32;
+pub(in super::super) const LIVES: u32 = 0;
+pub(in super::super) const SAND: u32 = 31;
+pub(in super::super) const BEAST: u32 = 32;
 
 /// How many colors and animals the shader has room for.
-pub(super) const HUES: usize = 16;
-pub(super) const BEASTLY: usize = 32;
+pub(in super::super) const HUES: usize = 16;
+pub(in super::super) const BEASTLY: usize = 32;
 
 /// Where something stands: three rows, each a turn and a place.
-pub(super) type Stands = [f32; 12];
+pub(in super::super) type Stands = [f32; 12];
 
 /// A shape in a place, and which of its colors it has.
-pub(super) struct Thing {
-    pub(super) shape: usize,
-    pub(super) hue: u32,
-    pub(super) stands: Stands,
+pub(in super::super) struct Thing {
+    pub(in super::super) shape: usize,
+    pub(in super::super) hue: u32,
+    pub(in super::super) stands: Stands,
 }
 
 /// What the shader is told of a picture, as it lays that out.
 #[repr(C)]
 #[derive(Clone, Copy)]
-pub(super) struct Scene {
-    pub(super) eye: [f32; 4],
+pub(in super::super) struct Scene {
+    pub(in super::super) eye: [f32; 4],
     /// The picture's size, its number, and how many rays a point gets.
-    pub(super) size: [i32; 4],
-    pub(super) living: [[f32; 4]; 3 * HUES],
-    pub(super) beasts: [[f32; 4]; BEASTLY],
+    pub(in super::super) size: [i32; 4],
+    pub(in super::super) living: [[f32; 4]; 3 * HUES],
+    pub(in super::super) beasts: [[f32; 4]; BEASTLY],
+}
+
+/// The program that follows the rays of a scene, and what it is given.
+pub(in super::super) struct Follows {
+    /// Compiled, from tools/gen-holo-rays.py.
+    pub(in super::super) code: &'static [u8],
+    /// How many bytes it is told of each picture.
+    pub(in super::super) told: usize,
+    /// How the four numbers of a point fit in a byte each.
+    pub(in super::super) tint: fn([f32; 4]) -> [f32; 4],
+    /// A list of its own that never changes.
+    pub(in super::super) list: Vec<u32>,
 }
 
 /// One tree of boxes to trace through, and where it is kept.
@@ -56,7 +68,7 @@ struct Turn {
 }
 
 /// The pictures the two hand each other.
-pub(super) struct Sheets {
+pub(in super::super) struct Sheets {
     /// Where each point is and what sort of thing, and how it moves and faces.
     pub(super) place: Shared,
     pub(super) faces: Shared,
@@ -72,7 +84,7 @@ impl Sheets {
     }
 }
 
-pub(super) struct Rays {
+pub(in super::super) struct Rays {
     card: Card,
     pool: vk::CommandPool,
     shapes: Vec<Tree>,
@@ -82,6 +94,7 @@ pub(super) struct Rays {
     points: Buffer,
     order: Buffer,
     kinds: Buffer,
+    list: Buffer,
     layout: vk::DescriptorSetLayout,
     pipes: vk::PipelineLayout,
     trace: vk::Pipeline,
@@ -117,8 +130,13 @@ fn bytes4(v: [f32; 4]) -> u32 {
     v.iter().rev().fold(0, |sum, c| sum << 8 | (c.clamp(0.0, 1.0) * 255.0).round() as u32)
 }
 
-fn compiled() -> Vec<u32> {
-    include_bytes!("rays.spv").as_chunks::<4>().0.iter().map(|w| u32::from_le_bytes(*w)).collect()
+fn words(code: &[u8]) -> Vec<u32> {
+    code.as_chunks::<4>().0.iter().map(|w| u32::from_le_bytes(*w)).collect()
+}
+
+/// Those of the reef.
+pub(super) fn compiled() -> &'static [u8] {
+    include_bytes!("rays.spv")
 }
 
 /// Up to this many triangles are built at a time: a card that is kept busy
@@ -127,9 +145,9 @@ const AT_ONCE: usize = 1_500_000;
 
 impl Rays {
     /// `shapes` with what each is colored like, those `things` that never
-    /// move, and room for `more` that do. This takes a good part of a second,
-    /// and can be done on any thread.
-    pub(super) fn new(on: (Shares, Ids), shapes: &[(&Shape, u32)], things: &[Thing], more: usize) -> Result<Self, String> {
+    /// move, and room for `more` that do, for the program `how`. This takes a
+    /// good part of a second, and can be done on any thread.
+    pub(in super::super) fn new(on: (Shares, Ids), shapes: &[(&Shape, u32)], things: &[Thing], more: usize, how: &Follows) -> Result<Self, String> {
         let card = Card::new(on)?;
         // SAFETY: plain calls on a device this owns, each with what the
         // specification wants of it.
@@ -138,7 +156,9 @@ impl Rays {
             let pool = d
                 .create_command_pool(&vk::CommandPoolCreateInfo::default().queue_family_index(card.family).flags(vk::CommandPoolCreateFlags::RESET_COMMAND_BUFFER), None)
                 .map_err(said)?;
-            let (points, order, kinds) = tables(&card, shapes)?;
+            let (points, order, kinds) = tables(&card, shapes, how.tint)?;
+            let list = card.buffer(4 * how.list.len().max(1) as u64, vk::BufferUsageFlags::STORAGE_BUFFER, true)?;
+            list.write(0, &how.list);
             let trees = grow(&card, pool, shapes)?;
             let room = things.len() + more;
             let (top, bench) = crown(&card, room)?;
@@ -155,12 +175,13 @@ impl Rays {
                 image(6),
                 image(7),
                 vk::DescriptorSetLayoutBinding::default().binding(8).descriptor_type(vk::DescriptorType::UNIFORM_BUFFER),
+                storage(9),
             ]
             .map(|b| b.descriptor_count(1).stage_flags(vk::ShaderStageFlags::COMPUTE));
             let layout = d.create_descriptor_set_layout(&vk::DescriptorSetLayoutCreateInfo::default().bindings(&bindings), None).map_err(said)?;
             let layouts = [layout, layout];
             let pipes = d.create_pipeline_layout(&vk::PipelineLayoutCreateInfo::default().set_layouts(&layouts[..1]), None).map_err(said)?;
-            let code = compiled();
+            let code = words(how.code);
             let module = d.create_shader_module(&vk::ShaderModuleCreateInfo::default().code(&code), None).map_err(said)?;
             let stage = vk::PipelineShaderStageCreateInfo::default().stage(vk::ShaderStageFlags::COMPUTE).module(module).name(c"main");
             let made = d.create_compute_pipelines(vk::PipelineCache::null(), &[vk::ComputePipelineCreateInfo::default().stage(stage).layout(pipes)], None);
@@ -170,7 +191,7 @@ impl Rays {
             let size = |ty, n| vk::DescriptorPoolSize { ty, descriptor_count: n };
             let sizes = [
                 size(vk::DescriptorType::ACCELERATION_STRUCTURE_KHR, 2),
-                size(vk::DescriptorType::STORAGE_BUFFER, 6),
+                size(vk::DescriptorType::STORAGE_BUFFER, 8),
                 size(vk::DescriptorType::STORAGE_IMAGE, 8),
                 size(vk::DescriptorType::UNIFORM_BUFFER, 2),
             ];
@@ -188,12 +209,12 @@ impl Rays {
                     commands: commands[n],
                     done: card.device.create_fence(&vk::FenceCreateInfo::default().flags(vk::FenceCreateFlags::SIGNALED), None).map_err(said)?,
                     things: all,
-                    scene: card.buffer(size_of::<Scene>() as u64, vk::BufferUsageFlags::UNIFORM_BUFFER, true)?,
+                    scene: card.buffer(how.told as u64, vk::BufferUsageFlags::UNIFORM_BUFFER, true)?,
                     set: both[n],
                 })
             };
             let turns = [turn(0)?, turn(1)?];
-            let rays = Self { card, pool, shapes: trees, top, bench, points, order, kinds, layout, pipes, trace, sets, turns, turn: 0, signals: None, room, still: things.len(), sheets: None };
+            let rays = Self { card, pool, shapes: trees, top, bench, points, order, kinds, list, layout, pipes, trace, sets, turns, turn: 0, signals: None, room, still: things.len(), sheets: None };
             rays.bind_tables();
             Ok(rays)
         }
@@ -205,7 +226,7 @@ impl Rays {
             let top = [self.top.id];
             let mut tree = vk::WriteDescriptorSetAccelerationStructureKHR::default().acceleration_structures(&top);
             let whole = |b: &Buffer| [vk::DescriptorBufferInfo::default().buffer(b.id).range(vk::WHOLE_SIZE)];
-            let lists = [whole(&self.points), whole(&self.order), whole(&self.kinds), whole(&turn.scene)];
+            let lists = [whole(&self.points), whole(&self.order), whole(&self.kinds), whole(&turn.scene), whole(&self.list)];
             let write = |at: u32, ty| vk::WriteDescriptorSet::default().dst_set(turn.set).dst_binding(at).descriptor_type(ty);
             let storage = vk::DescriptorType::STORAGE_BUFFER;
             let writes = [
@@ -214,13 +235,14 @@ impl Rays {
                 write(2, storage).buffer_info(&lists[1]),
                 write(3, storage).buffer_info(&lists[2]),
                 write(8, vk::DescriptorType::UNIFORM_BUFFER).buffer_info(&lists[3]),
+                write(9, storage).buffer_info(&lists[4]),
             ];
             self.card.device.update_descriptor_sets(&writes, &[]);
         }
     }
 
     /// The pictures at this size, made anew when it is another.
-    pub(super) fn fit(&mut self, gl: &Gl, size: (i32, i32)) -> Result<&Sheets, String> {
+    pub(in super::super) fn fit(&mut self, gl: &Gl, size: (i32, i32)) -> Result<&Sheets, String> {
         let same = self.sheets.as_ref().is_some_and(|s| (s.place.picture.width, s.place.picture.height) == size);
         if self.signals.is_none() {
             self.signals = Some([self.card.signal()?, self.card.signal()?]);
@@ -253,8 +275,9 @@ impl Rays {
 
     /// Follow the light of a picture whose `place` and `faces` OpenGL has
     /// drawn. From here on it can use the other two.
-    pub(super) fn trace(&mut self, gl: &Gl, scene: &Scene, moving: impl Iterator<Item = Thing>) -> Result<(), String> {
+    pub(in super::super) fn trace<S: Copy>(&mut self, gl: &Gl, scene: &S, moving: impl Iterator<Item = Thing>) -> Result<(), String> {
         let (Some(sheets), Some([given, taken])) = (&self.sheets, &self.signals) else { return Err("no pictures".into()) };
+        let (wide, high) = (sheets.place.picture.width as u32, sheets.place.picture.height as u32);
         let turn = &self.turns[self.turn];
         self.turn = (self.turn + 1) % self.turns.len();
         let (c, d) = (&self.card, &self.card.device);
@@ -281,7 +304,7 @@ impl Rays {
             barrier(c, turn.commands, &sheets.all().map(|s| owned(s, vk::ImageLayout::GENERAL, (vk::QUEUE_FAMILY_EXTERNAL, c.family))));
             d.cmd_bind_pipeline(turn.commands, vk::PipelineBindPoint::COMPUTE, self.trace);
             d.cmd_bind_descriptor_sets(turn.commands, vk::PipelineBindPoint::COMPUTE, self.pipes, 0, &[turn.set], &[]);
-            d.cmd_dispatch(turn.commands, (scene.size[0] as u32).div_ceil(8), (scene.size[1] as u32).div_ceil(8), 1);
+            d.cmd_dispatch(turn.commands, wide.div_ceil(8), high.div_ceil(8), 1);
             barrier(c, turn.commands, &sheets.all().map(|s| owned(s, vk::ImageLayout::GENERAL, (c.family, vk::QUEUE_FAMILY_EXTERNAL))));
             d.end_command_buffer(turn.commands).map_err(said)?;
 
@@ -308,7 +331,7 @@ impl Rays {
         }
     }
 
-    pub(super) fn close(mut self, gl: &Gl) {
+    pub(in super::super) fn close(mut self, gl: &Gl) {
         self.drop_sheets(gl);
         let c = &self.card;
         // SAFETY: nothing runs any more, and each is dropped once.
@@ -325,7 +348,7 @@ impl Rays {
             c.device.destroy_command_pool(self.pool, None);
         }
         self.signals.into_iter().flatten().for_each(|signal| c.drop_signal(signal));
-        let mut buffers = vec![self.top.held, self.bench, self.points, self.order, self.kinds];
+        let mut buffers = vec![self.top.held, self.bench, self.points, self.order, self.kinds, self.list];
         buffers.extend(self.shapes.into_iter().map(|t| t.held));
         for turn in self.turns {
             // SAFETY: as above.
@@ -381,7 +404,7 @@ unsafe fn once(card: &Card, pool: vk::CommandPool, record: impl FnOnce(vk::Comma
 }
 
 /// The lists the shader looks up what a ray has hit in.
-fn tables(card: &Card, shapes: &[(&Shape, u32)]) -> Result<(Buffer, Buffer, Buffer), String> {
+fn tables(card: &Card, shapes: &[(&Shape, u32)], tint: fn([f32; 4]) -> [f32; 4]) -> Result<(Buffer, Buffer, Buffer), String> {
     let (all, corners) = shapes.iter().fold((0, 0), |(p, o), (s, _)| (p + s.len(), o + s.order.len()));
     let storage = vk::BufferUsageFlags::STORAGE_BUFFER;
     let points = card.buffer(8 * all as u64, storage, true)?;
@@ -390,7 +413,7 @@ fn tables(card: &Card, shapes: &[(&Shape, u32)]) -> Result<(Buffer, Buffer, Buff
     let (mut p, mut o) = (0_u64, 0_u64);
     for (n, (shape, how)) in shapes.iter().enumerate() {
         kinds.write(16 * n as u64, &[o as u32, p as u32, *how, 0]);
-        let few: Vec<[u32; 2]> = shape.points.as_chunks::<POINT>().0.iter().map(|v| [folded([v[3], v[4], v[5]]), bytes4([v[6], v[7] / 16.0, v[8], v[9]])]).collect();
+        let few: Vec<[u32; 2]> = shape.points.as_chunks::<POINT>().0.iter().map(|v| [folded([v[3], v[4], v[5]]), bytes4(tint([v[6], v[7], v[8], v[9]]))]).collect();
         points.write(8 * p, &few);
         order.write(4 * o, &shape.order);
         p += few.len() as u64;
@@ -533,7 +556,7 @@ mod tests {
         let source = [head, include_str!("water.glsl"), include_str!("rays.comp")].concat();
         let sum = !source.bytes().fold(!0_u32, |sum, b| (0..8).fold(sum ^ u32::from(b), |s, _| s >> 1 ^ (s & 1) * 0xEDB8_8320));
         assert_eq!(format!("{sum:08x}"), include_str!("rays.sum").trim());
-        assert_eq!(compiled()[0], 0x0723_0203);
+        assert_eq!(words(compiled())[0], 0x0723_0203);
     }
 
     #[test]

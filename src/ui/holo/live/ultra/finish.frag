@@ -45,9 +45,10 @@ void main() {
     c = mix(c, glow(vUv), 0.075);
     vec2 q = vUv - 0.5;
     c *= 1.0 - 0.38 * dot(q, q);
-    // The water has taken color away: some is put back, as one does.
-    c = max(mix(vec3(dot(c, vec3(0.25, 0.60, 0.15))), c, 1.12), 0.0);
-    c = film(c * 1.85);
+    // The air or the water has taken color away: some is put back, as one
+    // does.
+    c = max(mix(vec3(dot(c, vec3(0.25, 0.60, 0.15))), c, VIVID), 0.0);
+    c = film(c * BRIGHT);
     c = mix(c, c * c * (3.0 - 2.0 * c), 0.10);
     c = pow(c, vec3(1.0 / 2.2));
     // Grain finer than a step of color, or the water shows in bands.
