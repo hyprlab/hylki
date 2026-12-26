@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "A notice offers the message back. Ctrl+Z works either way."
+msgstr ""
+
 msgid "Ask before sending without a subject"
 msgstr ""
 

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Folders the account does not have are created."
+msgstr ""
+
 msgid "it could not be read"
 msgstr ""
 
@@ -334,7 +337,4 @@ msgid "The message has not loaded yet."
 msgstr ""
 
 msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
-msgstr ""
-
-msgid "From:"
 msgstr ""

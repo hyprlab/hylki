@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "vCard files"
+msgstr ""
+
 msgid "The name used here and in Contacts. Left blank, it is {own}."
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Move to another address book"
 msgstr ""
 
 msgid "Selected"
-msgstr ""
-
-msgid "Add a person by name or address"
 msgstr ""

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "From:"
+msgstr ""
+
 msgid "Bcc:"
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "Checker"
 msgstr ""
 
 msgid "Harper"
-msgstr ""
-
-msgid "LanguageTool"
 msgstr ""

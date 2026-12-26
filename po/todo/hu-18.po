@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The items below start folded up in the rail. Long-press to open one."
+msgstr ""
+
 msgid "Disabled when classic layout is enabled"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Food"
 msgstr ""
 
 msgid "Nature"
-msgstr ""
-
-msgid "Activities"
 msgstr ""

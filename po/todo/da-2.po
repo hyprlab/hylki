@@ -183,6 +183,9 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Answer a Repeating Event?"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "OpenPGP Key"
 msgstr ""
 
 msgid "In Sequoia’s key store"
-msgstr ""
-
-msgid "Encrypt with S/MIME"
 msgstr ""

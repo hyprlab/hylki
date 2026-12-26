@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Overdue"
+msgstr ""
+
 msgid "Loading the calendar list"
 msgstr ""
 
@@ -329,10 +332,5 @@ msgstr[1] ""
 
 msgid "Every month"
 msgid_plural "Every {n} months"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Every year"
-msgid_plural "Every {n} years"
 msgstr[0] ""
 msgstr[1] ""

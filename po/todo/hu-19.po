@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Activities"
+msgstr ""
+
 msgid "Games"
 msgstr ""
 
@@ -337,6 +340,3 @@ msgid "The invitation has been sent to {n} person."
 msgid_plural "The invitation has been sent to {n} people."
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Added to {calendar}"
-msgstr ""

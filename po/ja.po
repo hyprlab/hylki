@@ -4302,6 +4302,9 @@ msgstr "無題"
 msgid "Deleted “{title}”"
 msgstr "「{title}」を削除しました"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "繰り返す予定を変更しますか？"
 

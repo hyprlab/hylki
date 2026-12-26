@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Not valid"
+msgstr ""
+
 msgid "secret key available"
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Read and edit open drafts"
 msgstr ""
 
 msgid "Drafts an agent prepared. You accept each edit."
-msgstr ""
-
-msgid "Include drafts you started"
 msgstr ""

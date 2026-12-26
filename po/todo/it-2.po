@@ -202,6 +202,9 @@ msgstr ""
 msgid "Deleted “{title}”"
 msgstr ""
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Dim past events"
 msgstr ""
 
 msgid "Show the day's hours"
-msgstr ""
-
-msgid "Shaded outside them. Day and Week open scrolled to their start."
 msgstr ""

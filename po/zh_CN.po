@@ -4097,6 +4097,9 @@ msgstr "无标题"
 msgid "Deleted “{title}”"
 msgstr "已删除“{title}”"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "更改重复事件？"
 

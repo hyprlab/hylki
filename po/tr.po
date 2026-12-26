@@ -4264,6 +4264,9 @@ msgstr ""
 msgid "Deleted “{title}”"
 msgstr ""
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr ""
 

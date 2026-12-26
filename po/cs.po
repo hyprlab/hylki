@@ -4401,6 +4401,9 @@ msgstr "Bez názvu"
 msgid "Deleted “{title}”"
 msgstr "Smazáno „{title}“"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "Změnit opakující se událost?"
 

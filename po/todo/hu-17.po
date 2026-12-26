@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show all senders"
+msgstr ""
+
 msgid "Off shows only who wrote last."
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Every account’s attachments in one place."
 msgstr ""
 
 msgid "Only used when Classic Layout is enabled."
-msgstr ""
-
-msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""

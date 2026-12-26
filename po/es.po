@@ -4423,6 +4423,9 @@ msgstr "Sin título"
 msgid "Deleted “{title}”"
 msgstr "Se eliminó «{title}»"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "¿Cambiar un evento periódico?"
 

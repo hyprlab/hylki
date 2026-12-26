@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Bookmark"
+msgstr ""
+
 msgid "Conversation"
 msgstr ""
 
@@ -337,7 +340,4 @@ msgid "Incoming protocol"
 msgstr ""
 
 msgid "SMTP server (optional)"
-msgstr ""
-
-msgid "SMTP port (default 587)"
 msgstr ""

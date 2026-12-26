@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
 msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
 msgstr ""
 
@@ -326,7 +329,4 @@ msgid "Add Files…"
 msgstr ""
 
 msgid ".eml, .msg and mbox files"
-msgstr ""
-
-msgid "Add Folders…"
 msgstr ""

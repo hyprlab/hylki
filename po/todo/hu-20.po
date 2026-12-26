@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Added to {calendar}"
+msgstr ""
+
 msgid "Could not add it to the calendar: {e}"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Look again for calendars"
 msgstr ""
 
 msgid "Add a CalDAV server"
-msgstr ""
-
-msgid "No accounts with calendars"
 msgstr ""

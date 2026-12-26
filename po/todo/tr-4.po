@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "On date"
+msgstr ""
+
 msgid "After a number of times"
 msgstr ""
 
@@ -341,6 +344,3 @@ msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Read-only"
-msgstr ""

@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Every Week"
+msgstr ""
+
 msgid "Every 2 Weeks"
 msgstr ""
 
@@ -350,7 +353,4 @@ msgid "Download password (leave empty to generate one)"
 msgstr ""
 
 msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
-msgstr ""
-
-msgid "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""

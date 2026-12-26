@@ -4296,6 +4296,9 @@ msgstr "Uden titel"
 msgid "Deleted “{title}”"
 msgstr "Slettede »{title}«"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "Rediger en tilbagevendende begivenhed?"
 

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Add a person by name or address"
+msgstr ""
+
 msgid "No email address · {book}"
 msgstr ""
 
@@ -327,7 +330,4 @@ msgid "Unsnooze"
 msgstr ""
 
 msgid "Keep Folders"
-msgstr ""
-
-msgid "Folders the account does not have are created."
 msgstr ""

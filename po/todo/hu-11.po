@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Send Anyway"
+msgstr ""
+
 msgid "The file was moved or deleted. Attach it again from where it is now."
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "This book has no groups. Group names stay on each contact."
 msgstr ""
 
 msgid "Not imported"
-msgstr ""
-
-msgid "vCard files"
 msgstr ""

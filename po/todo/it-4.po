@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Add Folders…"
+msgstr ""
+
 msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Could not read the password for {email} from the keyring ({e}). It is tri
 msgstr ""
 
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr ""
-
-msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
 msgstr ""

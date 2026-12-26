@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Unit"
+msgstr ""
+
 msgid "Day {n}"
 msgstr ""
 
@@ -341,7 +344,4 @@ msgid "Due Today"
 msgstr ""
 
 msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
 msgstr ""

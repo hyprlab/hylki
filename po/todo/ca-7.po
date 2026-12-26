@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The file holds no events."
+msgstr ""
+
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
 msgstr[0] ""
@@ -341,7 +344,4 @@ msgid "Tasks"
 msgstr ""
 
 msgid "Show tasks in the calendar"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
 msgstr ""
