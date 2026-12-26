@@ -545,44 +545,42 @@ fn fan(seed: u32, half: usize) -> Shape {
     let mut dice = Dice::new(seed);
     let mut shape = Shape::default();
     let twigs = colony::twigs(half);
-    for (turn, size, off) in [(0.0, 1.0, [0.0, 0.0]), (0.45, 0.50, [0.42, 0.10]), (-0.60, 0.42, [-0.40, -0.12])] {
-        let (a, b, c) = (dice.roll() * TAU, dice.between(0.05, 0.11), dice.about(0.12));
-        // Where the leaf is bent to, as in colony.rs.
-        let place = |[x, z]: [f32; 2]| {
-            let t = (z + 0.03) / colony::HIGH;
-            [x, b * (3.2 * x + a).sin() * t + c * t * t + 0.16 * x * x + 0.006 * (47.0 * x + 31.0 * z).sin() * t, z]
+    let (a, b, c) = (dice.roll() * TAU, dice.between(0.05, 0.11), dice.about(0.12));
+    // Where the leaf is bent to, as in colony.rs.
+    let place = |[x, z]: [f32; 2]| {
+        let t = (z + 0.03) / colony::HIGH;
+        [x, b * (3.2 * x + a).sin() * t + c * t * t + 0.16 * x * x + 0.006 * (47.0 * x + 31.0 * z).sin() * t, z]
+    };
+    let mut leaf = Shape::default();
+    // What holds its twigs together shows as a net from afar only.
+    for path in twigs.iter().filter(|p| p[0].1 != colony::HELD) {
+        let points: Vec<V3> = path.iter().map(|(p, _)| place(*p)).collect();
+        let radii: Vec<f32> = path.iter().map(|(_, r)| r * 1.18).collect();
+        let far = |t: f32| {
+            let i = ((t * (path.len() - 1) as f32) as usize).min(path.len() - 1);
+            let p = path[i].0;
+            p[0].hypot(p[1]).min(1.0)
         };
-        let mut leaf = Shape::default();
-        // What holds its twigs together shows as a net from afar only.
-        for path in twigs.iter().filter(|p| p[0].1 != colony::HELD) {
-            let points: Vec<V3> = path.iter().map(|(p, _)| place(*p)).collect();
-            let radii: Vec<f32> = path.iter().map(|(_, r)| r * 1.18).collect();
-            let far = |t: f32| {
-                let i = ((t * (path.len() - 1) as f32) as usize).min(path.len() - 1);
-                let p = path[i].0;
-                p[0].hypot(p[1]).min(1.0)
-            };
-            let thick = radii[0] > 0.0055;
-            leaf.tube(&points, &radii, if thick { 8 } else { 5 }, |t| [0.55 + 0.45 * far(t), TWIGS, 0.0, far(t)]);
-            // Short side twigs, by turns left and right.
-            for (n, pair) in path.windows(2).enumerate() {
-                let ([x, z], [to_x, to_z]) = (pair[0].0, pair[1].0);
-                let (dx, dz) = (to_x - x, to_z - z);
-                let step = dx.hypot(dz);
-                if step < 1e-4 || dice.roll() < 0.30 {
-                    continue;
-                }
-                let side = if n % 2 == 0 { 1.0 } else { -1.0 };
-                let (s, c) = (side * dice.between(0.55, 1.0)).sin_cos();
-                let way = [(dx * c - dz * s) / step, (dx * s + dz * c) / step];
-                let long = dice.between(0.010, 0.026);
-                let on = |t: f32, up: f32| add(place([x + way[0] * long * t + dx / step * up, z + way[1] * long * t + dz / step * up]), [0.0, stands_out(n) * long * t, 0.0]);
-                let out = 0.45 + 0.55 * far(n as f32 / path.len() as f32);
-                leaf.tube(&[on(0.0, 0.0), on(0.55, 0.001), on(1.0, 0.0035)], &[0.0022, 0.0021, 0.0017], 4, |t| [0.7 + 0.3 * t, TWIGS, 0.0, (out + 0.2 * t).min(1.0)]);
+        let thick = radii[0] > 0.0055;
+        leaf.tube(&points, &radii, if thick { 8 } else { 5 }, |t| [0.55 + 0.45 * far(t), TWIGS, 0.0, far(t)]);
+        // Short side twigs, by turns left and right.
+        for (n, pair) in path.windows(2).enumerate() {
+            let ([x, z], [to_x, to_z]) = (pair[0].0, pair[1].0);
+            let (dx, dz) = (to_x - x, to_z - z);
+            let step = dx.hypot(dz);
+            if step < 1e-4 || dice.roll() < 0.30 {
+                continue;
             }
+            let side = if n % 2 == 0 { 1.0 } else { -1.0 };
+            let (s, c) = (side * dice.between(0.55, 1.0)).sin_cos();
+            let way = [(dx * c - dz * s) / step, (dx * s + dz * c) / step];
+            let long = dice.between(0.010, 0.026);
+            let on = |t: f32, up: f32| add(place([x + way[0] * long * t + dx / step * up, z + way[1] * long * t + dz / step * up]), [0.0, stands_out(n) * long * t, 0.0]);
+            let out = 0.45 + 0.55 * far(n as f32 / path.len() as f32);
+            leaf.tube(&[on(0.0, 0.0), on(0.55, 0.001), on(1.0, 0.0035)], &[0.0022, 0.0021, 0.0017], 4, |t| [0.7 + 0.3 * t, TWIGS, 0.0, (out + 0.2 * t).min(1.0)]);
         }
-        shape.put(&leaf, [off[0], off[1], 0.0], turn, size);
     }
+    shape.put(&leaf, [0.0; 3], 0.0, 1.0);
     limb(&mut shape, &eased(&[[0.0, 0.0, -0.12], [0.0, 0.0, -0.02], [0.0, 0.0, 0.05]], 6), &[0.050, 0.042, 0.034, 0.028, 0.024, 0.021, 0.018], 14, 0.05, |_| [0.45, TWIGS, 0.0, 0.0]);
     shape
 }
@@ -782,6 +780,10 @@ pub(super) fn kinds() -> Vec<Kind> {
     for kind in &mut all {
         kind.measure();
     }
+    // A fan has a little more room than its leaf is wide. All that stands on
+    // the reef finds its place by these two, and DENS and HOLES go by that.
+    all[colony::FAN_A].reach = 0.79839313;
+    all[colony::FAN_B].reach = 0.7373779;
     all.push(Kind::of(tuft(51), 1.0, 1.0, (0.10, 0.22), &[colony::GREEN, colony::TAN, colony::RED]));
     all.push(Kind::of(blades(52), 0.5, 1.0, (0.18, 0.36), &[colony::GREEN]));
     all.push(Kind::of(rubble(53), 0.0, 1.0, (0.25, 0.60), &[colony::STONE]));

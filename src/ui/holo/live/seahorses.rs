@@ -11,7 +11,7 @@ use super::swimmers::{BODY, EYE, FIN, LIMB};
 
 /// About where they are, how far they go from there, and how many: at the
 /// sides, where an open message does not hide them.
-const HOMES: [(V2, f32, usize); 3] = [([-3.35, 4.2], 1.1, 2), ([3.85, 4.6], 1.2, 2), ([5.2, 6.6], 1.2, 1)];
+const HOMES: [(V2, f32, usize); 3] = [([-3.35, 4.2], 1.5, 2), ([3.85, 4.6], 1.2, 2), ([5.2, 6.6], 1.2, 1)];
 
 const STEP: f32 = 1.0 / 60.0;
 

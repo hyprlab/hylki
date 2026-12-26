@@ -215,7 +215,7 @@ vec3 swims(vec4 place, vec4 how, out vec3 n) {
     if (uKind <= SHARK) {
         // A wave runs down the body and is widest at the tail. The deep ones
         // hold their bodies stiffer.
-        bool stiff = uKind >= TANG && uKind <= ANGEL;
+        bool stiff = uKind >= TANG && uKind <= ANGEL || uKind >= FLAME && uKind <= COPPER;
         float quick = uKind == SHARK ? 3.2 : 8.5 / (0.6 + how.x), loose = pow(max((stiff ? 0.22 : 0.40) - p.x, 0.0), 1.6);
         float a = 6.0 * p.x + quick * gSecs + beat * 7.0, wide = uKind == SHARK ? 0.16 : 0.24;
         // A few strokes, and then they let themselves glide.

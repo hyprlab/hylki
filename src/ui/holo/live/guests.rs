@@ -1,7 +1,6 @@
 //! Who lives in the reef: small fish, eels, sea horses, crabs, squid and
-//! octopuses that are
-//! always there, and visitors that come out of the blue, pass, and are gone,
-//! never the same two times over.
+//! octopuses that are always there, and visitors that come out of the blue,
+//! pass, and are gone, never the same two times over.
 
 use std::f32::consts::TAU;
 
@@ -28,17 +27,23 @@ pub(super) const CHROMIS: usize = 7;
 pub(super) const FUSILIER: usize = 8;
 pub(super) const PARROT: usize = 9;
 pub(super) const GROUPER: usize = 10;
-pub(super) const SHARK: usize = 11;
-pub(super) const TURTLE: usize = 12;
-pub(super) const MANTA: usize = 13;
-pub(super) const SQUID: usize = 14;
-pub(super) const OCTOPUS: usize = 15;
-pub(super) const MORAY: usize = 16;
-pub(super) const SEAHORSE: usize = 17;
-pub(super) const CRAB: usize = 18;
+pub(super) const GRAMMA: usize = 11;
+pub(super) const FLAME: usize = 12;
+pub(super) const QUEEN: usize = 13;
+pub(super) const POWDER: usize = 14;
+pub(super) const TRIGGER: usize = 15;
+pub(super) const COPPER: usize = 16;
+pub(super) const SHARK: usize = 17;
+pub(super) const TURTLE: usize = 18;
+pub(super) const MANTA: usize = 19;
+pub(super) const SQUID: usize = 20;
+pub(super) const OCTOPUS: usize = 21;
+pub(super) const MORAY: usize = 22;
+pub(super) const SEAHORSE: usize = 23;
+pub(super) const CRAB: usize = 24;
 /// One sees through them, so they come last.
-pub(super) const JELLY: usize = 19;
-pub(super) const SHAPES: usize = 20;
+pub(super) const JELLY: usize = 25;
+pub(super) const SHAPES: usize = 26;
 
 /// How many there may be of all, and in a row of the table that says where.
 pub(super) const ROW: usize = 2048;
@@ -48,22 +53,31 @@ const SOFT: usize = ROW - octopus::MANY * octopus::SPAN;
 const HARD: usize = SOFT - morays::MANY * morays::SPAN;
 const LAST: usize = HARD - crabs::MANY * crabs::SPAN;
 
-pub(super) const HOMES: [Home; 14] = [
+pub(super) const HOMES: [Home; 23] = [
     // By the anemones, and nowhere else.
-    Home { shape: CLOWN, size: 0.27, at: [4.24, 6.95, -8.43], room: [0.32, 0.22, 0.14], many: 5 },
+    Home { shape: CLOWN, size: 0.27, at: [4.06, 6.90, -8.38], room: [0.28, 0.22, 0.14], many: 5 },
     Home { shape: CLOWN, size: 0.25, at: [-2.88, 6.15, -8.21], room: [0.32, 0.20, 0.14], many: 4 },
-    Home { shape: ANTHIAS, size: 0.21, at: [-3.0, 4.6, -5.9], room: [1.3, 1.2, 0.8], many: 44 },
-    Home { shape: ANTHIAS, size: 0.20, at: [5.0, 8.4, -5.3], room: [2.0, 2.0, 0.9], many: 52 },
+    Home { shape: ANTHIAS, size: 0.21, at: [-2.8, 4.7, -5.5], room: [1.2, 1.2, 0.7], many: 44 },
+    Home { shape: ANTHIAS, size: 0.20, at: [4.9, 8.3, -4.9], room: [1.9, 1.9, 0.8], many: 52 },
     Home { shape: CHROMIS, size: 0.18, at: [3.5, 5.2, -5.7], room: [1.4, 1.3, 0.8], many: 42 },
-    Home { shape: CHROMIS, size: 0.18, at: [-5.2, 8.6, -5.0], room: [1.9, 1.8, 0.8], many: 48 },
+    Home { shape: CHROMIS, size: 0.18, at: [-5.0, 8.6, -4.7], room: [1.8, 1.8, 0.7], many: 48 },
     Home { shape: SAIL, size: 0.34, at: [2.7, 4.1, -7.0], room: [0.8, 0.9, 0.5], many: 5 },
-    Home { shape: SAIL, size: 0.33, at: [4.6, 7.4, -6.2], room: [1.6, 1.6, 0.6], many: 8 },
-    Home { shape: TANG, size: 0.36, at: [-3.9, 6.6, -6.2], room: [1.6, 1.4, 0.7], many: 9 },
-    Home { shape: BUTTERFLY, size: 0.33, at: [-2.6, 4.0, -7.2], room: [0.7, 0.7, 0.4], many: 2 },
+    Home { shape: SAIL, size: 0.33, at: [4.3, 7.2, -6.0], room: [1.4, 1.5, 0.5], many: 8 },
+    Home { shape: TANG, size: 0.36, at: [-2.6, 6.4, -5.7], room: [1.1, 1.3, 0.5], many: 9 },
+    Home { shape: BUTTERFLY, size: 0.33, at: [-2.4, 4.1, -7.0], room: [0.6, 0.6, 0.35], many: 2 },
     Home { shape: BUTTERFLY, size: 0.33, at: [3.3, 5.0, -6.6], room: [0.8, 0.8, 0.4], many: 2 },
-    Home { shape: IDOL, size: 0.40, at: [-3.3, 5.2, -6.7], room: [0.9, 0.8, 0.4], many: 3 },
+    Home { shape: IDOL, size: 0.40, at: [-2.6, 5.4, -6.3], room: [0.8, 0.8, 0.35], many: 3 },
     Home { shape: GROUPER, size: 0.62, at: [3.4, 5.6, -7.5], room: [0.8, 0.6, 0.2], many: 1 },
-    Home { shape: ANGEL, size: 0.56, at: [-3.1, 4.9, -6.4], room: [1.0, 0.7, 0.4], many: 1 },
+    Home { shape: ANGEL, size: 0.56, at: [-2.8, 4.9, -6.0], room: [0.9, 0.7, 0.35], many: 1 },
+    Home { shape: GRAMMA, size: 0.20, at: [-2.2, 5.1, -7.6], room: [0.7, 0.6, 0.35], many: 9 },
+    Home { shape: GRAMMA, size: 0.19, at: [3.9, 6.0, -7.1], room: [0.8, 0.6, 0.35], many: 10 },
+    Home { shape: FLAME, size: 0.30, at: [-2.3, 4.2, -6.9], room: [0.6, 0.6, 0.3], many: 2 },
+    Home { shape: FLAME, size: 0.30, at: [2.6, 4.2, -7.2], room: [0.6, 0.6, 0.3], many: 3 },
+    Home { shape: QUEEN, size: 0.54, at: [4.1, 6.2, -6.1], room: [1.1, 0.8, 0.45], many: 1 },
+    Home { shape: POWDER, size: 0.36, at: [3.4, 5.6, -6.6], room: [1.2, 0.9, 0.5], many: 5 },
+    Home { shape: TRIGGER, size: 0.54, at: [-2.6, 5.9, -6.4], room: [0.9, 0.7, 0.4], many: 1 },
+    Home { shape: COPPER, size: 0.34, at: [-2.5, 5.0, -7.0], room: [0.8, 0.7, 0.4], many: 2 },
+    Home { shape: COPPER, size: 0.34, at: [4.0, 6.6, -6.7], room: [0.9, 0.8, 0.4], many: 2 },
 ];
 
 /// The visitors: shape, coat, how large, how many together and how far they
@@ -78,7 +92,7 @@ struct Sort {
     off: (f32, f32),
 }
 
-const SORTS: [Sort; 14] = [
+const SORTS: [Sort; 19] = [
     Sort { shape: TURTLE, size: (1.15, 1.4), many: (1, 1), room: [0.0; 3], speed: 0.50, deep: (-6.2, -3.9), off: (4.6, 8.0) },
     Sort { shape: MANTA, size: (2.6, 3.4), many: (1, 2), room: [3.0, 2.5, 1.2], speed: 0.95, deep: (-4.4, -2.6), off: (8.5, 14.0) },
     Sort { shape: SHARK, size: (2.1, 2.7), many: (1, 1), room: [0.0; 3], speed: 1.0, deep: (-7.2, -4.8), off: (8.5, 15.0) },
@@ -93,6 +107,11 @@ const SORTS: [Sort; 14] = [
     Sort { shape: CHROMIS, size: (0.20, 0.25), many: (40, 80), room: [2.2, 1.4, 0.8], speed: 0.95, deep: (-6.0, -3.6), off: (5.0, 10.0) },
     Sort { shape: ANTHIAS, size: (0.22, 0.27), many: (30, 60), room: [2.0, 1.2, 0.8], speed: 0.85, deep: (-6.4, -4.0), off: (5.0, 9.0) },
     Sort { shape: JELLY, size: (0.60, 1.05), many: (2, 5), room: [2.7, 2.6, 1.3], speed: 0.16, deep: (-7.4, -6.4), off: (4.2, 7.5) },
+    Sort { shape: POWDER, size: (0.36, 0.44), many: (9, 20), room: [1.6, 1.1, 0.7], speed: 0.75, deep: (-6.4, -4.4), off: (4.6, 8.5) },
+    Sort { shape: QUEEN, size: (0.54, 0.68), many: (1, 2), room: [0.9, 0.7, 0.3], speed: 0.45, deep: (-7.0, -5.0), off: (3.8, 6.2) },
+    Sort { shape: TRIGGER, size: (0.52, 0.66), many: (1, 2), room: [1.0, 0.8, 0.4], speed: 0.50, deep: (-7.2, -5.2), off: (3.8, 6.5) },
+    Sort { shape: COPPER, size: (0.32, 0.40), many: (2, 6), room: [1.0, 0.8, 0.45], speed: 0.45, deep: (-7.2, -5.2), off: (3.8, 6.5) },
+    Sort { shape: FLAME, size: (0.27, 0.33), many: (3, 6), room: [0.9, 0.7, 0.4], speed: 0.50, deep: (-7.4, -5.6), off: (3.8, 6.0) },
 ];
 
 /// A visitor on its way: it comes from `from`, turns by `by` and leaves
@@ -399,6 +418,26 @@ mod tests {
                 let (a, b) = (turns(k as f32 / 400.0), turns((k + 1) as f32 / 400.0));
                 let quick = between(a[1].atan2(a[0]), b[1].atan2(b[0])) / by;
                 assert!(quick < 0.6, "{} {quick} {:?}", guest.sort, guest.way);
+            }
+        }
+    }
+
+    #[test]
+    fn who_lives_there_keeps_out_of_the_corals() {
+        for ground in super::super::ultra::grounds() {
+            let mut shoals = Shoals::new(&HOMES);
+            let mut found = [(0, 0); HOMES.len()];
+            for _ in 0..30 * 200 {
+                shoals.go_on(&HOMES, 1.0 / 30.0);
+                for fish in &shoals.fish {
+                    let (at, _) = shoals.now(fish);
+                    let (all, within) = &mut found[fish.home];
+                    *all += 1;
+                    *within += usize::from(ground.at([at[0], at[1]]) + 0.10 * fish.size > at[2]);
+                }
+            }
+            for (home, (all, within)) in HOMES.iter().zip(found) {
+                assert!(within * 100 < all, "{:?} {within} of {all}", home.at);
             }
         }
     }

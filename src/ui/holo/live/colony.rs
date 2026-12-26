@@ -444,18 +444,16 @@ fn fan(seed: u32, half: usize, fine: bool) -> Shape {
     let mut dice = Dice::new(seed);
     let mut shape = Shape::default();
     let (across, up) = if fine { (21, 15) } else { (7, 6) };
-    for (turn, size, off) in [(0.0, 1.0, [0.0, 0.0]), (0.45, 0.50, [0.42, 0.10]), (-0.60, 0.42, [-0.40, -0.12])] {
-        let (a, b, c) = (dice.roll() * TAU, dice.between(0.05, 0.11), dice.about(0.12));
-        let (first, from) = (shape.len(), shape.order.len());
-        let leaf = Shape::sheet(across, up, |s, t| {
-            let x = (s - 0.5) * WIDE;
-            // Bent like a hand that is held up.
-            let y = b * (3.2 * x + a).sin() * t + c * t * t + 0.16 * x * x;
-            ([x, y, t * HIGH - 0.03], [0.0, -1.0, 0.0], [(s + half as f32) * 0.5, FAN, t, t])
-        });
-        shape.put(&leaf, [off[0], off[1], 0.0], turn, size);
-        shape.smooth_from(first, from);
-    }
+    let (a, b, c) = (dice.roll() * TAU, dice.between(0.05, 0.11), dice.about(0.12));
+    let (first, from) = (shape.len(), shape.order.len());
+    let leaf = Shape::sheet(across, up, |s, t| {
+        let x = (s - 0.5) * WIDE;
+        // Bent like a hand that is held up.
+        let y = b * (3.2 * x + a).sin() * t + c * t * t + 0.16 * x * x;
+        ([x, y, t * HIGH - 0.03], [0.0, -1.0, 0.0], [(s + half as f32) * 0.5, FAN, t, t])
+    });
+    shape.put(&leaf, [0.0; 3], 0.0, 1.0);
+    shape.smooth_from(first, from);
     limb(&mut shape, &[[0.0, 0.0, -0.12], [0.0, 0.0, -0.02], [0.0, 0.0, 0.05]], &[0.045, 0.026, 0.018], 7, 0.0, |_| [0.45, BRANCH, 0.0, 0.0]);
     shape
 }

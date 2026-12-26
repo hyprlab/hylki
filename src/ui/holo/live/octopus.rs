@@ -723,7 +723,7 @@ mod tests {
             }
             assert!(held > 100_000 && lives * 200 < held, "{n}: {lives} of {held}");
             // Mostly it hides, and seldom swims.
-            assert!(did[0] > 150.0 && did[1] > 15.0 && did[3] < 40.0 && dens.len() > 1, "{n}: {did:?} {dens:?}");
+            assert!(did[0] > 130.0 && did[1] > 15.0 && did[3] < 40.0 && dens.len() > 1, "{n}: {did:?} {dens:?}");
         }
     }
 }

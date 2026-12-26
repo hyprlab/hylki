@@ -180,6 +180,108 @@ vec3 coat(vec2 at, float v, float part, float out_, inout float gloss) {
         else if (oar) c = mix(vec3(0.92, 0.42, 0.44), vec3(0.030, 0.46, 0.66), edge(0.30, vTint.y / 9.0));
         else if (fin) c = mix(vec3(0.94, 0.40, 0.44), vec3(0.030, 0.50, 0.72), max(edge(0.78, out_), edge(-0.22, -out_)));
         gloss = 0.16;
+    } else if (uKind == GRAMMA) {
+        // Purple in front and gold behind, one dotted into the other.
+        float to = x - 0.045 + 0.05 * v, dots = hash(floor(at * 52.0));
+        c = mix(vec3(1.0, 0.66, 0.010), vec3(0.46, 0.020, 0.80), smoothstep(-0.055, 0.055, to + 0.075 * (dots - 0.5)));
+        c = mix(c, vec3(0.66, 0.10, 0.92), 0.5 * smoothstep(0.1, -0.9, v) * smoothstep(0.0, 0.1, to));
+        c = mix(c, vec3(1.0, 0.62, 0.05), 0.85 * line(z - 0.024 - 0.30 * (0.41 - x), 0.006) * edge(0.27, x));
+        if (tail) c = vec3(1.0, 0.72, 0.03);
+        else if (oar) c = vec3(0.62, 0.22, 0.86);
+        else if (fin) {
+            c = mix(vec3(1.0, 0.62, 0.01), vec3(0.52, 0.03, 0.86), smoothstep(-0.02, 0.10, x));
+            c = mix(c, vec3(0.010, 0.006, 0.030), edge(0.0, 0.026 - length(vec2(x - 0.255, z - 0.120))));
+        }
+        gloss = 0.14;
+    } else if (uKind == FLAME) {
+        // Like embers, with a few black bars and violet at the ends of its
+        // fins.
+        c = mix(vec3(0.98, 0.060, 0.008), vec3(1.0, 0.30, 0.012), smoothstep(0.26, 0.02, abs(x - 0.02)) * smoothstep(1.0, 0.1, abs(v)));
+        float bars = fract((x + 0.160) / 0.098), there = edge(-0.150, x) * edge(-0.235, -x);
+        if (!fin) c = mix(c, vec3(0.012, 0.004, 0.012), there * edge(0.0, 0.17 - 0.09 * abs(v) - abs(bars - 0.5)));
+        if (tail) c = mix(vec3(1.0, 0.22, 0.010), vec3(1.0, 0.52, 0.04), out_);
+        else if (oar) c = vec3(1.0, 0.34, 0.05);
+        else if (fin) {
+            c = mix(vec3(0.98, 0.080, 0.008), vec3(1.0, 0.24, 0.02), out_);
+            float ends = smoothstep(-0.06, -0.20, x), t = fract(out_ * 3.0 + 6.0 * x);
+            c = mix(c, mix(vec3(0.020, 0.010, 0.060), vec3(0.16, 0.12, 0.95), smoothstep(0.42, 0.58, t)), ends * edge(0.25, out_));
+        }
+        gloss = 0.12;
+    } else if (uKind == QUEEN) {
+        // Blue scales with golden rims, a golden face and tail, and a crown.
+        vec3 tile = scales(at, 27.0);
+        c = mix(vec3(0.010, 0.30, 0.52), vec3(0.020, 0.52, 0.50), smoothstep(0.5, -0.6, v));
+        c = mix(c, vec3(1.0, 0.72, 0.030), 0.78 * tile.z);
+        float face = x - 0.262 - 0.10 * v;
+        c = mix(c, vec3(1.0, 0.66, 0.015), edge(0.0, face));
+        c = mix(c, vec3(0.020, 0.16, 0.95), edge(0.0, face) * max(line(x - 0.372 + 0.25 * abs(z - 0.02), 0.009), line(face - 0.012, 0.007)));
+        c = mix(c, vec3(0.020, 0.10, 0.85), edge(0.462, x));
+        float crown = length((at - vec2(0.292, 0.142)) * vec2(1.0, 1.25));
+        if (!fin) {
+            c = mix(c, vec3(0.05, 0.42, 1.0), edge(-0.036, -crown));
+            c = mix(c, vec3(0.008, 0.016, 0.10), edge(-0.027, -crown));
+        }
+        if (tail) c = mix(vec3(1.0, 0.70, 0.02), vec3(1.0, 0.82, 0.08), out_);
+        else if (oar) c = mix(vec3(0.020, 0.12, 0.80), vec3(1.0, 0.72, 0.03), edge(0.32, out_));
+        else if (fin) {
+            c = mix(vec3(0.020, 0.40, 0.55), vec3(0.95, 0.62, 0.04), smoothstep(0.35, 0.80, out_));
+            c = mix(c, vec3(0.030, 0.22, 1.0), edge(0.86, out_));
+        }
+        gloss = 0.16;
+    } else if (uKind == POWDER) {
+        c = mix(vec3(0.030, 0.30, 0.92), vec3(0.13, 0.52, 1.0), smoothstep(0.5, -0.7, v));
+        // A black face over a white throat, and gold along its back.
+        float face = x - 0.262 - 0.70 * (z - 0.02) * (z - 0.02), throat = z + 0.075 - 0.42 * (0.42 - x);
+        c = mix(c, vec3(0.94, 0.95, 0.96), edge(-0.045, face) * edge(0.0, -throat) * edge(-0.445, -x));
+        c = mix(c, vec3(0.006, 0.007, 0.014), edge(0.0, face) * edge(0.0, throat));
+        c = mix(c, vec3(0.94, 0.95, 0.96), 0.9 * edge(0.468, x));
+        if (!fin) {
+            c = mix(c, vec3(0.010, 0.030, 0.10), line(v - 0.93, 0.05) * edge(-0.30, -x));
+            c = mix(c, vec3(1.0, 0.76, 0.02), edge(-0.026, -length(vec2((x + 0.272) * 0.45, z))));
+        }
+        if (tail) c = mix(vec3(0.80, 0.90, 0.98), vec3(0.010, 0.016, 0.05), max(edge(0.86, out_), edge(0.90, abs(vTint.w))));
+        else if (oar) c = vec3(1.0, 0.78, 0.10);
+        else if (fin && z > 0.0) c = mix(vec3(1.0, 0.74, 0.015), vec3(0.75, 0.88, 1.0), edge(0.90, out_));
+        else if (fin) c = mix(vec3(0.90, 0.94, 0.98), vec3(0.45, 0.70, 0.95), out_);
+        gloss = 0.10;
+    } else if (uKind == TRIGGER) {
+        // Black, with round white spots below, a golden net over its back and
+        // orange lips.
+        c = vec3(0.010, 0.010, 0.014);
+        vec2 q = at * 12.5;
+        q.x += 0.5 * mod(floor(q.y), 2.0);
+        vec2 cell = floor(q);
+        float d = length(fract(q) - 0.5 - 0.12 * (hash2(cell) - 0.5));
+        c = mix(c, vec3(0.94, 0.95, 0.93), smoothstep(0.40, 0.34, d) * edge(0.0, -z + 0.002) * edge(-0.300, -x) * edge(-0.27, x));
+        float net = smoothstep(0.20, 0.30, length(fract(at * 25.0 + vec2(0.5 * mod(floor(at.y * 25.0), 2.0), 0.0)) - 0.5));
+        c = mix(c, vec3(1.0, 0.72, 0.050), net * edge(0.050, z) * smoothstep(0.20, 0.15, abs(x - 0.06)));
+        // Before its eye a pale bar.
+        c = mix(c, vec3(0.98, 0.86, 0.45), line(x - 0.345 + 0.18 * z, 0.016) * edge(0.035, z));
+        c = mix(c, vec3(1.0, 0.40, 0.010), edge(0.432, x));
+        c = mix(c, vec3(0.98, 0.92, 0.70), line(x - 0.424, 0.006));
+        if (tail) c = mix(mix(vec3(0.012), vec3(1.0, 0.74, 0.08), line(out_ - 0.55, 0.22)), vec3(0.010), edge(0.86, out_));
+        else if (oar) c = vec3(0.96, 0.84, 0.50);
+        else if (fin) c = x > 0.03 ? vec3(0.012) : mix(vec3(0.98, 0.70, 0.08), vec3(0.86, 0.92, 0.95), smoothstep(0.12, 0.45, out_));
+        gloss = 0.13;
+    } else if (uKind == COPPER) {
+        // Copper bands on silver, thinly edged in black.
+        c = mix(vec3(0.93, 0.94, 0.95), vec3(0.98, 0.90, 0.74), smoothstep(0.2, 1.0, v));
+        float a = abs(x - 0.318 + 0.10 * z) - 0.015, b = abs(x - 0.190 + 0.06 * z) - 0.023, d = abs(x - 0.030) - 0.029, e = abs(x + 0.135 - 0.12 * z) - 0.040;
+        float band = min(min(a, b), min(d, e)), beak = 0.345 - x;
+        band = min(band, max(beak, abs(z + 0.036) - 0.018));
+        c = mix(c, vec3(0.10, 0.035, 0.010), edge(-0.006, -band));
+        c = mix(c, vec3(1.0, 0.36, 0.012), edge(0.001, -band));
+        if (!fin) c = mix(c, vec3(0.012), line(x + 0.262, 0.015));
+        if (tail) c = mix(vec3(0.95, 0.96, 0.97), vec3(1.0, 0.55, 0.10), line(out_ - 0.22, 0.07));
+        else if (oar) c = vec3(0.95, 0.92, 0.85);
+        else if (fin) {
+            // An eye on its back fin, for others to snap at.
+            float spot = length(vec2(x + 0.155, z - 0.205));
+            c = mix(c, vec3(1.0, 0.45, 0.03), 0.6 * edge(0.55, out_));
+            c = mix(c, vec3(0.45, 0.75, 1.0), edge(-0.032, -spot));
+            c = mix(c, vec3(0.008), edge(-0.024, -spot));
+        }
+        gloss = 0.20;
     } else {
         // The grouper: red, with blue spots all over.
         c = mix(vec3(0.80, 0.075, 0.020), vec3(0.95, 0.24, 0.10), smoothstep(0.2, -0.9, v));
@@ -214,7 +316,7 @@ void main() {
     } else if (part == EYE) {
         // A dark ring, the iris with its rim of gold or silver, the pupil.
         float r = vTint.w;
-        vec3 iris = uKind == SHARK ? vec3(0.42, 0.44, 0.40) : uKind == TURTLE ? vec3(0.020, 0.014, 0.010) : uKind == CLOWN || uKind == GROUPER || uKind == PARROT ? vec3(0.62, 0.20, 0.030) : uKind == TANG || uKind == IDOL ? vec3(0.10, 0.07, 0.05) : vec3(0.52, 0.44, 0.24);
+        vec3 iris = uKind == SHARK ? vec3(0.42, 0.44, 0.40) : uKind == TURTLE ? vec3(0.020, 0.014, 0.010) : uKind == CLOWN || uKind == GROUPER || uKind == PARROT || uKind == TRIGGER ? vec3(0.62, 0.20, 0.030) : uKind == TANG || uKind == IDOL || uKind == POWDER ? vec3(0.10, 0.07, 0.05) : vec3(0.52, 0.44, 0.24);
         iris *= 0.60 + 0.7 * smoothstep(0.80, 0.62, r);
         base = mix(iris, vec3(0.002), smoothstep(0.62, 0.56, uKind == SHARK ? length(vTint.yz * vec2(1.8, 0.75)) : r));
         base = mix(base, vec3(0.012), smoothstep(0.82, 0.92, r));
@@ -233,7 +335,7 @@ void main() {
             // Thin enough to see the water behind it.
             if (part == OAR) base = mix(base, blue(dir) * 1.3, 0.30 * seen * (1.0 - smoothstep(0.55, 0.95, ray)));
         } else {
-            float many = uKind == PARROT ? 25.0 : uKind == FUSILIER || uKind == TANG || uKind == SAIL ? 62.0 : uKind == GROUPER ? 70.0 : 44.0;
+            float many = uKind == PARROT ? 25.0 : uKind == QUEEN ? 27.0 : uKind == FUSILIER || uKind == TANG || uKind == POWDER || uKind == TRIGGER || uKind == SAIL ? 62.0 : uKind == GROUPER ? 70.0 : 44.0;
             float body = smoothstep(0.30, 0.24, x);
             vec3 tile = scales(vec2(x, z), many) * body;
             n = normalize(n + 0.55 * vec3(tile.x, 0.0, tile.y));
@@ -246,7 +348,7 @@ void main() {
             n.x += 0.55 * gill * smoothstep(0.030, 0.0, slit) * smoothstep(-0.006, 0.004, slit);
             base *= 1.0 - 0.16 * smoothstep(0.004, 0.001, abs(z - 0.055 + 0.32 * (x - 0.02) * (x - 0.02))) * smoothstep(0.24, 0.20, x) * smoothstep(-0.29, -0.25, x);
             bool wide_ = uKind == GROUPER;
-            float mouth = z + (uKind == GROUPER ? 0.030 : uKind == TANG || uKind == SAIL || uKind == BUTTERFLY || uKind == IDOL ? 0.046 : uKind == PARROT || uKind == ANGEL ? 0.022 : 0.008) + (wide_ ? 0.55 : 0.30) * (0.5 - x);
+            float mouth = z + (uKind == GROUPER ? 0.030 : uKind == TANG || uKind == POWDER || uKind == SAIL || uKind == BUTTERFLY || uKind == IDOL || uKind == COPPER ? 0.042 : uKind == PARROT || uKind == ANGEL || uKind == FLAME || uKind == QUEEN || uKind == TRIGGER ? 0.022 : 0.008) + (wide_ ? 0.55 : 0.30) * (0.5 - x);
             base *= 1.0 - 0.85 * smoothstep(0.0045, 0.0015, abs(mouth)) * smoothstep(wide_ ? 0.395 : 0.455, wide_ ? 0.405 : 0.463, x);
             // Darker above than below, as they all are.
             base *= mix(1.0, 0.82, smoothstep(0.2, 1.0, vTint.w));

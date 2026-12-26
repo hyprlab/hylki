@@ -16,7 +16,7 @@ pub(super) const BEAST: u32 = 32;
 
 /// How many colors and animals the shader has room for.
 pub(super) const HUES: usize = 16;
-pub(super) const BEASTLY: usize = 24;
+pub(super) const BEASTLY: usize = 32;
 
 /// Where something stands: three rows, each a turn and a place.
 pub(super) type Stands = [f32; 12];
