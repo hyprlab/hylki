@@ -13,7 +13,8 @@
   them makes the messages dark or light in Holo Mode alone. The next messages are
   drawn before you reach them. The handle on the left opens into the accounts and
   their folders, where a click on an account opens its Inbox, and the one on the
-  right all the actions. Reply, reply all, forward, star, archive and delete are
+  right all the actions, which pushes the controls beside the paper out of its way.
+  Reply, reply all, forward, star, archive and delete are
   also buttons at the top of the message. A reply is
   written on a sheet of its own beside the message, with the rest of the stack
   out of sight. **Exit** at the bottom left or <kbd>Esc</kbd> puts the window
@@ -22,7 +23,8 @@
   arrows switch between a list, the stack and all messages at once. The list hangs
   at the left, each message with its sender, date, subject and first line, and the
   open one stands large in the middle. Click one, or go up and down with the arrow
-  keys, and it unfolds from the list. Holo Mode comes on the way
+  keys, and it unfolds from the list. What you scroll past collects in a pile
+  at the top or the bottom. Holo Mode comes on the way
   you left it, with the list or with the stack.
 - **New: eight themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
   thousands of stars and thin clouds of gas that slowly change shape and go

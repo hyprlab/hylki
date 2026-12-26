@@ -291,6 +291,18 @@ impl Morph {
         }
     }
 
+    /// How far it is out, 0 to 1 and a little past that.
+    pub(super) fn how_far(&self) -> f32 {
+        self.imp().out.get()
+    }
+
+    /// Where the glass is on `stage` by now.
+    pub(super) fn plate_on(&self, stage: &gtk::Widget) -> Option<Rect> {
+        let at = self.compute_bounds(stage)?;
+        let r = plate(self.imp().at.get(), at.width(), at.height(), self.how_far());
+        Some(Rect::new(at.x() + r.x, at.y() + r.y, r.w, r.h))
+    }
+
     /// `then` hears whenever it is sent out or back.
     pub(super) fn connect_turned(&self, then: impl Fn() + 'static) {
         self.imp().told.borrow_mut().push(Box::new(then));

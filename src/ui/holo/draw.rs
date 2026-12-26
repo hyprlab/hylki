@@ -17,6 +17,7 @@ use super::lift::{self, Heading};
 use super::live::{fit, Hues, Moment, Wants};
 use super::place::{Made, Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
+use super::shove::Bend;
 use super::slabs;
 use super::sway::Stance;
 
@@ -145,6 +146,8 @@ pub(super) struct View<'a> {
     pub(super) sheaf: &'a slabs::Set,
     pub(super) lamp: LampLook,
     pub(super) waves: &'a Trio,
+    /// How each of them is bent out of shape, in the layout's order.
+    pub(super) bends: [Bend; 7],
     /// The wall of all messages, as far as it is up.
     pub(super) wall: Option<WallView<'a>>,
     /// The list of messages, as far as that is.
@@ -771,19 +774,27 @@ impl Painter {
         // The sun gives light of its own.
         let (lamp, sun) = (&view.lamp, 1.0 - view.lamp.dusk);
         let shine: Rgb = [0.62 + 0.38 * sun, 0.68 - 0.04 * sun, 1.0 - 0.72 * sun];
-        for (rect, level, shown, y, hue) in [
-            (view.layout.deeper, view.deeper.stance.level, view.arrows, 6.0, hue),
-            (view.layout.nearer, view.nearer.stance.level, view.arrows, 5.0, hue),
-            (view.layout.cubes, view.cubes.level(), view.cubed, 4.0, hue),
-            (view.layout.slabs, view.slabs.level(), view.cubed, 3.0, hue),
-            (view.layout.sheaf, view.sheaf.level(), view.cubed, 2.0, hue),
-            (view.layout.lamp, lamp.stance.level.max(0.55 * sun), view.arrows, 1.0, shine),
-            (view.layout.waves, view.waves.level(), view.arrows, 0.0, hue),
-        ] {
+        // In the layout's order, and which row of the canvas each is in.
+        for (i, (level, shown, y, hue)) in [
+            (view.deeper.stance.level, view.arrows, 6.0, hue),
+            (view.nearer.stance.level, view.arrows, 5.0, hue),
+            (view.slabs.level(), view.cubed, 3.0, hue),
+            (view.sheaf.level(), view.cubed, 2.0, hue),
+            (view.cubes.level(), view.cubed, 4.0, hue),
+            (lamp.stance.level.max(0.55 * sun), view.arrows, 1.0, shine),
+            (view.waves.level(), view.arrows, 0.0, hue),
+        ].into_iter().enumerate() {
             if shown <= 0.0 {
                 continue;
             }
+            let (mut rect, bend) = (view.layout.controls()[i], view.bends[i]);
+            // Leaning it needs more room than it has.
+            let more = if bend == Bend::default() { 1.0 } else { 1.5 };
+            let grow = 0.5 * (more - 1.0) * rect.w;
+            rect = Rect::new(rect.x - grow, rect.y - grow, rect.w * more, rect.h * more);
             let u = self.room_of(view, &self.control);
+            let (s, c) = bend.roll.sin_cos();
+            u.f("uMore", more).v4("uBent", [c, s, bend.wide, bend.high]);
             u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
                 .picture("uArrows", 0, Some(&canvas.picture))
                 .v4("uCrop", [0.0, y / ROWS as f32, 1.0, 1.0 / ROWS as f32])

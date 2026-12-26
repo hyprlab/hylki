@@ -3088,7 +3088,9 @@ keys as usual.
   archive and delete. A draft has no buttons to answer it.
 - The handle on the right edge opens into a drawer with all that can be done with
   the message in front: the same, and tag, snooze, move and the rest
-  of the toolbar's actions. Their keys work too.
+  of the toolbar's actions. Their keys work too. It pushes the arrows and icons
+  out of its way, and they spring back once it is shut. Where there is no room
+  beside it they go out of sight until then.
 - The handle on the top edge opens into the themes. A click on one changes what
   is behind the messages, and the drawer stays while the pointer is on it.
 - <kbd>Esc</kbd> or **Exit** at the bottom left puts the window together again.
@@ -3107,6 +3109,10 @@ message list has. The slip of the open message is tinted and stands forward.
 - The wheel scrolls the list, wherever the pointer is beside the message, and so
   does the scrollbar that shows with the pointer over the list. Over the message
   the wheel scrolls that.
+- What you scroll past collects in a pile at the top, and what is still to come
+  lies on one at the bottom. A pile grows to about eight slips and no further.
+  It opens up a little under the pointer, and a click on it scrolls on by a
+  windowful.
 - A click on the stack's icon, or another one on the list's own, brings the stack
   back. A click on the cubes shows all the messages side by side, and another one
   there goes back to the list.

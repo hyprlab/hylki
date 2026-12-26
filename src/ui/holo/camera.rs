@@ -49,6 +49,9 @@ pub(super) fn under_edge(paper: &Rect) -> Rect {
     Rect::new(paper.x, paper.y + PAPER_EDGE, paper.w, paper.h - PAPER_EDGE)
 }
 
+/// From this width on the controls stand beside the message.
+const WIDE: f32 = 860.0;
+
 /// From this width on, what is being written lies beside the message it
 /// answers; in a narrower window it lies in front of it.
 const SIDE_BY_SIDE: f32 = 1120.0;
@@ -57,6 +60,12 @@ const SIDE_BY_SIDE: f32 = 1120.0;
 /// it, and the room between the controls.
 const EXIT: f32 = 44.0;
 const CLOSE: f32 = 8.0;
+/// How far the controls keep from the handle at the window's edge, and from a
+/// drawer and the message when they are between those.
+const HANDLE: f32 = 36.0;
+pub(super) const TIGHT: f32 = 8.0;
+/// The smallest of the three side by side, pushed aside as they may be.
+const SMALLEST: f32 = 40.0;
 
 /// From this width on the list of messages has room beside the open one. In a
 /// narrower window it takes that one's place.
@@ -111,15 +120,16 @@ fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 7] {
     let clear = height - 24.0;
     let side = ((clear - 4.0 * CLOSE) / 5.0).clamp(40.0, 96.0);
     let all = 5.0 * side + 4.0 * CLOSE;
-    // Clear of the handle at the window's edge.
-    let room = width - paper.x - paper.w - BESIDE_HANDLE;
-    let middle = paper.x + paper.w + (room / 2.0 + 4.0).min(160.0);
+    // Halfway between the message and the window's edge, and clear of the
+    // handle there.
+    let (from, room) = (paper.x + paper.w, width - paper.x - paper.w);
+    let small = side.min(((room - 2.0 * HANDLE) / 3.0).max(SMALLEST.min((room - HANDLE - CLOSE) / 3.0))).floor();
+    let middle = (from + room / 2.0).min(width - HANDLE - 1.5 * small);
     let y = (paper.y + paper.h * 0.5 - all / 2.0).min(height - 12.0 - all).max(12.0);
     let row = |i: f32| y + i * (side + CLOSE);
     let one = |i: f32| Rect::new(middle - side / 2.0, row(i), side, side);
     // Side by side, the stack in the middle. Their pictures leave room enough
     // between them.
-    let small = side.min((room - 8.0) / 3.0).floor();
     let left = (middle - 1.5 * small).round();
     let of = |i: f32| Rect::new(left + i * small, row(2.0) + (side - small) / 2.0, small, small);
     [one(0.0), one(1.0), of(0.0), of(1.0), of(2.0), one(3.0), one(4.0)]
@@ -127,7 +137,7 @@ fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 7] {
 
 impl Layout {
     pub(super) fn new(width: f32, height: f32) -> Self {
-        let wide = width >= 860.0;
+        let wide = width >= WIDE;
         // The stack rises above the front sheet and needs the room there.
         let top = (height * 0.21).clamp(76.0, 210.0);
         let bottom = if wide { 58.0 } else { EXIT + 88.0 };
@@ -195,6 +205,39 @@ impl Layout {
         self
     }
 
+    /// Where the controls go for a drawer whose edge is at `edge`: between
+    /// that and the message, closer together where there is less room.
+    pub(super) fn squeezed(&self, edge: f32) -> [Rect; 7] {
+        let from = self.paper.x + self.paper.w;
+        let room = edge - from - 2.0 * TIGHT;
+        let small = self.sheaf.w.min(room / 3.0).max(SMALLEST.min(self.sheaf.w)).floor();
+        // Without that much room they are pushed in under the message.
+        let middle = ((from + edge) / 2.0).min(edge - TIGHT - 1.5 * small);
+        let mut all = self.controls();
+        for (i, r) in all.iter_mut().enumerate() {
+            let side = if (2..5).contains(&i) { small } else { r.w.min(room.max(SMALLEST)) };
+            let off = if (2..5).contains(&i) { (i as f32 - 3.0) * small } else { 0.0 };
+            *r = Rect::new((middle + off - side / 2.0).round(), r.y + (r.h - side) / 2.0, side, side);
+        }
+        all
+    }
+
+    /// How much of the controls is left to see there.
+    pub(super) fn squeezed_in(&self, edge: f32) -> f32 {
+        let room = edge - self.paper.x - self.paper.w - 2.0 * TIGHT;
+        smooth(0.45, 0.95, room / (3.0 * SMALLEST))
+    }
+
+    pub(super) fn with_controls(mut self, all: [Rect; 7]) -> Self {
+        [self.deeper, self.nearer, self.slabs, self.sheaf, self.cubes, self.lamp, self.waves] = all;
+        self
+    }
+
+    /// Whether the controls stand beside the message and not under it.
+    pub(super) fn beside(&self) -> bool {
+        self.width >= WIDE
+    }
+
     /// The controls, in the order they are counted in.
     pub(super) fn controls(&self) -> [Rect; 7] {
         [self.deeper, self.nearer, self.slabs, self.sheaf, self.cubes, self.lamp, self.waves]
@@ -204,7 +247,7 @@ impl Layout {
     /// beside them make way for it, and it is looked at from its middle.
     pub(super) fn before_wall(mut self, t: f32) -> Self {
         if t > 0.0 {
-            let wide = self.width >= 860.0;
+            let wide = self.width >= WIDE;
             let side = if wide { self.deeper.w } else { self.cubes.w };
             let to = |i: f32| {
                 let off = (i - 1.0) * (side + CLOSE) - side / 2.0;
@@ -386,6 +429,32 @@ mod tests {
                 assert!(wall.cubes.clip(&wall.sheaf).is_none() && wall.sheaf.clip(&wall.slabs).is_none(), "{w}x{h}");
             }
         }
+    }
+
+    /// They stand in the middle beside the message, and between that and a
+    /// drawer when one is out.
+    #[test]
+    fn the_controls_have_the_middle_of_their_room() {
+        for w in [1280.0, 1500.0, 1920.0, 2560.0, 3440.0] {
+            for l in [Layout::new(w, 900.0), Layout::new(w, 900.0).before_list(1.0)] {
+                let from = l.paper.x + l.paper.w;
+                let middle = |r: &Rect| r.x + r.w / 2.0;
+                for r in [l.deeper, l.sheaf, l.waves] {
+                    assert!((middle(&r) - (from + w) / 2.0).abs() < 1.0, "{w}: {r:?}");
+                }
+                let edge = w - 300.0;
+                let all = l.squeezed(edge);
+                assert!(all.iter().all(|r| r.x + r.w <= edge), "{w}");
+                if l.squeezed_in(edge) >= 1.0 {
+                    assert!(all.iter().all(|r| r.x >= from && r.w >= 38.0), "{w}: {all:?}");
+                    for (i, a) in all.iter().enumerate() {
+                        assert!(all[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}: {a:?}");
+                    }
+                }
+            }
+        }
+        assert_eq!(Layout::new(1920.0, 1080.0).squeezed_in(1620.0), 1.0);
+        assert_eq!(Layout::new(1000.0, 700.0).squeezed_in(700.0), 0.0);
     }
 
     #[test]

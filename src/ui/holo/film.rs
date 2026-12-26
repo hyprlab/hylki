@@ -13,7 +13,7 @@ use std::time::{Duration, Instant};
 use gtk::prelude::*;
 use gtk::{gdk, glib, graphene};
 
-use super::camera::{under_edge, Rect, DEEPEST};
+use super::camera::{under_edge, Layout, Rect, DEEPEST};
 use super::draw::{Arrow, Look, Painter, ReelView, View, WallView, DESK};
 use super::lift;
 use super::page::{self, Inks};
@@ -208,7 +208,7 @@ impl HoloStage {
         let look = inner.look.borrow();
         let Some((look, _)) = look.as_ref() else { return Ok(()) };
         let scene = inner.scene.borrow();
-        let (wall, plan, to) = (inner.wall.borrow(), self.plan(), self.layout_to());
+        let (wall, plan, to) = (inner.wall.borrow(), self.plan(), inner.laid(inner.stage.width(), inner.stage.height()));
         let (reel, column, ways) = (inner.listing.reel.borrow(), self.column(), self.ways());
         let arrow = |i: usize| Arrow {
             stance: inner.sways.borrow()[i].stance(if i == 1 { &NEARER } else { &DEEPER }),
@@ -222,8 +222,9 @@ impl HoloStage {
             wants: inner.scenery.wants.get(),
             deeper: arrow(0),
             nearer: arrow(1),
-            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp, to.waves]),
-            cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.slabs, to.sheaf, to.cubes]),
+            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&to, &[to.deeper, to.nearer, to.lamp, to.waves]),
+            cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&to, &[to.slabs, to.sheaf, to.cubes]),
+            bends: inner.shove.borrow().bends(),
             cubes: &inner.cubes_drawn.borrow(),
             slabs: &inner.slabs.drawn.borrow(),
             sheaf: &inner.sheaf.drawn.borrow(),
@@ -573,14 +574,17 @@ impl HoloStage {
     }
 
     /// How much is left of `controls` with a drawer out, which they would show
-    /// through where it lies over them.
-    fn beside_drawer(&self, controls: &[Rect]) -> f32 {
+    /// through where it lies over them. The one at the right pushes them aside
+    /// if there is room for them there.
+    fn beside_drawer(&self, layout: &Layout, controls: &[Rect]) -> f32 {
         let inner = &self.0;
         let from = controls.iter().map(|r| r.x).fold(f32::INFINITY, f32::min);
         let to = controls.iter().map(|r| r.x + r.w).fold(0.0, f32::max);
         let wide = |w: &super::morph::Morph| w.measure(gtk::Orientation::Horizontal, -1).1 as f32;
         let mut left = 1.0;
-        if to > inner.stage.width() as f32 - wide(inner.panel.drawer().widget()) {
+        if let Some(edge) = inner.pushes(layout) {
+            left -= inner.drawer.get() * (1.0 - layout.squeezed_in(edge));
+        } else if to > layout.width - wide(inner.panel.drawer().widget()) {
             left -= inner.drawer.get();
         }
         if from < wide(inner.side.widget()) {
@@ -663,7 +667,7 @@ impl HoloStage {
             }
         }
         self.tick_hint();
-        draw |= self.tick_arrows(ms) | self.tick_lamp(ms) | self.tick_waves(ms);
+        draw |= self.tick_arrows(ms) | self.tick_lamp(ms) | self.tick_waves(ms) | self.tick_shove(ms);
         draw |= inner.look.borrow_mut().as_mut().is_some_and(|(look, _)| look.settle(ms));
         draw |= inner.scene.borrow_mut().raise(inner.over.get(), ms);
         let changing = self.change_place();
@@ -844,6 +848,7 @@ impl HoloStage {
         self.disarm();
         self.keep_awake();
         inner.close_but(None);
+        inner.shove.take();
         self.strike_list();
         self.strike_wall();
         while let Some(left) = inner.desk.first_child() {

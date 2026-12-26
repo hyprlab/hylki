@@ -51,6 +51,7 @@ mod reel;
 mod relax;
 mod scene;
 mod scenery;
+mod shove;
 mod slabs;
 mod slip;
 mod sway;
@@ -250,6 +251,8 @@ struct Inner {
     gallery_out: Cell<f32>,
     /// How the arrows are held: the deeper one, then the nearer.
     sways: RefCell<[sway::Sway; 2]>,
+    /// How the drawer at the right pushes the controls about.
+    shove: RefCell<shove::Shove>,
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
     wheel: wheel::Wheel,
@@ -267,11 +270,18 @@ struct Inner {
 pub(crate) struct HoloStage(Rc<Inner>);
 
 impl Inner {
-    fn layout_to(&self, w: i32, h: i32) -> Layout {
+    /// The window as it is laid out with all at rest and no drawer out.
+    fn laid(&self, w: i32, h: i32) -> Layout {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
         let layout = if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) };
         let one = |up: bool| f32::from(u8::from(up));
         layout.before_list(one(self.listing.reel.borrow().is_up())).before_wall(one(self.wall.borrow().is_up()))
+    }
+
+    fn layout_to(&self, w: i32, h: i32) -> Layout {
+        let layout = self.laid(w, h);
+        let edge = self.pushes(&layout).filter(|_| self.panel.open());
+        edge.map_or(layout, |edge| layout.with_controls(layout.squeezed(edge)))
     }
 
     /// The buttons of the controls, in the order of `Layout::controls`.
@@ -456,6 +466,7 @@ impl HoloStage {
             side_out: Cell::new(0.0),
             gallery_out: Cell::new(0.0),
             sways: Default::default(),
+            shove: Default::default(),
             over: Cell::new(None),
             wheel: Default::default(),
             scenery: Scenery::default(),
@@ -523,7 +534,8 @@ impl HoloStage {
     fn layout(&self) -> Layout {
         let stage = &self.0.stage;
         let layout = self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32);
-        layout.before_list(self.0.listing.reel.borrow().shown()).before_wall(self.0.wall.borrow().shown())
+        let layout = layout.before_list(self.0.listing.reel.borrow().shown()).before_wall(self.0.wall.borrow().shown());
+        layout.with_controls(self.0.shove.borrow().places(layout.controls()))
     }
 
     /// And as it will be once all is at rest, which the widgets over it are
@@ -783,6 +795,8 @@ impl HoloStage {
             let weak = Rc::downgrade(&self.0);
             drawer.widget().connect_turned(move || {
                 if let Some(inner) = weak.upgrade() {
+                    // The buttons go where it pushes the controls.
+                    inner.stage.queue_allocate();
                     HoloStage(inner).wake();
                 }
             });

@@ -1,6 +1,6 @@
 //! The list of messages as a reel at the left of the open one: slips that
-//! say who wrote what when, hung one under the other and bent away at both
-//! ends. Where each hangs, how the sheets of the stack become them, and how
+//! say who wrote what when, hung one under the other. Those scrolled past an
+//! end of it are not gone: they lie there on a pile, the last on top. Where each hangs, how the sheets of the stack become them, and how
 //! the one picked unfolds into the message in the middle. No drawing here.
 //!
 //! What is on the list the wall knows (`wall`), which it shares that with.
@@ -32,10 +32,21 @@ const LATEST: f32 = 0.38;
 /// How high a slip is, and what lies between two.
 pub(super) const HIGH: f32 = 84.0;
 const GAP: f32 = 17.0;
-/// From here on, in halves of the list from its middle, the slips turn away,
-/// and here they are gone.
-const TURNS: f32 = 0.74;
-const GONE: f32 = 1.10;
+/// What is free above and below it all.
+const FREE: f32 = 12.0;
+/// How much of a pile looks out from behind its top slip once many lie there,
+/// how soon it is nearly that, in slips, and how many are drawn.
+const PILE: f32 = 44.0;
+const SOON: f32 = 3.2;
+pub(super) const PILED: f32 = 8.0;
+/// How far off from the pile a slip begins to slow down, in slips, and how
+/// far each lies behind the one on it.
+const LANDS: f32 = 0.30;
+const BEHIND: f32 = 21.0;
+/// How stiff the springs are a pile spreads on, and how much it does, for the
+/// scrolling and for the pointer.
+const SPREADS: (f32, f32) = (150.0, 9.0);
+const SPREAD: f32 = 0.55;
 /// How far the list is turned to the one who reads it.
 const TURNED: f32 = 0.17;
 
@@ -64,77 +75,114 @@ impl Column {
         HIGH + GAP
     }
 
-    /// Above the first slip and below the last: enough that neither turns
-    /// away.
-    fn pad(&self) -> f32 {
-        ((1.0 - TURNS) / 2.0 * self.list.h - HIGH / 2.0 + 14.0).max(14.0)
-    }
-
-    /// How far the list can be scrolled.
+    /// How far the list can be scrolled: until the last slip lies at its foot
+    /// and nothing under it.
     pub(super) fn most(&self, total: usize) -> f64 {
-        let all = f64::from(2.0 * self.pad() - GAP) + total as f64 * f64::from(self.row());
-        (all - f64::from(self.list.h)).max(0.0)
+        let all = total as f64 * f64::from(self.row()) - f64::from(GAP);
+        let room = f64::from(self.list.h - 2.0 * FREE);
+        if all <= room {
+            return 0.0;
+        }
+        // The pile over it takes some of the room, which itself goes by how
+        // far it is scrolled.
+        (0..4).fold(0.0, |most, _| all - room + f64::from(peek((most / f64::from(self.row())) as f32)))
     }
 
-    fn top(&self, index: usize, scroll: f64) -> f32 {
-        (f64::from(self.list.y + self.pad()) + index as f64 * f64::from(self.row()) - scroll) as f32
+    /// The top of a slip, and how many slips past the ends of the list it is:
+    /// below 0 on the upper pile, over 0 on the lower one.
+    fn place(&self, index: f64, scroll: f64, total: usize) -> (f32, f32) {
+        let row = f64::from(self.row());
+        // How many lie on the upper pile, and how many on the lower.
+        let above = (scroll / row).max(0.0);
+        let first = f64::from(self.list.y + FREE + peek(above as f32));
+        let foot = f64::from(self.list.y + self.list.h - FREE - HIGH);
+        let below = ((first - foot) / row + (total as f64 - 1.0) - above).max(0.0);
+        let last = foot - f64::from(peek(below as f32));
+        let y = first + (index - above) * row;
+        let (up, down) = ((index - above) as f32, ((last - y) / row) as f32);
+        // With nothing on a pile yet there is nothing to come to lie on.
+        let soft = |many: f64| LANDS.min(many as f32);
+        if above > 0.0 && up < LANDS {
+            ((first + row * f64::from(landing(up, soft(above)))) as f32, up.min(0.0))
+        } else if below > 0.0 && down < LANDS {
+            ((last - row * f64::from(landing(down, soft(below)))) as f32, (-down).max(0.0))
+        } else {
+            (y as f32, 0.0)
+        }
     }
 
     fn centered(&self, index: usize, total: usize) -> f64 {
-        let to = f64::from(self.top(index, 0.0) + HIGH / 2.0 - self.list.y - self.list.h / 2.0);
+        let row = f64::from(self.row());
+        let to = index as f64 * row + f64::from(HIGH / 2.0 + FREE - self.list.h / 2.0);
+        // Again with the pile there is then.
+        let to = to + f64::from(peek((to.max(0.0) / row) as f32));
         to.clamp(0.0, self.most(total))
     }
 
-    /// The slips in view, and those `beyond` so many heights of the list.
+    /// The slips in view, those on the piles too, and those `beyond` so many
+    /// heights of the list.
     pub(super) fn visible(&self, scroll: f64, total: usize, beyond: f32) -> Range<usize> {
         let row = f64::from(self.row());
-        let above = f64::from(self.pad() + HIGH + (GONE - 1.0) / 2.0 * self.list.h + beyond * self.list.h);
-        let below = f64::from(self.list.h * (1.0 + (GONE - 1.0) / 2.0 + beyond) - self.pad());
-        let from = ((scroll - above) / row).floor().max(0.0) as usize;
-        let to = ((scroll + below) / row).ceil().max(0.0) as usize;
+        let more = f64::from(PILED) + f64::from(beyond * self.list.h) / row;
+        let from = (scroll / row - more).floor().max(0.0) as usize;
+        let to = ((scroll + f64::from(self.list.h)) / row + more).ceil().max(0.0) as usize;
         from.min(total)..to.min(total)
     }
 
-    /// The slip whose top is at `y`: turned to the reader, and at the ends of
-    /// the list away over the edge of a drum.
-    fn hang(&self, y: f32) -> Placed {
-        let middle = self.list.y + self.list.h / 2.0;
-        let v = (y + HIGH / 2.0 - middle) / (self.list.h / 2.0);
-        let (off, z, tilt) = Self::bent(v);
+    /// The slip whose place that is: turned to the reader, or on a pile,
+    /// which `spread`s so much. No two lie quite alike there.
+    fn hang(&self, (y, past): (f32, f32), spread: f32, chance: (f32, f32)) -> Placed {
+        let (deep, up) = (past.abs(), past.signum());
+        let on = smooth(0.0, 1.0, deep);
+        let z = -BEHIND * deep.min(PILED);
+        let out = peek(deep) * (1.0 + SPREAD * spread * smooth(0.0, 3.0, deep));
+        // Of a slip that looks smaller, the edge that looks out is the one
+        // that counts.
+        let size = Layout::scale_at(z);
+        let middle = y + HIGH / 2.0 + up * (out + (1.0 - size) * HIGH / 2.0);
         // Farther off it would show nearer to the middle of the window: it
-        // stays in line with the others, and as far from the next as those
-        // in front are from one another.
+        // stays in line with the others.
         let (across, down) = self.vanish;
-        let from = |to: f32, seen: f32| to + (seen - to) / Layout::scale_at(z);
-        let rect = Rect::new(from(across, self.list.x), from(down, middle + self.shown_from_middle(v)) - HIGH / 2.0, self.list.w, HIGH);
+        let from = |to: f32, seen: f32| to + (seen - to) / size;
+        let side = self.list.x + (1.0 - size) * self.list.w / 2.0 + 4.0 * on * chance.0;
+        let rect = Rect::new(from(across, side), from(down, middle) - HIGH / 2.0, self.list.w, HIGH);
         let pose = Pose {
             z,
-            tilt,
+            tilt: up * 0.05 * on,
             turn: if self.split { TURNED } else { 0.0 },
-            alpha: 1.0 - smooth(0.15, 0.78, off),
+            roll: 0.011 * on * chance.1,
+            alpha: 1.0 - smooth(PILED - 1.5, PILED, deep),
+            fog: 0.34 * (1.0 - (-0.30 * deep).exp()),
             ..Pose::default()
         };
         Placed { rect, pose, paper: 1.0 }
     }
+}
 
-    /// How far over the edge a slip is so many halves of the list from its
-    /// middle, and with that its depth and its tilt.
-    fn bent(v: f32) -> (f32, f32, f32) {
-        let off = ((v.abs() - TURNS) / (GONE - TURNS)).clamp(0.0, 1.0);
-        (off, -26.0 * v * v - 190.0 * off * off, -v.signum() * (0.10 * v.abs().min(1.0) + 0.95 * off * off))
-    }
+/// How far the slip so deep in a pile looks out from under the top one. There
+/// is more to see of the first few, and the pile stops growing by and by.
+fn peek(deep: f32) -> f32 {
+    let deep = deep.max(0.0);
+    PILE * (1.0 - (-deep * deep / (deep + 0.35) / SOON).exp())
+}
 
-    /// How far from the middle that shows. The slips look lower the farther
-    /// they are bent away, and what lies between them does not.
-    fn shown_from_middle(&self, v: f32) -> f32 {
-        const STEPS: usize = 12;
-        let step = v / STEPS as f32;
-        let lower = |at: f32| {
-            let (_, z, tilt) = Self::bent(at);
-            (Layout::scale_at(z) * tilt.cos() * HIGH + GAP) / (HIGH + GAP)
-        };
-        (0..STEPS).map(|i| lower((i as f32 + 0.5) * step)).sum::<f32>() * step * self.list.h / 2.0
+/// A slip on its way onto a pile, both in slips from there on, comes to lie
+/// softly.
+fn landing(off: f32, soft: f32) -> f32 {
+    if off >= soft {
+        off
+    } else if off <= -soft {
+        0.0
+    } else {
+        (off + soft).powi(2) / (4.0 * soft)
     }
+}
+
+/// How a message's slip lies on a pile, from -1 to 1 aside and round.
+fn chance((account, uid): Key) -> (f32, f32) {
+    let mixed = (uid ^ account.rotate_left(16)).wrapping_mul(0x9E37_79B9);
+    let part = |bits: u32| (bits & 0xFF) as f32 / 127.5 - 1.0;
+    (part(mixed >> 24), part(mixed >> 13))
 }
 
 /// `a` turning into `b`.
@@ -234,6 +282,10 @@ pub(super) struct Reel {
     /// how those round it give to that.
     pub(super) touch: (f32, f32),
     feels: HashMap<Key, Feel>,
+    /// The pile the pointer is on, -1 the upper and 1 the lower, and how far
+    /// the two spread.
+    pub(super) pile: i32,
+    spread: [Swing; 2],
     /// How far slips still are from where they belong since the list
     /// changed, and how fast they get there.
     off: HashMap<Key, (f32, f32)>,
@@ -273,6 +325,7 @@ impl Reel {
     pub(super) fn lower(&mut self) {
         self.up = false;
         self.over = None;
+        self.pile = 0;
     }
 
     /// Everything where it is going, at once.
@@ -280,6 +333,7 @@ impl Reel {
         self.at = f32::from(u8::from(self.up));
         (self.scroll, self.speed) = (self.target, 0.0);
         self.off.clear();
+        self.spread = [Swing::default(); 2];
         for feel in self.feels.values_mut() {
             feel.is = feel.to.map(|at| Swing { at, speed: 0.0 });
         }
@@ -366,12 +420,18 @@ impl Reel {
     }
 
     /// Scroll no farther than it takes for `index` and the one next to it to
-    /// be in view.
+    /// be in view and on no pile.
     pub(super) fn show(&mut self, index: usize, column: &Column) {
-        let top = f64::from(column.pad()) + index as f64 * f64::from(column.row());
-        let clear = f64::from((1.0 - TURNS) / 2.0 * column.list.h + 0.5 * column.row());
-        let least = top + f64::from(HIGH) + clear - f64::from(column.list.h);
-        self.scroll_to(self.target.max(least).min((top - clear).max(least)), column);
+        let row = f64::from(column.row());
+        let top = (index as f64 - 1.0) * row;
+        let foot = (index as f64 + 1.0) * row + f64::from(2.0 * (FREE + PILE) + HIGH - column.list.h);
+        self.scroll_to(self.target.min(top).max(foot.min(top)), column);
+    }
+
+    /// Leaf through to what lies on a pile: nearly as far as is in view.
+    pub(super) fn leaf(&mut self, pile: i32, column: &Column) {
+        let page = f64::from(column.list.h - 2.0 * (FREE + PILE) - column.row()).max(f64::from(column.row()));
+        self.scroll_to(self.target + f64::from(pile) * page, column);
     }
 
     /// The slip a key leads to from the one it is on.
@@ -414,6 +474,13 @@ impl Reel {
         }
         self.outs.retain(|o| o.at > 0.0 || self.front == Some(o.key));
         changed |= self.feel(secs, &key_of);
+        let rush = (self.speed / 1500.0).clamp(-1.0, 1.0);
+        for (i, spread) in self.spread.iter_mut().enumerate() {
+            let way = [-1, 1][i];
+            // The pile that is added to spreads, and the one pointed at.
+            let to = (-rush * way as f32).max(if self.pile == way { 0.8 } else { 0.0 });
+            changed |= spread.step_by(SPREADS, to, secs, false);
+        }
         let over = self.over.and_then(key_of);
         if let Some(over) = over {
             self.lit.entry(over).or_insert(0.0);
@@ -490,19 +557,30 @@ impl Reel {
         self.lit.get(&key).map_or(0.0, |l| smooth(0.0, 1.0, *l))
     }
 
-    /// Where a slip hangs with no pointer near it.
-    fn hung(&self, index: usize, key: Key, column: &Column) -> Placed {
+    /// Where a slip hangs with no pointer near it, and how deep on a pile.
+    fn hung(&self, index: usize, key: Key, column: &Column) -> (Placed, f32) {
         let off = self.off.get(&key).map_or(0.0, |o| o.0);
-        column.hang(column.top(index, self.scroll) + off)
+        let at = column.place(index as f64 + f64::from(off / column.row()), self.scroll, self.total);
+        let spread = self.spread[usize::from(at.1 > 0.0)].at.clamp(-0.6, 1.3);
+        (column.hang(at, spread, chance(key)), at.1.abs())
+    }
+
+    /// How deep on a pile a slip is, in slips: 0 on none.
+    pub(super) fn deep(&self, index: usize, key: Key, column: &Column) -> f32 {
+        self.hung(index, key, column).1
     }
 
     /// Where a slip hangs: nearer when the pointer is on it, and that of the
     /// open message nearest, toward that.
     pub(super) fn hangs(&self, index: usize, key: Key, column: &Column) -> Placed {
-        let mut at = self.hung(index, key, column);
+        let (mut at, deep) = self.hung(index, key, column);
+        // On a pile there is no room for that, but for the open one to look
+        // out a little at the side.
+        let free = 1.0 - smooth(0.0, 0.8, deep);
         let feel = self.feels.get(&key).copied().unwrap_or_default();
-        let [up, aside, tip, lean] = feel.is.map(|s| s.at);
-        let open = self.openness(key);
+        let [up, aside, tip, lean] = feel.is.map(|s| s.at * free);
+        let shift = 9.0 * (1.0 - free) * self.openness(key);
+        let open = self.openness(key) * free;
         let (near, side) = (28.0 * up * (1.0 - 0.5 * open) + 34.0 * open, 6.0 * up * (1.0 - open) + 13.0 * open);
         let flat = 1.0 - 0.55 * up.clamp(0.0, 1.0).max(open);
         at.pose.z += near;
@@ -510,9 +588,9 @@ impl Reel {
         at.pose.tilt = at.pose.tilt * flat - 0.13 * tip;
         at.pose.turn = at.pose.turn * flat + 0.045 * lean;
         // It bows as it is moved, and hangs flat once it is there.
-        at.pose.bend += (0.9 * feel.is[0].speed).clamp(-6.0, 6.0);
+        at.pose.bend += (0.9 * free * feel.is[0].speed).clamp(-6.0, 6.0);
         if column.split {
-            at.rect.x += side;
+            at.rect.x += side + shift;
         }
         at
     }
@@ -572,18 +650,37 @@ impl Reel {
             key_of(*i).is_some_and(|key| {
                 // Where it hung before it gave to the pointer, or it could get
                 // away from that and come back without end.
-                let at = self.hung(*i, key, column);
+                let (at, deep) = self.hung(*i, key, column);
                 let mut seen = layout.project_rect(&at.rect, at.pose.z);
                 // Half the gap to the next on either side is its own too.
                 (seen.y, seen.h) = (seen.y - GAP / 2.0, seen.h + GAP);
-                at.pose.alpha > 0.35 && seen.contains(x, y)
+                deep < 0.6 && seen.contains(x, y)
             })
         })
     }
 
+    /// The pile at a point of the window, -1 the upper and 1 the lower, or 0.
+    pub(super) fn pile_at(&self, column: &Column, x: f32, y: f32) -> i32 {
+        let list = &column.list;
+        if x < list.x || x > list.x + list.w {
+            return 0;
+        }
+        let past = |index: usize| column.place(index as f64, self.scroll, self.total);
+        let last = self.total.saturating_sub(1);
+        let upper = peek((self.scroll / f64::from(column.row())) as f32);
+        let lower = peek(past(last).1);
+        if y > list.y && y < list.y + FREE + upper - GAP / 2.0 {
+            -1
+        } else if y < list.y + list.h && y > list.y + list.h - FREE - lower + GAP / 2.0 {
+            1
+        } else {
+            0
+        }
+    }
+
     /// Where on that slip the point is, from -1 to 1 each way and down.
     pub(super) fn touched(&self, layout: &Layout, column: &Column, index: usize, key: Key, x: f32, y: f32) -> (f32, f32) {
-        let at = self.hung(index, key, column);
+        let (at, _) = self.hung(index, key, column);
         let seen = layout.project_rect(&at.rect, at.pose.z);
         let on = |at: f32, from: f32, long: f32| ((at - from) / long.max(1.0) * 2.0 - 1.0).clamp(-1.0, 1.0);
         (on(x, seen.x, seen.w), on(y, seen.y, seen.h))
@@ -654,7 +751,12 @@ mod tests {
         }
     }
 
-    /// As much lies between two at the ends of the list as in its middle.
+    /// The upper and lower ends a slip shows.
+    fn ends(layout: &Layout, slip: &Placed) -> (f32, f32) {
+        let r = layout.project_rect(&slip.rect, slip.pose.z);
+        (r.y, r.y + r.h)
+    }
+
     #[test]
     fn the_slips_are_evenly_spaced() {
         for (w, h) in SIZES {
@@ -662,17 +764,71 @@ mod tests {
             let reel = reel(300, 150, &column);
             let seen: Vec<(f32, f32)> = column
                 .visible(reel.scroll, 300, 0.0)
-                .map(|i| column.hang(column.top(i, reel.scroll)))
-                .filter(|slip| slip.pose.alpha > 0.2)
-                .map(|slip| {
-                    let r = layout.project_rect(&slip.rect, slip.pose.z);
-                    let (middle, half) = (r.y + r.h / 2.0, r.h / 2.0 * slip.pose.tilt.cos());
-                    (middle - half, middle + half)
-                })
+                .map(|i| reel.hung(i, key(i), &column))
+                .filter(|(_, deep)| *deep == 0.0)
+                .map(|(slip, _)| ends(&layout, &slip))
                 .collect();
             for two in seen.windows(2) {
                 let gap = two[1].0 - two[0].1;
-                assert!((gap - GAP).abs() < 4.0, "{w}x{h}: {gap}");
+                assert!((gap - GAP).abs() < 9.0, "{w}x{h}: {gap}");
+            }
+        }
+    }
+
+    /// Those scrolled past lie one behind the other, each looking out from
+    /// under the next, and the pile grows only so far.
+    #[test]
+    fn the_slips_collect_in_piles_at_both_ends() {
+        for (w, h) in SIZES {
+            let (layout, column) = at(w, h);
+            let mut reel = reel(400, 0, &column);
+            let place = |reel: &Reel, i: usize| ends(&layout, &reel.hung(i, key(i), &column).0);
+            let high = |reel: &Reel| reel.scroll as f32 / column.row();
+            assert_eq!(place(&reel, 0).0, column.list.y + FREE, "nothing over the first");
+            let mut was = 0.0;
+            for many in [1_usize, 2, 4, 8, 40, 200] {
+                reel.scroll_to(many as f64 * f64::from(column.row()), &column);
+                reel.finish(&column);
+                assert!((high(&reel) - many as f32).abs() < 1e-3);
+                let top = many.min(PILED as usize - 2);
+                for i in many - top..many {
+                    let (upper, lower) = (place(&reel, i).0, place(&reel, i + 1).0);
+                    assert!(upper < lower - 0.5 && lower - upper < 18.0, "{w}x{h} {i} of {many}: {upper} {lower}");
+                }
+                let grown = place(&reel, many).0 - column.list.y - FREE;
+                // The uppermost lies a little lower until the next comes.
+                assert!(grown > was && grown <= PILE + 0.1 * column.row(), "{w}x{h}: {grown}");
+                was = grown - 1e-3;
+            }
+            let last = column.visible(reel.scroll, 400, 0.0).end - 1;
+            let foot = column.list.y + column.list.h;
+            for i in last - 5..=last {
+                let at = place(&reel, i).1;
+                assert!(at <= foot, "{w}x{h} {i}: {at}");
+            }
+            // At the very end nothing is left under the last.
+            reel.scroll_to(f64::INFINITY, &column);
+            reel.finish(&column);
+            assert!((place(&reel, 399).1 - (foot - FREE)).abs() < 1.0, "{w}x{h}");
+            assert_eq!(reel.pile_at(&column, column.list.x + 9.0, foot - FREE - 2.0), 0);
+            assert_eq!(reel.pile_at(&column, column.list.x + 9.0, column.list.y + FREE + 4.0), -1);
+        }
+    }
+
+    /// However slowly it is scrolled, no slip jumps.
+    #[test]
+    fn a_slip_comes_to_lie_softly() {
+        let (_, column) = at(1400.0, 900.0);
+        for total in [9, 40] {
+            let mut was: Option<Vec<f32>> = None;
+            let mut scroll = 0.0;
+            while scroll < column.most(total) {
+                let now: Vec<f32> = (0..total).map(|i| column.hang(column.place(i as f64, scroll, total), 0.0, (0.0, 0.0)).rect.y).collect();
+                if let Some(was) = was {
+                    assert!(was.iter().zip(&now).all(|(a, b)| (a - b).abs() < 3.2 && *b <= a + 0.6), "{total} at {scroll}");
+                }
+                was = Some(now);
+                scroll += 2.0;
             }
         }
     }
@@ -709,9 +865,9 @@ mod tests {
             for scroll in [0.0, 333.0, 1000.0, 5555.0] {
                 let seen = column.visible(scroll, 400, 0.0);
                 for i in (0..400).filter(|i| !seen.contains(i)) {
-                    assert_eq!(column.hang(column.top(i, scroll)).pose.alpha, 0.0, "{w}x{h} {i}");
+                    assert!(column.hang(column.place(i as f64, scroll, 400), 0.0, (0.0, 0.0)).pose.alpha < 0.01, "{w}x{h} {i}");
                 }
-                assert!(seen.len() < 40);
+                assert!(seen.len() < 60);
             }
         }
     }
@@ -798,7 +954,7 @@ mod tests {
                 let slip = reel.hangs(i, key(i), &column);
                 let r = layout.project_rect(&slip.rect, slip.pose.z);
                 let (x, y) = (r.x + r.w / 2.0, r.y + r.h / 2.0);
-                if slip.pose.alpha > 0.6 && y > column.list.y && y < column.list.y + column.list.h {
+                if reel.deep(i, key(i), &column) == 0.0 && y > column.list.y && y < column.list.y + column.list.h {
                     let pick = |reel: &Reel| reel.pick(&layout, &column, |i| Some(key(i)), x, y);
                     assert_eq!(pick(&reel), Some(i), "{w}x{h}");
                     // Lit, it does not move out from under the pointer.

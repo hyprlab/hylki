@@ -156,8 +156,10 @@ impl Painter {
             at.rect.x -= 120.0 * walled;
             at.pose.z -= 300.0 * walled;
             at.pose.alpha *= 1.0 - smooth(0.0, 0.6, walled);
-            // One whose words are still to come stays away until then.
-            if slip.is_none() || at.pose.alpha <= 0.002 {
+            let deep = reel.deep(index, tile.key, column);
+            // One whose words are still to come stays away until then, but on
+            // a pile none are missed.
+            if (slip.is_none() && deep < 0.5) || at.pose.alpha <= 0.002 {
                 continue;
             }
             sink(&mut at, calm(index), 0.4 * drifts(index), layout);
@@ -172,7 +174,8 @@ impl Painter {
                 see: see * (1.0 - nearer.min(1.0)),
                 ..Dress::default()
             };
-            slips.push((nearer, at, dress));
+            // The deeper on its pile, the sooner.
+            slips.push((if deep > 0.0 { -deep } else { nearer }, at, dress));
         }
         slips.sort_by(|a, b| a.0.total_cmp(&b.0));
         for (_, placed, dress) in &slips {

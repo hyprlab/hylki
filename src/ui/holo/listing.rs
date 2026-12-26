@@ -414,12 +414,13 @@ impl HoloStage {
         };
         {
             let mut reel = listing.reel.borrow_mut();
-            if (reel.over, reel.touch) == (over, touch) {
+            let pile = at.filter(|_| over.is_none()).map_or(0, |(x, y)| reel.pile_at(&self.column(), x as f32, y as f32));
+            if (reel.over, reel.touch, reel.pile) == (over, touch, pile) {
                 return false;
             }
-            (reel.over, reel.touch) = (over, touch);
+            (reel.over, reel.touch, reel.pile) = (over, touch, pile);
+            self.point(over.is_some() || pile != 0);
         }
-        self.point(over.is_some());
         true
     }
 
@@ -428,8 +429,22 @@ impl HoloStage {
         if !self.list_shows() {
             return false;
         }
-        if let Some(index) = self.slip_at(x, y).filter(|_| self.list_up()) {
+        if !self.list_up() {
+            return true;
+        }
+        if let Some(index) = self.slip_at(x, y) {
             self.pick_slip(index);
+            return true;
+        }
+        // A pile is leafed through.
+        let column = self.column();
+        let mut reel = self.0.listing.reel.borrow_mut();
+        let pile = reel.pile_at(&column, x as f32, y as f32);
+        if pile != 0 {
+            reel.leaf(pile, &column);
+            drop(reel);
+            self.0.listing.scrolled.set(Some(Instant::now()));
+            self.wake();
         }
         true
     }
