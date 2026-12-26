@@ -16,6 +16,26 @@ float mix_(float n, float k) {
     return fract(sin(n * 12.9898 + k * 78.233) * 43758.5453);
 }
 
+// Where a midge is from the middle of its own dance: it goes from one spot to
+// the next when it likes, hangs there a while, and trembles all along. Nothing
+// here is shared between two of them.
+vec3 flown(float n, float secs) {
+    float beat = secs * (0.30 + 0.70 * mix_(n, 12.0)) + 40.0 * mix_(n, 13.0), turn = floor(beat), since = beat - turn;
+    vec3 at = vec3(0.0);
+    // Two of these at paces that never meet leave no beat to be seen.
+    for (int k = 0; k < 2; k++) {
+        float j = turn + 97.0 * float(k), go = smoothstep(0.0, 0.50 + 0.50 * mix_(n + j, 14.0), since);
+        vec3 from = vec3(mix_(n + 0.31 * j, 15.0), mix_(n + 0.31 * j, 16.0), mix_(n + 0.31 * j, 17.0));
+        vec3 to = vec3(mix_(n + 0.31 * (j + 1.0), 15.0), mix_(n + 0.31 * (j + 1.0), 16.0), mix_(n + 0.31 * (j + 1.0), 17.0));
+        at += (mix(from, to, go) - 0.5) * vec3(1.0, 1.0, 0.8) * (k == 0 ? 0.55 : 0.22);
+        beat = beat * 2.37 + 5.0;
+        turn = floor(beat);
+        since = beat - turn;
+    }
+    vec3 trembles = 5.0 + 9.0 * vec3(mix_(n, 18.0), mix_(n, 19.0), mix_(n, 20.0));
+    return at + 0.012 * sin(trembles * secs + 6.3 * trembles.yzx);
+}
+
 void main() {
     float n = float(gl_InstanceID);
     vAcross = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.0 - 1.0;
@@ -41,11 +61,16 @@ void main() {
         r = 0.0017;
         vKind = vec4(1.0, 0.40 * step(0.0, at.z), 0.0, 0.0);
     } else {
-        // Midges that dance, and dust.
-        vec3 box = vec3(8.0, 8.0, 4.4);
+        // Midges, and dust.
+        vec3 box = vec3(8.0, 8.0, 4.4), pace = 0.6 + 0.9 * vec3(mix_(n, 9.0), mix_(n, 10.0), mix_(n, 11.0)), by;
         bool flies = own.z > 0.80;
-        vec3 drift = vec3(0.03, -0.02, -0.012) * uSecs + (flies ? 0.13 : 0.03) * vec3(sin((flies ? 2.7 : 0.4) * uSecs + 6.3 * own.x) + 0.6 * sin(4.9 * uSecs * float(flies) + 9.0 * own.y), sin((flies ? 2.2 : 0.3) * uSecs + 6.3 * own.y), cos((flies ? 3.1 : 0.35) * uSecs + 6.3 * own.z));
-        at = vec3(uEye.x, 6.2, 2.0) + box * (fract(own.yzx + drift / box) - 0.5);
+        if (flies) {
+            by = flown(n, uSecs) + own.x * vec3(0.05, -0.04, 0.0) * uSecs;
+        } else {
+            // The air carries it all one way, though no two grains alike.
+            by = vec3(0.03, -0.02, -0.012) * pace * uSecs + 0.03 * sin(0.4 * pace.yzx * uSecs + 6.3 * own);
+        }
+        at = vec3(uEye.x, 6.2, 2.0) + box * (fract(own.yzx + by / box) - 0.5);
         r = flies ? 0.0026 : 0.0009 + 0.0016 * own.x * own.x;
         vKind = vec4(2.0, flies ? 1.0 : 0.6, 0.0, 0.0);
     }

@@ -352,18 +352,18 @@ pub(super) fn twig(seed: u32) -> Shape {
     shape
 }
 
-/// A liana from one place to another, two or three stems about each other,
-/// sagging by `sag`, with moss and roots that hang from it.
-pub(super) fn liana(seed: u32, (from, to): (V3, V3), sag: f32, thick: f32) -> Shape {
+/// A liana along `way`, two or three stems about each other that wind `turns`
+/// radians, with moss and roots that hang from it.
+pub(super) fn liana(seed: u32, way: &[V3], turns: f32, thick: f32) -> Shape {
     let (mut dice, mut shape) = (Dice::new(seed), Shape::default());
     const STEPS: usize = 150;
+    let (hangs, k) = (eased(way, STEPS), seed as f32);
     let line = |i: usize, off: f32, wide: f32| -> V3 {
         let t = i as f32 / STEPS as f32;
-        let a = t * 46.0 + off;
-        std::array::from_fn(|c| {
-            let low = if c == 2 { -sag * 4.0 * t * (1.0 - t) + 0.05 * (t * 17.0).sin() } else { 0.06 * (t * 11.0 + c as f32).sin() };
-            from[c] + (to[c] - from[c]) * t + low + wide * [0.4 * a.cos(), a.cos(), a.sin()][c]
-        })
+        // It winds tighter in some places than in others.
+        let a = t * turns + 1.4 * (t * 7.0 + k).sin() + off;
+        let strays = [0.06 * (t * 11.0 + k).sin(), 0.06 * (t * 11.0 + k + 1.0).sin(), 0.05 * (t * 17.0 + 2.0 * k).sin()];
+        add(add(hangs[i], strays), times([0.4 * a.cos(), a.cos(), a.sin()], wide))
     };
     for (n, (off, r)) in [(0.0, 1.0), (2.1, 0.72), (4.2, 0.5)].into_iter().enumerate() {
         let path: Vec<V3> = (0..=STEPS).map(|i| line(i, off, thick * 1.05)).collect();
