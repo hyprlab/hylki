@@ -34,6 +34,15 @@ mod imp {
     }
 
     impl WidgetImpl for HeightLock {
+        // The default for a custom widget is constant size, under which GTK
+        // asks for the height with no width: a wrapping preview then counts
+        // as one line and is cut off (#885, and #146 before it).
+        fn request_mode(&self) -> gtk::SizeRequestMode {
+            self.obj()
+                .first_child()
+                .map_or(gtk::SizeRequestMode::ConstantSize, |c| c.request_mode())
+        }
+
         fn measure(&self, orientation: gtk::Orientation, for_size: i32) -> (i32, i32, i32, i32) {
             let Some(child) = self.obj().first_child() else {
                 return (0, 0, -1, -1);
@@ -90,5 +99,29 @@ impl HeightLock {
         if self.imp().held.take().is_some() {
             self.queue_resize();
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    #[ignore = "needs a display"]
+    fn a_wrapping_preview_gets_all_its_lines() {
+        gtk::init().expect("a display");
+        let height = |lines: i32| {
+            let preview = gtk::Label::new(Some(&"the quick brown fox ".repeat(40)));
+            preview.set_wrap(lines > 1);
+            preview.set_lines(lines);
+            preview.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            // As a row holds it: the box asks its child how to be measured.
+            let row = gtk::Box::new(gtk::Orientation::Vertical, 0);
+            row.append(&HeightLock::new(&preview));
+            row.measure(gtk::Orientation::Vertical, 300).1
+        };
+        let one = height(1);
+        assert!(height(2) > one * 3 / 2);
+        assert!(height(3) > one * 5 / 2);
     }
 }

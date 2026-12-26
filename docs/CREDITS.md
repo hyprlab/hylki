@@ -107,9 +107,10 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   syncing; and background syncing that steps aside for a message being
   opened, with a probe that measures how long its body takes to arrive.
 - [**Yo'av Moshe**](https://github.com/bjesus) ([#389](https://github.com/hyprlab/hylki/pull/389),
-  [#751](https://github.com/hyprlab/hylki/pull/751)):
+  [#751](https://github.com/hyprlab/hylki/pull/751), [#883](https://github.com/hyprlab/hylki/pull/883)):
   a test suite that no longer depends on the list-preview setting of the
-  person running it, and calendar subscriptions behind a password.
+  person running it, calendar subscriptions behind a password, and the plain
+  reason for an S/MIME message whose key is missing on Arch Linux.
 - [**Fabio Rotondo**](https://github.com/fsoft72) ([#379](https://github.com/hyprlab/hylki/pull/379),
   [#380](https://github.com/hyprlab/hylki/pull/380), [#383](https://github.com/hyprlab/hylki/pull/383),
   [#384](https://github.com/hyprlab/hylki/pull/384), [#386](https://github.com/hyprlab/hylki/pull/386),
@@ -221,14 +222,16 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   [#833](https://github.com/hyprlab/hylki/pull/833), [#854](https://github.com/hyprlab/hylki/pull/854),
   [#855](https://github.com/hyprlab/hylki/pull/855), [#856](https://github.com/hyprlab/hylki/pull/856),
   [#867](https://github.com/hyprlab/hylki/pull/867), [#868](https://github.com/hyprlab/hylki/pull/868),
-  [#869](https://github.com/hyprlab/hylki/pull/869), [#866](https://github.com/hyprlab/hylki/pull/866)):
+  [#869](https://github.com/hyprlab/hylki/pull/869), [#866](https://github.com/hyprlab/hylki/pull/866),
+  [#881](https://github.com/hyprlab/hylki/pull/881)):
   previews that open with dashes kept at startup, task dates kept on the
   day picked in the panel's time zone, month view clicks kept to the date
   and the count, every cached inbox shown at once at launch, old downloads
   removed when a limit is set, big folders synced much faster, senders
   verified when a mailing service signed too, no forgery warning for a broken
   DMARC record, unrelated senders under one suffix told apart, the
-  guide to the sender badge, and the Japanese translation.
+  guide to the sender badge, the "or" between shortcuts in every language, and
+  the Japanese translation.
 - [**Gabriele Monaco**](https://github.com/glemco) ([#834](https://github.com/hyprlab/hylki/pull/834), [#837](https://github.com/hyprlab/hylki/pull/837),
   [#850](https://github.com/hyprlab/hylki/pull/850), [#857](https://github.com/hyprlab/hylki/pull/857)):
   Ctrl+T for conversation grouping, with the open message kept in view, mail

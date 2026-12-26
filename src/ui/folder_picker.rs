@@ -84,6 +84,15 @@ pub(crate) fn show_folder_picker(
         });
     }
     {
+        // The search field takes Escape for itself, which left the list open.
+        let popover = popover.downgrade();
+        search.connect_stop_search(move |_| {
+            if let Some(p) = popover.upgrade() {
+                crate::ui::context_menu::popdown(&p);
+            }
+        });
+    }
+    {
         let list = list.clone();
         let table = table.clone();
         search.connect_search_changed(move |e| {

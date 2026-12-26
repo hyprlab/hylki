@@ -345,6 +345,7 @@ pub(super) fn why_not_decrypted(log: &str, said: &str, own: impl Fn() -> Vec<Cer
     if log.contains("failed to find the certificate")
         || log.contains("No secret key")
         || log.contains("No SmartCard daemon")
+        || log.contains("No such device")
     {
         return i18n("Encrypted to a certificate you do not have.");
     }

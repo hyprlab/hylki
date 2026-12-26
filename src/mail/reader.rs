@@ -23,8 +23,10 @@ use markup5ever_rcdom::RcDom;
 
 mod tidy;
 mod walk;
+mod zero_size;
 
 pub(crate) use walk::is_hidden;
+pub(crate) use zero_size::{mark_zero_sizes, NO_SIZE_ATTR};
 
 /// The reader document for one message body: the extracted content in a
 /// full HTML document carrying the reader sheet. `body` is the message as

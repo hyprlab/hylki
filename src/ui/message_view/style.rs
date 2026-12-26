@@ -40,13 +40,16 @@ pub(super) fn reader_style_css(
              {h2}{{font-size:calc({size} * 1.35) !important;}}\
              {h3}{{font-size:calc({size} * 1.15) !important;}}\
              {small}{{font-size:calc({size} * 0.85) !important;}}\
-             {code}{{font-family:monospace !important;font-size:calc({size} * 0.9) !important;}}",
+             {code}{{font-family:monospace !important;font-size:calc({size} * 0.9) !important;}}\
+             {none}{{font-size:0 !important;}}",
             h = of(":is(h1,h2,h3,h4,h5,h6)"),
             h1 = of("h1"),
             h2 = of("h2"),
             h3 = of("h3"),
             small = of(":is(small,sub,sup)"),
             code = of(":is(pre,code,kbd,samp,tt)"),
+            // What the sender set to no size stays unseen (#826).
+            none = of(&format!("[{}]", crate::mail::reader::NO_SIZE_ATTR)),
         ));
     }
     // Plain-text messages (#181): their parts are wrapped in `.hylki-plain`
@@ -155,6 +158,18 @@ pub(super) fn inject_reader_style(doc: &str, css: &str) -> String {
         }
     }
     format!("{doc}{block}")
+}
+
+/// A message's document made ready for [`reader_style_css`]: with the
+/// reader's font over it, what the sender set to no size is marked so the
+/// font leaves it at that (#826). Before the remote content goes, so
+/// nothing is written anew behind that.
+pub(super) fn ready_for_style(doc: String, style: &crate::config::ReaderStyle) -> String {
+    if style.font.is_some() {
+        crate::mail::reader::mark_zero_sizes(&doc)
+    } else {
+        doc
+    }
 }
 
 /// Where a document's real `tag` opens ("<body", say), skipping longer
