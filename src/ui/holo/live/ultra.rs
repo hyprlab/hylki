@@ -20,8 +20,9 @@ use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms
 use super::clouds::{self, SIDE};
 use super::colony::{self, FAN_A, FAN_B, KINDS, LEAF_SIDE, ROCKS};
 use super::eye::Eye;
+use super::ground::Ground;
 use super::guests::{self, Guests, ROW, SHAPES};
-use super::octopus::{stand_ins, Ground};
+use super::octopus::stand_ins;
 use super::reef::{animals, bed, ground, lane, lean, settle, COATS, MOVES};
 use super::shape::{cross, dot, faces, step, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
@@ -79,7 +80,6 @@ const BEASTS: [V3; SHAPES] = [
     [0.08, 0.10, 0.13],
     [0.70, 0.62, 0.55],
     [0.45, 0.16, 0.08],
-    [0.24, 0.24, 0.08],
     [0.24, 0.24, 0.08],
     [0.70, 0.62, 0.48],
     [0.50, 0.10, 0.04],
@@ -194,7 +194,8 @@ impl Built {
     /// The reef as rays meet it: its shapes, the bed and the animals after
     /// them, and all that stands still.
     fn rays(&self, on: (Shares, Ids)) -> Result<Rays, String> {
-        // An octopus has no shape of its own: rays meet pipes and balls.
+        // An octopus has no shape of its own, nor has a moray: rays meet pipes
+        // and balls.
         let [pipe, ball] = stand_ins();
         let shapes: Vec<(&Shape, u32)> = self
             .crowd
@@ -202,7 +203,7 @@ impl Built {
             .iter()
             .map(|s| (s, LIVES))
             .chain([(&self.bed, SAND)])
-            .chain(self.animals.iter().enumerate().map(|(n, s)| (if n == guests::OCTOPUS { &pipe } else { s }, BEAST + n as u32)))
+            .chain(self.animals.iter().enumerate().map(|(n, s)| (if matches!(n, guests::OCTOPUS | guests::MORAY) { &pipe } else { s }, BEAST + n as u32)))
             .chain([(&ball, BEAST + guests::OCTOPUS as u32)])
             .collect();
         let mut things = vec![Thing { shape: self.crowd.kinds.len(), hue: 0, stands: [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0] }];
@@ -723,11 +724,11 @@ impl Reef {
             let first = self.built.crowd.kinds.len() + 1;
             let fours = &self.fours;
             let four = |n: usize| [fours[4 * n], fours[4 * n + 1], fours[4 * n + 2], fours[4 * n + 3]];
-            let moving = runs.iter().enumerate().filter(|(shape, _)| !matches!(*shape, guests::JELLY | guests::OCTOPUS)).flat_map(|(shape, (from, count))| {
+            let moving = runs.iter().enumerate().filter(|(shape, _)| !matches!(*shape, guests::JELLY | guests::OCTOPUS | guests::MORAY)).flat_map(|(shape, (from, count))| {
                 (*from as usize..(from + count) as usize).map(move |n| Thing { shape: first + shape, hue: 0, stands: swims(four(n), four(ROW + n)) })
             });
             let mut soft = Vec::new();
-            self.guests.stand_ins(|ball, stands| soft.push(Thing { shape: first + if ball { SHAPES } else { guests::OCTOPUS }, hue: 0, stands }));
+            self.guests.stand_ins(|shape, stands| soft.push(Thing { shape: first + shape, hue: 0, stands }));
             return rays.trace(gl, &scene, moving.chain(soft));
         }
         let Some(sheets) = &self.sheets else { return Ok(()) };

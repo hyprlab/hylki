@@ -2,25 +2,39 @@
 // How those move that have no fins to speak of: the squid, the octopus, the
 // eels and the crabs.
 
-void squid(float beat, inout vec3 p, inout vec3 n) {
-    float part = aTint.x, t = aTint.y, stroke = 0.42 * gSecs + beat, f = fract(stroke);
-    // It draws water in slowly and presses it out at once.
-    float full = 0.05 * smoothstep(0.25, 0.9, f) - 0.17 * smoothstep(0.0, 0.10, f) * smoothstep(0.55, 0.12, f);
-    if (part == BODY) p.yz *= 1.0 + full * smoothstep(0.10, 0.45, t);
+// Where it is in its stroke, how strong that is, and how much it hangs in the
+// water rather than shoots through it: squids.rs has put all three in one.
+void squid(float all, inout vec3 p, inout vec3 n) {
+    float part = aTint.x, t = aTint.y, f = fract(all), k = floor(all), strong = mod(k, 64.0) / 60.0, hangs = floor(k / 64.0) / 60.0, own = TAU * gOwn;
+    // It presses the water out at once, and draws it in slowly. In between
+    // it only breathes.
+    float shut = strong * smoothstep(0.0, 0.10, f) * smoothstep(0.62, 0.12, f), fills = strong * smoothstep(0.30, 0.65, f) * smoothstep(1.0, 0.75, f);
+    float full = 0.022 * hangs * sin(2.6 * gSecs + own) + 0.07 * fills - 0.22 * shut;
+    float behind = max(0.02 - p.x, 0.0);
+    if (part == BODY) p.yz *= 1.0 + full * smoothstep(0.05, 0.45, t);
     else if (part == FIN) {
-        // A wave runs down each fin, and it folds in for a stroke.
-        float out_ = aTint.z, a = 13.0 * p.x + 5.2 * gSecs + beat + 0.5 * sign(p.y), folds = smoothstep(0.0, 0.06, f) * smoothstep(0.40, 0.15, f);
-        p.y *= 1.0 + full * 0.8 - 0.22 * out_ * folds;
-        p.z += out_ * (0.040 * sin(a) * (1.0 - 0.6 * folds) - 0.035 * folds);
-        n = normalize(vec3(-0.52 * out_ * cos(a), -0.3 * sin(a) * sign(p.y), 1.0));
+        // A wave runs along each fin: that alone holds it where it is. For a
+        // stroke they are laid close.
+        float out_ = aTint.z, a = (10.0 + 4.0 * hangs) * p.x + 4.6 * gSecs + own + 0.7 * sign(p.y), folds = clamp(1.3 * shut, 0.0, 1.0);
+        float wide = (0.026 + 0.030 * hangs) * (1.0 - 0.75 * folds);
+        p.y *= 1.0 + full * 0.8 - 0.30 * out_ * folds;
+        p.z += out_ * (wide * sin(a) - 0.045 * folds);
+        n = normalize(vec3(-12.0 * wide * out_ * cos(a), -0.3 * sin(a) * sign(p.y), 1.0));
     } else if (part == LIMB) {
-        float own = aTint.z, loose = t * t;
-        p.yz *= 1.0 + 0.55 * t * smoothstep(0.35, 0.8, f) * smoothstep(1.0, 0.85, f);
-        p.y += loose * (0.022 * sin(1.3 * gSecs + own * 1.7 - 2.5 * t) + 0.060 * sin(0.5 * gSecs + beat - 1.5 * t));
-        p.z += loose * (0.020 * sin(1.1 * gSecs + own * 2.9 - 2.5 * t) + 0.030 * sin(0.43 * gSecs + 1.7 * beat - 1.5 * t));
+        float mine = aTint.z, loose = t * t;
+        // Held together as it shoots along; hanging, they part and droop.
+        p.yz *= 1.0 + t * (0.75 * hangs - 0.30 * shut);
+        p.z -= loose * (0.050 * hangs);
+        p.y += loose * (0.012 + 0.026 * hangs) * sin(0.9 * gSecs + mine * 1.7 + own - 2.6 * t);
+        p.z += loose * (0.010 + 0.024 * hangs) * sin(0.8 * gSecs + mine * 2.9 + own - 2.6 * t);
+        n.yz += 0.4 * loose * hangs * p.yz;
     }
-    p.x += 0.055 * (smoothstep(0.02, 0.45, f) - f);
-    p.z += 0.020 * sin(0.8 * gSecs + 2.0 * beat);
+    // Its head and its arms come round after the mantle, and nod with it.
+    float bends = 1.15 * gBend * behind * behind * 2.4;
+    p.y += bends;
+    p.z += behind * behind * (0.35 * sin(0.7 * gSecs + own) * hangs - 0.30 * shut);
+    n.x += 5.5 * gBend * behind * n.y;
+    n = normalize(n);
 }
 
 vec4 four(int column, int line) {
@@ -30,14 +44,14 @@ vec4 four(int column, int line) {
     return texelFetch(uPlaces, ivec2(column, line), 0);
 }
 
-// The middle of an arm so far down it, which way it runs there and where its
-// suckers are.
-vec3 chain(int first, float s, out vec3 ahead, out vec3 under) {
-    float u = clamp(s, 0.0, 1.0) * float(NODES - 1);
-    int i = min(int(u), NODES - 2);
+// The middle of something long so far down it, which way it runs there, and
+// its other side: of an arm where its suckers are, of an eel its back.
+vec3 chain(int first, int nodes, float s, out vec3 ahead, out vec3 under) {
+    float u = clamp(s, 0.0, 1.0) * float(nodes - 1);
+    int i = min(int(u), nodes - 2);
     float t = u - float(i);
     vec3 b = four(first + i, 0).xyz, c = four(first + i + 1, 0).xyz;
-    vec3 a = i > 0 ? four(first + i - 1, 0).xyz : 2.0 * b - c, d = i < NODES - 2 ? four(first + i + 2, 0).xyz : 2.0 * c - b;
+    vec3 a = i > 0 ? four(first + i - 1, 0).xyz : 2.0 * b - c, d = i < nodes - 2 ? four(first + i + 2, 0).xyz : 2.0 * c - b;
     vec3 k1 = 0.5 * (c - a), k2 = a - 2.5 * b + 2.0 * c - 0.5 * d, k3 = 0.5 * (d - a) + 1.5 * (b - c);
     ahead = normalize(k1 + t * (2.0 * k2 + 3.0 * t * k3) + 1e-6);
     under = mix(four(first + i, 1).xyz, four(first + i + 1, 1).xyz, t);
@@ -68,7 +82,7 @@ vec3 octopus(vec4 place, vec4 how, out vec3 n) {
     gOwn = floor(how.w + 0.5) + clamp(mantle.w, 0.0, 0.98);
     vec3 ahead, under;
     if (part == ARM) {
-        vec3 p = chain(first + int(aTint.y + 0.5) * NODES, t, ahead, under), other = cross(ahead, under);
+        vec3 p = chain(first + int(aTint.y + 0.5) * NODES, NODES, t, ahead, under), other = cross(ahead, under);
         float r = size * (0.056 * pow(1.0 - t, 1.05) + 0.0035), c = cos(round_), s = sin(round_);
         // Flat where the suckers are.
         vec3 out_ = -under * c * (c < 0.0 ? 0.72 : 1.0) + other * s * 1.06;
@@ -83,7 +97,7 @@ vec3 octopus(vec4 place, vec4 how, out vec3 n) {
             float w = v + (i == 1 ? 0.04 : 0.0), s = 0.40 * (t + (i == 2 ? 0.04 : 0.0));
             // Its edge hangs in a bow from one arm to the next.
             s *= 1.0 - 0.52 * 4.0 * w * (1.0 - w);
-            vec3 a = chain(first + arm * NODES, s, ahead, under), b = chain(first + next * NODES, s, ahead, under);
+            vec3 a = chain(first + arm * NODES, NODES, s, ahead, under), b = chain(first + next * NODES, NODES, s, ahead, under);
             spots[i] = mix(a, b, w) + root.xyz * size * (0.022 * (1.0 - t) + 0.030 * 4.0 * w * (1.0 - w));
         }
         n = normalize(cross(spots[1] - spots[0], spots[2] - spots[0]) + 1e-9);
@@ -119,54 +133,75 @@ vec3 octopus(vec4 place, vec4 how, out vec3 n) {
     return p;
 }
 
-void eel(float beat, inout vec3 p, inout vec3 n) {
-    float part = aTint.x, t = aTint.y, before = aTint.z;
-    if (uKind == GARDEN) {
-        // All lean into the same slow water, and each draws back at times.
-        float up = smoothstep(0.92, 0.0, t);
-        p.y += 0.11 * up * sin(0.75 * gSecs + 0.35 * beat - 1.8 * up);
-        p.x += 0.07 * up * sin(0.52 * gSecs + 0.6 * beat - 1.5 * up);
-        p.z -= 0.62 * smoothstep(0.80, 0.98, sin(0.13 * gSecs + 5.0 * beat));
-        return;
-    }
+void garden(float beat, inout vec3 p) {
+    // All lean into the same slow water, each a little later than the last,
+    // and each draws back at times.
+    float up = smoothstep(0.92, 0.0, aTint.y), quick = 0.8 + 0.4 * gOwn;
+    p.y += up * (0.10 * sin(0.62 * gSecs + 0.35 * beat - 1.8 * up) + 0.045 * sin(1.31 * quick * gSecs + beat - 2.6 * up));
+    p.x += up * (0.07 * sin(0.43 * gSecs + 0.6 * beat - 1.5 * up) + 0.030 * sin(1.07 * quick * gSecs + 2.0 * beat - 2.2 * up));
+    p.z -= 0.62 * smoothstep(0.80, 0.98, sin(0.13 * gSecs + 5.0 * beat));
+}
+
+vec3 moray(vec4 how, out vec3 n) {
+    float part = aTint.x, t = aTint.y, before = aTint.z, beat = how.y;
+    vec3 p = aPos3, ahead, up;
+    n = aNormal;
     // Its mouth opens and shuts: that is how it breathes.
     float gape = 0.20 + 0.16 * sin(1.7 * gSecs + beat) + 0.45 * smoothstep(0.86, 1.0, sin(0.23 * gSecs + beat));
     p.z += part == LIMB ? -before * gape : before * 0.35 * gape;
-    if (uKind == MORAY) {
-        float out_ = smoothstep(0.56, 0.08, t);
-        p.y += out_ * (0.055 * sin(0.61 * gSecs + beat) + 0.030 * sin(1.13 * gSecs + 2.0 * beat - 1.5 * out_));
-        p.z += out_ * 0.022 * sin(0.83 * gSecs + 1.3 * beat);
-        // Now and then it draws back a little.
-        float back = smoothstep(0.55, 1.0, sin(0.17 * gSecs + 1.7 * beat));
-        p -= out_ * back * vec3(0.13, 0.0, 0.09);
-        if (part == FIN) p.y += 0.006 * aTint.w * sin(30.0 * t + 3.0 * gSecs);
-        return;
-    }
-    float a = 9.2 * p.x + 3.1 * gSecs + beat, wide = 0.012 + 0.105 * pow(t, 1.15);
-    p.y += wide * sin(a);
-    n.x -= 9.2 * wide * cos(a) * n.y;
-    n = normalize(n);
-    if (part == FIN) p.y += 0.010 * aTint.w * sin(a * 2.3 - 1.0);
+    if (part == FIN) p.y += aTint.w * (0.007 * sin(30.0 * t - 5.0 * gSecs) + 0.004 * sin(47.0 * t - 6.3 * gSecs));
+    int first = textureSize(uPlaces, 0).x - SOFT - (int(how.z + 0.5) + 1) * LONG;
+    vec3 at = chain(first, LONG, 0.5 - p.x, ahead, up), side = cross(ahead, up);
+    n = -ahead * n.x + side * n.y + up * n.z;
+    return at + how.x * (side * p.y + up * p.z);
 }
 
-void crab(float steps, inout vec3 p, inout vec3 n) {
-    float part = aTint.x, t = aTint.y, which = aTint.z, side = aTint.w, quick = abs(gBend);
-    float bob = 0.006 * quick * sin(steps * 2.0 * TAU) + 0.004 * sin(1.1 * gSecs + 9.0 * gOwn);
+vec2 round_by(vec2 v, float a) {
+    float s = sin(a), c = cos(a);
+    return vec2(c * v.x - s * v.y, s * v.x + c * v.y);
+}
+
+void crab(float which, inout vec3 p, inout vec3 n) {
+    float part = aTint.x, t = aTint.y, side = aTint.w;
+    int first = textureSize(uPlaces, 0).x - CRABS - (int(which + 0.5) + 1) * 6;
+    vec4 up = four(first + 4, 0);
     if (part == LIMB) {
-        // A foot stands while the body goes over it, and is put forward after.
-        float f = fract(steps + 0.5 * which + (side > 0.0 ? 0.25 : 0.0) + 0.13 * which);
-        float at = f < 0.62 ? 0.5 - f / 0.62 : smoothstep(0.62, 1.0, f) - 0.5, up = f < 0.62 ? 0.0 : sin((f - 0.62) / 0.38 * 3.1416);
-        float far = smoothstep(0.0, 1.0, t);
-        p.y += 0.13 * at * far;
-        p.z += 0.075 * up * quick * far * (0.4 + 0.6 * t) + bob * (1.0 - far);
-        return;
+        // The foot is where it stands, the root is with the body, and the
+        // knee goes up as the two come closer together.
+        vec3 off = four(first + int(aTint.z + 0.5), side > 0.0 ? 0 : 1).xyz;
+        float knee = smoothstep(0.0, 0.33, t) * smoothstep(1.0, 0.45, t);
+        p += off * t;
+        p.z += knee * clamp(-0.55 * side * off.y - 0.25 * abs(off.x), -0.05, 0.09);
+    } else if (part == CLAW) {
+        vec3 how = four(first + 5, side > 0.0 ? 0 : 1).xyz, joint = vec3(0.095, side * 0.140, -0.012), wrist = vec3(0.265, side * 0.235, 0.018);
+        float hand = aTint.z > 0.5 ? 1.0 : smoothstep(0.80, 1.0, t);
+        // Its fingers open.
+        if (aTint.z > 0.5) p.xy += (aTint.z - 2.0) * vec2(0.76 * side, 0.65) * 0.040 * t * how.z;
+        // The hand bends in at the wrist, and the arm turns where it begins.
+        vec3 q = p - wrist, m = n;
+        float in_ = -side * 0.75 * how.y * hand, up_ = -0.55 * how.x * hand * (how.x < 0.0 ? 1.0 : -0.4);
+        q.xy = round_by(q.xy, in_);
+        m.xy = round_by(m.xy, in_);
+        q.xz = round_by(q.xz, -up_);
+        m.xz = round_by(m.xz, -up_);
+        q += wrist - joint;
+        in_ = -side * 0.55 * how.y;
+        q.xy = round_by(q.xy, in_);
+        m.xy = round_by(m.xy, in_);
+        q.xz = round_by(q.xz, 0.95 * how.x);
+        m.xz = round_by(m.xz, 0.95 * how.x);
+        p = q + joint;
+        n = m;
+    } else if (part == EYE || p.z > 0.05 && p.x > 0.12) {
+        // They stand on stalks, which it can lay down before it.
+        float down = four(first + 4, 1).w, high = max(p.z - 0.015, 0.0);
+        vec2 q = round_by(vec2(p.x - 0.128, high), -1.1 * down);
+        p.x = 0.128 + q.x;
+        p.z = min(p.z, 0.015) + q.y;
+        p.y += 0.16 * high * up.w;
     }
-    p.z += bob;
-    if (part == CLAW) {
-        float w = which > 0.5 ? 1.0 : t, lifts = smoothstep(0.35, 1.0, sin(0.37 * gSecs * (1.0 + 0.3 * gOwn) + 20.0 * gOwn + 0.9 * side));
-        p.z += w * (0.085 * lifts + 0.010 * sin(1.3 * gSecs + side + 8.0 * gOwn));
-        p.x -= w * 0.030 * lifts;
-        float open = 0.35 + 0.65 * smoothstep(0.2, 0.9, sin(2.2 * gSecs + 30.0 * gOwn + 2.0 * side)) * lifts;
-        if (which > 0.5) p.xy += (which - 2.0) * vec2(0.76 * side, 0.65) * 0.036 * t * open;
-    } else if (part == EYE || p.z > 0.05 && p.x > 0.12) p.y += 0.004 * sin(1.7 * gSecs + 11.0 * gOwn);
+    // How it lies on the sand.
+    vec3 aside = normalize(vec3(0.0, up.z, -up.y)), ahead = cross(aside, up.xyz);
+    p = ahead * p.x + aside * p.y + up.xyz * p.z;
+    n = ahead * n.x + aside * n.y + up.xyz * n.z;
 }

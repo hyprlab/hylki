@@ -14,8 +14,9 @@ use super::colony::{
 };
 use super::crabs::crab;
 use super::garden::Taken;
-use super::eels::{eel, garden, moray};
-use super::octopus::{octopus, Ground};
+use super::eels::{garden, moray};
+use super::ground::{Ground, Make};
+use super::octopus::{octopus, SEATS};
 use super::sea::{jelly, manta, squid};
 use super::shape::{faces, mix, rough, step, unit, Dice, Shape, PARTS};
 use super::sky::program;
@@ -53,8 +54,8 @@ const FAR: f32 = 7.5;
 const FAR_FINE: f32 = 12.0;
 
 /// Where in the list of kinds one stands that is so far off.
-fn made(kind: usize, y: f32) -> usize {
-    let far = if matches!(kind, TABLE | TABLES | LEATHER) { FAR_FINE } else { FAR };
+fn made(kind: usize, y: f32, size: f32) -> usize {
+    let far = if matches!(kind, TABLE | TABLES | LEATHER) || size > 1.65 && (ROCKS..CLAM).contains(&kind) { FAR_FINE } else { FAR };
     kind + if y < far { 0 } else { KINDS }
 }
 
@@ -89,10 +90,14 @@ const CHOSEN: [(usize, f32, f32, f32, f32, usize); 18] = [
     (CLAM, -0.95, 4.0, 0.62, 0.5, 0),
 ];
 
-/// What is firm enough to sit on, and how high the reef is with that.
+/// How high the reef is with all that stands there, and of what.
 pub(super) fn ground(kinds: &[Kind], all: &[(usize, Place)]) -> Ground {
-    let firm = |kind: usize| !matches!(kind, FAN_A | FAN_B | TREE | ANEMONE | FEATHERS | URCHIN);
-    Ground::new(bed, all.iter().filter(|(kind, _)| firm(*kind)).map(|(kind, place)| (&kinds[*kind].shape, place)))
+    let make = |kind: usize| match kind {
+        ROCKS..CLAM => Make::Stone,
+        FAN_A | FAN_B | TREE | ANEMONE | FEATHERS | URCHIN => Make::Soft,
+        _ => Make::Coral,
+    };
+    Ground::new(bed, all.iter().map(|(kind, place)| (&kinds[*kind].shape, place, make(*kind))))
 }
 
 fn grow() -> (Crowd, Ground) {
@@ -103,7 +108,7 @@ fn grow() -> (Crowd, Ground) {
     let mut found: Vec<Vec<Place>> = (0..2 * KINDS).map(|_| Vec::new()).collect();
     let mut all = Vec::new();
     settle(&near, |kind, place| {
-        found[made(kind, place[0][1])].push(place);
+        found[made(kind, place[0][1], place[1][0])].push(place);
         all.push((kind, place));
     });
     let ground = ground(&far, &all);
@@ -117,6 +122,15 @@ fn grow() -> (Crowd, Ground) {
 
 /// Find each of the `near` kinds its places.
 pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
+    // Nothing grows on the stones the octopuses sit on.
+    let seats = || SEATS.iter().flat_map(|(_, seats)| seats.iter());
+    let mut put = |kind: usize, place: Place| {
+        let ([x, y, ..], size) = (place[0], place[1][0]);
+        let grows = !(ROCKS..CLAM).contains(&kind);
+        if !grows || seats().all(|([a, b], stone)| (a - x).hypot(b - y) > 0.42 * stone + 0.62 * size * near[kind].reach) {
+            put(kind, place);
+        }
+    };
     let mut dice = Dice::new(63);
     let mut taken = Taken::default();
     let mut set = |dice: &mut Dice, kind: usize, (x, y): (f32, f32), size: f32, turn: f32, hue: usize| {
@@ -208,6 +222,10 @@ pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
             set(&mut dice, kind, (x, y), size, turn, hue);
         }
     }
+    for (n, ([x, y], size)) in seats().enumerate() {
+        let hue = f32::from(near[ROCKS].hues[0]) + 0.5;
+        put(ROCKS + n % 2, [[*x, *y, bed(*x, *y) - 0.05, 1.3 * n as f32], [*size, hue, lean(*x, *y, 0.35), 0.0]]);
+    }
 }
 
 /// One of each kind, in the order of the guests' numbers for them, `grain`
@@ -231,7 +249,6 @@ pub(super) fn animals(grain: usize) -> [Shape; SHAPES] {
         guests::SQUID => squid(grain),
         guests::OCTOPUS => octopus(grain),
         guests::MORAY => moray(grain),
-        guests::EEL => eel(grain),
         guests::GARDEN => garden(grain),
         guests::CRAB => crab(grain),
         _ => jelly(grain),

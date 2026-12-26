@@ -1,6 +1,5 @@
-//! The eels: morays that look out of the reef and now and then swim along it,
-//! and garden eels that stand in the sand. Each is modeled straight, 1 long
-//! with its nose toward +x, and laid along a line after that.
+//! What the eels look like: the morays and the garden eels that stand in the
+//! sand. Each is modeled straight, 1 long with its nose toward +x.
 
 use std::f32::consts::PI;
 
@@ -120,16 +119,8 @@ fn laid(mut shape: Shape, stands: f32, pitch: impl Fn(f32) -> f32, yaw: impl Fn(
     shape
 }
 
-/// Where a moray that looks out leaves its hole.
-const OUT: f32 = 0.56;
-
-/// A moray that looks out of its hole at 0.
+/// A moray. dwellers.vert lays it along the way it goes.
 pub(super) fn moray(grain: usize) -> Shape {
-    laid(MORAY.shape(grain), OUT, |d| 0.12 + 1.15 * step(0.10, 0.52, d), |d| 0.55 * step(0.08, 0.30, d) - 0.9 * step(0.25, 0.60, d))
-}
-
-/// The same on its way.
-pub(super) fn eel(grain: usize) -> Shape {
     MORAY.shape(grain)
 }
 
@@ -144,16 +135,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn an_eel_is_whole_and_stands_in_its_hole() {
-        for (n, shape) in [moray(1), eel(1), garden(1)].iter().enumerate() {
+    fn an_eel_is_whole_and_stands_in_the_sand() {
+        for (n, shape) in [moray(1), garden(1)].iter().enumerate() {
             assert!(shape.order.iter().all(|i| (*i as usize) < shape.len()), "{n}");
             assert!(shape.points.iter().all(|v| v.is_finite()), "{n}");
         }
-        for shape in [moray(1), garden(1)] {
-            let points = shape.points.as_chunks::<POINT>().0;
-            let head = points.iter().filter(|p| p[7] < 0.1).map(|p| p[2]).fold(f32::MAX, f32::min);
-            let tail = points.iter().filter(|p| p[7] > 0.97).map(|p| p[2]).fold(f32::MIN, f32::max);
-            assert!(head > 0.2 && tail < 0.0, "{head} {tail}");
-        }
+        let shape = garden(1);
+        let points = shape.points.as_chunks::<POINT>().0;
+        let head = points.iter().filter(|p| p[7] < 0.1).map(|p| p[2]).fold(f32::MAX, f32::min);
+        let tail = points.iter().filter(|p| p[7] > 0.97).map(|p| p[2]).fold(f32::MIN, f32::max);
+        assert!(head > 0.2 && tail < 0.0, "{head} {tail}");
     }
 }

@@ -26,8 +26,10 @@ out vec4 vWas;
 #endif
 
 const float TAU = 6.2831853, PI_ = 3.1415927;
-// The places along an arm of an octopus, as octopus.rs has them.
-const int NODES = 14;
+// The places along an arm of an octopus and along a moray, as octopus.rs and
+// morays.rs have them. At the end of the table are the two octopuses,
+// before them the four morays, and before those the crabs.
+const int NODES = 18, LONG = 24, SOFT = 2 * (8 * NODES + 2), CRABS = SOFT + 4 * LONG;
 
 mat2 turn(float a) {
     float s = sin(a), c = cos(a);
@@ -191,10 +193,12 @@ vec3 jelly(vec4 how, inout vec3 n) {
 }
 
 // All of these are in dwellers.vert.
+vec4 four(int column, int line);
 void squid(float beat, inout vec3 p, inout vec3 n);
-void eel(float beat, inout vec3 p, inout vec3 n);
+void garden(float beat, inout vec3 p);
 void crab(float steps, inout vec3 p, inout vec3 n);
 vec3 octopus(vec4 place, vec4 how, out vec3 n);
+vec3 moray(vec4 how, out vec3 n);
 
 // Where the point is with the animal at `place`, and which way it faces there.
 vec3 swims(vec4 place, vec4 how, out vec3 n) {
@@ -205,6 +209,7 @@ vec3 swims(vec4 place, vec4 how, out vec3 n) {
     gOwn = fract(how.w);
     gBend = floor(how.w) / 100.0;
     if (uKind == OCTOPUS) return octopus(place, how, n);
+    if (uKind == MORAY) return moray(how, n);
     if (uKind <= SHARK) {
         // A wave runs down the body and is widest at the tail. The deep ones
         // hold their bodies stiffer.
@@ -267,7 +272,7 @@ vec3 swims(vec4 place, vec4 how, out vec3 n) {
     } else if (uKind == CRAB) {
         crab(beat, p, n);
     } else if (uKind != JELLY) {
-        eel(beat, p, n);
+        garden(beat, p);
     } else {
         p = jelly(how, n);
     }
@@ -309,8 +314,8 @@ void main() {
     vOwn = gOwn;
     gl_Position = uSee * vec4(vAt, 1.0);
 #ifdef MADE
-    if (uKind == OCTOPUS) {
-        // It has no shape that it comes back to.
+    if (uKind == OCTOPUS || uKind == MORAY) {
+        // They have no shape that they come back to.
         vRest = vAt;
         vStill = vFaces;
     }

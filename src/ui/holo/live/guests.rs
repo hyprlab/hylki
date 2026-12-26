@@ -4,11 +4,15 @@
 
 use std::f32::consts::TAU;
 
-use super::crabs::Crabs;
-use super::octopus::{self, Ground, Octopuses};
+use super::crabs::{self, Crabs};
+use super::chain::Fours;
+use super::ground::Ground;
+use super::morays::{self, Morays};
+use super::octopus::{self, Octopuses};
 use super::reef::bed;
 use super::shape::{add, mix, sub, times, Dice, V3};
 use super::shoal::{Home, Shoals};
+use super::squids::School;
 
 /// The kinds there are, in the order they are drawn; the shader has them too.
 pub(super) const CLOWN: usize = 0;
@@ -28,26 +32,19 @@ pub(super) const MANTA: usize = 13;
 pub(super) const SQUID: usize = 14;
 pub(super) const OCTOPUS: usize = 15;
 pub(super) const MORAY: usize = 16;
-pub(super) const EEL: usize = 17;
-pub(super) const GARDEN: usize = 18;
-pub(super) const CRAB: usize = 19;
+pub(super) const GARDEN: usize = 17;
+pub(super) const CRAB: usize = 18;
 /// One sees through them, so they come last.
-pub(super) const JELLY: usize = 20;
-pub(super) const SHAPES: usize = 21;
+pub(super) const JELLY: usize = 19;
+pub(super) const SHAPES: usize = 20;
 
 /// How many there may be of all, and in a row of the table that says where.
-pub(super) const ROW: usize = 1024;
-/// At the end of a row are the arms of the octopuses.
-const LAST: usize = ROW - octopus::MANY * octopus::SPAN;
-
-/// The morays that look out of the reef: where, which way, how large, and
-/// a number of its own that says which of the two kinds it is.
-const LURKERS: [([f32; 2], f32, f32, f32); 4] = [
-    ([3.72, 10.5], -2.7, 1.9, 0.2),
-    ([-3.8, 7.66], -0.7, 1.45, 0.3),
-    ([4.86, 7.52], -2.5, 1.35, 0.8),
-    ([-3.9, 5.5], -0.6, 1.15, 0.7),
-];
+pub(super) const ROW: usize = 2048;
+/// At the end of a row are the arms of the octopuses, before them the morays,
+/// and before those the crabs.
+const SOFT: usize = ROW - octopus::MANY * octopus::SPAN;
+const HARD: usize = SOFT - morays::MANY * morays::SPAN;
+const LAST: usize = HARD - crabs::MANY * crabs::SPAN;
 
 /// Where the garden eels stand in the sand, how many, and how far they
 /// spread.
@@ -83,7 +80,7 @@ struct Sort {
     off: (f32, f32),
 }
 
-const SORTS: [Sort; 16] = [
+const SORTS: [Sort; 15] = [
     Sort { shape: TURTLE, size: (1.15, 1.4), many: (1, 1), room: [0.0; 3], speed: 0.50, deep: (-6.2, -3.9), off: (4.6, 8.0) },
     Sort { shape: MANTA, size: (2.6, 3.4), many: (1, 2), room: [3.0, 2.5, 1.2], speed: 0.95, deep: (-4.4, -2.6), off: (8.5, 14.0) },
     Sort { shape: SHARK, size: (2.1, 2.7), many: (1, 1), room: [0.0; 3], speed: 1.0, deep: (-7.2, -4.8), off: (8.5, 15.0) },
@@ -99,12 +96,10 @@ const SORTS: [Sort; 16] = [
     Sort { shape: ANTHIAS, size: (0.22, 0.27), many: (30, 60), room: [2.0, 1.2, 0.8], speed: 0.85, deep: (-6.4, -4.0), off: (5.0, 9.0) },
     Sort { shape: JELLY, size: (0.60, 1.05), many: (2, 5), room: [2.7, 2.6, 1.3], speed: 0.16, deep: (-7.4, -6.4), off: (4.2, 7.5) },
     Sort { shape: SQUID, size: (0.62, 0.80), many: (4, 9), room: [1.5, 1.3, 0.35], speed: 0.48, deep: (-6.6, -4.8), off: (4.6, 7.5) },
-    Sort { shape: EEL, size: (1.7, 2.1), many: (1, 1), room: [0.0; 3], speed: 0.42, deep: (-7.2, -5.6), off: (4.4, 7.0) },
 ];
 
 /// A visitor on its way: it comes from `from`, turns by `by` and leaves
 /// toward `to`.
-#[derive(Clone)]
 struct Guest {
     sort: usize,
     many: usize,
@@ -113,12 +108,15 @@ struct Guest {
     way: [V3; 3],
     since: f32,
     takes: f32,
+    /// Squid each swim for themselves.
+    squid: Option<School>,
 }
 
 pub(super) struct Guests {
     dice: Dice,
     shoals: Shoals,
     octopuses: Octopuses,
+    morays: Morays,
     crabs: Crabs,
     /// Those that stay where they are: which they are, their place and turn,
     /// and their size and number.
@@ -142,7 +140,7 @@ fn along(way: &[V3; 3], t: f32) -> (V3, V3) {
 
 impl Guests {
     pub(super) fn new(ground: Ground) -> Self {
-        let mut stay: Vec<_> = LURKERS.iter().map(|([x, y], turn, size, own)| (MORAY, [*x, *y, ground.at([*x, *y]) - 0.05, *turn], [*size, *own])).collect();
+        let mut stay = Vec::new();
         let mut dice = Dice::new(77);
         for ([x, y], many, wide) in GARDENS {
             for _ in 0..many {
@@ -150,7 +148,7 @@ impl Guests {
                 stay.push((GARDEN, [x, y, bed(x, y), 2.7 + dice.about(0.35)], [dice.between(0.62, 0.95), dice.roll() * 0.98]));
             }
         }
-        let mut all = Self { dice: Dice::new(20), shoals: Shoals::new(&HOMES), octopuses: Octopuses::new(ground), crabs: Crabs::new(), stay, here: Vec::new(), next: 5.0 };
+        let mut all = Self { dice: Dice::new(20), shoals: Shoals::new(&HOMES), morays: Morays::new(&ground), octopuses: Octopuses::new(ground), crabs: Crabs::new(), stay, here: Vec::new(), next: 5.0 };
         // Some are there from the start: at the sides, where they show.
         for (sort, way, since) in [
             (0, [[-14.0, 8.5, -3.8], [-3.0, 5.0, -2.6], [15.0, 14.0, -2.8]], 0.39),
@@ -163,6 +161,9 @@ impl Guests {
             guest.way = way;
             guest.takes = long(&way) / SORTS[sort].speed;
             guest.since = guest.takes * since;
+            if sort == 14 {
+                guest.squid = Some(School::new(&all.octopuses.ground, guest.seed, guest.many, guest.size, along(&way, since)));
+            }
             if sort == 1 {
                 guest.many = 1;
             }
@@ -199,16 +200,25 @@ impl Guests {
             mid = [side * dice.between(0.30, 0.75) * off, off, dice.between(-7.0, -6.0)];
             way = [[side * ((off + 1.0) * WIDE + spread + 0.5), off + 1.0, from[2]], mid, [mid[0] * dice.between(0.1, 0.8), off + 1.0, 1.2]];
         }
-        let many = s.many.0 + (dice.roll() * (s.many.1 - s.many.0 + 1) as f32) as usize;
-        Guest { sort, many: many.min(s.many.1), size, seed: (dice.roll() * 1e6) as u32, way, since: 0.0, takes: long(&way) / s.speed }
+        let many = (s.many.0 + (dice.roll() * (s.many.1 - s.many.0 + 1) as f32) as usize).min(s.many.1);
+        let seed = (dice.roll() * 1e6) as u32;
+        let squid = (s.shape == SQUID).then(|| School::new(&self.octopuses.ground, seed, many, size, along(&way, 0.0)));
+        Guest { sort, many, size, seed, way, since: 0.0, takes: long(&way) / s.speed, squid }
     }
 
     pub(super) fn go_on(&mut self, secs: f32) {
         self.shoals.go_on(&HOMES, secs);
         self.octopuses.go_on(secs);
+        self.morays.go_on(&self.octopuses.ground, secs);
         self.crabs.go_on(&self.octopuses.ground, secs);
         for guest in &mut self.here {
-            guest.since += secs;
+            let Some(school) = &mut guest.squid else {
+                guest.since += secs;
+                continue;
+            };
+            // They stop and go, and so does where they are on their way.
+            let (way, takes) = (guest.way, guest.takes);
+            school.go_on(&self.octopuses.ground, secs, &mut guest.since, |since| along(&way, since / takes));
         }
         self.here.retain(|g| g.since < g.takes);
         self.next -= secs;
@@ -229,7 +239,10 @@ impl Guests {
     pub(super) fn places(&self, secs: f32, into: &mut Vec<f32>) -> [(i32, i32); SHAPES] {
         into.clear();
         into.resize(ROW * 2 * 4, 0.0);
-        let octopuses: Vec<_> = (0..octopus::MANY).map(|n| self.octopuses.put(n, into, ROW, ROW - (n + 1) * octopus::SPAN)).collect();
+        let mut table = Fours { values: into, row: ROW };
+        let octopuses: Vec<_> = (0..octopus::MANY).map(|n| self.octopuses.put(n, &mut table, ROW - (n + 1) * octopus::SPAN)).collect();
+        let morays: Vec<_> = (0..morays::MANY).map(|n| self.morays.put(n, &mut table, SOFT - (n + 1) * morays::SPAN)).collect();
+        let crabs: Vec<_> = (0..crabs::MANY).map(|n| self.crabs.put(n, &mut table, HARD - (n + 1) * crabs::SPAN)).collect();
         let mut count = 0;
         let mut put = |at: V3, turn: f32, size: f32, beat: f32, steep: f32, own: f32| {
             if count < LAST {
@@ -252,16 +265,21 @@ impl Guests {
             for (_, at, how) in self.stay.iter().filter(|s| s.0 == shape) {
                 last = put([at[0], at[1], at[2]], at[3], how[0], 9.0 * how[1] + 0.7 * at[0], 0.0, how[1]);
             }
-            if shape == OCTOPUS {
-                for [at, how] in &octopuses {
-                    last = put([at[0], at[1], at[2]], at[3], how[0], how[1], how[2], how[3]);
-                }
-            }
-            if shape == CRAB {
-                self.crabs.places(|at, turn, size, steps, own| last = put(at, turn, size, steps, 0.0, own));
+            let long = match shape {
+                OCTOPUS => &octopuses[..],
+                MORAY => &morays,
+                CRAB => &crabs,
+                _ => &[],
+            };
+            for [at, how] in long {
+                last = put([at[0], at[1], at[2]], at[3], how[0], how[1], how[2], how[3]);
             }
             for guest in self.here.iter().filter(|g| SORTS[g.sort].shape == shape) {
                 let sort = &SORTS[guest.sort];
+                if let Some(school) = &guest.squid {
+                    school.places(|at, turn, size, beat, steep, own| last = put(at, turn, size, beat, steep, own));
+                    continue;
+                }
                 let mut dice = Dice::new(guest.seed);
                 for k in 0..guest.many {
                     let own = dice.roll() * TAU;
@@ -296,9 +314,11 @@ impl Guests {
         runs
     }
 
-    /// What rays meet in place of the octopuses.
-    pub(super) fn stand_ins(&self, put: impl FnMut(bool, [f32; 12])) {
-        self.octopuses.stand_ins(put);
+    /// What rays meet in place of the octopuses and the morays: pipes that
+    /// are of the one or the other, and balls, which have the last number.
+    pub(super) fn stand_ins(&self, mut put: impl FnMut(usize, [f32; 12])) {
+        self.octopuses.stand_ins(|ball, stands| put(if ball { SHAPES } else { OCTOPUS }, stands));
+        self.morays.stand_ins(|stands| put(MORAY, stands));
     }
 }
 
