@@ -15,12 +15,13 @@ const NODES: usize = 24;
 pub(super) const SPAN: usize = NODES;
 
 /// Where their holes are, which way they look, how large they are, and a
-/// number of its own for each that says which of the two kinds it is.
-const HOLES: [(V2, f32, f32, f32); 4] = [
+/// number of its own for each that says which of the two kinds it is. reef.rs
+/// has a gap between stones there, and nothing that grows before it.
+pub(super) const HOLES: [(V2, f32, f32, f32); 4] = [
     ([3.72, 10.5], -2.7, 1.9, 0.2),
-    ([-3.8, 7.66], -0.7, 1.6, 0.3),
-    ([4.86, 7.52], -2.5, 1.45, 0.8),
-    ([-3.9, 5.5], -0.6, 1.3, 0.7),
+    ([-3.8, 8.6], -0.4, 1.6, 0.3),
+    ([6.0, 8.6], -2.9, 1.45, 0.8),
+    ([-3.55, 5.2], -0.15, 1.3, 0.7),
 ];
 pub(super) const MANY: usize = HOLES.len();
 
@@ -63,6 +64,12 @@ struct Moray {
     now: [V3; NODES],
     was: [V3; NODES],
     ups: [V3; NODES],
+}
+
+/// How much room one so large needs to each side, so far from its hole: there
+/// it is held in, and farther off its waves go wide.
+fn room(size: f32, far: f32) -> f32 {
+    mix(0.07, 0.19, step(0.25 * size, 0.60 * size, far)) * size
 }
 
 /// A place level with `at`, so far off toward `way`, and `up` higher.
@@ -115,35 +122,87 @@ impl Moray {
     /// and the last of it the same each time, for it to go from one round to
     /// the next while it is out of sight.
     fn round(hole: V3, looks: f32, size: f32, dice: &mut Dice, ground: &Ground) -> Track {
-        let deep = 1.35 * size;
-        let mut way = vec![
-            off(hole, looks, -0.06 * size, -deep),
-            off(hole, looks, -0.03 * size, -0.4 * size),
-            hole,
-            off(hole, looks, 0.09 * size, 0.22 * size),
-            // From here it looks out.
-            off(hole, looks, 0.40 * size, 0.33 * size),
-            off(hole, looks, 0.66 * size, 0.34 * size),
-        ];
-        // It keeps to the open side, where one can see it.
-        let (side, wide, long) = (if dice.roll() > 0.5 { 1.0 } else { -1.0 }, dice.between(0.75, 1.0), dice.between(1.05, 1.5));
-        let (s, c) = looks.sin_cos();
-        let high = dice.between(0.20, 0.42);
-        const ROUND: usize = 7;
-        for k in 1..ROUND {
-            let a = side * (k as f32 / ROUND as f32 * TAU * 0.86 + 0.30) - PI;
-            let (ahead, aside) = (long * (1.0 + a.cos()) * dice.between(0.9, 1.1), wide * a.sin() * dice.between(0.85, 1.15));
-            let at = [hole[0] + c * ahead - s * aside, hole[1] + s * ahead + c * aside];
-            way.push([at[0], at[1], ground.soft(at) + high + dice.about(0.10)]);
+        // The best of a few: one that touches nothing.
+        let mut best: Option<(f32, Track)> = None;
+        for _ in 0..8 {
+            let track = Self::goes_round(hole, looks, size, dice, ground);
+            let hits = Self::hits(hole, size, &track, ground);
+            if best.as_ref().is_none_or(|(least, _)| hits < *least) {
+                best = Some((hits, track));
+            }
+            if hits <= 0.0 {
+                break;
+            }
         }
-        // Back over its hole from behind, and in.
-        way.extend([off(hole, looks, 0.20 * size, 0.42 * size), off(hole, looks, 0.02 * size, 0.20 * size), off(hole, looks, -0.02 * size, -0.25 * size), off(hole, looks, -0.06 * size, -deep)]);
-        let clear = 0.075 * size + 0.07;
-        Track::new(&way, |p| {
-            let near = (p[0] - hole[0]).hypot(p[1] - hole[1]);
-            let least = ground.top([p[0], p[1]], 0.17) + clear;
-            [p[0], p[1], p[2].max(mix(p[2], least, step(0.12, 0.40, near)))]
-        })
+        best.expect("a round").1
+    }
+
+    /// How deep a way leads into what is there, once it is out of the hole.
+    fn hits(hole: V3, size: f32, track: &Track, ground: &Ground) -> f32 {
+        let mut most = f32::MIN;
+        for n in 0..(track.long() / EVERY) as usize {
+            let p = track.at(n as f32 * EVERY);
+            let far = (p[0] - hole[0]).hypot(p[1] - hole[1]);
+            if far > 0.30 * size {
+                most = most.max(ground.crown([p[0], p[1]], room(size, far) - 0.06) + 0.06 * size - p[2]);
+            }
+        }
+        most
+    }
+
+    fn goes_round(hole: V3, looks: f32, size: f32, dice: &mut Dice, ground: &Ground) -> Track {
+        let flat = |[x, y, _]: V3| [x, y];
+        let first = flat(off(hole, looks, 0.09 * size, 0.0));
+        // It keeps to the open side, where one can see it, and rather goes
+        // round what is tall than over it.
+        let (side, wide, far) = (if dice.roll() > 0.5 { 1.0 } else { -1.0 }, dice.between(0.70, 1.0), dice.between(0.95, 1.5));
+        let (s, c) = looks.sin_cos();
+        let least = hole[2] + 0.25;
+        let above = |at: V2| (ground.about(at) - least).max(0.0);
+        let costs = |at: V2| Some(1.0 + 5.0 * above(at) + 30.0 * (above(at) - 0.45).max(0.0));
+        let mut level = vec![first, flat(off(hole, looks, 0.40 * size, 0.0))];
+        for k in 1..5 {
+            let a = side * (k as f32 / 5.0 * TAU * 0.84 + 0.42) - PI;
+            let (ahead, aside) = (far * (1.0 + a.cos()) * dice.between(0.9, 1.1), wide * a.sin() * dice.between(0.85, 1.15));
+            // Nowhere it would have to climb to.
+            let to = [1.0, 0.85, 0.7, 0.55].map(|part| [hole[0] + part * (c * ahead - s * aside), hole[1] + part * (s * ahead + c * aside)]);
+            let Some(to) = to.into_iter().find(|to| above(*to) < 0.35) else {
+                continue;
+            };
+            let way = ground.way(level[level.len() - 1], to, costs).expect("nothing bars it");
+            let last = way.len() - 1;
+            level.extend(way.into_iter().enumerate().skip(1).filter(|(n, _)| n % 4 == 0 && last - n > 1 || *n == last).map(|(_, at)| at));
+        }
+        level.extend([flat(off(hole, looks, 0.34 * size, 0.0)), first]);
+        // How high it has to be there, seen from above: so far off things
+        // that its waves do not touch them either.
+        let above = Track::new(&level.iter().map(|[x, y]| [*x, *y, 0.0]).collect::<Vec<_>>(), |p| p);
+        let count = (above.long() / EVERY).ceil() as usize;
+        let at = |n: usize| above.at(n as f32 / count as f32 * above.long());
+        let (high, slow) = (dice.between(0.04, 0.20), dice.between(1.5, 3.0));
+        let needs: Vec<f32> = (0..=count)
+            .map(|n| {
+                let [x, y, _] = at(n);
+                let far = (x - hole[0]).hypot(y - hole[1]);
+                let floats = high * step(0.3, 0.9, far) * (1.0 + 0.6 * (slow * n as f32 * EVERY).sin());
+                (ground.crown([x, y], room(size, far)) + 0.09 * size + 0.05 + floats).max(hole[2] + mix(0.24, 0.33, step(0.1 * size, 0.4 * size, far)) * size - 9.0 * step(0.45 * size, 1.4 * size, far))
+            })
+            .collect();
+        // It begins to climb before it has to: the highest from there to
+        // there, and of that the middle, which is never below what it needs.
+        let by = (0.40 / EVERY) as usize;
+        let around = |of: &[f32], n: usize, by: usize| of[n.saturating_sub(by)..(n + by + 1).min(of.len())].to_vec();
+        let most: Vec<f32> = (0..=count).map(|n| around(&needs, n, by).into_iter().fold(f32::MIN, f32::max)).collect();
+        let middle = |of: &[f32]| -> Vec<f32> { (0..=count).map(|n| around(of, n, by / 2)).map(|l| l.iter().sum::<f32>() / l.len() as f32).collect() };
+        let high = middle(&middle(&most));
+        let deep = 1.35 * size;
+        let mut way = vec![off(hole, looks, -0.02 * size, -deep), off(hole, looks, 0.0, -0.4 * size), hole];
+        way.extend((0..=count).step_by(4).map(|n| {
+            let [x, y, _] = at(n);
+            [x, y, high[n]]
+        }));
+        way.extend([off(hole, looks, 0.03 * size, 0.12 * size), off(hole, looks, 0.0, -0.4 * size), off(hole, looks, -0.02 * size, -deep)]);
+        Track::new(&way, |p| p)
     }
 
     /// Where on its way the hole is, and its head as it looks out of that.
@@ -307,6 +366,33 @@ impl Morays {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn nothing_of_a_moray_goes_through_a_coral() {
+        for ground in super::super::ultra::grounds() {
+            for n in 0..MANY {
+                let mut one = Moray::new(n, ground);
+                let (mut trips, mut outside) = (0, 0);
+                for _ in 0..60 * 300 {
+                    let was = one.does;
+                    one.go_on();
+                    one.turns_back(ground);
+                    trips += usize::from(was == Does::Swims && one.does == Does::Hides);
+                    for p in &one.now {
+                        let deep = ground.crown([p[0], p[1]], 0.03 * one.size) + 0.03 * one.size - p[2];
+                        if (p[0] - one.hole[0]).hypot(p[1] - one.hole[1]) > 0.35 * one.size {
+                            outside += 1;
+                            assert!(deep < 0.0, "{n} {:?} {p:?} {deep}", one.does);
+                        } else {
+                            // In its gap it may touch the stones.
+                            assert!(deep < 0.40 || p[2] < one.hole[2], "{n} {:?} {p:?} {deep}", one.does);
+                        }
+                    }
+                }
+                assert!(trips > 2 && outside > 50_000, "{n}: {trips} {outside}");
+            }
+        }
+    }
 
     #[test]
     fn a_moray_comes_out_and_goes_back_in() {

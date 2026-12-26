@@ -69,7 +69,7 @@ fn long(v: V3) -> f32 {
 
 /// How hard it is for them to get over a place: they keep low.
 fn costs(ground: &Ground, at: V2) -> Option<f32> {
-    let high = ground.top(at, 0.20);
+    let high = ground.crown(at, 0.20);
     (high < -8.95).then_some(1.0 + 4.0 * (high + 10.1).max(0.0))
 }
 
@@ -77,7 +77,7 @@ impl School {
     pub(super) fn new(ground: &Ground, seed: u32, many: usize, size: f32) -> Self {
         let mut dice = Dice::new(seed);
         let [x, y] = SPOTS[0];
-        let at = [x, y, ground.top([x, y], 0.2) + OVER];
+        let at = [x, y, ground.crown([x, y], 0.2) + OVER];
         let mut places: Vec<V3> = Vec::new();
         // Loosely side by side, none in another's way.
         while places.len() < many {
@@ -144,11 +144,11 @@ impl School {
                 let to = (self.spot + 1 + (self.dice.roll() * (SPOTS.len() - 1) as f32) as usize) % SPOTS.len();
                 let from = [self.at[0], self.at[1]];
                 if let Some(way) = ground.way(from, SPOTS[to], |at| costs(ground, at)) {
-                    let over = |[x, y]: V2| [x, y, ground.top([x, y], 0.20) + OVER];
+                    let over = |[x, y]: V2| [x, y, ground.crown([x, y], 0.20) + OVER];
                     let mut places = vec![self.at];
                     places.extend(way.iter().skip(3).step_by(3).filter(|at| (at[0] - SPOTS[to][0]).hypot(at[1] - SPOTS[to][1]) > 0.3).map(|at| over(*at)));
                     places.push(over(SPOTS[to]));
-                    self.way = Some(Track::new(&places, |p| [p[0], p[1], p[2].max(ground.top([p[0], p[1]], 0.12) + OVER)]));
+                    self.way = Some(Track::new(&places, |p| [p[0], p[1], p[2].max(ground.crown([p[0], p[1]], 0.12) + OVER)]));
                     (self.on, self.left) = (0.0, 0.0);
                 }
                 self.spot = to;
@@ -161,7 +161,9 @@ impl School {
             (self.wish, self.left) = if self.dice.roll() > 0.72 { (self.dice.between(0.65, 0.95), self.dice.between(0.7, 1.4)) } else { (self.dice.between(0.16, 0.40), self.dice.between(1.5, 4.5)) };
         }
         let left = way.long() - self.on;
-        let wish = self.wish.min(0.06 + 0.7 * left);
+        // None is left behind.
+        let last = self.all.iter().map(|s| long(sub(s.at, self.at))).fold(0.0, f32::max);
+        let wish = self.wish.min(0.06 + 0.7 * left) * step(1.55, 0.95, last);
         self.pace += (wish - self.pace) * STEP * if wish > self.pace { 1.8 } else { 1.4 };
         self.on = (self.on + self.pace * STEP).min(way.long());
         self.at = way.at(self.on);
@@ -193,7 +195,7 @@ impl Squid {
         let place: V3 = std::array::from_fn(|c| self.place[c] + wander(c));
         let mut to = add(lead, add(add(times(ahead, place[0]), times(side, place[1])), [0.0, 0.0, place[2]]));
         // Over what is there, not through it.
-        let under = ground.top([to[0], to[1]], 0.14).max(ground.top([self.at[0], self.at[1]], 0.14));
+        let under = ground.crown([to[0], to[1]], 0.14).max(ground.crown([self.at[0], self.at[1]], 0.14));
         to[2] = to[2].max(under + 0.20);
         let off = sub(to, self.at);
         let wish = add(goes, times(off, 0.75));
@@ -268,29 +270,30 @@ impl Squid {
 
 #[cfg(test)]
 mod tests {
-    use super::super::{colony, reef};
     use super::*;
 
     #[test]
     fn they_keep_low_and_together_and_none_turns_in_no_time() {
-        let kinds = colony::kinds(false);
-        let mut all = Vec::new();
-        reef::settle(&kinds, |kind, place| all.push((kind, place)));
-        let ground = reef::ground(&kinds, &all);
-        for from in SPOTS {
-            assert!(SPOTS.iter().all(|to| ground.way(from, *to, |at| costs(&ground, at)).is_some()), "{from:?}");
+        for ground in super::super::ultra::grounds() {
+            keeps_low(ground);
         }
-        let mut school = School::new(&ground, 7, 4, 0.55);
+    }
+
+    fn keeps_low(ground: &Ground) {
+        for from in SPOTS {
+            assert!(SPOTS.iter().all(|to| ground.way(from, *to, |at| costs(ground, at)).is_some()), "{from:?}");
+        }
+        let mut school = School::new(ground, 7, 4, 0.55);
         let (mut strokes, mut hung, mut spots) = (0, 0, vec![0]);
         for _ in 0..60 * 300 {
             let was: Vec<_> = school.all.iter().map(|s| (s.goes, s.spin, s.stroke)).collect();
-            school.go_on(&ground, STEP, &[]);
+            school.go_on(ground, STEP, &[]);
             if !spots.contains(&school.spot) {
                 spots.push(school.spot);
             }
             for (one, (goes, spin, stroke)) in school.all.iter().zip(was) {
                 assert!(one.at.iter().all(|v| v.is_finite()) && long(sub(one.at, school.at)) < 1.9, "{:?} {:?}", one.at, school.at);
-                let over = one.at[2] - ground.top([one.at[0], one.at[1]], 0.3);
+                let over = one.at[2] - ground.crown([one.at[0], one.at[1]], 0.3);
                 assert!(over < 1.0 && one.at[2] < -8.2 && one.at[2] > ground.at([one.at[0], one.at[1]]) + 0.03, "{over} {:?}", one.at);
                 assert!(long(one.goes) < 1.6 && long(sub(one.goes, goes)) / STEP < 6.0, "{:?}", one.goes);
                 assert!(one.spin.abs() < 1.1 && (one.spin - spin).abs() / STEP < 6.0 && one.steep.abs() < 0.7);

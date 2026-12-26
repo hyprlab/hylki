@@ -1,7 +1,7 @@
 //! A coral reef from within the water: walls of coral to both sides, light
 //! that the waves break into beams, and whoever swims by.
 
-use std::f32::consts::TAU;
+use std::f32::consts::{PI, TAU};
 
 use glow::HasContext;
 
@@ -16,6 +16,7 @@ use super::crabs::crab;
 use super::garden::Taken;
 use super::eels::{garden, moray};
 use super::ground::{Ground, Make};
+use super::morays::HOLES;
 use super::octopus::{octopus, DENS};
 use super::sea::{jelly, manta, squid};
 use super::shape::{faces, mix, rough, step, unit, Dice, Shape, PARTS};
@@ -90,17 +91,18 @@ const CHOSEN: [(usize, f32, f32, f32, f32, usize); 18] = [
     (CLAM, -0.95, 4.0, 0.62, 0.5, 0),
 ];
 
-/// How high the reef is with all that stands there, and of what.
-pub(super) fn ground(kinds: &[Kind], all: &[(usize, Place)]) -> Ground {
+/// How high the reef is with all that stands there, and of what. `shape` says
+/// which make of a kind is seen at a place.
+pub(super) fn ground<'a>(shape: impl Fn(usize, &Place) -> &'a Shape, all: &[(usize, Place)]) -> Ground {
     let make = |kind: usize| match kind {
         ROCKS..CLAM => Make::Stone,
         FAN_A | FAN_B | TREE | ANEMONE | FEATHERS | URCHIN => Make::Soft,
         _ => Make::Coral,
     };
-    Ground::new(bed, all.iter().map(|(kind, place)| (&kinds[*kind].shape, place, make(*kind))))
+    Ground::new(bed, all.iter().map(|(kind, place)| (shape(*kind, place), place, make(*kind))))
 }
 
-fn grow() -> (Crowd, Ground) {
+pub(super) fn grow() -> (Crowd, Ground) {
     let (near, far) = std::thread::scope(|s| {
         let near = s.spawn(|| colony::kinds(true));
         (near.join().expect("the corals"), colony::kinds(false))
@@ -111,7 +113,7 @@ fn grow() -> (Crowd, Ground) {
         found[made(kind, place[0][1], place[1][0])].push(place);
         all.push((kind, place));
     });
-    let ground = ground(&far, &all);
+    let ground = ground(|kind, _| &far[kind].shape, &all);
     let mut crowd = Crowd::default();
     for (kind, mut run) in near.into_iter().chain(far).zip(found) {
         run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
@@ -122,16 +124,39 @@ fn grow() -> (Crowd, Ground) {
 
 /// Stones on the floor for the octopuses to hide behind: where, and how
 /// large.
-const COVER: [(f32, f32, f32); 4] = [(3.0, 8.7, 1.8), (1.28, 8.94, 0.80), (1.52, 12.35, 0.90), (-1.70, 10.62, 0.75)];
+const COVER: [(f32, f32, f32); 6] = [(0.66, 9.74, 0.65), (-1.76, 9.92, 0.70), (3.0, 8.7, 1.8), (1.28, 8.94, 0.80), (1.52, 12.35, 0.90), (-1.70, 10.62, 0.75)];
 
 /// Find each of the `near` kinds its places.
 pub(super) fn settle(near: &[Kind], mut put: impl FnMut(usize, Place)) {
+    // A moray's hole is a gap between three stones, open to where it looks.
+    for (n, ([x, y], looks, long, _)) in HOLES.into_iter().enumerate() {
+        let wide = long.sqrt();
+        for (k, a) in [-1.9, PI, 1.9].into_iter().enumerate() {
+            let (x, y) = (x + (looks + a).cos() * 0.45 * wide, y + (looks + a).sin() * 0.45 * wide);
+            let hue = f32::from(near[ROCKS].hues[0]) + 0.3 + 0.2 * k as f32;
+            put(ROCKS + (n + k) % 2, [[x, y, bed(x, y) - 0.08, 2.1 * (n + 3 * k) as f32], [0.42 * wide, hue, lean(x, y, 0.35), 0.0]]);
+        }
+    }
     // Nothing grows where an octopus hides.
     let dens = || DENS.iter().flat_map(|(_, dens)| dens.iter());
     let mut put = |kind: usize, place: Place| {
         let ([x, y, ..], size) = (place[0], place[1][0]);
         let grows = !(ROCKS..CLAM).contains(&kind);
-        if !grows || dens().all(|[a, b]| (a - x).hypot(b - y) > 0.20 + 0.62 * size * near[kind].reach) {
+        // And nothing at all in a moray's hole, or right before it.
+        let k = &near[kind];
+        let reach = size
+            * match kind {
+                // A leaf is wide, but there is not much before or behind it.
+                FAN_A | FAN_B => 0.45 * k.reach,
+                ROCKS..CLAM => 0.85 * k.reach,
+                _ => 1.05 * k.reach.max(0.65 * k.high),
+            };
+        if HOLES.iter().any(|([a, b], looks, long, _)| {
+            [0.0, 0.25, 0.5].iter().any(|far| (a + looks.cos() * far * long - x).hypot(b + looks.sin() * far * long - y) < 0.16 + reach)
+        }) {
+            return;
+        }
+        if !grows || dens().all(|[a, b]| (a - x).hypot(b - y) > 0.20 + 0.90 * size * near[kind].reach) {
             put(kind, place);
         }
     };

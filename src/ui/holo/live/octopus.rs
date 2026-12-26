@@ -128,7 +128,7 @@ fn creeps(ground: &Ground, at: V2) -> Option<f32> {
 
 /// How hard it is to swim over a place: the lower the easier.
 fn swims(ground: &Ground, at: V2) -> Option<f32> {
-    let high = ground.top(at, 0.18);
+    let high = ground.crown(at, 0.18);
     (high < FLOOR).then_some(1.0 + 2.5 * (high + 10.1).max(0.0))
 }
 
@@ -240,12 +240,12 @@ impl Octopus {
             let (from, end) = (self.at, self.rests(ground, to));
             let over = |at: V2| {
                 let near = (at[0] - from[0]).hypot(at[1] - from[1]).min((at[0] - end[0]).hypot(at[1] - end[1]));
-                [at[0], at[1], (ground.top(at, 0.16) + 0.30 * self.size).max(mix(from[2].min(end[2]), -20.0, step(0.0, 0.4, near)))]
+                [at[0], at[1], (ground.crown(at, 0.16) + 0.30 * self.size).max(mix(from[2].min(end[2]), -20.0, step(0.0, 0.4, near)))]
             };
             let mut places = vec![from];
             places.extend(way.iter().skip(3).step_by(4).filter(|at| (at[0] - end[0]).hypot(at[1] - end[1]) > 0.35).map(|at| over(*at)));
             places.push(end);
-            self.track = Track::new(&places, |p| [p[0], p[1], p[2].max(ground.top([p[0], p[1]], 0.10) + 0.08 * self.size)]);
+            self.track = Track::new(&places, |p| [p[0], p[1], p[2].max(ground.crown([p[0], p[1]], 0.10) + 0.08 * self.size)]);
             self.does = Does::Readies;
             self.left = 0.0;
         }
@@ -656,45 +656,36 @@ pub(super) fn stand_ins() -> [Shape; 2] {
 
 #[cfg(test)]
 mod tests {
-    use super::super::{colony, reef};
+    use super::super::ultra::grounds;
     use super::*;
-
-    fn grown() -> Ground {
-        let kinds = colony::kinds(false);
-        let mut all = Vec::new();
-        reef::settle(&kinds, |kind, place| all.push((kind, place)));
-        reef::ground(&kinds, &all)
-    }
 
     #[test]
     fn it_has_places_to_hide_and_gets_from_each_to_each() {
-        let ground = grown();
-        for (_, dens) in DENS {
+        for (ground, (_, dens)) in grounds().iter().flat_map(|g| DENS.map(|d| (g, d))) {
             for den in dens {
                 assert!(ground.at(*den) < -9.2 && ground.is_bare(*den, 0.15), "{den:?} {}", ground.at(*den));
                 // Something taller is right beside it.
-                let beside = [0.35, 0.50, 0.65].map(|r| ground.top(*den, r)).into_iter().fold(f32::MIN, f32::max) - ground.at(*den);
-                assert!(beside > 0.25, "{den:?} {beside}");
+                let beside = ground.crown(*den, 0.60) - ground.at(*den);
+                assert!(beside > 0.20, "{den:?} {beside}");
                 for to in dens {
-                    assert!(ground.way(*den, *to, |at| swims(&ground, at)).is_some(), "{den:?} {to:?}");
+                    assert!(ground.way(*den, *to, |at| swims(ground, at)).is_some(), "{den:?} {to:?}");
                 }
             }
-            assert!(dens[1..].iter().filter(|to| ground.way(dens[0], **to, |at| creeps(&ground, at)).is_some()).count() > 1, "{dens:?}");
+            assert!(dens[1..].iter().filter(|to| ground.way(dens[0], **to, |at| creeps(ground, at)).is_some()).count() > 1, "{dens:?}");
         }
     }
 
     #[test]
     fn it_keeps_to_the_floor_and_moves_like_something_soft() {
-        let ground = grown();
-        for n in 0..MANY {
-            let mut one = Octopus::new(n, &ground);
+        for (ground, n) in grounds().iter().flat_map(|g| (0..MANY).map(move |n| (g, n))) {
+            let mut one = Octopus::new(n, ground);
             let mut did = [0.0_f32; 4];
             let mut dens = vec![0];
             let (mut calm, mut went) = (0.0, vec![[0.0; 3]; ARMS * NODES]);
             let (mut goes, mut held, mut lives) = (one.goes, 0, 0);
             for _ in 0..60 * 300 {
                 let (at, was) = (one.at, one.lies);
-                one.go_on(&ground);
+                one.go_on(ground);
                 did[one.does as usize] += STEP;
                 if !dens.contains(&one.den) {
                     dens.push(one.den);

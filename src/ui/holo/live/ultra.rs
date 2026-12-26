@@ -240,7 +240,14 @@ fn grow() -> (Crowd, Ground) {
         let seen = in_sight(place[0], place[1][0]);
         found[if y < all && seen { kind } else if y < some && seen { growth::ALL + kind } else { growth::ALL + KINDS + kind }].push(place);
     });
-    let ground = ground(&far, &all);
+    let ground = ground(
+        |kind, place| {
+            let (y, (all, some)) = (place[0][1], reach(kind));
+            let kinds = if y < all { &near } else if y < some { &plain } else { &far };
+            &kinds[kind].shape
+        },
+        &all,
+    );
     let mut dice = Dice::new(88);
     // Weed on the rocks, where they face up.
     for rock in [ROCKS, ROCKS + 1] {
@@ -280,6 +287,14 @@ fn grow() -> (Crowd, Ground) {
         crowd.add(kind.shape, run);
     }
     (crowd, ground)
+}
+
+/// The ground as Medium has it, and as High and Ultra do: what lives there has
+/// to get about on both.
+#[cfg(test)]
+pub(super) fn grounds() -> &'static [Ground; 2] {
+    static BOTH: std::sync::OnceLock<[Ground; 2]> = std::sync::OnceLock::new();
+    BOTH.get_or_init(|| [super::reef::grow().1, grow().1])
 }
 
 /// The programs, by what they do.
