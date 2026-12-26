@@ -225,6 +225,32 @@ fn reader_font_lands_after_the_senders_css() {
     assert!(!frame.contains("-webkit-text-fill-color"), "{frame}");
 }
 
+/// Text the sender set to no size stays that way under the reader's font
+/// (#826); without that font the message is not touched.
+#[test]
+fn reader_font_leaves_zero_sizes_alone() {
+    let body = "<div style=\"font-size:0\">%%=<p style=\"font-size:16px\">x</p></div>";
+    let frame = |font: Option<String>| {
+        let style = crate::config::ReaderStyle {
+            font,
+            colors: false,
+            plain_font: None,
+        };
+        message_frame(
+            body, true, false, (1, 1), None, &style, "#3584e4", false, 100,
+        )
+    };
+    let ours = frame(Some("DejaVu Serif 12".into()));
+    assert!(ours.contains("font-size:0&quot; data-hylki-no-size"), "{ours}");
+    assert!(
+        ours.contains(
+            "[data-hylki-no-size]:not(#hylki-a):not(#hylki-b):not(#hylki-c){font-size:0 !important"
+        ),
+        "{ours}"
+    );
+    assert!(!frame(None).contains("data-hylki-no-size"));
+}
+
 /// The color override paints the reader's text and clears backgrounds,
 /// links in the accent; on the dark ground the dark adaptation is
 /// skipped, since the sender's colors are not shown anyway.

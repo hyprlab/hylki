@@ -5,6 +5,11 @@
 - **Fixed: two or three preview lines were cut off** (#885, reported by
   yioannides). With **Preview Lines** set above one, the rows in the message
   list stayed one line tall. They grow to fit again.
+- **Fixed: hidden text and broken columns with Use my own font** (#826,
+  reported by rsx-xp). **Settings → Reading → Use my own font** gave text the
+  sender had set to size zero the size of the rest, so a booking confirmation
+  showed `%%=` between its rows, thin lines came out as thick bars and columns
+  fell under each other.
 - **Fixed: the reason an S/MIME message can't be opened on Arch Linux** (PR
   #883 by bjesus). A message encrypted to a certificate you don't have the key
   of said "No such device" with some versions of GnuPG. The tests that

@@ -4,7 +4,9 @@
 use super::dark::{adapt_colors_for_dark, pin_color_scheme};
 use super::html::{attr_escape, body_html};
 use super::remote::{route_remote, strip_remote};
-use super::style::{auto_direction, inject_csp, inject_reader_style, reader_style_css};
+use super::style::{
+    auto_direction, inject_csp, inject_reader_style, reader_style_css, ready_for_style,
+};
 use super::types::CardAttachment;
 use adw::prelude::*;
 use relm4::prelude::*;
@@ -242,6 +244,7 @@ pub(super) fn frame_document(
     } else {
         style
     };
+    let doc = ready_for_style(doc, style);
     // Allowed remote content goes through the app's cache (#474), so a
     // message shown again, or fetched ahead, paints without the network.
     let doc = if restrict {

@@ -66,13 +66,7 @@ pub(super) fn walk(
             if is_hidden(&attrs) {
                 return;
             }
-            // Its own style beats the sender's style sheet; without one the
-            // zero passes on only where the sheet can't have set a size: a
-            // button under a zero-size cell sets its own by class.
-            let no_size = match zero_font(&attrs) {
-                Some(zero) => zero,
-                None => no_size && !sheet.may_size(&tag, &attrs),
-            };
+            let no_size = sheet.no_size(&tag, &attrs, no_size);
             let children = |out: &mut Vec<Out>, pre: bool, in_link: bool| {
                 for c in node.children.borrow().iter() {
                     walk(c, out, sheet, pre, in_link, no_size);
@@ -280,6 +274,23 @@ impl Sheet {
         sheet
     }
 
+    /// Whether text right in this element has no size, `inherited` being
+    /// the answer for its parent. Its own style beats the sender's style
+    /// sheet; without one the zero passes on only where the sheet can't
+    /// have set a size: a button under a zero-size cell sets its own by
+    /// class.
+    pub(super) fn no_size(
+        &self,
+        tag: &str,
+        attrs: &[html5ever::Attribute],
+        inherited: bool,
+    ) -> bool {
+        zero_font(attrs).unwrap_or_else(|| {
+            let sized = tag == "font" && attr(attrs, "size").is_some();
+            inherited && !sized && !self.may_size(tag, attrs)
+        })
+    }
+
     /// Whether a rule could set this element's font size: by its class, its
     /// id or its tag.
     fn may_size(&self, tag: &str, attrs: &[html5ever::Attribute]) -> bool {
@@ -292,19 +303,21 @@ impl Sheet {
 
 /// The text of every `<style>` under `node`, one after another.
 fn style_text(node: &Handle, into: &mut String) {
-    if let NodeData::Element { name, .. } = &node.data {
-        if (*name.local).eq_ignore_ascii_case("style") {
-            for c in node.children.borrow().iter() {
-                if let NodeData::Text { contents } = &c.data {
-                    into.push_str(&contents.borrow());
-                    into.push('\n');
+    // A list, not recursion: nothing limits how deep a sender nests.
+    let mut open = vec![node.clone()];
+    while let Some(node) = open.pop() {
+        let children = node.children.borrow();
+        match &node.data {
+            NodeData::Element { name, .. } if (*name.local).eq_ignore_ascii_case("style") => {
+                for c in children.iter() {
+                    if let NodeData::Text { contents } = &c.data {
+                        into.push_str(&contents.borrow());
+                        into.push('\n');
+                    }
                 }
             }
-            return;
+            _ => open.extend(children.iter().rev().cloned()),
         }
-    }
-    for c in node.children.borrow().iter() {
-        style_text(c, into);
     }
 }
 

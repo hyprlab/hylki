@@ -64,6 +64,12 @@ fn text_deeper_in_a_zero_font_size_stays() {
 }
 
 #[test]
+fn text_a_font_tag_sizes_stays() {
+    let html = "<div style=\"font-size:0\">%%=<font size=\"3\">Shown</font></div>";
+    assert_eq!(extract(html), "<p>Shown</p>");
+}
+
+#[test]
 fn text_the_sheet_sizes_by_tag_stays() {
     // A sheet that sizes `p` and `h3` makes them readable under a table at
     // font-size:0; a sheet that sizes nothing leaves them at zero.
