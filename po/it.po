@@ -7166,6 +7166,14 @@ msgid "Switch to dark"
 msgstr "Passare al testo normale?"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "Vedere gli elenchi dei messaggi"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "Mostra totale messaggi"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Mostra solo questo tipo"
 

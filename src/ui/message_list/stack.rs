@@ -1,12 +1,14 @@
 //! The list as Holo Mode stacks it: the open conversation, those
 //! after it going back into the depth, and a few it has already passed.
 
+use std::hash::{Hash, Hasher};
 use std::rc::Rc;
 
 use gtk::prelude::*;
 
 use super::MessageList;
 use crate::models::Message;
+use crate::ui::holo::Marks;
 use crate::ui::message_row::RowShared;
 
 /// A conversation of the stack and what its row says about it.
@@ -18,6 +20,8 @@ pub(crate) struct Stacked {
     pub(crate) from: Option<(String, String)>,
     pub(crate) preview: Option<String>,
     pub(crate) date: Option<String>,
+    pub(crate) short: String,
+    pub(crate) marks: Marks,
 }
 
 /// Where the rows are in the window, for as long as the list lives.
@@ -108,12 +112,26 @@ impl MessageList {
         let message = self.shown.get(at)?.clone();
         let row = self.shared.model.row(at);
         let meta = row.as_ref().map(|r| &r.meta);
+        let mut words = std::hash::DefaultHasher::new();
+        (&message.subject, &message.preview, message.body.is_empty()).hash(&mut words);
+        meta.map(|m| (&m.from, &m.preview, &m.latest)).hash(&mut words);
+        let marks = Marks {
+            unread: message.unread || meta.is_some_and(|m| m.unread),
+            starred: message.starred || meta.is_some_and(|m| m.starred),
+            files: message.has_attachment,
+            count: meta.map_or(0, |m| m.count),
+            words: words.finish(),
+        };
+        let (sent, date) = meta.and_then(|m| m.latest_at.as_ref()).map_or((message.timestamp, &message.date), |(t, d)| (*t, d));
+        let short = crate::models::date_short(sent, date);
         Some(Stacked {
             place,
             message,
+            marks,
             from: meta.and_then(|m| m.from.clone()),
             preview: meta.and_then(|m| m.preview.clone()),
             date: meta.and_then(|m| m.latest.clone()),
+            short,
         })
     }
 

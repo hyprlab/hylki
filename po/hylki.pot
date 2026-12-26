@@ -6538,6 +6538,12 @@ msgstr ""
 msgid "Switch to dark"
 msgstr ""
 
+msgid "Hide message list"
+msgstr ""
+
+msgid "Show message list"
+msgstr ""
+
 msgid "Show only the scene"
 msgstr ""
 

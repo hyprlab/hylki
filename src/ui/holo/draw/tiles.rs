@@ -93,6 +93,11 @@ impl Painter {
         let mut all: Vec<(f32, Placed, Dress)> = Vec::new();
         let mut flown: HashSet<usize> = HashSet::new();
         for (sheet, placed) in view.scene.placed(view.layout) {
+            // With the list up the others are its slips, which go by
+            // themselves.
+            if view.reel.is_some() && !sheet.is_front() {
+                continue;
+            }
             let index = if sheet.is_front() { Some(wall.open) } else { wall.place_of(sheet.key) };
             let leaf = self.pages.get(&sheet.key);
             let mut dress = Dress {

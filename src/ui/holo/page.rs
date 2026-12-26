@@ -17,13 +17,18 @@ pub(crate) struct Page {
     pub(crate) address: String,
     pub(crate) subject: String,
     pub(crate) date: String,
+    /// As short as a row of one line has it.
+    pub(crate) short: String,
     /// The date as the message itself gives it.
     pub(crate) sent: String,
+    /// How the newest message of its conversation begins, on one line.
+    pub(crate) begins: String,
     /// How the message begins, as text.
     pub(crate) text: String,
     pub(crate) account: String,
     pub(crate) color: gdk::RGBA,
     pub(crate) face: Option<gdk::Texture>,
+    pub(crate) marks: super::slip::Marks,
 }
 
 /// The theme's colors for paper and ink.
@@ -38,6 +43,10 @@ pub(super) struct Inks {
 }
 
 impl Inks {
+    pub(super) fn dark(&self) -> bool {
+        self.dark
+    }
+
     #[allow(deprecated)] // lookup_color: named theme colors have no successor yet
     pub(super) fn of(widget: &gtk::Widget) -> Self {
         let style = widget.style_context();
@@ -189,7 +198,7 @@ pub(super) fn draw(
 }
 
 /// `text` laid out in the window's font, `px` high.
-fn set(
+pub(super) fn set(
     widget: &gtk::Widget,
     text: &str,
     px: f32,
@@ -304,7 +313,7 @@ pub(super) fn frame(
     render(renderer, snap, size, scale)
 }
 
-fn render(renderer: &gsk::Renderer, snap: gtk::Snapshot, size: (f32, f32), scale: f32) -> gdk::Texture {
+pub(super) fn render(renderer: &gsk::Renderer, snap: gtk::Snapshot, size: (f32, f32), scale: f32) -> gdk::Texture {
     let node = snap.to_node().expect("the paper itself is always drawn");
     let view = graphene::Rect::new(0.0, 0.0, (size.0 * scale).round(), (size.1 * scale).round());
     renderer.render_texture(&node, Some(&view))

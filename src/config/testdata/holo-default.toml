@@ -6,3 +6,4 @@ quality = "auto"
 ray_tracing = true
 relax = false
 relax_after = 3
+list = false

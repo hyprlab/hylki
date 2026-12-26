@@ -3554,6 +3554,16 @@ scrollbar.holo-bar > range > trough:hover {
 scrollbar.holo-bar > range > trough > slider {
   background-color: rgba(255, 255, 255, 0.70);
 }
+scrollbar.holo-bar.slim > range > trough > slider {
+  min-width: 4px;
+  min-height: 48px;
+  margin: 0 4px;
+  border: none;
+}
+scrollbar.holo-bar.slim > range > trough > slider:hover,
+scrollbar.holo-bar.slim > range > trough > slider:active {
+  background-color: rgba(255, 255, 255, 0.92);
+}
 /* Over a scene they are of darker glass. */
 .holo-stage.busy .holo-close,
 .holo-stage.busy .holo-caption {

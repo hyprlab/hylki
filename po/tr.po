@@ -7384,6 +7384,14 @@ msgid "Switch to dark"
 msgstr "Düz metne geçilsin mi?"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "İleti listelerini gör"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "İletiyi Göster"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Yalnızca bu türü göster"
 

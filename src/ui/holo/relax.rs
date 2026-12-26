@@ -266,6 +266,7 @@ impl HoloStage {
         settled
             && !dialog
             && !inner.wall.borrow().flying()
+            && !inner.listing.reel.borrow().moving()
             && !window.is_some_and(|w| crate::ui::has_open_popover(w.upcast_ref()))
     }
 
@@ -288,6 +289,7 @@ impl HoloStage {
         self.free_keys();
         inner.close_but(None);
         inner.over.set(None);
+        self.hover_list(None);
         self.point(false);
         inner.relax.cover.set_visible(true);
         inner.stage.trigger_tooltip_query();

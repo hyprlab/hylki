@@ -113,6 +113,10 @@ impl HoloStage {
     /// The tiles that are known, those in view first and of these the ones
     /// nearest to the open message, and whether each is in view.
     pub(crate) fn tiles(&self) -> Vec<(usize, Key, bool)> {
+        // A list of slips has no use for the mails themselves.
+        if !self.0.wall.borrow().shows() && self.0.browse.on_cubes.get().is_none() {
+            return Vec::new();
+        }
         let (seen, all) = self.wanted(&self.plan());
         let wall = self.0.wall.borrow();
         let near = wall.over.unwrap_or(wall.open);

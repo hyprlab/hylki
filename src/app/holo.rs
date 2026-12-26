@@ -241,6 +241,9 @@ impl AppModel {
             HoloEvent::Theme(theme) => {
                 self.set_holo_settings(config::HoloSettings { theme, background: true, ..self.holo.settings });
             }
+            HoloEvent::List(list) => {
+                self.set_holo_settings(config::HoloSettings { list, ..self.holo.settings });
+            }
             HoloEvent::Dark(dark) => {
                 // Only until the mode ends: it always comes on as the window is.
                 hold_for_holo(Some(dark), self.app_theme);
@@ -668,6 +671,8 @@ impl AppModel {
                 m.subject.clone()
             },
             date: s.date.clone().unwrap_or_else(|| m.datetime_list()),
+            short: s.short.clone(),
+            begins: one_line(&crate::models::preview_display(s.preview.as_ref().unwrap_or(&m.preview)), &text),
             text: if text.is_empty() {
                 s.preview.clone().unwrap_or_else(|| m.preview.clone())
             } else {
@@ -677,8 +682,15 @@ impl AppModel {
             color: gtk::gdk::RGBA::parse(self.account_color(m.account_id))
                 .unwrap_or(gtk::gdk::RGBA::BLACK),
             face: crate::ui::message_view::faces::known_texture(&address),
+            marks: s.marks,
         }
     }
+}
+
+/// What a row says of how a message begins, or with no preview its `text`.
+fn one_line(preview: &str, text: &str) -> String {
+    let from = if preview.trim().is_empty() { text } else { preview };
+    from.split_whitespace().take(40).collect::<Vec<_>>().join(" ")
 }
 
 /// The words a body begins with, a line per block and no gaps where its
@@ -690,7 +702,13 @@ fn begins(text: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::begins;
+    use super::{begins, one_line};
+
+    #[test]
+    fn a_slip_says_how_a_message_begins() {
+        assert_eq!(one_line(" See  you\nthere ", "Other"), "See you there");
+        assert_eq!(one_line(" ", "Hello\nWorld"), "Hello World");
+    }
 
     #[test]
     fn a_page_begins_without_the_layout_s_gaps() {

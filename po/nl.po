@@ -7388,6 +7388,14 @@ msgid "Switch to dark"
 msgstr "Overstappen op platte tekst?"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "Zie berichtenlijsten"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "Toon bericht"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Toon alleen dit type"
 

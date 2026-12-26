@@ -7726,6 +7726,14 @@ msgid "Switch to dark"
 msgstr "Wklejanie jako zwykły tekst"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "Najnowsza wiadomość na początku"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Wyświetl tylko ten typ"
 

@@ -1,0 +1,537 @@
+//! Bringing up the list of messages (`reel`) and picking one from it: the
+//! slabs that do so, the pointer, the wheel and the keys over it, and what is
+//! on its slips. What is on the list the wall is told (`browse`), whichever of
+//! the two asks for it.
+
+use std::cell::{Cell, RefCell};
+use std::ops::Range;
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+use gtk::prelude::*;
+use gtk::{gdk, glib};
+
+use crate::i18n::i18n;
+
+use super::camera::Layout;
+use super::film::to;
+use super::reel::{Column, Reel, BEYOND, HIGH};
+use super::scene::{Key, Phase};
+use super::{slip, HoloEvent, HoloStage, State};
+
+/// So long is spent on slips in one frame.
+const BUDGET: Duration = Duration::from_millis(5);
+/// The message picked in a narrow window is waited for this long before the
+/// list goes.
+const PATIENCE: Duration = Duration::from_millis(900);
+/// A notch of the wheel, in slips.
+const NOTCH: f64 = 1.3;
+/// How long the scrollbar stays after the wheel.
+const LINGERS: Duration = Duration::from_millis(900);
+/// A slip is drawn this much larger than it hangs, for when it comes nearer.
+const LARGER: f32 = 1.12;
+
+pub(super) struct Listing {
+    pub(super) reel: RefCell<Reel>,
+    pub(super) bar: gtk::Scrollbar,
+    /// The list is what the settings have the messages stand in.
+    wanted: Cell<bool>,
+    /// In a window too narrow for both the message is up and not the list, or
+    /// is to be once it is this one.
+    stowed: Cell<bool>,
+    stows: Cell<Option<(Key, Instant)>>,
+    /// The wall is to come up once the list has gone.
+    to_wall: Cell<bool>,
+    /// Where the pointer is, and whether the slip pointed at is its choice.
+    at: Cell<Option<(f64, f64)>>,
+    by_pointer: Cell<bool>,
+    /// How much of the scrollbar shows, and when the list was last scrolled.
+    bar_shown: Cell<f32>,
+    scrolled: Cell<Option<Instant>>,
+}
+
+impl Listing {
+    pub(super) fn new() -> Self {
+        let bar = gtk::Scrollbar::new(gtk::Orientation::Vertical, Some(&gtk::Adjustment::default()));
+        bar.add_css_class("holo-bar");
+        bar.add_css_class("slim");
+        bar.set_visible(false);
+        Self {
+            reel: RefCell::default(),
+            bar,
+            wanted: Cell::default(),
+            stowed: Cell::default(),
+            stows: Cell::default(),
+            to_wall: Cell::default(),
+            at: Cell::default(),
+            by_pointer: Cell::default(),
+            bar_shown: Cell::default(),
+            scrolled: Cell::default(),
+        }
+    }
+
+    /// Beside the list, between that and the message.
+    pub(super) fn bar_place(&self, layout: &Layout) -> gdk::Rectangle {
+        let (_, wide, _, _) = self.bar.measure(gtk::Orientation::Horizontal, -1);
+        let (list, off) = (layout.list, if layout.split { 25.0 } else { 0.0 });
+        let x = ((list.x + list.w + off) as i32).min(layout.width as i32 - wide);
+        gdk::Rectangle::new(x, list.y as i32 + 24, wide, (list.h as i32 - 48).max(1))
+    }
+}
+
+impl HoloStage {
+    pub(super) fn column(&self) -> Column {
+        let stage = &self.0.stage;
+        Column::new(&Layout::new(stage.width().max(1) as f32, stage.height().max(1) as f32).before_list(1.0))
+    }
+
+    /// Whether the list is up, so that the keys and arrows go up and down it.
+    pub(super) fn list_up(&self) -> bool {
+        self.0.listing.reel.borrow().is_up()
+    }
+
+    /// Whether anything asks for what is on the list.
+    pub(super) fn list_shows(&self) -> bool {
+        self.0.listing.reel.borrow().shows()
+    }
+
+    pub(super) fn wire_slabs(&self) {
+        let button = &self.0.slabs.button;
+        self.follow(button, |this, at| {
+            this.0.slabs.at.set(at);
+            if at.is_some() {
+                // The slips are made ready before the click.
+                this.look_at_list();
+            }
+        });
+        let weak = Rc::downgrade(&self.0);
+        button.connect_clicked(move |_| {
+            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                inner.slabs.drawn.borrow_mut().ripple();
+                HoloStage(inner).toggle_list();
+            }
+        });
+        let weak = Rc::downgrade(&self.0);
+        self.0.listing.bar.adjustment().connect_value_changed(move |bar| {
+            // Moved by hand, not to where the list is going anyway.
+            if let Some(inner) = weak.upgrade() {
+                let this = HoloStage(inner);
+                let going = this.0.listing.reel.borrow().target();
+                if (bar.value() - going).abs() > 0.5 {
+                    this.0.listing.reel.borrow_mut().scroll_to(bar.value(), &this.column());
+                    this.wake();
+                }
+            }
+        });
+    }
+
+    /// The settings have the messages in a list, or in a stack.
+    pub(super) fn want_list(&self, wanted: bool) {
+        self.0.listing.wanted.set(wanted);
+    }
+
+    /// The mode comes on: with the message in front where there is not room
+    /// for both.
+    pub(super) fn begin_list(&self) {
+        self.0.listing.stowed.set(true);
+        self.0.listing.stows.set(None);
+        if self.0.listing.wanted.get() {
+            self.look_at_list();
+        }
+    }
+
+    fn toggle_list(&self) {
+        let listing = &self.0.listing;
+        if self.wall_up() {
+            // From one to the other, whether the list was up before or not.
+            self.lower_wall();
+            listing.stowed.set(false);
+            if !listing.wanted.get() {
+                self.emit(HoloEvent::List(true));
+            }
+        } else if self.list_up() && !self.column().split {
+            listing.stowed.set(true);
+        } else if self.list_up() {
+            self.emit(HoloEvent::List(false));
+        } else {
+            listing.stowed.set(false);
+            if !listing.wanted.get() {
+                self.emit(HoloEvent::List(true));
+            }
+        }
+        self.wake();
+    }
+
+    /// Before the wall comes up: a list that covers the message goes first.
+    pub(super) fn clear_for_wall(&self) -> bool {
+        if self.list_shows() && !self.column().split {
+            self.0.listing.stowed.set(true);
+            self.0.listing.to_wall.set(true);
+            self.wake();
+            return false;
+        }
+        !self.0.listing.reel.borrow().flying()
+    }
+
+    /// What a click on the slabs does.
+    pub(super) fn slabs_name(&self) -> String {
+        if self.list_up() && !self.wall_up() { i18n("Hide message list") } else { i18n("Show message list") }
+    }
+
+    /// The list up or gone, by all there is to it. It makes way for what is
+    /// being written, and comes back after that.
+    pub(super) fn sync_list(&self) {
+        let inner = &self.0;
+        let listing = &inner.listing;
+        if inner.state.get() == State::Closing && inner.paused.get() {
+            return;
+        }
+        let column = self.column();
+        let to = inner.state.get() == State::On
+            && listing.wanted.get()
+            && !inner.scene.borrow().writing
+            && (column.split || !listing.stowed.get());
+        if to == self.list_up() {
+            return;
+        }
+        let on = inner.state.get() == State::On;
+        let front = inner.scene.borrow().front();
+        if on {
+            self.look_at_list();
+            if let Some(front) = front {
+                self.keep_face(front, false);
+            }
+            self.hide_face();
+        }
+        inner.over.set(None);
+        listing.at.set(None);
+        self.point(false);
+        {
+            let mut reel = listing.reel.borrow_mut();
+            if to {
+                let wall = inner.wall.borrow();
+                reel.raise(front, wall.open, wall.total, &column);
+            } else {
+                reel.lower();
+            }
+            if self.still_life() {
+                reel.finish(&column);
+            }
+        }
+        let name = self.slabs_name();
+        inner.slabs.button.update_property(&[gtk::accessible::Property::Label(&name)]);
+        for (button, way) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
+            button.update_property(&[gtk::accessible::Property::Label(&way_name(way))]);
+        }
+        if on {
+            self.paper_changed(front);
+        }
+    }
+
+    /// Which way through the messages the two arrows lead. The upper one goes
+    /// into the stack, and up the list.
+    pub(super) fn ways(&self) -> [i32; 2] {
+        if self.list_up() { [-1, 1] } else { [1, -1] }
+    }
+
+    /// The stack has another message in front.
+    pub(super) fn turn_list(&self, front: Option<Key>) {
+        let listing = &self.0.listing;
+        if listing.stows.get().is_some_and(|(key, _)| front == Some(key)) {
+            listing.stows.set(None);
+            listing.stowed.set(true);
+        }
+        let open = self.0.wall.borrow().open;
+        let mut reel = listing.reel.borrow_mut();
+        reel.turn_to(front, open);
+        if reel.shows() {
+            let column = self.column();
+            reel.show(open, &column);
+            if self.still_life() {
+                reel.finish(&column);
+            }
+        }
+    }
+
+    /// The list's part of a frame of the clock: whether there is something
+    /// new to draw, and whether something is still to come.
+    pub(super) fn tick_list(&self, ms: f32) -> (bool, bool) {
+        let inner = &self.0;
+        let listing = &inner.listing;
+        let still = self.still_life();
+        let on = inner.state.get() == State::On;
+        self.sync_list();
+        let button = &inner.slabs.button;
+        let at = inner.slabs.at.get().filter(|_| on);
+        let pressed = button.state_flags().contains(gtk::StateFlags::ACTIVE);
+        let up = listing.reel.borrow().shown() * (1.0 - inner.wall.borrow().shown());
+        let swinging = inner.slabs.drawn.borrow_mut().step(ms, at, pressed, up, still);
+        if !self.list_shows() {
+            if listing.to_wall.take() {
+                self.toggle_wall();
+            }
+            return (swinging, false);
+        }
+        if inner.paused.get() {
+            return (swinging, true);
+        }
+        if listing.stows.get().is_some_and(|(_, since)| since.elapsed() > PATIENCE) {
+            listing.stows.set(None);
+            listing.stowed.set(true);
+        }
+        let column = self.column();
+        let mut draw = {
+            let (mut reel, wall) = (listing.reel.borrow_mut(), inner.wall.borrow());
+            // The window may have changed its size.
+            let to = reel.target();
+            reel.scroll_to(to, &column);
+            let moved = reel.step(ms, &column, |i| wall.key_at(i));
+            if still && moved {
+                reel.finish(&column);
+            }
+            moved
+        };
+        // The list moves under a pointer that stands still.
+        if listing.by_pointer.get() && listing.reel.borrow().moving() {
+            draw |= self.point_at_slip();
+        }
+        let (seen, all) = self.slips_wanted(&column);
+        let asking = self.ask_tiles(&seen, &all);
+        let (set, more) = self.set_slips(&column, &seen, &all);
+        draw |= set | self.with_painter(|p| p.bring_slips(ms)).unwrap_or(false);
+        draw |= self.tick_list_bar(&column, ms);
+        self.move_list_bar(&column);
+        if draw {
+            self.show_controls();
+        }
+        let moving = listing.reel.borrow().moving();
+        (draw || swinging, asking || more || moving || listing.stows.get().is_some())
+    }
+
+    /// The slips in view, and those there is a use for soon.
+    pub(super) fn slips_wanted(&self, column: &Column) -> (Range<usize>, Range<usize>) {
+        let wall = self.0.wall.borrow();
+        let reel = self.0.listing.reel.borrow();
+        let at = reel.rests_at(wall.open, wall.total, column);
+        let beyond = if reel.shows() { BEYOND } else { 0.0 };
+        (column.visible(at, wall.total, 0.0), column.visible(at, wall.total, beyond))
+    }
+
+    /// Draw slips that are not there or say something else by now, for as
+    /// long as a frame can spare. Whether any was, and whether one is left.
+    fn set_slips(&self, column: &Column, seen: &Range<usize>, all: &Range<usize>) -> (bool, bool) {
+        let inner = &self.0;
+        let Some(native) = inner.stage.native() else { return (false, false) };
+        let inks = inner.look.borrow().as_ref().map(|(_, i)| *i);
+        let (Some(renderer), Some(inks)) = (native.renderer(), inks) else { return (false, false) };
+        let scale = native.surface().map_or(1.0, |s| s.scale()) as f32 * LARGER;
+        let since = Instant::now();
+        let mut set = false;
+        for index in seen.clone().chain(all.clone()) {
+            let (key, page, open, mark) = {
+                let wall = inner.wall.borrow();
+                let Some(tile) = wall.tile(index) else { continue };
+                let open = inner.listing.reel.borrow().is_open(tile.key);
+                let mark = slip::mark(&tile.page, open, column.list.w, &inks, scale);
+                if inner.painter.borrow().as_ref().is_none_or(|p| p.has_slip(tile.key, mark)) {
+                    continue;
+                }
+                (tile.key, tile.page.clone(), open, mark)
+            };
+            if set && since.elapsed() > BUDGET {
+                return (true, true);
+            }
+            let texture = slip::draw(inner.stage.upcast_ref(), &renderer, &page, open, &inks, column.list.w, scale);
+            if let Some(Err(why)) = self.with_painter(|p| p.set_slip(key, &texture, mark)) {
+                tracing::warn!(target: "hylki::holo", "no slip for {key:?}: {why}");
+            }
+            set = true;
+        }
+        (set, false)
+    }
+
+    // ---- The pointer, the wheel and the keys ----
+
+    /// The pointer over the list or beside it. `false` when there is none,
+    /// and it is over the stack.
+    pub(super) fn hover_list(&self, at: Option<(f64, f64)>) -> bool {
+        if !self.list_shows() {
+            return false;
+        }
+        let listing = &self.0.listing;
+        if listing.at.replace(at) != at {
+            listing.by_pointer.set(true);
+            if self.point_at_slip() {
+                self.wake();
+            }
+        }
+        true
+    }
+
+    fn slip_at(&self, x: f64, y: f64) -> Option<usize> {
+        let wall = self.0.wall.borrow();
+        let reel = self.0.listing.reel.borrow();
+        reel.pick(&self.layout(), &self.column(), |i| wall.key_at(i), x as f32, y as f32)
+    }
+
+    fn point_at_slip(&self) -> bool {
+        let listing = &self.0.listing;
+        let at = listing.at.get().filter(|_| self.list_up() && !self.wall_up());
+        let over = at.and_then(|(x, y)| self.slip_at(x, y));
+        if over == listing.reel.borrow().over {
+            return false;
+        }
+        listing.reel.borrow_mut().over = over;
+        self.point(over.is_some());
+        true
+    }
+
+    /// A click beside the message. `false` with no list.
+    pub(super) fn click_list(&self, x: f64, y: f64) -> bool {
+        if !self.list_shows() {
+            return false;
+        }
+        if let Some(index) = self.slip_at(x, y).filter(|_| self.list_up()) {
+            self.pick_slip(index);
+        }
+        true
+    }
+
+    fn pick_slip(&self, index: usize) {
+        let listing = &self.0.listing;
+        let Some(key) = self.0.wall.borrow().key_at(index) else { return };
+        let split = self.column().split;
+        if self.0.scene.borrow().front() == Some(key) {
+            listing.stowed.set(true);
+        } else {
+            if !split {
+                listing.stows.set(Some((key, Instant::now())));
+            }
+            self.emit(HoloEvent::Open(key));
+        }
+        self.wake();
+    }
+
+    /// Scroll the list by `notches` of a wheel, or by `pixels`. `false` when
+    /// there is none.
+    pub(super) fn scroll_list(&self, notches: f64, pixels: f64) -> bool {
+        if !self.list_shows() {
+            return false;
+        }
+        let column = self.column();
+        {
+            let mut reel = self.0.listing.reel.borrow_mut();
+            let to = reel.target() + notches * NOTCH * f64::from(HIGH) + pixels;
+            reel.scroll_to(to, &column);
+        }
+        self.0.listing.scrolled.set(Some(Instant::now()));
+        self.wake();
+        true
+    }
+
+    /// A key while the list is up, which goes up and down as that does. With
+    /// the message beside it each step opens one; without, Enter does.
+    pub(super) fn list_key(&self, key: gdk::Key) -> glib::Propagation {
+        use gdk::Key as K;
+        let listing = &self.0.listing;
+        let way = match key {
+            K::Up | K::KP_Up | K::Left | K::KP_Left => -1,
+            K::Down | K::KP_Down | K::Right | K::KP_Right => 1,
+            K::Escape if self.column().split => {
+                self.emit(HoloEvent::Back);
+                return glib::Propagation::Stop;
+            }
+            K::Escape => {
+                listing.stowed.set(true);
+                self.wake();
+                return glib::Propagation::Stop;
+            }
+            K::Return | K::KP_Enter | K::space if !self.column().split => {
+                let on = listing.reel.borrow().step_from(0);
+                if let Some(on) = on {
+                    self.pick_slip(on);
+                }
+                return glib::Propagation::Stop;
+            }
+            _ => return glib::Propagation::Proceed,
+        };
+        let column = self.column();
+        if column.split {
+            self.emit(HoloEvent::Step(way));
+            return glib::Propagation::Stop;
+        }
+        listing.by_pointer.set(false);
+        {
+            let mut reel = listing.reel.borrow_mut();
+            reel.over = reel.step_from(i64::from(way));
+            if let Some(over) = reel.over {
+                reel.show(over, &column);
+            }
+        }
+        self.wake();
+        glib::Propagation::Stop
+    }
+
+    /// The scrollbar is there for the pointer over the list and while that
+    /// scrolls, but not in the way of a message on its way over it.
+    fn tick_list_bar(&self, column: &Column, ms: f32) -> bool {
+        let listing = &self.0.listing;
+        let near = listing.at.get().is_some_and(|(x, _)| !column.split || (x as f32) < column.list.x + column.list.w + 40.0);
+        let held = listing.bar.state_flags().intersects(gtk::StateFlags::PRELIGHT | gtk::StateFlags::ACTIVE);
+        let recent = listing.scrolled.get().is_some_and(|at| at.elapsed() < LINGERS);
+        let clear = listing.reel.borrow().unfolded().iter().all(|u| u.out == 0.0 || u.out == 1.0);
+        let to_show = clear && (near || held || recent);
+        to(&listing.bar_shown, f32::from(u8::from(to_show)), ms / if clear { 240.0 } else { 40.0 }) || recent
+    }
+
+    fn move_list_bar(&self, column: &Column) {
+        let inner = &self.0;
+        let bar = &inner.listing.bar;
+        let (target, shown, up) = {
+            let reel = inner.listing.reel.borrow();
+            (reel.target(), reel.shown(), reel.is_up())
+        };
+        let most = column.most(inner.wall.borrow().total);
+        let shown = shown * inner.listing.bar_shown.get() * inner.controls.get() * (1.0 - inner.wall.borrow().shown()) * (1.0 - inner.side_out.get());
+        bar.set_visible(most > 0.0 && shown > 0.0);
+        bar.set_opacity(f64::from(shown));
+        bar.set_can_target(up && shown > 0.5);
+        let page = f64::from(column.list.h);
+        let adjustment = bar.adjustment();
+        if (adjustment.upper(), adjustment.page_size(), adjustment.value()) != (most + page, page, target) {
+            adjustment.configure(target, 0.0, most + page, page * 0.1, page * 0.9, page);
+        }
+    }
+
+    /// The list is gone with the stage.
+    pub(super) fn strike_list(&self) {
+        let listing = &self.0.listing;
+        *listing.reel.borrow_mut() = Reel::default();
+        *self.0.slabs.drawn.borrow_mut() = Default::default();
+        self.0.slabs.at.set(None);
+        listing.bar.set_visible(false);
+        listing.stows.set(None);
+        listing.to_wall.set(false);
+        listing.at.set(None);
+    }
+
+    /// Whether the message in front is where the reader can come up over it.
+    pub(super) fn list_holds_front(&self) -> bool {
+        self.0.listing.reel.borrow().holds_front(&self.column())
+    }
+
+    /// Whether a message is in the middle at all, or a list in its place.
+    pub(super) fn list_holds_place(&self) -> bool {
+        !self.list_shows() || self.column().split
+    }
+
+    /// Whether what the list is made of can be left as it is for now.
+    pub(super) fn list_flying(&self) -> bool {
+        self.0.scene.borrow().phase == Phase::Rest && self.0.listing.reel.borrow().flying()
+    }
+}
+
+/// What an arrow does that leads so far.
+pub(super) fn way_name(way: i32) -> String {
+    if way > 0 { i18n("Next message") } else { i18n("Previous message") }
+}

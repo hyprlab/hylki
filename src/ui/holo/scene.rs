@@ -666,6 +666,15 @@ impl Scene {
         self.sheets.iter().find(|s| s.is_front()).map(|s| s.key)
     }
 
+    /// How far that has sunk away, and where in the window it came from.
+    pub(super) fn front_away(&self) -> f32 {
+        self.sheets.iter().find(|s| s.is_front()).map_or(self.calm.begins(), |s| s.away)
+    }
+
+    pub(super) fn front_origin(&self) -> Option<Rect> {
+        self.sheets.iter().find(|s| s.is_front()).and_then(|s| s.origin)
+    }
+
     /// Whether the stack has a sheet to walk to there: 1 behind the front
     /// one, -1 before it.
     pub(super) fn has_place(&self, place: i32) -> bool {

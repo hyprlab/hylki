@@ -7128,6 +7128,14 @@ msgid "Switch to dark"
 msgstr "Skift til ren tekst?"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "Se meddelelseslister"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "Vis samlet antal meddelelser"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Vis kun denne type"
 

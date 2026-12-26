@@ -6608,6 +6608,14 @@ msgid "Switch to dark"
 msgstr "切换到纯文本？"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "查看邮件列表"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "显示邮件总数"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "仅显示此类型"
 

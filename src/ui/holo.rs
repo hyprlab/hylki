@@ -38,6 +38,7 @@ mod gallery;
 mod gl;
 mod lamp;
 mod lift;
+mod listing;
 mod live;
 mod mails;
 mod morph;
@@ -46,9 +47,12 @@ mod panel;
 mod photo;
 mod pieces;
 mod place;
+mod reel;
 mod relax;
 mod scene;
 mod scenery;
+mod slabs;
+mod slip;
 mod sway;
 mod wall;
 mod waves;
@@ -61,6 +65,7 @@ use draw::{Look, Painter};
 use page::Inks;
 pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
+pub(crate) use slip::Marks;
 use drawer::Drawer;
 pub(crate) use gallery::theme_picture;
 pub(in crate::ui) use live::traces_rays;
@@ -93,6 +98,8 @@ pub(crate) enum HoloEvent {
     Browse(bool),
     /// It wants these of the list, counted in conversations.
     Tiles(std::ops::Range<usize>),
+    /// The messages are to hang in a list, or to stand in a stack.
+    List(bool),
     /// Other tiles are in view, and may be without their mail.
     Mails,
     /// A theme was picked.
@@ -159,6 +166,9 @@ struct Inner {
     cubes_drawn: RefCell<cubes::Cubes>,
     wall: RefCell<wall::Wall>,
     browse: browse::Browse,
+    /// The slabs beside those, and the list of messages those bring up.
+    slabs: slabs::Slabs,
+    listing: listing::Listing,
     /// The switch between light and dark sheets.
     lamp: lamp::Lamp,
     /// What leaves only the scene.
@@ -259,7 +269,8 @@ impl Inner {
     fn layout_to(&self, w: i32, h: i32) -> Layout {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
         let layout = if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) };
-        layout.before_wall(f32::from(u8::from(self.wall.borrow().is_up())))
+        let one = |up: bool| f32::from(u8::from(up));
+        layout.before_list(one(self.listing.reel.borrow().is_up())).before_wall(one(self.wall.borrow().is_up()))
     }
 
     fn drawers(&self) -> [&Drawer; 3] {
@@ -311,6 +322,8 @@ impl HoloStage {
         let nearer = arrow_button(&i18n("Previous message"));
         let cubes = arrow_button(&i18n("Show all messages"));
         let browse = browse::Browse::new();
+        let slabs = slabs::Slabs::new(arrow_button(&i18n("Show message list")));
+        let listing = listing::Listing::new();
         let lamp = lamp::Lamp::new(arrow_button(""));
         let waves = waves::Waves::new(arrow_button(&i18n("Show only the scene")));
         let handle = gtk::Button::new();
@@ -368,7 +381,9 @@ impl HoloStage {
             nearer.upcast_ref(),
             browse.bar.upcast_ref(),
             browse.hint.upcast_ref(),
+            listing.bar.upcast_ref(),
             cubes.upcast_ref(),
+            slabs.button.upcast_ref(),
             lamp.button.upcast_ref(),
             waves.button.upcast_ref(),
             handle.upcast_ref(),
@@ -447,6 +462,8 @@ impl HoloStage {
             nearer,
             cubes,
             cubes_drawn: RefCell::default(),
+            slabs,
+            listing,
             lamp,
             waves,
             wall: RefCell::default(),
@@ -497,7 +514,7 @@ impl HoloStage {
     fn layout(&self) -> Layout {
         let stage = &self.0.stage;
         let layout = self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32);
-        layout.before_wall(self.0.wall.borrow().shown())
+        layout.before_list(self.0.listing.reel.borrow().shown()).before_wall(self.0.wall.borrow().shown())
     }
 
     /// And as it will be once all is at rest, which the widgets over it are
@@ -652,6 +669,10 @@ impl HoloStage {
                 Some(at(layout.nearer))
             } else if child == inner.cubes.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.cubes))
+            } else if child == inner.slabs.button.upcast_ref::<gtk::Widget>() {
+                Some(at(layout.slabs))
+            } else if child == inner.listing.bar.upcast_ref::<gtk::Widget>() {
+                Some(inner.listing.bar_place(&layout))
             } else if child == inner.lamp.button.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.lamp))
             } else if child == inner.waves.button.upcast_ref::<gtk::Widget>() {
@@ -660,8 +681,7 @@ impl HoloStage {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 Some(gdk::Rectangle::new(w - wide, 12, wide, (h - 24).max(1)))
             } else if child == inner.browse.hint.upcast_ref::<gtk::Widget>() {
-                let controls = [layout.deeper, layout.nearer, layout.cubes, layout.lamp, layout.waves];
-                Some(browse::hint_place(&controls[inner.browse.hinted.get().min(4)], child, w, h))
+                Some(browse::hint_place(&layout.controls()[inner.browse.hinted.get().min(5)], child, w, h))
             } else if is(strip.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
             } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
@@ -693,16 +713,14 @@ impl HoloStage {
     }
 
     fn wire(&self, close: &gtk::Button) {
-        let on = |button: &gtk::Button, event: HoloEvent| {
+        for (i, button) in [&self.0.deeper, &self.0.nearer].into_iter().enumerate() {
             let weak = Rc::downgrade(&self.0);
             button.connect_clicked(move |_| {
-                if let Some(inner) = weak.upgrade() {
-                    (inner.emit)(event.clone());
+                if let Some(this) = weak.upgrade().map(HoloStage) {
+                    this.emit(HoloEvent::Step(this.ways()[i]));
                 }
             });
-        };
-        on(&self.0.deeper, HoloEvent::Step(1));
-        on(&self.0.nearer, HoloEvent::Step(-1));
+        }
         let (weak, shift) = (Rc::downgrade(&self.0), crate::ui::shift_presses(close));
         close.connect_clicked(move |_| {
             if let Some(inner) = weak.upgrade() {
@@ -766,7 +784,9 @@ impl HoloStage {
             motion.connect_enter(move |_, _, _| {
                 if let Some(inner) = weak.upgrade() {
                     inner.over.set(None);
-                    HoloStage(inner).wake();
+                    let this = HoloStage(inner);
+                    this.hover_list(None);
+                    this.wake();
                 }
             });
             sheet.add_controller(motion);
@@ -775,9 +795,10 @@ impl HoloStage {
         // are held.
         self.wire_arrows();
         self.wire_cubes();
+        self.wire_slabs();
         self.wire_lamp();
         self.wire_waves();
-        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes, &self.0.lamp.button, &self.0.waves.button] {
+        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes, &self.0.slabs.button, &self.0.lamp.button, &self.0.waves.button] {
             let weak = Rc::downgrade(&self.0);
             button.connect_state_flags_changed(move |_, _| {
                 if let Some(inner) = weak.upgrade() {
@@ -824,6 +845,9 @@ impl HoloStage {
             if inner.wall.borrow().is_up() {
                 return HoloStage(inner).wall_key(key);
             }
+            if HoloStage(inner.clone()).list_up() {
+                return HoloStage(inner).list_key(key);
+            }
             // With a reply beside it the message keeps the arrows.
             let writing = inner.desk.first_child().is_some();
             let event = match key {
@@ -860,7 +884,7 @@ impl HoloStage {
         let hover = move |at: Option<(f64, f64)>| {
             let Some(inner) = weak.upgrade() else { return };
             let this = HoloStage(inner);
-            if this.hover_wall(at) {
+            if this.hover_wall(at) || this.hover_list(at) {
                 return;
             }
             let layout = this.layout();
@@ -891,7 +915,7 @@ impl HoloStage {
                 this.close_drawers();
                 return;
             }
-            if this.writing() || this.click_wall(x, y) {
+            if this.writing() || this.click_wall(x, y) || this.click_list(x, y) {
                 return;
             }
             let key = this.0.scene.borrow().pick(&this.layout(), x as f32, y as f32);

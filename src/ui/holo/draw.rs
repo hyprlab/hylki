@@ -17,10 +17,14 @@ use super::lift::{self, Heading};
 use super::live::{fit, Hues, Moment, Wants};
 use super::place::{Made, Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
+use super::slabs;
 use super::sway::Stance;
 
+mod reel;
 mod tiles;
 
+pub(super) use reel::ReelView;
+use reel::Slip;
 pub(super) use tiles::WallView;
 use tiles::Thumb;
 
@@ -129,14 +133,18 @@ pub(super) struct View<'a> {
     pub(super) wants: Wants,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
-    /// How far the arrows have come up, and the cubes under them.
+    /// How far the arrows have come up, and the cubes under them with the
+    /// slabs beside those.
     pub(super) arrows: f32,
     pub(super) cubed: f32,
     pub(super) cubes: &'a Cubes,
+    pub(super) slabs: &'a slabs::Set,
     pub(super) lamp: LampLook,
     pub(super) waves: &'a Trio,
     /// The wall of all messages, as far as it is up.
     pub(super) wall: Option<WallView<'a>>,
+    /// The list of messages, as far as that is.
+    pub(super) reel: Option<ReelView<'a>>,
 }
 
 /// A page on the card, and the one it takes the place of while that fades.
@@ -187,6 +195,11 @@ struct Dress<'a> {
     /// How much of a glass it is: the farther back, the more of the room
     /// shows through it, and of that alone.
     glass: f32,
+    /// How much of that shows through it wherever it is.
+    see: f32,
+    /// How low it lies over what is behind it, 1 for close: the less its
+    /// shadow spreads.
+    low: f32,
     /// The part of the window it was.
     from: Option<([f32; 4], (f32, f32))>,
 }
@@ -224,6 +237,10 @@ pub(super) struct Painter {
     heads: HashMap<Key, (Picture, Heading)>,
     /// The pages on the tiles of the wall.
     thumbs: HashMap<Key, Thumb>,
+    /// What is on the slips of the list.
+    slips: HashMap<Key, Slip>,
+    bar: Mesh,
+    block: Mesh,
     cube: Mesh,
     tray: Mesh,
     ball: Mesh,
@@ -239,6 +256,7 @@ impl Painter {
         let (points, order) = arrows::solid();
         let (cube_points, cube_order) = cubes::solid();
         let cube = gl.mesh(&cube_points, &cube_order, &[3, 3])?;
+        let [bar, block] = slabs::solids().map(|(points, order)| gl.mesh(&points, &order, &[3, 3]));
         let [tray, ball, wave] = [lamp::tray(), lamp::ball(), waves::solid()].map(|(points, order)| gl.mesh(&points, &order, &[3, 3]));
         Ok(Self {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
@@ -260,6 +278,9 @@ impl Painter {
             names: HashMap::new(),
             heads: HashMap::new(),
             thumbs: HashMap::new(),
+            slips: HashMap::new(),
+            bar: bar?,
+            block: block?,
             cube,
             tray: tray?,
             ball: ball?,
@@ -404,6 +425,7 @@ impl Painter {
         self.drop_still();
         self.keep_pages(|_| false);
         self.keep_thumbs(|_| false);
+        self.keep_slips(|_| false);
         self.drop_both();
         for canvas in [self.canvas.take(), self.bare.take(), self.arrows.take()].into_iter().flatten() {
             self.gl.drop_canvas(canvas);
@@ -416,7 +438,9 @@ impl Painter {
         }
         self.gl.drop_mesh(self.grid);
         self.gl.drop_mesh(self.solid);
-        self.gl.drop_mesh(self.cube);
+        for mesh in [self.cube, self.bar, self.block, self.tray, self.ball, self.wave] {
+            self.gl.drop_mesh(mesh);
+        }
     }
 
     fn drop_both(&mut self) {
@@ -488,10 +512,13 @@ impl Painter {
             let from = self.cut(&from);
             self.draw_sheet(view, &piece, &Dress { from, ..Dress::default() });
         }
+        if let Some(reel) = view.reel {
+            self.draw_reel(view, reel);
+        }
         if let Some(wall) = view.wall {
             self.draw_tiles(view, wall);
         }
-        let stack = if view.wall.is_some() { Vec::new() } else { view.scene.placed(view.layout) };
+        let stack = if view.wall.is_some() || view.reel.is_some() { Vec::new() } else { view.scene.placed(view.layout) };
         for (sheet, placed) in stack {
             let leaf = self.pages.get(&sheet.key);
             let dress = Dress {
@@ -505,8 +532,8 @@ impl Painter {
                 headed: smooth(0.05, 0.55, lift::come(sheet)),
                 paper: true,
                 from: sheet.origin.and_then(|r| self.cut(&r)),
-                small: 0.0,
                 glass: 1.0,
+                ..Dress::default()
             };
             self.draw_whole(view, &placed, &dress);
         }
@@ -581,25 +608,25 @@ impl Painter {
             .f("uAlpha", pose.alpha);
     }
 
-    fn draw_shadow(&self, view: &View, placed: &Placed) {
+    fn draw_shadow(&self, view: &View, placed: &Placed, low: f32) {
         let pose = &placed.pose;
         // Lying in the window it throws none; it has to come off it first.
         let lifted = placed.paper.max((pose.z.abs() / 60.0).min(1.0));
         if lifted <= 0.0 {
             return;
         }
-        let soft = 34.0;
+        let soft = 34.0 - 20.0 * low;
         let mut under = placed.rect;
-        under.y += 16.0;
+        under.y += 16.0 - 10.0 * low;
         let u = self.room_of(view, &self.shadow);
         Self::stand(&u, &under, pose, pose.z - 6.0, soft * 1.5);
-        u.f("uSoft", soft).f("uLifted", lifted).f("uAlpha", 0.46 * pose.alpha * lifted);
+        u.f("uSoft", soft).f("uLifted", lifted).f("uAlpha", (0.46 - 0.12 * low) * pose.alpha * lifted);
         self.gl.draw(&self.grid);
     }
 
     /// A sheet with its shadow.
     fn draw_whole(&self, view: &View, placed: &Placed, dress: &Dress) {
-        self.draw_shadow(view, placed);
+        self.draw_shadow(view, placed, dress.low);
         self.draw_sheet(view, placed, dress);
     }
 
@@ -647,7 +674,7 @@ impl Painter {
             .f("uBlur", pose.blur)
             .v4("uFog", [air[0], air[1], air[2], pose.fog * (1.0 - 0.12 * dress.glass)])
             .picture("uBare", 5, self.bare.as_ref().map(|c| &c.picture))
-            .f("uSee", GLASS * dress.glass * pose.fog * placed.paper)
+            .f("uSee", (GLASS * dress.glass * pose.fog).max(dress.see) * placed.paper)
             // None on the front sheet, or it would show beside the live
             // message laid over it.
             .f("uGrain", 0.022 * placed.paper * (pose.z.abs() / 60.0).min(1.0))
@@ -655,11 +682,11 @@ impl Painter {
         self.gl.draw(&self.grid);
     }
 
-    /// The arrows, the cubes, the switch and the waves on a canvas of their own, one above the other, where
-    /// their edges can be smoothed.
+    /// The arrows, the cubes, the slabs, the switch and the waves on a canvas
+    /// of their own, one above the other, where their edges can be smoothed.
     fn draw_arrows(&mut self, view: &View, scale: f32) -> Result<(), String> {
         let side = (view.layout.deeper.w * scale).round().max(8.0) as i32;
-        fit(&self.gl, &mut self.arrows, side, side * 5, 4)?;
+        fit(&self.gl, &mut self.arrows, side, side * 6, 4)?;
         let Some(canvas) = &self.arrows else { return Ok(()) };
         self.gl.onto(canvas);
         // SAFETY: plain state on the current context.
@@ -667,7 +694,7 @@ impl Painter {
             self.gl.raw.enable(glow::DEPTH_TEST);
             self.gl.raw.disable(glow::BLEND);
         }
-        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 4 * side), (3.0, view.nearer, 3 * side)] {
+        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 5 * side), (3.0, view.nearer, 4 * side)] {
             // SAFETY: as above.
             unsafe { self.gl.raw.viewport(0, y, side, side) };
             let u = self.gl.use_program(&self.arrow);
@@ -685,13 +712,20 @@ impl Painter {
             self.gl.draw(&self.solid);
         }
         // SAFETY: as above.
-        unsafe { self.gl.raw.viewport(0, 2 * side, side, side) };
+        unsafe { self.gl.raw.viewport(0, 3 * side, side, side) };
         let u = self.gl.use_program(&self.arrow);
         u.f("uTime", view.scene.time()).f("uShift", 5.0).f("uPressed", 0.0).f("uUsable", 1.0).v4("uPoke", [0.0; 4]);
         palette(&u, view.look);
         for held in (0..9).map(|i| view.cubes.held(i)) {
             u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level);
             self.gl.draw(&self.cube);
+        }
+        // SAFETY: as above.
+        unsafe { self.gl.raw.viewport(0, 2 * side, side, side) };
+        u.f("uShift", 4.0);
+        for (held, mesh) in (0..4).map(|i| (view.slabs.held(i), if i == 3 { &self.block } else { &self.bar })) {
+            u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level);
+            self.gl.draw(mesh);
         }
         // SAFETY: as above.
         unsafe { self.gl.raw.viewport(0, side, side, side) };
@@ -728,9 +762,10 @@ impl Painter {
         let (lamp, sun) = (&view.lamp, 1.0 - view.lamp.dusk);
         let shine: Rgb = [0.62 + 0.38 * sun, 0.68 - 0.04 * sun, 1.0 - 0.72 * sun];
         for (rect, level, shown, y, hue) in [
-            (view.layout.deeper, view.deeper.stance.level, view.arrows, 4.0, hue),
-            (view.layout.nearer, view.nearer.stance.level, view.arrows, 3.0, hue),
-            (view.layout.cubes, view.cubes.level(), view.cubed, 2.0, hue),
+            (view.layout.deeper, view.deeper.stance.level, view.arrows, 5.0, hue),
+            (view.layout.nearer, view.nearer.stance.level, view.arrows, 4.0, hue),
+            (view.layout.cubes, view.cubes.level(), view.cubed, 3.0, hue),
+            (view.layout.slabs, view.slabs.level(), view.cubed, 2.0, hue),
             (view.layout.lamp, lamp.stance.level.max(0.55 * sun), view.arrows, 1.0, shine),
             (view.layout.waves, view.waves.level(), view.arrows, 0.0, hue),
         ] {
@@ -740,7 +775,7 @@ impl Painter {
             let u = self.room_of(view, &self.control);
             u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
                 .picture("uArrows", 0, Some(&canvas.picture))
-                .v4("uCrop", [0.0, y / 5.0, 1.0, 0.2])
+                .v4("uCrop", [0.0, y / 6.0, 1.0, 1.0 / 6.0])
                 .f("uAlpha", shown)
                 .v3("uHue", hue)
                 .f("uLevel", level);

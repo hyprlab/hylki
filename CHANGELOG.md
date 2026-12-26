@@ -17,6 +17,11 @@
   written on a sheet of its own beside the message, with the rest of the stack
   out of sight. **Exit** at the bottom left or <kbd>Esc</kbd> puts the window
   together again.
+- **New: a message list in Holo Mode.** The blocks beside the nine cubes hang the
+  messages in a list at the left, each with its sender, date, subject and first
+  line, and the open one stands large in the middle. Click one, or go up and down
+  with the arrow keys, and it unfolds from the list. Holo Mode comes on the way
+  you left it, with the list or with the stack.
 - **New: eight themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
   thousands of stars and thin clouds of gas that slowly change shape and go
   through the colors of your accounts, which you fly further into with every

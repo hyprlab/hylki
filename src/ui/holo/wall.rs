@@ -24,6 +24,8 @@ const PULL: f32 = 15.0;
 /// and how far round it the tiles are known.
 const FARTHEST: f32 = 0.7;
 pub(super) const BEYOND: f32 = 0.8;
+/// How far from where it was a message is looked for on a list that changed.
+const NUDGED: usize = 6;
 /// The part of the way the farthest tile waits for the open message's.
 const LATEST: f32 = 0.36;
 
@@ -190,8 +192,18 @@ impl Wall {
     /// says what is where on it, so that tiles of another are let go.
     pub(super) fn tell(&mut self, total: usize, open: Option<usize>, plan: &Plan, key_at: impl Fn(usize) -> Option<Key>) -> bool {
         let before = self.tiles.len();
-        self.tiles.retain(|i, tile| key_at(*i) == Some(tile.key));
-        let mut changed = self.tiles.len() != before || self.total != total;
+        let mut changed = self.total != total;
+        // One a few places from where it was is still known: another was
+        // taken off the list above it, or put on.
+        let is_at = |i: usize, key: Key| key_at(i) == Some(key);
+        for (i, tile) in std::mem::take(&mut self.tiles) {
+            let to = (0..=NUDGED).flat_map(|n| [i.checked_sub(n), Some(i + n)]).flatten().find(|to| is_at(*to, tile.key));
+            if let Some(to) = to {
+                changed |= to != i;
+                self.tiles.insert(to, tile);
+            }
+        }
+        changed |= self.tiles.len() != before;
         if changed {
             self.places = self.tiles.iter().map(|(i, t)| (t.key, *i)).collect();
             self.over = self.over.filter(|i| *i < total);
@@ -218,12 +230,22 @@ impl Wall {
         self.places.get(&key).copied()
     }
 
-    /// Forget the tiles out of `range`.
-    pub(super) fn keep(&mut self, range: &Range<usize>) {
-        if self.tiles.keys().any(|i| !range.contains(i)) {
-            self.tiles.retain(|i, _| range.contains(i));
-            self.places.retain(|_, i| range.contains(i));
+    /// Forget the tiles out of all `ranges`.
+    pub(super) fn keep(&mut self, ranges: &[Range<usize>]) {
+        let keeps = |i: usize| ranges.iter().any(|r| r.contains(&i));
+        if self.tiles.keys().any(|i| !keeps(*i)) {
+            self.tiles.retain(|i, _| keeps(*i));
+            self.places.retain(|_, i| keeps(*i));
         }
+    }
+
+    /// The messages known, and where each is on the list.
+    pub(super) fn known(&self) -> Vec<(Key, usize)> {
+        self.places.iter().map(|(k, i)| (*k, *i)).collect()
+    }
+
+    pub(super) fn key_at(&self, index: usize) -> Option<Key> {
+        self.tiles.get(&index).map(|t| t.key)
     }
 
     // ---- Scrolling ----

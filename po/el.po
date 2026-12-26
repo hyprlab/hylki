@@ -7487,6 +7487,14 @@ msgid "Switch to dark"
 msgstr "Μετάβαση σε απλό κείμενο;"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "Νεότερο μήνυμα πρώτο"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Εμφάνιση μόνο αυτού του τύπου"
 

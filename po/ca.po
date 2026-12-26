@@ -7474,6 +7474,14 @@ msgid "Switch to dark"
 msgstr "Vols canviar a text pla?"
 
 #, fuzzy
+msgid "Hide message list"
+msgstr "Missatge més nou primer"
+
+#, fuzzy
+msgid "Show message list"
+msgstr "Mostra al missatge"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Mostra només aquest tipus"
 

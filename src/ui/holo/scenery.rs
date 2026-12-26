@@ -53,6 +53,7 @@ impl HoloStage {
         self.0.scenery.wanted.set(Place::of(settings));
         self.0.scenery.wants.set(Wants { resolution: settings.resolution, quality: settings.quality, rays: settings.ray_tracing });
         self.set_relax(settings);
+        self.want_list(settings.list);
         // Drawn anew at once, not when the next picture is due.
         self.0.drawn.set(0);
         self.0.gallery.mark(settings.background.then_some(settings.theme));

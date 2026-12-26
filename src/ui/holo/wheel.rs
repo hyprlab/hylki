@@ -1,8 +1,8 @@
 //! The mouse wheel in Holo Mode. Beside the paper it walks the stack, a
 //! notch a message: pushed away it goes deeper, to the next message, and
 //! pulled back to the one before. Over the paper it is the message's own,
-//! which scrolls and stops at its ends. Over the wall of all messages it
-//! scrolls that.
+//! which scrolls and stops at its ends. With the wall of all messages or the
+//! list of them up it scrolls that.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -69,8 +69,8 @@ impl HoloStage {
             let on_paper = scroll
                 .widget()
                 .and_then(|w| pointer(scroll, &w))
-                .is_some_and(|(x, y)| this.layout_to().paper.contains(x, y));
-            if !on_paper {
+                .is_some_and(|(x, y)| this.layout_to().paper.contains(x, y) && this.list_holds_place());
+            if !on_paper && !this.scroll_list(if pad { 0.0 } else { dy }, if pad { dy } else { 0.0 }) {
                 this.walk(turned);
             }
             glib::Propagation::Stop

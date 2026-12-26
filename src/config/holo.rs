@@ -126,6 +126,10 @@ pub(crate) struct HoloSettings {
     pub(crate) relax: bool,
     #[serde(default = "default_relax_after")]
     pub(crate) relax_after: u32,
+    /// The messages hang in a list beside the open one, rather than standing
+    /// behind it. Changed in the mode itself.
+    #[serde(default)]
+    pub(crate) list: bool,
 }
 
 /// The fewest and the most minutes that can be set.
@@ -152,6 +156,7 @@ impl Default for HoloSettings {
             ray_tracing: true,
             relax: false,
             relax_after: default_relax_after(),
+            list: false,
         }
     }
 }

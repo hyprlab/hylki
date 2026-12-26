@@ -14,7 +14,7 @@ const APART: f32 = 0.62;
 const HALF: f32 = 0.24;
 /// How round a cube's edges are, as a part of half its side, and the steps
 /// over one.
-const ROUND: f32 = 0.34;
+pub(super) const ROUND: f32 = 0.34;
 const EDGE: usize = 4;
 /// How far the board lies back: at rest, under the pointer, and with the
 /// wall up, when it stands as that does.

@@ -48,6 +48,26 @@ impl AppModel {
         let heads = list.heads();
         let open = list.open_head(&heads);
         stage.set_wall(heads.len(), open, |i| list.key_at(*heads.get(i)? as usize));
+        // What is said of a message there may be another by now.
+        let known = stage.known_marks();
+        let other: Vec<_> = known
+            .into_iter()
+            .filter_map(|(i, key, marks, faced)| {
+                let row = list.stacked_at(0, *heads.get(i)? as usize)?;
+                if (row.message.account_id, row.message.id) != key {
+                    return None;
+                }
+                let face = || {
+                    let from = row.from.as_ref().map_or(&row.message.from_addr, |f| &f.1);
+                    crate::ui::message_view::faces::known_texture(from).is_some()
+                };
+                (row.marks != marks || (!faced && face())).then(|| (i, key, self.holo_page(&row)))
+            })
+            .collect();
+        if !other.is_empty() {
+            stage.add_tiles(other);
+        }
+        drop(list);
         self.holo.wall.heads = heads;
     }
 

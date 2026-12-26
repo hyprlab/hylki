@@ -3064,6 +3064,9 @@ keys as usual.
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
   next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on the
   cubes goes back to the message you were on.
+- The slabs beside the cubes, three bars and a block, hang the messages in a list
+  at the left, with the open one large in the middle. See
+  [the message list](#the-message-list-in-holo-mode) below.
 - The switch under the cubes makes the messages dark, or light again. The
   mode always comes on as the window is, and the switch leaves **Settings →
   Appearance** alone: the window has its own look back when the mode ends. Other Hylki windows that are open
@@ -3084,12 +3087,40 @@ keys as usual.
   is behind the messages, and the drawer stays while the pointer is on it.
 - <kbd>Esc</kbd> or **Exit** at the bottom left puts the window together again.
 
+#### The message list in Holo Mode
+
+Each slip of the list says who wrote, when, what about and how it begins, with a
+dot on unread mail and the star, paperclip and number of messages that the
+message list has. The slip of the open message is tinted and stands forward.
+
+- A click on a slip unfolds its message into the middle of the window, and the one
+  before folds back into its own slip.
+- <kbd>↓</kbd> or <kbd>→</kbd> opens the next message down the list, and
+  <kbd>↑</kbd> or <kbd>←</kbd> the one above it. The two arrows at the right do
+  the same: the upper one goes up the list.
+- The wheel scrolls the list, wherever the pointer is beside the message, and so
+  does the scrollbar that shows with the pointer over the list. Over the message
+  the wheel scrolls that.
+- Another click on the slabs brings the stack back. A click on the cubes shows all
+  the messages side by side, and from there goes back to the list.
+
+Holo Mode comes on the way you left it, with the list or with the stack. While
+something is being written the list is out of sight, as the stack is.
+
+In a window narrower than 1060 pixels there is no room for both: there the slabs
+show the list in place of the message, and a click or <kbd>Enter</kbd> on a slip
+opens it and puts the list away again. <kbd>Esc</kbd> puts it away too.
+
+#### Writing in Holo Mode
+
 A reply, a forward or a new message is written on a sheet of its own beside the
 message, or in front of it in a narrow window. The rest of the stack goes out of
 sight meanwhile. Sending it sends the sheet off into the distance and brings the
 stack back. <kbd>Esc</kbd> closes it, after asking when something has been
 written, and leaving the mode takes it along into the window. A draft opens as a
 page to read, with **Edit** on the right.
+
+#### Pages drawn ahead
 
 The messages next in each direction, and the ones side by side, are drawn before you get to them, so that a
 page is there in full as it comes to the front. Only those near the ones in view
@@ -3098,6 +3129,8 @@ receipt and fetches no remote content, unless **Settings → Privacy → Pre-loa
 remote content for the next messages** is on. Text and attachments not on this
 computer yet are not downloaded for it while Hylki
 [saves data on a metered connection](#offline-and-metered-connections).
+
+#### Themes and settings
 
 **Settings → Holo Mode** has the eight themes:
 

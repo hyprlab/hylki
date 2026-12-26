@@ -87,7 +87,14 @@ impl HoloStage {
                 scene.finish();
             }
         }
-        // The sheets have another width there. What is on them is set again
+        self.sync_list();
+        self.paper_changed(front);
+    }
+
+    /// The sheets have another size where they go now.
+    pub(super) fn paper_changed(&self, front: Option<super::Key>) {
+        let inner = &self.0;
+        // What is on them is set again
         // once they lie still, rather than taken off them meanwhile.
         let paper = self.layout_to().paper;
         if inner.set_for.replace((paper.w, paper.h)) != (paper.w, paper.h) {

@@ -1,0 +1,138 @@
+//! What is on a slip of the list: who wrote, when, what about and how it
+//! begins, as a row of the message list has it.
+
+use std::hash::{Hash, Hasher};
+
+use gtk::prelude::*;
+use gtk::{gdk, graphene, gsk, pango};
+
+use super::page::{render, set, Inks, Page};
+use super::reel::HIGH;
+use crate::ui::message_view::initial_circle;
+
+/// What a row of the list says besides, which changes while it is there.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
+pub(crate) struct Marks {
+    pub(crate) unread: bool,
+    pub(crate) starred: bool,
+    pub(crate) files: bool,
+    /// How many messages the conversation has.
+    pub(crate) count: usize,
+    /// Stands for the words on it.
+    pub(crate) words: u64,
+}
+
+const LEFT: f32 = 24.0;
+const RIGHT: f32 = 16.0;
+const FACE: f32 = 40.0;
+const BESIDE_FACE: f32 = 13.0;
+const DOT: f32 = 8.0;
+const ICON: f32 = 13.0;
+
+/// How much of its account's color is in the open message's slip.
+const OPEN: f32 = 0.24;
+
+/// What `page`'s slip was drawn from, as a number.
+pub(super) fn mark(page: &Page, open: bool, width: f32, inks: &Inks, scale: f32) -> u64 {
+    let mut h = std::hash::DefaultHasher::new();
+    (&page.sender, &page.subject, &page.short, page.marks, open, page.face.is_some()).hash(&mut h);
+    page.begins.hash(&mut h);
+    [width, scale, inks.paper.red(), inks.ink.red(), page.color.red(), page.color.green(), page.color.blue()].map(f32::to_bits).hash(&mut h);
+    h.finish()
+}
+
+/// The slip of `page`, `width` window pixels wide, that of the `open` message
+/// or another.
+pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, open: bool, inks: &Inks, width: f32, scale: f32) -> gdk::Texture {
+    let snap = gtk::Snapshot::new();
+    snap.scale(scale, scale);
+    let size = (width, HIGH);
+    let ground = graphene::Rect::new(0.0, 0.0, size.0, size.1);
+    snap.append_color(&inks.paper, &ground);
+    if open {
+        let mut tint = page.color;
+        tint.set_alpha(OPEN);
+        snap.append_color(&tint, &ground);
+    }
+    let faint = |a: f32| gdk::RGBA::new(inks.ink.red(), inks.ink.green(), inks.ink.blue(), a);
+    let put = |layout: &pango::Layout, x: f32, y: f32, color: &gdk::RGBA| {
+        snap.save();
+        snap.translate(&graphene::Point::new(x, y));
+        snap.append_layout(layout, color);
+        snap.restore();
+    };
+    let disc = |x: f32, y: f32, d: f32, color: &gdk::RGBA| {
+        let rect = graphene::Rect::new(x, y, d, d);
+        snap.push_rounded_clip(&gsk::RoundedRect::from_rect(rect, d / 2.0));
+        snap.append_color(color, &rect);
+        snap.pop();
+    };
+    let high = |layout: &pango::Layout| layout.pixel_size().1 as f32;
+    let wide = |layout: &pango::Layout| layout.pixel_size().0 as f32;
+    let Marks { unread, starred, files, count, .. } = page.marks;
+
+    if unread {
+        disc((LEFT - DOT) / 2.0, (HIGH - DOT) / 2.0, DOT, &page.color);
+    }
+    let circle = graphene::Rect::new(LEFT, (HIGH - FACE) / 2.0, FACE, FACE);
+    match &page.face {
+        Some(face) => {
+            snap.push_rounded_clip(&gsk::RoundedRect::from_rect(circle, FACE / 2.0));
+            snap.append_scaled_texture(face, gsk::ScalingFilter::Trilinear, &circle);
+            snap.pop();
+        }
+        None => {
+            let (initial, hue, light) = initial_circle(&page.sender, &page.address, inks.dark());
+            disc(circle.x(), circle.y(), FACE, &crate::ui::initials::hsl(f64::from(hue), 0.52, f64::from(light) / 100.0));
+            let letter = set(widget, &initial, 17.0, pango::Weight::Bold, 1, FACE);
+            put(&letter, LEFT + (FACE - wide(&letter)) / 2.0, (HIGH - high(&letter)) / 2.0, &gdk::RGBA::WHITE);
+        }
+    }
+
+    let (left, right) = (LEFT + FACE + BESIDE_FACE, width - RIGHT);
+    let room = |to: f32| (to - left).max(30.0);
+    let weight = if unread { pango::Weight::Bold } else { pango::Weight::Medium };
+    let when = set(widget, &page.short, 11.5, if unread { pango::Weight::Semibold } else { pango::Weight::Normal }, 1, room(right) * 0.5);
+    let mut to = right - wide(&when);
+    let who = |to: f32| set(widget, &page.sender, 14.0, weight, 1, room(to - 10.0));
+    let what = |to: f32| set(widget, &page.subject, 13.0, if unread { pango::Weight::Semibold } else { pango::Weight::Normal }, 1, room(to - 10.0));
+    // The three lines hang in the middle together.
+    let lines = [high(&who(to)), high(&what(right)), 0.0];
+    let how = set(widget, &page.begins, 12.0, pango::Weight::Normal, 1, room(right));
+    let mut y = (HIGH - lines[0] - lines[1] - high(&how) - 2.0) / 2.0;
+
+    put(&when, to, y + (lines[0] - high(&when)) / 2.0, &faint(if unread { 0.88 } else { 0.62 }));
+    let icon = |name: &str, x: f32, y: f32, color: gdk::RGBA| {
+        let theme = gtk::IconTheme::for_display(&widget.display());
+        let found = theme.lookup_icon(name, &[], ICON as i32, scale.ceil() as i32, widget.direction(), gtk::IconLookupFlags::FORCE_SYMBOLIC);
+        snap.save();
+        snap.translate(&graphene::Point::new(x, y));
+        found.snapshot_symbolic(&snap, f64::from(ICON), f64::from(ICON), &[color]);
+        snap.restore();
+    };
+    if starred {
+        to -= ICON + 6.0;
+        icon("starred-symbolic", to, y + (lines[0] - ICON) / 2.0, gdk::RGBA::new(0.96, 0.72, 0.16, 1.0));
+    }
+    put(&who(to), left, y, &inks.ink);
+    y += lines[0] + 1.0;
+
+    let mut to = right;
+    if count > 1 {
+        let many = set(widget, &count.to_string(), 11.0, pango::Weight::Bold, 1, 60.0);
+        let chip = graphene::Rect::new(to - (wide(&many) + 12.0).max(18.0), y + (lines[1] - 16.0) / 2.0, (wide(&many) + 12.0).max(18.0), 16.0);
+        snap.push_rounded_clip(&gsk::RoundedRect::from_rect(chip, 8.0));
+        snap.append_color(&faint(0.13), &chip);
+        snap.pop();
+        put(&many, chip.x() + (chip.width() - wide(&many)) / 2.0, chip.y() + (16.0 - high(&many)) / 2.0, &faint(0.80));
+        to = chip.x();
+    }
+    if files {
+        to -= ICON + if count > 1 { 6.0 } else { 0.0 };
+        icon("mail-attachment-symbolic", to, y + (lines[1] - ICON) / 2.0, faint(0.62));
+    }
+    put(&what(if to < right { to } else { right + 10.0 }), left, y, &faint(if unread { 1.0 } else { 0.86 }));
+    y += lines[1] + 1.0;
+    put(&how, left, y, &faint(0.60));
+    render(renderer, snap, size, scale)
+}

@@ -2,6 +2,7 @@
 //! the cubes that do so, the pointer, the wheel and the keys over it, and
 //! the pages on its tiles.
 
+use std::collections::HashSet;
 use std::ops::Range;
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -37,7 +38,7 @@ pub(super) struct Browse {
     pub(super) bar: gtk::Scrollbar,
     /// What the cubes do, beside them: a tooltip would lie on them.
     pub(super) hint: gtk::Label,
-    /// Which of the controls that is for: the arrows, the cubes, the switch, the waves.
+    /// Which of the controls that is for, as the layout counts them.
     pub(super) hinted: std::cell::Cell<usize>,
     /// Tiles asked for and not come yet.
     asked: std::cell::RefCell<Range<usize>>,
@@ -123,7 +124,7 @@ impl HoloStage {
         });
     }
 
-    fn look_at_list(&self) {
+    pub(super) fn look_at_list(&self) {
         let told = std::mem::replace(&mut self.0.wall.borrow_mut().told, true);
         if !told {
             self.emit(HoloEvent::Browse(true));
@@ -136,7 +137,10 @@ impl HoloStage {
         self.0.browse.bar.set_visible(false);
         self.0.browse.asked.replace(0..0);
         self.0.browse.picked.set(None);
-        self.with_painter(|p| p.keep_thumbs(|_| false));
+        self.with_painter(|p| {
+            p.keep_thumbs(|_| false);
+            p.keep_slips(|_| false);
+        });
         self.emit(HoloEvent::Browse(false));
     }
 
@@ -151,7 +155,7 @@ impl HoloStage {
     fn raise_wall(&self) {
         let inner = &self.0;
         let rest = inner.scene.borrow().phase == Phase::Rest;
-        if inner.state.get() != State::On || !rest || self.writing() {
+        if inner.state.get() != State::On || !rest || self.writing() || !self.clear_for_wall() {
             return;
         }
         self.look_at_list();
@@ -224,6 +228,7 @@ impl HoloStage {
             if !wall.told {
                 return;
             }
+            let known = wall.known();
             let (was, first) = (wall.open, wall.total == 0);
             let changed = wall.tell(total, open, &plan, key_at);
             // Another folder, or the way here before the list was known.
@@ -231,12 +236,23 @@ impl HoloStage {
                 let open = wall.open;
                 wall.jump_to(open, &plan);
             }
+            let mut reel = inner.listing.reel.borrow_mut();
+            if reel.shows() {
+                reel.tell(total, wall.open, &known, |key| wall.place_of(key), &self.column());
+            }
             changed
         };
         if changed {
             inner.browse.asked.replace(0..0);
             self.wake();
         }
+    }
+
+    /// What the messages known are said to be, and whether each has a face.
+    pub(crate) fn known_marks(&self) -> Vec<(usize, Key, super::Marks, bool)> {
+        let wall = self.0.wall.borrow();
+        let known = wall.known();
+        known.into_iter().filter_map(|(key, i)| wall.tile(i).map(|t| (i, key, t.page.marks, t.page.face.is_some()))).collect()
     }
 
     pub(crate) fn add_tiles(&self, tiles: Vec<(usize, Key, Page)>) {
@@ -259,7 +275,7 @@ impl HoloStage {
     }
 
     /// Ask for tiles that are not known, those in view first.
-    fn ask_tiles(&self, seen: &Range<usize>, all: &Range<usize>) -> bool {
+    pub(super) fn ask_tiles(&self, seen: &Range<usize>, all: &Range<usize>) -> bool {
         if !self.0.browse.asked.borrow().is_empty() {
             return true;
         }
@@ -349,19 +365,34 @@ impl HoloStage {
         }
         let up = self.wall_up();
         // Only looked at in passing, and for the cubes alone.
-        if !inner.wall.borrow().shows() && at.is_none() && (showed || !inner.cubes.has_focus()) {
+        let idle = !inner.wall.borrow().shows() && at.is_none() && (showed || !inner.cubes.has_focus());
+        let listed = self.list_shows() || inner.slabs.at.get().is_some();
+        if idle && !listed {
             self.leave_list();
             self.show_controls();
             return (true, false);
         }
-        let (seen, all) = self.wanted(&plan);
+        let (seen, all) = if idle { (0..0, 0..0) } else { self.wanted(&plan) };
         if up || !inner.wall.borrow().shows() {
-            let known: std::collections::HashSet<Key> = {
+            let slips = if listed { self.slips_wanted(&self.column()).1 } else { 0..0 };
+            let (known, on_slips): (HashSet<Key>, HashSet<Key>) = {
                 let mut wall = inner.wall.borrow_mut();
-                wall.keep(&all);
-                all.clone().filter_map(|i| wall.tile(i)).map(|t| t.key).collect()
+                wall.keep(&[all.clone(), slips.clone()]);
+                let keys = |range: Range<usize>| range.filter_map(|i| wall.key_at(i)).collect();
+                (keys(all.clone()), keys(slips))
             };
-            self.with_painter(|p| p.keep_thumbs(|k| known.contains(&k)));
+            let reel = inner.listing.reel.borrow();
+            self.with_painter(|p| {
+                p.keep_thumbs(|k| known.contains(&k));
+                p.keep_slips(|k| on_slips.contains(&k) || reel.is_out(k));
+            });
+        }
+        if idle {
+            if showed {
+                inner.browse.bar.set_visible(false);
+                self.show_controls();
+            }
+            return (draw || swinging || showed, false);
         }
         let asking = self.ask_tiles(&seen, &all);
         self.ask_mails(&seen);

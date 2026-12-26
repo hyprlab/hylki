@@ -224,7 +224,10 @@ with or without single-key shortcuts.
 
 <kbd>Ctrl+Shift+M</kbd> turns [Holo Mode](DOCUMENTATION.md#holo-mode) on and
 off. While it is on, <kbd>↑</kbd> or <kbd>→</kbd> goes one message deeper into
-the stack, <kbd>↓</kbd> or <kbd>←</kbd> comes back out, <kbd>F9</kbd> slides out
+the stack, <kbd>↓</kbd> or <kbd>←</kbd> comes back out. With the
+[message list](DOCUMENTATION.md#the-message-list-in-holo-mode) up, <kbd>↓</kbd>
+or <kbd>→</kbd> opens the next message down the list and <kbd>↑</kbd> or
+<kbd>←</kbd> the one above it. <kbd>F9</kbd> slides out
 the accounts and folders, and <kbd>Esc</kbd> ends the mode, or closes what is
 slid out or the message being written.
 

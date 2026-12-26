@@ -14,7 +14,7 @@ use gtk::prelude::*;
 use gtk::{gdk, glib, graphene};
 
 use super::camera::{under_edge, Rect, DEEPEST};
-use super::draw::{Arrow, Look, Painter, View, WallView, DESK};
+use super::draw::{Arrow, Look, Painter, ReelView, View, WallView, DESK};
 use super::lift;
 use super::page::{self, Inks};
 use super::scene::{Key, Phase, Scene};
@@ -209,9 +209,10 @@ impl HoloStage {
         let Some((look, _)) = look.as_ref() else { return Ok(()) };
         let scene = inner.scene.borrow();
         let (wall, plan, to) = (inner.wall.borrow(), self.plan(), self.layout_to());
-        let arrow = |i: usize, place: i32| Arrow {
+        let (reel, column, ways) = (inner.listing.reel.borrow(), self.column(), self.ways());
+        let arrow = |i: usize| Arrow {
             stance: inner.sways.borrow()[i].stance(if i == 1 { &NEARER } else { &DEEPER }),
-            usable: if scene.has_place(place) { 1.0 } else { 0.0 },
+            usable: if scene.has_place(ways[i]) { 1.0 } else { 0.0 },
         };
         let view = View {
             layout: &self.layout(),
@@ -219,14 +220,16 @@ impl HoloStage {
             size: inner.buffer.get(),
             look,
             wants: inner.scenery.wants.get(),
-            deeper: arrow(0, 1),
-            nearer: arrow(1, -1),
+            deeper: arrow(0),
+            nearer: arrow(1),
             arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp, to.waves]),
-            cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.cubes]),
+            cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.cubes, to.slabs]),
             cubes: &inner.cubes_drawn.borrow(),
+            slabs: &inner.slabs.drawn.borrow(),
             lamp: inner.lamp.look(),
             waves: &inner.waves.drawn.borrow(),
             wall: Some(WallView { wall: &wall, plan: &plan }).filter(|w| w.wall.shows()),
+            reel: Some(ReelView { reel: &reel, column: &column, list: &wall }).filter(|r| r.reel.shows()),
         };
         painter.draw(&view, || area.attach_buffers())
     }
@@ -242,6 +245,7 @@ impl HoloStage {
         inner.panes.set_opacity(0.0);
         inner.panes.set_can_focus(false);
         self.move_reader(true);
+        self.begin_list();
         self.begin_desk();
         self.arm();
         self.keep_awake();
@@ -290,6 +294,7 @@ impl HoloStage {
                 scene.finish();
             }
         }
+        self.turn_list(now);
         inner.pages.borrow_mut().retain(|k, _| stack.iter().any(|(s, _)| s == k));
         inner.real.borrow_mut().retain(|k, _| stack.iter().any(|(s, _)| s == k));
         self.show_controls();
@@ -364,6 +369,7 @@ impl HoloStage {
             && !scene.writing
             && scene.aside() == 0.0
             && !inner.wall.borrow().flying()
+            && !self.list_flying()
             && inner.resized.get().is_none()
             && !self.relaxed()
     }
@@ -536,8 +542,10 @@ impl HoloStage {
         // What belongs to reading goes while something is being written.
         let scene = inner.scene.borrow();
         let walled = f64::from(inner.wall.borrow().shown());
+        let listed = f64::from(inner.listing.reel.borrow().shown());
         let reading = shown * f64::from(1.0 - scene.aside()) * (1.0 - walled);
-        inner.caption.set_opacity(reading);
+        // On a slip it says so itself.
+        inner.caption.set_opacity(reading * (1.0 - listed));
         // The handles are drawn by their drawers, which they turn into.
         // Not over what is being written in a narrow window.
         let covers = self.layout_to().desk.x < inner.handle.width() as f32;
@@ -548,7 +556,7 @@ impl HoloStage {
         inner.actions.set_can_target(reading > 0.5);
         inner.gallery.drawer().widget().set_rest(shown);
         inner.scenes.set_can_target(shown > 0.5);
-        for (button, place) in [(&inner.deeper, 1), (&inner.nearer, -1)] {
+        for (button, place) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
             let on = scene.has_place(place);
             if button.is_sensitive() != on {
                 button.set_sensitive(on);
@@ -557,7 +565,9 @@ impl HoloStage {
         }
         inner.lamp.button.set_can_target(reading > 0.5);
         inner.waves.button.set_can_target(reading > 0.5);
-        inner.cubes.set_can_target(shown * f64::from(1.0 - scene.aside()) > 0.5);
+        for button in [&inner.cubes, &inner.slabs.button] {
+            button.set_can_target(shown * f64::from(1.0 - scene.aside()) > 0.5);
+        }
     }
 
     /// How much is left of `controls` with a drawer out, which they would show
@@ -667,7 +677,8 @@ impl HoloStage {
         if !moving {
             // Pages of sheets long walked past would pile up on the card.
             let scene = inner.scene.borrow();
-            self.with_painter(|p| p.keep_pages(|k| k == DESK || scene.has(k)));
+            let reel = inner.listing.reel.borrow();
+            self.with_painter(|p| p.keep_pages(|k| k == DESK || scene.has(k) || reel.is_out(k)));
         }
         draw |= self.set_heading();
         draw |= self.set_next_page();
@@ -680,6 +691,7 @@ impl HoloStage {
         let settled = inner.state.get() == State::On
             && on_top
             && !inner.wall.borrow().shows()
+            && self.list_holds_front()
             && inner.scene.borrow().front_settled();
         let mut coming = false;
         if settled && !inner.empty.get() && inner.shown.get() < 1.0 {
@@ -723,6 +735,8 @@ impl HoloStage {
         draw |= drawn;
         let (drawn, browsing) = self.tick_wall(film);
         draw |= drawn;
+        let (drawn, listing) = self.tick_list(film);
+        draw |= drawn;
         if draw {
             inner.drawn.set(now);
             if let Some(area) = inner.area.borrow().as_ref() {
@@ -730,7 +744,7 @@ impl HoloStage {
             }
         }
         let moving = inner.scene.borrow().moving() && !inner.paused.get();
-        draw || moving || coming || self.turns_over() || writing || browsing || alive || inner.resized.get().is_some()
+        draw || moving || coming || self.turns_over() || writing || browsing || listing || alive || inner.resized.get().is_some()
     }
 
     /// The window has another size: the pages are set for it once it stops
@@ -828,6 +842,7 @@ impl HoloStage {
         self.disarm();
         self.keep_awake();
         inner.close_but(None);
+        self.strike_list();
         self.strike_wall();
         while let Some(left) = inner.desk.first_child() {
             inner.desk.remove(&left);
