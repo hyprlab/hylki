@@ -45,7 +45,7 @@ pub(super) struct Plan {
 impl Plan {
     pub(super) fn new(width: f32, height: f32) -> Self {
         let wide = width >= 860.0;
-        // The cubes stand at the right, or under the tiles.
+        // The controls stand at the right, or under the tiles.
         let side = if wide { 132.0 } else { 14.0 };
         let gap = if wide { 26.0 } else { 14.0 };
         let ideal = (width * 0.15).clamp(150.0, 260.0);
@@ -58,7 +58,7 @@ impl Plan {
             gap,
             left: side,
             top: if wide { 78.0 } else { 66.0 },
-            bottom: if wide { 48.0 } else { 116.0 },
+            bottom: if wide { 48.0 } else { 134.0 },
             width,
             height,
         }

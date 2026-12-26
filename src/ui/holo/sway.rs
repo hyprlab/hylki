@@ -220,7 +220,7 @@ impl HoloStage {
             on && b.is_sensitive() && b.can_target() && b.state_flags().contains(gtk::StateFlags::PRELIGHT)
         });
         let hint = &inner.browse.hint;
-        let Some(over) = over.filter(|i| !(flying && (2..5).contains(i))) else {
+        let Some(over) = over.filter(|i| !(flying && *i >= 2)) else {
             hint.remove_css_class("shown");
             return;
         };

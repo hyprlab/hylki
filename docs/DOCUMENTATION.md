@@ -3068,7 +3068,8 @@ keys as usual.
   stack. The arrow keys, <kbd>Page Up</kbd>,
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
   next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on
-  **Grid** goes back to the message you were on.
+  **Grid** goes back to the message you were on. The three icons, the switch and
+  the waves stand at the right meanwhile.
 - The switch under those makes the messages dark, or light again. The
   mode always comes on as the window is, and the switch leaves **Settings →
   Appearance** alone: the window has its own look back when the mode ends. Other Hylki windows that are open

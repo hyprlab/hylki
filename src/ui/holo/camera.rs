@@ -243,22 +243,25 @@ impl Layout {
         [self.deeper, self.nearer, self.slabs, self.sheaf, self.cubes, self.lamp, self.waves]
     }
 
-    /// With the wall of all messages `t` of the way up: the cubes and those
-    /// beside them make way for it, and it is looked at from its middle.
+    /// With the wall of all messages `t` of the way up: all but the arrows,
+    /// which are of no use there, make way for it, and it is looked at from
+    /// its middle.
     pub(super) fn before_wall(mut self, t: f32) -> Self {
         if t > 0.0 {
             let wide = self.width >= WIDE;
             let side = if wide { self.deeper.w } else { self.cubes.w };
+            let (width, height, low) = (self.width, self.height, self.cubes.y);
             let to = |i: f32| {
-                let off = (i - 1.0) * (side + CLOSE) - side / 2.0;
+                let off = (i - 2.0) * (side + CLOSE) - side / 2.0;
                 if wide {
-                    Rect::new(self.width - side - 20.0, self.height / 2.0 + off, side, side)
+                    Rect::new(width - side - 20.0, height / 2.0 + off, side, side)
                 } else {
-                    Rect::new(self.width / 2.0 + off, self.height - side - 14.0, side, side)
+                    // Over the Exit button, which has the corner there.
+                    Rect::new(width / 2.0 + off, low, side, side)
                 }
             };
-            for (own, i) in [(&mut self.slabs, 0.0), (&mut self.sheaf, 1.0), (&mut self.cubes, 2.0)] {
-                *own = own.lerp(&to(i), t);
+            for (i, own) in [&mut self.slabs, &mut self.sheaf, &mut self.cubes, &mut self.lamp, &mut self.waves].into_iter().enumerate() {
+                *own = own.lerp(&to(i as f32), t);
             }
             self.vanish.1 += (self.height / 2.0 - self.vanish.1) * t;
         }
@@ -417,7 +420,7 @@ mod tests {
                 let listed = l.before_list(1.0);
                 for l in [l, listed] {
                     let all = l.controls();
-                    for r in all.into_iter().chain([l.paper, l.list, wall.slabs, wall.sheaf, wall.cubes]) {
+                    for r in all.into_iter().chain([l.paper, l.list]).chain(wall.controls()) {
                         assert!(r.x >= 0.0 && r.x + r.w <= w, "{w}x{h}: {r:?}");
                         assert!(r.y >= 0.0 && r.y + r.h <= h, "{w}x{h}: {r:?}");
                     }
@@ -426,7 +429,10 @@ mod tests {
                         assert!(all[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}x{h}: {a:?}");
                     }
                 }
-                assert!(wall.cubes.clip(&wall.sheaf).is_none() && wall.sheaf.clip(&wall.slabs).is_none(), "{w}x{h}");
+                let kept = &wall.controls()[2..];
+                for (i, a) in kept.iter().enumerate() {
+                    assert!(kept[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}x{h}: {a:?}");
+                }
             }
         }
     }

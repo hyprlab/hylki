@@ -137,10 +137,11 @@ pub(super) struct View<'a> {
     pub(super) wants: Wants,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
-    /// How far the arrows have come up, and the three under them that say how
-    /// the messages stand.
+    /// How far the arrows have come up, the three under them that say how the
+    /// messages stand, and the switch and the waves.
     pub(super) arrows: f32,
     pub(super) cubed: f32,
+    pub(super) kept: f32,
     pub(super) cubes: &'a Cubes,
     pub(super) slabs: &'a slabs::Set,
     pub(super) sheaf: &'a slabs::Set,
@@ -468,7 +469,7 @@ impl Painter {
         fit(&self.gl, &mut self.canvas, w, h, 0)?;
         fit(&self.gl, &mut self.bare, w, h, 0)?;
         let scale = w as f32 / view.layout.width;
-        if view.arrows > 0.0 || view.cubed > 0.0 {
+        if view.arrows.max(view.cubed).max(view.kept) > 0.0 {
             self.draw_arrows(view, scale)?;
         }
         // SAFETY: plain state on the current context.
@@ -555,7 +556,7 @@ impl Painter {
             };
             self.draw_whole(view, &placed, &dress);
         }
-        if view.arrows > 0.0 || view.cubed > 0.0 {
+        if view.arrows.max(view.cubed).max(view.kept) > 0.0 {
             self.lay_arrows(view);
         }
         // SAFETY: as above.
@@ -781,8 +782,8 @@ impl Painter {
             (view.slabs.level(), view.cubed, 3.0, hue),
             (view.sheaf.level(), view.cubed, 2.0, hue),
             (view.cubes.level(), view.cubed, 4.0, hue),
-            (lamp.stance.level.max(0.55 * sun), view.arrows, 1.0, shine),
-            (view.waves.level(), view.arrows, 0.0, hue),
+            (lamp.stance.level.max(0.55 * sun), view.kept, 1.0, shine),
+            (view.waves.level(), view.kept, 0.0, hue),
         ].into_iter().enumerate() {
             if shown <= 0.0 {
                 continue;
