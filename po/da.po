@@ -7112,14 +7112,6 @@ msgstr ""
 "problemet med at åbne links direkte"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Tilbage til meddelelseslisten"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Vis meddelelse"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Skift til ren tekst?"
 
@@ -7128,20 +7120,17 @@ msgid "Switch to dark"
 msgstr "Skift til ren tekst?"
 
 #, fuzzy
-msgid "Hide message list"
-msgstr "Se meddelelseslister"
+msgctxt "message layout"
+msgid "List"
+msgstr "Liste"
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Vis samlet antal meddelelser"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Vis samlet antal meddelelser"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Meddelelsesliste"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -11771,6 +11760,30 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Tilbage til meddelelseslisten"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Vis meddelelse"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Se meddelelseslister"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Vis samlet antal meddelelser"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Vis samlet antal meddelelser"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Meddelelsesliste"
 
 #, fuzzy
 #~ msgid "Vacation"

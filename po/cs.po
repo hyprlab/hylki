@@ -7178,14 +7178,6 @@ msgstr ""
 "otevírání odkazů"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Zpět na seznam zpráv"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Zobrazit zprávu"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Přepnout na prostý text?"
 
@@ -7194,20 +7186,17 @@ msgid "Switch to dark"
 msgstr "Přepnout na prostý text?"
 
 #, fuzzy
-msgid "Hide message list"
-msgstr "Zobrazovat seznamy zpráv"
+msgctxt "message layout"
+msgid "List"
+msgstr "Seznam"
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Zobrazit celkové počty zpráv"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Zobrazit celkové počty zpráv"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Seznam zpráv"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -11828,6 +11817,30 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Zpět na seznam zpráv"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Zobrazit zprávu"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Zobrazovat seznamy zpráv"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Zobrazit celkové počty zpráv"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Zobrazit celkové počty zpráv"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Seznam zpráv"
 
 #, fuzzy
 #~ msgid "Vacation"

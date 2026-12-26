@@ -6526,28 +6526,22 @@ msgid ""
 "directly"
 msgstr ""
 
-msgid "Back to the message"
-msgstr ""
-
-msgid "Show all messages"
-msgstr ""
-
 msgid "Switch to light"
 msgstr ""
 
 msgid "Switch to dark"
 msgstr ""
 
-msgid "Hide message list"
+msgctxt "message layout"
+msgid "List"
 msgstr ""
 
-msgid "Show message list"
+msgctxt "message layout"
+msgid "Stack"
 msgstr ""
 
-msgid "Show message stack"
-msgstr ""
-
-msgid "Message stack"
+msgctxt "message layout"
+msgid "Grid"
 msgstr ""
 
 msgid "Show only the scene"

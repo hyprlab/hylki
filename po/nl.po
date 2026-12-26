@@ -7372,14 +7372,6 @@ msgstr ""
 "van links direct verhelpen"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Terug naar de berichtenlijst"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Toon bericht"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Overstappen op platte tekst?"
 
@@ -7387,21 +7379,17 @@ msgstr "Overstappen op platte tekst?"
 msgid "Switch to dark"
 msgstr "Overstappen op platte tekst?"
 
-#, fuzzy
-msgid "Hide message list"
-msgstr "Zie berichtenlijsten"
+msgctxt "message layout"
+msgid "List"
+msgstr ""
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Toon bericht"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Toon bericht"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Berichtenlijst"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -12193,6 +12181,30 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Terug naar de berichtenlijst"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Toon bericht"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Zie berichtenlijsten"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Toon bericht"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Toon bericht"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Berichtenlijst"
 
 #, fuzzy
 #~ msgid "Vacation"

@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
-use crate::i18n::i18n;
+use crate::i18n::{i18n, i18n_c};
 
 use super::camera::Layout;
 use super::film::to;
@@ -195,15 +195,6 @@ impl HoloStage {
         !self.0.listing.reel.borrow().flying()
     }
 
-    /// What a click on the slabs does.
-    pub(super) fn slabs_name(&self) -> String {
-        if self.list_up() && !self.wall_up() { i18n("Hide message list") } else { i18n("Show message list") }
-    }
-
-    pub(super) fn sheaf_name(&self) -> String {
-        if self.list_up() || self.wall_up() { i18n("Show message stack") } else { i18n("Message stack") }
-    }
-
     /// The list up or gone, by all there is to it. It makes way for what is
     /// being written, and comes back after that.
     pub(super) fn sync_list(&self) {
@@ -244,8 +235,7 @@ impl HoloStage {
                 reel.finish(&column);
             }
         }
-        let name = self.slabs_name();
-        inner.slabs.button.update_property(&[gtk::accessible::Property::Label(&name)]);
+        self.tell_view();
         for (button, way) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
             button.update_property(&[gtk::accessible::Property::Label(&way_name(way))]);
         }
@@ -582,6 +572,11 @@ impl HoloStage {
     pub(super) fn list_flying(&self) -> bool {
         self.0.scene.borrow().phase == Phase::Rest && self.0.listing.reel.borrow().flying()
     }
+}
+
+/// What the three icons are called, from the left.
+pub(super) fn views() -> [String; 3] {
+    [i18n_c("message layout", "List"), i18n_c("message layout", "Stack"), i18n_c("message layout", "Grid")]
 }
 
 /// What an arrow does that leads so far.

@@ -336,10 +336,10 @@ impl HoloStage {
         let strip = gtk::WindowHandle::new();
         let deeper = arrow_button(&i18n("Next message"));
         let nearer = arrow_button(&i18n("Previous message"));
-        let cubes = arrow_button(&i18n("Show all messages"));
+        let [list, stack, cubes] = listing::views().map(|name| arrow_button(&name));
         let browse = browse::Browse::new();
-        let slabs = slabs::Slabs::new(arrow_button(&i18n("Show message list")), &slabs::LIST);
-        let sheaf = slabs::Slabs::new(arrow_button(&i18n("Show message stack")), &slabs::STACK);
+        let slabs = slabs::Slabs::new(list, &slabs::LIST);
+        let sheaf = slabs::Slabs::new(stack, &slabs::STACK);
         let listing = listing::Listing::new();
         let lamp = lamp::Lamp::new(arrow_button(""));
         let waves = waves::Waves::new(arrow_button(&i18n("Show only the scene")));

@@ -7478,14 +7478,6 @@ msgstr ""
 "исправить прямое открытие ссылок"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Вернуться к списку сообщений"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Показать сообщение"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Переключиться на обычный текст?"
 
@@ -7493,21 +7485,17 @@ msgstr "Переключиться на обычный текст?"
 msgid "Switch to dark"
 msgstr "Переключиться на обычный текст?"
 
-#, fuzzy
-msgid "Hide message list"
-msgstr "Посмотреть списки сообщений"
+msgctxt "message layout"
+msgid "List"
+msgstr ""
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Показать сообщение"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Показать сообщение"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Список сообщений"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -12321,6 +12309,30 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Вернуться к списку сообщений"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Показать сообщение"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Посмотреть списки сообщений"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Показать сообщение"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Показать сообщение"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Список сообщений"
 
 #, fuzzy
 #~ msgid "Vacation"

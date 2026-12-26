@@ -10,7 +10,7 @@ use crate::i18n::i18n;
 
 use super::arrows::{after, on_face, seen, turn_x, turn_y, Matrix};
 use super::camera::smooth;
-use super::listing::way_name;
+use super::listing::{views, way_name};
 use super::scene::toward;
 use super::{HoloStage, State};
 
@@ -226,9 +226,7 @@ impl HoloStage {
         };
         let says = match over {
             0 | 1 => way_name(self.ways()[over]),
-            2 => self.slabs_name(),
-            3 => self.sheaf_name(),
-            4 => self.cubes_name(),
+            2..=4 => views()[over - 2].clone(),
             5 => inner.lamp.name(),
             _ => i18n("Show only the scene"),
         };

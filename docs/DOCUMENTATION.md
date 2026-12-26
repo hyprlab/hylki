@@ -3057,20 +3057,18 @@ keys as usual.
 - The top of a message further back comes up under the pointer until its
   subject, sender and date can be read. A click on it brings it to the front.
 - The three icons side by side under the arrows say how the messages stand, and
-  the one in use stands upright: in a list at the left, in the stack, or all side
-  by side. The one in the middle, a block with narrower bars behind it, goes back
-  to the stack from either of the others.
-- The three bars and a block at the left of it hang the messages in a list, with
-  the open one large in the middle. See
+  the one in use stands upright: **List**, **Stack** or **Grid**. **Stack**, in
+  the middle, goes back to the stack from either of the others.
+- **List** hangs the messages in a list, with the open one large in the middle. See
   [the message list](#the-message-list-in-holo-mode) below.
-- The nine cubes at the right of it bring up all the messages of the list side by
+- **Grid** brings up all the messages of the list side by
   side, each with its account and date at the top and the message itself below,
   as the reader shows it. In a conversation that is the newest one. The wheel, the scrollbar at the
   right or a finger scrolls them. A click on one brings it to the front of the
   stack. The arrow keys, <kbd>Page Up</kbd>,
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
-  next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on the
-  cubes goes back to the message you were on.
+  next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on
+  **Grid** goes back to the message you were on.
 - The switch under those makes the messages dark, or light again. The
   mode always comes on as the window is, and the switch leaves **Settings →
   Appearance** alone: the window has its own look back when the mode ends. Other Hylki windows that are open
@@ -3114,7 +3112,7 @@ message list has. The slip of the open message is tinted and stands forward.
   It opens up a little under the pointer, and a click on it scrolls on by a
   windowful.
 - A click on the stack's icon, or another one on the list's own, brings the stack
-  back. A click on the cubes shows all the messages side by side, and another one
+  back. A click on **Grid** shows all the messages side by side, and another one
   there goes back to the list.
 
 Holo Mode comes on the way you left it, with the list or with the stack. While

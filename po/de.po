@@ -7179,14 +7179,6 @@ msgstr ""
 "Öffnen von Links direkt beheben"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Zurück zur Nachrichtenliste"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Nachricht anzeigen"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Zu reinem Text wechseln?"
 
@@ -7194,21 +7186,19 @@ msgstr "Zu reinem Text wechseln?"
 msgid "Switch to dark"
 msgstr "Zu reinem Text wechseln?"
 
+# Kontext prüfen
 #, fuzzy
-msgid "Hide message list"
-msgstr "Nachrichtenlisten einsehen"
+msgctxt "message layout"
+msgid "List"
+msgstr "Listenansicht"
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Gesamtzahl der Nachrichten anzeigen"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Gesamtzahl der Nachrichten anzeigen"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Nachrichtenliste"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -11869,6 +11859,30 @@ msgstr "Der gemeinsame Posteingang im hellen Modus."
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Zurück zur Nachrichtenliste"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Nachricht anzeigen"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Nachrichtenlisten einsehen"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Gesamtzahl der Nachrichten anzeigen"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Gesamtzahl der Nachrichten anzeigen"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Nachrichtenliste"
 
 #, fuzzy
 #~ msgid "Vacation"

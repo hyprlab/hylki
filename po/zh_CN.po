@@ -6592,14 +6592,6 @@ msgstr ""
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "返回邮件列表"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "显示邮件"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "切换到纯文本？"
 
@@ -6608,20 +6600,17 @@ msgid "Switch to dark"
 msgstr "切换到纯文本？"
 
 #, fuzzy
-msgid "Hide message list"
-msgstr "查看邮件列表"
+msgctxt "message layout"
+msgid "List"
+msgstr "列表"
 
-#, fuzzy
-msgid "Show message list"
-msgstr "显示邮件总数"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "显示邮件总数"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "邮件列表"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -10968,6 +10957,30 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "返回邮件列表"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "显示邮件"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "查看邮件列表"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "显示邮件总数"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "显示邮件总数"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "邮件列表"
 
 #, fuzzy
 #~ msgid "Vacation"

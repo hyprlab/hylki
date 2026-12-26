@@ -10,7 +10,6 @@ use std::time::{Duration, Instant};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
-use crate::i18n::i18n;
 
 use super::camera::Rect;
 use super::page::{self, Page};
@@ -201,18 +200,18 @@ impl HoloStage {
         self.wall_changed();
     }
 
-    /// What a click on the cubes does.
-    pub(super) fn cubes_name(&self) -> String {
-        if self.wall_up() { i18n("Back to the message") } else { i18n("Show all messages") }
-    }
-
-    fn name_cubes(&self) {
-        let name = self.cubes_name();
-        self.0.cubes.update_property(&[gtk::accessible::Property::Label(&name)]);
+    /// Which of the three views is up, for those who cannot see it.
+    pub(super) fn tell_view(&self) {
+        let inner = &self.0;
+        let (wall, list) = (self.wall_up(), self.list_up());
+        for (button, on) in [(&inner.slabs.button, list && !wall), (&inner.sheaf.button, !list && !wall), (&inner.cubes, wall)] {
+            let on = if on { gtk::AccessibleTristate::True } else { gtk::AccessibleTristate::False };
+            button.update_state(&[gtk::accessible::State::Pressed(on)]);
+        }
     }
 
     fn wall_changed(&self) {
-        self.name_cubes();
+        self.tell_view();
         self.0.stage.queue_allocate();
         self.show_controls();
         self.wake();
@@ -623,7 +622,7 @@ impl HoloStage {
         *self.0.sways.borrow_mut() = Default::default();
         if told {
             self.leave_list();
-            self.name_cubes();
+            self.tell_view();
         }
     }
 }

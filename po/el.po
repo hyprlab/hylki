@@ -7471,14 +7471,6 @@ msgstr ""
 "διορθώσουν το απευθείας άνοιγμα συνδέσμων"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Επιστροφή στη λίστα μηνυμάτων"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Εμφάνιση στο μήνυμα"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Μετάβαση σε απλό κείμενο;"
 
@@ -7486,21 +7478,17 @@ msgstr "Μετάβαση σε απλό κείμενο;"
 msgid "Switch to dark"
 msgstr "Μετάβαση σε απλό κείμενο;"
 
-#, fuzzy
-msgid "Hide message list"
-msgstr "Νεότερο μήνυμα πρώτο"
+msgctxt "message layout"
+msgid "List"
+msgstr ""
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Εμφάνιση στο μήνυμα"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Εμφάνιση στο μήνυμα"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Λίστα μηνυμάτων"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -12356,6 +12344,30 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Επιστροφή στη λίστα μηνυμάτων"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Νεότερο μήνυμα πρώτο"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Λίστα μηνυμάτων"
 
 #, fuzzy
 #~ msgid "Vacation"

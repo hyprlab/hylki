@@ -7368,14 +7368,6 @@ msgstr ""
 "bağlantıların doğrudan açılması sorununu çözebilir"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "İleti listesine dön"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "İletiyi Göster"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Düz metne geçilsin mi?"
 
@@ -7383,21 +7375,17 @@ msgstr "Düz metne geçilsin mi?"
 msgid "Switch to dark"
 msgstr "Düz metne geçilsin mi?"
 
-#, fuzzy
-msgid "Hide message list"
-msgstr "İleti listelerini gör"
+msgctxt "message layout"
+msgid "List"
+msgstr ""
 
-#, fuzzy
-msgid "Show message list"
-msgstr "İletiyi Göster"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "İletiyi Göster"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "İleti Listesi"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -12143,6 +12131,30 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "İleti listesine dön"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "İletiyi Göster"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "İleti listelerini gör"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "İletiyi Göster"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "İletiyi Göster"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "İleti Listesi"
 
 #, fuzzy
 #~ msgid "Vacation"

@@ -7458,14 +7458,6 @@ msgstr ""
 "l'obertura directa d'enllaços"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Torna a la llista de missatges"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Mostra al missatge"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Vols canviar a text pla?"
 
@@ -7473,21 +7465,17 @@ msgstr "Vols canviar a text pla?"
 msgid "Switch to dark"
 msgstr "Vols canviar a text pla?"
 
-#, fuzzy
-msgid "Hide message list"
-msgstr "Missatge més nou primer"
+msgctxt "message layout"
+msgid "List"
+msgstr ""
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Mostra al missatge"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Mostra al missatge"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Llista de missatges"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -12318,6 +12306,30 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Torna a la llista de missatges"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Mostra al missatge"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Missatge més nou primer"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Mostra al missatge"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Mostra al missatge"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Llista de missatges"
 
 #, fuzzy
 #~ msgid "Vacation"

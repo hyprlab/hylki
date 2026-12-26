@@ -7710,14 +7710,6 @@ msgstr ""
 "może rozwiązać problem z bezpośrednim otwieraniem odnośników"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Powrót do listy wiadomości"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Wyświetl w wiadomości"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Wklejanie jako zwykły tekst"
 
@@ -7725,21 +7717,17 @@ msgstr "Wklejanie jako zwykły tekst"
 msgid "Switch to dark"
 msgstr "Wklejanie jako zwykły tekst"
 
-#, fuzzy
-msgid "Hide message list"
-msgstr "Najnowsza wiadomość na początku"
+msgctxt "message layout"
+msgid "List"
+msgstr ""
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Wyświetl w wiadomości"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Wyświetl w wiadomości"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Lista wiadomości"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -12682,6 +12670,30 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Powrót do listy wiadomości"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Najnowsza wiadomość na początku"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Lista wiadomości"
 
 #, fuzzy
 #~ msgid "Vacation"

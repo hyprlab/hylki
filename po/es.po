@@ -7114,14 +7114,6 @@ msgstr ""
 "la apertura directa de enlaces"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Volver a la lista de mensajes"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Mostrar el mensaje"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "¿Cambiar a texto sin formato?"
 
@@ -7130,20 +7122,17 @@ msgid "Switch to dark"
 msgstr "¿Cambiar a texto sin formato?"
 
 #, fuzzy
-msgid "Hide message list"
-msgstr "Ver listas de mensajes"
+msgctxt "message layout"
+msgid "List"
+msgstr "Lista"
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Mostrar los totales de mensajes"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Mostrar los totales de mensajes"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Lista de mensajes"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -11762,6 +11751,30 @@ msgstr "La bandeja de entrada unificada en modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Volver a la lista de mensajes"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Mostrar el mensaje"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Ver listas de mensajes"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Mostrar los totales de mensajes"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Mostrar los totales de mensajes"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Lista de mensajes"
 
 #, fuzzy
 #~ msgid "Vacation"

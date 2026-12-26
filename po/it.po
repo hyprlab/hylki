@@ -7150,14 +7150,6 @@ msgstr ""
 "l'apertura diretta dei link"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "Torna all'elenco messaggi"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "Mostra messaggio"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "Passare al testo normale?"
 
@@ -7166,20 +7158,17 @@ msgid "Switch to dark"
 msgstr "Passare al testo normale?"
 
 #, fuzzy
-msgid "Hide message list"
-msgstr "Vedere gli elenchi dei messaggi"
+msgctxt "message layout"
+msgid "List"
+msgstr "Elenco"
 
-#, fuzzy
-msgid "Show message list"
-msgstr "Mostra totale messaggi"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "Mostra totale messaggi"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "Elenco messaggi"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -11814,6 +11803,30 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "Torna all'elenco messaggi"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "Mostra messaggio"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "Vedere gli elenchi dei messaggi"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "Mostra totale messaggi"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "Mostra totale messaggi"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "Elenco messaggi"
 
 #, fuzzy
 #~ msgid "Vacation"

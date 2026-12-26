@@ -6960,14 +6960,6 @@ msgstr ""
 "ることがあります。"
 
 #, fuzzy
-msgid "Back to the message"
-msgstr "メッセージ一覧に戻る"
-
-#, fuzzy
-msgid "Show all messages"
-msgstr "メッセージを表示"
-
-#, fuzzy
 msgid "Switch to light"
 msgstr "プレーンテキストに切り替えますか？"
 
@@ -6976,20 +6968,17 @@ msgid "Switch to dark"
 msgstr "プレーンテキストに切り替えますか？"
 
 #, fuzzy
-msgid "Hide message list"
-msgstr "メッセージ一覧の閲覧"
+msgctxt "message layout"
+msgid "List"
+msgstr "一覧"
 
-#, fuzzy
-msgid "Show message list"
-msgstr "メッセージの総数を表示する"
+msgctxt "message layout"
+msgid "Stack"
+msgstr ""
 
-#, fuzzy
-msgid "Show message stack"
-msgstr "メッセージの総数を表示する"
-
-#, fuzzy
-msgid "Message stack"
-msgstr "メッセージ一覧"
+msgctxt "message layout"
+msgid "Grid"
+msgstr ""
 
 #, fuzzy
 msgid "Show only the scene"
@@ -11579,6 +11568,30 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Back to the message"
+#~ msgstr "メッセージ一覧に戻る"
+
+#, fuzzy
+#~ msgid "Show all messages"
+#~ msgstr "メッセージを表示"
+
+#, fuzzy
+#~ msgid "Hide message list"
+#~ msgstr "メッセージ一覧の閲覧"
+
+#, fuzzy
+#~ msgid "Show message list"
+#~ msgstr "メッセージの総数を表示する"
+
+#, fuzzy
+#~ msgid "Show message stack"
+#~ msgstr "メッセージの総数を表示する"
+
+#, fuzzy
+#~ msgid "Message stack"
+#~ msgstr "メッセージ一覧"
 
 #, fuzzy
 #~ msgid "Vacation"
