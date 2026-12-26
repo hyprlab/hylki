@@ -18,15 +18,11 @@ msgstr ""
 msgid "A fast, GNOME-native email client"
 msgstr "Een snelle mailapp voor GNOME"
 
-#, fuzzy
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
 "report anything broken on GitHub. It shares your accounts and mail with the "
 "stable install."
 msgstr ""
-"Dit is een bètaversie waarmee je aanstaande wijzigingen vroegtijdig kunt "
-"uitproberen. Verwacht bugs en instabiliteit. Meld alles wat kapot is op "
-"GitHub. Het deelt je accounts en e-mail met de stabiele Hylki-installatie."
 
 msgid "Release Notes"
 msgstr "Wat is er nieuw?"
@@ -47,9 +43,8 @@ msgstr "Project"
 msgid "Website"
 msgstr "Website"
 
-#, fuzzy
 msgid "Issues and Feature Requests"
-msgstr "Rapporteer een probleem of functieverzoek"
+msgstr ""
 
 msgid "Source Code"
 msgstr "Broncode"
@@ -74,9 +69,8 @@ msgstr "© 2026 Hyprlab"
 msgid "About"
 msgstr "Over Hylki"
 
-#, fuzzy
 msgid "Could Not Save Your Password"
-msgstr "Kan het wachtwoord niet lezen"
+msgstr ""
 
 msgid "Keyring Setup on Linux Mint"
 msgstr "Sleutelringconfiguratie op Linux Mint"
@@ -124,9 +118,8 @@ msgid ""
 "you log in."
 msgstr ""
 
-#, fuzzy
 msgid "Got It"
-msgstr "Begrepen"
+msgstr ""
 
 msgid "Could not save account: {e}"
 msgstr "Kon account niet opslaan: {e}"
@@ -182,9 +175,8 @@ msgstr "Vermelde bijlagen"
 msgid "Read an attachment"
 msgstr "Lees een bijlage"
 
-#, fuzzy
 msgid "Saved an attachment"
-msgstr "Lees een bijlage"
+msgstr ""
 
 msgid "Looked up contacts"
 msgstr "Contacten opgezocht"
@@ -256,9 +248,8 @@ msgstr "Indeling"
 msgid "Open Message File…"
 msgstr "Berichtenbestand openen…"
 
-#, fuzzy
 msgid "Import Mail…"
-msgstr "Bestand importeren…"
+msgstr ""
 
 msgid "Print Preview…"
 msgstr "Afdrukvoorbeeld…"
@@ -269,16 +260,14 @@ msgstr "Bericht afdrukken…"
 msgid "Quit"
 msgstr "Afsluiten"
 
-#, fuzzy
 msgid "Classic Layout"
-msgstr "Klassiek"
+msgstr ""
 
 msgid "Show Accounts"
 msgstr "Accounts weergeven"
 
-#, fuzzy
 msgid "New Message Button"
-msgstr "Nieuw bericht"
+msgstr ""
 
 msgid "Right"
 msgstr "Rechts"
@@ -292,9 +281,8 @@ msgstr "Leesvenster"
 msgid "Day Panel"
 msgstr ""
 
-#, fuzzy
 msgid "Task Panel"
-msgstr "Takenlijst"
+msgstr ""
 
 msgid "Focus Mode"
 msgstr "Focusmodus"
@@ -341,13 +329,11 @@ msgstr "Terug naar Mijn lettertypen en kleuren"
 msgid "Show Sender’s Fonts and Colors"
 msgstr "Toon de lettertypen en kleuren van de afzender"
 
-#, fuzzy
 msgid "Show Plain Text"
-msgstr "Overstappen op platte tekst?"
+msgstr ""
 
-#, fuzzy
 msgid "Show Formatted Text"
-msgstr "Geciteerde tekst tonen"
+msgstr ""
 
 msgid "Create Event from Selection…"
 msgstr "Evenement maken op basis van selectie…"
@@ -427,13 +413,11 @@ msgstr "Afdrukken…"
 msgid "New Message"
 msgstr "Nieuw bericht"
 
-#, fuzzy
 msgid "That is not a web address."
-msgstr "Dat is geen mapnaam"
+msgstr ""
 
-#, fuzzy
 msgid "The calendar is no longer there."
-msgstr "Het bericht is te lang voor de server."
+msgstr ""
 
 #. Translators: words in a message that mean today, for Create Event
 #. from Selection; lower case, separated by spaces. English already works.
@@ -447,13 +431,11 @@ msgstr "morgen"
 msgid "Personal"
 msgstr "Persoonlijk"
 
-#, fuzzy
 msgid "There is no data folder to keep calendars in."
-msgstr "Er is geen map om in te installeren."
+msgstr ""
 
-#, fuzzy
 msgid "Subscriptions need Evolution Data Server, which is not available."
-msgstr "Evolution Data Server is niet beschikbaar"
+msgstr ""
 
 msgid "A group needs a name."
 msgstr "Een groep heeft een naam nodig."
@@ -592,9 +574,8 @@ msgstr "Voer het adres van de server in."
 msgid "“{text}” is not a server address."
 msgstr "“{text}” is geen serveradres."
 
-#, fuzzy
 msgid "The address must start with https:// or http://."
-msgstr "Het adres begint met https:// of http://."
+msgstr ""
 
 msgid "Enter the password to sign in."
 msgstr "Voer het wachtwoord in om in te loggen."
@@ -640,10 +621,8 @@ msgstr "Dit adresboek is uitgeschakeld in Evolution."
 msgid "Evolution Data Server is not available"
 msgstr "Evolution Data Server is niet beschikbaar"
 
-#, fuzzy
 msgid "The directory needs a sign-in. Add one in Settings → Contacts."
 msgstr ""
-"De map heeft een wachtwoord nodig. Voeg het toe via Instellingen → Contacten."
 
 msgid "The directory did not accept the password."
 msgstr "De map heeft het wachtwoord niet geaccepteerd."
@@ -722,9 +701,8 @@ msgid_plural "{n} people"
 msgstr[0] "{n} persoon"
 msgstr[1] "{n} personen"
 
-#, fuzzy
 msgid "Turn on Console mode in Settings → System."
-msgstr "Schakel de consolemodus in via Instellingen → Systeem en uiterlijk"
+msgstr ""
 
 msgid ""
 "No templates yet. Save one from the composer’s ⋯ menu with Save as Template."
@@ -771,13 +749,11 @@ msgstr "Bericht weggegooid"
 msgid "Undo"
 msgstr "Ongedaan maken"
 
-#, fuzzy
 msgid "This account has no Drafts folder."
-msgstr "POP3-accounts ondersteunen geen mappen"
+msgstr ""
 
-#, fuzzy
 msgid "This account has no Templates folder."
-msgstr "Dit account mag geen mappen op het hoogste niveau hebben."
+msgstr ""
 
 msgid "Empty “{name}”?"
 msgstr "Leeg “{name}”?"
@@ -823,13 +799,10 @@ msgid_plural "{count} messages"
 msgstr[0] "{count} bericht"
 msgstr[1] "{count} berichten"
 
-#, fuzzy
 msgid ""
 "The forward of filter {rule} was refused. The message stays where it is and "
 "will be tried again."
 msgstr ""
-"Het doorsturen door filter {rule} is geweigerd. Het bericht blijft staan en "
-"Hylki probeert het opnieuw."
 
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Het bericht dat filter {rule} wil doorsturen, wacht in Postvak UIT."
@@ -933,9 +906,8 @@ msgstr "Filters toegepast"
 msgid "Close"
 msgstr "Sluiten"
 
-#, fuzzy
 msgid "Disable"
-msgstr "Uitgeschakeld"
+msgstr ""
 
 msgid "Turn Focus Mode Off"
 msgstr "Schakel de scherpstelmodus uit"
@@ -1005,11 +977,10 @@ msgid "Always do this (change it in Settings → System → GNOME Files)"
 msgstr ""
 "Doe dit altijd (wijzig dit in Instellingen → Systeem → GNOME-bestanden)"
 
-#, fuzzy
 msgid "Could not read {names}, so it was not attached."
 msgid_plural "Could not read {n} files, so they were not attached: {names}"
-msgstr[0] "Kon {names} niet bijvoegen: Hylki kan het bestand niet lezen."
-msgstr[1] "Kan {n} bestanden niet bijvoegen (Hylki kan ze niet lezen): {names}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Send {n} file with Hylki"
 msgid_plural "Send {n} files with Hylki"
@@ -1067,10 +1038,8 @@ msgstr ""
 msgid "This message carries no calendar file to open."
 msgstr "Dit bericht bevat geen agendabestand om te openen."
 
-#, fuzzy
 msgid "This invitation names no organizer to answer."
 msgstr ""
-"Op deze uitnodiging wordt geen organisator genoemd die moet antwoorden."
 
 msgid "Accepted: {subject}"
 msgstr "Geaccepteerd: {subject}"
@@ -1105,9 +1074,8 @@ msgstr "Berichten zoeken (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Berichten zoeken"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "Nieuw evenement"
+msgstr ""
 
 msgid "Recently Read"
 msgstr ""
@@ -1123,13 +1091,11 @@ msgstr "Zoeken in bericht"
 msgid "Print Preview (Ctrl+Shift+P)"
 msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
 
-#, fuzzy
 msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+msgstr ""
 
-#, fuzzy
 msgid "Day Panel (Ctrl+Shift+D)"
-msgstr "Afdrukvoorbeeld (Ctrl+Shift+P)"
+msgstr ""
 
 msgid "Retry"
 msgstr "Opnieuw proberen"
@@ -1162,13 +1128,11 @@ msgstr ""
 "Ontgrendel de sleutelhanger, bijvoorbeeld de login-sleutelhanger in "
 "Wachtwoorden en sleutels, en kies vervolgens Opnieuw proberen."
 
-#, fuzzy
 msgid "Date (Newest First)"
-msgstr "Datum (nieuwste eerst)"
+msgstr ""
 
-#, fuzzy
 msgid "Date (Oldest First)"
-msgstr "Datum (oudste eerst)"
+msgstr ""
 
 msgid "Sender (A–Z)"
 msgstr "Afzender (A-Z)"
@@ -1176,13 +1140,11 @@ msgstr "Afzender (A-Z)"
 msgid "Subject (A–Z)"
 msgstr "Onderwerp (A–Z)"
 
-#, fuzzy
 msgid "Unread First"
-msgstr "Ongelezen eerst"
+msgstr ""
 
-#, fuzzy
 msgid "Starred First"
-msgstr "Met ster eerst"
+msgstr ""
 
 msgid "Clear Dates"
 msgstr "Datums wissen"
@@ -1254,11 +1216,10 @@ msgstr ""
 msgid "That mail is already there"
 msgstr ""
 
-#, fuzzy
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] "Een bericht voorbereid"
-msgstr[1] "Een bericht voorbereid"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
@@ -1268,41 +1229,33 @@ msgstr[1] ""
 msgid "Inbox"
 msgstr "Postvak IN"
 
-#, fuzzy
 msgid "Mail Is Being Imported"
-msgstr "Instellingen geïmporteerd"
+msgstr ""
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
 msgstr ""
 
-#, fuzzy
 msgid "Keep Importing"
-msgstr "Blijf bewerken"
+msgstr ""
 
-#, fuzzy
 msgid "Stop Import"
-msgstr "Importeren"
+msgstr ""
 
-#, fuzzy
 msgid "Importing {n} messages to {account}…"
-msgstr "Eén bericht verplaatsen naar {account}…"
+msgstr ""
 
 msgid "Importing {done} of {total} messages…"
 msgstr "{done} van {total} berichten importeren…"
 
-#, fuzzy
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] "Eén bericht kon niet worden verplaatst naar {account}: {error}"
-msgstr[1] "{n} berichten kunnen niet worden verplaatst naar {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "the connection to the server was restarted"
 msgstr ""
-"De verbinding met {account} stopte na een interne fout en werd opnieuw "
-"opgestart."
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1331,9 +1284,8 @@ msgstr "Toon Postvak UIT"
 msgid "it is not an Outlook message"
 msgstr "het is geen Outlook-bericht"
 
-#, fuzzy
 msgid "it holds no messages"
-msgstr "Bewerk dit bericht"
+msgstr ""
 
 msgid "Save Message"
 msgstr "Bericht opslaan"
@@ -1347,9 +1299,8 @@ msgstr "Berichtenbestand openen"
 msgid "Email messages"
 msgstr "E-mailberichten"
 
-#, fuzzy
 msgid "Opening {file}…"
-msgstr "Berichtenbestand openen…"
+msgstr ""
 
 msgid "Could not open {file}: {e}"
 msgstr "Kon {file}: {e} niet openen"
@@ -1357,9 +1308,8 @@ msgstr "Kon {file}: {e} niet openen"
 msgid "Actions"
 msgstr "Acties"
 
-#, fuzzy
 msgid "Refresh, or long-press for the status bar"
-msgstr "Vernieuwen of lang indrukken voor statusbalk"
+msgstr ""
 
 msgid "Copying one message to On This Computer…"
 msgid_plural "Copying {n} messages to On This Computer…"
@@ -1387,27 +1337,22 @@ msgstr ""
 msgid "Months"
 msgstr ""
 
-#, fuzzy
 msgid "Years"
-msgstr "Jaar"
+msgstr ""
 
-#, fuzzy
 msgid "Counting messages…"
-msgstr "Bericht versturen…"
+msgstr ""
 
-#, fuzzy
 msgid "No messages are that old yet."
-msgstr "Nog geen berichten om op te reageren."
+msgstr ""
 
-#, fuzzy
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] "{count} bericht"
-msgstr[1] "{count} berichten"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "The messages could not be counted."
-msgstr "Het bestand kon niet worden geopend"
+msgstr ""
 
 msgid "No {v1} folder available"
 msgstr "Geen {v1}-map beschikbaar"
@@ -1419,34 +1364,26 @@ msgstr ""
 msgid "On Gmail they lose their other labels too."
 msgstr ""
 
-#, fuzzy
 msgid "Delete Old Messages"
-msgstr "Verwijder {n} berichten"
+msgstr ""
 
-#, fuzzy
 msgid "Delete automatically"
-msgstr "Spam automatisch legen"
+msgstr ""
 
 msgid "Keeps checking this folder for old messages"
 msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
-msgstr "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved."
-msgstr "Het bestand kon niet worden geopend"
+msgstr ""
 
-#, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
-"Het bericht is ondertekend of gecodeerd en het verwijderen van een bestand "
-"zou het bericht kapot maken"
 
-#, fuzzy
 msgid "Could not decrypt the message: {e}"
-msgstr "Kon het bericht niet opslaan: {e}"
+msgstr ""
 
 msgid "Sending message…"
 msgstr "Bericht versturen…"
@@ -1477,9 +1414,8 @@ msgstr "Ga naar Aan, Cc of Bcc en laat de rij zien"
 msgid "Back out of a reply and return to the list"
 msgstr "Ga terug uit een antwoord en ga terug naar de lijst"
 
-#, fuzzy
 msgid "Insert an emoji at the cursor"
-msgstr "Emoji-kiezer, bij de cursor"
+msgstr ""
 
 msgid "New paragraph (Return starts a new line, unless Settings swaps them)"
 msgstr ""
@@ -1565,13 +1501,11 @@ msgstr "Markeren als gelezen of ongelezen"
 msgid "Move to Folder"
 msgstr "Verplaatsen naar map"
 
-#, fuzzy
 msgid "Go Back"
-msgstr "Back-up"
+msgstr ""
 
-#, fuzzy
 msgid "Go Forward"
-msgstr "Doorsturen"
+msgstr ""
 
 msgid "Redo"
 msgstr "Opnieuw uitvoeren"
@@ -1579,28 +1513,23 @@ msgstr "Opnieuw uitvoeren"
 msgid "Check for New Mail"
 msgstr "Controleren op nieuwe mail"
 
-#, fuzzy
 msgid "Expand or Collapse the Sidebar"
-msgstr "Zijbalk samenvouwen"
+msgstr ""
 
-#, fuzzy
 msgid "Show Reading Pane on the Right"
-msgstr "Leesvenster rechts"
+msgstr ""
 
-#, fuzzy
 msgid "Show Reading Pane Below the List"
-msgstr "Leesvenster hieronder"
+msgstr ""
 
-#, fuzzy
 msgid "Hide Reading Pane"
-msgstr "Leesvenster"
+msgstr ""
 
 msgid "Turn Conversation Grouping Off"
 msgstr ""
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "Gesprek een ster geven"
+msgstr ""
 
 msgid "Mail Accounts"
 msgstr "Mailaccounts"
@@ -1623,9 +1552,8 @@ msgstr "Alle accounts"
 msgid "Contacts"
 msgstr "Contacten"
 
-#, fuzzy
 msgid "Calendars"
-msgstr "Kalender"
+msgstr ""
 
 msgid "Outbox"
 msgstr "Postvak UIT"
@@ -1649,30 +1577,30 @@ msgstr ""
 "Sneltoetsen met één toets zijn uitgeschakeld. Schakel ze in via Instellingen "
 "→ Systeem."
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " of "
+
 msgid "Your tags"
 msgstr "Jouw tags"
 
-#, fuzzy
 msgid "Customize…"
-msgstr "Aangepast…"
+msgstr ""
 
-#, fuzzy
 msgid "Customize Shortcuts"
-msgstr "Kolommen aanpassen…"
+msgstr ""
 
 msgid "Hide Status Bar"
 msgstr "Statusbalk verbergen"
 
-#, fuzzy
 msgid "Show Status Bar"
-msgstr "Statusbalk verbergen"
+msgstr ""
 
 msgid "Console"
 msgstr "Console"
 
-#, fuzzy
 msgid "Back"
-msgstr "Back-up"
+msgstr ""
 
 msgid "New Message Instead"
 msgstr "Nieuw bericht in plaats daarvan"
@@ -1683,9 +1611,8 @@ msgstr "Zoek op afzender, onderwerp of account"
 msgid "(no subject)"
 msgstr "(geen onderwerp)"
 
-#, fuzzy
 msgid "Could not load the formatted message."
-msgstr "Kan de sjabloon niet laden."
+msgstr ""
 
 msgid "Forwarded message"
 msgstr "Doorgestuurd bericht"
@@ -1750,7 +1677,6 @@ msgstr "Instellingen importeren"
 msgid "Settings Imported"
 msgstr "Instellingen geïmporteerd"
 
-#, fuzzy
 msgid ""
 "{n} mail account, the cloud storage accounts and all preferences were "
 "imported. Restart Hylki to apply them. Passwords and sign-ins are not in a "
@@ -1760,15 +1686,7 @@ msgid_plural ""
 "imported. Restart Hylki to apply them. Passwords and sign-ins are not in a "
 "backup: enter them again on a new computer."
 msgstr[0] ""
-"{n} mailaccount(s), de cloudopslagaccounts en alle voorkeuren zijn "
-"geïmporteerd. Start Hylki opnieuw om ze toe te passen. Wachtwoorden en "
-"aanmeldingen maken geen deel uit van een back-up; voer ze bij het eerste "
-"gebruik opnieuw in als dit een nieuwe machine is."
 msgstr[1] ""
-"{n} mailaccount(s), de cloudopslagaccounts en alle voorkeuren zijn "
-"geïmporteerd. Start Hylki opnieuw om ze toe te passen. Wachtwoorden en "
-"aanmeldingen maken geen deel uit van een back-up; voer ze bij het eerste "
-"gebruik opnieuw in als dit een nieuwe machine is."
 
 msgid "Later"
 msgstr "Later"
@@ -1779,17 +1697,14 @@ msgstr "Start Hylki opnieuw"
 msgid "Import failed: {e}"
 msgstr "Importeren mislukt: {e}"
 
-#, fuzzy
 msgid "The new renderer applies after app restarts."
-msgstr "De renderer wordt toegepast de volgende keer dat Hylki start."
+msgstr ""
 
-#, fuzzy
 msgid "The new language applies after app restarts."
-msgstr "Wijzigingen zijn van toepassing na een herstart."
+msgstr ""
 
-#, fuzzy
 msgid "Quote Selection"
-msgstr "Selectie wissen"
+msgstr ""
 
 msgid "Edit this message"
 msgstr "Bewerk dit bericht"
@@ -1797,9 +1712,8 @@ msgstr "Bewerk dit bericht"
 msgid "Try to send this message now"
 msgstr "Probeer dit bericht nu te verzenden"
 
-#, fuzzy
 msgid "Send All"
-msgstr "Alles versturen"
+msgstr ""
 
 msgid "Delete {n} messages"
 msgstr "Verwijder {n} berichten"
@@ -1813,13 +1727,10 @@ msgstr "Leesbevestiging"
 msgid "Read: {subject}"
 msgstr "Lees: {subject}"
 
-#, fuzzy
 msgid ""
 "This is a read receipt for the message sent to {to} on {date} with the "
 "subject “{subject}”."
 msgstr ""
-"Dit is een leesbevestiging voor het bericht dat naar {to} is verzonden op "
-"{date} met als onderwerp \"{subject}\"."
 
 msgid ""
 "It means the message was shown on the recipient’s screen, not that it was "
@@ -1895,21 +1806,18 @@ msgstr "Er is geen map Inbox beschikbaar voor dit account"
 msgid "No {v1} folder available for some messages"
 msgstr "Voor sommige berichten is geen {v1}-map beschikbaar"
 
-#, fuzzy
 msgid "Fetching the message to save…"
-msgstr "Zoeken op de server…"
+msgstr ""
 
-#, fuzzy
 msgid "Fetching {n} message to save…"
 msgid_plural "Fetching {n} messages to save…"
-msgstr[0] "{n} bericht aan het versturen…"
-msgstr[1] "{n} berichten aan het versturen…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] "{n} van {total} bericht verstuurd"
-msgstr[1] "{n} van de {total} berichten verstuurd"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Remove Account?"
 msgstr "Account verwijderen?"
@@ -1929,13 +1837,11 @@ msgstr "Open eerst een bericht en druk het vervolgens af."
 msgid "Message Source"
 msgstr "Berichtbron"
 
-#, fuzzy
 msgid "Expand Sidebar"
-msgstr "Vouw zijbalk uit"
+msgstr ""
 
-#, fuzzy
 msgid "Collapse Sidebar"
-msgstr "Zijbalk samenvouwen"
+msgstr ""
 
 msgid "Expand sidebar"
 msgstr "Vouw zijbalk uit"
@@ -1943,81 +1849,68 @@ msgstr "Vouw zijbalk uit"
 msgid "Delete “{name}”?"
 msgstr "“{name}” verwijderen?"
 
-#, fuzzy
 msgid ""
 "The smart folder is removed from the sidebar. The mail it shows stays where "
 "it is."
 msgstr ""
-"De slimme map komt uit de zijbalk. De getoonde e-mail blijft waar hij is."
 
 msgid "Snooze until"
 msgstr "Snoozen tot"
 
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
-msgstr[0] "{n} bericht gemarkeerd als gelezen"
-msgstr[1] "{n} berichten gemarkeerd als gelezen"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Marking one message as unread…"
 msgid_plural "Marking messages as unread: {done} of {n}…"
-msgstr[0] "{n} bericht gemarkeerd als gelezen"
-msgstr[1] "{n} berichten gemarkeerd als gelezen"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Starring one message…"
 msgid_plural "Starring messages: {done} of {n}…"
-msgstr[0] "{n} bericht aan het versturen…"
-msgstr[1] "{n} berichten aan het versturen…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Removing the star from one message…"
 msgid_plural "Removing the star from messages: {done} of {n}…"
-msgstr[0] "Filter maken op basis van bericht…"
-msgstr[1] "Filter maken op basis van bericht…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Moving one message to {folder}…"
 msgid_plural "Moving messages to {folder}: {done} of {n}…"
-msgstr[0] "Eén bericht verplaatsen naar {account}…"
-msgstr[1] "{n} berichten verplaatsen naar {account}…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Erasing one message…"
 msgid_plural "Erasing messages: {done} of {n}…"
-msgstr[0] "{n} bericht aan het versturen…"
-msgstr[1] "{n} berichten aan het versturen…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Adding the tag {tag} to one message…"
 msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
-msgstr[0] "Filter maken op basis van bericht…"
-msgstr[1] "Filter maken op basis van bericht…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Removing the tag {tag} from one message…"
 msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
-msgstr[0] "Filter maken op basis van bericht…"
-msgstr[1] "Filter maken op basis van bericht…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "One message could not be changed on the server."
 msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
-msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "One message could not be moved on the server."
 msgid_plural "{n} messages could not be moved on the server."
-msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
-msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "One message could not be erased on the server."
 msgid_plural "{n} messages could not be erased on the server."
-msgstr[0] "Eén bericht kon niet worden gekopieerd naar {account}: {error}"
-msgstr[1] "{n} berichten konden niet worden gekopieerd naar {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Could not add the event: {e}"
 msgstr "Kon de gebeurtenis niet toevoegen: {e}"
@@ -2045,18 +1938,12 @@ msgid_plural "Moving {n} messages to {account}…"
 msgstr[0] "Eén bericht verplaatsen naar {account}…"
 msgstr[1] "{n} berichten verplaatsen naar {account}…"
 
-#, fuzzy
 msgid "One message was not moved: this account cannot take mail from another"
 msgstr ""
-"Eén bericht bleef staan: dit account kan geen e-mail van een ander account "
-"ontvangen"
 
-#, fuzzy
 msgid ""
 "{foreign} messages were not moved: this account cannot take mail from another"
 msgstr ""
-"{foreign}-berichten bleven staan: dit account kan geen e-mail van een ander "
-"account aannemen"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Kon het concept niet ontsleutelen: {e}"
@@ -2064,11 +1951,10 @@ msgstr "Kon het concept niet ontsleutelen: {e}"
 msgid "Open Hylki"
 msgstr "Open Hylki"
 
-#, fuzzy
 msgid "View All {n} Unread in Inboxes"
 msgid_plural "View All {n} Unread in Inboxes"
-msgstr[0] "Alle {n} ongelezen bekijken in Postvak IN…"
-msgstr[1] "Alle {n} ongelezen bekijken in Postvak IN…"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "No unread mail in Inboxes"
 msgstr "Geen ongelezen e-mail in Postvak IN"
@@ -2089,22 +1975,16 @@ msgstr ""
 msgid "Restart to Finish Switching Icons?"
 msgstr "Opnieuw opstarten om het wisselen van iconen te voltooien?"
 
-#, fuzzy
 msgid "The dock and the app’s own windows keep the old icon until it restarts."
 msgstr ""
-"Het dock en de eigen vensters van Hylki behouden het oude pictogram totdat "
-"Hylki opnieuw opstart."
 
 msgid "Restart Now"
 msgstr "Start nu opnieuw op"
 
-#, fuzzy
 msgid ""
 "Could not restart automatically. Quit and reopen Hylki to finish switching "
 "the icon."
 msgstr ""
-"Kan niet automatisch opnieuw opstarten. Sluit Hylki af en open het opnieuw "
-"om het wisselen van het pictogram te voltooien."
 
 msgid "Move to {name}"
 msgstr "Ga naar {name}"
@@ -2118,21 +1998,15 @@ msgstr "Verwijder tag {name}"
 msgid "Unsubscribe From {name}?"
 msgstr "Afmelden voor {name}?"
 
-#, fuzzy
 msgid ""
 "An unsubscribe request will be sent to the list. A list can take a few days "
 "to update."
 msgstr ""
-"Er wordt vanuit {from} een uitschrijfverzoek verzonden naar {addr}. Het kan "
-"een paar dagen duren voordat er op een lijst actie wordt ondernomen."
 
-#, fuzzy
 msgid ""
 "An unsubscribe request will be sent to {addr} from {from}. A list can take a "
 "few days to update."
 msgstr ""
-"Er wordt vanuit {from} een uitschrijfverzoek verzonden naar {addr}. Het kan "
-"een paar dagen duren voordat er op een lijst actie wordt ondernomen."
 
 msgid ""
 "This list offers no direct way to unsubscribe. Its unsubscribe page will "
@@ -2141,10 +2015,9 @@ msgstr ""
 "Deze lijst biedt geen directe manier om je af te melden. De afmeldpagina "
 "wordt geopend in je browser."
 
-#, fuzzy
 msgid ""
 "This message has no unsubscribe header, so the link in it is used instead."
-msgstr "Dit bericht bevat geen uitschrijfkop, dus Hylki gebruikt de link erin."
+msgstr ""
 
 msgid "Unsubscribe"
 msgstr "Afmelden"
@@ -2172,9 +2045,8 @@ msgstr ""
 msgid "You have {old}."
 msgstr ""
 
-#, fuzzy
 msgid "Update Available"
-msgstr "Geen voorbeeld beschikbaar"
+msgstr ""
 
 msgid "A newer version of Hylki is available."
 msgstr ""
@@ -2185,67 +2057,55 @@ msgstr ""
 msgid "Skip This Version"
 msgstr ""
 
-#, fuzzy
 msgid "Copy Command"
-msgstr "Adres kopiëren"
+msgstr ""
 
 msgid "Update"
 msgstr "Bijwerken"
 
-#, fuzzy
 msgid "Updating to {version}"
-msgstr "OpenPGP-sleutels"
+msgstr ""
 
-#, fuzzy
 msgid "Updating Hylki"
-msgstr "Hylki opnieuw opstarten"
+msgstr ""
 
 msgid "Hide"
 msgstr ""
 
-#, fuzzy
 msgid "Updated to {version}"
-msgstr "OpenPGP-sleutels"
+msgstr ""
 
-#, fuzzy
 msgid "Restart to use it."
-msgstr "Start nu opnieuw op"
+msgstr ""
 
-#, fuzzy
 msgid "Restart to Update"
-msgstr "Start nu opnieuw op"
+msgstr ""
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
 
-#, fuzzy
 msgid "Close the messages you are writing first."
-msgstr "Verzend het bericht dat je schrijft"
+msgstr ""
 
 msgid "Hylki Is Up to Date"
 msgstr ""
 
-#, fuzzy
 msgid "Version {version} is the newest."
-msgstr "Versie {version}, op deze computer."
+msgstr ""
 
 msgid "OK"
 msgstr "Oké"
 
-#, fuzzy
 msgid ""
 "Could not restart automatically. Quit and open Hylki again to use the new "
 "version."
 msgstr ""
-"Kan niet automatisch opnieuw opstarten. Sluit Hylki af en open het opnieuw "
-"om het wisselen van het pictogram te voltooien."
 
 msgid "Update Available…"
 msgstr ""
 
-#, fuzzy
 msgid "Updating…"
-msgstr "Uploaden…"
+msgstr ""
 
 msgid "Restart to Update…"
 msgstr ""
@@ -2253,16 +2113,14 @@ msgstr ""
 msgid "Check for Updates…"
 msgstr ""
 
-#, fuzzy
 msgid "Could Not Check for Updates"
-msgstr "Kan het wachtwoord niet lezen"
+msgstr ""
 
 msgid "Software, or flatpak update in a terminal, can install it instead."
 msgstr ""
 
-#, fuzzy
 msgid "Could Not Update"
-msgstr "Kan {name} niet uploaden"
+msgstr ""
 
 msgid "No message with the ID {id} was found"
 msgstr "Er is geen bericht met ID {id} gevonden"
@@ -2426,9 +2284,8 @@ msgstr "Nieuw bericht"
 msgid "Verification code: {code}"
 msgstr ""
 
-#, fuzzy
 msgid "Copy Code"
-msgstr "Adres kopiëren"
+msgstr ""
 
 msgid "Message ready to send"
 msgstr "Bericht klaar om te verzenden"
@@ -2475,9 +2332,8 @@ msgid ""
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
-#, fuzzy
 msgid "The passphrase prompt was canceled, so the message was not signed."
-msgstr "Hylki sloot af voordat het bericht werd verzonden."
+msgstr ""
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2508,16 +2364,14 @@ msgstr ""
 msgid "signs"
 msgstr ""
 
-#, fuzzy
 msgid "encrypts"
-msgstr "Versleutelen"
+msgstr ""
 
 msgid "authenticates"
 msgstr ""
 
-#, fuzzy
 msgid "No usage set"
-msgstr "Geen bericht geselecteerd"
+msgstr ""
 
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
@@ -2539,10 +2393,8 @@ msgid ""
 msgstr ""
 
 #. gpg counts it as a missing key too.
-#, fuzzy
 msgid "Wrong passphrase, so the message was not decrypted."
 msgstr ""
-"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Versleuteld met sleutel {id}, die niet in je sleutelhanger zit."
@@ -2579,9 +2431,8 @@ msgstr "Vertrouwd"
 msgid "Your own key"
 msgstr "Je eigen sleutel"
 
-#, fuzzy
 msgid "OpenPGP v{version}"
-msgstr "OpenPGP-sleutels"
+msgstr ""
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -2634,9 +2485,8 @@ msgstr "Gesigneerd met sleutel {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importeer de openbare sleutel van de afzender om deze te verifiëren."
 
-#, fuzzy
 msgid "No key of yours in Sequoia’s key store opened the message."
-msgstr "De sleutel van de afzender is uit het bericht gehaald."
+msgstr ""
 
 msgid "no OpenPGP key for {addr}"
 msgstr "geen OpenPGP-sleutel voor {addr}"
@@ -2644,9 +2494,8 @@ msgstr "geen OpenPGP-sleutel voor {addr}"
 msgid "Key {id} cannot encrypt."
 msgstr ""
 
-#, fuzzy
 msgid "There is no home directory."
-msgstr "Er is geen map om in te installeren."
+msgstr ""
 
 msgid "Sequoia’s key store has no signing key for this key."
 msgstr ""
@@ -2660,25 +2509,20 @@ msgstr ""
 msgid "Wrong password. Try again."
 msgstr ""
 
-#, fuzzy
 msgid "The key could not be unlocked: the password was wrong."
-msgstr "Het bestand kon niet worden gelezen: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "Password:"
-msgstr "Wachtwoord"
+msgstr ""
 
-#, fuzzy
 msgid "Cancelled."
-msgstr "Geannuleerd"
+msgstr ""
 
-#, fuzzy
 msgid "gpg-agent did not answer."
-msgstr "{name} antwoordde niet: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "That key is not in your keyring."
-msgstr "Die sleutel zit niet meer in je sleutelhanger."
+msgstr ""
 
 msgid "Labeled"
 msgstr "Gelabeld"
@@ -2692,85 +2536,59 @@ msgstr "Vertrouwelijk"
 msgid "The sender marked this message “{label}”."
 msgstr "De afzender heeft dit bericht gemarkeerd met “{label}”."
 
-#, fuzzy
 msgid ""
 "The sender’s organization labeled this message without naming the label. For "
 "a Microsoft 365 account, turn on “Show sensitivity label names” in its "
 "settings to see the name. The label’s rules are not applied here."
 msgstr ""
-"De organisatie van de afzender heeft dit bericht gelabeld zonder het label "
-"erin te benoemen. Als je voor een Microsoft 365-account 'Namen van "
-"gevoeligheidslabels weergeven' in de instellingen inschakelt, wordt de naam "
-"weergegeven. Hylki toont het label, maar past de regels niet toe."
 
-#, fuzzy
 msgid ""
 "The sender’s organization labeled this message “{label}”. The label’s rules "
 "are not applied here."
 msgstr ""
-"De organisatie van de afzender heeft dit bericht '{label}' genoemd. Hylki "
-"toont het label, maar past de regels niet toe."
 
-#, fuzzy
 msgid "The server did not answer."
-msgstr "Het duurde te lang voordat de server antwoordde."
+msgstr ""
 
-#, fuzzy
 msgid "The server’s answer is not LDAP."
-msgstr "Het antwoord van de server kon niet worden gelezen."
+msgstr ""
 
-#, fuzzy
 msgid "Decrypted with your certificate."
-msgstr "Gedecodeerd met je sleutel."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so this message cannot be read."
 msgstr ""
-"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
 
-#, fuzzy
 msgid "gpg-agent is not running, so the message cannot be decrypted."
 msgstr ""
-"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
 
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
-msgstr "Het certificaat van de server kan niet worden geverifieerd: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted to a certificate you do not have."
-msgstr "Gecodeerd; ondertekend met een sleutel die je niet hebt ({id})"
+msgstr ""
 
-#, fuzzy
 msgid "The encrypted message is damaged."
-msgstr "Gecodeerd bericht"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm could not check the signature."
-msgstr "gpg kon de sleutel niet verwijderen."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so the signature cannot be checked."
 msgstr ""
-"GnuPG (gpg) is niet geïnstalleerd, dus dit bericht kan niet worden gelezen."
 
-#, fuzzy
 msgid "Issued by {name}."
-msgstr "{name} opgeslagen"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "The certificate is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
 msgstr ""
-"De ondertekeningssleutel is niet voor {addr}, het adres waar dit bericht "
-"vandaan komt, dus uit de handtekening blijkt niet wie het bericht heeft "
-"verzonden."
 
 msgid ""
 "The certificate expired on {expired}. The signature gives its date as "
@@ -2787,16 +2605,14 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
-#, fuzzy
 msgid "not trusted on this computer"
-msgstr "Mappen op deze computer"
+msgstr ""
 
 msgid "its issuer’s certificate is missing"
 msgstr ""
 
-#, fuzzy
 msgid "revoked"
-msgstr "Ingetrokken"
+msgstr ""
 
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
@@ -2833,27 +2649,20 @@ msgstr ""
 msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
-#, fuzzy
 msgid "The certificate directory could not be asked: {error}"
-msgstr "Het certificaat van de server kan niet worden geverifieerd: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
-msgstr "gpg heeft het bericht niet gecodeerd."
+msgstr ""
 
-#, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
-msgstr "Het certificaat van de server kon niet worden geverifieerd."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm did not sign the message."
-msgstr "gpg heeft het bericht niet ondertekend."
+msgstr ""
 
-#, fuzzy
 msgid "Nothing here proves this came from {from}, or that it did not."
 msgstr ""
-"Niets hier bewijst dat dit afkomstig was van {from} – of dat dit niet het "
-"geval was."
 
 msgid "These checks are not known to come from your mail provider"
 msgstr ""
@@ -2920,9 +2729,8 @@ msgstr "Antwoorden gaan naar {reply}, niet naar {from}"
 msgid "Bounces would go to {rp}"
 msgstr "Bounces zouden naar {rp} gaan"
 
-#, fuzzy
 msgid "The sender’s name says “{claimed}” but the address is {from}"
-msgstr "De naam van de afzender zegt \"{claimed}\", maar het adres is {from}"
+msgstr ""
 
 msgid "{used} of {limit} used"
 msgstr "{used} of {limit} gebruikt"
@@ -2945,36 +2753,32 @@ msgstr "Vandaag {time}"
 msgid "just now"
 msgstr "zojuist"
 
-#, fuzzy
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
-msgstr[0] "{n} minuten geleden"
-msgstr[1] "{n} minuten geleden"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "an hour ago"
 msgstr "een uur geleden"
 
-#, fuzzy
 msgid "{n} hour ago"
 msgid_plural "{n} hours ago"
-msgstr[0] "{n} uur geleden"
-msgstr[1] "{n} uur geleden"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "yesterday"
 msgstr "gisteren"
 
-#, fuzzy
 msgid "{n} day ago"
 msgid_plural "{n} days ago"
-msgstr[0] "{n} dagen geleden"
-msgstr[1] "{n} dagen geleden"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Queued {ago}"
 msgstr ""
 
-#, fuzzy
 msgid "(no recipients)"
-msgstr "Ontvangers tonen"
+msgstr ""
 
 msgid "Scheduled for {when}"
 msgstr "Gepland voor {when}"
@@ -2988,79 +2792,58 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Gelezen door {count} of {total}"
 
-#, fuzzy
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
 "address {addr}"
 msgstr ""
-"Gecodeerd en ondertekend door {signer}, waarvan de sleutel niet voor het "
-"adres van de afzender {addr} is"
 
 msgid "Encrypted, and signed by {signer}"
 msgstr "Gecodeerd en ondertekend door {signer}"
 
-#, fuzzy
 msgid ""
 "Encrypted, but the signature does not match: the message may have been "
 "altered"
 msgstr ""
-"Gecodeerd; de handtekening komt niet overeen, het bericht is mogelijk "
-"gewijzigd"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr "Gecodeerd en ondertekend door {signer} met een verlopen sleutel"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr "Gecodeerd en ondertekend door {signer} met een ingetrokken sleutel"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME"
-msgstr "Versleuteld met OpenPGP"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
-"Ondertekend door {signer}, wiens sleutel niet het adres van de afzender is "
-"{addr}"
 
 msgid "Signed by {signer}"
 msgstr "Gesigneerd door {signer}"
 
-#, fuzzy
 msgid "The S/MIME signature does not match; the message may have been altered"
 msgstr ""
-"De OpenPGP-handtekening komt niet overeen; Het bericht is mogelijk gewijzigd"
 
-#, fuzzy
 msgid "Signed by {signer} with an expired certificate"
-msgstr "Gesigneerd door {signer} met een verlopen sleutel"
+msgstr ""
 
-#, fuzzy
 msgid "Signed by {signer} with a revoked certificate"
-msgstr "Gesigneerd door {signer} met een ingetrokken sleutel"
+msgstr ""
 
-#, fuzzy
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr "OpenPGP-ondertekend; de handtekening kon niet worden gecontroleerd"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate not trusted"
-msgstr "Gesigneerd, sleutel niet vertrouwd"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate expired"
-msgstr "Ondertekend, sleutel verlopen"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate revoked"
-msgstr "Ondertekend, sleutel ingetrokken"
+msgstr ""
 
 msgid "Verified sender"
 msgstr "Geverifieerde afzender"
@@ -3189,9 +2972,8 @@ msgstr "Er is niet genoeg vrije ruimte: {size} is nodig."
 msgid "The download could not start: {e}"
 msgstr "De download kon niet starten: {e}"
 
-#, fuzzy
 msgid "The download was canceled."
-msgstr "Het downloaden is geannuleerd."
+msgstr ""
 
 msgid "The download stopped: {e}"
 msgstr "Het downloaden is gestopt: {e}"
@@ -3320,16 +3102,14 @@ msgstr "Er is geen tekst om te vertalen."
 msgid "This message is too long to send for translation."
 msgstr "Dit bericht is te lang om ter vertaling te verzenden."
 
-#, fuzzy
 msgid "This text is too long to send for translation."
-msgstr "Dit is te lang om ter vertaling op te sturen."
+msgstr ""
 
 msgid "Mail"
 msgstr "E-mail"
 
-#, fuzzy
 msgid "Use this account"
-msgstr "Schakel dit account in"
+msgstr ""
 
 msgid "GOA"
 msgstr "GOA"
@@ -3384,9 +3164,8 @@ msgstr "Adressen, gescheiden door komma's"
 msgid "Folder"
 msgstr "Map"
 
-#, fuzzy
 msgid "Permanently deletes the message."
-msgstr "Verwijdert het bericht definitief"
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Breng deze map terug naar de zijbalk"
@@ -3513,13 +3292,10 @@ msgstr ""
 "POP3-accounts hebben geen servermappen waarin een kopie kan worden "
 "opgeslagen."
 
-#, fuzzy
 msgid ""
 "Only for a Microsoft 365 / Outlook account added here, not one from GNOME "
 "Online Accounts."
 msgstr ""
-"Alleen voor een account toegevoegd in Hylki met Microsoft 365/Outlook als "
-"provider, niet vanuit GNOME Online Accounts."
 
 msgid ""
 "Asks Microsoft for access. Some organizations need an administrator to "
@@ -3580,10 +3356,6 @@ msgid "ends with"
 msgstr "eindigt met"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " of "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " en "
 
@@ -3608,16 +3380,14 @@ msgstr "Filter toevoegen"
 msgid "Name (optional)"
 msgstr "Naam (optioneel)"
 
-#, fuzzy
 msgid "Searched on the server; nothing is downloaded."
-msgstr "Gezocht op de server; er wordt niets gedownload"
+msgstr ""
 
 msgid "From address when no Reply-To is set"
 msgstr "Van adres als er geen Reply-To is ingesteld"
 
-#, fuzzy
 msgid "Looks in the system address books and the Hylki Address Book."
-msgstr "Kijkt in de systeemadresboeken en het Hylki-boek"
+msgstr ""
 
 msgid "Tag with"
 msgstr "Taggen met"
@@ -3628,11 +3398,8 @@ msgstr "Geen"
 msgid "Count unread mail"
 msgstr "Tel ongelezen e-mail"
 
-#, fuzzy
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
-"Neem de ongelezen e-mail van de map op in het aantal ongelezen berichten in "
-"het systeemvakpictogram"
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -3669,9 +3436,8 @@ msgstr "Server (hostnaam of URL)"
 msgid "Port (default 443)"
 msgstr "Poort (standaard 443)"
 
-#, fuzzy
 msgid "Incoming server"
-msgstr "Inkomende server"
+msgstr ""
 
 msgid "Port (IMAP 993 / POP3 995)"
 msgstr "Poort (IMAP 993 / POP3 995)"
@@ -3685,10 +3451,8 @@ msgstr "Maildir-mappen importeren"
 msgid "Signed in as {address}, not {email}."
 msgstr "Aangemeld als {address}, niet als {email}."
 
-#, fuzzy
 msgid "Enter a client ID first, and the endpoints for a custom provider."
 msgstr ""
-"Voer eerst een client-ID (en eindpunten voor een aangepaste provider) in"
 
 msgid "Complete the sign-in in the window that opened."
 msgstr "Voltooi de aanmelding in het geopende venster."
@@ -3766,13 +3530,10 @@ msgstr ""
 msgid "Smart Folders"
 msgstr "Slimme mappen"
 
-#, fuzzy
 msgid ""
 "Each lists the messages that match its conditions, in the sidebar under the "
 "unified rows."
 msgstr ""
-"Geeft een overzicht van de berichten die aan de voorwaarden voldoen. Getoond "
-"in de zijbalk onder de uniforme rijen."
 
 msgid "Add Smart Folder…"
 msgstr "Slimme map toevoegen…"
@@ -3792,13 +3553,10 @@ msgstr "Elke tag in je mailboxen is hier al ingesteld."
 msgid "Tags Found"
 msgstr "Labels gevonden"
 
-#, fuzzy
 msgid "{n} tag is in use in your mailboxes but not set up here."
 msgid_plural "{n} tags are in use in your mailboxes but not set up here."
 msgstr[0] ""
-"{n} tags worden in je mailboxen gebruikt, maar zijn hier niet ingesteld."
 msgstr[1] ""
-"{n} tags worden in je mailboxen gebruikt, maar zijn hier niet ingesteld."
 
 msgid "Import Selected"
 msgstr "Geselecteerd importeren"
@@ -3900,17 +3658,13 @@ msgstr "IMAP/POP3-account op {host}"
 msgid "Mail account"
 msgstr "Mail-account"
 
-#, fuzzy
 msgid "Enter a client ID and sign in before saving."
-msgstr "Voer een klant-ID in en meld je aan voordat je opslaat"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Remove {name}? Its folders and the mail in them stay on this computer, in "
 "{dir}, and come back if it is added again."
 msgstr ""
-"{name} verwijderen van Hylki? De mappen en de e-mail daarin blijven op deze "
-"computer staan, in {dir}, en komen terug als deze opnieuw wordt toegevoegd."
 
 msgid ""
 "Remove {name}? It can be added again under Shared Mailboxes. Mail on the "
@@ -4061,13 +3815,10 @@ msgstr "Verwijderen van server…"
 msgid "Key imported"
 msgstr "Sleutel geïmporteerd"
 
-#, fuzzy
 msgid ""
 "The key is in your keyring now. Trust it under Settings → Encryption, once "
 "you have checked its fingerprint with its owner."
 msgstr ""
-"De sleutel zit nu in je sleutelhanger. Vertrouw het onder Instellingen, "
-"OpenPGP, nadat je de vingerafdruk bij de eigenaar hebt gecontroleerd."
 
 msgid "Already in your keyring"
 msgstr "Zit al in je sleutelhanger"
@@ -4156,11 +3907,10 @@ msgstr "Onbekend"
 
 #. Deliberately counts messages, not attachments: until a message has
 #. been described there is no telling how many files it holds.
-#, fuzzy
 msgid "Indexing {n} message…"
 msgid_plural "Indexing {n} messages…"
-msgstr[0] "{n} berichten indexeren…"
-msgstr[1] "{n} berichten indexeren…"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Loading more…"
 msgstr "Meer laden…"
@@ -4168,11 +3918,10 @@ msgstr "Meer laden…"
 msgid "{shown} of {total}"
 msgstr "{shown} van {total}"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} persoon"
-msgstr[1] "{n} personen"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Version {n}"
 msgstr ""
@@ -4195,9 +3944,8 @@ msgstr "Typ"
 msgid "Folders to pull from"
 msgstr "Mappen waaruit je kunt halen"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "Groepeer berichten op gesprek"
+msgstr ""
 
 msgid "File"
 msgstr "Bestand"
@@ -4205,9 +3953,8 @@ msgstr "Bestand"
 msgid "Search by sender, subject, type, filename…"
 msgstr "Zoek op afzender, onderwerp, type, bestandsnaam…"
 
-#, fuzzy
 msgid "Sort and filter attachments"
-msgstr "Sorteer en filter contacten"
+msgstr ""
 
 msgid "Loading attachments…"
 msgstr "Bijlagen laden…"
@@ -4294,14 +4041,10 @@ msgstr "Type (Z-A)"
 msgid "Open in the default app"
 msgstr "Openen in de standaardapp"
 
-#, fuzzy
 msgid ""
 "Mail kept on this computer is encrypted with a key stored in the keyring. "
 "Unlock the keyring if it asks."
 msgstr ""
-"E-mail die op deze computer is opgeslagen, wordt gecodeerd met een sleutel "
-"die in de sleutelhanger is opgeslagen. Ontgrendel de sleutelhanger als dit "
-"wordt gevraagd."
 
 msgid ""
 "This happens once and can take a few minutes. If you quit, your mail is left "
@@ -4430,16 +4173,14 @@ msgstr "E-mail niet-versleuteld opslaan?"
 msgid "Store Unencrypted"
 msgstr "Onversleuteld opslaan"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "Alias bewerken"
+msgstr ""
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
-#, fuzzy
 msgid "Edit Task"
-msgstr "Tag bewerken"
+msgstr ""
 
 msgid "New Event"
 msgstr "Nieuw evenement"
@@ -4510,20 +4251,17 @@ msgstr ""
 msgid "Event saved"
 msgstr ""
 
-#, fuzzy
 msgid "Moved to {calendar}"
-msgstr "Ga naar {name}"
+msgstr ""
 
 msgid "This calendar is read-only."
 msgstr ""
 
-#, fuzzy
 msgid "Untitled"
-msgstr "Titel"
+msgstr ""
 
-#, fuzzy
 msgid "Deleted “{title}”"
-msgstr "“{name}” verwijderen?"
+msgstr ""
 
 msgid "Change a Repeating Event?"
 msgstr ""
@@ -4533,18 +4271,16 @@ msgid ""
 "series."
 msgstr ""
 
-#, fuzzy
 msgid "Delete a Repeating Event?"
-msgstr "Definitief verwijderen"
+msgstr ""
 
 msgid ""
 "Delete only this event, this and the ones after it, or every event in the "
 "series."
 msgstr ""
 
-#, fuzzy
 msgid "Answer a Repeating Event?"
-msgstr "Definitief verwijderen"
+msgstr ""
 
 msgid ""
 "Answer for only this event, this and the ones after it, or every event in "
@@ -4557,17 +4293,14 @@ msgstr ""
 msgid "This and Following"
 msgstr ""
 
-#, fuzzy
 msgid "All Events"
-msgstr "Alle sleutels"
+msgstr ""
 
-#, fuzzy
 msgid "Edit…"
-msgstr "Tag bewerken…"
+msgstr ""
 
-#, fuzzy
 msgid "Details…"
-msgstr "Details"
+msgstr ""
 
 msgid "Duplicate"
 msgstr ""
@@ -4581,105 +4314,85 @@ msgstr "Misschien"
 msgid "Decline"
 msgstr "Weigeren"
 
-#, fuzzy
 msgid "Email Attendees"
-msgstr "E-mailadres"
+msgstr ""
 
-#, fuzzy
 msgid "New Event Here"
-msgstr "Nieuw evenement"
+msgstr ""
 
-#, fuzzy
 msgid "Go to Today"
-msgstr "Ga naar Contacten"
+msgstr ""
 
-#, fuzzy
 msgid "No Events Found"
-msgstr "Geen resultaten gevonden"
+msgstr ""
 
-#, fuzzy
 msgid "Try other words."
-msgstr "Voer het wachtwoord in."
+msgstr ""
 
 msgid "Today"
 msgstr "Vandaag"
 
-#, fuzzy
 msgid "Tomorrow"
-msgstr "morgen"
+msgstr ""
 
 msgid "Repeats"
 msgstr "Herhalingen"
 
-#, fuzzy
 msgid "Mark as Not Completed"
-msgstr "E-mailcache niet geconverteerd"
+msgstr ""
 
-#, fuzzy
 msgid "Mark as Completed"
-msgstr "Markeren als gelezen"
+msgstr ""
 
 msgid "Overdue"
 msgstr ""
 
-#, fuzzy
 msgid "Loading the calendar list"
-msgstr "Adresboeken zoeken…"
+msgstr ""
 
-#, fuzzy
 msgid "Could not read the calendars: {e}"
-msgstr "Kan de taak niet toevoegen: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "Loading calendar: {names}"
 msgid_plural "Loading calendars: {names}"
-msgstr[0] "{n} adresboek gevonden op {name}"
-msgstr[1] "{n} adresboeken gevonden op {name}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
-msgstr "Kon het bericht niet opslaan: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr "Kon de gebeurtenis niet toevoegen: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "{n} minutes after"
-msgstr "{n} minuten geleden"
+msgstr ""
 
-#, fuzzy
 msgid "Edit Event"
-msgstr "Contactpersoon bewerken"
+msgstr ""
 
-#, fuzzy
 msgid "Event"
-msgstr "Nieuw evenement"
+msgstr ""
 
-#, fuzzy
 msgid "Location"
-msgstr "Actie"
+msgstr ""
 
 msgid "Time zone"
 msgstr ""
 
-#, fuzzy
 msgid "Repeat"
-msgstr "Herhalingen"
+msgstr ""
 
 msgid "End repeat"
 msgstr ""
 
-#, fuzzy
 msgid "On date"
-msgstr "Sinds {date}"
+msgstr ""
 
 msgid "After a number of times"
 msgstr ""
 
-#, fuzzy
 msgid "Last day"
-msgstr "Laatste 7 dagen"
+msgstr ""
 
 msgid "Times"
 msgstr ""
@@ -4687,13 +4400,11 @@ msgstr ""
 msgid "Alert"
 msgstr ""
 
-#, fuzzy
 msgid "Second alert"
-msgstr "Tweede alarmsignaal"
+msgstr ""
 
-#, fuzzy
 msgid "Show as"
-msgstr "Toon"
+msgstr ""
 
 msgid "Busy"
 msgstr ""
@@ -4701,20 +4412,17 @@ msgstr ""
 msgid "Free"
 msgstr ""
 
-#, fuzzy
 msgid "Status"
-msgstr "Statusbalk"
+msgstr ""
 
 msgid "Confirmed"
 msgstr ""
 
-#, fuzzy
 msgid "Tentative"
-msgstr "Voorlopig: {subject}"
+msgstr ""
 
-#, fuzzy
 msgid "Cancelled"
-msgstr "Geannuleerd"
+msgstr ""
 
 msgid "Others who share the calendar see only that you are busy."
 msgstr ""
@@ -4723,13 +4431,11 @@ msgstr ""
 msgid "Invitees"
 msgstr ""
 
-#, fuzzy
 msgid "Add an address"
-msgstr "Adres toevoegen"
+msgstr ""
 
-#, fuzzy
 msgid "Organizer"
-msgstr "Organisatie"
+msgstr ""
 
 msgid "URL"
 msgstr ""
@@ -4737,13 +4443,11 @@ msgstr ""
 msgid "Notes"
 msgstr "Opmerkingen"
 
-#, fuzzy
 msgid "Delete Event"
-msgstr "Evenement maken…"
+msgstr ""
 
-#, fuzzy
 msgid "Every"
-msgstr "Overal"
+msgstr ""
 
 msgid "Unit"
 msgstr ""
@@ -4754,16 +4458,14 @@ msgstr ""
 msgid "The {nth} {day}"
 msgstr ""
 
-#, fuzzy
 msgid "The last {day}"
-msgstr "De laatste map"
+msgstr ""
 
 msgid "first"
 msgstr ""
 
-#, fuzzy
 msgid "second"
-msgstr "{n} seconde"
+msgstr ""
 
 msgid "third"
 msgstr ""
@@ -4774,9 +4476,8 @@ msgstr ""
 msgid "fifth"
 msgstr ""
 
-#, fuzzy
 msgid "Calendar color"
-msgstr "Kalender"
+msgstr ""
 
 msgid "Not supported by {provider}"
 msgstr ""
@@ -4784,33 +4485,27 @@ msgstr ""
 msgid "all-day"
 msgstr ""
 
-#, fuzzy
 msgid "{n} more"
 msgid_plural "{n} more"
-msgstr[0] "nog {n} adres"
-msgstr[1] "nog {n} adressen"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Calendar files"
-msgstr "Kalender"
+msgstr ""
 
-#, fuzzy
 msgid "Import Events"
-msgstr "Importeren in"
+msgstr ""
 
-#, fuzzy
 msgid "Could not read the file: {e}"
-msgstr "Kan map niet maken: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "The file holds no events."
-msgstr "Het bestand kon niet worden geopend"
+msgstr ""
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "Importeren in"
-msgstr[1] "Importeren in"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Import"
 msgstr "Importeren"
@@ -4823,13 +4518,11 @@ msgstr[1] ""
 msgid "Could not import: {e}"
 msgstr "Kan niet importeren: {e}"
 
-#, fuzzy
 msgid "and {n} more"
-msgstr "{n} bericht getagd"
+msgstr ""
 
-#, fuzzy
 msgid "Join Meeting"
-msgstr "Vergadering"
+msgstr ""
 
 msgid "Edit"
 msgstr "Bewerken"
@@ -4843,92 +4536,72 @@ msgstr ""
 msgid "Going"
 msgstr ""
 
-#, fuzzy
 msgid "Not going"
-msgstr "Niet gevonden"
+msgstr ""
 
-#, fuzzy
 msgid "No answer yet"
-msgstr "Nog geen accounts"
+msgstr ""
 
-#, fuzzy
 msgid "{name} (you)"
-msgstr "{name} (link)"
+msgstr ""
 
-#, fuzzy
 msgid "Name and Color"
-msgstr "Tagkleur"
+msgstr ""
 
-#, fuzzy
 msgid "New Calendar"
-msgstr "Kalender"
+msgstr ""
 
-#, fuzzy
 msgid "Kept on this computer."
-msgstr "Mappen op deze computer"
+msgstr ""
 
-#, fuzzy
 msgid "Could not add the calendar: {e}"
-msgstr "Kon de gebeurtenis niet toevoegen: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "Subscribe to a Calendar"
-msgstr "Toevoegen aan agenda"
+msgstr ""
 
 msgid ""
 "The address of a published calendar, such as a webcal:// or .ics link. It is "
 "checked for changes every hour."
 msgstr ""
 
-#, fuzzy
 msgid "Subscribe"
-msgstr "Afmelden"
+msgstr ""
 
-#, fuzzy
 msgid "Could not subscribe: {e}"
-msgstr "Kon niet vertalen: {why}"
+msgstr ""
 
-#, fuzzy
 msgid "Unsubscribe from {name}?"
-msgstr "Afmelden voor {name}?"
+msgstr ""
 
 msgid "Its events go from here. The published calendar is not changed."
 msgstr ""
 
-#, fuzzy
 msgid "Delete {name}?"
-msgstr "“{name}” verwijderen?"
+msgstr ""
 
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr ""
 
-#, fuzzy
 msgid "{name} Cannot Be Deleted"
-msgstr "E-mailcache kan niet worden ontgrendeld"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Evolution Data Server will not allow this to be deleted. You can instead "
 "switch it off in Settings."
 msgstr ""
-"Het bericht in dit gesprek wordt verwijderd. Je kunt deze waarschuwing "
-"uitschakelen in Instellingen."
 
-#, fuzzy
 msgid "Open Settings"
-msgstr "Instellingen"
+msgstr ""
 
-#, fuzzy
 msgid "Previous Day"
-msgstr "Vorige"
+msgstr ""
 
-#, fuzzy
 msgid "Next Day"
-msgstr "Volgende overeenkomst"
+msgstr ""
 
-#, fuzzy
 msgid "Coming Up"
-msgstr "Niets om te exporteren."
+msgstr ""
 
 msgid "Yesterday"
 msgstr "Gisteren"
@@ -4941,13 +4614,11 @@ msgid_plural "No events in the next {n} days."
 msgstr[0] ""
 msgstr[1] ""
 
-#, fuzzy
 msgid "Nothing Coming Up"
-msgstr "Niets om te exporteren."
+msgstr ""
 
-#, fuzzy
 msgid "More Details…"
-msgstr "Details"
+msgstr ""
 
 msgid "Lunch with Sam tomorrow at 12:30"
 msgstr ""
@@ -4955,52 +4626,42 @@ msgstr ""
 msgid "Type what and when, then press Enter."
 msgstr ""
 
-#, fuzzy
 msgid "New Event…"
-msgstr "Nieuw evenement"
+msgstr ""
 
-#, fuzzy
 msgid "In {n} hour"
 msgid_plural "In {n} hours"
-msgstr[0] "{n} uur geleden"
-msgstr[1] "{n} uur geleden"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "In {n} minute"
 msgid_plural "In {n} minutes"
-msgstr[0] "{n} minuten geleden"
-msgstr[1] "{n} minuten geleden"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "{when}, at {time}"
-msgstr "{date} om {time}"
+msgstr ""
 
-#, fuzzy
 msgid "Now, until {time}"
-msgstr "Tot {date}"
+msgstr ""
 
 msgid "Every Day"
 msgstr ""
 
-#, fuzzy
 msgid "Every Weekday"
-msgstr "Overal"
+msgstr ""
 
-#, fuzzy
 msgid "Every Week"
-msgstr "Overal"
+msgstr ""
 
-#, fuzzy
 msgid "Every 2 Weeks"
-msgstr "Elke 5 minuten"
+msgstr ""
 
-#, fuzzy
 msgid "Every Month"
-msgstr "Elke minuut"
+msgstr ""
 
-#, fuzzy
 msgid "Every Year"
-msgstr "Overal"
+msgstr ""
 
 msgid "Custom…"
 msgstr "Aangepast…"
@@ -5008,9 +4669,8 @@ msgstr "Aangepast…"
 msgid "last"
 msgstr ""
 
-#, fuzzy
 msgid "second to last"
-msgstr "Tweede alarmsignaal"
+msgstr ""
 
 msgid "{list} and {last}"
 msgstr ""
@@ -5020,45 +4680,38 @@ msgid_plural "Every {n} days"
 msgstr[0] ""
 msgstr[1] ""
 
-#, fuzzy
 msgid "Every week"
 msgid_plural "Every {n} weeks"
-msgstr[0] "Overal"
-msgstr[1] "Overal"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Every month"
 msgid_plural "Every {n} months"
-msgstr[0] "Elke minuut"
-msgstr[1] "Elke minuut"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Every year"
 msgid_plural "Every {n} years"
-msgstr[0] "Overal"
-msgstr[1] "Overal"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Every hour"
 msgid_plural "Every {n} hours"
-msgstr[0] "per uur"
-msgstr[1] "per uur"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Every minute"
 msgid_plural "Every {n} minutes"
-msgstr[0] "Elke minuut"
-msgstr[1] "Elke minuut"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Every second"
 msgid_plural "Every {n} seconds"
-msgstr[0] "{n} seconde"
-msgstr[1] "{n} seconden"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Every weekday"
-msgstr "Overal"
+msgstr ""
 
 msgid "the {nth} {day}"
 msgstr ""
@@ -5074,112 +4727,88 @@ msgid_plural "{rule}, {n} times"
 msgstr[0] ""
 msgstr[1] ""
 
-#, fuzzy
 msgid "{rule}, until {date}"
-msgstr "Tot {date}"
+msgstr ""
 
-#, fuzzy
 msgid "Show All"
-msgstr "Alleen weergeven"
+msgstr ""
 
-#, fuzzy
 msgid "Add Calendar"
-msgstr "Toevoegen aan agenda"
+msgstr ""
 
-#, fuzzy
 msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
-msgstr[0] "Kalender"
-msgstr[1] "Kalender"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Read-only"
-msgstr "Lezen"
+msgstr ""
 
-#, fuzzy
 msgid "Subscriptions"
-msgstr "Secties"
+msgstr ""
 
-#, fuzzy
 msgid "Online"
-msgstr "1 regel"
+msgstr ""
 
-#, fuzzy
 msgid "New Calendar…"
-msgstr "Nieuwe map…"
+msgstr ""
 
-#, fuzzy
 msgid "Subscribe to Calendar…"
-msgstr "Toevoegen aan agenda"
+msgstr ""
 
-#, fuzzy
 msgid "Import Events…"
-msgstr "Bestand importeren…"
+msgstr ""
 
-#, fuzzy
 msgid "Add CalDAV Account…"
-msgstr "Account toevoegen…"
+msgstr ""
 
-#, fuzzy
 msgid "Show Only This Calendar"
-msgstr "Openen in Agenda"
+msgstr ""
 
-#, fuzzy
 msgid "Name and Color…"
-msgstr "Map hernoemen…"
+msgstr ""
 
-#, fuzzy
 msgid "Color…"
-msgstr "Kleur"
+msgstr ""
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "Alias toevoegen…"
+msgstr ""
 
 msgid "Refresh"
 msgstr "Vernieuwen"
 
-#, fuzzy
 msgid "Delete Calendar…"
-msgstr "Map verwijderen…"
+msgstr ""
 
-#, fuzzy
 msgid "Overdue since {date}"
-msgstr "Sinds {date}"
+msgstr ""
 
-#, fuzzy
 msgid "Due {date}"
-msgstr "Datum: {date}"
+msgstr ""
 
-#, fuzzy
 msgid "Due Today"
-msgstr "Vandaag"
+msgstr ""
 
-#, fuzzy
 msgid "Due Tomorrow"
-msgstr "morgen"
+msgstr ""
 
 msgid "Due in a Week"
 msgstr ""
 
-#, fuzzy
 msgid "No Due Date"
-msgstr "Vervaldatum"
+msgstr ""
 
-#, fuzzy
 msgid "New Task Here"
-msgstr "Nieuwe taak"
+msgstr ""
 
 msgid "Go to today (T)"
 msgstr ""
 
-#, fuzzy
 msgid "New Event (Ctrl+N)"
-msgstr "Nieuw evenement"
+msgstr ""
 
-#, fuzzy
 msgid "Search Events (Ctrl+F)"
-msgstr "Contacten zoeken (Ctrl+F)"
+msgstr ""
 
 msgid "Day"
 msgstr ""
@@ -5196,51 +4825,42 @@ msgstr "Jaar"
 msgid "List"
 msgstr ""
 
-#, fuzzy
 msgid "Search events"
-msgstr "Zoek afzenders"
+msgstr ""
 
-#, fuzzy
 msgid "No Calendars"
-msgstr "Kalender"
+msgstr ""
 
-#, fuzzy
 msgid "Calendars set up on this computer show here."
-msgstr "Mappen op deze computer"
+msgstr ""
 
 msgid "No events in the next 60 days."
 msgstr ""
 
-#, fuzzy
 msgid "{n} hour"
 msgid_plural "{n} hours"
-msgstr[0] "{n} uur geleden"
-msgstr[1] "{n} uur geleden"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "{n} hours"
-msgstr "{n} uur geleden"
+msgstr ""
 
-#, fuzzy
 msgid "{n} minute"
 msgid_plural "{n} minutes"
-msgstr[0] "{n} minuten geleden"
-msgstr[1] "{n} minuten geleden"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Tasks"
-msgstr "Nieuwe taak"
+msgstr ""
 
-#, fuzzy
 msgid "Show tasks in the calendar"
-msgstr "Kalender"
+msgstr ""
 
 msgid "Each task with a due date, on its day beside the events."
 msgstr ""
 
-#, fuzzy
 msgid "Show completed tasks"
-msgstr "Geciteerde tekst tonen"
+msgstr ""
 
 msgid "Show overdue tasks on today"
 msgstr ""
@@ -5254,36 +4874,30 @@ msgstr ""
 msgid "Appearance"
 msgstr "Uiterlijk"
 
-#, fuzzy
 msgid "Dim past events"
-msgstr "Importeren in"
+msgstr ""
 
-#, fuzzy
 msgid "Show the day's hours"
-msgstr "Laat de bijlagen zien"
+msgstr ""
 
-#, fuzzy
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] "{n} week vooraf"
-msgstr[1] "{n} weken vooraf"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "{n} day"
 msgid_plural "{n} days"
-msgstr[0] "{n} dagen geleden"
-msgstr[1] "{n} dagen geleden"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Coming Up shows"
-msgstr "Niets om te exporteren."
+msgstr ""
 
 msgid "First day of the week"
 msgstr ""
 
-#, fuzzy
 msgid "As the system has it"
-msgstr "Aan het begin"
+msgstr ""
 
 msgid "Sunday"
 msgstr ""
@@ -5297,16 +4911,14 @@ msgstr ""
 msgid "Week view shows"
 msgstr ""
 
-#, fuzzy
 msgid "All seven days"
-msgstr "De hele dag"
+msgstr ""
 
 msgid "Monday to Friday"
 msgstr ""
 
-#, fuzzy
 msgid "Show week numbers"
-msgstr "Paginanummers"
+msgstr ""
 
 msgid "Working Hours"
 msgstr ""
@@ -5314,31 +4926,26 @@ msgstr ""
 msgid "Shaded outside them. Day and Week open scrolled to their start."
 msgstr ""
 
-#, fuzzy
 msgid "New Events"
-msgstr "Nieuw evenement"
+msgstr ""
 
 msgid "Length"
 msgstr ""
 
-#, fuzzy
 msgid "Meetings and Reminders"
-msgstr "tekent en codeert"
+msgstr ""
 
-#, fuzzy
 msgid "Show declined meetings"
-msgstr "Toon kolomkoppen"
+msgstr ""
 
-#, fuzzy
 msgid "Show reminders"
-msgstr "Toon afzenderlogo's"
+msgstr ""
 
 msgid "Always"
 msgstr "Altijd"
 
-#, fuzzy
 msgid "Automatic leaves them to the desktop where it shows them."
-msgstr "Automatisch gebruikt de sleutel waarvan het adres overeenkomt."
+msgstr ""
 
 msgid "Evolution"
 msgstr "Evolution"
@@ -5353,17 +4960,14 @@ msgid ""
 "later."
 msgstr ""
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "Kalender"
+msgstr ""
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "Tonen of verbergen"
+msgstr ""
 
-#, fuzzy
 msgid "Show Once"
-msgstr "Getoond"
+msgstr ""
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Welkom bij Hylki, voorheen {old}"
@@ -5442,9 +5046,8 @@ msgstr "Elk bestand krijgt een eigen wachtwoord, dat je moet doorgeven."
 msgid "Link defaults"
 msgstr "Standaardinstellingen voor koppelingen"
 
-#, fuzzy
 msgid "The upload dialog can change them for one message."
-msgstr "De schakelaar van de header verandert nog steeds het open bericht."
+msgstr ""
 
 msgid "Test Connection"
 msgstr "Verbinding testen"
@@ -5452,13 +5055,10 @@ msgstr "Verbinding testen"
 msgid "{email} (Files is off)"
 msgstr "{email} (Bestanden staan uit)"
 
-#, fuzzy
 msgid ""
 "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → "
 "Online Accounts."
 msgstr ""
-"Nog geen Microsoft 365-account in GNOME Online Accounts. Voeg er een toe in "
-"Instellingen, Onlineaccounts."
 
 msgid "OneDrive signs in through the online account above. No password needed."
 msgstr ""
@@ -5547,9 +5147,8 @@ msgstr "Voer eerst de app-sleutel van een Dropbox-app in."
 msgid "Waiting for the sign-in in your browser…"
 msgstr "Wachten op inloggen in je browser…"
 
-#, fuzzy
 msgid "Fill in the server URL, email and password first."
-msgstr "Vul eerst de server-URL, het e-mailadres en het wachtwoord in."
+msgstr ""
 
 msgid "Fill in the server URL, user name and app password first."
 msgstr "Vul eerst de server-URL, gebruikersnaam en app-wachtwoord in."
@@ -5626,11 +5225,10 @@ msgstr "Cloudaccount bewerken"
 msgid "Add Cloud Account"
 msgstr "Cloudaccount toevoegen"
 
-#, fuzzy
 msgid "links expire after {n} day"
 msgid_plural "links expire after {n} days"
-msgstr[0] "links verlopen na {n} dagen"
-msgstr[1] "links verlopen na {n} dagen"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "password-protected"
 msgstr "wachtwoord beveiligd"
@@ -5638,17 +5236,14 @@ msgstr "wachtwoord beveiligd"
 msgid "Offer this account in the composer"
 msgstr "Dit account aanbieden in het opstelvenster"
 
-#, fuzzy
 msgid "Verification Code"
-msgstr "Meldingen"
+msgstr ""
 
-#, fuzzy
 msgid "Code copied"
-msgstr "Gekopieerd"
+msgstr ""
 
-#, fuzzy
 msgid "The code could not be copied"
-msgstr "Het bestand kon niet worden geopend"
+msgstr ""
 
 msgid "Command Palette"
 msgstr "Commandopalet"
@@ -5768,9 +5363,8 @@ msgstr[1] "Upload {n} bestanden en plaats hun deellinks in het bericht."
 msgid "Upload"
 msgstr "Uploaden"
 
-#, fuzzy
 msgid "Download password (leave empty to generate one)"
-msgstr "Wachtwoord downloaden (leeg: gegenereerd)"
+msgstr ""
 
 msgid "link expires {date}"
 msgstr "link verloopt {date}"
@@ -5781,13 +5375,10 @@ msgstr "Kan {name} niet uploaden"
 msgid "Not Signed In"
 msgstr "Niet aangemeld"
 
-#, fuzzy
 msgid ""
 "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, "
 "and enter it again."
 msgstr ""
-"De login voor {name} staat niet in de sleutelhanger. Open Instellingen, "
-"Cloudopslag en voer het opnieuw in."
 
 msgid "Rich text"
 msgstr "Rijke tekst"
@@ -5897,9 +5488,8 @@ msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Geen OpenPGP-sleutel: e-mail naar deze ontvanger kan niet worden gecodeerd."
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "OpenPGP-sleutel verzonden met hun e-mail (Autocrypt)."
+msgstr ""
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -5927,19 +5517,15 @@ msgstr "OpenPGP-sleutel van de sleutelserver keyservers.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Kan een gecodeerd bericht niet samenvoegen"
 
-#, fuzzy
 msgid ""
 "Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
-"Voor elk bericht is de sleutel van de ontvanger nodig. Schakel Versleutelen "
-"uit om samen te voegen."
 
 msgid "Check the From Address"
 msgstr "Controleer het Van-adres"
 
-#, fuzzy
 msgid "Insert merge field"
-msgstr "Samenvoegveld invoegen"
+msgstr ""
 
 msgid "Contact Groups"
 msgstr "Contactgroepen"
@@ -5947,41 +5533,28 @@ msgstr "Contactgroepen"
 msgid "Choose a CSV File…"
 msgstr "Kies een CSV-bestand…"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
 "→ Encryption, or choose a key in the account’s settings."
 msgstr ""
-"Er is geen eigen OpenPGP-sleutel voor {addr}. Genereer er een onder "
-"Instellingen, OpenPGP, of kies een sleutel in de accountinstellingen."
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
 "it under Settings → Encryption."
 msgstr ""
-"Er is geen OpenPGP-sleutel voor {addr}. Vraag hen om hun publieke sleutel, "
-"of haal deze op onder Instellingen, OpenPGP."
 
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "Versleutelen met sleutels die je niet hebt gecontroleerd?"
 
-#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
 "Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
-"Niets bevestigt dat de sleutels voor {addresses} van hen zijn. Als het "
-"bericht van iemand anders is, kan die persoon dit bericht lezen en de "
-"ontvanger niet. Om een sleutel te controleren, vergelijk je de vingerafdruk "
-"met de eigenaar en vertrouw je deze onder Instellingen, OpenPGP. Send Anyway "
-"vraagt niet meer naar deze sleutels."
 
-#, fuzzy
 msgid "OpenPGP Key"
-msgstr "OpenPGP-sleutels"
+msgstr ""
 
 msgid "In Sequoia’s key store"
 msgstr ""
@@ -6004,13 +5577,10 @@ msgstr "Kan niet verzenden met OpenPGP"
 msgid "An Attachment Is Missing"
 msgstr "Er ontbreekt een bijlage"
 
-#, fuzzy
 msgid ""
 "{names} cannot be read. It was moved or deleted after it was attached. "
 "Remove it, or attach it again from where it is now."
 msgstr ""
-"Hylki kan {names} niet lezen. Het is verplaatst of verwijderd nadat het was "
-"bijgevoegd. Verwijder het of bevestig het opnieuw waar het nu is."
 
 msgid "Type a From address"
 msgstr "Typ een Van-adres"
@@ -6028,9 +5598,8 @@ msgstr ""
 msgid "Check the Address"
 msgstr "Controleer het adres"
 
-#, fuzzy
 msgid "Send Now"
-msgstr "Nu versturen"
+msgstr ""
 
 msgid "Tomorrow morning ({time})"
 msgstr "Morgenochtend ({time})"
@@ -6068,9 +5637,8 @@ msgstr "Toon het bericht zoals het wordt verzonden"
 msgid "Translate what you wrote"
 msgstr "Vertaal wat je hebt geschreven"
 
-#, fuzzy
 msgid "Insert signature"
-msgstr "Handtekening invoegen"
+msgstr ""
 
 msgid "No Signature"
 msgstr "Geen handtekening"
@@ -6084,17 +5652,14 @@ msgstr "Invoegen na de tekst"
 msgid "Sign with S/MIME"
 msgstr ""
 
-#, fuzzy
 msgid "Encrypt with S/MIME"
-msgstr "Versleuteld met OpenPGP"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr "Versleuteld met OpenPGP; kon niet worden gedecodeerd"
+msgstr ""
 
 msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
@@ -6102,35 +5667,28 @@ msgstr ""
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
 
-#, fuzzy
 msgid "This message is encrypted with OpenPGP."
-msgstr "Versleuteld met OpenPGP"
+msgstr ""
 
-#, fuzzy
 msgid "The subject is not encrypted."
-msgstr "Verberg het onderwerp van gecodeerde e-mail"
+msgstr ""
 
-#, fuzzy
 msgid "Cannot Encrypt With S/MIME"
-msgstr "Versleuteld met OpenPGP"
+msgstr ""
 
-#, fuzzy
 msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
-msgstr[0] "Ontvangers"
-msgstr[1] "Ontvangers"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Send Unencrypted"
-msgstr "Onversleuteld opslaan"
+msgstr ""
 
-#, fuzzy
 msgid "Send Without a Subject?"
-msgstr "Versturen zonder bijlage?"
+msgstr ""
 
-#, fuzzy
 msgid "The message has no subject."
-msgstr "Het bericht is nog niet geladen."
+msgstr ""
 
 msgid "Show Original"
 msgstr "Origineel tonen"
@@ -6248,9 +5806,8 @@ msgstr "Koppel een kolom aan een naam, een e-mailadres of een telefoonnummer."
 msgid "Import Contacts"
 msgstr "Contacten importeren"
 
-#, fuzzy
 msgid "This book has no groups. Group names stay on each contact."
-msgstr "Houdt geen groepen bij: hun namen blijven bij elk contact staan."
+msgstr ""
 
 msgid "Not imported"
 msgstr "Niet geïmporteerd"
@@ -6272,13 +5829,11 @@ msgstr ""
 msgid "Address books"
 msgstr "Adresboeken"
 
-#, fuzzy
 msgid "Rename a book here, or switch it off to leave it out."
-msgstr "Hernoem een boek voor Hylki, of schakel het uit om het weg te laten."
+msgstr ""
 
-#, fuzzy
 msgid "Use this address book"
-msgstr "{n} adresboek"
+msgstr ""
 
 msgid "Address book"
 msgstr "Adresboek"
@@ -6373,9 +5928,8 @@ msgstr ""
 "Google en Microsoft 365 loggen in via GNOME Online Accounts. Voeg daar het "
 "account toe met Contacten ingeschakeld en het wordt hier vermeld."
 
-#, fuzzy
 msgid "Kept in the app’s own data folder. Works without GNOME."
-msgstr "Bewaarde in Hylki's eigen gegevensmap. Werkt zonder GNOME."
+msgstr ""
 
 msgid "Import vCard or CSV files"
 msgstr "Importeer vCard- of CSV-bestanden"
@@ -6429,40 +5983,29 @@ msgstr[1] "{n} adresboeken gevonden op {name}"
 msgid "Connected to {name}"
 msgstr "Verbonden met {name}"
 
-#, fuzzy
 msgid "CalDAV and CardDAV Server"
-msgstr "CardDAV-server"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "The server’s address is usually enough. Two-step verification needs an app "
 "password."
 msgstr ""
-"Het adres van de server is meestal voldoende. Voor inloggen in twee stappen "
-"is een app-wachtwoord vereist."
 
-#, fuzzy
 msgid ""
 "Such as cloud.example.org. With two-step verification, make an app password "
 "in Nextcloud under Settings → Security."
 msgstr ""
-"Zoals cloud.example.org. Met inloggen met twee factoren kun je een app-"
-"wachtwoord maken in Nextcloud onder Instellingen → Beveiliging."
 
-#, fuzzy
 msgid ""
 "Use an app password with access to contacts and calendars, made in Fastmail "
 "under Settings → Privacy & Security."
 msgstr ""
-"Gebruik een app-wachtwoord met toegang tot contacten, gemaakt in Fastmail "
-"onder Instellingen → Privacy & Beveiliging."
 
 msgid "LDAP Directory"
 msgstr "LDAP-directory"
 
-#, fuzzy
 msgid "Off removes it from the sidebar."
-msgstr "Sleep om ze in de zijbalk opnieuw te ordenen."
+msgstr ""
 
 msgid "Look again for address books"
 msgstr "Zoek opnieuw naar adresboeken"
@@ -6543,12 +6086,9 @@ msgstr "Voeg contacten toe in de weergave Contacten om ze hier te zien."
 msgid "Rename Address Book"
 msgstr "Adresboek hernoemen"
 
-#, fuzzy
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
-"De naam wordt alleen in Hylki gebruikt; GNOME Contacts en Evolution blijven "
-"de eigendommen van het boek."
 
 msgid "Use Its Own Name"
 msgstr "Gebruik zijn eigen naam"
@@ -6556,20 +6096,16 @@ msgstr "Gebruik zijn eigen naam"
 msgid "Move Contact?"
 msgstr "Contactpersoon verplaatsen?"
 
-#, fuzzy
 msgid ""
 "{name} moves from {from} to {to}, locally and on the server, and leaves any "
 "group in {from}."
 msgstr ""
-"{name} verlaat {from}, lokaal en op de server, en elke groep daar die het "
-"contact bevat."
 
 msgid "Move {n} Contact?"
 msgid_plural "Move {n} Contacts?"
 msgstr[0] "{n} contactpersoon verplaatsen?"
 msgstr[1] "{n} contacten verplaatsen?"
 
-#, fuzzy
 msgid ""
 "{n} contact moves to {to}, locally and on the server, and leaves any group "
 "in its old address book."
@@ -6577,11 +6113,7 @@ msgid_plural ""
 "{n} contacts move to {to}, locally and on the server, and leave any group in "
 "their old address books."
 msgstr[0] ""
-"De {n} contactpersoon verlaat zijn adresboek, lokaal en op de server, en "
-"elke groep daar die het adresboek bevat."
 msgstr[1] ""
-"{n} contacten laten hun adresboek achter, lokaal en op de server, en elke "
-"groep daar die ze bevat."
 
 msgid "Move"
 msgstr "Verplaatsen"
@@ -6595,9 +6127,8 @@ msgstr "Toevoegen aan Contacten"
 msgid "Directory"
 msgstr "Directory"
 
-#, fuzzy
 msgid "S/MIME Certificates"
-msgstr "Meldingen"
+msgstr ""
 
 msgid "Members"
 msgstr "Leden"
@@ -6890,14 +6421,10 @@ msgstr "Nieuw contact of groep"
 msgid "Loading Contacts…"
 msgstr "Contacten laden…"
 
-#, fuzzy
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of GNOME Contacts are listed here too."
 msgstr ""
-"Voeg een contact toe met de + knop of importeer vCard- of CSV-bestanden. "
-"Contacten worden bewaard in Hylki's eigen adresboek, en de adresboeken van "
-"GNOME Contacten worden hier ook vermeld."
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "Contacten zoeken (Ctrl+F)"
@@ -6940,9 +6467,8 @@ msgid_plural "Place the pictures where the cursor is"
 msgstr[0] "Plaats de afbeelding op de plek waar de cursor staat"
 msgstr[1] "Plaats de afbeeldingen op de plek waar de cursor staat"
 
-#, fuzzy
 msgid "Place pictures where the cursor is and attach the other files"
-msgstr "Plaats de afbeelding op de plek waar de cursor staat"
+msgstr ""
 
 msgid "Share a download link from {name}"
 msgstr "Deel een downloadlink van {name}"
@@ -6976,23 +6502,19 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Start een bericht met een downloadlink"
 msgstr[1] "Start een bericht met downloadlinks"
 
-#, fuzzy
 msgid "One Color"
-msgstr "Kleur"
+msgstr ""
 
-#, fuzzy
 msgid "One message"
 msgid_plural "{n} messages"
-msgstr[0] "Een nieuw bericht"
-msgstr[1] "Een nieuw bericht"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Import All…"
-msgstr "Alles importeren"
+msgstr ""
 
-#, fuzzy
 msgid "Search senders and subjects"
-msgstr "Toon afzender en onderwerp"
+msgstr ""
 
 msgid "No Results"
 msgstr "Geen resultaten"
@@ -7012,21 +6534,17 @@ msgstr "Volgende overeenkomst"
 msgid "Close find"
 msgstr "Zoekbalk sluiten"
 
-#, fuzzy
 msgid "Icon"
-msgstr "Icoonrail"
+msgstr ""
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "Voeg andere mappen toe"
+msgstr ""
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "Emoji"
+msgstr ""
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "Symbolisch"
+msgstr ""
 
 msgid "Search folders"
 msgstr "Zoek in mappen"
@@ -7052,13 +6570,11 @@ msgstr "Volgend bericht"
 msgid "Previous message"
 msgstr "Vorig bericht"
 
-#, fuzzy
 msgid "Move down the list without opening"
-msgstr "Selecteer deze rij zonder deze te openen"
+msgstr ""
 
-#, fuzzy
 msgid "Move up the list without opening"
-msgstr "Selecteer deze rij zonder deze te openen"
+msgstr ""
 
 msgid "Open the message the cursor is on"
 msgstr "Open het bericht waar de cursor op staat"
@@ -7078,44 +6594,35 @@ msgstr "Volgende bericht in het gesprek"
 msgid "Previous message in the conversation"
 msgstr "Vorig bericht in het gesprek"
 
-#, fuzzy
 msgid "Expand every message of the conversation"
-msgstr "Vouw elk bericht van het gesprek uit of samen"
+msgstr ""
 
-#, fuzzy
 msgid "Collapse every message of the conversation"
-msgstr "Vouw elk bericht van het gesprek uit of samen"
+msgstr ""
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "Open of vouw een gesprek in de lijst"
+msgstr ""
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "Open of vouw een gesprek in de lijst"
+msgstr ""
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Weergegeven in de berichtkop en de opsteller."
+msgstr ""
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Doorsturen"
+msgstr ""
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr "Weergegeven in de berichtkop en de opsteller."
+msgstr ""
 
 msgid "Reply to all"
 msgstr "Allen beantwoorden"
 
-#, fuzzy
 msgid "Reply in a window"
-msgstr "Opstellen in een venster"
+msgstr ""
 
-#, fuzzy
 msgid "Reply to all in a window"
-msgstr "Reageer, of beantwoord iedereen, in een venster"
+msgstr ""
 
 msgid "Forward in a window"
 msgstr "Doorsturen in een venster"
@@ -7135,9 +6642,8 @@ msgstr "Verwijder permanent, zonder naar de prullenbak te gaan"
 msgid "Mark as spam"
 msgstr "Markeren als spam"
 
-#, fuzzy
 msgid "Star or remove star"
-msgstr "Ster geven of weghalen"
+msgstr ""
 
 msgid "Mark as read or unread"
 msgstr "Markeer als gelezen of ongelezen"
@@ -7151,16 +6657,14 @@ msgstr "Markeren als gelezen"
 msgid "Mark the conversation as unread and close it"
 msgstr "Markeer het gesprek als ongelezen en sluit het"
 
-#, fuzzy
 msgid "Mark as unread"
-msgstr "Markeren als ongelezen"
+msgstr ""
 
 msgid "Mark as unread from this message on and close it"
 msgstr "Markeer vanaf dit bericht als ongelezen en sluit het"
 
-#, fuzzy
 msgid "Mark as unread from this message on"
-msgstr "Markeer vanaf dit bericht als ongelezen en sluit het"
+msgstr ""
 
 msgid "Select this row without opening it"
 msgstr "Selecteer deze rij zonder deze te openen"
@@ -7177,9 +6681,8 @@ msgstr "Maak de laatste actie ongedaan"
 msgid "Show the plain text or the formatted text"
 msgstr ""
 
-#, fuzzy
 msgid "Load remote content"
-msgstr "Laad altijd externe inhoud"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Druk het bericht af dat je aan het lezen bent"
@@ -7199,9 +6702,8 @@ msgstr "Nieuw bericht vanuit een sjabloon"
 msgid "Check for new mail"
 msgstr "Controleren op nieuwe mail"
 
-#, fuzzy
 msgid "Show the keyboard shortcuts"
-msgstr "Sneltoetsen"
+msgstr ""
 
 msgid "Command palette: search actions, folders and tags"
 msgstr "Commandopalet: zoekacties, mappen en tags"
@@ -7209,68 +6711,53 @@ msgstr "Commandopalet: zoekacties, mappen en tags"
 msgid "Command palette, actions only"
 msgstr "Commandopalet, alleen acties"
 
-#, fuzzy
 msgid "Open a message or mbox file"
-msgstr "Berichtenbestand openen"
+msgstr ""
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "Focusmodus aan of uit"
+msgstr ""
 
-#, fuzzy
 msgid "Collapse or expand the sidebar"
-msgstr "Zijbalk samenvouwen"
+msgstr ""
 
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Toon of verberg de accounts in de zijbalk"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Toon bericht"
+msgstr ""
 
-#, fuzzy
 msgid "Show the console (when Console mode is on in Settings)"
-msgstr "Consolemodus (indien ingeschakeld in Instellingen)"
+msgstr ""
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Focusmodus aan of uit"
+msgstr ""
 
-#, fuzzy
 msgid "Turn Focus Mode on or off"
-msgstr "Focusmodus aan of uit"
+msgstr ""
 
-#, fuzzy
 msgid "Turn fullscreen on or off"
-msgstr "Volledig scherm aan of uit"
+msgstr ""
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Toon of verberg de zijbalk"
+msgstr ""
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Toon of verberg tags"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Bericht in- of uitzoomen"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Bericht in- of uitzoomen"
+msgstr ""
 
-#, fuzzy
 msgid "Reset the message zoom"
-msgstr "Boven de berichten"
+msgstr ""
 
-#, fuzzy
 msgid "Show the status bar (also: long-press Refresh)"
-msgstr "Geef de statusbalk weer (ook: houd Vernieuwen lang ingedrukt)"
+msgstr ""
 
-#, fuzzy
 msgid "The number keys add and remove tags."
-msgstr "Tags toevoegen en verwijderen"
+msgstr ""
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
@@ -7278,9 +6765,8 @@ msgstr ""
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr ""
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "Het bestand is geen tekstbestand"
+msgstr ""
 
 msgid "Text fields and the composer need this key."
 msgstr ""
@@ -7322,58 +6808,46 @@ msgstr ""
 " • Het updaten van \"xdg-desktop-portal\" en opnieuw inloggen kan het openen "
 "van links direct verhelpen"
 
-#, fuzzy
 msgid "Keep Folders"
-msgstr "Mappen"
+msgstr ""
 
-#, fuzzy
 msgid "Folders the account does not have are created."
-msgstr "Mappen in dit account kunnen geen andere mappen bevatten."
+msgstr ""
 
-#, fuzzy
 msgid "it could not be read"
-msgstr "Het bestand kon niet worden geopend"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Files"
-msgstr "Filter toevoegen"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Folders"
-msgstr "Map toevoegen"
+msgstr ""
 
-#, fuzzy
 msgid "No messages"
-msgstr "Geen berichten"
+msgstr ""
 
-#, fuzzy
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] "In {folder}"
-msgstr[1] "In {folder}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Import Mail"
-msgstr "Importeren uit e-mail"
+msgstr ""
 
-#, fuzzy
 msgid "Add Files…"
-msgstr "Filter toevoegen…"
+msgstr ""
 
-#, fuzzy
 msgid ".eml, .msg and mbox files"
-msgstr "Berichtenbestand openen"
+msgstr ""
 
-#, fuzzy
 msgid "Add Folders…"
-msgstr "Map toevoegen"
+msgstr ""
 
 msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
-#, fuzzy
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr "Microsoft 365-accounts controleren met het bovenstaande interval."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Hiervoor heb je het veld nodig dat het adres bevat, zoals {{Email}}."
@@ -7498,9 +6972,8 @@ msgstr "Van Contacten"
 msgid "High Importance"
 msgstr "Hoog belang"
 
-#, fuzzy
 msgid "Untagged"
-msgstr "Getagd"
+msgstr ""
 
 msgid "Customize Columns…"
 msgstr "Kolommen aanpassen…"
@@ -7565,9 +7038,8 @@ msgstr "ik"
 msgid "Show conversation"
 msgstr "Gesprek tonen"
 
-#, fuzzy
 msgid "Started by {name}"
-msgstr "{name} opgeslagen"
+msgstr ""
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr ""
@@ -7585,13 +7057,11 @@ msgstr "Doorgestuurd"
 msgid "Snoozed until {when}"
 msgstr "Uitgesteld tot {when}"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "Mappen"
+msgstr ""
 
-#, fuzzy
 msgid "Show replies"
-msgstr "Ontvangers tonen"
+msgstr ""
 
 msgid "In {folder}"
 msgstr "In {folder}"
@@ -7633,9 +7103,8 @@ msgstr "Gekopieerd"
 msgid "Puts the code on the clipboard"
 msgstr ""
 
-#, fuzzy
 msgid "Not sent:"
-msgstr "Niet getoond"
+msgstr ""
 
 msgid "The actions above the list apply to all of them."
 msgstr "De acties boven de lijst zijn op allemaal van toepassing."
@@ -7649,18 +7118,14 @@ msgstr "Kies een bericht uit de lijst om het hier te lezen."
 msgid "Show Message"
 msgstr "Toon bericht"
 
-#, fuzzy
 msgid "Remote content is blocked to protect your privacy."
 msgstr ""
-"Externe inhoud (afbeeldingen, trackers) wordt geblokkeerd om je privacy te "
-"beschermen."
 
 msgid "Load"
 msgstr "Laden"
 
-#, fuzzy
 msgid "Always Allow Sender"
-msgstr "Afzender altijd toestaan"
+msgstr ""
 
 msgid "No matches"
 msgstr "Niets gevonden"
@@ -7674,13 +7139,10 @@ msgstr ""
 "Toon dit bericht in de lichte of donkere modus. Andere berichten worden niet "
 "beïnvloed."
 
-#, fuzzy
 msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-"Alleen de tekst van een bericht, zonder de lay-out, kleuren en lettertypen "
-"van de afzender."
 
 msgid "Reader View"
 msgstr "Leesweergave"
@@ -7691,13 +7153,11 @@ msgstr "Leesweergave"
 msgid "Loading…"
 msgstr "Laden…"
 
-#, fuzzy
 msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Berichtzoom terug naar de standaardwaarde"
+msgstr ""
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr "Berichtzoom terug naar de standaardwaarde"
+msgstr ""
 
 msgid "Show quoted text"
 msgstr "Geciteerde tekst tonen"
@@ -7725,38 +7185,34 @@ msgstr "Klik om dit bericht te openen"
 msgid "Repeats daily"
 msgstr "Wordt dagelijks herhaald"
 
-#, fuzzy
 msgid "Repeats every {n} day"
 msgid_plural "Repeats every {n} days"
-msgstr[0] "Wordt elke {n} dagen herhaald"
-msgstr[1] "Wordt elke {n} dagen herhaald"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Repeats weekly"
 msgstr "Wordt wekelijks herhaald"
 
-#, fuzzy
 msgid "Repeats every {n} week"
 msgid_plural "Repeats every {n} weeks"
-msgstr[0] "Wordt elke {n} week herhaald"
-msgstr[1] "Wordt elke {n} week herhaald"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Repeats monthly"
 msgstr "Wordt maandelijks herhaald"
 
-#, fuzzy
 msgid "Repeats every {n} month"
 msgid_plural "Repeats every {n} months"
-msgstr[0] "Wordt elke {n} maanden herhaald"
-msgstr[1] "Wordt elke {n} maanden herhaald"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Repeats yearly"
 msgstr "Wordt jaarlijks herhaald"
 
-#, fuzzy
 msgid "Repeats every {n} year"
 msgid_plural "Repeats every {n} years"
-msgstr[0] "Wordt elke {n} jaren herhaald"
-msgstr[1] "Wordt elke {n} jaren herhaald"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Somebody answered this invitation."
 msgstr "Iemand heeft op deze uitnodiging gereageerd."
@@ -7773,9 +7229,8 @@ msgstr "{name} heeft deze uitnodiging afgewezen."
 msgid "Meeting"
 msgstr "Vergadering"
 
-#, fuzzy
 msgid "Canceled"
-msgstr "Geannuleerd"
+msgstr ""
 
 msgid "Updated invitation"
 msgstr "Bijgewerkte uitnodiging"
@@ -7783,9 +7238,8 @@ msgstr "Bijgewerkte uitnodiging"
 msgid "Invitation"
 msgstr "Uitnodiging"
 
-#, fuzzy
 msgid "Organized by {name}"
-msgstr "Georganiseerd door {name}"
+msgstr ""
 
 msgid "{n} guest"
 msgid_plural "{n} guests"
@@ -7813,17 +7267,14 @@ msgstr "Je hebt deze uitnodiging afgewezen."
 msgid "You declined this invitation on {date}."
 msgstr "Je hebt deze uitnodiging op {date} afgewezen."
 
-#, fuzzy
 msgid "Tells the organizer you will be there"
-msgstr "Vertelt de organisator dat je aanwezig zult zijn"
+msgstr ""
 
-#, fuzzy
 msgid "Tells the organizer you might be there"
-msgstr "Vertelt de organisator dat je er misschien bent"
+msgstr ""
 
-#, fuzzy
 msgid "Tells the organizer you will not be there"
-msgstr "Vertelt de organisator dat je er niet zult zijn"
+msgstr ""
 
 msgid "Opens the meeting in your calendar application"
 msgstr "Opent de vergadering in je agendatoepassing"
@@ -7864,13 +7315,10 @@ msgstr "Die sleutel zit niet meer in je sleutelhanger."
 msgid "Key trusted."
 msgstr "Sleutel vertrouwd."
 
-#, fuzzy
 msgid ""
 "Generate a key of your own first (Settings → Encryption): trusting a key "
 "means signing it with yours."
 msgstr ""
-"Genereer eerst een eigen sleutel (Instellingen, OpenPGP): een sleutel "
-"vertrouwen betekent dat je deze met je eigen sleutel ondertekent."
 
 msgid "From:"
 msgstr "Van:"
@@ -7934,19 +7382,14 @@ msgid ""
 "on its way."
 msgstr ""
 
-#, fuzzy
 msgid "Fetch Sender’s Key"
-msgstr "Haal de sleutel van de afzender op"
+msgstr ""
 
-#, fuzzy
 msgid "Trust This Key…"
-msgstr "Vertrouw op deze sleutel…"
+msgstr ""
 
-#, fuzzy
 msgid "A pass proves the address was not forged, not that the message is safe."
 msgstr ""
-"Een pasje bewijst dat het adres niet vervalst is – niet dat het bericht "
-"veilig is."
 
 msgid "This message is a template."
 msgstr "Dit bericht is een sjabloon."
@@ -7986,9 +7429,8 @@ msgstr "Dit bericht staat in {language}."
 msgid "Unsubscribing…"
 msgstr "Afmelden…"
 
-#, fuzzy
 msgid "Could not unsubscribe: {why}"
-msgstr "Kon niet vertalen: {why}"
+msgstr ""
 
 #. Mail sent well after the request means the list did not
 #. act on it, or that the List-Id covers more than the one
@@ -8021,16 +7463,14 @@ msgstr "Afmelden…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Opent de afmeldingspagina van de lijst in je browser"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "Berichtenbestand openen"
+msgstr ""
 
 msgid "Close Others"
 msgstr ""
 
-#, fuzzy
 msgid "Clear All"
-msgstr "Alles wissen"
+msgstr ""
 
 msgid "Export log"
 msgstr "Logboek exporteren"
@@ -8056,38 +7496,32 @@ msgstr ""
 msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
 
-#, fuzzy
 msgid "Enter the passphrase of your key to sign this message."
-msgstr "Voer het wachtwoord in om in te loggen."
+msgstr ""
 
-#, fuzzy
 msgid "Passphrase Needed"
-msgstr "Wachtwoordzin"
+msgstr ""
 
-#, fuzzy
 msgid "Unlock"
-msgstr "Klok"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Wachtwoordzin"
 
-#, fuzzy
 msgid "Remember passphrase"
-msgstr "Bevestig de wachtwoordzin"
+msgstr ""
 
 msgid "In the keyring. Whoever can unlock that can use the key."
 msgstr ""
 
-#, fuzzy
 msgid "issued by {issuer}"
-msgstr "Gesigneerd door {signer}"
+msgstr ""
 
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
-#, fuzzy
 msgid "The fingerprints match."
-msgstr "Het bestand is leeg."
+msgstr ""
 
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
@@ -8098,9 +7532,8 @@ msgstr ""
 msgid "Subkey"
 msgstr ""
 
-#, fuzzy
 msgid "created {date}"
-msgstr "Datum: {date}"
+msgstr ""
 
 msgid "expires {date}"
 msgstr "vervalt {date}"
@@ -8108,13 +7541,11 @@ msgstr "vervalt {date}"
 msgid "expired {date}"
 msgstr "verlopen {date}"
 
-#, fuzzy
 msgid "Not valid"
-msgstr "Niet geïnstalleerd"
+msgstr ""
 
-#, fuzzy
 msgid "secret key available"
-msgstr "Geen voorbeeld beschikbaar"
+msgstr ""
 
 msgid "Fingerprint"
 msgstr ""
@@ -8143,34 +7574,26 @@ msgstr ""
 msgid "Keys"
 msgstr ""
 
-#, fuzzy
 msgid "Key Details"
-msgstr "Details"
+msgstr ""
 
-#, fuzzy
 msgid "Forget Passphrase"
-msgstr "Wachtwoordzin"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm {version} found."
-msgstr "GnuPG {version} gevonden."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
-"GnuPG is niet gevonden. Installeer het gnupg-pakket om gecodeerde e-mail te "
-"lezen en handtekeningen te controleren."
 
-#, fuzzy
 msgid "No certificate of your own"
-msgstr "Meldingsknoppen"
+msgstr ""
 
 msgid "Import one with gpgsm --import."
 msgstr ""
 
-#, fuzzy
 msgid "Other People’s Certificates"
-msgstr "Sleutels van anderen"
+msgstr ""
 
 msgid "{n} certificate, from signed mail or a directory"
 msgid_plural "{n} certificates, from signed mail or a directory"
@@ -8337,15 +7760,11 @@ msgstr "Openbare sleutel exporteren"
 msgid "Delete Your Key?"
 msgstr "Je sleutel verwijderen?"
 
-#, fuzzy
 msgid ""
 "{uid} will be removed from Sequoia’s key store, secret half included, so sq "
 "loses it too. Mail encrypted to it can never be read again, unless you have "
 "a backup of the key."
 msgstr ""
-"{uid} wordt verwijderd, inclusief de geheime helft. Mail die ermee is "
-"gecodeerd, kan nooit meer worden gelezen, tenzij je een back-up van de "
-"sleutel hebt."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "
@@ -8560,10 +7979,8 @@ msgstr "LanguageTool-server"
 msgid "English only. Nothing leaves this computer."
 msgstr "Alleen Engels. Niets verlaat deze computer."
 
-#, fuzzy
 msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
 msgstr ""
-"Meertalige ondersteuning. Niets verlaat deze computer. Gebruikt 1 GB RAM"
 
 msgid "What you write is sent to the server as you type."
 msgstr "Wat je schrijft, wordt terwijl je typt naar de server verzonden."
@@ -8685,17 +8102,14 @@ msgstr ""
 "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of via "
 "het hoofdmenu."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr "Alleen het verenigde gedeelte blijft bestaan."
+msgstr ""
 
-#, fuzzy
 msgid "Top of the sidebar"
-msgstr "Zijbalk schakelen"
+msgstr ""
 
-#, fuzzy
 msgid "Bottom of the sidebar"
-msgstr "Onderkant van het venster"
+msgstr ""
 
 msgid "All Inboxes"
 msgstr "Alle postvakken IN"
@@ -8730,9 +8144,8 @@ msgstr "Bovenaan de lijst"
 msgid "Bottom of the list"
 msgstr "Onderaan de lijst"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "Geciteerde tekst verbergen"
+msgstr ""
 
 msgid "Theme"
 msgstr "Thema"
@@ -8806,33 +8219,28 @@ msgstr ""
 msgid "Press a key for “{action}”."
 msgstr ""
 
-#, fuzzy
 msgid "Set Shortcut"
-msgstr "Sneltoetsen"
+msgstr ""
 
-#, fuzzy
 msgid "Remove Key"
-msgstr "Deze sleutel verwijderen?"
+msgstr ""
 
-#, fuzzy
 msgid "Replace"
-msgstr "Beantwoord"
+msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
 "press another key."
 msgstr ""
 
-#, fuzzy
 msgid "Restore the Default Shortcuts?"
-msgstr "Standaardinstellingen herstellen"
+msgstr ""
 
 msgid "Every key changed here goes back to its default."
 msgstr ""
 
-#, fuzzy
 msgid "Restore"
-msgstr "Opnieuw opstarten"
+msgstr ""
 
 msgid "Filters"
 msgstr "Filters"
@@ -8890,9 +8298,8 @@ msgstr "De tag opslaan?"
 msgid "Save the Address Book?"
 msgstr "Het adresboek opslaan?"
 
-#, fuzzy
 msgid "Save the CalDAV Account?"
-msgstr "Het account opslaan?"
+msgstr ""
 
 msgid "Save the Account?"
 msgstr "Het account opslaan?"
@@ -8944,9 +8351,8 @@ msgstr "Degene die je leest, zoals je hem leest."
 msgid "Read and edit open drafts"
 msgstr "Open concepten lezen en bewerken"
 
-#, fuzzy
 msgid "Drafts an agent prepared. You accept each edit."
-msgstr "Die agenten hadden zich voorbereid. Je accepteert elke bewerking."
+msgstr ""
 
 msgid "Include drafts you started"
 msgstr "Voeg concepten toe waarmee je bent begonnen"
@@ -8954,29 +8360,21 @@ msgstr "Voeg concepten toe waarmee je bent begonnen"
 msgid "What you are writing, unsaved text too."
 msgstr "Wat je schrijft, ook niet-opgeslagen tekst."
 
-#, fuzzy
 msgid ""
 "No AI agent is built in. Outside agents can reach your mail through MCP "
 "(Model Context Protocol)."
 msgstr ""
-"Hylki bevat geen eigen AI-agent, maar je kunt externe agenten toegang geven "
-"tot je e-mail met behulp van MCP (Model Context Protocol)"
 
 msgid "Allow AI agent access"
 msgstr "Sta AI-agenttoegang toe"
 
-#, fuzzy
 msgid "Recent activity"
-msgstr "Recente activiteit"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Nothing is shared until you allow it. Agents cannot send mail, delete it for "
 "good or read encrypted mail. They can move it to Trash."
 msgstr ""
-"Er wordt niets gedeeld totdat je het toestaat. Agenten kunnen geen e-mail "
-"verzenden, deze permanent verwijderen (verplaatsen naar de prullenbak is "
-"prima) of gecodeerde e-mail lezen."
 
 msgid "Command for the agent"
 msgstr "Commando voor de agent"
@@ -8993,25 +8391,19 @@ msgstr "Van elk account, gedeeld of niet."
 msgid "Full access"
 msgstr "Volledige toegang"
 
-#, fuzzy
 msgid "Every folder but Trash and Junk."
-msgstr "Alles behalve Prullenbak en Spam"
+msgstr ""
 
-#, fuzzy
 msgid "Trash and Junk are hidden until you allow them."
 msgstr ""
-"Ongewenste berichten en prullenbak zijn verborgen totdat je ze toestaat."
 
 msgid "Reset Permissions?"
 msgstr "Machtigingen opnieuw instellen?"
 
-#, fuzzy
 msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
 "and Junk are hidden again."
 msgstr ""
-"Het account blijft gedeeld, maar alleen voor het lezen en voorbereiden van "
-"berichten. Junk en Trash zijn weer verborgen."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9047,9 +8439,8 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Vouw gesprekken standaard uit"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "Toon als een lijst"
+msgstr ""
 
 msgid "In the one-line list, under the message each one answers."
 msgstr ""
@@ -9066,9 +8457,8 @@ msgstr ""
 msgid "Only when sorted newest first."
 msgstr ""
 
-#, fuzzy
 msgid "Show all senders"
-msgstr "Toon afzenderlogo's"
+msgstr ""
 
 msgid "Off shows only who wrote last."
 msgstr ""
@@ -9098,13 +8488,11 @@ msgstr ""
 msgid "Attachments on each message"
 msgstr "Bijlagen bij elk bericht"
 
-#, fuzzy
 msgid "Show attached messages in full"
-msgstr "Toon het bericht zoals het wordt verzonden"
+msgstr ""
 
-#, fuzzy
 msgid "Below the message they came with."
-msgstr "Verzend het bericht dat je schrijft"
+msgstr ""
 
 msgid "Attachment drawer"
 msgstr "Bijlagelade"
@@ -9118,28 +8506,21 @@ msgstr "Datumformaat"
 msgid "Clock"
 msgstr "Klok"
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
-"Als deze ingeschakeld is, bepaalt deze pagina de lay-out in plaats van de "
-"andere instellingen. Ctrl+Shift+F of het hoofdmenu schakelt het in."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
-"Als deze ingeschakeld is, bepaalt deze pagina de lay-out in plaats van de "
-"andere instellingen. Ctrl+Shift+F of het hoofdmenu schakelt het in."
 
 msgid "Start in Focus Mode"
 msgstr "Opstarten in focusmodus"
 
-#, fuzzy
 msgid "Fold the sidebar"
-msgstr "Zijbalk schakelen"
+msgstr ""
 
 msgid "Everything else follows Settings → Sidebar."
 msgstr ""
@@ -9230,9 +8611,8 @@ msgstr "Spelen"
 msgid "Sound file"
 msgstr "Geluidsbestand"
 
-#, fuzzy
 msgid "Also play while the window is in front"
-msgstr "Speel ook terwijl Hylki voorop staat"
+msgstr ""
 
 msgid "Notification Buttons"
 msgstr "Meldingsknoppen"
@@ -9240,31 +8620,26 @@ msgstr "Meldingsknoppen"
 msgid "Up to three buttons on a notification about one message."
 msgstr "Maximaal drie knoppen op een melding over één bericht."
 
-#, fuzzy
 msgid "Verification Codes"
-msgstr "Meldingen"
+msgstr ""
 
-#, fuzzy
 msgid "Recognize verification codes"
-msgstr "Tweestapsverificatiecode (indien gebruikt)"
+msgstr ""
 
-#, fuzzy
 msgid "Mail is read on this computer. Nothing is sent anywhere."
-msgstr "E-mail op deze computer wordt niet verzonden en bevat geen concepten"
+msgstr ""
 
 msgid "Always notify about codes"
 msgstr ""
 
-#, fuzzy
 msgid "Even with desktop notifications off."
-msgstr "Bureaubladmeldingen"
+msgstr ""
 
 msgid "After copying from a notification"
 msgstr ""
 
-#, fuzzy
 msgid "Leave as is"
-msgstr "Opslaan als PDF"
+msgstr ""
 
 msgid "Ignore senders (addresses or domains)"
 msgstr ""
@@ -9284,9 +8659,8 @@ msgstr "Uit stopt ook met het downloaden van voorbeelden."
 msgid "Group by date"
 msgstr "Groepeer op datum"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "Toon bericht"
+msgstr ""
 
 msgid "Avatars and Tags"
 msgstr ""
@@ -9309,9 +8683,8 @@ msgstr "Tint getagde berichten"
 msgid "In the color of its first tag."
 msgstr "In de kleur van het eerste label."
 
-#, fuzzy
 msgid "Search and Selection"
-msgstr "Selectie wissen"
+msgstr ""
 
 msgid "Search field position"
 msgstr "Zoekveldpositie"
@@ -9322,9 +8695,8 @@ msgstr "Zoeken begint over"
 msgid "Selection bar position"
 msgstr "Positie van de selectiebalk"
 
-#, fuzzy
 msgid "Swipe Actions"
-msgstr "Veeg acties"
+msgstr ""
 
 msgid "Swipe actions"
 msgstr "Veeg acties"
@@ -9346,16 +8718,14 @@ msgstr ""
 "Verhoog het als de veegbewegingen kort blijven. Muisbewegingen worden niet "
 "beïnvloed."
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "Toon je eigen antwoorden in de berichtenlijst"
+msgstr ""
 
 msgid "Only on hover"
 msgstr ""
 
-#, fuzzy
 msgid "Position"
-msgstr "bestemming"
+msgstr ""
 
 msgid "Columns"
 msgstr "Kolommen"
@@ -9417,39 +8787,29 @@ msgstr "Versleutel opgeslagen e-mail"
 msgid "Encrypt Stored Mail?"
 msgstr "Opgeslagen e-mail versleutelen?"
 
-#, fuzzy
 msgid ""
 "Mail on this computer is encrypted at the next start, which can take a few "
 "minutes. Earlier versions cannot open it: turn this off and restart before "
 "going back to one."
 msgstr ""
-"E-mail die op deze computer is opgeslagen, wordt bij de volgende start "
-"gecodeerd, wat enkele minuten kan duren. Eerdere versies van de app kunnen "
-"deze niet openen. Schakel deze instelling uit en start opnieuw op voordat je "
-"terugkeert naar een oudere versie."
 
 msgid "Encrypt"
 msgstr "Versleutelen"
 
-#, fuzzy
 msgid "Classic layout"
-msgstr "Klassiek"
+msgstr ""
 
-#, fuzzy
 msgid "Show accounts"
-msgstr "Accounts weergeven"
+msgstr ""
 
-#, fuzzy
 msgid "Show New Message button"
-msgstr "Toon bericht"
+msgstr ""
 
-#, fuzzy
 msgid "Refresh button position"
-msgstr "Positie van antwoordredacteur"
+msgstr ""
 
-#, fuzzy
 msgid "Show folders on long press in rail"
-msgstr "Toon afzenderlogo's"
+msgstr ""
 
 msgid "Disabled when sidebar is expanded"
 msgstr ""
@@ -9466,9 +8826,8 @@ msgstr "Off begint elke lancering opgevouwen."
 msgid "Show the sidebar when hovering its button"
 msgstr ""
 
-#, fuzzy
 msgid "Unread dots instead of counts on rail"
-msgstr "Ongelezen punten in plaats van tellingen"
+msgstr ""
 
 msgid "Folder order"
 msgstr "Mapvolgorde"
@@ -9482,29 +8841,23 @@ msgstr "Chevron-plaatsing"
 msgid "Fold accounts with one click"
 msgstr "Vouw accounts met één klik"
 
-#, fuzzy
 msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
-"Wanneer uitgeschakeld, activeert alleen de chevron of een dubbele klik de "
-"vouw."
 
-#, fuzzy
 msgid "Show message totals"
-msgstr "Toon bericht"
+msgstr ""
 
 msgid "Beside each folder's unread count."
 msgstr ""
 
-#, fuzzy
 msgid "Show unread counts on Trash and Junk"
-msgstr "Dit account (behalve Prullenbak en Junk)"
+msgstr ""
 
 msgid "Highlight only new unread mail"
 msgstr "Markeer alleen nieuwe, ongelezen e-mail"
 
-#, fuzzy
 msgid "A count turns gray once you have looked at the folder."
-msgstr "Een telling wordt grijs zodra je de map hebt bekeken."
+msgstr ""
 
 msgid "Unified"
 msgstr "Verenigd"
@@ -9512,9 +8865,8 @@ msgstr "Verenigd"
 msgid "Shown only with more than one account."
 msgstr "Alleen weergegeven met meer dan één account."
 
-#, fuzzy
 msgid "Show unified section"
-msgstr "Degenen in de verenigde sectie."
+msgstr ""
 
 msgid "Inboxes"
 msgstr "Postvakken IN"
@@ -9537,9 +8889,8 @@ msgstr "Getoond op de verenigde rijen terwijl ze zijn opgevouwen."
 msgid "Footer"
 msgstr ""
 
-#, fuzzy
 msgid "Every account’s attachments in one place."
-msgstr "Blader door de bijlagen van elk account op één plek."
+msgstr ""
 
 msgid "Icon rail"
 msgstr "Icoonrail"
@@ -9564,17 +8915,13 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
-#, fuzzy
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
 msgstr ""
-"In de Flatpak-sandbox worden links geopend via de desktopkiezer. \"Elke keer "
-"vragen\" kiest de browser per link met de optie om deze te onthouden."
 
-#, fuzzy
 msgid "With “Ask each time”, the desktop asks before each link."
-msgstr "Met 'Elke keer vragen' laat het bureaublad vóór elke link vragen."
+msgstr ""
 
 msgid "Not installed"
 msgstr "Niet geïnstalleerd"
@@ -9585,9 +8932,8 @@ msgstr "Geïnstalleerd en geladen door Bestanden"
 msgid "Installed, but nautilus-python is missing"
 msgstr "Geïnstalleerd, maar nautilus-python ontbreekt"
 
-#, fuzzy
 msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr "Geïnstalleerd, maar nautilus-python ontbreekt"
+msgstr ""
 
 msgid "Installed, but from another version"
 msgstr "Geïnstalleerd, maar vanuit een andere versie"
@@ -9637,35 +8983,28 @@ msgstr "Instellingen zoeken"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-#, fuzzy
 msgid ""
 "mail contacts calendars address books CardDAV CalDAV LDAP directory "
 "directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
-"adresboeken CardDAV LDAP directory directories Online Accounts Nextcloud "
-"iCloud Google Microsoft vCard"
 
 msgid "calendar calendars week working hours events alert reminders declined"
 msgstr ""
 
-#, fuzzy
 msgid "address book vCard"
-msgstr "Adresboek"
+msgstr ""
 
-#, fuzzy
 msgid "System language ({language})"
-msgstr "Systeemtaal — {language}"
+msgstr ""
 
 msgid "Forget this word"
 msgstr "Vergeet dit woord"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "Het bestand kon niet worden geopend"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "Kon niet vertalen"
+msgstr ""
 
 msgid "Print Message"
 msgstr "Bericht afdrukken"
@@ -9709,9 +9048,8 @@ msgstr "Grammaticacontrole mislukt: {error}"
 msgid "No suggestions"
 msgstr "Geen suggesties"
 
-#, fuzzy
 msgid "Remove Link"
-msgstr "Actie verwijderen"
+msgstr ""
 
 msgid "Spelling Language"
 msgstr "Spellingstaal"
@@ -9803,91 +9141,73 @@ msgstr "Link invoegen"
 msgid "Insert"
 msgstr "Invoegen"
 
-#, fuzzy
 msgid "Could not read the task lists: {e}"
-msgstr "Kan de taak niet toevoegen: {e}"
+msgstr ""
 
 #. Never narrower than All Tasks: the panel is held wide enough for it
 #. and every button beside it, and a longer name shortens instead.
-#, fuzzy
 msgid "All Tasks"
-msgstr "Alle sleutels"
+msgstr ""
 
-#, fuzzy
 msgid "Next due {date}"
-msgstr "vervalt {date}"
+msgstr ""
 
-#, fuzzy
 msgid "Task completed"
-msgstr "Takenlijst"
+msgstr ""
 
-#, fuzzy
 msgid "Task moved"
-msgstr "Takenlijst"
+msgstr ""
 
-#, fuzzy
 msgid "Task deleted"
-msgstr "Takenlijst"
+msgstr ""
 
-#, fuzzy
 msgid "Task Lists"
-msgstr "Takenlijst"
+msgstr ""
 
-#, fuzzy
 msgid "Show Only This List"
-msgstr "Toon alleen dit type"
+msgstr ""
 
-#, fuzzy
 msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
-msgstr[0] "Kalender"
-msgstr[1] "Kalender"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "This Week"
-msgstr "Deze map"
+msgstr ""
 
 msgid "Completed ({n})"
 msgstr ""
 
-#, fuzzy
 msgid "Add to {list}"
-msgstr "Alias toevoegen"
+msgstr ""
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
 msgstr ""
 
-#, fuzzy
 msgid "No Task Lists"
-msgstr "Takenlijst"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
 msgstr ""
-"Google en Microsoft 365 loggen in via GNOME Online Accounts. Voeg daar het "
-"account toe met Contacten ingeschakeld en het wordt hier vermeld."
 
 msgid "Every Task List Hidden"
 msgstr ""
 
-#, fuzzy
 msgid "No Tasks"
-msgstr "Nieuwe taak"
+msgstr ""
 
-#, fuzzy
 msgid "Delete “{task}”?"
-msgstr "“{name}” verwijderen?"
+msgstr ""
 
 msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
 msgstr[0] ""
 msgstr[1] ""
 
-#, fuzzy
 msgid "Show or hide favorites"
-msgstr "Mappen tonen of verbergen"
+msgstr ""
 
 msgid "Show or hide folders"
 msgstr "Mappen tonen of verbergen"
@@ -9946,9 +9266,8 @@ msgstr "Filters toepassen"
 msgid "Edit Filter…"
 msgstr "Filter bewerken…"
 
-#, fuzzy
 msgid "Delete Old Messages…"
-msgstr "Verwijder {n} berichten"
+msgstr ""
 
 msgid "Rename Folder…"
 msgstr "Map hernoemen…"
@@ -10004,9 +9323,8 @@ msgstr "Slimme map bewerken…"
 msgid "Delete Smart Folder…"
 msgstr "Slimme map verwijderen…"
 
-#, fuzzy
 msgid "Downloads"
-msgstr "Downloaden"
+msgstr ""
 
 msgid "Music"
 msgstr ""
@@ -10014,35 +9332,30 @@ msgstr ""
 msgid "Videos"
 msgstr ""
 
-#, fuzzy
 msgid "Projects"
-msgstr "Project"
+msgstr ""
 
 msgid "Envelope"
 msgstr ""
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "Platte tekst"
+msgstr ""
 
 msgid "Paperclip"
 msgstr ""
 
-#, fuzzy
 msgid "Important"
-msgstr "Belang"
+msgstr ""
 
 msgid "Bookmark"
 msgstr ""
 
-#, fuzzy
 msgid "Conversation"
-msgstr "Gesprekken"
+msgstr ""
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "Persoonlijk"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -10068,9 +9381,8 @@ msgstr ""
 msgid "Food"
 msgstr ""
 
-#, fuzzy
 msgid "Nature"
-msgstr "Handtekening"
+msgstr ""
 
 msgid "Activities"
 msgstr ""
@@ -10082,16 +9394,14 @@ msgid "Bell"
 msgstr ""
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
-msgstr "Documenten"
+msgstr ""
 
 msgid "Spreadsheet"
 msgstr ""
 
-#, fuzzy
 msgid "Presentation"
-msgstr "bestemming"
+msgstr ""
 
 msgid "Pencil"
 msgstr ""
@@ -10099,20 +9409,17 @@ msgstr ""
 msgid "Book"
 msgstr ""
 
-#, fuzzy
 msgid "Certificate"
-msgstr "Meldingen"
+msgstr ""
 
 msgid "Package"
 msgstr ""
 
-#, fuzzy
 msgid "Printer"
-msgstr "Afdrukken"
+msgstr ""
 
-#, fuzzy
 msgid "Code"
-msgstr "Adres kopiëren"
+msgstr ""
 
 msgid "Terminal"
 msgstr ""
@@ -10126,13 +9433,11 @@ msgstr ""
 msgid "Puzzle"
 msgstr ""
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "Licht"
+msgstr ""
 
-#, fuzzy
 msgid "Computer"
-msgstr "Opstellen"
+msgstr ""
 
 msgid "Camera"
 msgstr ""
@@ -10140,24 +9445,21 @@ msgstr ""
 msgid "Picture"
 msgstr "Beeld"
 
-#, fuzzy
 msgid "Music note"
-msgstr "niet"
+msgstr ""
 
 msgid "Cloud"
 msgstr ""
 
-#, fuzzy
 msgid "Sun"
-msgstr "Geluid"
+msgstr ""
 
 msgid "Moon"
 msgstr ""
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "Velden"
+msgstr ""
 
 msgid "Lock"
 msgstr ""
@@ -10165,28 +9467,23 @@ msgstr ""
 msgid "Key"
 msgstr "Sleutel"
 
-#, fuzzy
 msgid "Verified"
-msgstr "Geverifieerde afzender"
+msgstr ""
 
-#, fuzzy
 msgid "Check mark"
-msgstr "Controleur"
+msgstr ""
 
-#, fuzzy
 msgid "Information"
-msgstr "Uitnodiging"
+msgstr ""
 
 msgid "Warning"
 msgstr ""
 
-#, fuzzy
 msgid "Question"
-msgstr "Geen suggesties"
+msgstr ""
 
-#, fuzzy
 msgid "Symbols"
-msgstr "Symbolisch"
+msgstr ""
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
@@ -10201,9 +9498,8 @@ msgstr "Regio (leeg voor een mondiale hulpbron)"
 msgid "Translates a greeting to test the service."
 msgstr "Vertaalt een begroeting om de service te testen."
 
-#, fuzzy
 msgid "App language ({language})"
-msgstr "Hylki's taal ({language})"
+msgstr ""
 
 msgid "Offer to translate"
 msgstr "Bied aan om te vertalen"
@@ -10227,9 +9523,8 @@ msgstr "Aanmelden"
 msgid "The sign-in window was closed."
 msgstr "Het inlogvenster is gesloten."
 
-#, fuzzy
 msgid "✓ {email} added"
-msgstr "✓ {email} — toegevoegd"
+msgstr ""
 
 msgid "Add another email account"
 msgstr "Voeg nog een e-mailaccount toe"
@@ -10255,29 +9550,22 @@ msgstr "Voer eerst je e-mailadres en wachtwoord in."
 msgid "Checking the connection…"
 msgstr "De verbinding controleren…"
 
-#, fuzzy
 msgid "✓ {email} connected and added"
-msgstr "✓ {email} — aangesloten en toegevoegd"
+msgstr ""
 
-#, fuzzy
 msgid "{email} (incoming server): {e}"
-msgstr "{email} — mailserver: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "{email} (outgoing server): {e}"
-msgstr "{email} — mailserver: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "✓ {email} signed in and added"
-msgstr "✓ {email} — aangemeld en toegevoegd"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "A clean, fast home for your mail.\n"
 "Setting up takes about a minute."
 msgstr ""
-"Een schoon, snel thuis voor je e-mail.\n"
-"Laten we alles instellen: het duurt ongeveer een minuut."
 
 msgid "Language"
 msgstr "Taal"
@@ -10316,13 +9604,10 @@ msgstr "Opnieuw scannen"
 msgid "Privacy, your way"
 msgstr "Privacy, op jouw manier"
 
-#, fuzzy
 msgid ""
 "Hylki sends no telemetry. These control what leaves your computer while you "
 "read."
 msgstr ""
-"Hylki verzendt nooit telemetrie. Deze bepalen wat je machine verlaat terwijl "
-"je leest."
 
 msgid "Block remote images"
 msgstr "Blokkeer afbeeldingen op afstand"
@@ -10344,10 +9629,8 @@ msgstr "Uit houdt afzenders en onderwerpen buiten het vergrendelscherm"
 msgid "Make it yours"
 msgstr "Maak het de jouwe"
 
-#, fuzzy
 msgid "A few popular choices. Everything can be changed later in Settings."
 msgstr ""
-"Een paar populaire keuzes: alles kan later worden gewijzigd in Instellingen."
 
 msgid "Message text shown under each subject"
 msgstr "Berichttekst weergegeven onder elk onderwerp"
@@ -10363,13 +9646,10 @@ msgstr "Kies je app-pictogram"
 msgid "You are all set"
 msgstr "Je bent klaar om te beginnen"
 
-#, fuzzy
 msgid ""
 "To report a problem or ask for a feature,\n"
 "open an issue on <a href=\"{url}\">GitHub</a>."
 msgstr ""
-"Genieten! Als je een probleem tegenkomt of een functieverzoek hebt,\n"
-", open dan een probleem op onze <a href=\"{url}\">Github</a>."
 
 msgid "Welcome to Hylki"
 msgstr "Welkom bij Hylki"
@@ -10413,26 +9693,18 @@ msgstr "Afronden"
 msgid "Skip"
 msgstr "Overslaan"
 
-#, fuzzy
 msgid ""
 "Offline: there is no network connection. Mail syncs again once the network "
 "is back. Click to try now, or long-press for the status bar."
 msgstr ""
-"Offline: er is geen netwerkverbinding. Mail wordt opnieuw gesynchroniseerd "
-"zodra het netwerk terug is. Klik om het nu te proberen, of druk lang op voor "
-"de statusbalk"
 
-#, fuzzy
 msgid ""
 "Could not read the password for {email} from the keyring ({e}). It is tried "
 "again at the next connection."
 msgstr ""
-"Kan het wachtwoord voor {email} niet lezen van de sleutelhanger ({e}). Hylki "
-"probeert het bij de volgende verbinding opnieuw."
 
-#, fuzzy
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr "Kan “{subject}” nog steeds niet verzenden: {e}"
+msgstr ""
 
 msgid "Still could not send “{subject}”: {e}"
 msgstr "Kan “{subject}” nog steeds niet verzenden: {e}"
@@ -10442,19 +9714,15 @@ msgid ""
 "could not be opened."
 msgstr ""
 
-#, fuzzy
 msgid "The draft is not an encrypted message."
-msgstr "Het concept is geen OpenPGP-bericht."
+msgstr ""
 
 msgid "The draft could not be decrypted."
 msgstr "Het concept kon niet worden gedecodeerd."
 
-#, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
-"geen eigen OpenPGP-sleutel voor {addr}; genereer er een onder Instellingen, "
-"OpenPGP"
 
 msgid ""
 "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign "
@@ -10514,11 +9782,10 @@ msgstr "Kon niet markeren als spam: {e}"
 msgid "Could not mark as not spam: {e}"
 msgstr "Kon niet markeren als geen spam: {e}"
 
-#, fuzzy
 msgid "Could not mark {len} message as not spam: {e}"
 msgid_plural "Could not mark {len} messages as not spam: {e}"
-msgstr[0] "Kan {len}-berichten niet als spam markeren: {e}"
-msgstr[1] "Kan {len}-berichten niet als spam markeren: {e}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Could not move messages: {e}"
 msgstr "Kan berichten niet verplaatsen: {e}"
@@ -10552,24 +9819,18 @@ msgstr "Kon de bijlage niet verwijderen: {e}"
 
 #. Signed in through Hylki's own Microsoft app (#329) rather
 #. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-#, fuzzy
 msgid ""
 "Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
 "Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
-"Microsoft heeft de opgeslagen aanmelding voor {email} niet geaccepteerd. "
-"Open Hylki's Instellingen → E-mailaccounts en meld je opnieuw aan."
 
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
-#, fuzzy
 msgid ""
 "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
 "next sync."
 msgstr ""
-"Kan het wachtwoord voor {email} niet lezen van de sleutelhanger ({e}). Hylki "
-"probeert het bij de volgende verbinding opnieuw."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "De bijlage staat niet meer in het bericht op de server"
@@ -10597,15 +9858,11 @@ msgstr "Kan mappen niet weergeven: {e}"
 msgid "Connection failed: {e}"
 msgstr "Verbinding mislukt: {e}"
 
-#, fuzzy
 msgid ""
 "This account has no IMAP server. Exchange accounts from Online Accounts "
 "cannot be used here: remove it and add it as an IMAP or Microsoft 365 "
 "account."
 msgstr ""
-"Dit account heeft geen IMAP-server. Hylki kan geen Exchange-accounts "
-"gebruiken vanuit Online Accounts: verwijder het en voeg het toe als een "
-"IMAP- of Microsoft 365-account."
 
 msgid "could not reach the server"
 msgstr "kon de server niet bereiken"
@@ -10623,34 +9880,26 @@ msgstr "Dit bericht is verplaatst of verwijderd op de server."
 msgid "Could not load conversation: {e}"
 msgstr "Kan gesprek niet laden: {e}"
 
-#, fuzzy
 msgid ""
 "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved "
 "there at the next connection."
 msgstr ""
-"Bericht verzonden, maar opslaan in Verzonden mislukt: {e}. Er wordt een "
-"kopie bewaard en daar opgeslagen wanneer Hylki de volgende keer verbinding "
-"maakt."
 
 msgid "Message sent, but saving to Sent failed: {e}"
 msgstr "Bericht verzonden, maar opslaan in Verzonden mislukt: {e}"
 
-#, fuzzy
 msgid ""
 "This server does not store tags, so they are kept on this computer only."
 msgstr ""
-"Deze server slaat geen tags op, dus Hylki bewaart ze alleen op deze computer"
 
-#, fuzzy
 msgid "Could not tag messages: {e}"
-msgstr "Kan bericht niet taggen: {e}"
+msgstr ""
 
 msgid "Could not update message: {e}"
 msgstr "Kan bericht niet bijwerken: {e}"
 
-#, fuzzy
 msgid "Could not update messages: {e}"
-msgstr "Kan bericht niet bijwerken: {e}"
+msgstr ""
 
 msgid "Could not change the star: {e}"
 msgstr "Kan de ster niet wijzigen: {e}"
@@ -10664,19 +9913,15 @@ msgstr "Kan map als gelezen niet markeren: {e}"
 msgid "Could not mark {len} messages as not spam: {e}"
 msgstr "Kan {len}-berichten niet als spam markeren: {e}"
 
-#, fuzzy
 msgid ""
 "Gmail keeps a copy of every message in All Mail, so the attachment cannot be "
 "removed there"
 msgstr ""
-"Gmail bewaart van elk bericht een kopie in Alle berichten, Hylki kan daar "
-"dus geen bijlage verwijderen"
 
-#, fuzzy
 msgid "Could not move {len} message: {e}"
 msgid_plural "Could not move {len} messages: {e}"
-msgstr[0] "Kan {len}-berichten niet verplaatsen: {e}"
-msgstr[1] "Kan {len}-berichten niet verplaatsen: {e}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Could not delete permanently: {e}"
 msgstr "Kan niet permanent verwijderen: {e}"
@@ -10698,10 +9943,8 @@ msgstr "Die map staat niet op de server"
 msgid "Could not reach the JMAP server: {e}"
 msgstr "Kan de JMAP-server: {e} niet bereiken"
 
-#, fuzzy
 msgid "On This Computer does not keep drafts: choose another From address"
 msgstr ""
-"E-mail wordt niet verzonden vanaf Op deze computer: kies een ander Van-adres"
 
 msgid "Mail is not sent from On This Computer: choose another From address"
 msgstr ""
@@ -10728,11 +9971,10 @@ msgstr "Bericht verzonden, maar opslaan op Op deze computer mislukt: {e}"
 msgid "Could not open the folders on this computer: {e}"
 msgstr "Kon de mappen op deze computer niet openen: {e}"
 
-#, fuzzy
 msgid "Reading {n} message…"
 msgid_plural "Reading {n} messages…"
-msgstr[0] "{n} berichten lezen…"
-msgstr[1] "{n} berichten lezen…"
+msgstr[0] ""
+msgstr[1] ""
 
 #. A merge's message the server would not take: retrying will
 #. not help unless it is edited, or the server's limit resets.
@@ -10765,9 +10007,8 @@ msgstr "Kan het bericht niet plannen."
 msgid "The connection stopped after an internal error."
 msgstr "De verbinding is verbroken na een interne fout."
 
-#, fuzzy
 msgid "POP3 accounts do not keep drafts"
-msgstr "POP3-accounts ondersteunen geen mappen"
+msgstr ""
 
 msgid "A POP3 account cannot receive mail from another account"
 msgstr "Een POP3-account kan geen e-mail ontvangen van een ander account"
@@ -10780,9 +10021,8 @@ msgstr ""
 
 #. What a crash leaves in the Outbox says why it is there; a failure
 #. that is reported replaces it.
-#, fuzzy
 msgid "The app closed before the message was sent."
-msgstr "Hylki sloot af voordat het bericht werd verzonden."
+msgstr ""
 
 msgid "The message is signed or encrypted, and removing a file would break it"
 msgstr ""
@@ -10806,34 +10046,27 @@ msgstr "geen netwerkverbinding"
 msgid "runtime error: {e}"
 msgstr "runtimefout: {e}"
 
-#, fuzzy
 msgid "Cancelled: {subject}"
-msgstr "Geaccepteerd: {subject}"
+msgstr ""
 
-#, fuzzy
 msgid "Invitation: {subject}"
-msgstr "Voorlopig: {subject}"
+msgstr ""
 
 msgid "The cancellation has been sent to {n} person."
 msgid_plural "The cancellation has been sent to {n} people."
 msgstr[0] ""
 msgstr[1] ""
 
-#, fuzzy
 msgid "The invitation has been sent to {n} person."
 msgid_plural "The invitation has been sent to {n} people."
 msgstr[0] ""
-"Op deze uitnodiging wordt geen organisator genoemd die moet antwoorden."
 msgstr[1] ""
-"Op deze uitnodiging wordt geen organisator genoemd die moet antwoorden."
 
-#, fuzzy
 msgid "Added to {calendar}"
-msgstr "Toevoegen aan agenda"
+msgstr ""
 
-#, fuzzy
 msgid "Could not add it to the calendar: {e}"
-msgstr "Kon de gebeurtenis niet toevoegen: {e}"
+msgstr ""
 
 msgid "No contacts were found in the selected files"
 msgstr "Er zijn geen contacten gevonden in de geselecteerde bestanden"
@@ -10905,13 +10138,11 @@ msgstr ""
 msgid "Add Filter…"
 msgstr "Filter toevoegen…"
 
-#, fuzzy
 msgid "Run every filter over the mail already in your inboxes"
-msgstr "Voer elke regel uit over de e-mail die al in je inbox staat"
+msgstr ""
 
-#, fuzzy
 msgid "Keys are managed under Encryption in the sidebar."
-msgstr "Sleutels worden beheerd onder OpenPGP in de zijbalk."
+msgstr ""
 
 msgid "Automatic uses the key whose address matches."
 msgstr "Automatisch gebruikt de sleutel waarvan het adres overeenkomt."
@@ -10919,16 +10150,14 @@ msgstr "Automatisch gebruikt de sleutel waarvan het adres overeenkomt."
 msgid "Sign messages by default"
 msgstr "Standaard berichten ondertekenen"
 
-#, fuzzy
 msgid "Encrypt when every recipient has a key"
-msgstr "Versleutel met OpenPGP naar de sleutel van elke ontvanger"
+msgstr ""
 
 msgid "Hide the subject of encrypted mail"
 msgstr "Verberg het onderwerp van gecodeerde e-mail"
 
-#, fuzzy
 msgid "Only the recipients see the subject. Others see “…”."
-msgstr "Alleen de ontvangers zien het onderwerp. Anderen zien \"...\"."
+msgstr ""
 
 msgid "Send your key with your mail"
 msgstr "Stuur je sleutel mee met je e-mail"
@@ -10943,30 +10172,25 @@ msgstr "Standaard versleutelen"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "Mail naar mensen die erom vragen, wordt gecodeerd."
 
-#, fuzzy
 msgid "Certificates are listed under Encryption in the sidebar."
-msgstr "Sleutels worden beheerd onder OpenPGP in de zijbalk."
+msgstr ""
 
-#, fuzzy
 msgid "The Send menu turns it off for one message."
-msgstr "De sleutel van de afzender is uit het bericht gehaald."
+msgstr ""
 
-#, fuzzy
 msgid "Encrypt when possible"
-msgstr "Gecodeerd en ondertekend"
+msgstr ""
 
-#, fuzzy
 msgid "When every recipient has a certificate."
-msgstr "Versleutel met OpenPGP naar de sleutel van elke ontvanger"
+msgstr ""
 
 msgid ""
 "Certificates come with signed mail. An organization’s LDAP directory can "
 "have more, for example at {address}. It is told the addresses you write to."
 msgstr ""
 
-#, fuzzy
 msgid "Certificate directory"
-msgstr "Meldingen"
+msgstr ""
 
 msgid "GNOME Online Account"
 msgstr "GNOME Online-account"
@@ -10984,21 +10208,17 @@ msgstr "Opslag"
 msgid "Mail Account"
 msgstr "Mailaccount"
 
-#, fuzzy
 msgid "Display name"
-msgstr "Weergavenaam"
+msgstr ""
 
-#, fuzzy
 msgid "Incoming protocol"
-msgstr "Inkomend protocol"
+msgstr ""
 
-#, fuzzy
 msgid "SMTP server (optional)"
-msgstr "SMTP-server (optioneel)"
+msgstr ""
 
-#, fuzzy
 msgid "SMTP port (default 587)"
-msgstr "SMTP-poort (standaard 587)"
+msgstr ""
 
 msgid "Sign in with an API token"
 msgstr "Meld je aan met een API-token"
@@ -11100,9 +10320,8 @@ msgstr "Handtekening toevoegen"
 msgid "Import File…"
 msgstr "Bestand importeren…"
 
-#, fuzzy
 msgid "Delete signature"
-msgstr "Handtekening verwijderen"
+msgstr ""
 
 msgid "Sender name"
 msgstr "Naam afzender"
@@ -11242,14 +10461,10 @@ msgstr "Sta deze afzender toe"
 msgid "Blocked Senders"
 msgstr "Geblokkeerde afzenders"
 
-#, fuzzy
 msgid ""
 "Their mail is moved to Trash on arrival. A domain, such as “example.com”, "
 "blocks every address in it."
 msgstr ""
-"Hun e-mail wordt bij aankomst naar de Prullenbak verplaatst. Voer een adres "
-"in, of een domein zoals 'example.com' dat van toepassing is op alle "
-"afzenders uit dat domein."
 
 msgid "Address or domain"
 msgstr "Adres of domein"
@@ -11275,136 +10490,101 @@ msgstr "Tag toevoegen…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Kijk in elke mailbox naar tags die andere klanten hebben ingesteld"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP-sleutels"
+msgstr ""
 
-#, fuzzy
 msgid "Newer version"
-msgstr "Gesprek verwijderen"
+msgstr ""
 
-#, fuzzy
 msgid "Version {n} of {total}"
-msgstr "{n} van {total}"
+msgstr ""
 
-#, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
-"De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
 
-#, fuzzy
 msgid "Set up under Contacts"
-msgstr "Afzender staat in Contacten"
+msgstr ""
 
-#, fuzzy
 msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
-"De aanmelding en de schakelaar Contacten bevinden zich in GNOME-instellingen."
 
-#, fuzzy
 msgid "Back to Accounts"
-msgstr "Accounts weergeven"
+msgstr ""
 
-#, fuzzy
 msgid "Set up in Evolution"
-msgstr "Instellen in Hylki"
+msgstr ""
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr ""
 
-#, fuzzy
 msgid "Kept on this computer"
-msgstr "Mappen op deze computer"
+msgstr ""
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "In {places}"
+msgstr ""
 
-#, fuzzy
 msgid "Add Account"
-msgstr "Account toevoegen"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
 "account there with Calendar on, and its calendars show here."
 msgstr ""
-"Google en Microsoft 365 loggen in via GNOME Online Accounts. Voeg daar het "
-"account toe met Contacten ingeschakeld en het wordt hier vermeld."
 
-#, fuzzy
 msgid "Looking for calendars on {name}…"
-msgstr "Adresboeken zoeken op {name}…"
+msgstr ""
 
-#, fuzzy
 msgid "No calendars were found on {name} yet."
-msgstr "Er zijn nog geen adresboeken gevonden op {name}."
+msgstr ""
 
-#, fuzzy
 msgid "Found {n} calendar on {name}"
 msgid_plural "Found {n} calendars on {name}"
-msgstr[0] "{n} adresboek gevonden op {name}"
-msgstr[1] "{n} adresboeken gevonden op {name}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "CalDAV Server"
-msgstr "CardDAV-server"
+msgstr ""
 
-#, fuzzy
 msgid "Look again for calendars"
-msgstr "Zoek opnieuw naar adresboeken"
+msgstr ""
 
-#, fuzzy
 msgid "Add a CalDAV server"
-msgstr "CardDAV-server"
+msgstr ""
 
-#, fuzzy
 msgid "No accounts with calendars"
-msgstr "Vouw accounts met één klik"
+msgstr ""
 
-#, fuzzy
 msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr "Evolution Data Server is niet beschikbaar"
+msgstr ""
 
-#, fuzzy
 msgid "From Your Mail Accounts"
-msgstr "Mailaccounts"
+msgstr ""
 
-#, fuzzy
 msgid "Their calendars are not added yet."
-msgstr "Het bericht is nog niet geladen."
+msgstr ""
 
-#, fuzzy
 msgid "Show its calendars"
-msgstr "Kalender"
+msgstr ""
 
-#, fuzzy
 msgid "Show its calendars and task lists"
-msgstr "Kalender"
+msgstr ""
 
-#, fuzzy
 msgid "A CardDAV account in Settings → Contacts"
 msgstr ""
-"De map heeft een wachtwoord nodig. Voeg het toe via Instellingen → Contacten."
 
-#, fuzzy
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
 msgstr ""
-"Bijgehouden door Evolution Data Server, ingesteld in Evolution of GNOME "
-"Contacts"
 
-#, fuzzy
 msgid "Looking for calendars…"
-msgstr "Adresboeken zoeken…"
+msgstr ""
 
-#, fuzzy
 msgid "{n} calendar"
 msgid_plural "{n} calendars"
-msgstr[0] "Kalender"
-msgstr[1] "Kalender"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Style"
 msgstr "Stijl"
@@ -11433,9 +10613,8 @@ msgstr ""
 msgid "Always fold the right group into ⋯"
 msgstr "Vouw de rechtergroep altijd in tot ⋯"
 
-#, fuzzy
 msgid "Composer"
-msgstr "Opstellen"
+msgstr ""
 
 msgid "Compose in the main window"
 msgstr "Opstellen in het hoofdvenster"
@@ -11443,9 +10622,8 @@ msgstr "Opstellen in het hoofdvenster"
 msgid "Off opens new messages in their own window."
 msgstr "Uit opent nieuwe berichten in een eigen venster."
 
-#, fuzzy
 msgid "Keep compose windows above the main window"
-msgstr "Opstellen in het hoofdvenster"
+msgstr ""
 
 msgid "Reply and forward in the main window"
 msgstr "Beantwoorden en doorsturen in het hoofdvenster"
@@ -11456,16 +10634,14 @@ msgstr "Toon Van, Aan en Onderwerp in het antwoordpaneel"
 msgid "Off folds them behind a button."
 msgstr "Off vouwt ze achter een knoopje."
 
-#, fuzzy
 msgid "Composer appearance"
-msgstr "Weergave van bericht"
+msgstr ""
 
 msgid "Default zoom"
 msgstr "Standaardzoom"
 
-#, fuzzy
 msgid "Formatting"
-msgstr "Werkbalk Opmaak"
+msgstr ""
 
 msgid "Start new messages in"
 msgstr "Begin nieuwe berichten in"
@@ -11510,9 +10686,8 @@ msgstr "Return begint een nieuwe paragraaf"
 msgid "Shift+Return does the other."
 msgstr "Shift+Return doet het andere."
 
-#, fuzzy
 msgid "Replies and Signatures"
-msgstr "Handtekening verwijderen"
+msgstr ""
 
 msgid "Reply in the original’s format"
 msgstr "Reageer in het origineelformaat"
@@ -11563,9 +10738,8 @@ msgstr "Ongedaan maken na weggooien"
 msgid "A notice offers the message back. Ctrl+Z works either way."
 msgstr "Een bericht biedt het bericht terug. Ctrl+Z werkt in beide richtingen."
 
-#, fuzzy
 msgid "Ask before sending without a subject"
-msgstr "Vraag ernaar voordat je overschakelt naar platte tekst"
+msgstr ""
 
 msgid "Attachment Reminder"
 msgstr "Herinnering bijlage"
@@ -11580,9 +10754,8 @@ msgstr ""
 msgid "Words, separated by commas"
 msgstr "Woorden, gescheiden door komma's"
 
-#, fuzzy
 msgid "Read Receipts"
-msgstr "Leesbevestigingen"
+msgstr ""
 
 msgid "Request read receipts"
 msgstr "Vraag leesbevestigingen aan"
@@ -11612,20 +10785,17 @@ msgstr "Talen"
 msgid "Added words"
 msgstr "Woorden toegevoegd"
 
-#, fuzzy
 msgid "Applies after app restarts."
-msgstr "Geldt na een herstart."
+msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."
 
-#, fuzzy
 msgid "Mark as read when moved to Trash"
-msgstr "Markeer als gelezen of ongelezen"
+msgstr ""
 
-#, fuzzy
 msgid "Scale wide messages to fit the reading pane"
-msgstr "Begin berichten met deze handtekening"
+msgstr ""
 
 msgid "Single messages as cards"
 msgstr "Enkele berichten als kaarten"
@@ -11633,9 +10803,8 @@ msgstr "Enkele berichten als kaarten"
 msgid "Off fills the pane edge to edge."
 msgstr "Uit vult het venster van rand tot rand."
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "Open berichten in leesweergave."
+msgstr ""
 
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
@@ -11646,9 +10815,8 @@ msgstr "Zoek de positie van de staaf"
 msgid "Space shows pictures and PDFs in Sushi"
 msgstr "Space toont afbeeldingen en pdf's in Sushi"
 
-#, fuzzy
 msgid "Message Header"
-msgstr "Bericht klaar"
+msgstr ""
 
 msgid "Show account in message header"
 msgstr "Toon account in berichtkop"
@@ -11665,16 +10833,14 @@ msgstr "Geef het OpenPGP-resultaat een naam"
 msgid "Off shows the icons alone."
 msgstr "Uit toont alleen de pictogrammen."
 
-#, fuzzy
 msgid "Show Light / Dark Mode switch"
-msgstr "Licht/donker modusschakelaar"
+msgstr ""
 
 msgid "Shown in the message header and the composer."
 msgstr "Weergegeven in de berichtkop en de opsteller."
 
-#, fuzzy
 msgid "Fonts and Colors"
-msgstr "Terug naar Mijn lettertypen en kleuren"
+msgstr ""
 
 msgid "Message appearance"
 msgstr "Weergave van bericht"
@@ -11699,13 +10865,11 @@ msgstr ""
 "Negeert de kleuren van de afzender. Foto's blijven; links gebruiken de "
 "accentkleur."
 
-#, fuzzy
 msgid "Plain Text"
-msgstr "Platte tekst"
+msgstr ""
 
-#, fuzzy
 msgid "Always display in plain text"
-msgstr "Plakken als platte tekst"
+msgstr ""
 
 msgid "Plain-text messages in monospace"
 msgstr "Berichten in platte tekst in monospace"
@@ -11814,9 +10978,8 @@ msgstr "Console-modus"
 msgid "Shows a console in the status bar."
 msgstr "Toont een console in de statusbalk."
 
-#, fuzzy
 msgid "Check for updates"
-msgstr "Controleren op nieuwe mail"
+msgstr ""
 
 msgid "Asks the server this copy was installed from, once a day."
 msgstr ""
@@ -11924,15 +11087,11 @@ msgstr "Emoji invoegen"
 msgid "Email Client"
 msgstr "E-mailclient"
 
-#, fuzzy
 msgid "A GNOME-native email client built with Rust and libadwaita."
 msgstr ""
-"Een snelle, GNOME-native e-mailclient, gebouwd met Rust en libadwaita. "
-"Standaard open source en privé."
 
-#, fuzzy
 msgid "Email;Mail;IMAP;Calendar;CalDAV;"
-msgstr "E-mail;Mail;IMAP;"
+msgstr ""
 
 msgid ""
 "Hylki is an email client for the Linux desktop made to fit in with GNOME. It "
@@ -11988,13 +11147,10 @@ msgstr ""
 "Concepten, vouwen van offertes, gesplitste antwoorden en doorsturen waarbij "
 "de bijlagen behouden blijven"
 
-#, fuzzy
 msgid ""
 "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a "
 "“Send with Hylki” entry in GNOME Files"
 msgstr ""
-"Grote bestanden geüpload naar je eigen Nextcloud, OneDrive, Dropbox of "
-"Seafile; een Verzenden met Hylki-invoer in GNOME Files"
 
 msgid "Reading:"
 msgstr "Lezen:"
@@ -12049,520 +11205,3 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "Leesvenster rechts van de lijst, eronder of uitgeschakeld"
-
-#, fuzzy
-#~ msgid "Copy All To…"
-#~ msgstr "Kopiëren naar…"
-
-#, fuzzy
-#~ msgid "Plain Emoji"
-#~ msgstr "Emoji"
-
-#, fuzzy
-#~ msgid "In one color, like the other icons."
-#~ msgstr "Voeg andere mappen toe"
-
-#, fuzzy
-#~ msgid "This emoji has no plain version."
-#~ msgstr "Dit account mag geen mappen op het hoogste niveau hebben."
-
-#~ msgid "This list"
-#~ msgstr "Deze lijst"
-
-#~ msgid ""
-#~ "Move down or up the list without opening; while reading, open the next or "
-#~ "previous conversation"
-#~ msgstr ""
-#~ "Ga naar beneden of naar boven in de lijst zonder te openen; open tijdens "
-#~ "het lezen het volgende of vorige gesprek"
-
-#~ msgid "Next or previous message in the conversation"
-#~ msgstr "Volgende of vorige bericht in het gesprek"
-
-#~ msgid ""
-#~ "Your key signs what you send and opens what is encrypted to you. Share "
-#~ "its public half with people who write to you."
-#~ msgstr ""
-#~ "Je sleutel ondertekent wat je verzendt en opent wat voor je gecodeerd is. "
-#~ "Deel de openbare helft met mensen die je schrijven."
-
-#~ msgid ""
-#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
-#~ "its owner before trusting it."
-#~ msgstr ""
-#~ "Sleutels waarnaar je codeert en handtekeningen controleert. Controleer "
-#~ "een vingerafdruk bij de eigenaar voordat je deze vertrouwt."
-
-#~ msgid "{account}: {count} message"
-#~ msgid_plural "{account}: {count} messages"
-#~ msgstr[0] "{account}: {count} bericht"
-#~ msgstr[1] "{account}: {count} berichten"
-
-#, fuzzy
-#~ msgid ""
-#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
-#~ "the main menu."
-#~ msgstr ""
-#~ "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of "
-#~ "via het hoofdmenu."
-
-#, fuzzy
-#~ msgid "Copying the code…"
-#~ msgstr "De verbinding controleren…"
-
-#, fuzzy
-#~ msgid "Copy every message to a folder"
-#~ msgstr "Bewaar elke bijlage in een map"
-
-#~ msgid "Fold the sidebar to the icon rail"
-#~ msgstr "Vouw de zijbalk naar de iconenrail"
-
-#~ msgid "Hide the accounts in the sidebar"
-#~ msgstr "Verberg de accounts in de zijbalk"
-
-#~ msgid "Fold up the accounts"
-#~ msgstr "Vouw de accounts op"
-
-#~ msgid "Collapses expanded accounts into their avatars"
-#~ msgstr "Vouwt uitgebreide accounts samen in hun avatars"
-
-#~ msgid "Fold up the unified rows"
-#~ msgstr "Vouw de verenigde rijen omhoog"
-
-#~ msgid "Sections"
-#~ msgstr "Secties"
-
-#, fuzzy
-#~ msgid ""
-#~ "In the account rail and the icon rail. The count stays in the tooltip."
-#~ msgstr "De telling blijft in de tooltip staan."
-
-#~ msgid "Expand the sidebar on hover"
-#~ msgstr "Vouw de zijbalk uit tijdens het zweven"
-
-#, fuzzy
-#~ msgid "Hovering either rail floats the full sidebar out."
-#~ msgstr ""
-#~ "Als je over de pictogrammenrail beweegt, zweeft de volledige zijbalk naar "
-#~ "buiten."
-
-#~ msgid "Could not delete message: {e}"
-#~ msgstr "Kan bericht niet verwijderen: {e}"
-
-#, fuzzy
-#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
-#~ msgstr ""
-#~ "Uit laat alleen het verenigde gedeelte over. Schakel met Ctrl+Shift+A of "
-#~ "via het hoofdmenu."
-
-#, fuzzy
-#~ msgid "Account Rail"
-#~ msgstr "Account"
-
-#, fuzzy
-#~ msgid "Account rail"
-#~ msgstr "Icoonrail"
-
-#, fuzzy
-#~ msgid "A New Sidebar Layout"
-#~ msgstr "Onthoud de lay-out van de zijbalk"
-
-#, fuzzy
-#~ msgid "Use Old Layout"
-#~ msgstr "Indeling"
-
-#, fuzzy
-#~ msgid "Search Attachments"
-#~ msgstr "Heeft bijlagen"
-
-#, fuzzy
-#~ msgid "Leave the Message"
-#~ msgstr "Het bericht opslaan?"
-
-#~ msgid "Unified style"
-#~ msgstr "Uniforme stijl"
-
-#~ msgid "Tree style"
-#~ msgstr "Boomstijl"
-
-#~ msgid "Above the accounts"
-#~ msgstr "Boven de accounts"
-
-#~ msgid "Below the accounts"
-#~ msgstr "Onder de accounts"
-
-#~ msgid "Section style"
-#~ msgstr "Sectiestijl"
-
-#~ msgid "Favorites placement"
-#~ msgstr "Favorieten plaatsing"
-
-#~ msgid "Filters placement"
-#~ msgstr "Filterplaatsing"
-
-#~ msgid "Tags placement"
-#~ msgstr "Plaatsing van tags"
-
-#~ msgid "All Address Books"
-#~ msgstr "Alle adresboeken"
-
-#, fuzzy
-#~ msgid "Contacts sidebar placement"
-#~ msgstr "Plaatsing van contacten"
-
-#, fuzzy
-#~ msgid "Not in sidebar"
-#~ msgstr "Accounts in de zijbalk"
-
-#~ msgid "In the footer"
-#~ msgstr "In de voettekst"
-
-#, fuzzy
-#~ msgid "Set up in Settings → Contacts"
-#~ msgstr "Afzender staat in Contacten"
-
-#~ msgid "Show Attachments Browser"
-#~ msgstr "Bijlagenbrowser weergeven"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Alle accounts"
-
-#, fuzzy
-#~ msgid "CalDAV Accounts"
-#~ msgstr "Mailaccounts"
-
-#, fuzzy
-#~ msgid "No CalDAV accounts"
-#~ msgstr "Account toevoegen…"
-
-#, fuzzy
-#~ msgid "CalDAV Account"
-#~ msgstr "Account toevoegen…"
-
-#, fuzzy
-#~ msgid "Add CalDAV Account"
-#~ msgstr "Account toevoegen…"
-
-#~ msgid "Contributors and translators"
-#~ msgstr "Bijdragers en vertalers"
-
-#~ msgid "Hylki couldn’t save your password"
-#~ msgstr "Hylki kan je wachtwoord niet opslaan"
-
-#~ msgid "Hylki cannot change this kind of group"
-#~ msgstr "Hylki kan dit soort groep niet veranderen"
-
-#~ msgid ""
-#~ "The directory cannot be searched without signing in. Add a sign-in to it "
-#~ "in Settings → Contacts."
-#~ msgstr ""
-#~ "De map kan niet worden doorzocht zonder dat je je hebt aangemeld. Voeg "
-#~ "een aanmelding toe in Instellingen → Contacten."
-
-#~ msgid "The new message starts as a copy of the template you pick."
-#~ msgstr ""
-#~ "Het nieuwe bericht begint als een kopie van de sjabloon die je kiest."
-
-#~ msgid "No Drafts folder available for this account"
-#~ msgstr "Er is geen map Concepten beschikbaar voor dit account"
-
-#~ msgid "No Templates folder available for this account"
-#~ msgstr "Er is geen map Sjablonen beschikbaar voor dit account"
-
-#~ msgid "Unstar"
-#~ msgstr "Ster weghalen"
-
-#~ msgid "Create a new folder for this account."
-#~ msgstr "Maak een nieuwe map voor dit account."
-
-#~ msgid "{names} ({size}). What should the files go into?"
-#~ msgstr "{names} ({size}). Waar moeten de bestanden in staan?"
-
-#~ msgid "Waiting for the keyring"
-#~ msgstr "Wachten op de sleutelhanger"
-
-#~ msgid "Star or unstar"
-#~ msgstr "Ster of ster verwijderen"
-
-#~ msgid "Mark read or unread"
-#~ msgstr "Markeer als gelezen of ongelezen"
-
-#~ msgid "Preview it as a PDF first"
-#~ msgstr "Bekijk het eerst als pdf"
-
-#~ msgid "Reading Pane Off"
-#~ msgstr "Leesvenster uitgeschakeld"
-
-#~ msgid "Reveal Status Bar"
-#~ msgstr "Statusbalk onthullen"
-
-#~ msgid "The language applies the next time Hylki starts."
-#~ msgstr "De taal is van toepassing de volgende keer dat Hylki start."
-
-#~ msgid ""
-#~ "Hylki will ask the list to stop sending you mail. A list can take a few "
-#~ "days to act on the request."
-#~ msgstr ""
-#~ "Hylki zal de lijst vragen om je geen e-mail meer te sturen. Het kan "
-#~ "enkele dagen duren voordat een lijst op het verzoek reageert."
-
-#~ msgid "Waiting since {ago}"
-#~ msgstr "Wachten sinds {ago}"
-
-#~ msgid "Use this account in Hylki"
-#~ msgstr "Gebruik dit account in Hylki"
-
-#~ msgid ""
-#~ "Switching this off returns the account to the import list. It stays in "
-#~ "GNOME Online Accounts."
-#~ msgstr ""
-#~ "Als je dit uitschakelt, keert het account terug naar de importlijst. Het "
-#~ "blijft in GNOME Online Accounts."
-
-#~ msgid ""
-#~ "Store mail in folders that live on this computer. Move or copy mail from "
-#~ "any account to here."
-#~ msgstr ""
-#~ "Bewaar e-mail in mappen die op deze computer staan. Verplaats of kopieer "
-#~ "e-mail van elk account naar hier."
-
-#~ msgid "{n} messages"
-#~ msgstr "{n} berichten"
-
-#~ msgid "That key was imported before."
-#~ msgstr "Die sleutel is eerder geïmporteerd."
-
-#~ msgid "Sorted Z to A — switch to A to Z"
-#~ msgstr "Gesorteerd van Z tot A — schakel over naar A tot Z"
-
-#~ msgid "Sorted A to Z — switch to Z to A"
-#~ msgstr "Gesorteerd van A tot Z — schakel over naar Z tot A"
-
-#~ msgid "Thumbnail grid"
-#~ msgstr "Miniatuurraster"
-
-#~ msgid "Table"
-#~ msgstr "Tabel"
-
-#~ msgid ""
-#~ "For a self-hosted server behind Cloudflare: files over 100 MB go up in 90 "
-#~ "MB pieces."
-#~ msgstr ""
-#~ "Voor een zelfgehoste server achter Cloudflare: bestanden groter dan 100 "
-#~ "MB worden in stukken van 90 MB verhoogd."
-
-#~ msgid "Used unless you change them in the upload dialog for one email."
-#~ msgstr ""
-#~ "Wordt gebruikt tenzij je ze wijzigt in het uploaddialoogvenster voor één "
-#~ "e-mail."
-
-#~ msgid "Check Connection"
-#~ msgstr "Controleer verbinding"
-
-#~ msgid "User name"
-#~ msgstr "Gebruikersnaam"
-
-#~ msgid "E-mail"
-#~ msgstr "E-mail"
-
-#~ msgid "Days; 0 keeps the link indefinitely"
-#~ msgstr "Dagen; 0 behoudt de link voor onbepaalde tijd"
-
-#~ msgid "Protect with a password"
-#~ msgstr "Bescherm met een wachtwoord"
-
-#~ msgid "“{addr}” is not an email address."
-#~ msgstr "“{addr}” is geen e-mailadres."
-
-#~ msgid "Send now instead"
-#~ msgstr "Stuur nu in plaats daarvan"
-
-#~ msgid "Use in Hylki"
-#~ msgstr "Gebruik in Hylki"
-
-#~ msgid "Password (saved; type to replace it)"
-#~ msgstr "Wachtwoord (opgeslagen; typ om het te vervangen)"
-
-#~ msgid "Contacts in the Hylki book"
-#~ msgstr "Contacten in het Hylki-boek"
-
-#~ msgid ""
-#~ "Adds contacts from .vcf or .csv files. Importing a file again updates "
-#~ "existing entries."
-#~ msgstr ""
-#~ "Voegt contacten toe vanuit .vcf- of .csv-bestanden. Als je een bestand "
-#~ "opnieuw importeert, worden bestaande vermeldingen bijgewerkt."
-
-#~ msgid "Saves every contact in the Hylki book in one .vcf file."
-#~ msgstr "Bewaart elk contact in het Hylki-boek in één .vcf-bestand."
-
-#~ msgid "Use an app-specific password, not your usual one."
-#~ msgstr ""
-#~ "Gebruik een app-specifiek wachtwoord, niet je gebruikelijke wachtwoord."
-
-#~ msgid "Address Books"
-#~ msgstr "Adresboeken"
-
-#~ msgid "'In the footer' disables expand/collapse."
-#~ msgstr "'In de voettekst' schakelt uitvouwen/samenvouwen uit."
-
-#~ msgid "Hylki, on this computer"
-#~ msgstr "Hylki, op deze computer"
-
-#~ msgid ""
-#~ "This will move {name} out of {from} and into {to}, locally and on the "
-#~ "server. A group in {from} that holds the contact will no longer have it."
-#~ msgstr ""
-#~ "Hierdoor wordt {name} uit {from} verplaatst naar {to}, lokaal en op de "
-#~ "server. Een groep in {from} die de contactpersoon bevat, zal deze niet "
-#~ "langer hebben."
-
-#~ msgid ""
-#~ "This will move {n} contact out of the address book it is in and into "
-#~ "{to}, locally and on the server. A group there that holds it will no "
-#~ "longer have it."
-#~ msgid_plural ""
-#~ "This will move {n} contacts out of the address books they are in and into "
-#~ "{to}, locally and on the server. Groups there that hold them will no "
-#~ "longer have them."
-#~ msgstr[0] ""
-#~ "Hierdoor wordt de {n} contactpersoon uit het adresboek waarin hij zich "
-#~ "bevindt, verplaatst naar {to}, lokaal en op de server. Een groep daar die "
-#~ "het bezit, zal het niet langer hebben."
-#~ msgstr[1] ""
-#~ "Hierdoor worden {n} contacten uit de adresboeken waarin ze zich bevinden, "
-#~ "verplaatst naar {to}, lokaal en op de server. Groepen daar die ze "
-#~ "vasthouden, zullen ze niet langer hebben."
-
-#~ msgid "This group names its members by contact, which Hylki does not edit."
-#~ msgstr ""
-#~ "Deze groep noemt zijn leden op basis van contact, dat Hylki niet bewerkt."
-
-#~ msgid "Move to…"
-#~ msgstr "Verplaatsen naar…"
-
-#~ msgid ""
-#~ "Pictures insert where the cursor is placed, other files attach normally"
-#~ msgstr ""
-#~ "Afbeeldingen worden ingevoegd waar de cursor is geplaatst, andere "
-#~ "bestanden worden normaal toegevoegd"
-
-#~ msgid "There's nothing here right now."
-#~ msgstr "Er is hier momenteel niets."
-
-#~ msgid ""
-#~ "Message zoom. Ctrl+ and Ctrl-, or Ctrl and the scroll wheel, change it; a "
-#~ "click here, or Ctrl+0, puts it back to the default from Settings."
-#~ msgstr ""
-#~ "Berichtzoom. Ctrl+ en Ctrl-, of Ctrl en het scrollwiel, verander het; een "
-#~ "klik hier, of Ctrl+0, zet het terug naar de standaardinstellingen vanuit "
-#~ "Instellingen."
-
-#~ msgid ""
-#~ "Reader View shows a message as its text alone, in one plain format, "
-#~ "without the sender's layout, colors and fonts."
-#~ msgstr ""
-#~ "leesweergave toont een bericht als alleen de tekst, in één eenvoudig "
-#~ "formaat, zonder de lay-out, kleuren en lettertypen van de afzender."
-
-#~ msgid "Copy Email Address"
-#~ msgstr "E-mailadres kopiëren"
-
-#~ msgid "Unsubscribing didn't work: {why}"
-#~ msgstr "Afmelden werkte niet: {why}"
-
-#~ msgid "The same keyring the gpg command and other mail apps use."
-#~ msgstr ""
-#~ "Dezelfde sleutelhanger die de gpg-opdracht en andere mail-apps gebruiken."
-
-#~ msgid "Grant access to entire account (except Trash and Junk)"
-#~ msgstr ""
-#~ "Toegang verlenen tot het gehele account (behalve prullenbak en ongewenste "
-#~ "e-mail)"
-
-#~ msgid "Reset to Defaults"
-#~ msgstr "Terugzetten naar standaardwaarden"
-
-#~ msgid "Hylki collects no telemetry and sends no analytics."
-#~ msgstr "Hylki verzamelt geen telemetrie en verzendt geen analyses."
-
-#~ msgid "Installed. Restart Files to load it; it needs nautilus-python"
-#~ msgstr ""
-#~ "Geïnstalleerd. Start bestanden opnieuw om het te laden; het heeft "
-#~ "nautilus-python nodig"
-
-#~ msgid "{email} — sending (SMTP): {e}"
-#~ msgstr "{email} — verzenden (SMTP): {e}"
-
-#~ msgid "Fetch Gravatar portraits"
-#~ msgstr "Haal Gravatar-portretten op"
-
-#~ msgid "Asks gravatar.com about each sender's address"
-#~ msgstr "Vraagt gravatar.com naar het adres van elke afzender"
-
-#~ msgid "Fetch sender logos"
-#~ msgstr "Afzenderlogo's ophalen"
-
-#~ msgid "Sender avatars"
-#~ msgstr "Avatars van afzenders"
-
-#~ msgid "Conversation view"
-#~ msgstr "Gesprekweergave"
-
-#~ msgid "Group messages into threads"
-#~ msgstr "Groepeer berichten in threads"
-
-#~ msgid "No address book available to add contacts"
-#~ msgstr "Geen adresboek beschikbaar om contacten toe te voegen"
-
-#~ msgid "Show in Hylki"
-#~ msgstr "Tonen in Hylki"
-
-#~ msgid "SMTP Username"
-#~ msgstr "SMTP-gebruikersnaam"
-
-#~ msgid "SMTP Password"
-#~ msgstr "SMTP-wachtwoord"
-
-#~ msgid ""
-#~ "Downloads copies of every message from every folder of this account to "
-#~ "this computer (except Trash, Junk and Drafts) and stores them in On This "
-#~ "Computer."
-#~ msgstr ""
-#~ "Downloadt kopieën van elk bericht uit elke map van dit account naar deze "
-#~ "computer (behalve Prullenbak, Junk en Concepten) en slaat ze op in Op "
-#~ "deze computer."
-
-#~ msgid "Folder Order"
-#~ msgstr "Mapvolgorde"
-
-#~ msgid ""
-#~ "Drag buttons between the groups. The right group folds into ⋯ when the "
-#~ "pane is narrow."
-#~ msgstr ""
-#~ "Sleep knoppen tussen de groepen. De rechtergroep vouwt zich in ⋯ wanneer "
-#~ "de ruit smal is."
-
-#~ msgid ""
-#~ "Hylki is a desktop email client for GNOME on Wayland, written in Rust "
-#~ "with libadwaita. Your mail and credentials stay on your machine, remote "
-#~ "content is blocked until you allow it, and there is no telemetry. It "
-#~ "works with IMAP, POP3, JMAP and Microsoft 365, and with any server from "
-#~ "iCloud to Proton Bridge to a Stalwart of your own."
-#~ msgstr ""
-#~ "Hylki is een desktop-e-mailclient voor GNOME op Wayland, geschreven in "
-#~ "Rust met libadwaita. Je e-mail en inloggegevens blijven op je machine "
-#~ "staan, externe inhoud wordt geblokkeerd totdat je dit toestaat, en er is "
-#~ "geen telemetrie. Het werkt met IMAP, POP3, JMAP en Microsoft 365, en met "
-#~ "elke server, van iCloud tot Proton Bridge tot een eigen Stalwart."
-
-#~ msgid ""
-#~ "Where contacts come from for Contacts, suggestions, sender pictures and "
-#~ "filters. Switching one off leaves it out of Hylki."
-#~ msgstr ""
-#~ "Waar contacten vandaan komen voor contacten, suggesties, afzenderfoto's "
-#~ "en filters. Als je er één uitschakelt, blijft deze buiten Hylki."

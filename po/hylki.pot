@@ -1515,6 +1515,10 @@ msgid ""
 "Single-key shortcuts are switched off. Turn them on in Settings → System."
 msgstr ""
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr ""
+
 msgid "Your tags"
 msgstr ""
 
@@ -3203,10 +3207,6 @@ msgid "starts with"
 msgstr ""
 
 msgid "ends with"
-msgstr ""
-
-#. Every condition, joined the way the rule combines them (#192).
-msgid " or "
 msgstr ""
 
 #. Every condition, joined the way the rule combines them (#192).

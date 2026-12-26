@@ -1113,9 +1113,8 @@ msgstr "Pesquisar mensagens (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Pesquisar mensagens"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "Lidas recentemente"
+msgstr ""
 
 msgid "Recently Read"
 msgstr "Lidas recentemente"
@@ -1622,6 +1621,10 @@ msgid ""
 msgstr ""
 "Os atalhos de uma só tecla estão desativados. Ative-os em Configurações → "
 "Sistema."
+
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " ou "
 
 msgid "Your tags"
 msgstr "Suas etiquetas"
@@ -3489,10 +3492,6 @@ msgid "ends with"
 msgstr "termina com"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " ou "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " e "
 
@@ -4331,9 +4330,8 @@ msgstr "Salvar emails sem criptografia?"
 msgid "Store Unencrypted"
 msgstr "Salvar sem criptografia"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "Editar endereço alternativo"
+msgstr ""
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
@@ -4941,9 +4939,8 @@ msgstr "Nome e cor…"
 msgid "Color…"
 msgstr "Cor…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "Adicionar endereço alternativo…"
+msgstr ""
 
 msgid "Refresh"
 msgstr "Atualizar"
@@ -5675,9 +5672,8 @@ msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Sem chave OpenPGP: não é possível criptografar emails para este destinatário."
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "Chave OpenPGP enviada com os emails deste destinatário (Autocrypt)."
+msgstr ""
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -8916,9 +8912,8 @@ msgstr "Desativado, também deixa de baixar visualizações."
 msgid "Group by date"
 msgstr "Agrupar por data"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "Lidas recentemente"
+msgstr ""
 
 msgid "Avatars and Tags"
 msgstr "Avatares e etiquetas"
@@ -9272,13 +9267,11 @@ msgstr "Idioma do sistema ({language})"
 msgid "Forget this word"
 msgstr "Esquecer esta palavra"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "não foi possível ler"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "Não foi possível traduzir"
+msgstr ""
 
 msgid "Print Message"
 msgstr "Imprimir mensagem"
@@ -11547,20 +11540,3 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Back to the message read before, or forward again"
-#~ msgstr "Voltar à mensagem lida anteriormente, ou avançar novamente"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "Painel de leitura à direita da lista, abaixo da lista ou oculto"
-
-#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-#~ msgstr ""
-#~ "As combinações com Ctrl ou Alt não são editáveis. Pressione uma tecla "
-#~ "isolada."
-
-#~ msgid "Give an action another single key."
-#~ msgstr "Atribuir outra tecla isolada a uma ação."
-
-#~ msgid "Copy All To…"
-#~ msgstr "Copiar tudo para…"

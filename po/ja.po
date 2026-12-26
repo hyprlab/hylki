@@ -1572,6 +1572,10 @@ msgstr ""
 "単一キーのショートカットはオフです。「設定」→「システム」でオンにしてくださ"
 "い。"
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " または "
+
 msgid "Your tags"
 msgstr "自分のタグ"
 
@@ -3379,10 +3383,6 @@ msgstr "次で始まる"
 
 msgid "ends with"
 msgstr "次で終わる"
-
-#. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " または "
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -11300,79 +11300,3 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"
-
-#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-#~ msgstr ""
-#~ "Ctrl キーや Alt キーと組み合わせるショートカットは変更できません。キーを単"
-#~ "独で押してください。"
-
-#~ msgid "Give an action another single key."
-#~ msgstr "単一キーのショートカットを変更します。"
-
-#~ msgid "Copy All To…"
-#~ msgstr "すべて別の場所にコピー…"
-
-#~ msgid "Hover Actions"
-#~ msgstr "ポインターを重ねたときの操作"
-
-#~ msgid "Show actions on hover"
-#~ msgstr "ポインターを重ねたときに操作ボタンを表示する"
-
-#, fuzzy
-#~ msgid "Plain Emoji"
-#~ msgstr "絵文字"
-
-#, fuzzy
-#~ msgid "In one color, like the other icons."
-#~ msgstr "その他のフォルダーを含める"
-
-#, fuzzy
-#~ msgid "This emoji has no plain version."
-#~ msgstr "このアカウントにはテンプレートフォルダーがありません。"
-
-#~ msgid "This list"
-#~ msgstr "この一覧を表示"
-
-#~ msgid ""
-#~ "Move down or up the list without opening; while reading, open the next or "
-#~ "previous conversation"
-#~ msgstr "一覧で項目を開かずに上下に移動。閲覧中は次または前のスレッドを開く"
-
-#~ msgid "Next or previous message in the conversation"
-#~ msgstr "スレッド内の次または前のメッセージに移動"
-
-#~ msgid "Hylki {new} is available. You have {old}."
-#~ msgstr "Hylki {new} が利用できます。現在のバージョンは {old} です。"
-
-#~ msgid "Hylki {new} is installed. Restart to use it."
-#~ msgstr ""
-#~ "Hylki {new} をインストールしました。再起動すると新しいバージョンを使えま"
-#~ "す。"
-
-#, fuzzy
-#~ msgid ""
-#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
-#~ "Settings leaves it out here instead."
-#~ msgstr ""
-#~ "Evolution Data Server が管理しています。サインイン情報は Evolution で変更"
-#~ "できます。"
-
-#~ msgid ""
-#~ "Your key signs what you send and opens what is encrypted to you. Share "
-#~ "its public half with people who write to you."
-#~ msgstr ""
-#~ "自分の鍵は、送信するメールへの署名と、自分宛てに暗号化されたメールの復号に"
-#~ "使います。メールを送ってくれる相手に公開鍵を共有してください。"
-
-#~ msgid ""
-#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
-#~ "its owner before trusting it."
-#~ msgstr ""
-#~ "相手へのメールの暗号化や、相手の署名の検証に使う鍵です。信頼する前に、所有"
-#~ "者本人とフィンガープリントを照合してください。"
-
-#~ msgid "Certificates are managed with gpgsm."
-#~ msgstr "証明書は gpgsm で管理します。"

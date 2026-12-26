@@ -207,9 +207,8 @@ msgstr "Viste vedhæftede filer"
 msgid "Read an attachment"
 msgstr "Læste en vedhæftet fil"
 
-#, fuzzy
 msgid "Saved an attachment"
-msgstr "Læste en vedhæftet fil"
+msgstr ""
 
 msgid "Looked up contacts"
 msgstr "Slog kontakter op"
@@ -281,9 +280,8 @@ msgstr "Layout"
 msgid "Open Message File…"
 msgstr "Åbn meddelelsesfil…"
 
-#, fuzzy
 msgid "Import Mail…"
-msgstr "Importér fil…"
+msgstr ""
 
 msgid "Print Preview…"
 msgstr "Vis udskrift…"
@@ -315,9 +313,8 @@ msgstr "Læserude"
 msgid "Day Panel"
 msgstr "Dagspanel"
 
-#, fuzzy
 msgid "Task Panel"
-msgstr "Dagspanel"
+msgstr ""
 
 msgid "Focus Mode"
 msgstr "Fokustilstand"
@@ -1099,9 +1096,8 @@ msgstr "Søg i meddelelser (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Søg i meddelelser"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "Ny begivenhed (Ctrl+N)"
+msgstr ""
 
 msgid "Recently Read"
 msgstr ""
@@ -1117,9 +1113,8 @@ msgstr "Find i meddelelse"
 msgid "Print Preview (Ctrl+Shift+P)"
 msgstr "Vis udskrift (Ctrl+Shift+P)"
 
-#, fuzzy
 msgid "Task Panel (Ctrl+Shift+O)"
-msgstr "Dagspanel (Ctrl+Shift+D)"
+msgstr ""
 
 msgid "Day Panel (Ctrl+Shift+D)"
 msgstr "Dagspanel (Ctrl+Shift+D)"
@@ -1240,11 +1235,10 @@ msgstr ""
 msgid "That mail is already there"
 msgstr ""
 
-#, fuzzy
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] "Klargjorde en meddelelse"
-msgstr[1] "Klargjorde en meddelelse"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
@@ -1254,40 +1248,33 @@ msgstr[1] ""
 msgid "Inbox"
 msgstr "Indbakke"
 
-#, fuzzy
 msgid "Mail Is Being Imported"
-msgstr "Indstillinger importeret"
+msgstr ""
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
 msgstr ""
 
-#, fuzzy
 msgid "Keep Importing"
-msgstr "Fortsæt redigering"
+msgstr ""
 
-#, fuzzy
 msgid "Stop Import"
-msgstr "Importér"
+msgstr ""
 
-#, fuzzy
 msgid "Importing {n} messages to {account}…"
-msgstr "Flytter én meddelelse til {account}…"
+msgstr ""
 
 msgid "Importing {done} of {total} messages…"
 msgstr "Importerer {done} af {total} meddelelser…"
 
-#, fuzzy
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] "Én meddelelse kunne ikke flyttes til {account}: {error}"
-msgstr[1] "{n} meddelelser kunne ikke flyttes til {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "the connection to the server was restarted"
 msgstr ""
-"Forbindelsen til {account} stoppede efter en intern fejl og blev genstartet."
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1372,23 +1359,19 @@ msgstr "Måneder"
 msgid "Years"
 msgstr "År"
 
-#, fuzzy
 msgid "Counting messages…"
-msgstr "Sender meddelelse…"
+msgstr ""
 
-#, fuzzy
 msgid "No messages are that old yet."
-msgstr "Ingen meddelelser at svare på endnu."
+msgstr ""
 
-#, fuzzy
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] "{count} meddelelse"
-msgstr[1] "{count} meddelelser"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "The messages could not be counted."
-msgstr "Koden kunne ikke kopieres"
+msgstr ""
 
 msgid "No {v1} folder available"
 msgstr "Ingen {v1}-mappe tilgængelig"
@@ -1400,34 +1383,26 @@ msgstr ""
 msgid "On Gmail they lose their other labels too."
 msgstr ""
 
-#, fuzzy
 msgid "Delete Old Messages"
-msgstr "Slet {n} meddelelser"
+msgstr ""
 
-#, fuzzy
 msgid "Delete automatically"
-msgstr "Tøm spammappen automatisk"
+msgstr ""
 
 msgid "Keeps checking this folder for old messages"
 msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
-msgstr "Én meddelelse kunne ikke kopieres til {account}: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved."
-msgstr "Koden kunne ikke kopieres"
+msgstr ""
 
-#, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
-"Meddelelsen er signeret eller krypteret, og fjernelse af en fil ville "
-"beskadige den"
 
-#, fuzzy
 msgid "Could not decrypt the message: {e}"
-msgstr "Kunne ikke gemme meddelelsen: {e}"
+msgstr ""
 
 msgid "Sending message…"
 msgstr "Sender meddelelse…"
@@ -1543,13 +1518,11 @@ msgstr "Markér som læst eller ulæst"
 msgid "Move to Folder"
 msgstr "Flyt til mappe"
 
-#, fuzzy
 msgid "Go Back"
-msgstr "Tilbage"
+msgstr ""
 
-#, fuzzy
 msgid "Go Forward"
-msgstr "Videresend"
+msgstr ""
 
 msgid "Redo"
 msgstr "Gendan"
@@ -1572,9 +1545,8 @@ msgstr "Skjul læseruden"
 msgid "Turn Conversation Grouping Off"
 msgstr ""
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "Stjernemarkér samtale"
+msgstr ""
 
 msgid "Mail Accounts"
 msgstr "Mailkonti"
@@ -1621,16 +1593,18 @@ msgid ""
 msgstr ""
 "Genveje med én tast er slået fra. Slå dem til under Indstillinger → System."
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " eller "
+
 msgid "Your tags"
 msgstr "Dine mærkater"
 
-#, fuzzy
 msgid "Customize…"
-msgstr "Brugerdefineret…"
+msgstr ""
 
-#, fuzzy
 msgid "Customize Shortcuts"
-msgstr "Tilpas kolonner…"
+msgstr ""
 
 msgid "Hide Status Bar"
 msgstr "Skjul statuslinje"
@@ -1751,9 +1725,8 @@ msgstr "Den nye visningsmotor bruges efter genstart."
 msgid "The new language applies after app restarts."
 msgstr "Det nye sprog bruges efter genstart."
 
-#, fuzzy
 msgid "Quote Selection"
-msgstr "Fjern markering"
+msgstr ""
 
 msgid "Edit this message"
 msgstr "Rediger denne meddelelse"
@@ -1857,21 +1830,18 @@ msgstr "Ingen indbakke er tilgængelig for denne konto"
 msgid "No {v1} folder available for some messages"
 msgstr "Ingen {v1}-mappe tilgængelig for visse meddelelser"
 
-#, fuzzy
 msgid "Fetching the message to save…"
-msgstr "Søger på serveren…"
+msgstr ""
 
-#, fuzzy
 msgid "Fetching {n} message to save…"
 msgid_plural "Fetching {n} messages to save…"
-msgstr[0] "Sender {n} meddelelse…"
-msgstr[1] "Sender {n} meddelelser…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] "Sendte {n} af {total} meddelelse"
-msgstr[1] "Sendte {n} af {total} meddelelser"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Remove Account?"
 msgstr "Fjern konto?"
@@ -1912,71 +1882,60 @@ msgstr ""
 msgid "Snooze until"
 msgstr "Udskyd til"
 
-#, fuzzy
 msgid "Marking one message as read…"
 msgid_plural "Marking messages as read: {done} of {n}…"
-msgstr[0] "markerede {n} meddelelse som læst"
-msgstr[1] "markerede {n} meddelelser som læst"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Marking one message as unread…"
 msgid_plural "Marking messages as unread: {done} of {n}…"
-msgstr[0] "markerede {n} meddelelse som læst"
-msgstr[1] "markerede {n} meddelelser som læst"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Starring one message…"
 msgid_plural "Starring messages: {done} of {n}…"
-msgstr[0] "Sender {n} meddelelse…"
-msgstr[1] "Sender {n} meddelelser…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Removing the star from one message…"
 msgid_plural "Removing the star from messages: {done} of {n}…"
-msgstr[0] "Opret filter fra meddelelse…"
-msgstr[1] "Opret filter fra meddelelse…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Moving one message to {folder}…"
 msgid_plural "Moving messages to {folder}: {done} of {n}…"
-msgstr[0] "Flytter én meddelelse til {account}…"
-msgstr[1] "Flytter {n} meddelelser til {account}…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Erasing one message…"
 msgid_plural "Erasing messages: {done} of {n}…"
-msgstr[0] "Sender {n} meddelelse…"
-msgstr[1] "Sender {n} meddelelser…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Adding the tag {tag} to one message…"
 msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
-msgstr[0] "Opret filter fra meddelelse…"
-msgstr[1] "Opret filter fra meddelelse…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Removing the tag {tag} from one message…"
 msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
-msgstr[0] "Opret filter fra meddelelse…"
-msgstr[1] "Opret filter fra meddelelse…"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "One message could not be changed on the server."
 msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
-msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "One message could not be moved on the server."
 msgid_plural "{n} messages could not be moved on the server."
-msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
-msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "One message could not be erased on the server."
 msgid_plural "{n} messages could not be erased on the server."
-msgstr[0] "Én meddelelse kunne ikke kopieres til {account}: {error}"
-msgstr[1] "{n} meddelelser kunne ikke kopieres til {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Could not add the event: {e}"
 msgstr "Kunne ikke tilføje begivenheden: {e}"
@@ -2121,9 +2080,8 @@ msgstr ""
 msgid "You have {old}."
 msgstr ""
 
-#, fuzzy
 msgid "Update Available"
-msgstr "Ingen forhåndsvisning tilgængelig"
+msgstr ""
 
 msgid "A newer version of Hylki is available."
 msgstr ""
@@ -2134,67 +2092,55 @@ msgstr ""
 msgid "Skip This Version"
 msgstr ""
 
-#, fuzzy
 msgid "Copy Command"
-msgstr "Kopiér kode"
+msgstr ""
 
 msgid "Update"
 msgstr "Opdatér"
 
-#, fuzzy
 msgid "Updating to {version}"
-msgstr "OpenPGP-nøgler"
+msgstr ""
 
-#, fuzzy
 msgid "Updating Hylki"
-msgstr "Genstarter Hylki"
+msgstr ""
 
 msgid "Hide"
 msgstr ""
 
-#, fuzzy
 msgid "Updated to {version}"
-msgstr "OpenPGP-nøgler"
+msgstr ""
 
-#, fuzzy
 msgid "Restart to use it."
-msgstr "Genstart nu"
+msgstr ""
 
-#, fuzzy
 msgid "Restart to Update"
-msgstr "Genstart nu"
+msgstr ""
 
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
 
-#, fuzzy
 msgid "Close the messages you are writing first."
-msgstr "Send den meddelelse, du skriver"
+msgstr ""
 
 msgid "Hylki Is Up to Date"
 msgstr ""
 
-#, fuzzy
 msgid "Version {version} is the newest."
-msgstr "Version {version}, på denne computer."
+msgstr ""
 
 msgid "OK"
 msgstr "OK"
 
-#, fuzzy
 msgid ""
 "Could not restart automatically. Quit and open Hylki again to use the new "
 "version."
 msgstr ""
-"Kunne ikke genstarte automatisk. Afslut og genåbn Hylki for at fuldføre "
-"ikonskiftet."
 
 msgid "Update Available…"
 msgstr ""
 
-#, fuzzy
 msgid "Updating…"
-msgstr "Uploader…"
+msgstr ""
 
 msgid "Restart to Update…"
 msgstr ""
@@ -2202,16 +2148,14 @@ msgstr ""
 msgid "Check for Updates…"
 msgstr ""
 
-#, fuzzy
 msgid "Could Not Check for Updates"
-msgstr "Kunne ikke gemme din adgangskode"
+msgstr ""
 
 msgid "Software, or flatpak update in a terminal, can install it instead."
 msgstr ""
 
-#, fuzzy
 msgid "Could Not Update"
-msgstr "Kunne ikke uploade {name}"
+msgstr ""
 
 msgid "No message with the ID {id} was found"
 msgstr "Ingen meddelelse med id'et {id} blev fundet"
@@ -2421,9 +2365,8 @@ msgid ""
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
-#, fuzzy
 msgid "The passphrase prompt was canceled, so the message was not signed."
-msgstr "Programmet lukkede, før meddelelsen blev sendt."
+msgstr ""
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2454,16 +2397,14 @@ msgstr ""
 msgid "signs"
 msgstr ""
 
-#, fuzzy
 msgid "encrypts"
-msgstr "Krypter"
+msgstr ""
 
 msgid "authenticates"
 msgstr ""
 
-#, fuzzy
 msgid "No usage set"
-msgstr "Ingen meddelelse valgt"
+msgstr ""
 
 msgid ""
 "The signing key is not for {addr}, the address this message is from, so the "
@@ -2483,9 +2424,8 @@ msgid ""
 msgstr ""
 
 #. gpg counts it as a missing key too.
-#, fuzzy
 msgid "Wrong passphrase, so the message was not decrypted."
-msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Krypteret med nøglen {id}, som ikke findes i din nøglering."
@@ -2522,9 +2462,8 @@ msgstr "Betroet"
 msgid "Your own key"
 msgstr "Din egen nøgle"
 
-#, fuzzy
 msgid "OpenPGP v{version}"
-msgstr "OpenPGP-nøgler"
+msgstr ""
 
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
@@ -2575,9 +2514,8 @@ msgstr "Signeret med nøglen {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importér afsenderens offentlige nøgle for at bekræfte signaturen."
 
-#, fuzzy
 msgid "No key of yours in Sequoia’s key store opened the message."
-msgstr "Afsenderens nøgle blev hentet fra meddelelsen."
+msgstr ""
 
 msgid "no OpenPGP key for {addr}"
 msgstr "ingen OpenPGP-nøgle til {addr}"
@@ -2585,9 +2523,8 @@ msgstr "ingen OpenPGP-nøgle til {addr}"
 msgid "Key {id} cannot encrypt."
 msgstr ""
 
-#, fuzzy
 msgid "There is no home directory."
-msgstr "Der er ingen mappe at installere i."
+msgstr ""
 
 msgid "Sequoia’s key store has no signing key for this key."
 msgstr ""
@@ -2601,25 +2538,20 @@ msgstr ""
 msgid "Wrong password. Try again."
 msgstr ""
 
-#, fuzzy
 msgid "The key could not be unlocked: the password was wrong."
-msgstr "Filen kunne ikke læses: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "Password:"
-msgstr "Adgangskode"
+msgstr ""
 
-#, fuzzy
 msgid "Cancelled."
-msgstr "Aflyst"
+msgstr ""
 
-#, fuzzy
 msgid "gpg-agent did not answer."
-msgstr "{name} svarede ikke: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "That key is not in your keyring."
-msgstr "Nøglen findes ikke længere i din nøglering."
+msgstr ""
 
 msgid "Labeled"
 msgstr "Mærket"
@@ -2650,72 +2582,56 @@ msgstr ""
 "Afsenderens organisation har mærket meddelelsen »{label}«. Mærkatets regler "
 "anvendes ikke her."
 
-#, fuzzy
 msgid "The server did not answer."
-msgstr "Serveren var for længe om at svare."
+msgstr ""
 
-#, fuzzy
 msgid "The server’s answer is not LDAP."
-msgstr "Serverens svar kunne ikke læses."
+msgstr ""
 
-#, fuzzy
 msgid "Decrypted with your certificate."
-msgstr "Dekrypteret med din nøgle."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so this message cannot be read."
-msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+msgstr ""
 
-#, fuzzy
 msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+msgstr ""
 
-#, fuzzy
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr "S/MIME-certifikatet til {address} er udløbet."
+msgstr ""
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
-msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted to a certificate you do not have."
-msgstr "Krypteret og signeret med en nøgle, du ikke har ({id})"
+msgstr ""
 
-#, fuzzy
 msgid "The encrypted message is damaged."
-msgstr "Krypteret meddelelse"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm could not check the signature."
-msgstr "gpg kunne ikke slette nøglen."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr "GnuPG (gpg) er ikke installeret, så meddelelsen kan ikke læses."
+msgstr ""
 
-#, fuzzy
 msgid "Issued by {name}."
-msgstr "Startet af {name}"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "The certificate is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
 msgstr ""
-"Signeringsnøglen tilhører ikke {addr}, som er meddelelsens afsenderadresse. "
-"Signaturen viser derfor ikke, hvem der sendte den."
 
 msgid ""
 "The certificate expired on {expired}. The signature gives its date as "
 "{signed}, before that."
 msgstr ""
 
-#, fuzzy
 msgid "The certificate expired on {expired}."
-msgstr "S/MIME-certifikatet til {address} er udløbet."
+msgstr ""
 
 msgid ""
 "The authority that issued the certificate is not trusted on this computer."
@@ -2724,31 +2640,27 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
-#, fuzzy
 msgid "not trusted on this computer"
-msgstr "Mapper på denne computer"
+msgstr ""
 
 msgid "its issuer’s certificate is missing"
 msgstr ""
 
-#, fuzzy
 msgid "revoked"
-msgstr "Tilbagekaldt"
+msgstr ""
 
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "There is no S/MIME certificate for {address}. It comes with any signed "
 "message from them."
-msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+msgstr ""
 
-#, fuzzy
 msgid "The S/MIME certificate for {address} is only for signing."
-msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+msgstr ""
 
 msgid "The S/MIME certificate for {address} has expired."
 msgstr "S/MIME-certifikatet til {address} er udløbet."
@@ -2756,36 +2668,30 @@ msgstr "S/MIME-certifikatet til {address} er udløbet."
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} was issued by {issuer}, which is not "
 "trusted on this computer."
-msgstr "S/MIME-certifikatet til {address} er tilbagekaldt."
+msgstr ""
 
 msgid ""
 "The certificate that issued the S/MIME certificate for {address} is missing. "
 "Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr "S/MIME-certifikatet til {address} er udløbet."
+msgstr ""
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}."
-msgstr "S/MIME-certifikatet til {address} er udløbet."
+msgstr ""
 
-#, fuzzy
 msgid "The certificate directory could not be asked: {error}"
-msgstr "Serverens certifikat kunne ikke verificeres: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
-msgstr "gpg krypterede ikke meddelelsen."
+msgstr ""
 
-#, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
-msgstr "Serverens certifikat kunne ikke verificeres."
+msgstr ""
 
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm signerede ikke meddelelsen."
@@ -2917,17 +2823,13 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Læst af {count} af {total}"
 
-#, fuzzy
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
 "address {addr}"
 msgstr ""
-"Krypteret og signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen "
-"{addr}"
 
 msgid "Encrypted, and signed by {signer}"
 msgstr "Krypteret og signeret af {signer}"
@@ -2938,53 +2840,42 @@ msgid ""
 msgstr ""
 "Krypteret, men signaturen stemmer ikke overens: meddelelsen kan være ændret"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr "Krypteret og signeret af {signer} med en udløbet nøgle"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr "Krypteret og signeret af {signer} med en tilbagekaldt nøgle"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME"
-msgstr "Signér med S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr "Signeret af {signer}, hvis nøgle ikke tilhører afsenderadressen {addr}"
+msgstr ""
 
 msgid "Signed by {signer}"
 msgstr "Signeret af {signer}"
 
-#, fuzzy
 msgid "The S/MIME signature does not match; the message may have been altered"
-msgstr "OpenPGP-signaturen stemmer ikke overens; meddelelsen kan være ændret"
+msgstr ""
 
-#, fuzzy
 msgid "Signed by {signer} with an expired certificate"
-msgstr "Signeret af {signer} med en udløbet nøgle"
+msgstr ""
 
-#, fuzzy
 msgid "Signed by {signer} with a revoked certificate"
-msgstr "Signeret af {signer} med en tilbagekaldt nøgle"
+msgstr ""
 
-#, fuzzy
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr "Signeret med OpenPGP; signaturen kunne ikke kontrolleres"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate not trusted"
-msgstr "Signeret, nøglen er ikke betroet"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate expired"
-msgstr "Signeret, nøglen er udløbet"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate revoked"
-msgstr "Signeret, nøglen er tilbagekaldt"
+msgstr ""
 
 msgid "Verified sender"
 msgstr "Bekræftet afsender"
@@ -3493,10 +3384,6 @@ msgid "ends with"
 msgstr "slutter med"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " eller "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " og "
 
@@ -3965,13 +3852,10 @@ msgstr "Slet fra server…"
 msgid "Key imported"
 msgstr "Nøgle importeret"
 
-#, fuzzy
 msgid ""
 "The key is in your keyring now. Trust it under Settings → Encryption, once "
 "you have checked its fingerprint with its owner."
 msgstr ""
-"Nøglen ligger nu i din nøglering. Markér den som betroet under Indstillinger "
-"→ OpenPGP, når du har kontrolleret dens fingeraftryk med ejeren."
 
 msgid "Already in your keyring"
 msgstr "Findes allerede i din nøglering"
@@ -4071,11 +3955,10 @@ msgstr "Indlæser flere…"
 msgid "{shown} of {total}"
 msgstr "{shown} af {total}"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} person"
-msgstr[1] "{n} personer"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Version {n}"
 msgstr ""
@@ -4098,9 +3981,8 @@ msgstr "Type"
 msgid "Folders to pull from"
 msgstr "Mapper, der hentes fra"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "Gruppér meddelelser efter samtale"
+msgstr ""
 
 msgid "File"
 msgstr "Fil"
@@ -4324,16 +4206,14 @@ msgstr "Gem mail ukrypteret?"
 msgid "Store Unencrypted"
 msgstr "Gem ukrypteret"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "Rediger alias"
+msgstr ""
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
-#, fuzzy
 msgid "Edit Task"
-msgstr "Rediger mærkat"
+msgstr ""
 
 msgid "New Event"
 msgstr "Ny begivenhed"
@@ -4436,17 +4316,13 @@ msgstr ""
 "Slet kun denne begivenhed, denne og de efterfølgende eller alle begivenheder "
 "i serien."
 
-#, fuzzy
 msgid "Answer a Repeating Event?"
-msgstr "Rediger en tilbagevendende begivenhed?"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Answer for only this event, this and the ones after it, or every event in "
 "the series."
 msgstr ""
-"Rediger kun denne begivenhed, denne og de efterfølgende eller alle "
-"begivenheder i serien."
 
 msgid "Only This Event"
 msgstr "Kun denne begivenhed"
@@ -4499,13 +4375,11 @@ msgstr "I morgen"
 msgid "Repeats"
 msgstr "Gentages"
 
-#, fuzzy
 msgid "Mark as Not Completed"
-msgstr "Mailcachen er ikke konverteret"
+msgstr ""
 
-#, fuzzy
 msgid "Mark as Completed"
-msgstr "Markér som læst"
+msgstr ""
 
 msgid "Overdue"
 msgstr ""
@@ -4524,9 +4398,8 @@ msgstr[1] "Indlæser kalendere: {names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Kunne ikke gemme ændringen i {calendar}: {e}"
 
-#, fuzzy
 msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr "Kunne ikke føje til kalenderen: {e}"
+msgstr ""
 
 msgid "{n} minutes after"
 msgstr "{n} minutter efter"
@@ -4640,9 +4513,8 @@ msgstr "fjerde"
 msgid "fifth"
 msgstr "femte"
 
-#, fuzzy
 msgid "Calendar color"
-msgstr "Kalender"
+msgstr ""
 
 msgid "Not supported by {provider}"
 msgstr ""
@@ -4667,11 +4539,10 @@ msgstr "Kunne ikke læse filen: {e}"
 msgid "The file holds no events."
 msgstr "Filen indeholder ingen begivenheder."
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "Importér begivenheder"
-msgstr[1] "Importér begivenheder"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Import"
 msgstr "Importér"
@@ -4752,21 +4623,16 @@ msgstr "Slet {name}?"
 msgid "The calendar and every event in it are deleted from this computer."
 msgstr "Kalenderen og alle dens begivenheder slettes fra denne computer."
 
-#, fuzzy
 msgid "{name} Cannot Be Deleted"
-msgstr "Mailcachen kan ikke låses op"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Evolution Data Server will not allow this to be deleted. You can instead "
 "switch it off in Settings."
 msgstr ""
-"Meddelelsen i denne samtale slettes. Du kan slå denne advarsel fra i "
-"Indstillinger."
 
-#, fuzzy
 msgid "Open Settings"
-msgstr "Indstillinger"
+msgstr ""
 
 msgid "Previous Day"
 msgstr "Forrige dag"
@@ -4783,11 +4649,10 @@ msgstr "I går"
 msgid "No events in the week ahead."
 msgstr "Ingen begivenheder i den kommende uge."
 
-#, fuzzy
 msgid "No events in the next {n} day."
 msgid_plural "No events in the next {n} days."
-msgstr[0] "Ingen begivenheder de næste 60 dage."
-msgstr[1] "Ingen begivenheder de næste 60 dage."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Nothing Coming Up"
 msgstr "Intet planlagt"
@@ -4946,9 +4811,8 @@ msgstr "Navn og farve…"
 msgid "Color…"
 msgstr "Farve…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "Tilføj alias…"
+msgstr ""
 
 msgid "Refresh"
 msgstr "Opdatér"
@@ -4956,32 +4820,26 @@ msgstr "Opdatér"
 msgid "Delete Calendar…"
 msgstr "Slet kalender…"
 
-#, fuzzy
 msgid "Overdue since {date}"
-msgstr "Siden {date}"
+msgstr ""
 
-#, fuzzy
 msgid "Due {date}"
-msgstr "Dato: {date}"
+msgstr ""
 
-#, fuzzy
 msgid "Due Today"
-msgstr "I dag"
+msgstr ""
 
-#, fuzzy
 msgid "Due Tomorrow"
-msgstr "I morgen"
+msgstr ""
 
 msgid "Due in a Week"
 msgstr ""
 
-#, fuzzy
 msgid "No Due Date"
-msgstr "Forfaldsdato"
+msgstr ""
 
-#, fuzzy
 msgid "New Task Here"
-msgstr "Ny opgave"
+msgstr ""
 
 msgid "Go to today (T)"
 msgstr "Gå til i dag (T)"
@@ -5032,27 +4890,23 @@ msgid_plural "{n} minutes"
 msgstr[0] "{n} minut"
 msgstr[1] "{n} minutter"
 
-#, fuzzy
 msgid "Tasks"
-msgstr "Ny opgave"
+msgstr ""
 
-#, fuzzy
 msgid "Show tasks in the calendar"
-msgstr "Vis kontoens kalendere"
+msgstr ""
 
 msgid "Each task with a due date, on its day beside the events."
 msgstr ""
 
-#, fuzzy
 msgid "Show completed tasks"
-msgstr "Vis formateret tekst"
+msgstr ""
 
 msgid "Show overdue tasks on today"
 msgstr ""
 
-#, fuzzy
 msgid "Disabled when tasks are not shown in the calendar"
-msgstr "Bruges kun, når klassisk layout er aktiveret."
+msgstr ""
 
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
@@ -5061,29 +4915,24 @@ msgstr ""
 msgid "Appearance"
 msgstr "Udseende"
 
-#, fuzzy
 msgid "Dim past events"
-msgstr "Importér begivenheder"
+msgstr ""
 
-#, fuzzy
 msgid "Show the day's hours"
-msgstr "Vis de vedhæftede filer"
+msgstr ""
 
-#, fuzzy
 msgid "{n} week"
 msgid_plural "{n} weeks"
-msgstr[0] "{n} uge før"
-msgstr[1] "{n} uger før"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "{n} day"
 msgid_plural "{n} days"
-msgstr[0] "for {n} dag siden"
-msgstr[1] "for {n} dage siden"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Coming Up shows"
-msgstr "Kommende"
+msgstr ""
 
 msgid "First day of the week"
 msgstr "Første dag i ugen"
@@ -5154,17 +5003,14 @@ msgid ""
 "later."
 msgstr ""
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "Kalenderfiler"
+msgstr ""
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "Vis eller skjul"
+msgstr ""
 
-#, fuzzy
 msgid "Show Once"
-msgstr "Vises"
+msgstr ""
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Velkommen til Hylki, tidligere {old}"
@@ -5683,9 +5529,8 @@ msgstr "De foretrækker krypteret mail."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Ingen OpenPGP-nøgle: Mail til denne modtager kan ikke krypteres."
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "OpenPGP-nøgle sendt med deres mail (Autocrypt)."
+msgstr ""
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -5712,12 +5557,9 @@ msgstr "OpenPGP-nøgle fra nøgleserveren keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Kan ikke brevflette en krypteret meddelelse"
 
-#, fuzzy
 msgid ""
 "Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
-"Hver meddelelse kræver sin modtagers nøgle. Slå kryptering fra for at bruge "
-"brevfletning."
 
 msgid "Check the From Address"
 msgstr "Kontrollér afsenderadressen"
@@ -5731,42 +5573,28 @@ msgstr "Kontaktgrupper"
 msgid "Choose a CSV File…"
 msgstr "Vælg en CSV-fil…"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
 "→ Encryption, or choose a key in the account’s settings."
 msgstr ""
-"Du har ingen egen OpenPGP-nøgle til {addr}. Generér en under Indstillinger → "
-"OpenPGP, eller vælg en nøgle i kontoindstillingerne."
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
 "it under Settings → Encryption."
 msgstr ""
-"Der findes ingen OpenPGP-nøgle til {addr}. Bed modtageren om den offentlige "
-"nøgle, eller hent den under Indstillinger → OpenPGP."
 
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr "Krypter med nøgler, du ikke har kontrolleret?"
 
-#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
 "Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
-"Det er ikke bekræftet, at nøglerne til {addresses} tilhører modtagerne. Hvis "
-"en nøgle tilhører en anden, kan denne person læse meddelelsen, mens "
-"modtageren ikke kan. Kontrollér en nøgle ved at sammenligne dens "
-"fingeraftryk med ejeren, og markér den som betroet under Indstillinger → "
-"OpenPGP. Send alligevel betyder, at du ikke bliver spurgt om disse nøgler "
-"igen."
 
-#, fuzzy
 msgid "OpenPGP Key"
-msgstr "OpenPGP-nøgler"
+msgstr ""
 
 msgid "In Sequoia’s key store"
 msgstr ""
@@ -5866,17 +5694,14 @@ msgstr "Indsæt efter teksten"
 msgid "Sign with S/MIME"
 msgstr "Signér med S/MIME"
 
-#, fuzzy
 msgid "Encrypt with S/MIME"
-msgstr "Signér med S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr "Krypteret med OpenPGP; kunne ikke dekrypteres"
+msgstr ""
 
 msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
@@ -5884,27 +5709,22 @@ msgstr ""
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "Mail sendt med OpenPGP signeres ikke med S/MIME."
 
-#, fuzzy
 msgid "This message is encrypted with OpenPGP."
-msgstr "Krypteret med OpenPGP"
+msgstr ""
 
-#, fuzzy
 msgid "The subject is not encrypted."
-msgstr "Skjul emnet i krypteret mail"
+msgstr ""
 
-#, fuzzy
 msgid "Cannot Encrypt With S/MIME"
-msgstr "Signér med S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
-msgstr[0] "Modtagere"
-msgstr[1] "Modtagere"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Send Unencrypted"
-msgstr "Gem ukrypteret"
+msgstr ""
 
 msgid "Send Without a Subject?"
 msgstr "Send uden emne?"
@@ -6360,9 +6180,8 @@ msgstr "Føj til kontakter"
 msgid "Directory"
 msgstr "Katalog"
 
-#, fuzzy
 msgid "S/MIME Certificates"
-msgstr "Bekræftelseskode"
+msgstr ""
 
 msgid "Members"
 msgstr "Medlemmer"
@@ -6727,18 +6546,16 @@ msgid_plural "Start a message with download links"
 msgstr[0] "Start en meddelelse med et downloadlink"
 msgstr[1] "Start en meddelelse med downloadlinks"
 
-#, fuzzy
 msgid "One Color"
-msgstr "Farve"
+msgstr ""
 
 msgid "One message"
 msgid_plural "{n} messages"
 msgstr[0] "Én meddelelse"
 msgstr[1] "{n} meddelelser"
 
-#, fuzzy
 msgid "Import All…"
-msgstr "Importér alle"
+msgstr ""
 
 msgid "Search senders and subjects"
 msgstr "Søg efter afsendere og emner"
@@ -6761,21 +6578,17 @@ msgstr "Næste forekomst"
 msgid "Close find"
 msgstr "Luk søgning"
 
-#, fuzzy
 msgid "Icon"
-msgstr "Ikonbjælke"
+msgstr ""
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "Medtag andre mapper"
+msgstr ""
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "Emoji"
+msgstr ""
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "Symbolsk"
+msgstr ""
 
 msgid "Search folders"
 msgstr "Søg i mapper"
@@ -6801,13 +6614,11 @@ msgstr "Næste meddelelse"
 msgid "Previous message"
 msgstr "Forrige meddelelse"
 
-#, fuzzy
 msgid "Move down the list without opening"
-msgstr "Markér denne række uden at åbne den"
+msgstr ""
 
-#, fuzzy
 msgid "Move up the list without opening"
-msgstr "Markér denne række uden at åbne den"
+msgstr ""
 
 msgid "Open the message the cursor is on"
 msgstr "Åbn meddelelsen ved markøren"
@@ -6827,44 +6638,35 @@ msgstr "Næste meddelelse i samtalen"
 msgid "Previous message in the conversation"
 msgstr "Forrige meddelelse i samtalen"
 
-#, fuzzy
 msgid "Expand every message of the conversation"
-msgstr "Fold alle meddelelser i samtalen ud eller sammen"
+msgstr ""
 
-#, fuzzy
 msgid "Collapse every message of the conversation"
-msgstr "Fold alle meddelelser i samtalen ud eller sammen"
+msgstr ""
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "Åbn eller fold en samtale sammen i listen"
+msgstr ""
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "Åbn eller fold en samtale sammen i listen"
+msgstr ""
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Vises i meddelelsesoverskriften og skrivevinduet."
+msgstr ""
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Videresend"
+msgstr ""
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr "Vises i meddelelsesoverskriften og skrivevinduet."
+msgstr ""
 
 msgid "Reply to all"
 msgstr "Svar alle"
 
-#, fuzzy
 msgid "Reply in a window"
-msgstr "Skriv i et vindue"
+msgstr ""
 
-#, fuzzy
 msgid "Reply to all in a window"
-msgstr "Svar eller svar alle i et vindue"
+msgstr ""
 
 msgid "Forward in a window"
 msgstr "Videresend i et vindue"
@@ -6899,16 +6701,14 @@ msgstr "Markér som læst"
 msgid "Mark the conversation as unread and close it"
 msgstr "Markér samtalen som ulæst, og luk den"
 
-#, fuzzy
 msgid "Mark as unread"
-msgstr "Markér som ulæst"
+msgstr ""
 
 msgid "Mark as unread from this message on and close it"
 msgstr "Markér fra denne meddelelse og frem som ulæst, og luk samtalen"
 
-#, fuzzy
 msgid "Mark as unread from this message on"
-msgstr "Markér fra denne meddelelse og frem som ulæst, og luk samtalen"
+msgstr ""
 
 msgid "Select this row without opening it"
 msgstr "Markér denne række uden at åbne den"
@@ -6925,9 +6725,8 @@ msgstr "Fortryd seneste handling"
 msgid "Show the plain text or the formatted text"
 msgstr "Vis ren eller formateret tekst"
 
-#, fuzzy
 msgid "Load remote content"
-msgstr "Indlæs altid eksternt indhold"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Udskriv den meddelelse, du læser"
@@ -6947,9 +6746,8 @@ msgstr "Ny meddelelse fra en skabelon"
 msgid "Check for new mail"
 msgstr "Tjek for ny mail"
 
-#, fuzzy
 msgid "Show the keyboard shortcuts"
-msgstr "Tastaturgenveje"
+msgstr ""
 
 msgid "Command palette: search actions, folders and tags"
 msgstr "Kommandopalet: søg i handlinger, mapper og mærkater"
@@ -6960,9 +6758,8 @@ msgstr "Kommandopalet, kun handlinger"
 msgid "Open a message or mbox file"
 msgstr "Åbn en meddelelses- eller mbox-fil"
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "Slå fokustilstand til eller fra"
+msgstr ""
 
 msgid "Collapse or expand the sidebar"
 msgstr "Fold sidepanelet sammen eller ud"
@@ -6970,16 +6767,14 @@ msgstr "Fold sidepanelet sammen eller ud"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Vis eller skjul konti i sidepanelet"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Vis knappen Ny meddelelse"
+msgstr ""
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr "Vis konsollen (når konsoltilstand er slået til i Indstillinger)"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Slå fokustilstand til eller fra"
+msgstr ""
 
 msgid "Turn Focus Mode on or off"
 msgstr "Slå fokustilstand til eller fra"
@@ -6987,21 +6782,17 @@ msgstr "Slå fokustilstand til eller fra"
 msgid "Turn fullscreen on or off"
 msgstr "Slå fuld skærm til eller fra"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Vis eller skjul mærkater"
+msgstr ""
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Vis eller skjul mærkater"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Zoom ind eller ud i meddelelsen"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Zoom ind eller ud i meddelelsen"
+msgstr ""
 
 msgid "Reset the message zoom"
 msgstr "Nulstil meddelelsens zoom"
@@ -7009,9 +6800,8 @@ msgstr "Nulstil meddelelsens zoom"
 msgid "Show the status bar (also: long-press Refresh)"
 msgstr "Vis statuslinjen (eller hold Opdatér nede)"
 
-#, fuzzy
 msgid "The number keys add and remove tags."
-msgstr "Tilføj og fjern mærkater"
+msgstr ""
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
@@ -7019,9 +6809,8 @@ msgstr ""
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr ""
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "Filen er ikke en tekstfil"
+msgstr ""
 
 msgid "Text fields and the composer need this key."
 msgstr ""
@@ -7062,58 +6851,46 @@ msgstr ""
 "• Opdatering af “xdg-desktop-portal” efterfulgt af nyt login kan løse "
 "problemet med at åbne links direkte"
 
-#, fuzzy
 msgid "Keep Folders"
-msgstr "Mapper"
+msgstr ""
 
-#, fuzzy
 msgid "Folders the account does not have are created."
-msgstr "Mapper på denne konto kan ikke indeholde andre mapper."
+msgstr ""
 
-#, fuzzy
 msgid "it could not be read"
-msgstr "Filen kunne ikke åbnes"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Files"
-msgstr "Tilføj filter"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Folders"
-msgstr "Tilføj mappe"
+msgstr ""
 
-#, fuzzy
 msgid "No messages"
-msgstr "Ingen meddelelser"
+msgstr ""
 
-#, fuzzy
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] "I {folder}"
-msgstr[1] "I {folder}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Import Mail"
-msgstr "Importér fra mail"
+msgstr ""
 
-#, fuzzy
 msgid "Add Files…"
-msgstr "Tilføj filter…"
+msgstr ""
 
-#, fuzzy
 msgid ".eml, .msg and mbox files"
-msgstr "Åbn en meddelelses- eller mbox-fil"
+msgstr ""
 
-#, fuzzy
 msgid "Add Folders…"
-msgstr "Tilføj mappe"
+msgstr ""
 
 msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
-#, fuzzy
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr "Microsoft 365-konti søger efter ny mail med intervallet ovenfor."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Til-feltet skal indeholde feltet med adressen, f.eks. {{Email}}."
@@ -7321,13 +7098,11 @@ msgstr "Videresendt"
 msgid "Snoozed until {when}"
 msgstr "Udskudt til {when}"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "Mapper"
+msgstr ""
 
-#, fuzzy
 msgid "Show replies"
-msgstr "Vis modtagere"
+msgstr ""
 
 msgid "In {folder}"
 msgstr "I {folder}"
@@ -7369,9 +7144,8 @@ msgstr "Kopieret"
 msgid "Puts the code on the clipboard"
 msgstr "Kopierer koden til udklipsholderen"
 
-#, fuzzy
 msgid "Not sent:"
-msgstr "Vises ikke"
+msgstr ""
 
 msgid "The actions above the list apply to all of them."
 msgstr "Handlingerne over listen gælder for alle de valgte meddelelser."
@@ -7427,11 +7201,8 @@ msgstr ""
 "Zoomniveau for meddelelsen. Klik eller tryk på Ctrl+0 for at vende tilbage "
 "til standardniveauet."
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
 msgstr ""
-"Zoomniveau for meddelelsen. Klik eller tryk på Ctrl+0 for at vende tilbage "
-"til standardniveauet."
 
 msgid "Show quoted text"
 msgstr "Vis citeret tekst"
@@ -7589,13 +7360,10 @@ msgstr "Nøglen findes ikke længere i din nøglering."
 msgid "Key trusted."
 msgstr "Nøgle betroet."
 
-#, fuzzy
 msgid ""
 "Generate a key of your own first (Settings → Encryption): trusting a key "
 "means signing it with yours."
 msgstr ""
-"Generér først din egen nøgle (Indstillinger → OpenPGP): At markere en nøgle "
-"som betroet betyder, at du signerer den med din egen."
 
 msgid "From:"
 msgstr "Fra:"
@@ -7738,9 +7506,8 @@ msgstr "Afmeld…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Åbner listens afmeldingsside i din browser"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "Åbn meddelelsesfil"
+msgstr ""
 
 msgid "Close Others"
 msgstr ""
@@ -7772,38 +7539,32 @@ msgstr ""
 msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
 
-#, fuzzy
 msgid "Enter the passphrase of your key to sign this message."
-msgstr "Indtast adgangskoden for at logge ind."
+msgstr ""
 
-#, fuzzy
 msgid "Passphrase Needed"
-msgstr "Adgangssætning"
+msgstr ""
 
-#, fuzzy
 msgid "Unlock"
-msgstr "Ur"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Adgangssætning"
 
-#, fuzzy
 msgid "Remember passphrase"
-msgstr "Bekræft adgangssætning"
+msgstr ""
 
 msgid "In the keyring. Whoever can unlock that can use the key."
 msgstr ""
 
-#, fuzzy
 msgid "issued by {issuer}"
-msgstr "Signeret af {signer}"
+msgstr ""
 
 msgid "Paste the fingerprint they gave you"
 msgstr ""
 
-#, fuzzy
 msgid "The fingerprints match."
-msgstr "Filen er tom."
+msgstr ""
 
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
@@ -7814,9 +7575,8 @@ msgstr ""
 msgid "Subkey"
 msgstr ""
 
-#, fuzzy
 msgid "created {date}"
-msgstr "Dato: {date}"
+msgstr ""
 
 msgid "expires {date}"
 msgstr "udløber {date}"
@@ -7824,13 +7584,11 @@ msgstr "udløber {date}"
 msgid "expired {date}"
 msgstr "udløb {date}"
 
-#, fuzzy
 msgid "Not valid"
-msgstr "Ikke installeret"
+msgstr ""
 
-#, fuzzy
 msgid "secret key available"
-msgstr "Ingen forhåndsvisning tilgængelig"
+msgstr ""
 
 msgid "Fingerprint"
 msgstr ""
@@ -7859,34 +7617,26 @@ msgstr ""
 msgid "Keys"
 msgstr ""
 
-#, fuzzy
 msgid "Key Details"
-msgstr "Detaljer"
+msgstr ""
 
-#, fuzzy
 msgid "Forget Passphrase"
-msgstr "Adgangssætning"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm {version} found."
-msgstr "GnuPG {version} fundet."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
-"GnuPG blev ikke fundet. Installér pakken gnupg for at læse krypteret mail og "
-"kontrollere signaturer."
 
-#, fuzzy
 msgid "No certificate of your own"
-msgstr "Notifikationsknapper"
+msgstr ""
 
 msgid "Import one with gpgsm --import."
 msgstr ""
 
-#, fuzzy
 msgid "Other People’s Certificates"
-msgstr "Andres nøgler"
+msgstr ""
 
 msgid "{n} certificate, from signed mail or a directory"
 msgid_plural "{n} certificates, from signed mail or a directory"
@@ -8054,14 +7804,11 @@ msgstr "Eksportér offentlig nøgle"
 msgid "Delete Your Key?"
 msgstr "Slet din nøgle?"
 
-#, fuzzy
 msgid ""
 "{uid} will be removed from Sequoia’s key store, secret half included, so sq "
 "loses it too. Mail encrypted to it can never be read again, unless you have "
 "a backup of the key."
 msgstr ""
-"{uid} fjernes, inklusive den private del. Mail krypteret til nøglen kan "
-"aldrig læses igen, medmindre du har en sikkerhedskopi af nøglen."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "
@@ -8398,19 +8145,14 @@ msgstr ""
 "Når funktionen er slået fra, vises kun den samlede sektion. Skift med "
 "Ctrl+Shift+A eller hovedmenuen."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
 msgstr ""
-"Når funktionen er slået fra, vises kun den samlede sektion. Skift med "
-"Ctrl+Shift+A eller hovedmenuen."
 
-#, fuzzy
 msgid "Top of the sidebar"
-msgstr "Fold sidepanelet sammen"
+msgstr ""
 
-#, fuzzy
 msgid "Bottom of the sidebar"
-msgstr "Nederst i vinduet"
+msgstr ""
 
 msgid "All Inboxes"
 msgstr "Alle indbakker"
@@ -8445,9 +8187,8 @@ msgstr "Øverst på listen"
 msgid "Bottom of the list"
 msgstr "Nederst på listen"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "Skjul citeret tekst"
+msgstr ""
 
 msgid "Theme"
 msgstr "Tema"
@@ -8521,33 +8262,28 @@ msgstr ""
 msgid "Press a key for “{action}”."
 msgstr ""
 
-#, fuzzy
 msgid "Set Shortcut"
-msgstr "Tastaturgenveje"
+msgstr ""
 
-#, fuzzy
 msgid "Remove Key"
-msgstr "Fjern denne nøgle?"
+msgstr ""
 
-#, fuzzy
 msgid "Replace"
-msgstr "Besvaret"
+msgstr ""
 
 msgid ""
 "{key} is already the key for “{action}”. Press Return to replace it, or "
 "press another key."
 msgstr ""
 
-#, fuzzy
 msgid "Restore the Default Shortcuts?"
-msgstr "Gendan standardindstillinger"
+msgstr ""
 
 msgid "Every key changed here goes back to its default."
 msgstr ""
 
-#, fuzzy
 msgid "Restore"
-msgstr "Genstart"
+msgstr ""
 
 msgid "Filters"
 msgstr "Filtre"
@@ -8749,9 +8485,8 @@ msgstr ""
 msgid "Expand conversations by default"
 msgstr "Fold samtaler ud som standard"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "Vis som liste"
+msgstr ""
 
 msgid "In the one-line list, under the message each one answers."
 msgstr ""
@@ -8798,13 +8533,11 @@ msgstr "Når læserækkefølgen følges, placeres den, hvor samtalen slutter."
 msgid "Attachments on each message"
 msgstr "Vedhæftede filer på hver meddelelse"
 
-#, fuzzy
 msgid "Show attached messages in full"
-msgstr "Vis meddelelsen, som den sendes"
+msgstr ""
 
-#, fuzzy
 msgid "Below the message they came with."
-msgstr "Send den meddelelse, du skriver"
+msgstr ""
 
 msgid "Attachment drawer"
 msgstr "Panel med vedhæftede filer"
@@ -8826,14 +8559,10 @@ msgstr ""
 "indstillinger frem for deres egne. Aktivér den med Ctrl+Shift+F eller i "
 "hovedmenuen."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
-"Når tilstanden er aktiv, følger meddelelseslisten og læseruden denne sides "
-"indstillinger frem for deres egne. Aktivér den med Ctrl+Shift+F eller i "
-"hovedmenuen."
 
 msgid "Start in Focus Mode"
 msgstr "Start i fokustilstand"
@@ -8974,9 +8703,8 @@ msgstr "Når slået fra, hentes forhåndsvisninger heller ikke."
 msgid "Group by date"
 msgstr "Gruppér efter dato"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "Vis knappen Ny meddelelse"
+msgstr ""
 
 msgid "Avatars and Tags"
 msgstr "Afsenderbilleder og mærkater"
@@ -9034,16 +8762,14 @@ msgstr ""
 "Forøg følsomheden, hvis strygninger ikke når langt nok. Træk med musen "
 "påvirkes ikke."
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "Vis dine egne svar i meddelelseslisten"
+msgstr ""
 
 msgid "Only on hover"
 msgstr ""
 
-#, fuzzy
 msgid "Position"
-msgstr "destination"
+msgstr ""
 
 msgid "Columns"
 msgstr "Kolonner"
@@ -9127,13 +8853,11 @@ msgstr "Vis konti"
 msgid "Show New Message button"
 msgstr "Vis knappen Ny meddelelse"
 
-#, fuzzy
 msgid "Refresh button position"
-msgstr "Placering af svarfeltet"
+msgstr ""
 
-#, fuzzy
 msgid "Show folders on long press in rail"
-msgstr "Vis afsenderlogoer"
+msgstr ""
 
 msgid "Disabled when sidebar is expanded"
 msgstr ""
@@ -9176,9 +8900,8 @@ msgstr "Vis samlet antal meddelelser"
 msgid "Beside each folder's unread count."
 msgstr "Ved siden af antallet af ulæste i hver mappe."
 
-#, fuzzy
 msgid "Show unread counts on Trash and Junk"
-msgstr "Denne konto (undtagen papirkurv og spam)"
+msgstr ""
 
 msgid "Highlight only new unread mail"
 msgstr "Fremhæv kun ny ulæst mail"
@@ -9236,13 +8959,11 @@ msgstr ""
 "Elementerne nedenfor er foldet sammen i ikonbjælken ved opstart. Hold et "
 "element nede for at åbne det."
 
-#, fuzzy
 msgid "Disabled when classic layout is enabled"
-msgstr "Bruges kun, når klassisk layout er aktiveret."
+msgstr ""
 
-#, fuzzy
 msgid "Disabled when standard layout is enabled"
-msgstr "Bruges kun, når klassisk layout er aktiveret."
+msgstr ""
 
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
@@ -9335,13 +9056,11 @@ msgstr "Systemsprog ({language})"
 msgid "Forget this word"
 msgstr "Glem dette ord"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "Filen kunne ikke åbnes"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "Kunne ikke oversætte"
+msgstr ""
 
 msgid "Print Message"
 msgstr "Udskriv meddelelse"
@@ -9385,9 +9104,8 @@ msgstr "Grammatikkontrol mislykkedes: {error}"
 msgid "No suggestions"
 msgstr "Ingen forslag"
 
-#, fuzzy
 msgid "Remove Link"
-msgstr "Fjern handling"
+msgstr ""
 
 msgid "Spelling Language"
 msgstr "Stavekontrollens sprog"
@@ -9479,82 +9197,65 @@ msgstr "Indsæt link"
 msgid "Insert"
 msgstr "Indsæt"
 
-#, fuzzy
 msgid "Could not read the task lists: {e}"
-msgstr "Kunne ikke tilføje opgaven: {e}"
+msgstr ""
 
 #. Never narrower than All Tasks: the panel is held wide enough for it
 #. and every button beside it, and a longer name shortens instead.
-#, fuzzy
 msgid "All Tasks"
-msgstr "Alle nøgler"
+msgstr ""
 
-#, fuzzy
 msgid "Next due {date}"
-msgstr "udløber {date}"
+msgstr ""
 
-#, fuzzy
 msgid "Task completed"
-msgstr "Opgaveliste"
+msgstr ""
 
-#, fuzzy
 msgid "Task moved"
-msgstr "Opgaveliste"
+msgstr ""
 
-#, fuzzy
 msgid "Task deleted"
-msgstr "Opgaveliste"
+msgstr ""
 
-#, fuzzy
 msgid "Task Lists"
-msgstr "Opgaveliste"
+msgstr ""
 
-#, fuzzy
 msgid "Show Only This List"
-msgstr "Vis kun denne type"
+msgstr ""
 
-#, fuzzy
 msgid "Task Lists: {n} hidden"
 msgid_plural "Task Lists: {n} hidden"
-msgstr[0] "Kalendere: {n} skjult"
-msgstr[1] "Kalendere: {n} skjulte"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "This Week"
-msgstr "Uge"
+msgstr ""
 
 msgid "Completed ({n})"
 msgstr ""
 
-#, fuzzy
 msgid "Add to {list}"
-msgstr "Tilføj alias"
+msgstr ""
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
 msgstr ""
 
-#, fuzzy
 msgid "No Task Lists"
-msgstr "Opgaveliste"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
 msgstr ""
-"Login på Google og Microsoft 365 sker via GNOME Onlinekonti. Tilføj kontoen "
-"dér med Kalender aktiveret, så vises dens kalendere her."
 
 msgid "Every Task List Hidden"
 msgstr ""
 
-#, fuzzy
 msgid "No Tasks"
-msgstr "Ny opgave"
+msgstr ""
 
-#, fuzzy
 msgid "Delete “{task}”?"
-msgstr "Slet »{name}«?"
+msgstr ""
 
 msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
@@ -9621,9 +9322,8 @@ msgstr "Anvend filtre"
 msgid "Edit Filter…"
 msgstr "Rediger filter…"
 
-#, fuzzy
 msgid "Delete Old Messages…"
-msgstr "Slet {n} meddelelser"
+msgstr ""
 
 msgid "Rename Folder…"
 msgstr "Omdøb mappe…"
@@ -9679,9 +9379,8 @@ msgstr "Rediger smartmappe…"
 msgid "Delete Smart Folder…"
 msgstr "Slet smartmappe…"
 
-#, fuzzy
 msgid "Downloads"
-msgstr "Hent"
+msgstr ""
 
 msgid "Music"
 msgstr ""
@@ -9689,35 +9388,30 @@ msgstr ""
 msgid "Videos"
 msgstr ""
 
-#, fuzzy
 msgid "Projects"
-msgstr "Projekt"
+msgstr ""
 
 msgid "Envelope"
 msgstr ""
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "Indsæt som ren tekst"
+msgstr ""
 
 msgid "Paperclip"
 msgstr ""
 
-#, fuzzy
 msgid "Important"
-msgstr "Prioritet"
+msgstr ""
 
 msgid "Bookmark"
 msgstr ""
 
-#, fuzzy
 msgid "Conversation"
-msgstr "Samtaler"
+msgstr ""
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "Personlig"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -9743,9 +9437,8 @@ msgstr ""
 msgid "Food"
 msgstr ""
 
-#, fuzzy
 msgid "Nature"
-msgstr "Signatur"
+msgstr ""
 
 msgid "Activities"
 msgstr ""
@@ -9757,16 +9450,14 @@ msgid "Bell"
 msgstr ""
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
-msgstr "Dokumenter"
+msgstr ""
 
 msgid "Spreadsheet"
 msgstr ""
 
-#, fuzzy
 msgid "Presentation"
-msgstr "destination"
+msgstr ""
 
 msgid "Pencil"
 msgstr ""
@@ -9774,20 +9465,17 @@ msgstr ""
 msgid "Book"
 msgstr ""
 
-#, fuzzy
 msgid "Certificate"
-msgstr "Bekræftelseskode"
+msgstr ""
 
 msgid "Package"
 msgstr ""
 
-#, fuzzy
 msgid "Printer"
-msgstr "Udskriv…"
+msgstr ""
 
-#, fuzzy
 msgid "Code"
-msgstr "Kopiér kode"
+msgstr ""
 
 msgid "Terminal"
 msgstr ""
@@ -9801,13 +9489,11 @@ msgstr ""
 msgid "Puzzle"
 msgstr ""
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "Lys"
+msgstr ""
 
-#, fuzzy
 msgid "Computer"
-msgstr "Skrivevindue"
+msgstr ""
 
 msgid "Camera"
 msgstr ""
@@ -9815,24 +9501,21 @@ msgstr ""
 msgid "Picture"
 msgstr "Billede"
 
-#, fuzzy
 msgid "Music note"
-msgstr "er ikke"
+msgstr ""
 
 msgid "Cloud"
 msgstr ""
 
-#, fuzzy
 msgid "Sun"
-msgstr "Lyd"
+msgstr ""
 
 msgid "Moon"
 msgstr ""
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "Felter"
+msgstr ""
 
 msgid "Lock"
 msgstr ""
@@ -9840,28 +9523,23 @@ msgstr ""
 msgid "Key"
 msgstr "Nøgle"
 
-#, fuzzy
 msgid "Verified"
-msgstr "Bekræftet afsender"
+msgstr ""
 
-#, fuzzy
 msgid "Check mark"
-msgstr "Kontrolværktøj"
+msgstr ""
 
-#, fuzzy
 msgid "Information"
-msgstr "Invitation"
+msgstr ""
 
 msgid "Warning"
 msgstr ""
 
-#, fuzzy
 msgid "Question"
-msgstr "Ingen forslag"
+msgstr ""
 
-#, fuzzy
 msgid "Symbols"
-msgstr "Symbolsk"
+msgstr ""
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
@@ -10091,9 +9769,8 @@ msgstr ""
 "Kunne ikke læse adgangskoden til {email} fra nøgleringen ({e}). Der prøves "
 "igen ved næste forbindelse."
 
-#, fuzzy
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr "Kunne stadig ikke sende »{subject}«: {e}"
+msgstr ""
 
 msgid "Still could not send “{subject}”: {e}"
 msgstr "Kunne stadig ikke sende »{subject}«: {e}"
@@ -10103,18 +9780,15 @@ msgid ""
 "could not be opened."
 msgstr ""
 
-#, fuzzy
 msgid "The draft is not an encrypted message."
-msgstr "Kladden er ikke en OpenPGP-meddelelse."
+msgstr ""
 
 msgid "The draft could not be decrypted."
 msgstr "Kladden kunne ikke dekrypteres."
 
-#, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
-"ingen egen OpenPGP-nøgle til {addr}; generér en under Indstillinger → OpenPGP"
 
 msgid ""
 "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign "
@@ -10123,14 +9797,11 @@ msgstr ""
 "Intet S/MIME-certifikat til {address}. Importér et med gpgsm, eller slå "
 "Signér med S/MIME fra i menuen Send."
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} has no private key. Import the "
 "certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
 "off Sign with S/MIME in the Send menu."
 msgstr ""
-"Intet S/MIME-certifikat til {address}. Importér et med gpgsm, eller slå "
-"Signér med S/MIME fra i menuen Send."
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -10218,24 +9889,18 @@ msgstr "Kunne ikke fjerne den vedhæftede fil: {e}"
 
 #. Signed in through Hylki's own Microsoft app (#329) rather
 #. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-#, fuzzy
 msgid ""
 "Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
 "Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
-"Microsoft accepterede ikke det gemte login til {email}. Åbn Indstillinger → "
-"Mailkonti i Hylki, og log ind på kontoen igen."
 
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
-#, fuzzy
 msgid ""
 "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
 "next sync."
 msgstr ""
-"Kunne ikke læse adgangskoden til {email} fra nøgleringen ({e}). Der prøves "
-"igen ved næste forbindelse."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "Den vedhæftede fil findes ikke længere i meddelelsen på serveren"
@@ -10303,16 +9968,14 @@ msgid ""
 "This server does not store tags, so they are kept on this computer only."
 msgstr "Serveren gemmer ikke mærkater, så de opbevares kun på denne computer."
 
-#, fuzzy
 msgid "Could not tag messages: {e}"
-msgstr "Kunne ikke mærke meddelelsen: {e}"
+msgstr ""
 
 msgid "Could not update message: {e}"
 msgstr "Kunne ikke opdatere meddelelsen: {e}"
 
-#, fuzzy
 msgid "Could not update messages: {e}"
-msgstr "Kunne ikke opdatere meddelelsen: {e}"
+msgstr ""
 
 msgid "Could not change the star: {e}"
 msgstr "Kunne ikke ændre stjernemarkeringen: {e}"
@@ -10555,9 +10218,8 @@ msgstr "Tilføj filter…"
 msgid "Run every filter over the mail already in your inboxes"
 msgstr "Kør alle filtre på den mail, der allerede ligger i dine indbakker"
 
-#, fuzzy
 msgid "Keys are managed under Encryption in the sidebar."
-msgstr "Nøgler administreres under OpenPGP i sidepanelet."
+msgstr ""
 
 msgid "Automatic uses the key whose address matches."
 msgstr "Automatisk bruger nøglen med den matchende adresse."
@@ -10565,9 +10227,8 @@ msgstr "Automatisk bruger nøglen med den matchende adresse."
 msgid "Sign messages by default"
 msgstr "Signér meddelelser som standard"
 
-#, fuzzy
 msgid "Encrypt when every recipient has a key"
-msgstr "Krypter med alle modtageres OpenPGP-nøgler"
+msgstr ""
 
 msgid "Hide the subject of encrypted mail"
 msgstr "Skjul emnet i krypteret mail"
@@ -10587,29 +10248,25 @@ msgstr "Krypter som standard"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "Mail til personer, der også ønsker kryptering, krypteres."
 
-#, fuzzy
 msgid "Certificates are listed under Encryption in the sidebar."
-msgstr "Nøgler administreres under OpenPGP i sidepanelet."
+msgstr ""
 
 msgid "The Send menu turns it off for one message."
 msgstr "Brug menuen Send til at slå det fra for én meddelelse."
 
-#, fuzzy
 msgid "Encrypt when possible"
-msgstr "Krypteret og signeret"
+msgstr ""
 
-#, fuzzy
 msgid "When every recipient has a certificate."
-msgstr "Krypter med alle modtageres OpenPGP-nøgler"
+msgstr ""
 
 msgid ""
 "Certificates come with signed mail. An organization’s LDAP directory can "
 "have more, for example at {address}. It is told the addresses you write to."
 msgstr ""
 
-#, fuzzy
 msgid "Certificate directory"
-msgstr "Bekræftelseskode"
+msgstr ""
 
 msgid "GNOME Online Account"
 msgstr "GNOME Onlinekonto"
@@ -10905,17 +10562,14 @@ msgstr "Tilføj mærkat…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Søg i alle postkasser efter mærkater tilføjet af andre mailklienter"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP-nøgler"
+msgstr ""
 
-#, fuzzy
 msgid "Newer version"
-msgstr "Slet samtale"
+msgstr ""
 
-#, fuzzy
 msgid "Version {n} of {total}"
-msgstr "{n} af {total}"
+msgstr ""
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Login og aktivering af Kalender findes i GNOME-indstillingerne."
@@ -10935,16 +10589,14 @@ msgstr "Konfigureret i Evolution"
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr "Evolution Data Server opbevarer den; login ændres i Evolution."
 
-#, fuzzy
 msgid "Kept on this computer"
-msgstr "Gemt på denne computer."
+msgstr ""
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "I {places}"
+msgstr ""
 
 msgid "Add Account"
 msgstr "Tilføj konto"
@@ -10991,9 +10643,8 @@ msgstr "Deres kalendere er endnu ikke tilføjet."
 msgid "Show its calendars"
 msgstr "Vis kontoens kalendere"
 
-#, fuzzy
 msgid "Show its calendars and task lists"
-msgstr "Vis kontoens kalendere"
+msgstr ""
 
 msgid "A CardDAV account in Settings → Contacts"
 msgstr "En CardDAV-konto under Indstillinger → Kontakter"
@@ -11213,9 +10864,8 @@ msgstr "Træder i kraft efter genstart."
 msgid "Conversations mark each message as it comes into view."
 msgstr "I samtaler markeres hver meddelelse som læst, når den vises."
 
-#, fuzzy
 msgid "Mark as read when moved to Trash"
-msgstr "Markér som læst eller ulæst"
+msgstr ""
 
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Skalér brede meddelelser, så de passer i læseruden"
@@ -11226,9 +10876,8 @@ msgstr "Enkelte meddelelser som kort"
 msgid "Off fills the pane edge to edge."
 msgstr "Når slået fra, fyldes ruden fra kant til kant."
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "Åbn meddelelser i læsevisning."
+msgstr ""
 
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
@@ -11398,9 +11047,8 @@ msgstr "Konsoltilstand"
 msgid "Shows a console in the status bar."
 msgstr "Viser en konsol i statuslinjen."
 
-#, fuzzy
 msgid "Check for updates"
-msgstr "Tjek for ny mail"
+msgstr ""
 
 msgid "Asks the server this copy was installed from, once a day."
 msgstr ""
@@ -11627,68 +11275,3 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "Læserude til højre for listen, under den eller skjult"
-
-#~ msgid "Copy All To…"
-#~ msgstr "Kopiér alle til…"
-
-#~ msgid "Hover Actions"
-#~ msgstr "Handlinger ved markør"
-
-#~ msgid "Show actions on hover"
-#~ msgstr "Vis handlinger, når markøren føres over"
-
-#, fuzzy
-#~ msgid "Plain Emoji"
-#~ msgstr "Emoji"
-
-#, fuzzy
-#~ msgid "In one color, like the other icons."
-#~ msgstr "Medtag andre mapper"
-
-#, fuzzy
-#~ msgid "This emoji has no plain version."
-#~ msgstr "Denne konto har ingen skabelonmappe."
-
-#~ msgid "This list"
-#~ msgstr "Denne liste"
-
-#~ msgid ""
-#~ "Move down or up the list without opening; while reading, open the next or "
-#~ "previous conversation"
-#~ msgstr ""
-#~ "Gå ned eller op på listen uden at åbne; åbn næste eller forrige samtale "
-#~ "under læsning"
-
-#~ msgid "Next or previous message in the conversation"
-#~ msgstr "Næste eller forrige meddelelse i samtalen"
-
-#, fuzzy
-#~ msgid ""
-#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
-#~ "Settings leaves it out here instead."
-#~ msgstr "Evolution Data Server opbevarer den; login ændres i Evolution."
-
-#~ msgid ""
-#~ "Your key signs what you send and opens what is encrypted to you. Share "
-#~ "its public half with people who write to you."
-#~ msgstr ""
-#~ "Din nøgle signerer det, du sender, og åbner det, der er krypteret til "
-#~ "dig. Del den offentlige del med personer, der skriver til dig."
-
-#~ msgid ""
-#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
-#~ "its owner before trusting it."
-#~ msgstr ""
-#~ "Nøgler, du krypterer til og kontrollerer signaturer med. Kontrollér en "
-#~ "nøgles fingeraftryk med ejeren, inden du markerer den som betroet."
-
-#~ msgid "Certificates are managed with gpgsm."
-#~ msgstr "Certifikater administreres med gpgsm."
-
-#~ msgid "{account}: {count} message"
-#~ msgid_plural "{account}: {count} messages"
-#~ msgstr[0] "{account}: {count} meddelelse"
-#~ msgstr[1] "{account}: {count} meddelelser"
