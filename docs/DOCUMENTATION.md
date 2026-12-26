@@ -1284,6 +1284,9 @@ service. A meeting someone else organized has **Accept**, **Maybe** and
 **Decline**, which mail the organizer the answer from your account and
 keep it in your copy. For a repeating meeting they ask whether the answer is
 for that event only, that one and the ones after it, or all of them.
+Google takes an answer from one date on only date by date, so on its
+calendars that covers up to 100 dates in the next two years, and a notice
+says where it stopped if the meeting goes on.
 Double-click, or **Edit**, for the editor.
 
 Drag an event to move it, and drag its bottom edge to make it longer or

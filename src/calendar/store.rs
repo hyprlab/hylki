@@ -57,6 +57,13 @@ pub(crate) struct CalInfo {
 }
 
 impl CalInfo {
+    /// Whether Google serves it, however it was set up.
+    pub(crate) fn on_google(&self) -> bool {
+        self.drops_event_color.as_deref() == Some("Google")
+    }
+}
+
+impl CalInfo {
     /// "Account · Calendar", or the calendar alone.
     pub(crate) fn full_name(&self) -> String {
         match &self.account {

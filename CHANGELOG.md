@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Fixed: answering "This and Following" on a Google calendar answered every
+  date**. Declining a repeating meeting from one date on declined the earlier
+  dates too. On Google each date now gets the answer by itself, up to 100 dates
+  and two years ahead, and a notice says where it stopped.
+
 ## 2.3.1 — 2026-12-26
 
 Fixes for the rows of two and three preview lines, mail read with a font of

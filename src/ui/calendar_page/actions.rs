@@ -103,7 +103,7 @@ impl CalendarPage {
             .find(|o| o.key == *key)
     }
 
-    fn master(&self, key: &OccKey) -> Option<Arc<Comp>> {
+    pub(super) fn master(&self, key: &OccKey) -> Option<Arc<Comp>> {
         self.loaded.get(&key.calendar)?.book.comp(&key.uid, "")
     }
 
@@ -628,18 +628,29 @@ impl CalendarPage {
         let me = self.ctx.borrow().me.clone();
         let cal = occ.key.calendar.clone();
         let uid = occ.key.uid.clone();
+        let one_by_one = self.answers_each(occ, scope);
         let Some(l) = self.loaded.get_mut(&cal) else {
             return;
         };
         let Some(series) = l.book.series.get(&uid) else {
             return;
         };
-        let mut given = answer::answer(occ, series, &me, status, scope, crate::datefmt::now(), &mut l.zones);
+        let now = crate::datefmt::now();
+        let (mut given, until) = if one_by_one {
+            let f = answer::following(occ, &l.book, &me, status, now, &mut l.zones);
+            (answer::each(&f.occs, series, &me, status, now, &mut l.zones), f.until)
+        } else {
+            (answer::answer(occ, series, &me, status, scope, now, &mut l.zones), None)
+        };
         let before = store::whole(&l.book, &uid);
         let mut undo = vec![Change::Remove { uid }];
         undo.extend(before.into_iter().map(Change::Create));
         let changes = std::mem::take(&mut given.changes);
         self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
+        if let Some(last) = until {
+            let date = crate::datefmt::day_month_year(last);
+            self.done_toast(&i18n_f("Answered up to {date}. Later dates keep your old answer.", &[("date", &date)]), sender);
+        }
         self.mail_answer(occ, given, status, sender);
     }
 
