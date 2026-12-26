@@ -83,6 +83,68 @@ pub(super) fn hold_top(adj: &gtk::Adjustment, shared: &Rc<RowShared>) {
     });
 }
 
+/// How many rows stay in view past the one the keyboard moved to (PR #864).
+const ROWS_AHEAD: f64 = 2.0;
+
+/// How far to scroll so that a row from `top` to `bottom`, in a view `page`
+/// tall, has [`ROWS_AHEAD`] rows of its height past it, the way `delta` goes.
+/// In a view too short for that, the row stops halfway rather than leaving it.
+fn shift_ahead(top: f64, bottom: f64, page: f64, delta: i32) -> f64 {
+    let height = bottom - top;
+    let room = (height * ROWS_AHEAD).min((page - height) / 2.0).max(0.0);
+    if delta < 0 {
+        (top - room).min(0.0)
+    } else {
+        (bottom + room - page).max(0.0)
+    }
+}
+
+/// Keep the next rows in view once a key has moved to row `at`, or to the row
+/// that then has the keyboard (PR #864). For keys only: a row that moves after
+/// a click is no longer under the pointer for the next one.
+pub(super) fn show_ahead(
+    list: &gtk::ListView,
+    shared: &Rc<RowShared>,
+    at: Option<usize>,
+    delta: i32,
+) {
+    let Some(clock) = list.frame_clock() else {
+        return;
+    };
+    // Several keys can come within one frame. They scroll once, for the last
+    // of them: a second scroll would measure rows the first has yet to move.
+    if shared.ahead.replace(Some((at, delta))).is_some() {
+        return;
+    }
+    let (list, shared) = (list.downgrade(), shared.clone());
+    after_next_paint(&clock, move || {
+        let (Some((at, delta)), Some(list)) = (shared.ahead.take(), list.upgrade()) else {
+            return;
+        };
+        let row = match at {
+            Some(pos) => shared.row_at(pos),
+            None => shared
+                .bound_rows()
+                .into_iter()
+                .find(|r| r.has_focus_within()),
+        };
+        // A row kept bound off screen has a stale place (#832).
+        let bounds = row
+            .and_then(|r| r.widget())
+            .filter(|w| w.is_mapped())
+            .and_then(|w| w.compute_bounds(&list));
+        let (Some(bounds), Some(adj)) = (bounds, list.vadjustment()) else {
+            return;
+        };
+        let top = f64::from(bounds.y());
+        let bottom = top + f64::from(bounds.height());
+        let by = shift_ahead(top, bottom, adj.page_size(), delta);
+        if by.abs() >= 0.5 {
+            adj.set_value(adj.value() + by);
+        }
+    });
+}
+
 /// The search field's and the bulk bar's revealers, and the boxes above
 /// and below the rows that hold them (#496).
 pub(super) struct BarSlots {
@@ -474,5 +536,32 @@ impl MessageList {
             ));
         }
         self.color_provider.load(css);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::shift_ahead;
+
+    #[test]
+    fn keys_keep_two_rows_ahead() {
+        // Room enough already: nothing moves.
+        assert_eq!(shift_ahead(300.0, 400.0, 1000.0, 1), 0.0);
+        assert_eq!(shift_ahead(300.0, 400.0, 1000.0, -1), 0.0);
+        // At either edge, two rows more come in.
+        assert_eq!(shift_ahead(900.0, 1000.0, 1000.0, 1), 200.0);
+        assert_eq!(shift_ahead(0.0, 100.0, 1000.0, -1), -200.0);
+        // The edge behind is left alone.
+        assert_eq!(shift_ahead(0.0, 100.0, 1000.0, 1), 0.0);
+        assert_eq!(shift_ahead(900.0, 1000.0, 1000.0, -1), 0.0);
+    }
+
+    #[test]
+    fn a_short_view_keeps_the_row_itself() {
+        // Two rows tall: the row stops in the middle, both ways.
+        assert_eq!(shift_ahead(100.0, 200.0, 200.0, 1), 50.0);
+        assert_eq!(shift_ahead(0.0, 100.0, 200.0, -1), -50.0);
+        // Not even one row tall: its near edge stays in view.
+        assert_eq!(shift_ahead(0.0, 100.0, 80.0, -1), 0.0);
     }
 }

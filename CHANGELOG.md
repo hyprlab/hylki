@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **The next messages stay in sight as you move through the list with the
+  keyboard** (PR #864, by Gabriele Monaco). The arrow keys, Page Up and Page
+  Down and the single keys keep two more rows in view past the one you reach,
+  also while you select several with Shift. A click never moves the list.
 - **Fixed: answering "This and Following" on a Google calendar answered every
   date**. Declining a repeating meeting from one date on declined the earlier
   dates too. On Google each date now gets the answer by itself, up to 100 dates

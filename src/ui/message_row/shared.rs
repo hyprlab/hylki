@@ -161,6 +161,9 @@ pub(crate) struct RowShared {
     /// Whether the list is in date order, so a drag of its scrollbar can
     /// name the month it is passing.
     pub(crate) by_date: Cell<bool>,
+    /// The row a key moved to and which way, until the list has scrolled the
+    /// next ones into view (PR #864); no row for the one with the keyboard.
+    pub(crate) ahead: Cell<Option<(Option<usize>, i32)>>,
     /// The date headings the view has made (#435).
     headers: RefCell<Vec<glib::WeakRef<gtk::ListHeader>>>,
 }
@@ -192,6 +195,7 @@ impl RowShared {
             unfinished: RefCell::new(Vec::new()),
             unfinished_queued: Cell::new(false),
             by_date: Cell::new(true),
+            ahead: Cell::new(None),
             headers: RefCell::new(Vec::new()),
         })
     }
