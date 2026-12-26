@@ -235,6 +235,9 @@ impl<E: Emit> ImapWorker<E> {
             emit(WorkerEvent::BackfillDone {
                 folder_id: *folder_id,
             });
+            emit(WorkerEvent::FolderSynced {
+                folder_id: *folder_id,
+            });
         }
         // A sweep's chunk not stored: the app stops the sweep rather than
         // wait on it for ever.

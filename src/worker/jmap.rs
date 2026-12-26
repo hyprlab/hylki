@@ -281,7 +281,9 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             }
             MailRequest::LoadMessages { folder_id, path }
             | MailRequest::SyncFolder { folder_id, path } => {
-                self.on_load_messages(folder_id, path, user).await
+                self.on_load_messages(folder_id, path, user).await;
+                // However it went, as on IMAP (#198).
+                (self.emit)(WorkerEvent::FolderSynced { folder_id });
             }
             MailRequest::LoadBody {
                 message_id,
