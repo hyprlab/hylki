@@ -28,6 +28,7 @@ mod contents;
 mod dnd;
 mod fold_counts;
 mod holo_icon;
+pub(crate) use holo_icon::{holo_came, holo_comes, holo_icon_pauses};
 mod menus;
 mod messages;
 mod open_state;

@@ -93,8 +93,13 @@ impl Place {
         let job = self.site().map(|site| {
             let photo = photo::is_all_there_is();
             gtk::gio::spawn_blocking(move || {
-                let photo = photo.then(|| photo::develop(site)).flatten();
-                photo.map_or_else(|| Made::Scene(site.build()), Made::Photo)
+                // On a thread of its own, which can step back for good.
+                let made = std::thread::spawn(move || {
+                    super::live::step_back();
+                    let photo = photo.then(|| photo::develop(site)).flatten();
+                    photo.map_or_else(|| Made::Scene(site.build()), Made::Photo)
+                });
+                made.join().unwrap_or_else(|why| std::panic::resume_unwind(why))
             })
         });
         glib::spawn_future_local(async move {

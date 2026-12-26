@@ -1,10 +1,11 @@
 //! The way into the mode and back out, and the clock both run on.
 //!
-//! In: the window is photographed as it stands, the area opens over it
-//! showing exactly that, and only then do the panes go dark underneath and
-//! the reader move onto its sheet. The film starts from there, so nothing
-//! jumps. Out is the same the other way round: the panes come back unseen
-//! under the room, are photographed, and the pieces land on their places.
+//! In: once all is ready (see `entry`) the window is photographed as it
+//! stands, the area over it shows exactly that, and only then do the panes
+//! go dark underneath and the reader move onto its sheet. The film starts
+//! from there, so nothing jumps. Out is the same the other way round: the
+//! panes come back unseen under the room, are photographed, and the pieces
+//! land on their places.
 
 use std::rc::Rc;
 use std::time::{Duration, Instant};
@@ -17,7 +18,6 @@ use super::draw::{Arrow, Look, Painter, View, WallView, DESK};
 use super::lift;
 use super::page::{self, Inks};
 use super::scene::{Key, Phase, Scene};
-use super::scenery::PATIENCE;
 use super::sway::{DEEPER, NEARER};
 use super::{pieces, Accounts, HoloEvent, HoloStage, Page, State};
 
@@ -79,41 +79,9 @@ impl HoloStage {
         self.0.slowly.set(slowly);
     }
 
-    /// Put the stage up. `stack` is the open conversation (place 0) and
-    /// those around it.
-    pub(crate) fn enter(&self, stack: Vec<(Key, i32)>, accounts: Accounts) {
-        if self.0.state.get() != State::Off {
-            return;
-        }
-        self.0.state.set(State::Opening);
-        self.0.accounts.replace(accounts);
-        self.0.stack.replace(stack);
-        self.0.shown.set(0.0);
-        self.0.controls.set(0.0);
-        self.0.paused.set(false);
-        self.build_place();
-        self.photograph(Instant::now());
-    }
-
-    /// Take the window's picture, once a message just opened shows in it.
-    fn photograph(&self, since: Instant) {
-        let this = self.clone();
-        let building = !self.0.scenery.is_built() && since.elapsed() < PATIENCE;
-        if building || (self.0.swap.held() && since.elapsed() < Duration::from_millis(1500)) {
-            glib::timeout_add_local_once(Duration::from_millis(if building { 8 } else { 30 }), move || this.photograph(since));
-            return;
-        }
-        crate::ui::send_morph::capture_next_frame(&self.0.panes, move |still| {
-            if this.0.state.get() == State::Opening {
-                let stack = this.0.stack.borrow().clone();
-                this.open(still.map(|(t, _)| t), &stack);
-            }
-        });
-    }
-
     /// The window's parts cut up around `keys`, whose rows and reader fly
     /// on their own: the pieces, and where each of `keys` is.
-    fn cut_up(&self, front: Option<Key>, keys: &[Key]) -> (Vec<Rect>, Vec<(Key, Option<Rect>)>) {
+    pub(super) fn cut_up(&self, front: Option<Key>, keys: &[Key]) -> (Vec<Rect>, Vec<(Key, Option<Rect>)>) {
         let panes = &self.0.panes;
         let whole = Rect::new(0.0, 0.0, panes.width() as f32, panes.height() as f32);
         let m = (self.0.measure)(panes);
@@ -133,74 +101,9 @@ impl HoloStage {
         (pieces::cut(whole, &cuts, &holes), places)
     }
 
-    fn open(&self, still: Option<gdk::Texture>, stack: &[(Key, i32)]) {
-        let inner = &self.0;
-        let front = stack.iter().find(|(_, p)| *p == 0).map(|(k, _)| *k);
-        let keys: Vec<Key> = stack.iter().map(|(k, _)| *k).collect();
-        let (cuts, places) = self.cut_up(front, &keys);
-        {
-            let mut scene = inner.scene.borrow_mut();
-            *scene = Scene::new();
-            scene.slowly = inner.slowly.take();
-            let from: Vec<(Key, i32, Option<Rect>)> =
-                stack.iter().zip(&places).map(|((k, p), (_, r))| (*k, *p, *r)).collect();
-            scene.turn_in(cuts, &from);
-            if still.is_none() || self.still_life() {
-                scene.finish();
-            }
-        }
-        self.first_place();
-        let size = (inner.panes.width() as f32, inner.panes.height() as f32);
-        inner.still.replace(still.map(|t| (t, size)));
-        self.dress();
-        inner.changed.set(Instant::now());
-
-        let area = gtk::GLArea::new();
-        area.set_auto_render(false);
-        area.set_has_depth_buffer(false);
-        area.set_has_stencil_buffer(false);
-        area.set_required_version(3, 2);
-        let weak = Rc::downgrade(inner);
-        area.connect_resize(move |area, w, h| {
-            let Some(inner) = weak.upgrade() else { return };
-            inner.buffer.set((w, h));
-            inner.resized.set(Some(Instant::now()));
-            area.queue_render();
-            HoloStage(inner).wake();
-        });
-        let weak = Rc::downgrade(inner);
-        area.connect_render(move |area, _| {
-            if let Some(inner) = weak.upgrade() {
-                HoloStage(inner).render(area);
-            }
-            glib::Propagation::Stop
-        });
-        let weak = Rc::downgrade(inner);
-        area.connect_realize(move |area| {
-            // Without a context there is never a frame to draw.
-            if let (Some(e), Some(inner)) = (area.error(), weak.upgrade()) {
-                HoloStage(inner).fail(e.to_string());
-            }
-        });
-        let weak = Rc::downgrade(inner);
-        area.connect_unrealize(move |area| {
-            // The card's memory goes with the context.
-            area.make_current();
-            if let Some(painter) = weak.upgrade().and_then(|i| i.painter.take()) {
-                painter.close();
-            }
-        });
-        self.wire_area(&area);
-        inner.stage.set_child(Some(&area));
-        inner.area.replace(Some(area));
-        inner.face.set_opacity(UNSEEN);
-        self.show_controls();
-        inner.stage.set_visible(true);
-    }
-
     /// The colors, by the theme and the accounts of now. Pages set in other
     /// colors are set again.
-    fn dress(&self) {
+    pub(super) fn dress(&self) {
         let inner = &self.0;
         let inks = Inks::of(inner.panes.upcast_ref());
         let mut look = Look::new(&inks.paper, &inks.paper, &inner.accounts.borrow());
@@ -268,7 +171,11 @@ impl HoloStage {
         Some(f(painter))
     }
 
-    fn render(&self, area: &gtk::GLArea) {
+    pub(super) fn render(&self, area: &gtk::GLArea) {
+        if self.0.state.get() == State::Loading {
+            self.load(area);
+            return;
+        }
         if let Err(why) = self.try_render(area) {
             self.fail(why);
             return;
@@ -279,7 +186,7 @@ impl HoloStage {
         }
     }
 
-    fn fail(&self, why: String) {
+    pub(super) fn fail(&self, why: String) {
         tracing::warn!(target: "hylki::holo", "cannot draw: {why}");
         // Not from inside the frame being drawn, or the area being set up.
         let this = self.clone();
@@ -294,11 +201,6 @@ impl HoloStage {
     fn try_render(&self, area: &gtk::GLArea) -> Result<(), String> {
         let inner = &self.0;
         let mut painter = inner.painter.borrow_mut();
-        if painter.is_none() {
-            let mut new = Painter::new()?;
-            self.hang_first(&mut new)?;
-            *painter = Some(new);
-        }
         let Some(painter) = painter.as_mut() else { return Ok(()) };
         if let Some((still, size)) = inner.still.take() {
             painter.set_still(&still, size)?;
@@ -362,11 +264,11 @@ impl HoloStage {
     /// The list as it is now, with the open conversation at place 0.
     pub(crate) fn set_stack(&self, stack: &[(Key, i32)], accounts: Accounts) {
         let inner = &self.0;
-        if !matches!(inner.state.get(), State::Opening | State::On) {
+        if !matches!(inner.state.get(), State::Loading | State::Opening | State::On) {
             return;
         }
         inner.stack.replace(stack.to_vec());
-        if inner.area.borrow().is_none() {
+        if inner.state.get() == State::Loading {
             return;
         }
         let was = inner.scene.borrow().front();
@@ -687,7 +589,7 @@ impl HoloStage {
     /// Run the clock, if it stands.
     pub(super) fn wake(&self) {
         let inner = &self.0;
-        if matches!(inner.state.get(), State::Off | State::Opening) || inner.ticking.replace(true) {
+        if matches!(inner.state.get(), State::Off | State::Loading | State::Opening) || inner.ticking.replace(true) {
             return;
         }
         inner.last.set(0);
@@ -859,7 +761,7 @@ impl HoloStage {
         let inner = &self.0;
         match inner.state.get() {
             State::Off | State::Closing => return,
-            State::Opening => {
+            State::Loading | State::Opening => {
                 self.strike();
                 self.emit(HoloEvent::Gone);
                 return;

@@ -95,6 +95,14 @@ impl Site {
     }
 }
 
+/// Let the window go first from now on, on this thread and those it starts: a
+/// place is built on every core there is, and the window would hardly get a
+/// frame drawn meanwhile.
+pub(super) fn step_back() {
+    // SAFETY: a plain call. 0 is the calling thread, as Linux has it.
+    unsafe { libc::setpriority(libc::PRIO_PROCESS, 0, 10) };
+}
+
 /// What a picture is taken for.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Moment {

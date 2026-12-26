@@ -2,11 +2,16 @@
 //! the icons beside it. Under the pointer it takes on a mesh of rainbow
 //! colors that wander slowly and blend, with a little of their light around
 //! it, eased in and out as the unified button's ring is (see `unified_ring`).
+//!
+//! While the mode is on its way the sheets move back, one place after the
+//! other: the last one goes out of sight, and comes in again as the first.
+
+use std::cell::RefCell;
 
 use gtk::cairo;
 use gtk::prelude::*;
 
-use super::unified_ring::{follow_hover, Motion};
+use super::unified_ring::{follow_hover, set_busy, Motion, Tick};
 
 const SIZE: i32 = 16;
 /// How far the light reaches past the sheets, the faint layers it is made
@@ -43,12 +48,48 @@ const MESH: [(Color, (f64, f64)); 7] = [
 /// How far a point wanders from its home.
 const WANDER: f64 = 0.42;
 
-/// The sheets, back to front: x, y, width, height, corner radius.
-const SHEETS: [(f64, f64, f64, f64, f64); 3] =
-    [(5.0, 1.0, 6.0, 1.5, 0.75), (3.125, 3.75, 9.75, 1.75, 0.875), (1.0, 7.0, 14.0, 8.0, 2.0)];
+/// A sheet: x, y, width, height, corner radius.
+type Sheet = [f64; 5];
+
+/// The sheets, back to front.
+const SHEETS: [Sheet; 3] = [[5.0, 1.0, 6.0, 1.5, 0.75], [3.125, 3.75, 9.75, 1.75, 0.875], [1.0, 7.0, 14.0, 8.0, 2.0]];
+/// Where the last one goes out of sight.
+const GONE: Sheet = [6.9, -0.45, 2.2, 0.2, 0.1];
+/// Between the first sheet and the one behind it, and how far below its
+/// place a new first one begins to show.
+const GAP: f64 = 1.5;
+const BELOW: f64 = 1.5;
 
 thread_local! {
     static MOTION: Motion = Motion::new(TURN_SECS, EASE_SECS);
+    /// The icons there are: the rail is built anew on every pick, and the
+    /// floating sidebar has one too.
+    static ICONS: RefCell<Vec<(gtk::glib::WeakRef<gtk::DrawingArea>, Tick)>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Holo Mode is on its way, or is not any more: the sheets in its icon go
+/// round until then.
+pub(crate) fn holo_comes(on: bool) {
+    ICONS.with_borrow_mut(|icons| {
+        icons.retain(|(drawing, _)| drawing.upgrade().is_some());
+        for (drawing, tick) in icons.iter() {
+            if let Some(drawing) = drawing.upgrade() {
+                set_busy(&MOTION, tick, &drawing, on);
+            }
+        }
+    });
+}
+
+/// It is there, over the whole window: the icon is at rest when that is seen
+/// again.
+pub(crate) fn holo_came() {
+    MOTION.with(Motion::drop_round);
+}
+
+/// Whether the window may be held up for a moment without the sheets being
+/// seen to stop halfway.
+pub(crate) fn holo_icon_pauses() -> bool {
+    MOTION.with(Motion::is_between_rounds)
 }
 
 /// The icon, which lights up while the pointer is on `over`.
@@ -58,9 +99,9 @@ pub(super) fn holo_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
     let drawing = gtk::DrawingArea::new();
     drawing.set_can_target(false);
     drawing.set_draw_func(|area, cr, _, _| {
-        let (angle, level) = MOTION.with(|m| (m.angle(), m.even()));
+        let (angle, level, round) = MOTION.with(|m| (m.angle(), m.even(), m.round()));
         // A picture that cannot be drawn is no icon, and no more than that.
-        let _ = draw(cr, &area.color(), angle, level);
+        let _ = draw(cr, &area.color(), angle, level, round);
     });
     let overlay = gtk::Overlay::new();
     overlay.set_halign(gtk::Align::Center);
@@ -71,34 +112,49 @@ pub(super) fn holo_icon(over: &impl IsA<gtk::Widget>) -> gtk::Widget {
         let side = SIZE + 2 * MARGIN;
         Some(gtk::gdk::Rectangle::new(-MARGIN, -MARGIN, side, side))
     });
-    follow_hover(&MOTION, over, &drawing);
+    let tick = follow_hover(&MOTION, over, &drawing);
+    ICONS.with_borrow_mut(|icons| {
+        icons.retain(|(drawing, _)| drawing.upgrade().is_some());
+        icons.push((drawing.downgrade(), tick));
+    });
     overlay.upcast()
 }
 
-fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64) -> Result<(), cairo::Error> {
+fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64, round: f64) -> Result<(), cairo::Error> {
     cr.translate(f64::from(MARGIN), f64::from(MARGIN));
     let [r, g, b, a] = [gray.red(), gray.green(), gray.blue(), gray.alpha()].map(f64::from);
     let gray_alpha = a * GRAY;
+    let sheets = sheets_at(round);
     if level <= 0.0 {
         cr.set_source_rgba(r, g, b, gray_alpha);
-        trace(cr);
+        sheets[..3].iter().for_each(|(sheet, _)| trace(cr, sheet));
         return cr.fill();
     }
     // The mesh shows through the sheets, and faintly through the lines
     // drawn wider and wider around them.
     cr.push_group();
     cr.set_line_join(cairo::LineJoin::Round);
-    for i in 1..=GLOW_LAYERS {
-        let out = i as f64 / GLOW_LAYERS as f64;
-        let strength = GLOW_STRENGTH * (1.0 - out + 1.0 / GLOW_LAYERS as f64).powf(1.5);
-        cr.set_source_rgba(0.0, 0.0, 0.0, strength * level);
-        cr.set_line_width(2.0 * GLOW * out);
-        trace(cr);
-        cr.stroke()?;
+    // The light of the three there were goes over into that of the three
+    // there will be: both are one line around them all, so that it is no
+    // brighter where theirs meet.
+    for (three, part) in [(&sheets[..3], 1.0 - round), (&sheets[1..], round)] {
+        if part <= 0.0 {
+            continue;
+        }
+        for i in 1..=GLOW_LAYERS {
+            let out = i as f64 / GLOW_LAYERS as f64;
+            let strength = GLOW_STRENGTH * (1.0 - out + 1.0 / GLOW_LAYERS as f64).powf(1.5);
+            cr.set_source_rgba(0.0, 0.0, 0.0, strength * level * part);
+            cr.set_line_width(2.0 * GLOW * out);
+            three.iter().for_each(|(sheet, _)| trace(cr, sheet));
+            cr.stroke()?;
+        }
     }
-    cr.set_source_rgba(0.0, 0.0, 0.0, gray_alpha + (1.0 - gray_alpha) * level);
-    trace(cr);
-    cr.fill()?;
+    for (sheet, there) in sheets.iter().filter(|(_, there)| *there > 0.0) {
+        cr.set_source_rgba(0.0, 0.0, 0.0, there * (gray_alpha + (1.0 - gray_alpha) * level));
+        trace(cr, sheet);
+        cr.fill()?;
+    }
     let shape = cr.pop_group()?;
     // Each point goes from the gray to its own color. One picture fading out
     // under another would dim halfway.
@@ -110,16 +166,35 @@ fn draw(cr: &cairo::Context, gray: &gtk::gdk::RGBA, angle: f64, level: f64) -> R
     cr.mask(&shape)
 }
 
-fn trace(cr: &cairo::Context) {
+/// The sheets when a round has come so far, and how much of each is there:
+/// the one that goes out of sight, two that move back a place, and the new
+/// first one. That opens in the room the one before it leaves, always the
+/// same gap from it, so that none lies over another.
+fn sheets_at(round: f64) -> [(Sheet, f64); 4] {
+    let ease = |t: f64| {
+        let t = t.clamp(0.0, 1.0);
+        t * t * (3.0 - 2.0 * t)
+    };
+    let mix = |a: f64, b: f64, t: f64| a + (b - a) * t;
+    let between = |a: &Sheet, b: &Sheet| -> Sheet { std::array::from_fn(|i| mix(a[i], b[i], round)) };
+    let [last, middle, first] = &SHEETS;
+    let back = between(first, middle);
+    let top = back[1] + back[3] + GAP;
+    let bottom = first[1] + first[3] + mix(BELOW, 0.0, ease(round));
+    let wide = mix(middle[2], first[2], 1.0 - (1.0 - round).powi(2));
+    let high = (bottom - top).max(0.0);
+    let new = [f64::from(SIZE) / 2.0 - wide / 2.0, top, wide, high, mix(0.6, first[4], round).min(high / 2.0)];
+    [(between(last, &GONE), 1.0 - ease(round)), (between(middle, last), 1.0), (back, 1.0), (new, ease(round / 0.35))]
+}
+
+fn trace(cr: &cairo::Context, &[x, y, w, h, r]: &Sheet) {
     use std::f64::consts::{FRAC_PI_2, PI};
-    for (x, y, w, h, r) in SHEETS {
-        cr.new_sub_path();
-        cr.arc(x + w - r, y + r, r, -FRAC_PI_2, 0.0);
-        cr.arc(x + w - r, y + h - r, r, 0.0, FRAC_PI_2);
-        cr.arc(x + r, y + h - r, r, FRAC_PI_2, PI);
-        cr.arc(x + r, y + r, r, PI, PI + FRAC_PI_2);
-        cr.close_path();
-    }
+    cr.new_sub_path();
+    cr.arc(x + w - r, y + r, r, -FRAC_PI_2, 0.0);
+    cr.arc(x + w - r, y + h - r, r, 0.0, FRAC_PI_2);
+    cr.arc(x + r, y + h - r, r, FRAC_PI_2, PI);
+    cr.arc(x + r, y + r, r, PI, PI + FRAC_PI_2);
+    cr.close_path();
 }
 
 /// The mesh over the icon and the room around it, one color per point of
@@ -168,6 +243,32 @@ fn color_at(points: &[(f64, f64); MESH.len()], x: f64, y: f64) -> Color {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_round_of_the_sheets_ends_where_it_began() {
+        let near = |a: &Sheet, b: &Sheet| a.iter().zip(b).all(|(a, b)| (a - b).abs() < 1e-9);
+        let (from, to) = (sheets_at(0.0), sheets_at(1.0));
+        for (n, sheet) in SHEETS.iter().enumerate() {
+            assert!(near(&from[n].0, sheet) && near(&to[n + 1].0, sheet), "{n}");
+            assert!(from[n].1 == 1.0 && to[n + 1].1 == 1.0, "{n}");
+        }
+        assert!(from[3].1 == 0.0 && to[0].1 == 0.0);
+    }
+
+    #[test]
+    fn no_sheet_lies_over_another_or_jumps() {
+        let mut was = sheets_at(0.0);
+        for i in 1..=100 {
+            let now = sheets_at(f64::from(i) / 100.0);
+            for two in now.windows(2) {
+                assert!(two[0].0[1] + two[0].0[3] < two[1].0[1] - 0.9, "{i}: {two:?}");
+            }
+            for ((a, there), (b, then)) in was.iter().zip(&now) {
+                assert!(a.iter().zip(b).all(|(a, b)| (a - b).abs() < 0.2) && (there - then).abs() < 0.05, "{i}");
+            }
+            was = now;
+        }
+    }
 
     #[test]
     fn a_turn_of_the_mesh_ends_where_it_began() {

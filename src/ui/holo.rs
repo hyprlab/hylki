@@ -31,6 +31,7 @@ mod cubes;
 mod desk;
 mod draw;
 mod drawer;
+mod entry;
 mod film;
 mod gallery;
 mod gl;
@@ -121,7 +122,10 @@ pub(crate) type Accounts = Vec<(u32, gdk::RGBA)>;
 #[derive(Clone, Copy, Debug, PartialEq)]
 enum State {
     Off,
-    /// The picture of the window is being taken, or its first frame drawn.
+    /// The place is being built and put on the card, and then the picture of
+    /// the window taken, which stands as it was until then.
+    Loading,
+    /// The first frame is being drawn.
     Opening,
     On,
     /// The window is being put together again.
@@ -201,6 +205,11 @@ struct Inner {
     turned_at: Cell<Option<Instant>>,
     reface: Cell<Option<Instant>>,
     state: Cell<State>,
+    /// When the mode was asked for, when its area was laid over the window,
+    /// and whether that has all it needs.
+    entered: Cell<Instant>,
+    raised: Cell<Instant>,
+    loaded: Cell<bool>,
     /// The window's picture on its way to the card, and its size.
     still: RefCell<Option<(gdk::Texture, (f32, f32))>>,
     /// The buffer, in its own pixels.
@@ -404,6 +413,9 @@ impl HoloStage {
             turned_at: Cell::new(None),
             reface: Cell::new(None),
             state: Cell::new(State::Off),
+            entered: Cell::new(Instant::now()),
+            raised: Cell::new(Instant::now()),
+            loaded: Cell::default(),
             still: RefCell::default(),
             buffer: Cell::new((0, 0)),
             set_for: Cell::new((0.0, 0.0)),

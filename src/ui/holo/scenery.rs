@@ -20,10 +20,6 @@ use super::{HoloEvent, HoloStage, State};
 /// not for a scene that takes its time.
 pub(super) const PATIENCE: Duration = Duration::from_secs(5);
 
-/// How long the first frame waits for the place to be ready on the card.
-/// Past that it comes up behind the sheets too.
-const HOLD: Duration = Duration::from_millis(1500);
-
 /// Where a place comes up from that was not picked on the stage: out of the
 /// depth, over the stack.
 const FROM: (f32, f32) = (0.5, 0.04);
@@ -138,21 +134,23 @@ impl HoloStage {
         self.with_painter(|p| p.stands_still(place, moment)).unwrap_or(false)
     }
 
-    /// Put the place on the card that the first frame shows, or none if
-    /// that takes too long: `change_place` goes on with it then.
-    pub(super) fn hang_first(&self, painter: &mut super::draw::Painter) -> Result<(), String> {
+    /// Put the next part of the place on the card that the first frame
+    /// shows, or none if that takes too long: `change_place` goes on with it
+    /// then. Whether it is all there.
+    pub(super) fn hang_first(&self, painter: &mut super::draw::Painter) -> Result<bool, String> {
         let place = self.0.scene.borrow().stands_in();
-        let (from, moment) = (Instant::now(), self.moment());
+        let moment = self.moment();
         let mut kept = self.0.scenery.built.borrow_mut();
         let built = kept.as_ref().filter(|(p, _)| *p == place).and_then(|(_, built)| built.as_ref());
-        while !painter.furnish(place, built, moment)? {
-            if from.elapsed() > HOLD {
-                self.0.scene.borrow_mut().stand_in(Place::Plain);
-                return painter.furnish(Place::Plain, None, moment).map(|_| ());
-            }
+        if painter.furnish(place, built, moment)? {
+            kept.take();
+            return Ok(true);
         }
-        kept.take();
-        Ok(())
+        if self.0.raised.get().elapsed() > PATIENCE {
+            self.0.scene.borrow_mut().stand_in(Place::Plain);
+            return painter.furnish(Place::Plain, None, moment);
+        }
+        Ok(false)
     }
 
     /// Move on to the place wanted, a step a frame. Whether one is on its

@@ -16,7 +16,7 @@ use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, Key, HoloEvent, HoloStage,
 use crate::ui::message_list::{MessageListInput, Stacked};
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::preferences::PrefInput;
-use crate::ui::sidebar::SidebarInput;
+use crate::ui::sidebar::{holo_came, holo_comes, SidebarInput};
 
 use super::conversation::body_key;
 use super::model::AppModel;
@@ -191,6 +191,7 @@ impl AppModel {
                 );
             }
             HoloEvent::TakenOver if self.holo.on => {
+                holo_came();
                 self.holo.reading = true;
                 // With the reading pane off nothing was open, only selected.
                 if self.pane() == config::ReadingPane::Off {
@@ -327,6 +328,7 @@ impl AppModel {
 
     fn holo_is(&mut self, on: bool) {
         self.holo.on = on;
+        holo_comes(on);
         self.holo.since = on.then(Instant::now);
         self.holo.stepped = false;
         self.message_view.emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(!on)));

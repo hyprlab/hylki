@@ -42,7 +42,23 @@ pub(super) struct Motion {
     hovered: Cell<bool>,
     angle: Cell<f64>,
     last_frame: Cell<Option<i64>>,
+    /// What it stands for is under way: it is lit, whether the pointer is on
+    /// it or not, and goes round after round.
+    busy: Cell<bool>,
+    /// How far this round has come, 0 to 1, and how fast it goes by now.
+    round: Cell<f64>,
+    pace: Cell<f64>,
 }
+
+/// A round's time at an even pace, which it does not keep: it is quickest
+/// halfway, and slower by this part where one ends and the next begins.
+const ROUND_SECS: f64 = 0.60;
+const ROUND_SWING: f64 = 0.70;
+/// The time the first round takes to get going.
+const START_SECS: f64 = 0.22;
+/// A frame counts for this much of a round at most, so that a stall holds it
+/// up and does not make it jump.
+const LONGEST_FRAME: f64 = 0.034;
 
 impl Motion {
     pub(super) fn new(turn_secs: f64, ease_secs: f64) -> Self {
@@ -53,7 +69,48 @@ impl Motion {
             hovered: Cell::default(),
             angle: Cell::default(),
             last_frame: Cell::default(),
+            busy: Cell::default(),
+            round: Cell::default(),
+            pace: Cell::default(),
         }
+    }
+
+    /// How far this round has come: 0 at rest, and again once it is over.
+    pub(super) fn round(&self) -> f64 {
+        self.round.get()
+    }
+
+    /// Whether one round is about over or the next has hardly begun, when it
+    /// goes so slowly that a held-up frame does not show.
+    pub(super) fn is_between_rounds(&self) -> bool {
+        (std::f64::consts::TAU * self.round.get()).cos() > 0.8
+    }
+
+    /// Go no further, and be as at rest: for when nobody sees it.
+    pub(super) fn drop_round(&self) {
+        self.busy.set(false);
+        self.round.set(0.0);
+        self.pace.set(0.0);
+        self.level.set(if self.hovered.get() { 1.0 } else { 0.0 });
+    }
+
+    /// A round once begun is seen through, or it would break off halfway.
+    fn go_round(&self, dt: f64) {
+        let (busy, round) = (self.busy.get(), self.round.get());
+        if !busy && round == 0.0 {
+            return;
+        }
+        let dt = dt.clamp(0.0, LONGEST_FRAME);
+        let pace = (self.pace.get() + dt / START_SECS).min(1.0);
+        let swing = 1.0 - ROUND_SWING * (std::f64::consts::TAU * round).cos();
+        let next = round + pace * swing * dt / ROUND_SECS;
+        let over = next >= 1.0 && !busy;
+        self.pace.set(if over { 0.0 } else { pace });
+        self.round.set(if over { 0.0 } else { next.fract() });
+    }
+
+    fn is_lit(&self) -> bool {
+        self.hovered.get() || self.busy.get() || self.round.get() > 0.0
     }
 
     /// How far everything drawn by it has turned.
@@ -82,10 +139,11 @@ impl Motion {
             return;
         };
         let dt = (now - then) as f64 / 1_000_000.0;
+        self.go_round(dt);
         if dt <= 0.0 || dt > 0.1 {
             return;
         }
-        let target = if self.hovered.get() { 1.0 } else { 0.0 };
+        let target = if self.is_lit() { 1.0 } else { 0.0 };
         let step = dt / self.ease_secs;
         let level = self.level.get();
         self.level.set(if target > level {
@@ -99,7 +157,7 @@ impl Motion {
 
     /// Whether there is nothing left to animate.
     fn at_rest(&self) -> bool {
-        self.level.get() == 0.0 && !self.hovered.get()
+        self.level.get() == 0.0 && !self.is_lit()
     }
 }
 
@@ -110,7 +168,7 @@ thread_local! {
 /// The motion several drawings share, one after the other.
 pub(super) type Shared = &'static std::thread::LocalKey<Motion>;
 /// A drawing's own frame callback, while it is animating.
-type Tick = Rc<RefCell<Option<gtk::TickCallbackId>>>;
+pub(super) type Tick = Rc<RefCell<Option<gtk::TickCallbackId>>>;
 
 /// `circle` in a ring whose colors blend from one of `colors` to the next
 /// around it, the first at the top. It takes no room of its own, as an
@@ -157,8 +215,8 @@ pub(super) fn ringed(circle: &gtk::Box, colors: &[&str]) -> gtk::Widget {
 }
 
 /// Let `motion` go by whether the pointer is on `over`, and `drawing` be
-/// drawn anew as it does.
-pub(super) fn follow_hover(motion: Shared, over: &impl IsA<gtk::Widget>, drawing: &gtk::DrawingArea) {
+/// drawn anew as it does: with the callback given back.
+pub(super) fn follow_hover(motion: Shared, over: &impl IsA<gtk::Widget>, drawing: &gtk::DrawingArea) -> Tick {
     let tick: Tick = Rc::default();
     let hover = gtk::EventControllerMotion::new();
     let (t, d) = (tick.clone(), drawing.clone());
@@ -173,16 +231,27 @@ pub(super) fn follow_hover(motion: Shared, over: &impl IsA<gtk::Widget>, drawing
     if !motion.with(Motion::at_rest) {
         start_tick(motion, &tick, drawing);
     }
+    tick
 }
 
 /// The pointer came onto the button or left it: the drawing eases toward
 /// turning and glowing, or back to rest, a frame at a time.
 fn set_hovered(motion: Shared, tick: &Tick, drawing: &gtk::DrawingArea, on: bool) {
     motion.with(|m| m.hovered.set(on));
+    light(motion, tick, drawing);
+}
+
+/// What `drawing` stands for is under way, or no more.
+pub(super) fn set_busy(motion: Shared, tick: &Tick, drawing: &gtk::DrawingArea, on: bool) {
+    motion.with(|m| m.busy.set(on));
+    light(motion, tick, drawing);
+}
+
+fn light(motion: Shared, tick: &Tick, drawing: &gtk::DrawingArea) {
     // With the desktop's animations off, the glow comes and goes at once
     // and nothing turns.
     if !animations_on(drawing) {
-        motion.with(|m| m.level.set(if on { 1.0 } else { 0.0 }));
+        motion.with(|m| m.level.set(if m.is_lit() { 1.0 } else { 0.0 }));
         drawing.queue_draw();
         return;
     }

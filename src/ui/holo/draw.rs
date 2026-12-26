@@ -267,6 +267,16 @@ impl Painter {
         })
     }
 
+    /// Leave the area so that one sees through it.
+    pub(super) fn show_nothing(&self) {
+        // SAFETY: plain calls on the current context.
+        unsafe {
+            self.gl.raw.disable(glow::SCISSOR_TEST);
+            self.gl.raw.clear_color(0.0, 0.0, 0.0, 0.0);
+            self.gl.raw.clear(glow::COLOR_BUFFER_BIT);
+        }
+    }
+
     pub(super) fn set_still(&mut self, texture: &gdk::Texture, size: (f32, f32)) -> Result<(), String> {
         let picture = self.gl.upload(texture)?;
         if let Some((old, _)) = self.still.replace((picture, size)) {
@@ -325,6 +335,10 @@ impl Painter {
             }
         };
         self.rooms[at].ready_next(&self.gl, moment)
+    }
+
+    pub(super) fn has_room(&self, place: Place) -> bool {
+        self.rooms.iter().any(|r| r.place == place)
     }
 
     /// Whether `place` is a picture that stays as it is.

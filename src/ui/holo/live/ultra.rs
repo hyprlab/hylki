@@ -535,7 +535,10 @@ impl Reef {
                 match Shares::of(gl) {
                     Ok(on) => {
                         let built = self.built.clone();
-                        self.coming = Some(std::thread::spawn(move || built.rays(on)));
+                        self.coming = Some(std::thread::spawn(move || {
+                            super::step_back();
+                            built.rays(on)
+                        }));
                     }
                     Err(e) => tracing::info!(target: "hylki::holo", "no ray tracing: {e}"),
                 }
