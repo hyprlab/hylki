@@ -129,6 +129,9 @@ pub(super) struct Scene {
     /// The way walked through the stack so far, in sheets, for the room's
     /// dust and rays.
     pub(super) travel: f32,
+    /// The messages stand in the stack, and going through that is a flight
+    /// through the scene. In the list and on the wall it stays where it is.
+    pub(super) flies: bool,
     travel_speed: f32,
     /// What it goes after, which itself goes after the target.
     lead: f32,
@@ -298,6 +301,7 @@ impl Scene {
             calm: Calm::default(),
             pieces: Vec::new(),
             travel: 0.0,
+            flies: true,
             travel_speed: 0.0,
             lead: 0.0,
             lead_speed: 0.0,
@@ -524,7 +528,7 @@ impl Scene {
             .iter()
             .filter(|s| s.leaving.is_none())
             .find_map(|s| Some(s.target - resting(place_of(s.key)?)).filter(|d| *d != 0.0));
-        if let Some(steps) = steps {
+        if let Some(steps) = steps.filter(|_| self.flies) {
             self.travel_target = (self.travel_target + steps).clamp(self.travel - FLY_BEHIND, self.travel + FLY_BEHIND);
         }
         for sheet in &mut self.sheets {

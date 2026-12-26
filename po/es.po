@@ -7138,6 +7138,14 @@ msgid "Show message list"
 msgstr "Mostrar los totales de mensajes"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "Mostrar los totales de mensajes"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "Lista de mensajes"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Mostrar solo este tipo"
 
@@ -13866,10 +13874,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "El editor de cuentas está abierto. Guarda los cambios o descártalos antes "
 #~ "de continuar."
-
-#, fuzzy
-#~ msgid "Message sent"
-#~ msgstr "Lista de mensajes"
 
 #, fuzzy
 #~ msgid "“{subject}” sent"

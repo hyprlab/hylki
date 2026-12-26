@@ -6984,6 +6984,14 @@ msgid "Show message list"
 msgstr "メッセージの総数を表示する"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "メッセージの総数を表示する"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "メッセージ一覧"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "この種類だけを表示"
 

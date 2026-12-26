@@ -1780,6 +1780,23 @@ headerbar box.list-tools.compact button {
   background-color: @window_bg_color;
 }
 
+/* The buttons of a sheet in Holo Mode: no higher than the switch beside them,
+   or the message would sit lower on its sheet than in the window. */
+.sheet-acts button {
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  margin: -4px 0;
+  border-radius: 9px;
+}
+.sheet-acts button:not(:hover) {
+  opacity: 0.72;
+}
+.sheet-acts button.starred {
+  color: @warning_color;
+  opacity: 1;
+}
+
 .reader-subject {
   font-size: 1.5em;
   font-weight: 800;

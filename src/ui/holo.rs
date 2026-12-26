@@ -166,8 +166,9 @@ struct Inner {
     cubes_drawn: RefCell<cubes::Cubes>,
     wall: RefCell<wall::Wall>,
     browse: browse::Browse,
-    /// The slabs beside those, and the list of messages those bring up.
+    /// The slabs beside those: for the list of messages, and for the stack.
     slabs: slabs::Slabs,
+    sheaf: slabs::Slabs,
     listing: listing::Listing,
     /// The switch between light and dark sheets.
     lamp: lamp::Lamp,
@@ -273,6 +274,11 @@ impl Inner {
         layout.before_list(one(self.listing.reel.borrow().is_up())).before_wall(one(self.wall.borrow().is_up()))
     }
 
+    /// The buttons of the controls, in the order of `Layout::controls`.
+    fn controls_there(&self) -> [&gtk::Button; 7] {
+        [&self.deeper, &self.nearer, &self.slabs.button, &self.sheaf.button, &self.cubes, &self.lamp.button, &self.waves.button]
+    }
+
     fn drawers(&self) -> [&Drawer; 3] {
         [self.panel.drawer(), &self.side, self.gallery.drawer()]
     }
@@ -322,7 +328,8 @@ impl HoloStage {
         let nearer = arrow_button(&i18n("Previous message"));
         let cubes = arrow_button(&i18n("Show all messages"));
         let browse = browse::Browse::new();
-        let slabs = slabs::Slabs::new(arrow_button(&i18n("Show message list")));
+        let slabs = slabs::Slabs::new(arrow_button(&i18n("Show message list")), &slabs::LIST);
+        let sheaf = slabs::Slabs::new(arrow_button(&i18n("Show message stack")), &slabs::STACK);
         let listing = listing::Listing::new();
         let lamp = lamp::Lamp::new(arrow_button(""));
         let waves = waves::Waves::new(arrow_button(&i18n("Show only the scene")));
@@ -382,8 +389,9 @@ impl HoloStage {
             browse.bar.upcast_ref(),
             browse.hint.upcast_ref(),
             listing.bar.upcast_ref(),
-            cubes.upcast_ref(),
             slabs.button.upcast_ref(),
+            sheaf.button.upcast_ref(),
+            cubes.upcast_ref(),
             lamp.button.upcast_ref(),
             waves.button.upcast_ref(),
             handle.upcast_ref(),
@@ -463,6 +471,7 @@ impl HoloStage {
             cubes,
             cubes_drawn: RefCell::default(),
             slabs,
+            sheaf,
             listing,
             lamp,
             waves,
@@ -671,6 +680,8 @@ impl HoloStage {
                 Some(at(layout.cubes))
             } else if child == inner.slabs.button.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.slabs))
+            } else if child == inner.sheaf.button.upcast_ref::<gtk::Widget>() {
+                Some(at(layout.sheaf))
             } else if child == inner.listing.bar.upcast_ref::<gtk::Widget>() {
                 Some(inner.listing.bar_place(&layout))
             } else if child == inner.lamp.button.upcast_ref::<gtk::Widget>() {
@@ -681,7 +692,7 @@ impl HoloStage {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 Some(gdk::Rectangle::new(w - wide, 12, wide, (h - 24).max(1)))
             } else if child == inner.browse.hint.upcast_ref::<gtk::Widget>() {
-                Some(browse::hint_place(&layout.controls()[inner.browse.hinted.get().min(5)], child, w, h))
+                Some(browse::hint_place(&layout.controls()[inner.browse.hinted.get().min(6)], child, w, h))
             } else if is(strip.upgrade().and_upcast()) {
                 Some(gdk::Rectangle::new(0, 0, w, 48))
             } else if child == inner.handle.upcast_ref::<gtk::Widget>() {
@@ -796,9 +807,10 @@ impl HoloStage {
         self.wire_arrows();
         self.wire_cubes();
         self.wire_slabs();
+        self.wire_sheaf();
         self.wire_lamp();
         self.wire_waves();
-        for button in [&self.0.deeper, &self.0.nearer, &self.0.cubes, &self.0.slabs.button, &self.0.lamp.button, &self.0.waves.button] {
+        for button in self.0.controls_there() {
             let weak = Rc::downgrade(&self.0);
             button.connect_state_flags_changed(move |_, _| {
                 if let Some(inner) = weak.upgrade() {

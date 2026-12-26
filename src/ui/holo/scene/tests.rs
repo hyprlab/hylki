@@ -109,7 +109,17 @@ fn the_flight_is_smooth() {
     s.drift(true, 8.0);
     assert!(!s.flying() && s.rush() == 0.0);
 
+    // Nor is space, but for the stack.
     s.stand_in(Place::Space);
+    s.flies = false;
+    s.set_stack(&stack(4));
+    s.drift(true, 8.0);
+    assert!(!s.flying() && s.rush() == 0.0);
+    s.flies = true;
+    s.set_stack(&stack(3));
+    run(&mut s, 4000.0);
+    (0..500).for_each(|_| _ = s.drift(true, 8.0));
+
     let (mut at, mut speed, mut top) = (s.travel, 0.0, 0.0_f32);
     let (mut frames, mut open) = (0, 3);
     for frame in 0..1200 {

@@ -7156,6 +7156,14 @@ msgid "Show message list"
 msgstr "Afficher le total des messages"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "Afficher le total des messages"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "Liste des messages"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Afficher uniquement ce type"
 

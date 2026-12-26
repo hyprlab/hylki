@@ -6616,6 +6616,14 @@ msgid "Show message list"
 msgstr "显示邮件总数"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "显示邮件总数"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "邮件列表"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "仅显示此类型"
 

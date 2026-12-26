@@ -7202,6 +7202,14 @@ msgid "Show message list"
 msgstr "Zobrazit celkové počty zpráv"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "Zobrazit celkové počty zpráv"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "Seznam zpráv"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Zobrazit pouze tento typ"
 

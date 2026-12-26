@@ -7502,6 +7502,14 @@ msgid "Show message list"
 msgstr "Показать сообщение"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "Показать сообщение"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "Список сообщений"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Показывать только этот тип"
 
@@ -14227,10 +14235,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Редактор учётной записи открыт. Сохраните изменения или отмените их, "
 #~ "прежде чем продолжить."
-
-#, fuzzy
-#~ msgid "Message sent"
-#~ msgstr "Список сообщений"
 
 #, fuzzy
 #~ msgid "“{subject}” sent"

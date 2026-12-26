@@ -82,10 +82,11 @@ pub(super) struct Layout {
     /// The two arrows: deeper into the stack, and back out of it.
     pub(super) deeper: Rect,
     pub(super) nearer: Rect,
-    /// The cubes under them, which bring up the wall of all messages, and
-    /// beside those the slabs, which bring up the list.
-    pub(super) cubes: Rect,
+    /// Under them side by side what says how the messages stand: the slabs
+    /// for the list, those for the stack, and the cubes for the wall of all.
     pub(super) slabs: Rect,
+    pub(super) sheaf: Rect,
+    pub(super) cubes: Rect,
     /// The switch under those between light and dark sheets.
     pub(super) lamp: Rect,
     /// The waves under that, which leave only the scene.
@@ -96,13 +97,14 @@ pub(super) struct Layout {
     pub(super) split: bool,
 }
 
-/// The arrows, the cubes with the slabs beside them, the switch and the waves,
-/// at the right of `paper` or in a row under it.
-fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 6] {
+/// The arrows, the three that say how the messages stand (in a list, in the
+/// stack or on the wall), the switch and the waves, at the right of `paper` or
+/// in a row under it.
+fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 7] {
     if !wide {
-        let side = ((width - 24.0 - 5.0 * CLOSE) / 6.0).min(76.0);
+        let side = ((width - 24.0 - 6.0 * CLOSE) / 7.0).min(76.0);
         let y = height - EXIT - side;
-        let x = width / 2.0 - 3.0 * side - 2.5 * CLOSE;
+        let x = width / 2.0 - 3.5 * side - 3.0 * CLOSE;
         return std::array::from_fn(|i| Rect::new(x + i as f32 * (side + CLOSE), y, side, side));
     }
     // One above the other, smaller in a low window.
@@ -111,14 +113,16 @@ fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 6] {
     let all = 5.0 * side + 4.0 * CLOSE;
     // Clear of the handle at the window's edge.
     let room = width - paper.x - paper.w - BESIDE_HANDLE;
-    let middle = paper.x + paper.w + (room / 2.0 + 4.0).min(146.0);
+    let middle = paper.x + paper.w + (room / 2.0 + 4.0).min(160.0);
     let y = (paper.y + paper.h * 0.5 - all / 2.0).min(height - 12.0 - all).max(12.0);
     let row = |i: f32| y + i * (side + CLOSE);
     let one = |i: f32| Rect::new(middle - side / 2.0, row(i), side, side);
-    // The two that say how the messages stand are side by side.
-    let half = side.min((room - 8.0 - CLOSE) / 2.0);
-    let two = |x: f32| Rect::new(x, row(2.0) + (side - half) / 2.0, half, half);
-    [one(0.0), one(1.0), two(middle - CLOSE / 2.0 - half), two(middle + CLOSE / 2.0), one(3.0), one(4.0)]
+    // Side by side, the stack in the middle. Their pictures leave room enough
+    // between them.
+    let small = side.min((room - 8.0) / 3.0).floor();
+    let left = (middle - 1.5 * small).round();
+    let of = |i: f32| Rect::new(left + i * small, row(2.0) + (side - small) / 2.0, small, small);
+    [one(0.0), one(1.0), of(0.0), of(1.0), of(2.0), one(3.0), one(4.0)]
 }
 
 impl Layout {
@@ -127,7 +131,7 @@ impl Layout {
         // The stack rises above the front sheet and needs the room there.
         let top = (height * 0.21).clamp(76.0, 210.0);
         let bottom = if wide { 58.0 } else { EXIT + 88.0 };
-        let side = if wide { (width * 0.18).clamp(140.0, 240.0) } else { 16.0 };
+        let side = if wide { (width * 0.20).clamp(172.0, 250.0) } else { 16.0 };
         let paper_w = (width - 2.0 * side).clamp(1.0, 860.0).round();
         // Whole pixels: the live message is laid out on this rectangle.
         let paper = Rect::new(
@@ -136,7 +140,7 @@ impl Layout {
             paper_w,
             (height - top.round() - bottom).max(1.0),
         );
-        let [deeper, nearer, cubes, slabs, lamp, waves] = controls(width, height, &paper, wide);
+        let [deeper, nearer, slabs, sheaf, cubes, lamp, waves] = controls(width, height, &paper, wide);
         // Before the front sheet, over the controls where those are under it.
         let list_w = paper_w.min(620.0).round();
         let foot = if wide { height - EXIT - 24.0 } else { deeper.y - 10.0 };
@@ -150,8 +154,9 @@ impl Layout {
             back: 0.0,
             deeper,
             nearer,
-            cubes,
             slabs,
+            sheaf,
+            cubes,
             lamp,
             waves,
             list,
@@ -167,18 +172,15 @@ impl Layout {
             return layout;
         }
         let list_w = (width * 0.235).clamp(268.0, 400.0).round();
-        let right = (width * 0.17).clamp(176.0, 260.0);
         let first = BESIDE_HANDLE + list_w + BESIDE_LIST;
-        let paper_w = (width - first - right).min(860.0).floor();
-        // In the middle of the window, or as near to it as the list lets it.
-        let x = ((width - paper_w) / 2.0).round().max(first).min((width - right - paper_w).floor());
-        // The controls keep their height: a second click where the first was
-        // brings the stack back.
-        let beside = Rect::new(x, layout.paper.y, paper_w, layout.paper.h);
-        layout.paper = Rect::new(x, 46.0, paper_w, (height - 46.0 - 30.0).max(1.0).round());
+        // The message ends at the right where it does with the stack, so that
+        // the controls beside it stay where they are and a second click where
+        // the first was undoes it.
+        let to = layout.paper.x + layout.paper.w;
+        let x = layout.paper.x.max(first).ceil();
+        layout.paper = Rect::new(x, 46.0, to - x, (height - 46.0 - 30.0).max(1.0).round());
         layout.list = Rect::new(x - BESIDE_LIST - list_w, 34.0, list_w, (height - 34.0 - EXIT - 14.0).max(1.0));
-        let [deeper, nearer, cubes, slabs, lamp, waves] = controls(width, height, &beside, true);
-        Self { deeper, nearer, cubes, slabs, lamp, waves, split: true, ..layout }
+        Self { split: true, ..layout }
     }
 
     /// With the list of messages `t` of the way up, which is looked at from
@@ -187,42 +189,34 @@ impl Layout {
         let to = Self::listing(self.width, self.height);
         (self.list, self.split) = (to.list, to.split);
         if t > 0.0 {
-            for (own, to) in [
-                (&mut self.paper, to.paper),
-                (&mut self.deeper, to.deeper),
-                (&mut self.nearer, to.nearer),
-                (&mut self.cubes, to.cubes),
-                (&mut self.slabs, to.slabs),
-                (&mut self.lamp, to.lamp),
-                (&mut self.waves, to.waves),
-            ] {
-                *own = if t >= 1.0 { to } else { own.lerp(&to, t) };
-            }
+            self.paper = if t >= 1.0 { to.paper } else { self.paper.lerp(&to.paper, t) };
             self.vanish.1 += (self.height / 2.0 - self.vanish.1) * t;
         }
         self
     }
 
     /// The controls, in the order they are counted in.
-    pub(super) fn controls(&self) -> [Rect; 6] {
-        [self.deeper, self.nearer, self.cubes, self.slabs, self.lamp, self.waves]
+    pub(super) fn controls(&self) -> [Rect; 7] {
+        [self.deeper, self.nearer, self.slabs, self.sheaf, self.cubes, self.lamp, self.waves]
     }
 
-    /// With the wall of all messages `t` of the way up: the cubes and the
-    /// slabs make way for it, and it is looked at from its middle.
+    /// With the wall of all messages `t` of the way up: the cubes and those
+    /// beside them make way for it, and it is looked at from its middle.
     pub(super) fn before_wall(mut self, t: f32) -> Self {
         if t > 0.0 {
             let wide = self.width >= 860.0;
             let side = if wide { self.deeper.w } else { self.cubes.w };
             let to = |i: f32| {
-                let off = (i - 0.5) * (side + CLOSE) - side / 2.0;
+                let off = (i - 1.0) * (side + CLOSE) - side / 2.0;
                 if wide {
                     Rect::new(self.width - side - 20.0, self.height / 2.0 + off, side, side)
                 } else {
                     Rect::new(self.width / 2.0 + off, self.height - side - 14.0, side, side)
                 }
             };
-            (self.cubes, self.slabs) = (self.cubes.lerp(&to(0.0), t), self.slabs.lerp(&to(1.0), t));
+            for (own, i) in [(&mut self.slabs, 0.0), (&mut self.sheaf, 1.0), (&mut self.cubes, 2.0)] {
+                *own = own.lerp(&to(i), t);
+            }
             self.vanish.1 += (self.height / 2.0 - self.vanish.1) * t;
         }
         self
@@ -380,7 +374,7 @@ mod tests {
                 let listed = l.before_list(1.0);
                 for l in [l, listed] {
                     let all = l.controls();
-                    for r in all.into_iter().chain([l.paper, l.list, wall.cubes, wall.slabs]) {
+                    for r in all.into_iter().chain([l.paper, l.list, wall.slabs, wall.sheaf, wall.cubes]) {
                         assert!(r.x >= 0.0 && r.x + r.w <= w, "{w}x{h}: {r:?}");
                         assert!(r.y >= 0.0 && r.y + r.h <= h, "{w}x{h}: {r:?}");
                     }
@@ -389,7 +383,7 @@ mod tests {
                         assert!(all[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}x{h}: {a:?}");
                     }
                 }
-                assert!(wall.cubes.clip(&wall.slabs).is_none(), "{w}x{h}");
+                assert!(wall.cubes.clip(&wall.sheaf).is_none() && wall.sheaf.clip(&wall.slabs).is_none(), "{w}x{h}");
             }
         }
     }
@@ -427,8 +421,7 @@ mod tests {
     fn the_same_click_brings_the_stack_back() {
         for w in [1060.0, 1280.0, 1500.0, 1920.0, 3440.0] {
             let l = Layout::new(w, 900.0);
-            let (a, b) = (l.slabs, l.before_list(1.0).slabs);
-            assert!(b.contains(a.x + a.w / 2.0, a.y + a.h / 2.0), "{w}: {a:?} {b:?}");
+            assert_eq!(l.controls(), l.before_list(1.0).controls(), "{w}");
         }
     }
 

@@ -125,6 +125,18 @@ impl HoloStage {
         });
     }
 
+    pub(super) fn wire_sheaf(&self) {
+        let button = &self.0.sheaf.button;
+        self.follow(button, |this, at| this.0.sheaf.at.set(at));
+        let weak = Rc::downgrade(&self.0);
+        button.connect_clicked(move |_| {
+            if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {
+                inner.sheaf.drawn.borrow_mut().ripple();
+                HoloStage(inner).back_to_stack();
+            }
+        });
+    }
+
     /// The settings have the messages in a list, or in a stack.
     pub(super) fn want_list(&self, wanted: bool) {
         self.0.listing.wanted.set(wanted);
@@ -162,6 +174,16 @@ impl HoloStage {
         self.wake();
     }
 
+    /// From the list or the wall, or from the wall with the list under it.
+    fn back_to_stack(&self) {
+        self.0.listing.to_wall.set(false);
+        self.lower_wall();
+        if self.0.listing.wanted.get() {
+            self.emit(HoloEvent::List(false));
+        }
+        self.wake();
+    }
+
     /// Before the wall comes up: a list that covers the message goes first.
     pub(super) fn clear_for_wall(&self) -> bool {
         if self.list_shows() && !self.column().split {
@@ -176,6 +198,10 @@ impl HoloStage {
     /// What a click on the slabs does.
     pub(super) fn slabs_name(&self) -> String {
         if self.list_up() && !self.wall_up() { i18n("Hide message list") } else { i18n("Show message list") }
+    }
+
+    pub(super) fn sheaf_name(&self) -> String {
+        if self.list_up() || self.wall_up() { i18n("Show message stack") } else { i18n("Message stack") }
     }
 
     /// The list up or gone, by all there is to it. It makes way for what is
@@ -261,11 +287,14 @@ impl HoloStage {
         let still = self.still_life();
         let on = inner.state.get() == State::On;
         self.sync_list();
-        let button = &inner.slabs.button;
-        let at = inner.slabs.at.get().filter(|_| on);
-        let pressed = button.state_flags().contains(gtk::StateFlags::ACTIVE);
-        let up = listing.reel.borrow().shown() * (1.0 - inner.wall.borrow().shown());
-        let swinging = inner.slabs.drawn.borrow_mut().step(ms, at, pressed, up, still);
+        // The one of the three stands that shows how the messages do.
+        let (listed, rest) = (listing.reel.borrow().shown(), 1.0 - inner.wall.borrow().shown());
+        let mut swinging = false;
+        for (slabs, up) in [(&inner.slabs, listed * rest), (&inner.sheaf, (1.0 - listed) * rest)] {
+            let at = slabs.at.get().filter(|_| on);
+            let pressed = slabs.button.state_flags().contains(gtk::StateFlags::ACTIVE);
+            swinging |= slabs.drawn.borrow_mut().step(ms, at, pressed, up, still);
+        }
         if !self.list_shows() {
             if listing.to_wall.take() {
                 self.toggle_wall();
@@ -378,10 +407,18 @@ impl HoloStage {
         let listing = &self.0.listing;
         let at = listing.at.get().filter(|_| self.list_up() && !self.wall_up());
         let over = at.and_then(|(x, y)| self.slip_at(x, y));
-        if over == listing.reel.borrow().over {
-            return false;
+        let touch = {
+            let (reel, wall) = (listing.reel.borrow(), self.0.wall.borrow());
+            let key = over.and_then(|i| Some((i, wall.key_at(i)?))).zip(at);
+            key.map_or(reel.touch, |((i, key), (x, y))| reel.touched(&self.layout(), &self.column(), i, key, x as f32, y as f32))
+        };
+        {
+            let mut reel = listing.reel.borrow_mut();
+            if (reel.over, reel.touch) == (over, touch) {
+                return false;
+            }
+            (reel.over, reel.touch) = (over, touch);
         }
-        listing.reel.borrow_mut().over = over;
         self.point(over.is_some());
         true
     }
@@ -464,6 +501,7 @@ impl HoloStage {
         {
             let mut reel = listing.reel.borrow_mut();
             reel.over = reel.step_from(i64::from(way));
+            reel.touch = (0.0, 0.0);
             if let Some(over) = reel.over {
                 reel.show(over, &column);
             }
@@ -507,8 +545,8 @@ impl HoloStage {
     pub(super) fn strike_list(&self) {
         let listing = &self.0.listing;
         *listing.reel.borrow_mut() = Reel::default();
-        *self.0.slabs.drawn.borrow_mut() = Default::default();
-        self.0.slabs.at.set(None);
+        self.0.slabs.strike();
+        self.0.sheaf.strike();
         listing.bar.set_visible(false);
         listing.stows.set(None);
         listing.to_wall.set(false);

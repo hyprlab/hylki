@@ -38,6 +38,7 @@ mod receipt_banner;
 mod remote;
 mod render;
 mod sender;
+mod sheet_acts;
 mod size_script;
 mod snippets;
 mod style;
@@ -59,6 +60,7 @@ pub(crate) use links::{is_launchable_uri, link_to_open, set_clean_links};
 pub(crate) use menu::{hit_menu_entries, strip_navigation_items};
 pub(crate) use menu::{MenuHit, PlainTextEntry};
 pub(crate) use remote::{remote_urls, strip_remote};
+pub(crate) use sheet_acts::SheetActs;
 pub(crate) use types::{
     CardAttachment, ChipAction, InviteAction, MessageViewInput, MessageViewOutput, SelectMode,
     TrState, UnsubState,
@@ -131,6 +133,8 @@ pub(crate) struct MessageView {
     reader_switch_shown: bool,
     /// Whether the header's Light / Dark Mode switch is shown (Settings).
     theme_switch_shown: bool,
+    /// The buttons on that line in Holo Mode, once the component is up.
+    sheet_row: Option<sheet_acts::SheetRow>,
     /// Whether the header's account chip is shown (Settings).
     account_chip_shown: bool,
     /// The scheme the user chose for a message with the header's Light /

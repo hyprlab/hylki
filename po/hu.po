@@ -7606,6 +7606,14 @@ msgid "Show message list"
 msgstr "Megjelenítés az üzenetben"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "Megjelenítés az üzenetben"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "Üzenetlista"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Csak ennek a típusnak a megjelenítése"
 
@@ -14226,10 +14234,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "A fiókszerkesztő megnyílt. Mielőtt továbbmenne, mentse el a "
 #~ "módosításokat, vagy törölje azokat."
-
-#, fuzzy
-#~ msgid "Message sent"
-#~ msgstr "Üzenetlista"
 
 #, fuzzy
 #~ msgid "“{subject}” sent"

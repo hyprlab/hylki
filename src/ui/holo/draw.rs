@@ -124,6 +124,9 @@ pub(super) struct Arrow {
     pub(super) usable: f32,
 }
 
+/// The controls, one above the other on their canvas.
+const ROWS: i32 = 7;
+
 pub(super) struct View<'a> {
     pub(super) layout: &'a Layout,
     pub(super) scene: &'a Scene,
@@ -133,12 +136,13 @@ pub(super) struct View<'a> {
     pub(super) wants: Wants,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
-    /// How far the arrows have come up, and the cubes under them with the
-    /// slabs beside those.
+    /// How far the arrows have come up, and the three under them that say how
+    /// the messages stand.
     pub(super) arrows: f32,
     pub(super) cubed: f32,
     pub(super) cubes: &'a Cubes,
     pub(super) slabs: &'a slabs::Set,
+    pub(super) sheaf: &'a slabs::Set,
     pub(super) lamp: LampLook,
     pub(super) waves: &'a Trio,
     /// The wall of all messages, as far as it is up.
@@ -239,8 +243,8 @@ pub(super) struct Painter {
     thumbs: HashMap<Key, Thumb>,
     /// What is on the slips of the list.
     slips: HashMap<Key, Slip>,
-    bar: Mesh,
-    block: Mesh,
+    /// Those of the list and then those of the stack.
+    slabs: Vec<Mesh>,
     cube: Mesh,
     tray: Mesh,
     ball: Mesh,
@@ -256,7 +260,10 @@ impl Painter {
         let (points, order) = arrows::solid();
         let (cube_points, cube_order) = cubes::solid();
         let cube = gl.mesh(&cube_points, &cube_order, &[3, 3])?;
-        let [bar, block] = slabs::solids().map(|(points, order)| gl.mesh(&points, &order, &[3, 3]));
+        let mut slabs = Vec::new();
+        for (points, order) in [&slabs::LIST, &slabs::STACK].into_iter().flat_map(slabs::solids) {
+            slabs.push(gl.mesh(&points, &order, &[3, 3])?);
+        }
         let [tray, ball, wave] = [lamp::tray(), lamp::ball(), waves::solid()].map(|(points, order)| gl.mesh(&points, &order, &[3, 3]));
         Ok(Self {
             sheet: gl.program(sheet, include_str!("sheet.frag"))?,
@@ -279,8 +286,7 @@ impl Painter {
             heads: HashMap::new(),
             thumbs: HashMap::new(),
             slips: HashMap::new(),
-            bar: bar?,
-            block: block?,
+            slabs,
             cube,
             tray: tray?,
             ball: ball?,
@@ -438,7 +444,7 @@ impl Painter {
         }
         self.gl.drop_mesh(self.grid);
         self.gl.drop_mesh(self.solid);
-        for mesh in [self.cube, self.bar, self.block, self.tray, self.ball, self.wave] {
+        for mesh in [self.cube, self.tray, self.ball, self.wave].into_iter().chain(self.slabs) {
             self.gl.drop_mesh(mesh);
         }
     }
@@ -686,7 +692,7 @@ impl Painter {
     /// of their own, one above the other, where their edges can be smoothed.
     fn draw_arrows(&mut self, view: &View, scale: f32) -> Result<(), String> {
         let side = (view.layout.deeper.w * scale).round().max(8.0) as i32;
-        fit(&self.gl, &mut self.arrows, side, side * 6, 4)?;
+        fit(&self.gl, &mut self.arrows, side, side * ROWS, 4)?;
         let Some(canvas) = &self.arrows else { return Ok(()) };
         self.gl.onto(canvas);
         // SAFETY: plain state on the current context.
@@ -694,7 +700,7 @@ impl Painter {
             self.gl.raw.enable(glow::DEPTH_TEST);
             self.gl.raw.disable(glow::BLEND);
         }
-        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 5 * side), (3.0, view.nearer, 4 * side)] {
+        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 6 * side), (3.0, view.nearer, 5 * side)] {
             // SAFETY: as above.
             unsafe { self.gl.raw.viewport(0, y, side, side) };
             let u = self.gl.use_program(&self.arrow);
@@ -712,7 +718,7 @@ impl Painter {
             self.gl.draw(&self.solid);
         }
         // SAFETY: as above.
-        unsafe { self.gl.raw.viewport(0, 3 * side, side, side) };
+        unsafe { self.gl.raw.viewport(0, 4 * side, side, side) };
         let u = self.gl.use_program(&self.arrow);
         u.f("uTime", view.scene.time()).f("uShift", 5.0).f("uPressed", 0.0).f("uUsable", 1.0).v4("uPoke", [0.0; 4]);
         palette(&u, view.look);
@@ -720,12 +726,16 @@ impl Painter {
             u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level);
             self.gl.draw(&self.cube);
         }
-        // SAFETY: as above.
-        unsafe { self.gl.raw.viewport(0, 2 * side, side, side) };
-        u.f("uShift", 4.0);
-        for (held, mesh) in (0..4).map(|i| (view.slabs.held(i), if i == 3 { &self.block } else { &self.bar })) {
-            u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level);
-            self.gl.draw(mesh);
+        let (list, stack) = self.slabs.split_at(4);
+        for (set, meshes, shift, y) in [(view.slabs, list, 4.0, 3 * side), (view.sheaf, stack, 6.0, 2 * side)] {
+            // SAFETY: as above.
+            unsafe { self.gl.raw.viewport(0, y, side, side) };
+            u.f("uShift", shift);
+            for (i, mesh) in meshes.iter().enumerate() {
+                let held = set.held(i);
+                u.matrix("uMatrix", &held.matrix).matrix("uTurn", &held.turn).v4("uAt", held.at).f("uLevel", held.level);
+                self.gl.draw(mesh);
+            }
         }
         // SAFETY: as above.
         unsafe { self.gl.raw.viewport(0, side, side, side) };
@@ -762,10 +772,11 @@ impl Painter {
         let (lamp, sun) = (&view.lamp, 1.0 - view.lamp.dusk);
         let shine: Rgb = [0.62 + 0.38 * sun, 0.68 - 0.04 * sun, 1.0 - 0.72 * sun];
         for (rect, level, shown, y, hue) in [
-            (view.layout.deeper, view.deeper.stance.level, view.arrows, 5.0, hue),
-            (view.layout.nearer, view.nearer.stance.level, view.arrows, 4.0, hue),
-            (view.layout.cubes, view.cubes.level(), view.cubed, 3.0, hue),
-            (view.layout.slabs, view.slabs.level(), view.cubed, 2.0, hue),
+            (view.layout.deeper, view.deeper.stance.level, view.arrows, 6.0, hue),
+            (view.layout.nearer, view.nearer.stance.level, view.arrows, 5.0, hue),
+            (view.layout.cubes, view.cubes.level(), view.cubed, 4.0, hue),
+            (view.layout.slabs, view.slabs.level(), view.cubed, 3.0, hue),
+            (view.layout.sheaf, view.sheaf.level(), view.cubed, 2.0, hue),
             (view.layout.lamp, lamp.stance.level.max(0.55 * sun), view.arrows, 1.0, shine),
             (view.layout.waves, view.waves.level(), view.arrows, 0.0, hue),
         ] {
@@ -775,7 +786,7 @@ impl Painter {
             let u = self.room_of(view, &self.control);
             u.v4("uPart", [rect.x / w, 1.0 - (rect.y + rect.h) / h, rect.w / w, rect.h / h])
                 .picture("uArrows", 0, Some(&canvas.picture))
-                .v4("uCrop", [0.0, y / 6.0, 1.0, 1.0 / 6.0])
+                .v4("uCrop", [0.0, y / ROWS as f32, 1.0, 1.0 / ROWS as f32])
                 .f("uAlpha", shown)
                 .v3("uHue", hue)
                 .f("uLevel", level);

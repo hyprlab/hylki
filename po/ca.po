@@ -7482,6 +7482,14 @@ msgid "Show message list"
 msgstr "Mostra al missatge"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "Mostra al missatge"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "Llista de missatges"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Mostra només aquest tipus"
 

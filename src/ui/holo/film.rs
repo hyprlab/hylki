@@ -223,9 +223,10 @@ impl HoloStage {
             deeper: arrow(0),
             nearer: arrow(1),
             arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&[to.deeper, to.nearer, to.lamp, to.waves]),
-            cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.cubes, to.slabs]),
+            cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&[to.slabs, to.sheaf, to.cubes]),
             cubes: &inner.cubes_drawn.borrow(),
             slabs: &inner.slabs.drawn.borrow(),
+            sheaf: &inner.sheaf.drawn.borrow(),
             lamp: inner.lamp.look(),
             waves: &inner.waves.drawn.borrow(),
             wall: Some(WallView { wall: &wall, plan: &plan }).filter(|w| w.wall.shows()),
@@ -289,6 +290,7 @@ impl HoloStage {
         self.dress();
         {
             let mut scene = inner.scene.borrow_mut();
+            scene.flies = !self.list_up() && !self.wall_up();
             scene.set_stack(stack);
             if self.still_life() {
                 scene.finish();
@@ -565,7 +567,7 @@ impl HoloStage {
         }
         inner.lamp.button.set_can_target(reading > 0.5);
         inner.waves.button.set_can_target(reading > 0.5);
-        for button in [&inner.cubes, &inner.slabs.button] {
+        for button in [&inner.slabs.button, &inner.sheaf.button, &inner.cubes] {
             button.set_can_target(shown * f64::from(1.0 - scene.aside()) > 0.5);
         }
     }

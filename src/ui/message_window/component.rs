@@ -436,6 +436,8 @@ impl Component for MessageWindow {
 /// ignored.
 fn from_reader(out: MessageViewOutput) -> MessageWindowInput {
     match out {
+        // Only a sheet of Holo Mode has those.
+        MessageViewOutput::SheetAct(_) => MessageWindowInput::Ignore,
         MessageViewOutput::AllowSender(addr) => MessageWindowInput::AllowSender(addr),
         // A popout is already its own window; opening another from its
         // single card is a no-op that keeps the match total.

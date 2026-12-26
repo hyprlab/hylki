@@ -101,6 +101,7 @@ impl MessageView {
         let controls = self.current.is_some()
             && (self.theme_switch_shown
                 || self.reader_switch_shown
+                || self.sheet_row.as_ref().is_some_and(|row| row.shown())
                 || self.zoom != self.zoom_default);
         chip || controls
     }

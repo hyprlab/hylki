@@ -7495,6 +7495,14 @@ msgid "Show message list"
 msgstr "Εμφάνιση στο μήνυμα"
 
 #, fuzzy
+msgid "Show message stack"
+msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+msgid "Message stack"
+msgstr "Λίστα μηνυμάτων"
+
+#, fuzzy
 msgid "Show only the scene"
 msgstr "Εμφάνιση μόνο αυτού του τύπου"
 
@@ -14358,9 +14366,6 @@ msgstr "Hyprlab"
 #~ msgstr ""
 #~ "Το πρόγραμμα επεξεργασίας λογαριασμού είναι ανοικτό. Αποθηκεύστε τις "
 #~ "αλλαγές σας ή απορρίψτε τις πριν συνεχίσετε."
-
-#~ msgid "Message sent"
-#~ msgstr "Λίστα μηνυμάτων"
 
 #~ msgid "“{subject}” sent"
 #~ msgstr "Το «{subject}» θα σταλεί {when}"

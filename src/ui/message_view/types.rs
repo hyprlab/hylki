@@ -213,6 +213,8 @@ pub(crate) enum MessageViewInput {
     SetReaderSwitchShown(bool),
     /// Whether the header's Light / Dark Mode switch is shown (Settings).
     SetThemeSwitchShown(bool),
+    /// The buttons a sheet of Holo Mode has on its account line, or none.
+    SetSheetActs(Option<super::SheetActs>),
     /// Whether the header's account chip is shown (Settings).
     SetAccountChipShown(bool),
     /// Settings: what Reader View does when a conversation is opened. A
@@ -522,6 +524,9 @@ pub(crate) enum MessageViewOutput {
     /// A conversation message has been read (scrolled through). The reader has
     /// already dropped its mark; the app makes it stick.
     MarkSeen { account_id: u32, id: u32 },
+    /// One of the buttons of a sheet in Holo Mode, for the message a button
+    /// of the toolbar would be for.
+    SheetAct(crate::config::ToolbarItem),
     /// An action chosen on one message's card in a conversation.
     CardAction {
         action: crate::ui::message_list::RowAction,

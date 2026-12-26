@@ -3056,7 +3056,14 @@ keys as usual.
   before. Over the message in front the wheel only scrolls that message.
 - The top of a message further back comes up under the pointer until its
   subject, sender and date can be read. A click on it brings it to the front.
-- The nine cubes under the arrows bring up all the messages of the list side by
+- The three icons side by side under the arrows say how the messages stand, and
+  the one in use stands upright: in a list at the left, in the stack, or all side
+  by side. The one in the middle, a block with narrower bars behind it, goes back
+  to the stack from either of the others.
+- The three bars and a block at the left of it hang the messages in a list, with
+  the open one large in the middle. See
+  [the message list](#the-message-list-in-holo-mode) below.
+- The nine cubes at the right of it bring up all the messages of the list side by
   side, each with its account and date at the top and the message itself below,
   as the reader shows it. In a conversation that is the newest one. The wheel, the scrollbar at the
   right or a finger scrolls them. A click on one brings it to the front of the
@@ -3064,10 +3071,7 @@ keys as usual.
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
   next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on the
   cubes goes back to the message you were on.
-- The slabs beside the cubes, three bars and a block, hang the messages in a list
-  at the left, with the open one large in the middle. See
-  [the message list](#the-message-list-in-holo-mode) below.
-- The switch under the cubes makes the messages dark, or light again. The
+- The switch under those makes the messages dark, or light again. The
   mode always comes on as the window is, and the switch leaves **Settings →
   Appearance** alone: the window has its own look back when the mode ends. Other Hylki windows that are open
   meanwhile change along with it.
@@ -3080,8 +3084,10 @@ keys as usual.
   the button at the top All Inboxes. Any folder picked becomes the stack, and the
   drawer stays while the pointer is on it. It has the rail in the classic layout
   too.
-- The handle on the right edge opens into a drawer with what can be done with the
-  message in front: reply, forward, star, tag, archive, move, delete and the rest
+- The buttons at the top right of a message reply, reply to all, forward, star,
+  archive and delete. A draft has no buttons to answer it.
+- The handle on the right edge opens into a drawer with all that can be done with
+  the message in front: the same, and tag, snooze, move and the rest
   of the toolbar's actions. Their keys work too.
 - The handle on the top edge opens into the themes. A click on one changes what
   is behind the messages, and the drawer stays while the pointer is on it.
@@ -3101,14 +3107,15 @@ message list has. The slip of the open message is tinted and stands forward.
 - The wheel scrolls the list, wherever the pointer is beside the message, and so
   does the scrollbar that shows with the pointer over the list. Over the message
   the wheel scrolls that.
-- Another click on the slabs brings the stack back. A click on the cubes shows all
-  the messages side by side, and from there goes back to the list.
+- A click on the stack's icon, or another one on the list's own, brings the stack
+  back. A click on the cubes shows all the messages side by side, and another one
+  there goes back to the list.
 
 Holo Mode comes on the way you left it, with the list or with the stack. While
 something is being written the list is out of sight, as the stack is.
 
-In a window narrower than 1060 pixels there is no room for both: there the slabs
-show the list in place of the message, and a click or <kbd>Enter</kbd> on a slip
+In a window narrower than 1060 pixels there is no room for both: there the icon
+shows the list in place of the message, and a click or <kbd>Enter</kbd> on a slip
 opens it and puts the list away again. <kbd>Esc</kbd> puts it away too.
 
 #### Writing in Holo Mode

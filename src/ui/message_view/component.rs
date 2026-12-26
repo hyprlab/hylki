@@ -2,6 +2,7 @@
 //! it, and `update`, which routes each input to its `on_*` method.
 
 use super::init::link_preview_plaque;
+use super::sheet_acts::SheetRow;
 use super::types::{MessageViewInput, MessageViewOutput};
 use super::webview::new_webview;
 use super::MessageView;
@@ -274,6 +275,8 @@ impl Component for MessageView {
                                 set_visible: model.account_chip_shown,
                                 #[watch]
                                 set_label: model.account_name.as_deref().unwrap_or_default(),
+                                // It gives way to the buttons of a sheet.
+                                set_ellipsize: gtk::pango::EllipsizeMode::End,
                                 add_css_class: "account-chip",
                                 add_css_class: "hylki-account-chip",
                             },
@@ -299,6 +302,9 @@ impl Component for MessageView {
                                 },
                             },
                         },
+
+                        #[local_ref]
+                        sheet_acts -> gtk::Box {},
 
                         // Light / Dark Mode: the message on screen in the
                         // other scheme, for that message alone. Sits just
@@ -452,6 +458,12 @@ impl Component for MessageView {
         model.watch_theme(&sender);
 
         let header_tags = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+        let output = sender.output_sender().clone();
+        let sheet_row = SheetRow::new(move |item| {
+            let _ = output.send(MessageViewOutput::SheetAct(item));
+        });
+        let sheet_acts = sheet_row.widget().clone();
+        model.sheet_row = Some(sheet_row);
         let widgets = view_output!();
         follow(&widgets.zoom_chip, |chip| {
             let text = if held_is_default(Shortcut::Run(Command::Zoom(0))) {
@@ -605,6 +617,11 @@ impl Component for MessageView {
             }
             MessageViewInput::SetThemeSwitchShown(on) => {
                 self.theme_switch_shown = on;
+            }
+            MessageViewInput::SetSheetActs(acts) => {
+                if let Some(row) = &self.sheet_row {
+                    row.set(acts);
+                }
             }
             MessageViewInput::SetAccountChipShown(on) => {
                 self.account_chip_shown = on;

@@ -10,6 +10,7 @@ use std::ops::Range;
 
 use super::camera::{smooth, Layout, Pose, Rect};
 use super::scene::{ease, hump, spring, toward, Key, Placed};
+use super::sway::Swing;
 
 /// The way up and the way down, in milliseconds.
 const OPEN_MS: f32 = 1050.0;
@@ -30,7 +31,7 @@ pub(super) const BEYOND: f32 = 1.0;
 const LATEST: f32 = 0.38;
 /// How high a slip is, and what lies between two.
 pub(super) const HIGH: f32 = 84.0;
-const GAP: f32 = 9.0;
+const GAP: f32 = 17.0;
 /// From here on, in halves of the list from its middle, the slips turn away,
 /// and here they are gone.
 const TURNS: f32 = 0.74;
@@ -38,19 +39,25 @@ const GONE: f32 = 1.10;
 /// How far the list is turned to the one who reads it.
 const TURNED: f32 = 0.17;
 
+/// How many slips to either side feel the pointer, how far the nearest of
+/// them make way for it, and how stiff the spring is of the one it is on.
+const FEELS: usize = 4;
+const PARTS: f32 = 7.0;
+const STIFF: f32 = 210.0;
+
 /// How the slips hang in a window.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Column {
     pub(super) list: Rect,
     /// It hangs beside the open message and not in its place.
     pub(super) split: bool,
-    /// Where the lines of depth meet, across.
-    middle: f32,
+    /// Where the lines of depth meet.
+    vanish: (f32, f32),
 }
 
 impl Column {
     pub(super) fn new(layout: &Layout) -> Self {
-        Self { list: layout.list, split: layout.split, middle: layout.vanish.0 }
+        Self { list: layout.list, split: layout.split, vanish: layout.vanish }
     }
 
     fn row(&self) -> f32 {
@@ -91,23 +98,42 @@ impl Column {
     /// The slip whose top is at `y`: turned to the reader, and at the ends of
     /// the list away over the edge of a drum.
     fn hang(&self, y: f32) -> Placed {
-        let mut rect = Rect::new(self.list.x, y, self.list.w, HIGH);
-        let v = (y + HIGH / 2.0 - self.list.y - self.list.h / 2.0) / (self.list.h / 2.0);
-        let off = ((v.abs() - TURNS) / (GONE - TURNS)).clamp(0.0, 1.0);
-        // Over the edge they follow one another more closely.
-        rect.y -= v.signum() * 0.30 * HIGH * off * off;
-        let z = -26.0 * v * v - 190.0 * off * off;
+        let middle = self.list.y + self.list.h / 2.0;
+        let v = (y + HIGH / 2.0 - middle) / (self.list.h / 2.0);
+        let (off, z, tilt) = Self::bent(v);
         // Farther off it would show nearer to the middle of the window: it
-        // stays in line with the others.
-        rect.x = self.middle + (rect.x - self.middle) / Layout::scale_at(z);
+        // stays in line with the others, and as far from the next as those
+        // in front are from one another.
+        let (across, down) = self.vanish;
+        let from = |to: f32, seen: f32| to + (seen - to) / Layout::scale_at(z);
+        let rect = Rect::new(from(across, self.list.x), from(down, middle + self.shown_from_middle(v)) - HIGH / 2.0, self.list.w, HIGH);
         let pose = Pose {
             z,
-            tilt: -v.signum() * (0.10 * v.abs().min(1.0) + 0.95 * off * off),
+            tilt,
             turn: if self.split { TURNED } else { 0.0 },
             alpha: 1.0 - smooth(0.15, 0.78, off),
             ..Pose::default()
         };
         Placed { rect, pose, paper: 1.0 }
+    }
+
+    /// How far over the edge a slip is so many halves of the list from its
+    /// middle, and with that its depth and its tilt.
+    fn bent(v: f32) -> (f32, f32, f32) {
+        let off = ((v.abs() - TURNS) / (GONE - TURNS)).clamp(0.0, 1.0);
+        (off, -26.0 * v * v - 190.0 * off * off, -v.signum() * (0.10 * v.abs().min(1.0) + 0.95 * off * off))
+    }
+
+    /// How far from the middle that shows. The slips look lower the farther
+    /// they are bent away, and what lies between them does not.
+    fn shown_from_middle(&self, v: f32) -> f32 {
+        const STEPS: usize = 12;
+        let step = v / STEPS as f32;
+        let lower = |at: f32| {
+            let (_, z, tilt) = Self::bent(at);
+            (Layout::scale_at(z) * tilt.cos() * HIGH + GAP) / (HIGH + GAP)
+        };
+        (0..STEPS).map(|i| lower((i as f32 + 0.5) * step)).sum::<f32>() * step * self.list.h / 2.0
     }
 }
 
@@ -151,6 +177,43 @@ pub(super) struct Unfolded {
     pub(super) index: Option<usize>,
 }
 
+/// How a slip gives to the pointer, each way on a spring of its own.
+#[derive(Clone, Copy, Debug, Default)]
+struct Feel {
+    /// How far it has come up, how far it makes way, and how it tips, up and
+    /// down and across.
+    is: [Swing; 4],
+    to: [f32; 4],
+    /// How many slips from the pointer it was last.
+    far: f32,
+}
+
+impl Feel {
+    /// With the pointer `far` slips above it, or below, and on the slip that
+    /// is `on` at `touch`.
+    fn goal(far: f32, on: bool, touch: (f32, f32)) -> [f32; 4] {
+        let away = far.abs();
+        if on {
+            return [1.0 - 0.10 * touch.1.abs(), 0.0, touch.1, touch.0];
+        }
+        let past = (away - 0.5).max(0.0);
+        let (up, aside) = (0.30 * (-1.3 * past).exp(), PARTS * smooth(0.3, 1.0, away) * (-0.7 * past).exp());
+        // The edge toward the pointer comes along with it.
+        [up, far.signum() * aside, 0.5 * far.signum() * up, 0.0]
+    }
+
+    /// Those farther off are slower, so that it runs through the list.
+    fn step(&mut self, secs: f32) -> bool {
+        let stiff = STIFF / (1.0 + 0.45 * self.far);
+        let calm = 1.05 * stiff.sqrt();
+        let mut moved = false;
+        for (is, to) in self.is.iter_mut().zip(self.to) {
+            moved |= is.step_by((stiff, calm), to, secs, false);
+        }
+        moved
+    }
+}
+
 #[derive(Default)]
 pub(super) struct Reel {
     /// Whether it is up or on its way there, and how far of it.
@@ -167,6 +230,10 @@ pub(super) struct Reel {
     /// is lit that is.
     pub(super) over: Option<usize>,
     lit: HashMap<Key, f32>,
+    /// Where on that slip the pointer is, from -1 to 1 each way and down, and
+    /// how those round it give to that.
+    pub(super) touch: (f32, f32),
+    feels: HashMap<Key, Feel>,
     /// How far slips still are from where they belong since the list
     /// changed, and how fast they get there.
     off: HashMap<Key, (f32, f32)>,
@@ -213,6 +280,9 @@ impl Reel {
         self.at = f32::from(u8::from(self.up));
         (self.scroll, self.speed) = (self.target, 0.0);
         self.off.clear();
+        for feel in self.feels.values_mut() {
+            feel.is = feel.to.map(|at| Swing { at, speed: 0.0 });
+        }
         for i in 0..self.outs.len() {
             let to = self.goal(self.outs[i].key, column);
             (self.outs[i].at, self.outs[i].speed) = (to, 0.0);
@@ -343,6 +413,7 @@ impl Reel {
             }
         }
         self.outs.retain(|o| o.at > 0.0 || self.front == Some(o.key));
+        changed |= self.feel(secs, &key_of);
         let over = self.over.and_then(key_of);
         if let Some(over) = over {
             self.lit.entry(over).or_insert(0.0);
@@ -353,6 +424,29 @@ impl Reel {
         }
         self.lit.retain(|key, lit| *lit > 0.0 || over == Some(*key));
         changed
+    }
+
+    /// The slips give to the pointer as grass does to a hand: the one under it
+    /// comes up and tips, and those round it make way.
+    fn feel(&mut self, secs: f32, key_of: &impl Fn(usize) -> Option<Key>) -> bool {
+        for feel in self.feels.values_mut() {
+            feel.to = [0.0; 4];
+        }
+        if let Some(over) = self.over {
+            let at = over as f32 + 0.5 * self.touch.1;
+            for i in over.saturating_sub(FEELS)..(over + FEELS + 1).min(self.total) {
+                let Some(key) = key_of(i) else { continue };
+                let far = i as f32 - at;
+                let feel = self.feels.entry(key).or_default();
+                (feel.to, feel.far) = (Feel::goal(far, i == over, self.touch), far.abs());
+            }
+        }
+        let mut moved = false;
+        for feel in self.feels.values_mut() {
+            moved |= feel.step(secs);
+        }
+        self.feels.retain(|_, f| f.to != [0.0; 4] || f.is.iter().any(|s| s.at != 0.0 || s.speed != 0.0));
+        moved
     }
 
     pub(super) fn moving(&self) -> bool {
@@ -396,17 +490,27 @@ impl Reel {
         self.lit.get(&key).map_or(0.0, |l| smooth(0.0, 1.0, *l))
     }
 
-    /// Where a slip hangs: a little nearer when it is lit, and that of the
+    /// Where a slip hangs with no pointer near it.
+    fn hung(&self, index: usize, key: Key, column: &Column) -> Placed {
+        let off = self.off.get(&key).map_or(0.0, |o| o.0);
+        column.hang(column.top(index, self.scroll) + off)
+    }
+
+    /// Where a slip hangs: nearer when the pointer is on it, and that of the
     /// open message nearest, toward that.
     pub(super) fn hangs(&self, index: usize, key: Key, column: &Column) -> Placed {
-        let off = self.off.get(&key).map_or(0.0, |o| o.0);
-        let mut at = column.hang(column.top(index, self.scroll) + off);
-        let (lit, open) = (self.light(key), self.openness(key));
-        let (near, side) = (24.0 * lit * (1.0 - 0.5 * open) + 34.0 * open, 5.0 * lit * (1.0 - open) + 13.0 * open);
-        let flat = 1.0 - 0.55 * lit.max(open);
+        let mut at = self.hung(index, key, column);
+        let feel = self.feels.get(&key).copied().unwrap_or_default();
+        let [up, aside, tip, lean] = feel.is.map(|s| s.at);
+        let open = self.openness(key);
+        let (near, side) = (28.0 * up * (1.0 - 0.5 * open) + 34.0 * open, 6.0 * up * (1.0 - open) + 13.0 * open);
+        let flat = 1.0 - 0.55 * up.clamp(0.0, 1.0).max(open);
         at.pose.z += near;
-        at.pose.tilt *= flat;
-        at.pose.turn *= flat;
+        at.rect.y += aside;
+        at.pose.tilt = at.pose.tilt * flat - 0.13 * tip;
+        at.pose.turn = at.pose.turn * flat + 0.045 * lean;
+        // It bows as it is moved, and hangs flat once it is there.
+        at.pose.bend += (0.9 * feel.is[0].speed).clamp(-6.0, 6.0);
         if column.split {
             at.rect.x += side;
         }
@@ -466,13 +570,23 @@ impl Reel {
         }
         column.visible(self.scroll, self.total, 0.0).find(|i| {
             key_of(*i).is_some_and(|key| {
-                let at = self.hangs(*i, key, column);
+                // Where it hung before it gave to the pointer, or it could get
+                // away from that and come back without end.
+                let at = self.hung(*i, key, column);
                 let mut seen = layout.project_rect(&at.rect, at.pose.z);
-                // The gap to the next belongs to one of them too.
-                seen.h += GAP;
+                // Half the gap to the next on either side is its own too.
+                (seen.y, seen.h) = (seen.y - GAP / 2.0, seen.h + GAP);
                 at.pose.alpha > 0.35 && seen.contains(x, y)
             })
         })
+    }
+
+    /// Where on that slip the point is, from -1 to 1 each way and down.
+    pub(super) fn touched(&self, layout: &Layout, column: &Column, index: usize, key: Key, x: f32, y: f32) -> (f32, f32) {
+        let at = self.hung(index, key, column);
+        let seen = layout.project_rect(&at.rect, at.pose.z);
+        let on = |at: f32, from: f32, long: f32| ((at - from) / long.max(1.0) * 2.0 - 1.0).clamp(-1.0, 1.0);
+        (on(x, seen.x, seen.w), on(y, seen.y, seen.h))
     }
 }
 
@@ -538,6 +652,53 @@ mod tests {
                 assert!(!column.split || seen.x + seen.w < layout.paper.x, "{w}x{h} {i}: {seen:?}");
             }
         }
+    }
+
+    /// As much lies between two at the ends of the list as in its middle.
+    #[test]
+    fn the_slips_are_evenly_spaced() {
+        for (w, h) in SIZES {
+            let (layout, column) = at(w, h);
+            let reel = reel(300, 150, &column);
+            let seen: Vec<(f32, f32)> = column
+                .visible(reel.scroll, 300, 0.0)
+                .map(|i| column.hang(column.top(i, reel.scroll)))
+                .filter(|slip| slip.pose.alpha > 0.2)
+                .map(|slip| {
+                    let r = layout.project_rect(&slip.rect, slip.pose.z);
+                    let (middle, half) = (r.y + r.h / 2.0, r.h / 2.0 * slip.pose.tilt.cos());
+                    (middle - half, middle + half)
+                })
+                .collect();
+            for two in seen.windows(2) {
+                let gap = two[1].0 - two[0].1;
+                assert!((gap - GAP).abs() < 4.0, "{w}x{h}: {gap}");
+            }
+        }
+    }
+
+    /// The slip under the pointer comes up past where it stays, those beside
+    /// it make way, and all are back once it has gone.
+    #[test]
+    fn the_slips_give_to_the_pointer() {
+        let (_, column) = at(1400.0, 900.0);
+        let mut reel = reel(300, 150, &column);
+        let was = |i: usize, reel: &Reel| reel.hangs(i, key(i), &column);
+        let before: Vec<Placed> = (145..156).map(|i| was(i, &reel)).collect();
+        (reel.over, reel.touch) = (Some(148), (0.5, 0.0));
+        let mut most = 0.0_f32;
+        for _ in 0..200 {
+            reel.step(16.0, &column, |i| Some(key(i)));
+            most = most.max(was(148, &reel).pose.z);
+        }
+        assert!(!reel.step(16.0, &column, |i| Some(key(i))), "it comes to rest");
+        let there = was(148, &reel);
+        assert!(most > there.pose.z + 1.0 && there.pose.z > before[3].pose.z + 20.0);
+        assert!(was(147, &reel).rect.y < before[2].rect.y - 3.0 && was(149, &reel).rect.y > before[4].rect.y + 3.0);
+        reel.over = None;
+        rest(&mut reel, &column);
+        assert!((145..156).all(|i| was(i, &reel).rect == before[i - 145].rect));
+        assert!(reel.feels.is_empty());
     }
 
     /// Those out of the range drawn cannot be seen.

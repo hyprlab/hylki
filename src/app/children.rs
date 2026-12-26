@@ -145,6 +145,7 @@ fn message_view_output_msg(out: MessageViewOutput) -> AppMsg {
             message: *m,
             thread: Vec::new(),
         },
+        MessageViewOutput::SheetAct(item) => AppMsg::Holo(super::holo::HoloMsg::Act(item)),
         MessageViewOutput::CardAction { action, message } => AppMsg::CardAction { action, message },
         MessageViewOutput::AttachmentAction {
             account_id,

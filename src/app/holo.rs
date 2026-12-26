@@ -14,7 +14,7 @@ use crate::ui::compose::{Compose, ComposeInput};
 use crate::ui::context_menu::MenuEntry;
 use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, Key, HoloEvent, HoloStage, Measured, Page};
 use crate::ui::message_list::{MessageListInput, Stacked};
-use crate::ui::message_view::MessageViewInput;
+use crate::ui::message_view::{MessageViewInput, SheetActs};
 use crate::ui::preferences::PrefInput;
 use crate::ui::sidebar::{holo_came, holo_comes, SidebarInput};
 
@@ -23,7 +23,7 @@ use super::model::AppModel;
 use super::theme::hold_for_holo;
 use super::msg::AppMsg;
 use super::AppModelWidgets;
-use crate::models::FolderKind;
+use crate::models::{FolderKind, Message};
 
 mod ahead;
 mod mails;
@@ -37,6 +37,8 @@ pub(crate) enum HoloMsg {
     Stage(HoloEvent),
     /// Write on in the draft or template in front.
     EditDraft,
+    /// One of the buttons on the front sheet.
+    Act(ToolbarItem),
     /// See whether a message next in line is to be drawn.
     LookAhead,
     /// Tell the stage of the list as it is by now.
@@ -68,6 +70,8 @@ pub(crate) struct Holo {
     /// The reader is on its sheet, so it is shown whatever the reading pane
     /// is set to.
     pub(super) reading: bool,
+    /// The buttons the front sheet was last given.
+    acts: Option<SheetActs>,
     /// What the stage was last told.
     told: (Vec<(Key, i32)>, Accounts),
     /// The list was asked to open its first message, since none was.
@@ -170,6 +174,8 @@ impl AppModel {
             HoloMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
             HoloMsg::LookMails => self.on_look_mails(),
             HoloMsg::MailDrawn(reader) => self.on_mail_drawn(reader),
+            HoloMsg::Act(item) if self.holo.on => self.on_sheet_act(item, sender),
+            HoloMsg::Act(_) => {}
             HoloMsg::EditDraft => {
                 if let Some(m) = self.reply_target_owned() {
                     self.open_draft(m, true, Default::default(), sender);
@@ -335,6 +341,7 @@ impl AppModel {
         self.holo.since = on.then(Instant::now);
         self.holo.stepped = false;
         self.message_view.emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(!on)));
+        self.sync_sheet_acts();
         if let Some(action) = &self.holo.action {
             action.set_state(&on.to_variant());
         }
@@ -415,6 +422,7 @@ impl AppModel {
             let list = self.message_list.model();
             (list.stack(before, after), list.has_rows() && list.settled(), list.awaits_rows())
         };
+        self.sync_sheet_acts();
         self.sync_wall();
         if stack.is_empty() {
             if waiting && !self.holo.stepped {
@@ -523,6 +531,36 @@ impl AppModel {
             group(false, of(&[T::Archive, T::Snooze, T::MoveTo, T::Spam, T::Delete])),
             group(true, of(&[T::Find, T::Print])),
         ]);
+    }
+
+    /// The buttons on the sheet of `m`.
+    pub(super) fn sheet_acts(&self, m: &Message) -> SheetActs {
+        let kind = self.folder_kind(m.account_id, m.folder_id);
+        SheetActs { draft: matches!(kind, Some(FolderKind::Drafts | FolderKind::Templates)), starred: m.starred }
+    }
+
+    /// The front sheet's as its message is now. A message that is still to be
+    /// sent has its own in the panel.
+    fn sync_sheet_acts(&mut self) {
+        let shows = self.holo.on && !self.showing_outbox;
+        let target = self.reply_target().or_else(|| self.current.as_ref().map(std::borrow::Cow::Borrowed));
+        let acts = target.filter(|_| shows).map(|m| self.sheet_acts(&m));
+        if acts != self.holo.acts {
+            self.holo.acts = acts;
+            self.message_view.emit(MessageViewInput::SetSheetActs(acts));
+        }
+    }
+
+    fn on_sheet_act(&mut self, item: ToolbarItem, sender: &ComponentSender<Self>) {
+        sender.input(match item {
+            ToolbarItem::Reply => AppMsg::Reply,
+            ToolbarItem::ReplyAll => AppMsg::ReplyAll,
+            ToolbarItem::Forward => AppMsg::Forward,
+            ToolbarItem::Star => AppMsg::ToggleStar,
+            ToolbarItem::Archive => AppMsg::Archive,
+            ToolbarItem::Delete => AppMsg::Delete,
+            _ => return,
+        });
     }
 
     pub(super) fn holo_actions_shown(&self) -> bool {

@@ -189,7 +189,10 @@ impl AppModel {
             self.remember_thread_for(body_key(&m), conv.clone());
         }
         let near = row.place.abs() == 1;
-        self.order_of(conv, key, lone, near, self.zoom, waits)
+        let acts = self.sheet_acts(&m);
+        let (mark, mut order) = self.order_of(conv, key, lone, near, self.zoom, waits)?;
+        order.inputs.insert(0, MessageViewInput::SetSheetActs(Some(acts)));
+        Some((mark, order))
     }
 
     /// The same for the message `key` in the conversation `conv`, whose

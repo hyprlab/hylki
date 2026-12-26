@@ -6544,6 +6544,12 @@ msgstr ""
 msgid "Show message list"
 msgstr ""
 
+msgid "Show message stack"
+msgstr ""
+
+msgid "Message stack"
+msgstr ""
+
 msgid "Show only the scene"
 msgstr ""
 
