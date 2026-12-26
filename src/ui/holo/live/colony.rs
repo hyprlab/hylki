@@ -274,8 +274,9 @@ fn rose(seed: u32, leaves: usize, fine: bool) -> Shape {
 /// polyps.
 fn tree(seed: u32, fine: bool) -> Shape {
     let (mut dice, mut shape) = (Dice::new(seed), Shape::default());
-    let stalk = [[0.0, 0.0, -0.08], [0.02, 0.01, 0.16], [-0.01, 0.03, 0.34], [0.03, 0.0, 0.52]];
-    limb(&mut shape, &stalk, &[0.075, 0.062, 0.052, 0.036], if fine { 12 } else { 5 }, 0.03, |t| [0.30 + 0.30 * t, FLUFF, 0.0, 0.0]);
+    // Rooted deep and broadly: a steep wall falls away below it.
+    let stalk = [[-0.02, 0.0, -0.42], [0.0, 0.0, -0.10], [0.02, 0.01, 0.16], [-0.01, 0.03, 0.34], [0.03, 0.0, 0.52]];
+    limb(&mut shape, &stalk, &[0.24, 0.105, 0.062, 0.052, 0.036], if fine { 12 } else { 5 }, 0.03, |t| [0.20 + 0.40 * t, FLUFF, 0.0, 0.0]);
     let boughs = if fine { 15 } else { 9 };
     for i in 0..boughs {
         let n = (i as f32 + 0.5) / boughs as f32;
@@ -366,7 +367,10 @@ fn pipes(seed: u32, many: usize, fine: bool) -> Shape {
         let (s, c) = (TAU * (i as f32 + 0.6 * dice.roll()) / many as f32).sin_cos();
         let off = if barrel { 0.0 } else { mix(0.05, 0.20, dice.roll().sqrt()) };
         let (high, r) = if barrel { (0.72, 0.30) } else { (dice.between(0.38, 1.0), dice.between(0.050, 0.078)) };
-        let (foot, bend, k) = ([off * c, off * s, -0.06], if barrel { 0.0 } else { dice.between(0.08, 0.34) }, dice.roll() * TAU);
+        // A barrel reaches down into the slope: it stands upright on it.
+        let sunk = if barrel { 0.34 } else { 0.06 };
+        let high = if barrel { high + sunk } else { high };
+        let (foot, bend, k) = ([off * c, off * s, -sunk], if barrel { 0.0 } else { dice.between(0.08, 0.34) }, dice.roll() * TAU);
         let (first, from) = (shape.len(), shape.order.len());
         let rows = up + 6;
         for j in 0..=rows {
@@ -396,6 +400,13 @@ fn pipes(seed: u32, many: usize, fine: bool) -> Shape {
             }
         }
         let n = around as u32;
+        // Closed below, or one would look right through it.
+        let last = (first + rows * around) as u32;
+        let at = shape.points.as_chunks::<POINT>().0[last as usize..].iter().fold([0.0; 3], |sum, p| add(sum, [p[0], p[1], p[2]]));
+        shape.point(add(times(at, 1.0 / around as f32), [0.0, 0.0, -0.02]), [0.0, 0.0, 1.0], [0.0, SPONGE, 1.0, 0.0]);
+        for k in 0..n {
+            shape.order.extend([last + k, last + (k + 1) % n, last + n]);
+        }
         for j in 0..rows as u32 {
             for k in 0..n {
                 let (a, b) = (first as u32 + j * n + k, first as u32 + j * n + (k + 1) % n);

@@ -97,7 +97,13 @@ fn grow() -> Crowd {
         // Never out of the water, nor so near to it that it would show.
         let z = bed(x, y) - 0.05;
         let size = size.min((-0.8 - z) / k.high);
-        let part = if (FAN_A..=FAN_B).contains(&kind) { 0.3 } else { 0.85 };
+        let part = match kind {
+            FAN_A | FAN_B => 0.3,
+            // A vessel stands up: on its side one would look into it.
+            BARREL => 0.18,
+            PIPES => 0.55,
+            _ => 0.85,
+        };
         found[made(kind, y)].push([[x, y, z, turn], [size, hue, lean(x, y, part), k.soft]]);
     };
     // What stands nearest is put there, not left to chance.
@@ -131,13 +137,17 @@ fn grow() -> Crowd {
                     kind += 1;
                 }
             }
+            let steep = faces(bed, x, y, 0.35)[2];
+            // On a slope a barrel would show its hollow, or all of its foot.
+            if kind == BARREL && steep < 0.80 {
+                continue;
+            }
             let k = &near[kind];
             let hue = 0.5 + 0.8 * rough(x * 0.45 + 9.0 * kind as f32, y * 0.45, 53, 2, 0.5) + dice.about(0.35);
             let hue = (hue.rem_euclid(1.0) * k.hues.len() as f32) as usize;
             let turn = if (FAN_A..=FAN_B).contains(&kind) { dice.about(0.6) } else { dice.roll() * TAU };
             let size = mix(k.sizes.0, k.sizes.1, dice.between(small, large)) * (1.0 + 0.02 * y);
             // A steep place has more room than it seems from above.
-            let steep = faces(bed, x, y, 0.35)[2];
             if taken.take(x, y, (size * k.reach * mix(0.35, 1.0, steep)).min(0.95), close) {
                 set(&mut dice, kind, (x, y), size, turn, hue);
             }

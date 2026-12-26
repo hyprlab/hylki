@@ -24,6 +24,7 @@ mod rain;
 mod reef;
 mod sea;
 mod shape;
+mod shoal;
 mod sky;
 mod space;
 mod stand;

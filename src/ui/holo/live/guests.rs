@@ -4,6 +4,7 @@
 use std::f32::consts::TAU;
 
 use super::shape::{add, mix, sub, times, Dice, V3};
+use super::shoal::{Home, Shoals};
 
 /// The kinds there are, in the order they are drawn; the shader has them too.
 pub(super) const CLOWN: usize = 0;
@@ -25,15 +26,6 @@ pub(super) const SHAPES: usize = 15;
 
 /// How many there may be of all, and in a row of the table that says where.
 pub(super) const ROW: usize = 1024;
-
-/// Fish that stay about one place.
-struct Home {
-    shape: usize,
-    size: f32,
-    at: V3,
-    room: V3,
-    many: usize,
-}
 
 const HOMES: [Home; 14] = [
     // By the anemones in front.
@@ -98,6 +90,7 @@ struct Guest {
 #[derive(Clone)]
 pub(super) struct Guests {
     dice: Dice,
+    shoals: Shoals,
     here: Vec<Guest>,
     /// Until somebody comes again.
     next: f32,
@@ -117,7 +110,7 @@ fn along(way: &[V3; 3], t: f32) -> (V3, V3) {
 
 impl Guests {
     pub(super) fn new() -> Self {
-        let mut all = Self { dice: Dice::new(20), here: Vec::new(), next: 5.0 };
+        let mut all = Self { dice: Dice::new(20), shoals: Shoals::new(&HOMES), here: Vec::new(), next: 5.0 };
         // Some are there from the start: at the sides, where they show.
         for (sort, way, since) in [
             (0, [[-14.0, 8.5, -3.8], [-3.0, 5.0, -2.6], [15.0, 14.0, -2.8]], 0.39),
@@ -145,16 +138,18 @@ impl Guests {
         let size = dice.between(s.size.0, s.size.1);
         // Out of sight at a side, or so far off that the water hides it.
         let spread = s.room[0] + size * 1.5;
-        let mut out = |side: f32| {
+        // Not both: it would have to turn round amid the way.
+        let afar = dice.roll();
+        let mut out = |side: f32, afar: bool| {
             let deep = dice.between(s.deep.0, s.deep.1);
-            if dice.roll() < 0.28 {
+            if afar {
                 [side * dice.between(0.0, 12.0), dice.between(38.0, 46.0), deep]
             } else {
                 let y = off + dice.between(-1.5, 4.0);
                 [side * (y * WIDE + spread + 0.5), y, deep]
             }
         };
-        let (from, to) = (out(side), out(-side));
+        let (from, to) = (out(side, afar < 0.25), out(-side, afar > 0.75));
         let mut mid = [dice.about(3.5), off, dice.between(s.deep.0, s.deep.1)];
         let mut way = [from, mid, to];
         if s.shape == JELLY {
@@ -168,6 +163,7 @@ impl Guests {
     }
 
     pub(super) fn go_on(&mut self, secs: f32) {
+        self.shoals.go_on(&HOMES, secs);
         for guest in &mut self.here {
             guest.since += secs;
         }
@@ -186,7 +182,7 @@ impl Guests {
 
     /// Where all of them are at `secs`, two rows of fours: the place and the
     /// turn, then the size, a beat of its own, how steeply it goes and a
-    /// number of its own. Also which of the places are which shape's.
+    /// number of its own below 1, to which a whole one adds how it is bent. Also which of the places are which shape's.
     pub(super) fn places(&self, secs: f32, into: &mut Vec<f32>) -> [(i32, i32); SHAPES] {
         into.clear();
         into.resize(ROW * 2 * 4, 0.0);
@@ -203,24 +199,11 @@ impl Guests {
         let mut last = 0;
         for (shape, run) in runs.iter_mut().enumerate() {
             let first = last;
-            for (n, home) in HOMES.iter().enumerate().filter(|(_, h)| h.shape == shape) {
-                let mut dice = Dice::new(300 + n as u32);
-                for _ in 0..home.many {
-                    let own = [dice.roll(), dice.roll(), dice.roll()].map(|r| r * TAU);
-                    let mut at = home.at;
-                    let mut goes = [0.0; 3];
-                    for c in 0..3 {
-                        // About its place, slowly and in no hurry.
-                        let (rest, slow) = (dice.about(1.0), 0.13 + 0.10 * dice.roll());
-                        let a = secs * slow * TAU * 0.5 + own[c];
-                        at[c] += home.room[c] * (rest * 0.8 + 0.35 * a.sin());
-                        goes[c] = home.room[c] * a.cos() * slow;
-                    }
-                    // They stand into the current, more or less.
-                    let turn = (goes[1] * 0.5).atan2(0.09 * (secs * 0.05 + n as f32).sin() + goes[0]);
-                    let size = home.size * dice.between(0.75, 1.15);
-                    last = put(at, turn, size, own[0], (goes[2] * 1.5).clamp(-0.4, 0.4), own[1] / TAU);
-                }
+            for fish in self.shoals.fish.iter().filter(|f| HOMES[f.home].shape == shape) {
+                let (at, turn) = self.shoals.now(fish);
+                // The bend shares a number with one that stays below 1.
+                let own = fish.own[1].min(0.99) + (fish.bend() * 100.0).round();
+                last = put(at, turn, fish.size, fish.own[0] * TAU, fish.steep, own);
             }
             for guest in self.here.iter().filter(|g| SORTS[g.sort].shape == shape) {
                 let sort = &SORTS[guest.sort];
@@ -269,6 +252,7 @@ fn long(way: &[V3; 3]) -> f32 {
 
 #[cfg(test)]
 mod tests {
+    use super::super::shoal::nimble;
     use super::*;
 
     #[test]
@@ -302,6 +286,42 @@ mod tests {
             for end in [guest.way[0], guest.way[2]] {
                 let hidden = end[0].abs() > end[1] * WIDE || end[1] > 37.0 || !(-10.5..0.5).contains(&end[2]);
                 assert!(hidden, "{end:?}");
+            }
+        }
+    }
+    /// The way from one direction to another, whichever is the shorter.
+    fn between(a: f32, b: f32) -> f32 {
+        let d = (b - a).rem_euclid(TAU);
+        d.min(TAU - d)
+    }
+
+    #[test]
+    fn who_lives_there_swims_round_and_stays_at_home() {
+        let mut shoals = Shoals::new(&HOMES);
+        let by = 1.0 / 60.0;
+        for _ in 0..60 * 200 {
+            let was: Vec<_> = shoals.fish.iter().map(|f| shoals.now(f)).collect();
+            shoals.go_on(&HOMES, by);
+            for (fish, (at, turn)) in shoals.fish.iter().zip(was) {
+                let (home, (to, now)) = (&HOMES[fish.home], shoals.now(fish));
+                assert!(between(turn, now) / by < 1.4 * nimble(fish.size), "{} {turn} {now}", fish.home);
+                assert!(sub(to, at).iter().all(|d| d.abs() / by < 1.2), "{} {at:?} {to:?}", fish.home);
+                assert!((0..3).all(|c| (to[c] - home.at[c]).abs() < 1.35 * home.room[c] + 0.12), "{} {to:?}", fish.home);
+            }
+        }
+    }
+
+    #[test]
+    fn a_visitor_takes_its_time_to_turn() {
+        let mut guests = Guests::new();
+        for n in 0..600 {
+            let guest = guests.guest(n % SORTS.len());
+            let turns = |t: f32| along(&guest.way, t).1;
+            let by = guest.takes / 400.0;
+            for k in 0..400 {
+                let (a, b) = (turns(k as f32 / 400.0), turns((k + 1) as f32 / 400.0));
+                let quick = between(a[1].atan2(a[0]), b[1].atan2(b[0])) / by;
+                assert!(quick < 0.6, "{} {quick} {:?}", guest.sort, guest.way);
             }
         }
     }

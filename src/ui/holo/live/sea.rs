@@ -93,15 +93,16 @@ pub(super) fn jelly() -> Shape {
         let round = (arm as f32 + 0.4) / ARMS as f32;
         // Two frills to an arm, across each other.
         for fold in [-1.0_f32, 1.0] {
-            let frill = Shape::sheet(7, 56, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [FRILL, round, t, (2.0 * s - 1.0) + 4.0 * fold]));
+            let frill = Shape::sheet(7, 96, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [FRILL, round, t, (2.0 * s - 1.0) + 4.0 * fold]));
             shape.put(&frill, [0.0; 3], 0.0, 1.0);
         }
     }
     for i in 0..THREADS {
         // Flat bands: they are too thin for one to see that.
-        let round = (i as f32 + 0.5) / THREADS as f32;
-        let long = 0.62 + 0.38 * ((i * 7) % THREADS) as f32 / THREADS as f32;
-        let thread = Shape::sheet(2, 40, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [THREAD, round, t, (2.0 * s - 1.0) * long]));
+        let uneven = ((i * 7) % THREADS) as f32 / THREADS as f32;
+        let round = (i as f32 + 0.2 + 0.6 * uneven) / THREADS as f32;
+        let long = 0.42 + 0.78 * uneven;
+        let thread = Shape::sheet(2, 52, |s, t| ([s - 0.5, 0.0, -t], [0.0, 1.0, 0.0], [THREAD, round, t, (2.0 * s - 1.0) * long]));
         shape.put(&thread, [0.0; 3], 0.0, 1.0);
     }
     for part in [LINING, BELL] {

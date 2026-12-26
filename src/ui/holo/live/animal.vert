@@ -23,48 +23,56 @@ mat2 turn(float a) {
     return mat2(c, s, -s, c);
 }
 
-// How far a jellyfish has drawn its bell together: quickly, then it lets go
-// at its leisure and drifts for a while.
+// Its own number below 1, and how far it is bent into a turn, -1 to 1.
+float gOwn = 0.0, gBend = 0.0;
+// Half as wide as a thread is, for it to be laid across the view.
+float gSide = 0.0;
+
+// No two strokes of a jellyfish are as strong.
+float strong(float t) {
+    return 0.68 + 0.40 * fract(sin(floor(t) * 12.99 + gOwn * 78.2) * 437.58);
+}
+
+// How far it has drawn its bell together: quickly, then it lets go, and the
+// bell springs open a little too far and comes back.
 float drawn(float t) {
+    float all = strong(t);
     t = fract(t);
-    float in_ = smoothstep(0.0, 0.24, t);
-    float out_ = 1.0 - smoothstep(0.22, 0.86, t);
-    return in_ * out_ * out_ * (1.15 - 0.15 * t);
+    if (t < 0.24) return all * smoothstep(0.0, 0.24, t);
+    float u = t - 0.24;
+    return all * exp(-3.3 * u) * (cos(5.4 * u) + 0.61 * sin(5.4 * u)) * (1.0 - smoothstep(0.80, 1.0, t));
 }
 
 // How far one stroke takes it, of its own size.
-const float THROW = 0.40;
-// Half as wide as a thread is, for it to be laid across the view.
-float gSide = 0.0;
+const float THROW = 0.46;
 
 // How far each stroke has thrown it ahead of its even way, once the water it
 // has pushed out gets hold of it.
 float thrown(float t) {
+    float all = strong(t);
     t = fract(t);
-    float goes = t < 0.42 ? smoothstep(0.03, 0.42, t) : 1.0;
-    return goes - t - 0.28;
+    return all * (smoothstep(0.03, 0.46, t) - t) - 0.22;
 }
 
 // Its bell from the middle to a place `down` toward the rim, as far out and
 // as high: always as long, so where it draws together it grows taller. Also
 // which way it runs there.
-vec4 bell(float down, float t, float own) {
+vec4 bell(float down, float t) {
     const int STEPS = 14;
     vec2 at = vec2(0.0), way = vec2(1.0, 0.0);
     float step_ = down / float(STEPS);
     for (int i = 0; i < STEPS; i++) {
         float s = (float(i) + 0.5) * step_;
-        // A stroke begins at the crown and reaches the rim last.
-        float c = drawn(t - 0.13 * s);
-        float open = 1.62 * pow(s, 1.55) + 0.10;
-        // Open, the rim flares out again; drawn in, it curls under.
-        open -= 0.34 * smoothstep(0.80, 1.0, s) * (1.0 - c);
-        float shut = 1.72 * pow(s, 0.72) + 0.72 * smoothstep(0.66, 1.0, s);
-        float a = mix(open, shut, c * 0.80);
+        // A stroke begins at the crown and reaches the rim last, which
+        // trails: it flares as the bell closes and curls in after it.
+        float c = drawn(t - 0.17 * s), after = drawn(t - 0.17 * s - 0.13);
+        float open = 1.50 * pow(s, 1.45) + 0.10;
+        float shut = 1.72 * pow(s, 0.72);
+        float a = mix(open, shut, c * 0.86) + smoothstep(0.62, 1.0, s) * (1.35 * after - 0.75 * c - 0.22);
         way = vec2(cos(a), -sin(a));
         at += way * step_ * 0.66;
     }
-    return vec4(at.x, at.y + 0.10 + 0.05 * own, way);
+    return vec4(at.x, at.y + 0.10 + 0.05 * gOwn, way);
 }
 
 // A slow stir in the water, not the same from place to place.
@@ -72,61 +80,96 @@ vec2 stir(float t, float own) {
     return vec2(sin(t + own) + 0.6 * sin(1.7 * t + 2.3 * own), cos(0.83 * t + 1.7 * own) + 0.6 * sin(1.41 * t + 0.7 * own + 1.0));
 }
 
+// It never keeps a straight way: where it has strayed to at `secs`.
+vec2 stray(float secs, float beat) {
+    return 0.26 * stir(0.46 * secs + 2.0 * beat, gOwn * 6.0);
+}
+
+// How it lies in the water then: it leans the way it strays.
+mat3 lies(float secs, float beat) {
+    vec2 k = 1.5 * (stray(secs + 0.35, beat) - stray(secs - 0.35, beat)) / 0.7;
+    k += 0.10 * stir(0.9 * secs + beat, 3.0 + gOwn * 5.0);
+    vec3 up = normalize(vec3(k, 1.0)), side = normalize(vec3(up.z, 0.0, -up.x));
+    return mat3(side, cross(up, side), up);
+}
+
+// A place on the bell. Its edge is as soft as cloth: slow waves run round
+// it, and one side of it is always a little ahead of the other.
+vec3 dome(float a, float down, float t, float secs, float beat, out vec3 n) {
+    vec4 b = bell(down, t + 0.055 * sin(a + beat + 0.21 * secs));
+    vec2 out_ = vec2(cos(a), sin(a)), along_ = vec2(-out_.y, out_.x);
+    float soft = smoothstep(0.30, 1.0, down);
+    float p = 2.0 * a + 1.10 * secs + beat, q = 3.0 * a - 1.45 * secs + 2.0 * beat, r = 5.0 * a + 1.9 * secs;
+    float wave = 0.060 * sin(p) + 0.050 * sin(q) + 0.022 * sin(r);
+    float turns = 0.120 * cos(p) + 0.150 * cos(q) + 0.110 * cos(r);
+    vec3 at = vec3(out_ * b.x * (1.0 + soft * wave), b.y + 0.95 * soft * soft * (0.045 * cos(p + 0.7) + 0.040 * sin(q + 1.1) + 0.016 * cos(r)));
+    n = normalize(vec3(-b.w * out_ - along_ * soft * turns, b.z));
+    return at;
+}
+
 vec3 jelly(vec4 how, inout vec3 n) {
-    float own = how.w, part = aTint.x, down = aTint.z;
-    float t = uSecs * (0.30 + 0.09 * own) + how.y, a = TAU * aTint.y;
-    vec2 out_ = vec2(cos(a), sin(a));
+    float part = aTint.x, down = aTint.z, beat = how.y;
+    float quick = 0.27 + 0.09 * gOwn, t = uSecs * quick + beat, a = TAU * aTint.y;
     vec3 p;
     if (part <= LINING) {
-        // One side of it is always a little ahead of the other.
-        float here = t + 0.035 * sin(a + how.y);
-        vec4 b = bell(down, here, own);
-        float lappets = 1.0 + 0.035 * smoothstep(0.86, 1.0, down) * cos(16.0 * a);
-        p = vec3(out_ * b.x * lappets, b.y);
-        n = normalize(vec3(-b.w * out_, b.z));
+        p = dome(a, down, t, uSecs, beat, n);
+        vec2 out_ = vec2(cos(a), sin(a));
+        p.xy *= 1.0 + 0.035 * smoothstep(0.86, 1.0, down) * cos(16.0 * a);
         // Folds run down where it is drawn together.
-        float fold = drawn(here - 0.13 * down) * smoothstep(0.45, 1.0, down);
-        p.xy *= 1.0 + 0.040 * fold * cos(16.0 * a + 0.6);
+        float fold = max(drawn(t - 0.17 * down), 0.0) * smoothstep(0.45, 1.0, down);
+        p.xy *= 1.0 + 0.050 * fold * cos(16.0 * a + 0.6);
         n.xy += 0.55 * fold * sin(16.0 * a + 0.6) * vec2(-out_.y, out_.x);
         if (part == LINING) p -= n * 0.055 * (1.0 - down * down * 0.85);
+        // The crown leads and the rest gives way to the water.
+        mat3 lie = lies(uSecs - 0.55 * down, beat);
+        p = lie * p;
+        n = lie * n;
+        p.xy += stray(uSecs, beat);
         p.z += THROW * thrown(t);
         return p;
     }
-    // What hangs from it is where the bell was a while ago, the longer ago
-    // the farther down: each stroke runs along it and dies away.
-    float late = t - 0.10 - 0.62 * down, long_;
-    if (part == THREAD) {
-        vec4 now = bell(1.0, t, own), was = bell(1.0, late, own);
-        long_ = 2.3 * abs(aTint.w);
-        float r = mix(now.x, mix(0.33, was.x, 0.35 + 0.65 * exp(-2.0 * down)), smoothstep(0.0, 0.10, down)) * (1.0 - 0.45 * smoothstep(0.15, 1.0, down));
-        p = vec3(out_ * r, now.y - long_ * down);
-        n = vec3(out_, 0.0);
+    // What hangs from it goes where the bell went, the farther down the
+    // later: each stroke, each lean and each stray runs along it.
+    float mine = TAU * fract(aTint.y * 7.31 + gOwn), long_;
+    bool thin = part == THREAD;
+    if (thin) long_ = 2.1 * abs(aTint.w) * (1.0 + 0.20 * sin(0.42 * uSecs + mine));
+    else long_ = 1.45 + 0.35 * sin(a * 3.0 + gOwn * 6.0) + 0.14 * sin(0.5 * uSecs + mine);
+    float late = (thin ? 2.1 : 1.7) * long_ * down * (1.0 + 0.18 * sin(mine));
+    float then = uSecs - late, was = t - 0.10 - 0.62 * down;
+    vec3 unused;
+    if (thin) {
+        // It is drawn in below the bell, and hangs loose.
+        p = dome(a, 1.0, mix(t, was, smoothstep(0.0, 0.25, down)), then, beat, unused);
+        p.xy *= 1.0 - 0.50 * smoothstep(0.08, 0.9, down);
+        n = vec3(cos(a), sin(a), 0.0);
     } else {
-        long_ = 1.45 + 0.30 * sin(a * 3.0 + own * 6.0);
-        float r = 0.035 + 0.060 * smoothstep(0.0, 0.3, down) + 0.045 * drawn(late) * down;
-        p = vec3(out_ * r, bell(0.02, t, own).y - 0.05 - long_ * down);
+        float r = 0.035 + 0.070 * smoothstep(0.0, 0.3, down) + 0.09 * max(drawn(was), 0.0) * down;
+        p = vec3(vec2(cos(a), sin(a)) * r, bell(0.02, t).y - 0.05);
     }
-    // It is thrown ahead and they are pulled straight; then it slows, and
-    // they catch up with it and hang in curves.
-    p.z += THROW * mix(thrown(t), thrown(late), smoothstep(0.0, 0.6, down));
-    float slack = 0.35 + 0.65 * (1.0 - drawn(late + 0.05));
-    float loose = down * (0.45 + 0.55 * down), of_it = part == THREAD ? 0.35 * a : 3.6 * aTint.y;
-    p.xy += 0.150 * loose * stir(0.50 * uSecs + how.y * 3.0 - 2.9 * down, own * 6.0 + of_it);
-    p.xy += 0.030 * slack * smoothstep(0.05, 0.4, down) * stir(0.9 * uSecs - 9.0 * down, 2.0 * a + own * 9.0);
+    p = lies(uSecs - 0.55 - 0.45 * late, beat) * p;
+    p.xy += stray(then, beat);
+    p.z -= long_ * down * (0.94 + 0.06 * cos(mine + 0.6 * uSecs));
+    p.z += THROW * mix(thrown(t), thrown(was), smoothstep(0.0, 0.6, down));
+    // Each has a will of its own as well, and more of it when the pull of a
+    // stroke has gone.
+    float slack = 1.0 - 0.60 * clamp(drawn(was + 0.05), 0.0, 1.0), loose = smoothstep(0.0, 0.9, down) * (0.35 + 0.65 * down);
+    p.xy += (thin ? 0.150 : 0.115) * loose * stir(0.62 * uSecs - 3.4 * down * long_ * 0.6, mine);
+    p.xy += (thin ? 0.034 : 0.046) * slack * smoothstep(0.03, 0.4, down) * stir(1.15 * uSecs - 7.5 * down, 2.0 * mine);
     // The whole of it trails behind on its way.
-    p.x -= 0.30 * down * down * long_ * abs(how.z);
-    if (part == THREAD) {
+    p.x -= 0.22 * down * down * long_ * abs(how.z);
+    if (thin) {
         gSide = sign(aTint.w) * mix(0.0065, 0.0022, down);
     } else {
         // Broad and ruffled above, thin and curled below; two to an arm.
         bool other = aTint.w > 0.0;
         float side = other ? aTint.w - 4.0 : aTint.w + 4.0;
-        float wide = 0.120 * smoothstep(-0.03, 0.22, down) * pow(1.0 - down, 0.75) + 0.005;
-        float spin = a + (other ? 1.57 : 0.0) + 2.6 * down + 0.5 * sin(0.5 * uSecs + 5.0 * down + own * 6.0);
+        float wide = 0.135 * smoothstep(-0.03, 0.22, down) * pow(1.0 - down, 0.75) + 0.005;
+        wide *= 1.0 + 0.30 * sin(7.0 * down - 1.6 * uSecs + mine);
+        float spin = a + (other ? 1.57 : 0.0) + 3.4 * down + 0.8 * sin(0.7 * uSecs - 5.0 * down + gOwn * 6.0);
         vec3 to = vec3(cos(spin), sin(spin), 0.0), up = vec3(-to.y, to.x, 0.0);
-        float ruff = 42.0 * down + 2.0 * a + (other ? 1.3 : 0.0) + 1.4 * sin(9.0 * down + a) - 0.8 * uSecs;
+        float ruff = 36.0 * down + 2.0 * a + (other ? 1.3 : 0.0) + 1.8 * sin(8.0 * down + a + 0.4 * uSecs) - 1.7 * uSecs;
         float edge = side * side * wide * smoothstep(0.05, 0.30, down);
-        p += to * side * wide + up * edge * 0.80 * sin(ruff) + vec3(0.0, 0.0, edge * 0.40 * cos(ruff));
+        p += to * side * wide + up * edge * 0.95 * sin(ruff) + vec3(0.0, 0.0, edge * 0.50 * cos(ruff));
         n = normalize(up + 0.9 * side * cos(ruff) * to + vec3(0.0, 0.0, 0.5 * sin(ruff)));
     }
     return p;
@@ -138,6 +181,8 @@ void main() {
     vec4 how = texelFetch(uPlaces, at + ivec2(0, 1), 0);
     vec3 p = aPos3, n = aNormal;
     float beat = how.y;
+    gOwn = fract(how.w);
+    gBend = floor(how.w) / 100.0;
     vOn = p;
     if (uKind <= SHARK) {
         // A wave runs down the body and is widest at the tail. The deep ones
@@ -156,6 +201,10 @@ void main() {
             n = normalize(n + vec3(0.5 * sin(b) * side, 0.0, 0.3 * cos(b)));
         }
         p.y += wide * loose * sin(a);
+        // To turn it bends, its tail the most.
+        float curl = 0.62 * gBend * (p.x < 0.0 ? 1.3 : 0.7);
+        p.y += curl * p.x * p.x;
+        n.x -= 2.0 * curl * p.x * n.y;
         // What is thin trails after and ripples.
         if (aTint.x == FIN || aTint.x == TAIL) p.y += 0.020 * aTint.z * aTint.z * sin(a - 1.3 - aTint.y * 0.35);
         n.x -= (wide * 6.0 * loose * cos(a)) * n.y;
@@ -208,6 +257,6 @@ void main() {
     if (gSide != 0.0) vAt += normalize(uRight) * sign(gSide) * max(abs(gSide) * how.x, 0.62 * length(vAt - uEye) / uSize.y);
     vFaces = n;
     vTint = aTint;
-    vOwn = how.w;
+    vOwn = gOwn;
     gl_Position = uSee * vec4(vAt, 1.0);
 }
