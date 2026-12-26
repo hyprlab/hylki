@@ -22,6 +22,9 @@
   rsx-xp). Dates and links were broken over several lines and the scrollbar lay
   over the text. It is wider where the window has the room.
 
+- **Translations:** Greek (PR #886 by Yiannis Ioannides), 3259 of 3259 strings
+  translated.
+
 ## 2.3.0 — 2026-12-24
 
 Everything from 2.3.0-beta.1 to 2.3.0-beta.6. Encrypted and signed S/MIME
