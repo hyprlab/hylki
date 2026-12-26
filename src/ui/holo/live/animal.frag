@@ -47,6 +47,12 @@ vec3 scales(vec2 at, float many) {
     return found * there;
 }
 
+// The white spots of the clown triggerfish: where, and how large.
+const vec3 BLOTCHES[15] = vec3[15](
+    vec3(0.232, -0.052, 0.021), vec3(0.165, -0.026, 0.026), vec3(0.092, -0.034, 0.030), vec3(0.012, -0.022, 0.027), vec3(-0.062, -0.032, 0.029),
+    vec3(-0.134, -0.018, 0.021), vec3(-0.194, -0.024, 0.015), vec3(-0.240, -0.010, 0.010), vec3(0.205, -0.118, 0.027), vec3(0.130, -0.102, 0.033),
+    vec3(0.046, -0.104, 0.037), vec3(-0.036, -0.106, 0.031), vec3(-0.110, -0.082, 0.022), vec3(0.098, -0.168, 0.026), vec3(0.012, -0.172, 0.023));
+
 // The coat of a fish: `v` is how far up its side, -1 to 1. `fin` is a fin or
 // the tail, and `out_` how far out on that.
 vec3 coat(vec2 at, float v, float part, float out_, inout float gloss) {
@@ -245,24 +251,47 @@ vec3 coat(vec2 at, float v, float part, float out_, inout float gloss) {
         else if (fin) c = mix(vec3(0.90, 0.94, 0.98), vec3(0.45, 0.70, 0.95), out_);
         gloss = 0.10;
     } else if (uKind == TRIGGER) {
-        // Black, with round white spots below, a golden net over its back and
-        // orange lips.
-        c = vec3(0.010, 0.010, 0.014);
-        vec2 q = at * 12.5;
-        q.x += 0.5 * mod(floor(q.y), 2.0);
-        vec2 cell = floor(q);
-        float d = length(fract(q) - 0.5 - 0.12 * (hash2(cell) - 0.5));
-        c = mix(c, vec3(0.94, 0.95, 0.93), smoothstep(0.40, 0.34, d) * edge(0.0, -z + 0.002) * edge(-0.300, -x) * edge(-0.27, x));
-        float net = smoothstep(0.20, 0.30, length(fract(at * 25.0 + vec2(0.5 * mod(floor(at.y * 25.0), 2.0), 0.0)) - 0.5));
-        c = mix(c, vec3(1.0, 0.72, 0.050), net * edge(0.050, z) * smoothstep(0.20, 0.15, abs(x - 0.06)));
-        // Before its eye a pale bar.
-        c = mix(c, vec3(0.98, 0.86, 0.45), line(x - 0.345 + 0.18 * z, 0.016) * edge(0.035, z));
-        c = mix(c, vec3(1.0, 0.40, 0.010), edge(0.432, x));
-        c = mix(c, vec3(0.98, 0.92, 0.70), line(x - 0.424, 0.006));
-        if (tail) c = mix(mix(vec3(0.012), vec3(1.0, 0.74, 0.08), line(out_ - 0.55, 0.22)), vec3(0.010), edge(0.86, out_));
-        else if (oar) c = vec3(0.96, 0.84, 0.50);
-        else if (fin) c = x > 0.03 ? vec3(0.012) : mix(vec3(0.98, 0.70, 0.08), vec3(0.86, 0.92, 0.95), smoothstep(0.12, 0.45, out_));
-        gloss = 0.13;
+        // Black below its middle with large white spots, no two alike, a
+        // golden net over its back and a mouth ringed in orange.
+        vec2 p = at + 0.0055 * vec2(sin(43.0 * z + 6.0 * vOwn) + 0.6 * sin(71.0 * x), sin(39.0 * x + 1.7) + 0.6 * sin(67.0 * z + 4.0 * vOwn));
+        c = mix(vec3(0.012, 0.012, 0.018), vec3(0.030, 0.022, 0.020), smoothstep(-0.1, 0.9, v));
+        if (!fin) {
+            float white = 9.0;
+            for (int k = 0; k < 15; k++) white = min(white, length((p - BLOTCHES[k].xy) * vec2(0.94, 1.06)) - BLOTCHES[k].z);
+            // The net: its holes are dark and of all sizes, and it frays
+            // where it ends.
+            vec2 q = at * vec2(29.0, 33.0);
+            float one = 9.0, two = 9.0;
+            for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+                vec2 g = floor(q) + vec2(i, j);
+                float d = length(g + 0.5 + 0.80 * (hash2(g) - 0.5) - q);
+                if (d < one) { two = one; one = d; } else two = min(two, d);
+            }
+            float back = 1.0 - length((p - vec2(0.045, 0.150)) / vec2(0.165, 0.118));
+            float threads = smoothstep(0.52, 0.20, two - one + 0.30 * smoothstep(0.35, 0.0, back));
+            c = mix(c, mix(vec3(0.94, 0.52, 0.016), vec3(1.0, 0.74, 0.070), smoothstep(0.0, 0.5, back)), threads * smoothstep(-0.02, 0.16, back));
+            c = mix(c, vec3(0.92, 0.94, 0.93), smoothstep(0.0035, -0.0035, white));
+            // A pale saddle runs over its snout, before the eyes.
+            float saddle = abs(p.x - 0.352 + 0.30 * (z - 0.06)) - 0.017;
+            c = mix(c, vec3(0.95, 0.82, 0.42), smoothstep(0.004, -0.004, saddle) * smoothstep(0.015, 0.045, z));
+            // Round the mouth it is orange, with a thin line about that.
+            float lips = length((at - vec2(0.505, -0.016)) * vec2(1.0, 0.92));
+            c = mix(c, vec3(0.98, 0.80, 0.36), smoothstep(0.004, -0.002, abs(lips - 0.094) - 0.0035));
+            c = mix(c, vec3(1.0, 0.36, 0.008), smoothstep(0.080, 0.072, lips));
+            c = mix(c, vec3(1.0, 0.60, 0.10), 0.7 * smoothstep(0.040, 0.026, lips));
+            // The root of its tail is pale.
+            c = mix(c, vec3(0.95, 0.80, 0.36), 0.85 * smoothstep(-0.268, -0.286, p.x));
+        } else if (tail) {
+            c = mix(vec3(0.95, 0.82, 0.42), vec3(0.98, 0.66, 0.06), smoothstep(0.10, 0.45, out_));
+            c = mix(c, vec3(0.012), max(edge(0.74, out_), edge(0.90, abs(vTint.w))));
+        } else if (oar) c = mix(vec3(0.95, 0.72, 0.22), vec3(0.88, 0.90, 0.84), smoothstep(0.1, 0.5, out_));
+        else if (z > 0.0 && x > 0.05) c = mix(vec3(0.020), vec3(0.75, 0.42, 0.03), 0.5 * smoothstep(0.4, 0.0, out_));
+        else {
+            // The soft fins are clear, with an orange line along their root.
+            c = mix(vec3(0.98, 0.56, 0.030), vec3(0.50, 0.60, 0.60), smoothstep(0.06, 0.34, out_));
+            c = mix(c, vec3(0.96, 0.78, 0.36), 0.6 * smoothstep(0.84, 0.97, out_));
+        }
+        gloss = 0.10;
     } else if (uKind == COPPER) {
         // Copper bands on silver, thinly edged in black.
         c = mix(vec3(0.93, 0.94, 0.95), vec3(0.98, 0.90, 0.74), smoothstep(0.2, 1.0, v));
