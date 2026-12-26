@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "OpenPGP key in your keyring."
+msgstr ""
+
+msgid "OpenPGP key sent with their mail (Autocrypt)."
+msgstr ""
+
+msgid "OpenPGP key passed on in someone else’s encrypted mail."
+msgstr ""
+
+msgid "OpenPGP key published by their mail domain (WKD)."
+msgstr ""
+
+msgid "OpenPGP key from the keyserver keys.openpgp.org."
+msgstr ""
+
 msgid "Cannot Merge an Encrypted Message"
 msgstr ""
 
@@ -307,19 +322,4 @@ msgid "Move down the list without opening"
 msgstr ""
 
 msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Expand every message of the conversation"
-msgstr ""
-
-msgid "Collapse every message of the conversation"
-msgstr ""
-
-msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
 msgstr ""

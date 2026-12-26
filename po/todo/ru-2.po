@@ -13,6 +13,18 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "The messages could not be counted."
+msgstr ""
+
+msgid "Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
 msgid "On Gmail they lose their other labels too."
 msgstr ""
 
@@ -349,14 +361,4 @@ msgid "No usage set"
 msgstr ""
 
 msgid "The passphrase prompt was cancelled. Open the message again to decrypt it."
-msgstr ""
-
-#. gpg counts it as a missing key too.
-msgid "Wrong passphrase, so the message was not decrypted."
-msgstr ""
-
-msgid "OpenPGP v{version}"
-msgstr ""
-
-msgid "{uid} ({id}, Sequoia)"
 msgstr ""

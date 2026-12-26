@@ -17,6 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "All Events"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Details…"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Email Attendees"
+msgstr ""
+
 msgid "New Event Here"
 msgstr ""
 
@@ -316,19 +331,4 @@ msgid "Members do not see each other’s addresses."
 msgstr ""
 
 msgid "From Files…"
-msgstr ""
-
-msgid "From Thunderbird…"
-msgstr ""
-
-msgid "From Mail…"
-msgstr ""
-
-msgid "Contact files"
-msgstr ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "Import All…"
 msgstr ""

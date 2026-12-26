@@ -14,6 +14,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Counting messages…"
+msgstr ""
+
+msgid "No messages are that old yet."
+msgstr ""
+
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "The messages could not be counted."
 msgstr ""
 
@@ -339,13 +350,4 @@ msgid "Software, or flatpak update in a terminal, can install it instead."
 msgstr ""
 
 msgid "Could Not Update"
-msgstr ""
-
-msgid "The connection to {account} stopped after an internal error and was restarted. Mail that was being sent is in the Outbox."
-msgstr ""
-
-msgid "The connection to {account} stopped after an internal error and was restarted."
-msgstr ""
-
-msgid "The connection to {account} keeps stopping after an internal error. Mail that was being sent is in the Outbox. Restart Hylki to connect again."
 msgstr ""

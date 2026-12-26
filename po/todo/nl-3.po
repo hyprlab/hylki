@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Password:"
+msgstr ""
+
+msgid "Cancelled."
+msgstr ""
+
+msgid "gpg-agent did not answer."
+msgstr ""
+
 msgid "That key is not in your keyring."
 msgstr ""
 
@@ -221,6 +230,9 @@ msgstr ""
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
 msgstr ""
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -228,6 +240,9 @@ msgid "Looks in the system address books and the Hylki Address Book."
 msgstr ""
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid "Incoming server"
@@ -311,19 +326,4 @@ msgid "Group file versions"
 msgstr ""
 
 msgid "Sort and filter attachments"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
-msgstr ""
-
-msgid "Set Alias"
-msgstr ""
-
-msgid "Shown here instead of “{name}”. Leave it empty to use that name."
-msgstr ""
-
-msgid "Edit Task"
-msgstr ""
-
-msgid "No calendar here takes new events."
 msgstr ""

@@ -894,6 +894,15 @@ msgstr "过滤规则 {rule} 的转发被拒绝。邮件保留在原处，将会�
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "过滤规则 {rule} 的转发正在发件箱中等待"
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "此处还没有可应用的过滤规则"
 
@@ -1537,6 +1546,9 @@ msgstr "标记为已读或未读"
 
 msgid "Move to Folder"
 msgstr "移动到文件夹"
+
+msgid "Apply Filters"
+msgstr "应用过滤规则"
 
 msgid "Go Back"
 msgstr "后退"
@@ -3322,6 +3334,9 @@ msgstr " 且 "
 msgid ", tagged {tag}"
 msgstr "，标签为 {tag}"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "移除过滤规则"
 
@@ -3360,6 +3375,9 @@ msgstr "统计未读邮件"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr "将该文件夹的未读邮件计入托盘图标的未读数"
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -6512,6 +6530,9 @@ msgstr "显示纯文本或格式化文本"
 msgid "Load remote content"
 msgstr "加载远程内容"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "打印正在阅读的邮件"
 
@@ -9036,9 +9057,6 @@ msgstr "从收藏中移除"
 
 msgid "Add to Favorites"
 msgstr "添加到收藏"
-
-msgid "Apply Filters"
-msgstr "应用过滤规则"
 
 msgid "Edit Filter…"
 msgstr "编辑过滤规则…"

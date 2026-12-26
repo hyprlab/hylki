@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
 msgid "Nature"
 msgstr ""
 
@@ -317,22 +335,4 @@ msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
 
 msgid "Back to Accounts"
-msgstr ""
-
-msgid "Set up in Evolution"
-msgstr ""
-
-msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
-msgstr ""
-
-msgid "Kept on this computer"
-msgstr ""
-
-msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
-
-msgid "Shown from {place}"
-msgstr ""
-
-msgid "Add Account"
 msgstr ""

@@ -16,6 +16,26 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "No Tasks"
+msgstr ""
+
+msgid "Delete “{task}”?"
+msgstr ""
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Show or hide favorites"
+msgstr ""
+
 msgid "Show or hide labels"
 msgstr ""
 
@@ -306,26 +326,3 @@ msgid "Could not mark {len} message as not spam: {e}"
 msgid_plural "Could not mark {len} messages as not spam: {e}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "the folder it goes in is gone"
-msgstr ""
-
-#. Signed in through Hylki's own Microsoft app (#329) rather
-#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
-msgstr ""
-
-#. Nothing wrong with the sign-in: the network or the keyring
-#. was not ready, at login most often (#790). The bar clears
-#. at the next sync that gets through.
-msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
-msgstr ""
-
-msgid "This account may not send from {address}. Your organization gives that right in Exchange."
-msgstr ""
-
-msgid "“{folder}” is left out of search: {reason}"
-msgstr ""
-
-msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
-msgstr ""

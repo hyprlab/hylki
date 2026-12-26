@@ -881,6 +881,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Nie ma jeszcze filtrów do zastosowania"
 
@@ -1587,6 +1596,9 @@ msgstr ""
 
 msgid "Move to Folder"
 msgstr ""
+
+msgid "Apply Filters"
+msgstr "Zastosuj filtry"
 
 msgid "Go Back"
 msgstr ""
@@ -3420,6 +3432,9 @@ msgstr " i "
 msgid ", tagged {tag}"
 msgstr ", etykieta: {tag}"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Usuń filtr"
 
@@ -3457,6 +3472,9 @@ msgid "Count unread mail"
 msgstr "Liczenie nieprzeczytanej poczty"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid ""
@@ -6651,6 +6669,9 @@ msgstr ""
 msgid "Load remote content"
 msgstr ""
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Drukuj czytaną wiadomość"
 
@@ -9190,9 +9211,6 @@ msgstr ""
 
 msgid "Add to Favorites"
 msgstr ""
-
-msgid "Apply Filters"
-msgstr "Zastosuj filtry"
 
 msgid "Edit Filter…"
 msgstr "Modyfikuj filtr…"

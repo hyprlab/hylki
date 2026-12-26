@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Mail Merge…"
+msgstr ""
+
+msgid "Request a read receipt"
+msgstr ""
+
+msgid "Not every mail app sends one."
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
 msgid "Low"
 msgstr ""
 
@@ -303,22 +318,4 @@ msgid "Evolution and other apps stop seeing them too. Nothing on the server chan
 msgstr ""
 
 msgid "{name}: {problem}"
-msgstr ""
-
-msgid "No address books were found on {name} yet."
-msgstr ""
-
-msgid "Found {n} address book on {name}"
-msgid_plural "Found {n} address books on {name}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Connected to {name}"
-msgstr ""
-
-msgid "CalDAV and CardDAV Server"
-msgstr ""
-
-msgid "The server’s address is usually enough. Two-step verification needs an app password."
 msgstr ""

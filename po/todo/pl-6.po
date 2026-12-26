@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
+msgid "Issued by {name}."
+msgstr ""
+
+msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
 msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
 msgstr ""
 
@@ -312,13 +321,4 @@ msgid "LanguageTool could not be started: {e}"
 msgstr ""
 
 msgid "LanguageTool could not be started."
-msgstr ""
-
-msgid "LanguageTool took too long to start."
-msgstr ""
-
-msgid "Enter the LanguageTool server’s address in Settings → Composing."
-msgstr ""
-
-msgid "Enter the server’s address first."
 msgstr ""

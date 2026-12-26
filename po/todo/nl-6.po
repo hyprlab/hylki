@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+msgid "New Events"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Meetings and Reminders"
+msgstr ""
+
+msgid "Show declined meetings"
+msgstr ""
+
 msgid "Show reminders"
 msgstr ""
 
@@ -289,6 +304,9 @@ msgstr ""
 msgid "Load remote content"
 msgstr ""
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Preview before printing"
 msgstr ""
 
@@ -302,22 +320,4 @@ msgid "Turn conversation grouping on or off"
 msgstr ""
 
 msgid "Collapse or expand the sidebar"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Turn Focus Mode on or off"
-msgstr ""
-
-msgid "Turn fullscreen on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
 msgstr ""

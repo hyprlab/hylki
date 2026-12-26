@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+msgid "This key is not editable."
+msgstr ""
+
+msgid "Text fields and the composer need this key."
+msgstr ""
+
+msgid "Keep Folders"
+msgstr ""
+
+msgid "Folders the account does not have are created."
+msgstr ""
+
+msgid "it could not be read"
+msgstr ""
+
 msgid "Add Mail Files"
 msgstr ""
 
@@ -307,22 +325,4 @@ msgid "Agents can also save copies, which are kept for a day."
 msgstr ""
 
 msgid "Drafts an agent prepared. You accept each edit."
-msgstr ""
-
-msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
-msgstr ""
-
-msgid "Recent activity"
-msgstr ""
-
-msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
-msgstr ""
-
-msgid "Every folder but Trash and Junk."
-msgstr ""
-
-msgid "Trash and Junk are hidden until you allow them."
-msgstr ""
-
-msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
 msgstr ""

@@ -894,6 +894,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Het bericht dat filter {rule} wil doorsturen, wacht in Postvak UIT."
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Er zijn hier nog geen filters om toe te passen"
 
@@ -1587,6 +1596,9 @@ msgstr "Markeren als gelezen of ongelezen"
 
 msgid "Move to Folder"
 msgstr "Verplaatsen naar map"
+
+msgid "Apply Filters"
+msgstr "Filters toepassen"
 
 msgid "Go Back"
 msgstr ""
@@ -3449,6 +3461,9 @@ msgstr " en "
 msgid ", tagged {tag}"
 msgstr ", getagd {tag}"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Filter verwijderen"
 
@@ -3486,6 +3501,9 @@ msgid "Count unread mail"
 msgstr "Tel ongelezen e-mail"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid ""
@@ -6779,6 +6797,9 @@ msgstr ""
 msgid "Load remote content"
 msgstr ""
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Druk het bericht af dat je aan het lezen bent"
 
@@ -9354,9 +9375,6 @@ msgstr "Verwijderen uit Favorieten"
 
 msgid "Add to Favorites"
 msgstr "Toevoegen aan Favorieten"
-
-msgid "Apply Filters"
-msgstr "Filters toepassen"
 
 msgid "Edit Filter…"
 msgstr "Filter bewerken…"

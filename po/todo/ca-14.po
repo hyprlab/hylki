@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Information"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+msgid "Symbols"
+msgstr ""
+
+msgid "App language ({language})"
+msgstr ""
+
+msgid "✓ {email} added"
+msgstr ""
+
 msgid "✓ {email} connected and added"
 msgstr ""
 
@@ -317,22 +335,4 @@ msgid "Back to Accounts"
 msgstr ""
 
 msgid "Set up in Evolution"
-msgstr ""
-
-msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
-msgstr ""
-
-msgid "Kept on this computer"
-msgstr ""
-
-msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
-
-msgid "Shown from {place}"
-msgstr ""
-
-msgid "Add Account"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
 msgstr ""

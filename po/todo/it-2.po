@@ -17,6 +17,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Issued by {name}."
+msgstr ""
+
+msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
+msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
+msgstr ""
+
 msgid "The certificate expired on {expired}."
 msgstr ""
 
@@ -143,6 +152,9 @@ msgstr ""
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
 msgstr ""
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -150,6 +162,9 @@ msgid "Looks in the system address books and the Hylki Address Book."
 msgstr ""
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
@@ -308,19 +323,4 @@ msgid "Only This Event"
 msgstr ""
 
 msgid "This and Following"
-msgstr ""
-
-msgid "All Events"
-msgstr ""
-
-msgid "Edit…"
-msgstr ""
-
-msgid "Details…"
-msgstr ""
-
-msgid "Duplicate"
-msgstr ""
-
-msgid "Email Attendees"
 msgstr ""

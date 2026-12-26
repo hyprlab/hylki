@@ -191,6 +191,15 @@ msgstr ""
 msgid "The forward of filter {rule} was refused. The message stays where it is and will be tried again."
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "Disable"
 msgstr ""
 
@@ -322,13 +331,4 @@ msgid "Delete automatically"
 msgstr ""
 
 msgid "Keeps checking this folder for old messages"
-msgstr ""
-
-msgid "The old messages could not be moved now. They will be at a later check."
-msgstr ""
-
-msgid "The old messages could not be moved."
-msgstr ""
-
-msgid "This message is encrypted. Edit it to read it."
 msgstr ""

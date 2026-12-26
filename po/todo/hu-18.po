@@ -16,6 +16,25 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Pre-load remote content for the next messages"
+msgstr ""
+
+msgid "Remove trackers from links"
+msgstr ""
+
+msgid "Off hides the banner. Remote content stays blocked."
+msgstr ""
+
+msgid "Sends a hash of the sender’s address to Gravatar."
+msgstr ""
+
+msgid "Send read receipts"
+msgstr ""
+
+#. Not "On This Computer": that names an account kind.
+msgid "Stored Mail"
+msgstr ""
+
 msgid "Encrypt stored mail"
 msgstr ""
 
@@ -302,24 +321,4 @@ msgid "A day in the text sets the due date: “Pay rent on Friday”."
 msgstr ""
 
 msgid "No Task Lists"
-msgstr ""
-
-msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
-msgstr ""
-
-msgid "Every Task List Hidden"
-msgstr ""
-
-msgid "No Tasks"
-msgstr ""
-
-msgid "Delete “{task}”?"
-msgstr ""
-
-msgid "Its subtask is deleted too."
-msgid_plural "Its {n} subtasks are deleted too."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Show or hide favorites"
 msgstr ""

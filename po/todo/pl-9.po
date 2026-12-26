@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Change only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Delete a Repeating Event?"
+msgstr ""
+
+msgid "Delete only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid "Answer for only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 
@@ -310,22 +325,4 @@ msgid "Next Day"
 msgstr ""
 
 msgid "Coming Up"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No events in the week ahead."
-msgstr ""
-
-msgid "No events in the next {n} day."
-msgid_plural "No events in the next {n} days."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Nothing Coming Up"
-msgstr ""
-
-msgid "More Details…"
 msgstr ""

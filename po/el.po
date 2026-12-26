@@ -941,6 +941,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Η προώθηση από το φίλτρο {rule} βρίσκεται σε αναμονή στα Εξερχόμενα"
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Δεν υπάρχουν ακόμη φίλτρα για εφαρμογή εδώ"
 
@@ -1645,6 +1654,9 @@ msgstr "Σήμανση ως αναγνωσμένου ή μη αναγνωσμέ�
 
 msgid "Move to Folder"
 msgstr "Μετακίνηση σε φάκελο"
+
+msgid "Apply Filters"
+msgstr "Εφαρμογή φίλτρων"
 
 msgid "Go Back"
 msgstr "Μετάβαση πίσω"
@@ -3653,6 +3665,9 @@ msgstr " και "
 msgid ", tagged {tag}"
 msgstr ", με ετικέτα {tag}"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Αφαίρεση φίλτρου"
 
@@ -3695,6 +3710,9 @@ msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
 "Προσθέτει τα μη αναγνωσμένα μηνύματα του φακέλου στον αριθμό που εμφανίζεται "
 "στο εικονίδιο της περιοχής ειδοποιήσεων."
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -7146,6 +7164,9 @@ msgstr "Εμφάνιση απλού ή μορφοποιημένου κειμέν
 msgid "Load remote content"
 msgstr "Φόρτωση απομακρυσμένου περιεχομένου"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Εκτύπωση του μηνύματος που διαβάζετε"
 
@@ -9835,9 +9856,6 @@ msgstr "Αφαίρεση από τα Αγαπημένα"
 
 msgid "Add to Favorites"
 msgstr "Προσθήκη στα Αγαπημένα"
-
-msgid "Apply Filters"
-msgstr "Εφαρμογή φίλτρων"
 
 msgid "Edit Filter…"
 msgstr "Επεξεργασία φίλτρου…"

@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Refresh button position"
+msgstr ""
+
+msgid "Show folders on long press in rail"
+msgstr ""
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Show the sidebar when hovering its button"
+msgstr ""
+
+msgid "Unread dots instead of counts on rail"
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
 msgid "Show message totals"
 msgstr ""
 
@@ -305,22 +323,4 @@ msgid "Verified"
 msgstr ""
 
 msgid "Check mark"
-msgstr ""
-
-msgid "Information"
-msgstr ""
-
-msgid "Warning"
-msgstr ""
-
-msgid "Question"
-msgstr ""
-
-msgid "Symbols"
-msgstr ""
-
-msgid "App language ({language})"
-msgstr ""
-
-msgid "✓ {email} added"
 msgstr ""

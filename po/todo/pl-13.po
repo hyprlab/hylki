@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "No address books were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} address book on {name}"
+msgid_plural "Found {n} address books on {name}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Connected to {name}"
+msgstr ""
+
+msgid "CalDAV and CardDAV Server"
+msgstr ""
+
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
 msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
 msgstr ""
 
@@ -334,21 +352,3 @@ msgstr[2] ""
 
 msgid "New contact or group"
 msgstr ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "Search contacts (Ctrl+F)"
-msgstr ""
-
-msgid "Place pictures where the cursor is and attach the other files"
-msgstr ""
-
-msgid "One Color"
-msgstr ""
-
-msgid "One message"
-msgid_plural "{n} messages"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""

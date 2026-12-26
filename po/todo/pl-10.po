@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Yesterday"
+msgstr ""
+
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Nothing Coming Up"
+msgstr ""
+
+msgid "More Details…"
+msgstr ""
+
 msgid "Lunch with Sam tomorrow at 12:30"
 msgstr ""
 
@@ -342,19 +360,4 @@ msgid "Show declined meetings"
 msgstr ""
 
 msgid "Show reminders"
-msgstr ""
-
-msgid "Always"
-msgstr ""
-
-msgid "Automatic leaves them to the desktop where it shows them."
-msgstr ""
-
-msgid "Evolution"
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
 msgstr ""

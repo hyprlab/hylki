@@ -876,6 +876,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Nincs még alkalmazható szűrő"
 
@@ -1555,6 +1564,9 @@ msgstr ""
 
 msgid "Move to Folder"
 msgstr ""
+
+msgid "Apply Filters"
+msgstr "Szűrők alkalmazása"
 
 msgid "Go Back"
 msgstr ""
@@ -3354,6 +3366,9 @@ msgstr " és "
 msgid ", tagged {tag}"
 msgstr ", {tag} címkével"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Szűrő eltávolítása"
 
@@ -3391,6 +3406,9 @@ msgid "Count unread mail"
 msgstr "Olvasatlan levelek számolása"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid ""
@@ -6535,6 +6553,9 @@ msgstr ""
 msgid "Load remote content"
 msgstr ""
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Olvasott üzenet nyomtatása"
 
@@ -9056,9 +9077,6 @@ msgstr ""
 
 msgid "Add to Favorites"
 msgstr ""
-
-msgid "Apply Filters"
-msgstr "Szűrők alkalmazása"
 
 msgid "Edit Filter…"
 msgstr "Szűrő szerkesztése…"

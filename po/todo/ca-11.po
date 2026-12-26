@@ -14,6 +14,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Repeats every {n} year"
+msgid_plural "Repeats every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Canceled"
+msgstr ""
+
+msgid "Organized by {name}"
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
+msgid "Tells the organizer you might be there"
+msgstr ""
+
+msgid "Tells the organizer you will not be there"
+msgstr ""
+
 msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
 msgstr ""
 
@@ -298,22 +318,4 @@ msgid "Are you free at noon? There is a new place by the station."
 msgstr ""
 
 msgid "Top of the message"
-msgstr ""
-
-msgid "Bottom of the message"
-msgstr ""
-
-msgid "Needs Sushi, the GNOME file previewer."
-msgstr ""
-
-msgid "Same as reading pane zoom"
-msgstr ""
-
-msgid "Off leaves only the unified section."
-msgstr ""
-
-msgid "Top of the sidebar"
-msgstr ""
-
-msgid "Bottom of the sidebar"
 msgstr ""

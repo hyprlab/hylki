@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
 msgid "not trusted on this computer"
 msgstr ""
 
@@ -311,13 +320,4 @@ msgid "No key for {service}: add one in Settings → Translation."
 msgstr ""
 
 msgid "There is no text to translate."
-msgstr ""
-
-msgid "This message is too long to send for translation."
-msgstr ""
-
-msgid "This text is too long to send for translation."
-msgstr ""
-
-msgid "Mail"
 msgstr ""

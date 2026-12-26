@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Go to Inbox"
+msgstr ""
+
+msgid "Go to Starred"
+msgstr ""
+
+msgid "Go to Sent"
+msgstr ""
+
 msgid "Go to Drafts"
 msgstr ""
 
@@ -347,13 +356,4 @@ msgid "Copy Command"
 msgstr ""
 
 msgid "Updating to {version}"
-msgstr ""
-
-msgid "Updating Hylki"
-msgstr ""
-
-msgid "Hide"
-msgstr ""
-
-msgid "Updated to {version}"
 msgstr ""

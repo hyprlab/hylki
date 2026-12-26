@@ -17,6 +17,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
 msgid "In the keyring. Whoever can unlock that can use the key."
 msgstr ""
 

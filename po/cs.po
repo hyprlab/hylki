@@ -932,6 +932,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Přeposlání z filtru {rule} čeká v Poště k odeslání"
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Zatím zde nejsou žádné filtry k použití"
 
@@ -1639,6 +1648,9 @@ msgstr "Označit jako přečtené nebo nepřečtené"
 
 msgid "Move to Folder"
 msgstr "Přesunout do složky"
+
+msgid "Apply Filters"
+msgstr "Použít filtry"
 
 msgid "Go Back"
 msgstr ""
@@ -3570,6 +3582,9 @@ msgstr " a "
 msgid ", tagged {tag}"
 msgstr ", označeno štítkem {tag}"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Odebrat filtr"
 
@@ -3609,6 +3624,9 @@ msgstr "Počítat nepřečtenou poštu"
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
 "Přičte nepřečtenou poštu z této složky k počtu na ikoně v oznamovací oblasti."
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -6987,6 +7005,9 @@ msgstr "Zobrazit prostý nebo formátovaný text"
 msgid "Load remote content"
 msgstr "Načíst vzdálený obsah"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Vytisknout právě čtenou zprávu"
 
@@ -9599,9 +9620,6 @@ msgstr "Odebrat z oblíbených"
 
 msgid "Add to Favorites"
 msgstr "Přidat do oblíbených"
-
-msgid "Apply Filters"
-msgstr "Použít filtry"
 
 msgid "Edit Filter…"
 msgstr "Upravit filtr…"

@@ -107,6 +107,15 @@ msgstr ""
 msgid "The change is kept here until {account} can sign in. {reason}"
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
@@ -340,13 +349,4 @@ msgid "Hylki Is Up to Date"
 msgstr ""
 
 msgid "Version {version} is the newest."
-msgstr ""
-
-msgid "Could not restart automatically. Quit and open Hylki again to use the new version."
-msgstr ""
-
-msgid "Update Available…"
-msgstr ""
-
-msgid "Updating…"
 msgstr ""

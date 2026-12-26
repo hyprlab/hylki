@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+msgid "Delete {name}?"
+msgstr ""
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
+msgstr ""
+
 msgid "Open Settings"
 msgstr ""
 
@@ -329,19 +344,4 @@ msgid "Show week numbers"
 msgstr ""
 
 msgid "Working Hours"
-msgstr ""
-
-msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
-
-msgid "New Events"
-msgstr ""
-
-msgid "Length"
-msgstr ""
-
-msgid "Meetings and Reminders"
-msgstr ""
-
-msgid "Show declined meetings"
 msgstr ""

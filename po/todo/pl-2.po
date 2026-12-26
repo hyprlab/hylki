@@ -315,6 +315,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "started {n} forward"
 msgid_plural "started {n} forwards"
 msgstr[0] ""
@@ -343,13 +352,4 @@ msgstr[1] ""
 msgstr[2] ""
 
 msgid "Disable"
-msgstr ""
-
-msgid "Turn Focus Mode Off"
-msgstr ""
-
-msgid "Create a folder inside {name}."
-msgstr ""
-
-msgid "This account cannot have folders at the top level."
 msgstr ""

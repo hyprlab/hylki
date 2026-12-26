@@ -100,6 +100,21 @@ msgstr ""
 msgid "The change is kept here until {account} can sign in. {reason}"
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
@@ -116,4 +131,7 @@ msgid "The name is used here only."
 msgstr ""
 
 msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
 msgstr ""

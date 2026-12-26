@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Bottom of the message"
+msgstr ""
+
+msgid "Needs Sushi, the GNOME file previewer."
+msgstr ""
+
+msgid "Same as reading pane zoom"
+msgstr ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Bottom of the sidebar"
+msgstr ""
+
 msgid "Under the text"
 msgstr ""
 
@@ -296,22 +314,4 @@ msgid "Show accounts"
 msgstr ""
 
 msgid "Show New Message button"
-msgstr ""
-
-msgid "Refresh button position"
-msgstr ""
-
-msgid "Show folders on long press in rail"
-msgstr ""
-
-msgid "Disabled when sidebar is expanded"
-msgstr ""
-
-msgid "Show the sidebar when hovering its button"
-msgstr ""
-
-msgid "Unread dots instead of counts on rail"
-msgstr ""
-
-msgid "Off, only the chevron or a double click folds an account."
 msgstr ""

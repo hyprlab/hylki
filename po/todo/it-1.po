@@ -108,6 +108,15 @@ msgstr ""
 msgid "The directory needs a sign-in. Add one in Settings → Contacts."
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
@@ -323,13 +332,4 @@ msgid "gpgsm could not check the signature."
 msgstr ""
 
 msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr ""
-
-msgid "Issued by {name}."
-msgstr ""
-
-msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
 msgstr ""

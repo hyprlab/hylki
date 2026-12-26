@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Open the highlighted attachment"
+msgstr ""
+
+msgid "Previous or next in the gallery’s preview"
+msgstr ""
+
+msgid "Close the gallery’s preview"
+msgstr ""
+
 msgid "Go to Inbox"
 msgstr ""
 
@@ -366,13 +375,4 @@ msgid "Update Available"
 msgstr ""
 
 msgid "A newer version of Hylki is available."
-msgstr ""
-
-msgid "Install it with Software, or in a terminal:"
-msgstr ""
-
-msgid "Skip This Version"
-msgstr ""
-
-msgid "Copy Command"
 msgstr ""

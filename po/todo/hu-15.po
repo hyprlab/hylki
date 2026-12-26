@@ -16,6 +16,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
+msgid "In {folder}"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 14 days"
+msgstr ""
+
+msgid "Older"
+msgstr ""
+
 msgid "{n} conversation selected"
 msgid_plural "{n} conversations selected"
 msgstr[0] ""
@@ -312,22 +330,4 @@ msgid "This will be kept in the GnuPG keyring. The passphrase is asked for when 
 msgstr ""
 
 msgid "Ask Again"
-msgstr ""
-
-msgid "All keys"
-msgstr ""
-
-msgid "Not trusted"
-msgstr ""
-
-msgid "Expired or revoked"
-msgstr ""
-
-msgid "in Sequoia’s key store"
-msgstr ""
-
-msgid "Each account chooses its key and whether it signs and encrypts by default."
-msgstr ""
-
-msgid "Finding keys"
 msgstr ""

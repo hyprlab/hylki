@@ -14,6 +14,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Open “{name}”?"
+msgstr ""
+
+msgid "This attachment is a program or a script. Opening it can run it with your permissions. Open it only if you expected it and trust where it came from."
+msgstr ""
+
+msgid "Open Anyway"
+msgstr ""
+
+#. No Flatseal toggle can help here: portal access is not a
+#. permission, and the failure is inside the portal's own launcher.
+#. Offer the steps that actually work.
+msgid ""
+"The desktop portal reported: {error}\n"
+"\n"
+"• Download the file, then open it from Files\n"
+"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
+msgstr ""
+
+#. Deliberately counts messages, not attachments: until a message has
+#. been described there is no telling how many files it holds.
+msgid "Indexing {n} message…"
+msgid_plural "Indexing {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{n} version"
 msgid_plural "{n} versions"
 msgstr[0] ""
@@ -310,19 +336,4 @@ msgid "Times"
 msgstr ""
 
 msgid "Alert"
-msgstr ""
-
-msgid "Second alert"
-msgstr ""
-
-msgid "Show as"
-msgstr ""
-
-msgid "Busy"
-msgstr ""
-
-msgid "Free"
-msgstr ""
-
-msgid "Status"
 msgstr ""

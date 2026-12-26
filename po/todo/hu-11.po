@@ -16,6 +16,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Uploads and plain links work. Link expiry and passwords need a Microsoft 365 subscription, so both are off for this account."
+msgstr ""
+
+msgid "Uploads, links and expiry work. OneDrive for Business links take no password, so that is off for this account."
+msgstr ""
+
+msgid "Uploads, links and passwords work. Link expiry is not available, so it is off for this account."
+msgstr ""
+
+msgid ""
+"Upload large files and send a link instead of attaching them.\n"
+"\n"
+"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile."
+msgstr ""
+
+msgid "Files already uploaded and links sent stay active on the provider’s service."
+msgstr ""
+
 msgid "links expire after {n} day"
 msgid_plural "links expire after {n} days"
 msgstr[0] ""
@@ -303,19 +321,4 @@ msgid "Send Unencrypted"
 msgstr ""
 
 msgid "Send Without a Subject?"
-msgstr ""
-
-msgid "The message has no subject."
-msgstr ""
-
-msgid "Show Original"
-msgstr ""
-
-msgid "Show Translation"
-msgstr ""
-
-msgid "{language} (the quoted message)"
-msgstr ""
-
-msgid "Other Languages"
 msgstr ""

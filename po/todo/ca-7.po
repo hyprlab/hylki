@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Second alert"
+msgstr ""
+
+msgid "Show as"
+msgstr ""
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
 msgid "Confirmed"
 msgstr ""
 
@@ -328,19 +343,4 @@ msgid "Subscriptions"
 msgstr ""
 
 msgid "Online"
-msgstr ""
-
-msgid "New Calendar…"
-msgstr ""
-
-msgid "Subscribe to Calendar…"
-msgstr ""
-
-msgid "Import Events…"
-msgstr ""
-
-msgid "Add CalDAV Account…"
-msgstr ""
-
-msgid "Show Only This Calendar"
 msgstr ""

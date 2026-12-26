@@ -924,6 +924,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Videresendelsen fra filteret {rule} venter i udbakken"
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Der er endnu ingen filtre at anvende her"
 
@@ -1604,6 +1613,9 @@ msgstr "Markér som læst eller ulæst"
 
 msgid "Move to Folder"
 msgstr "Flyt til mappe"
+
+msgid "Apply Filters"
+msgstr "Anvend filtre"
 
 msgid "Go Back"
 msgstr ""
@@ -3477,6 +3489,9 @@ msgstr " og "
 msgid ", tagged {tag}"
 msgstr ", mærket {tag}"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Fjern filter"
 
@@ -3516,6 +3531,9 @@ msgstr "Tæl ulæst mail"
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
 "Føjer mappens ulæste meddelelser til tælleren på ikonet i statusområdet."
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -6821,6 +6839,9 @@ msgstr "Vis ren eller formateret tekst"
 msgid "Load remote content"
 msgstr ""
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Udskriv den meddelelse, du læser"
 
@@ -9408,9 +9429,6 @@ msgstr "Fjern fra favoritter"
 
 msgid "Add to Favorites"
 msgstr "Føj til favoritter"
-
-msgid "Apply Filters"
-msgstr "Anvend filtre"
 
 msgid "Edit Filter…"
 msgstr "Rediger filter…"

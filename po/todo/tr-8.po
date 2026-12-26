@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
+msgid "Every folder but Trash and Junk."
+msgstr ""
+
+msgid "Trash and Junk are hidden until you allow them."
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
 msgid "Show replies as a tree"
 msgstr ""
 
@@ -303,22 +321,4 @@ msgid "People"
 msgstr ""
 
 msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
-msgstr ""
-
-msgid "Food"
 msgstr ""

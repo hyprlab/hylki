@@ -16,6 +16,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
+msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
 msgid "No email address"
 msgstr ""
 
@@ -322,19 +339,4 @@ msgid "Mark the conversation as unread and close it"
 msgstr ""
 
 msgid "Mark as unread from this message on and close it"
-msgstr ""
-
-msgid "Mark as unread from this message on"
-msgstr ""
-
-msgid "Select this row without opening it"
-msgstr ""
-
-msgid "Move to a folder"
-msgstr ""
-
-msgid "Undo the last action"
-msgstr ""
-
-msgid "Show the plain text or the formatted text"
 msgstr ""

@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
 msgid "The S/MIME signature does not match; the message may have been altered"
 msgstr ""
 
@@ -194,6 +203,9 @@ msgstr ""
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
 msgstr ""
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -201,6 +213,9 @@ msgid "Looks in the system address books and the Hylki Address Book."
 msgstr ""
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid "Any folder, the Inbox included. Applies only to mail sent from here, starting now."
@@ -300,29 +315,3 @@ msgstr ""
 
 msgid "Sort Z to A"
 msgstr ""
-
-msgid "Open “{name}”?"
-msgstr ""
-
-msgid "This attachment is a program or a script. Opening it can run it with your permissions. Open it only if you expected it and trust where it came from."
-msgstr ""
-
-msgid "Open Anyway"
-msgstr ""
-
-#. No Flatseal toggle can help here: portal access is not a
-#. permission, and the failure is inside the portal's own launcher.
-#. Offer the steps that actually work.
-msgid ""
-"The desktop portal reported: {error}\n"
-"\n"
-"• Download the file, then open it from Files\n"
-"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
-msgstr ""
-
-#. Deliberately counts messages, not attachments: until a message has
-#. been described there is no telling how many files it holds.
-msgid "Indexing {n} message…"
-msgid_plural "Indexing {n} messages…"
-msgstr[0] ""
-msgstr[1] ""

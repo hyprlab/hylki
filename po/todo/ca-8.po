@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "New Calendar…"
+msgstr ""
+
+msgid "Subscribe to Calendar…"
+msgstr ""
+
+msgid "Import Events…"
+msgstr ""
+
+msgid "Add CalDAV Account…"
+msgstr ""
+
+msgid "Show Only This Calendar"
+msgstr ""
+
 msgid "Name and Color…"
 msgstr ""
 
@@ -307,19 +322,4 @@ msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
 msgstr ""
 
 msgid "OpenPGP key from older mail: their recent mail came without it, so they may no longer read encrypted mail."
-msgstr ""
-
-msgid "OpenPGP key in your keyring."
-msgstr ""
-
-msgid "OpenPGP key sent with their mail (Autocrypt)."
-msgstr ""
-
-msgid "OpenPGP key passed on in someone else’s encrypted mail."
-msgstr ""
-
-msgid "OpenPGP key published by their mail domain (WKD)."
-msgstr ""
-
-msgid "OpenPGP key from the keyserver keys.openpgp.org."
 msgstr ""

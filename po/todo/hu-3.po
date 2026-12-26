@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Folders on this account cannot hold other folders."
+msgstr ""
+
+msgid "{name} cannot hold other folders."
+msgstr ""
+
+msgid "archive"
+msgstr ""
+
 msgid "trash"
 msgstr ""
 
@@ -326,13 +335,4 @@ msgid "Previous or next in the gallery’s preview"
 msgstr ""
 
 msgid "Close the gallery’s preview"
-msgstr ""
-
-msgid "Go to Inbox"
-msgstr ""
-
-msgid "Go to Starred"
-msgstr ""
-
-msgid "Go to Sent"
 msgstr ""

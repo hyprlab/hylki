@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Search contacts (Ctrl+F)"
+msgstr ""
+
+msgid "Place pictures where the cursor is and attach the other files"
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Import All…"
 msgstr ""
 
@@ -120,6 +138,9 @@ msgid "Show the plain text or the formatted text"
 msgstr ""
 
 msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 
 msgid "Preview before printing"
@@ -304,27 +325,3 @@ msgstr ""
 
 msgid "Messages"
 msgstr ""
-
-msgid "per minute"
-msgstr ""
-
-msgid "per hour"
-msgstr ""
-
-msgid "{n} of {total}"
-msgstr ""
-
-msgid "Not in {source}"
-msgstr ""
-
-msgid "{n} row has no address and is left out."
-msgid_plural "{n} rows have no address and are left out."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Send {n} Message"
-msgid_plural "Send {n} Messages"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""

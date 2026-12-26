@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Expand every message of the conversation"
+msgstr ""
+
+msgid "Collapse every message of the conversation"
+msgstr ""
+
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
 msgid "Go forward again"
 msgstr ""
 
@@ -36,6 +51,9 @@ msgid "Show the plain text or the formatted text"
 msgstr ""
 
 msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 
 msgid "Preview before printing"
@@ -312,23 +330,3 @@ msgid "Repeats every {n} month"
 msgid_plural "Repeats every {n} months"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Repeats every {n} year"
-msgid_plural "Repeats every {n} years"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Canceled"
-msgstr ""
-
-msgid "Organized by {name}"
-msgstr ""
-
-msgid "Tells the organizer you will be there"
-msgstr ""
-
-msgid "Tells the organizer you might be there"
-msgstr ""
-
-msgid "Tells the organizer you will not be there"
-msgstr ""

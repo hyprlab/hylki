@@ -13,6 +13,24 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Version"
+msgstr ""
+
+msgid "Sequoia’s key store"
+msgstr ""
+
+msgid "Sequoia’s certificate store"
+msgstr ""
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
 msgid "Key Details"
 msgstr ""
 
@@ -297,24 +315,4 @@ msgid "With “Ask each time”, the desktop asks before each link."
 msgstr ""
 
 msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-#. Translators: words the settings search finds the Accounts page by,
-#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
-msgstr ""
-
-msgid "calendar calendars week working hours events alert reminders declined"
-msgstr ""
-
-msgid "address book vCard"
-msgstr ""
-
-msgid "System language ({language})"
-msgstr ""
-
-msgid "The picture could not be read."
 msgstr ""

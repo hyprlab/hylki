@@ -891,6 +891,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Пересылка фильтра {rule} ожидает в папке «Исходящие»."
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Здесь пока нет фильтров для применения"
 
@@ -1607,6 +1616,9 @@ msgstr "Отметить как прочитанное или непрочита
 
 msgid "Move to Folder"
 msgstr "Переместить в папку"
+
+msgid "Apply Filters"
+msgstr "Применить фильтры"
 
 msgid "Go Back"
 msgstr ""
@@ -3483,6 +3495,9 @@ msgstr " и "
 msgid ", tagged {tag}"
 msgstr ", с тегом {tag}"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Удалить фильтр"
 
@@ -3520,6 +3535,9 @@ msgid "Count unread mail"
 msgstr "Учитывать непрочитанную почту"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid ""
@@ -6855,6 +6873,9 @@ msgstr ""
 msgid "Load remote content"
 msgstr ""
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Печать открытого сообщения"
 
@@ -9441,9 +9462,6 @@ msgstr "Удалить из избранного"
 
 msgid "Add to Favorites"
 msgstr "Добавить в избранное"
-
-msgid "Apply Filters"
-msgstr "Применить фильтры"
 
 msgid "Edit Filter…"
 msgstr "Редактировать фильтр…"

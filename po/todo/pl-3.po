@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Turn Focus Mode Off"
+msgstr ""
+
+msgid "Create a folder inside {name}."
+msgstr ""
+
+msgid "This account cannot have folders at the top level."
+msgstr ""
+
 msgid "Folders on this account cannot hold other folders."
 msgstr ""
 
@@ -333,13 +342,4 @@ msgid "Search the Settings window, when it is open"
 msgstr ""
 
 msgid "Preview the highlighted attachment"
-msgstr ""
-
-msgid "Open the highlighted attachment"
-msgstr ""
-
-msgid "Previous or next in the gallery’s preview"
-msgstr ""
-
-msgid "Close the gallery’s preview"
 msgstr ""

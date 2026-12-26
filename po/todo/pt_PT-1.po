@@ -105,6 +105,15 @@ msgstr ""
 msgid "The change is kept here until {account} can sign in. {reason}"
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
@@ -201,6 +210,12 @@ msgstr ""
 msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
 msgstr ""
 
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
 msgid "Set Alias"
 msgstr ""
 
@@ -243,6 +258,9 @@ msgid "Go back to the message read before"
 msgstr ""
 
 msgid "Go forward again"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 
 msgid "Show or hide the New Message button"
@@ -311,22 +329,4 @@ msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""
 
 msgid "Message zoom. Click to go back to the default."
-msgstr ""
-
-msgid "Wrong passphrase. Try again."
-msgstr ""
-
-msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
-
-msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
 msgstr ""

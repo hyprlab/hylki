@@ -13,6 +13,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "First day of the week"
+msgstr ""
+
+msgid "As the system has it"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
 msgid "Week view shows"
 msgstr ""
 
@@ -311,19 +326,4 @@ msgid "Icon"
 msgstr ""
 
 msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
-msgstr ""
-
-msgid "Move down the list without opening"
-msgstr ""
-
-msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Expand every message of the conversation"
 msgstr ""

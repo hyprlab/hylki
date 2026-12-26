@@ -918,6 +918,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "フィルター「{rule}」による転送は送信トレイで待機中です"
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "ここに適用できるフィルターはまだありません"
 
@@ -1582,6 +1591,9 @@ msgstr "既読・未読を切り替え"
 
 msgid "Move to Folder"
 msgstr "フォルダーに移動"
+
+msgid "Apply Filters"
+msgstr "フィルターを適用"
 
 msgid "Go Back"
 msgstr "戻る"
@@ -3478,6 +3490,9 @@ msgstr " かつ "
 msgid ", tagged {tag}"
 msgstr "、タグ「{tag}」を付ける"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "フィルターを削除"
 
@@ -3516,6 +3531,9 @@ msgstr "未読メールをカウント"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr "このフォルダーの未読メールをトレイアイコンの件数に含めます。"
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -6806,6 +6824,9 @@ msgstr "プレーンテキスト表示と書式付き表示を切り替え"
 msgid "Load remote content"
 msgstr "リモートコンテンツを読み込む"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "表示中のメッセージを印刷"
 
@@ -9409,9 +9430,6 @@ msgstr "お気に入りから削除"
 
 msgid "Add to Favorites"
 msgstr "お気に入りに追加"
-
-msgid "Apply Filters"
-msgstr "フィルターを適用"
 
 msgid "Edit Filter…"
 msgstr "フィルターを編集…"

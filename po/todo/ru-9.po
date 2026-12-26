@@ -13,6 +13,26 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+msgid "address book vCard"
+msgstr ""
+
+msgid "System language ({language})"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
 msgid "Could Not Print"
 msgstr ""
 
@@ -312,26 +332,3 @@ msgid_plural "Could not mark {len} messages as not spam: {e}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-#. Signed in through Hylki's own Microsoft app (#329) rather
-#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
-msgstr ""
-
-#. Nothing wrong with the sign-in: the network or the keyring
-#. was not ready, at login most often (#790). The bar clears
-#. at the next sync that gets through.
-msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
-msgstr ""
-
-msgid "This account may not send from {address}. Your organization gives that right in Exchange."
-msgstr ""
-
-msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
-msgstr ""
-
-msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
-msgstr ""
-
-msgid "This server does not store tags, so they are kept on this computer only."
-msgstr ""

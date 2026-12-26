@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Could not restart automatically. Quit and open Hylki again to use the new version."
+msgstr ""
+
+msgid "Update Available…"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
+
 msgid "Restart to Update…"
 msgstr ""
 
@@ -245,6 +254,12 @@ msgstr ""
 msgid "Signed, certificate revoked"
 msgstr ""
 
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
 msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
 msgstr ""
 
@@ -307,21 +322,4 @@ msgid "Evolution Data Server will not allow this to be deleted. You can instead 
 msgstr ""
 
 msgid "Open Settings"
-msgstr ""
-
-msgid "No events in the next {n} day."
-msgid_plural "No events in the next {n} days."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Set Alias…"
-msgstr ""
-
-msgid "Overdue since {date}"
-msgstr ""
-
-msgid "Due {date}"
-msgstr ""
-
-msgid "Due Today"
 msgstr ""

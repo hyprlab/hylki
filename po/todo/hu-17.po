@@ -16,6 +16,24 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Read message text"
+msgstr ""
+
+msgid "Search on the mail server"
+msgstr ""
+
+msgid "Finds mail not downloaded yet."
+msgstr ""
+
+msgid "Read attachments"
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
+msgid "Prepare messages"
+msgstr ""
+
 msgid "Each opens in a window for you to check and send."
 msgstr ""
 
@@ -296,23 +314,4 @@ msgid "Off, a narrow list scrolls sideways."
 msgstr ""
 
 msgid "No telemetry is collected and no analytics are sent."
-msgstr ""
-
-msgid "Pre-load remote content for the next messages"
-msgstr ""
-
-msgid "Remove trackers from links"
-msgstr ""
-
-msgid "Off hides the banner. Remote content stays blocked."
-msgstr ""
-
-msgid "Sends a hash of the sender’s address to Gravatar."
-msgstr ""
-
-msgid "Send read receipts"
-msgstr ""
-
-#. Not "On This Computer": that names an account kind.
-msgid "Stored Mail"
 msgstr ""

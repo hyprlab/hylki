@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The message has no subject."
+msgstr ""
+
+msgid "Show Original"
+msgstr ""
+
+msgid "Show Translation"
+msgstr ""
+
+msgid "{language} (the quoted message)"
+msgstr ""
+
+msgid "Other Languages"
+msgstr ""
+
 msgid "Translate into"
 msgstr ""
 
@@ -306,20 +321,3 @@ msgid "Move {n} Contact?"
 msgid_plural "Move {n} Contacts?"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
-msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Move"
-msgstr ""
-
-msgid "Directory"
-msgstr ""
-
-msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Members"
-msgstr ""

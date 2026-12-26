@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Add Smart Folder"
+msgstr ""
+
+msgid "“All accounts” means those in All Inboxes."
+msgstr ""
+
+msgid "Any tag"
+msgstr ""
+
+msgid "With no text, any label matches."
+msgstr ""
+
+msgid "The preview each message has in the list"
+msgstr ""
+
 msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
 msgstr ""
 
@@ -321,21 +336,4 @@ msgid "Overdue"
 msgstr ""
 
 msgid "Loading the calendar list"
-msgstr ""
-
-msgid "Could not read the calendars: {e}"
-msgstr ""
-
-msgid "Loading calendar: {names}"
-msgid_plural "Loading calendars: {names}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not save the change to {calendar}: {e}"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "{n} minutes after"
 msgstr ""

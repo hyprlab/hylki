@@ -893,6 +893,15 @@ msgstr ""
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "{rule} filtresinin iletme işlemi Giden Kutusu'nda bekliyor"
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "No filters to apply here yet"
 msgstr "Burada henüz uygulanacak filtre yok"
 
@@ -1583,6 +1592,9 @@ msgstr "Okundu veya Okunmadı Olarak İşaretle"
 
 msgid "Move to Folder"
 msgstr "Klasöre Taşı"
+
+msgid "Apply Filters"
+msgstr "Süzgeçleri Uygula"
 
 msgid "Go Back"
 msgstr ""
@@ -3448,6 +3460,9 @@ msgstr " ve "
 msgid ", tagged {tag}"
 msgstr ", {tag} etiketi eklendi"
 
+msgid "only when you apply filters"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Süzgeci kaldır"
 
@@ -3485,6 +3500,9 @@ msgid "Count unread mail"
 msgstr "Okunmamış postaları say"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
 msgstr ""
 
 msgid ""
@@ -6781,6 +6799,9 @@ msgstr ""
 msgid "Load remote content"
 msgstr ""
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Okuduğun iletiyi yazdır"
 
@@ -9339,9 +9360,6 @@ msgstr "Sık Kullanılanlardan Kaldır"
 
 msgid "Add to Favorites"
 msgstr "Sık Kullanılanlara Ekle"
-
-msgid "Apply Filters"
-msgstr "Süzgeçleri Uygula"
 
 msgid "Edit Filter…"
 msgstr "Süzgeci Düzenle…"

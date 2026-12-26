@@ -13,6 +13,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "{address} is already in Mail Accounts."
+msgstr ""
+
+msgid "“All accounts” means those in All Inboxes."
+msgstr ""
+
+msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
+msgstr ""
+
+msgid "Sort A to Z"
+msgstr ""
+
+msgid "Sort Z to A"
+msgstr ""
+
 #. Deliberately counts messages, not attachments: until a message has
 #. been described there is no telling how many files it holds.
 msgid "Indexing {n} message…"
@@ -317,19 +332,4 @@ msgid "Not going"
 msgstr ""
 
 msgid "No answer yet"
-msgstr ""
-
-msgid "{name} (you)"
-msgstr ""
-
-msgid "Name and Color"
-msgstr ""
-
-msgid "New Calendar"
-msgstr ""
-
-msgid "Kept on this computer."
-msgstr ""
-
-msgid "Could not add the calendar: {e}"
 msgstr ""

@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The connection to {account} stopped after an internal error and was restarted. Mail that was being sent is in the Outbox."
+msgstr ""
+
+msgid "The connection to {account} stopped after an internal error and was restarted."
+msgstr ""
+
+msgid "The connection to {account} keeps stopping after an internal error. Mail that was being sent is in the Outbox. Restart Hylki to connect again."
+msgstr ""
+
 msgid "The connection to {account} keeps stopping after an internal error. Restart Hylki to connect again."
 msgstr ""
 
@@ -315,13 +324,4 @@ msgid "Encrypted, but the signature does not match: the message may have been al
 msgstr ""
 
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "Encrypted with S/MIME"
-msgstr ""
-
-msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""

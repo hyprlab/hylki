@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Edit Task"
+msgstr ""
+
+msgid "No calendar here takes new events."
+msgstr ""
+
 msgid "Added “{title}”"
 msgstr ""
 
@@ -306,19 +321,4 @@ msgid "Could not subscribe: {e}"
 msgstr ""
 
 msgid "Unsubscribe from {name}?"
-msgstr ""
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-msgid "Delete {name}?"
-msgstr ""
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
-
-msgid "{name} Cannot Be Deleted"
-msgstr ""
-
-msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
 msgstr ""

@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr ""
+
+msgid "The old messages could not be moved."
+msgstr ""
+
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+
 msgid "Could not decrypt the message: {e}"
 msgstr ""
 
@@ -339,13 +348,4 @@ msgid "Wrong password. Try again."
 msgstr ""
 
 msgid "The key could not be unlocked: the password was wrong."
-msgstr ""
-
-msgid "Password:"
-msgstr ""
-
-msgid "Cancelled."
-msgstr ""
-
-msgid "gpg-agent did not answer."
 msgstr ""

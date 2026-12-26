@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Updating Hylki"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Updated to {version}"
+msgstr ""
+
 msgid "Restart to use it."
 msgstr ""
 
@@ -311,13 +320,4 @@ msgid "The certificate is not for {addr}, the address this message is from, so t
 msgstr ""
 
 msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
-msgstr ""
-
-msgid "The certificate expired on {expired}."
-msgstr ""
-
-msgid "The authority that issued the certificate is not trusted on this computer."
-msgstr ""
-
-msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""

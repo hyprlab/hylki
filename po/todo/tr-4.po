@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Change only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Delete a Repeating Event?"
+msgstr ""
+
+msgid "Delete only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid "Answer for only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
 msgid "Only This Event"
 msgstr ""
 
@@ -309,22 +324,3 @@ msgstr ""
 
 msgid "More Details…"
 msgstr ""
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-msgid "New Event…"
-msgstr ""
-
-msgid "In {n} hour"
-msgid_plural "In {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "In {n} minute"
-msgid_plural "In {n} minutes"
-msgstr[0] ""
-msgstr[1] ""

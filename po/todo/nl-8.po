@@ -14,6 +14,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Are you free at noon? There is a new place by the station."
+msgstr ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Bottom of the sidebar"
+msgstr ""
+
+msgid "Under the text"
+msgstr ""
+
+#. Above every group, as it is about them all.
+msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
+msgstr ""
+
 msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""
 
@@ -300,24 +319,4 @@ msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, w
 msgstr ""
 
 msgid "Every Task List Hidden"
-msgstr ""
-
-msgid "No Tasks"
-msgstr ""
-
-msgid "Delete “{task}”?"
-msgstr ""
-
-msgid "Its subtask is deleted too."
-msgid_plural "Its {n} subtasks are deleted too."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Show or hide favorites"
-msgstr ""
-
-msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Downloads"
 msgstr ""

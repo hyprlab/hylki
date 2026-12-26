@@ -221,6 +221,15 @@ msgstr[2] ""
 msgid "The forward of filter {rule} was refused. The message stays where it is and will be tried again."
 msgstr ""
 
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
 msgid "Disable"
 msgstr ""
 
@@ -333,16 +342,4 @@ msgid "Counting messages…"
 msgstr ""
 
 msgid "No messages are that old yet."
-msgstr ""
-
-msgid "{count} message will be moved now."
-msgid_plural "{count} messages will be moved now."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "The messages could not be counted."
-msgstr ""
-
-msgid "Messages in “{name}” older than this move to Trash. Starred messages stay."
 msgstr ""
