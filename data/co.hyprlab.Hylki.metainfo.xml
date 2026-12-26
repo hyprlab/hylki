@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.1" date="2026-12-26">
+      <description>
+        <p>Two and three preview lines fit their rows again, mail read with a font of your own keeps its hidden text hidden and its columns in place, and the import window for .ics files is wide enough for an event. Escape closes Settings and the Move To list. Greek, Japanese and German are complete.</p>
+      </description>
+    </release>
     <release version="2.3.0" date="2026-12-24">
       <description>
         <p>Read and write encrypted and signed S/MIME mail, import mail files into any account, have a folder's old messages move to Trash by age, and open messages in one window with a sidebar. Go back and forward through the messages you have read, see replies as a tree in the one-line list, find text in the composer, and change the shortcuts held with Ctrl or Alt. Calendars can have an alias and an .ics file shows its events before they are imported. AI agents can save attachments and move mail between accounts. A security fix: a forged message can no longer replace a contact's encryption key.</p>

@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 2.3.1 — 2026-12-26
+
+Fixes for the rows of two and three preview lines, mail read with a font of
+your own, S/MIME on Arch Linux, the import window for .ics files, and Escape in
+Settings and the Move To list. Greek, Japanese and German are complete.
+
 - **Fixed: two or three preview lines were cut off** (#885, reported by
   yioannides). With **Preview Lines** set above one, the rows in the message
   list stayed one line tall. They grow to fit again.
