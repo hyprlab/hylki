@@ -1,10 +1,14 @@
 //! A manual Apply Filters run (#198) over chosen folders, its progress
 //! dialog and its report.
 
+use std::collections::{HashMap, HashSet};
+
 use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::i18n::{i18n, i18n_f, ni18n_f};
+use crate::models::{FolderKind, Message};
+use crate::ui::message_list::{BulkAction, MessageListInput};
 use crate::ui::notifications::NotifyInput;
 use crate::worker::MailRequest;
 
@@ -19,6 +23,54 @@ const FILTER_RUN_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(9
 /// The one response of the manual run's progress dialog: "Run in Background"
 /// while it works, "Close" once it holds the report.
 const FILTER_RUN_RESPONSE: &str = "close";
+
+/// Messages by (account, folder): the UIDs of each.
+pub(super) type Picked = HashMap<(u32, u32), HashSet<u32>>;
+
+/// What a manual run is asked to cover.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum FilterScope {
+    /// Every account's Inbox: Settings' Apply Now.
+    Inboxes,
+    /// One folder of an account: the sidebar menu's Apply Filters.
+    Folder(u32, u32),
+    /// The selected messages when several are, else the folders on show:
+    /// the key and the command palette (#888).
+    OnShow,
+}
+
+/// The messages of a folder a pass treats as asked for by hand: outside an
+/// Inbox only these meet the rules, and a rule kept for manual runs (#888)
+/// meets no others anywhere.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub(super) enum ByHand {
+    None,
+    All,
+    These(HashSet<u32>),
+}
+
+impl ByHand {
+    pub(super) fn covers(&self, uid: u32) -> bool {
+        match self {
+            ByHand::None => false,
+            ByHand::All => true,
+            ByHand::These(uids) => uids.contains(&uid),
+        }
+    }
+
+    /// With these messages as well.
+    pub(super) fn and(self, more: HashSet<u32>) -> Self {
+        match self {
+            ByHand::All => ByHand::All,
+            ByHand::None if more.is_empty() => ByHand::None,
+            ByHand::None => ByHand::These(more),
+            ByHand::These(mut uids) => {
+                uids.extend(more);
+                ByHand::These(uids)
+            }
+        }
+    }
+}
 
 /// What the rules did in one folder of a manual run.
 #[derive(Default, Clone, Copy)]
@@ -47,13 +99,16 @@ pub(super) struct FolderTally {
 /// A manual "Apply Filters" run (#198): the folders it covers, what the rules
 /// have done in each so far, and the dialog watching it.
 pub(super) struct FilterRun {
-    /// Every folder the run covers, with its tally. A folder load answers
-    /// twice (what the cache holds, then what the server sends), so the scope
-    /// has to outlive the cache's answer or the server's would go unfiltered
-    /// outside the Inbox. Cleared by [`FILTER_RUN_TIMEOUT`].
-    pub(super) folders: std::collections::HashMap<(u32, u32), FolderTally>,
-    /// The folders that have not been to the server and back yet.
-    pending: std::collections::HashSet<(u32, u32)>,
+    /// Every folder the run covers, with its tally.
+    pub(super) folders: HashMap<(u32, u32), FolderTally>,
+    /// The messages the run is for, when it is not for all of its folders'
+    /// (#888).
+    only: Option<Picked>,
+    /// The folders that have not been to the server and back yet. A folder
+    /// load answers twice (what the cache holds, then what the server
+    /// sends), and both answers are filtered; a sync after that is not the
+    /// run's.
+    pending: HashSet<(u32, u32)>,
     /// Whether the run has already said what it did.
     reported: bool,
     /// The progress dialog, while it is up. Gone once the run was sent to the
@@ -62,6 +117,17 @@ pub(super) struct FilterRun {
 }
 
 impl FilterRun {
+    /// The messages of a folder this run still asks the rules for.
+    pub(super) fn by_hand(&self, key: (u32, u32)) -> ByHand {
+        if !self.pending.contains(&key) {
+            return ByHand::None;
+        }
+        match &self.only {
+            None => ByHand::All,
+            Some(only) => ByHand::These(only.get(&key).cloned().unwrap_or_default()),
+        }
+    }
+
     /// The run's totals so far.
     fn totals(&self) -> FolderTally {
         self.folders
@@ -94,10 +160,16 @@ struct FilterRunDialog {
 }
 
 impl AppModel {
-    /// The (account, folder) pairs a manual filter run should cover (#198).
-    /// An empty `targets` means every account's Inbox; anything else is
-    /// taken as given, minus accounts that have no rules at all.
-    fn filter_run_targets(&self, targets: Vec<(u32, u32)>) -> Vec<(u32, u32)> {
+    /// Every account's Inbox, as (account, folder) pairs.
+    fn every_inbox(&self) -> Vec<(u32, u32)> {
+        self.accounts
+            .iter()
+            .filter_map(|a| self.inbox_of(a.id).map(|f| (a.id, f.id)))
+            .collect()
+    }
+
+    /// `targets` without the accounts that have no rules at all.
+    fn with_rules(&self, targets: Vec<(u32, u32)>) -> Vec<(u32, u32)> {
         let has_rules = |account_id: u32| {
             self.email_of(account_id).is_some_and(|email| {
                 self.filters
@@ -105,28 +177,86 @@ impl AppModel {
                     .any(|r| r.account_email.eq_ignore_ascii_case(&email))
             })
         };
-        let targets = if targets.is_empty() {
-            self.accounts
-                .iter()
-                .filter_map(|a| self.inbox_of(a.id).map(|f| (a.id, f.id)))
-                .collect()
-        } else {
-            targets
-        };
         targets.into_iter().filter(|(a, _)| has_rules(*a)).collect()
+    }
+
+    /// The filters by key (#888): over the selected messages when several
+    /// are selected, a conversation's row bringing all of it, else over the
+    /// folder on show, or every folder a merged view shows.
+    fn apply_filters_on_show(&mut self, sender: &ComponentSender<Self>) {
+        // These cover the list: nothing there is on show.
+        if self.showing_contacts || self.showing_calendar || self.showing_gallery {
+            return;
+        }
+        if self.many_selected() && !self.showing_outbox {
+            if !self.bulk_on_cards(BulkAction::ApplyFilters, sender) {
+                self.message_list
+                    .emit(MessageListInput::Bulk(BulkAction::ApplyFilters));
+            }
+            return;
+        }
+        // Tags, a smart folder: mail from anywhere, and no folder.
+        if self.tag_view.is_some() || self.smart_view.is_some() {
+            self.notice(i18n("Select the messages to apply filters to."));
+            return;
+        }
+        let targets: Vec<(u32, u32)> = self
+            .folders_on_show()
+            .into_iter()
+            .filter(|&(a, f)| self.folder_kind(a, f).is_some_and(FolderKind::takes_filters))
+            .collect();
+        if targets.is_empty() {
+            self.notice(i18n("Filters cannot be applied in this folder."));
+            return;
+        }
+        self.start_filter_run(targets, None, false, sender);
+    }
+
+    /// A manual run over `messages` alone (#888). A conversation brings the
+    /// replies in Sent with it, which the rules leave alone unless Sent is
+    /// what is on show.
+    pub(super) fn apply_filters_to(
+        &mut self,
+        messages: &[Message],
+        sender: &ComponentSender<Self>,
+    ) {
+        let on_show = self.folders_on_show();
+        let mut only = Picked::new();
+        for m in messages {
+            let key = (m.account_id, m.folder_id);
+            let takes = self.folder_kind(key.0, key.1).is_some_and(|k| {
+                k.takes_filters() && (k != FolderKind::Sent || on_show.contains(&key))
+            });
+            if takes {
+                only.entry(key).or_default().insert(m.uid);
+            }
+        }
+        if only.is_empty() {
+            self.notice(i18n("Filters cannot be applied in this folder."));
+            return;
+        }
+        self.start_filter_run(only.keys().copied().collect(), Some(only), false, sender);
     }
 
     /// Start a manual filter run over `targets`: re-load each folder so the
     /// rules meet the mail already in it. The load's `Messages` event is what
     /// actually runs them, through [`apply_filters`]; the folder counts as
     /// done once its load has been to the server and back
-    /// (`AppMsg::FolderSynced`), not when the cache answers first.
-    pub(super) fn start_filter_run(
+    /// (`AppMsg::FolderSynced`), not when the cache answers first. With
+    /// `only`, the run is for those messages of the folders. With `dialog`
+    /// a dialog follows it; without, it only reports in the status bar.
+    fn start_filter_run(
         &mut self,
         targets: Vec<(u32, u32)>,
+        only: Option<Picked>,
+        dialog: bool,
         sender: &ComponentSender<Self>,
     ) {
-        let targets = self.filter_run_targets(targets);
+        if self.filter_run.as_ref().is_some_and(|r| !r.reported) {
+            self.notice(i18n("Filters are still being applied."));
+            return;
+        }
+        let targets = self.with_rules(targets);
         if targets.is_empty() {
             self.set_filters_applying(false);
             self.notice(i18n("No filters to apply here yet"));
@@ -138,19 +268,22 @@ impl AppModel {
             self.filters.len(),
         );
         self.set_filters_applying(true);
+        // The report of the run before, left open.
+        if let Some(d) = self.filter_run.take().and_then(|r| r.dialog) {
+            d.dialog.close();
+        }
+        self.filter_run_id += 1;
+        let id = self.filter_run_id;
         self.filter_run = Some(FilterRun {
             folders: targets
                 .iter()
                 .map(|t| (*t, FolderTally::default()))
                 .collect(),
+            only,
             pending: targets.iter().copied().collect(),
             reported: false,
-            dialog: None,
+            dialog: dialog.then(|| self.build_filter_run_dialog(id, sender)),
         });
-        let dialog = self.build_filter_run_dialog(sender);
-        if let Some(run) = self.filter_run.as_mut() {
-            run.dialog = Some(dialog);
-        }
         self.update_filter_run_dialog();
         for (account_id, folder_id) in targets {
             let path = self.folder_path(account_id, folder_id);
@@ -167,7 +300,7 @@ impl AppModel {
         // the run hanging: report whatever landed after a decent wait.
         let sender = sender.clone();
         gtk::glib::timeout_add_local_once(FILTER_RUN_TIMEOUT, move || {
-            sender.input(AppMsg::FilterRunTimeout);
+            sender.input(AppMsg::FilterRunTimeout(id));
         });
     }
 
@@ -175,7 +308,11 @@ impl AppModel {
     /// button that sends the run to the background while it is working and
     /// closes the report once it is not.
     #[allow(deprecated)] // adw::MessageDialog: AlertDialog would change how it looks
-    fn build_filter_run_dialog(&self, sender: &ComponentSender<Self>) -> FilterRunDialog {
+    fn build_filter_run_dialog(
+        &self,
+        id: u64,
+        sender: &ComponentSender<Self>,
+    ) -> FilterRunDialog {
         // Parented on Settings when the run was started there, so the dialog
         // is not stranded behind it.
         let parent: Option<gtk::Window> = self
@@ -211,7 +348,7 @@ impl AppModel {
         {
             let sender = sender.clone();
             dialog.connect_response(None, move |_, _| {
-                sender.input(AppMsg::FilterRunToBackground);
+                sender.input(AppMsg::FilterRunToBackground(id));
             });
         }
         dialog.present();
@@ -223,9 +360,7 @@ impl AppModel {
     }
 
     /// Rewrite the progress dialog's live count, if it is still up and still
-    /// counting. Once the run has reported, the dialog holds that report and
-    /// a later pass (the scope outlives the report, so an ordinary sync of
-    /// one of these folders still runs the rules) must not write over it.
+    /// counting. Once the run has reported, the dialog holds that report.
     fn update_filter_run_dialog(&self) {
         let Some(run) = self.filter_run.as_ref() else {
             return;
@@ -371,10 +506,8 @@ impl AppModel {
 
     /// Say what a manual filter run did: in the dialog when it is still up
     /// (the user waited), in the status bar when it is not (they sent the run
-    /// to the background). `end` (the timeout) also drops the run, so the
-    /// folders stop counting as manually swept; without it the scope stands,
-    /// and the server's answer to the same load is filtered too. Reports once
-    /// either way.
+    /// to the background, or it never had one). `end` (the timeout) also
+    /// drops the run. Reports once either way.
     #[allow(deprecated)] // adw::MessageDialog: AlertDialog would change how it looks
     fn report_filter_run(&mut self, end: bool) {
         let Some(run) = self.filter_run.as_mut() else {
@@ -497,17 +630,26 @@ impl AppModel {
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_filter_run(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
-            AppMsg::ApplyFilters(targets) => {
-                self.start_filter_run(targets, &sender);
-            }
+            AppMsg::ApplyFilters(scope) => match scope {
+                FilterScope::Inboxes => {
+                    self.start_filter_run(self.every_inbox(), None, true, &sender)
+                }
+                FilterScope::Folder(account_id, folder_id) => {
+                    self.start_filter_run(vec![(account_id, folder_id)], None, true, &sender)
+                }
+                FilterScope::OnShow => self.apply_filters_on_show(&sender),
+            },
 
-            AppMsg::FilterRunTimeout => {
+            // One left over from a run already replaced ends nothing.
+            AppMsg::FilterRunTimeout(id) if id == self.filter_run_id => {
                 self.report_filter_run(true);
             }
 
-            AppMsg::FilterRunToBackground => {
+            AppMsg::FilterRunToBackground(id) if id == self.filter_run_id => {
                 self.filter_run_dismissed();
             }
+
+            AppMsg::FilterRunTimeout(_) | AppMsg::FilterRunToBackground(_) => {}
 
             AppMsg::FolderSynced {
                 account_id,
@@ -527,6 +669,7 @@ mod tests {
     #[test]
     fn filter_run_totals_add_up_the_folders() {
         let mut run = FilterRun {
+            only: None,
             folders: Default::default(),
             pending: Default::default(),
             reported: false,
@@ -556,5 +699,29 @@ mod tests {
         let t = run.totals();
         assert_eq!((t.checked, t.matched, t.tagged, t.filed), (7, 3, 1, 1));
         assert_eq!(run.done_count(), 1);
+    }
+
+    #[test]
+    fn a_run_covers_its_folders_until_they_are_done() {
+        let mut run = FilterRun {
+            only: None,
+            folders: Default::default(),
+            pending: [(1, 1)].into(),
+            reported: false,
+            dialog: None,
+        };
+        assert!(run.by_hand((1, 1)).covers(7));
+        // Not a folder of the run's.
+        assert_eq!(run.by_hand((1, 2)), ByHand::None);
+        // #888: the selected messages alone.
+        run.only = Some(Picked::from([((1, 1), HashSet::from([7]))]));
+        let these = run.by_hand((1, 1));
+        assert!(these.covers(7) && !these.covers(8));
+        let more = these.and(HashSet::from([8]));
+        assert!(more.covers(7) && more.covers(8) && !more.covers(9));
+        // Mail that comes after the folder's load is not the run's.
+        run.pending.clear();
+        assert_eq!(run.by_hand((1, 1)), ByHand::None);
+        assert_eq!(ByHand::None.and(HashSet::new()), ByHand::None);
     }
 }

@@ -1,0 +1,348 @@
+# Polish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-26 20:07+0200\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Send as Bcc"
+msgstr ""
+
+msgid "Members do not see each other’s addresses."
+msgstr ""
+
+#. An Apple group (iCloud's) or a category (Nextcloud's) holds
+#. cards of its own book.
+msgid "Groups in this address book hold its own contacts: anyone added who is not in it yet is added to it."
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+
+msgid "No label"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Add address"
+msgstr ""
+
+msgid "No birthday"
+msgstr ""
+
+msgid "Change Photo…"
+msgstr ""
+
+msgid "Remove Photo"
+msgstr ""
+
+msgid "Choose a Photo"
+msgstr ""
+
+msgid "In Directories"
+msgstr ""
+
+msgid "Type three letters or more to search the directory."
+msgstr ""
+
+msgid "Nobody in the directory matches."
+msgstr ""
+
+msgid "Remove from Group"
+msgstr ""
+
+msgid "Add to Group"
+msgstr ""
+
+msgid "Move to Address Book…"
+msgstr ""
+
+msgid "{n} Group Selected"
+msgid_plural "{n} Groups Selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} Contact Selected"
+msgid_plural "{n} Contacts Selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Move to another address book"
+msgstr ""
+
+msgid "Selected"
+msgstr ""
+
+msgid "Add a person by name or address"
+msgstr ""
+
+msgid "No email address · {book}"
+msgstr ""
+
+msgid "Sort and filter contacts"
+msgstr ""
+
+msgid "From Files…"
+msgstr ""
+
+msgid "From Thunderbird…"
+msgstr ""
+
+msgid "From Mail…"
+msgstr ""
+
+msgid "Contact files"
+msgstr ""
+
+msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
+msgstr ""
+
+msgid "{n} contact leaves its address book, locally and on the server, and any group there that holds it."
+msgid_plural "{n} contacts leave their address books, locally and on the server, and any group there that holds them."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Move to Address Book"
+msgstr ""
+
+msgid "Directories"
+msgstr ""
+
+msgid "Has Photo"
+msgstr ""
+
+msgid "Has Email"
+msgstr ""
+
+msgid "Has Phone"
+msgstr ""
+
+msgid "Has Address"
+msgstr ""
+
+msgid "Has Birthday"
+msgstr ""
+
+msgid "Has Company"
+msgstr ""
+
+msgid "Not in a Group"
+msgstr ""
+
+msgid "This will remove the group {name} from your address book locally and on the server. The contacts are not removed."
+msgstr ""
+
+msgid "This will remove the group {name} from your address book. The contacts are not removed."
+msgstr ""
+
+msgid "Delete Group?"
+msgstr ""
+
+msgid "This will remove the contact {name} from your address book locally and on the server."
+msgstr ""
+
+msgid "This will remove the contact {name} from your address book."
+msgstr ""
+
+msgid "Delete {n} Group?"
+msgid_plural "Delete {n} Groups?"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "This will remove {n} group from your address books locally and on the server. The contacts are not removed."
+msgid_plural "This will remove {n} groups from your address books locally and on the server. The contacts are not removed."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "This will remove {n} group from your address book. The contacts are not removed."
+msgid_plural "This will remove {n} groups from your address books. The contacts are not removed."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Delete {n} Contact?"
+msgid_plural "Delete {n} Contacts?"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "This will remove {n} contact from your address books locally and on the server."
+msgid_plural "This will remove {n} contacts from your address books locally and on the server."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "This will remove {n} contact from your address book."
+msgid_plural "This will remove {n} contacts from your address books."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "New contact or group"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Search contacts (Ctrl+F)"
+msgstr ""
+
+msgid "Place pictures where the cursor is and attach the other files"
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Import All…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "In place of the folder icon."
+msgstr ""
+
+msgid "Emoji…"
+msgstr ""
+
+msgid "Symbol…"
+msgstr ""
+
+msgid "Move down the list without opening"
+msgstr ""
+
+msgid "Move up the list without opening"
+msgstr ""
+
+msgid "Open the message the cursor is on"
+msgstr ""
+
+msgid "Close the conversation, back to the list"
+msgstr ""
+
+msgid "Expand every message of the conversation"
+msgstr ""
+
+msgid "Collapse every message of the conversation"
+msgstr ""
+
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
+msgid "Go forward again"
+msgstr ""
+
+msgid "Switch to the message read before, and back"
+msgstr ""
+
+msgid "Reply in a window"
+msgstr ""
+
+msgid "Reply to all in a window"
+msgstr ""
+
+msgid "Forward in a window"
+msgstr ""
+
+msgid "Archive the conversation"
+msgstr ""
+
+msgid "Archive the conversation and open the older one"
+msgstr ""
+
+msgid "Archive the conversation and open the newer one"
+msgstr ""
+
+msgid "Delete permanently, without going to Trash"
+msgstr ""
+
+msgid "Star or remove star"
+msgstr ""
+
+msgid "Mark the conversation as read"
+msgstr ""
+
+msgid "Mark the conversation as unread and close it"
+msgstr ""
+
+msgid "Mark as unread from this message on and close it"
+msgstr ""
+
+msgid "Mark as unread from this message on"
+msgstr ""
+
+msgid "Select this row without opening it"
+msgstr ""
+
+msgid "Move to a folder"
+msgstr ""
+
+msgid "Undo the last action"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Preview before printing"
+msgstr ""
+
+msgid "Compose in a window"
+msgstr ""
+
+msgid "New message from a template"
+msgstr ""
+
+msgid "Show the keyboard shortcuts"
+msgstr ""
+
+msgid "Command palette: search actions, folders and tags"
+msgstr ""
+
+msgid "Command palette, actions only"
+msgstr ""

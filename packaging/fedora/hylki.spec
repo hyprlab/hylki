@@ -5,7 +5,7 @@
 %global debug_package %{nil}
 
 Name:           hylki
-Version:        2.3.0
+Version:        2.3.1
 Release:        1%{?dist}
 Summary:        A clean, fast GNOME-native email client
 License:        AGPL-3.0-or-later

@@ -646,6 +646,16 @@ mod tests {
             eprintln!("{status} {scope:?} on {nth}: {got}");
             assert_eq!(got, want);
         }
+        // One by one, as on Google: the series itself is not written.
+        let mut l = load(&cal).unwrap();
+        let occ = occurrences(&cal)[3].clone();
+        let f = crate::calendar::answer::following(&occ, &l.book, &me, "DECLINED", 0, &mut l.zones);
+        let a = crate::calendar::answer::each(&f.occs, &l.book.series["rig-answers"], &me, "DECLINED", 0, &mut l.zones);
+        apply(&cal, &a.changes).expect("answers written");
+        assert_eq!(standing().concat(), "TTTDDD");
+        let l = load(&cal).unwrap();
+        let master = l.book.series["rig-answers"].master.clone().expect("the series");
+        assert_eq!(master.my_status(&me), Some("TENTATIVE"));
         apply(&cal, &[Change::Remove { uid: "rig-answers".into() }]).expect("removed");
         if cal.kind == CalKind::Local {
             delete(&cal).expect("calendar removed");

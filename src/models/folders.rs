@@ -38,6 +38,22 @@ impl FolderKind {
             FolderKind::Custom => "folder-symbolic",
         }
     }
+
+    /// Whether the filters can be run by hand over a folder of this kind
+    /// (#198). Not Drafts, Templates, Junk or Trash: filing mail *out* of
+    /// those is never what a rule about incoming mail meant. Nor Snoozed,
+    /// whose mail is on its way back to where it came from.
+    pub(crate) fn takes_filters(self) -> bool {
+        !matches!(
+            self,
+            FolderKind::Drafts
+                | FolderKind::Templates
+                | FolderKind::Snoozed
+                | FolderKind::Junk
+                | FolderKind::Trash
+                | FolderKind::Starred
+        )
+    }
 }
 
 /// A keyword found in use on a mail server: what the tag finder (Settings →

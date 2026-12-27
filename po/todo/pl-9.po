@@ -1,0 +1,330 @@
+# Polish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-26 20:07+0200\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Sort and filter attachments"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
+msgstr ""
+
+msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
+msgstr ""
+
+msgid "Checking the copy"
+msgstr ""
+
+msgid "Encrypting Stored Mail"
+msgstr ""
+
+msgid "Decrypting Stored Mail"
+msgstr ""
+
+msgid "Store Unencrypted…"
+msgstr ""
+
+msgid "Reset Cache…"
+msgstr ""
+
+msgid "Keyring Unavailable"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
+msgstr ""
+
+msgid "Mail Cache Key Missing"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted, and the keyring no longer holds its key. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
+msgstr ""
+
+msgid "Mail Cache Cannot Be Unlocked"
+msgstr ""
+
+msgid "The key in the keyring does not open the mail kept on this computer. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
+msgstr ""
+
+msgid "Mail Cache Not Converted"
+msgstr ""
+
+msgid "The mail kept on this computer could not be converted, and was left as it was. Check that the disk has free space, then try again."
+msgstr ""
+
+msgid "Mail Cache Unreadable"
+msgstr ""
+
+msgid "The mail kept on this computer could not be read. Try again, or reset the cache to download your mail again."
+msgstr ""
+
+msgid "Mail that exists only on this computer is lost: a POP3 account’s mail, and unsent mail in the Outbox."
+msgstr ""
+
+msgid "Mail kept on this computer is deleted and downloaded again from the server."
+msgstr ""
+
+msgid "Reset the Mail Cache?"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Anyone who can read your files, or a backup of them, can then read the mail kept on this computer, including mail that is end-to-end encrypted on the server."
+msgstr ""
+
+msgid "Encryption can be turned back on in Settings → Privacy."
+msgstr ""
+
+msgid "The encrypted cache cannot be opened without the keyring, so it is deleted and your mail is downloaded again."
+msgstr ""
+
+msgid "Store Mail Unencrypted?"
+msgstr ""
+
+msgid "Store Unencrypted"
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Edit Task"
+msgstr ""
+
+msgid "New Task"
+msgstr ""
+
+msgid "Open in Calendar"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Task list"
+msgstr ""
+
+msgid "All day"
+msgstr ""
+
+msgid "Starts"
+msgstr ""
+
+msgid "Ends"
+msgstr ""
+
+msgid "Alarm"
+msgstr ""
+
+msgid "Second alarm"
+msgstr ""
+
+msgid "At the start"
+msgstr ""
+
+msgid "{n} week before"
+msgid_plural "{n} weeks before"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} day before"
+msgid_plural "{n} days before"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} hour before"
+msgid_plural "{n} hours before"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} minute before"
+msgid_plural "{n} minutes before"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Due"
+msgstr ""
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+msgid "Moved to {calendar}"
+msgstr ""
+
+msgid "This calendar is read-only."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Deleted “{title}”"
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Change a Repeating Event?"
+msgstr ""
+
+msgid "Change only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Delete a Repeating Event?"
+msgstr ""
+
+msgid "Delete only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid "Answer for only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Only This Event"
+msgstr ""
+
+msgid "This and Following"
+msgstr ""
+
+msgid "All Events"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Details…"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Email Attendees"
+msgstr ""
+
+msgid "New Event Here"
+msgstr ""
+
+msgid "No Events Found"
+msgstr ""
+
+msgid "Try other words."
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Loading the calendar list"
+msgstr ""
+
+msgid "Could not read the calendars: {e}"
+msgstr ""
+
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Could not save the change to {calendar}: {e}"
+msgstr ""
+
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr ""
+
+msgid "{n} minutes after"
+msgstr ""
+
+msgid "Edit Event"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Time zone"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "End repeat"
+msgstr ""
+
+msgid "On date"
+msgstr ""
+
+msgid "After a number of times"
+msgstr ""
+
+msgid "Last day"
+msgstr ""
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Second alert"
+msgstr ""
+
+msgid "Show as"
+msgstr ""
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""

@@ -1,10 +1,11 @@
-//! CardDAV accounts set up in Hylki (#408), kept by Evolution Data Server.
+//! CardDAV accounts set up in Hylki (#408), kept by Evolution Data Server,
+//! or, where it is not installed, by Hylki itself ([`super::online`], #882).
 //!
-//! An account is an EDS collection source with the `webdav` backend, the
+//! In EDS an account is an EDS collection source with the `webdav` backend, the
 //! kind Evolution's Collection Account makes. EDS asks the server which
 //! address books the account has, adds a book for each and keeps them in
 //! step, so they read like any other EDS book and show in Evolution and
-//! GNOME Contacts too. Hylki carries no CardDAV client of its own.
+//! GNOME Contacts too.
 //!
 //! The password goes in the keyring in the shape EDS keeps its own in, by
 //! the account's UID. EDS then signs in by itself, on any desktop and while
@@ -49,6 +50,8 @@ pub(crate) struct Account {
     /// Whether the account's calendars are kept too (CalDAV, #715). EDS
     /// finds them on the same server, or on the service's calendar server.
     pub(crate) calendars: bool,
+    /// Hylki syncs the account itself; EDS does not know it.
+    pub(crate) own: bool,
     /// The registry's object for the source, for writing and removing it.
     path: String,
     /// The source as EDS keeps it, so saving keeps the keys Hylki does not
@@ -67,6 +70,7 @@ impl Account {
             books: Vec::new(),
             contacts: true,
             calendars: true,
+            own: super::online::in_use(),
             path: String::new(),
             data: String::new(),
         }
@@ -76,6 +80,8 @@ impl Account {
     pub(crate) fn calendars_only() -> Self {
         Account {
             contacts: false,
+            // Only EDS keeps calendars.
+            own: false,
             ..Account::empty()
         }
     }
@@ -124,9 +130,26 @@ impl Account {
             books,
             contacts,
             calendars: kf.boolean("Collection", "CalendarEnabled").unwrap_or(false),
+            own: false,
             path: path.to_string(),
             data: data.to_string(),
         })
+    }
+
+    fn of_own(a: super::online::OwnAccount) -> Self {
+        Account {
+            uid: a.uid,
+            name: a.name,
+            url: a.url,
+            user: a.user,
+            enabled: a.enabled,
+            books: a.books,
+            contacts: true,
+            calendars: false,
+            own: true,
+            path: String::new(),
+            data: String::new(),
+        }
     }
 
     /// The source key file for this account, over what EDS had.
@@ -171,6 +194,11 @@ impl Account {
         kf.set_string("Security", "Method", if url.tls { "tls" } else { "none" });
         kf.to_data().to_string()
     }
+}
+
+/// The account a key file EDS left behind is, when it is one.
+pub(super) fn from_key_file(uid: &str, data: &str) -> Option<Account> {
+    Account::from_source(uid, "", data, Vec::new())
 }
 
 /// Where a service keeps its calendars, from where it keeps its address
@@ -285,10 +313,40 @@ pub(crate) fn list() -> Result<Vec<Account>, String> {
     Ok(out)
 }
 
+/// Every CardDAV account with address books: EDS's, and those Hylki syncs
+/// itself.
+pub(crate) fn with_contacts() -> Vec<Account> {
+    let mut out: Vec<Account> = list()
+        .unwrap_or_default()
+        .into_iter()
+        // Those kept for their calendars alone are Settings → Calendars'.
+        .filter(|a| a.contacts)
+        .collect();
+    for a in super::online::own_accounts() {
+        if !out.iter().any(|o| o.uid == a.uid) {
+            out.push(Account::of_own(a));
+        }
+    }
+    out
+}
+
 /// Make or update an account; a new password replaces the kept one, none
 /// keeps it. Answers the account's UID.
 pub(crate) fn save(account: &Account, password: Option<&str>) -> Result<String, String> {
     let url = parse_url(&account.url)?;
+    if account.own {
+        return super::online::save_account(
+            &super::online::OwnAccount {
+                uid: account.uid.clone(),
+                name: account.title(),
+                url: url.url.clone(),
+                user: account.user.trim().to_string(),
+                enabled: account.enabled,
+                books: Vec::new(),
+            },
+            password.filter(|p| !p.is_empty()),
+        );
+    }
     let conn = bus()?;
     let dest = registry()?;
     let mut account = account.clone();
@@ -322,9 +380,11 @@ pub(crate) fn set_enabled(account: &Account, enabled: bool) -> Result<(), String
     save(&a, None).map(|_| ())
 }
 
-/// Remove an account and its address books from EDS. Nothing on the server
-/// changes.
+/// Remove an account and its address books. Nothing on the server changes.
 pub(crate) fn remove(account: &Account) -> Result<(), String> {
+    if account.own {
+        return super::online::remove_account(&account.uid);
+    }
     let conn = bus()?;
     let dest = registry()?;
     remove_source(&conn, &dest, &account.path)?;
@@ -334,6 +394,9 @@ pub(crate) fn remove(account: &Account) -> Result<(), String> {
 
 /// Whether the keyring holds the account's password.
 pub(crate) fn has_password(account: &Account) -> bool {
+    if account.own {
+        return super::online::has_password(&account.uid);
+    }
     crate::config::has_eds_password(&account.uid)
 }
 
@@ -361,8 +424,11 @@ impl Status {
     }
 }
 
-/// Ask EDS how the account's sign-in went. Blocking: it asks the keyring too.
+/// How the account's sign-in went. Blocking: it asks EDS and the keyring.
 pub(crate) fn status(account: &Account) -> Status {
+    if account.own {
+        return super::online::status(&account.uid);
+    }
     let (Ok(conn), Ok(dest)) = (bus(), registry()) else {
         return Status::Failed(not_available());
     };
@@ -466,6 +532,21 @@ fn server_books() -> Vec<String> {
 /// changed. Blocking: run it off the main thread. Answers whether any book
 /// was synced, so the caller can read the contacts again.
 pub(crate) fn sync_books(force: bool) -> bool {
+    std::thread::scope(|s| {
+        let own = s.spawn(|| super::online::sync(force));
+        let eds = sync_eds_books(force);
+        own.join().unwrap_or(false) | eds
+    })
+}
+
+/// [`sync_books`] for those Hylki syncs itself: nothing else does it while
+/// Hylki runs. A change waiting for a server goes too.
+pub(crate) fn sync_own_books() -> bool {
+    super::online::sync(false)
+}
+
+/// [`sync_books`] for the books EDS keeps.
+fn sync_eds_books(force: bool) -> bool {
     let (Ok(conn), Some(factory)) = (bus(), crate::contacts::factory_dest()) else {
         return false;
     };
@@ -504,6 +585,13 @@ pub(crate) fn sync_books(force: bool) -> bool {
     synced
 }
 
+fn own_account(uid: &str) -> Option<Account> {
+    super::online::own_accounts()
+        .into_iter()
+        .find(|a| a.uid == uid)
+        .map(Account::of_own)
+}
+
 /// How long EDS gets to find the password in the keyring and sign in.
 const SIGN_IN_GRACE: Duration = Duration::from_secs(6);
 
@@ -513,6 +601,10 @@ const SIGN_IN_GRACE: Duration = Duration::from_secs(6);
 /// old one prove nothing until EDS has had its time to sign in.
 pub(crate) fn await_books(uid: &str, limit: Duration, signing_in: bool) -> Option<Account> {
     let started = Instant::now();
+    if let Some(a) = own_account(uid) {
+        super::online::sync_now(&a.uid);
+        return own_account(uid);
+    }
     loop {
         let account = list()
             .ok()

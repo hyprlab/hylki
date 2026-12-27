@@ -1,0 +1,329 @@
+# Danish translation for Hylki.
+# Distributed under the same license as Hylki (AGPL-3.0-or-later).
+# AI-assisted translation, reviewed by Anders (aoedk).
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki \n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"POT-Creation-Date: 2026-12-03 21:39+0000\n"
+"PO-Revision-Date: 2026-12-04 11:10+0000\n"
+"Last-Translator: Anders (aoedk)\n"
+"Language-Team: Danish\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
+msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
+msgstr ""
+
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Edit Task"
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid "Answer for only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr ""
+
+msgid "Calendar color"
+msgstr ""
+
+msgid "Not supported by {provider}"
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
+msgstr ""
+
+msgid "Open Settings"
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "Overdue since {date}"
+msgstr ""
+
+msgid "Due {date}"
+msgstr ""
+
+msgid "Due Today"
+msgstr ""
+
+msgid "Due Tomorrow"
+msgstr ""
+
+msgid "Due in a Week"
+msgstr ""
+
+msgid "No Due Date"
+msgstr ""
+
+msgid "New Task Here"
+msgstr ""
+
+msgid "Tasks"
+msgstr ""
+
+msgid "Show tasks in the calendar"
+msgstr ""
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+msgid "Show completed tasks"
+msgstr ""
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
+
+msgid "Dim past events"
+msgstr ""
+
+msgid "Show the day's hours"
+msgstr ""
+
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Coming Up shows"
+msgstr ""
+
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
+msgstr ""
+
+msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
+msgstr ""
+
+msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
+msgstr ""
+
+msgid "OpenPGP Key"
+msgstr ""
+
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "Import All…"
+msgstr ""

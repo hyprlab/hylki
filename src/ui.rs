@@ -53,6 +53,7 @@ pub(crate) mod message_view;
 pub(crate) mod message_window;
 pub(crate) mod notifications;
 pub(crate) mod passphrase;
+mod pdf_pages;
 pub(crate) mod pgp_fingerprint;
 pub(crate) mod plain_emoji;
 mod pgp_keys;

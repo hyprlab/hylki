@@ -1,0 +1,327 @@
+# Catalan translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# jolupa <jolupa@canpavon.cat>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-10-22 12:00+0200\n"
+"Last-Translator: jolupa <jolupa@canpavon.cat>\n"
+"Language-Team: Catalan\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. A merge's message the server would not take: retrying will
+#. not help unless it is edited, or the server's limit resets.
+msgid "Send failed: {e}. The message is in the Outbox."
+msgstr ""
+
+msgid "The connection stopped after an internal error."
+msgstr ""
+
+msgid "POP3 accounts do not keep drafts"
+msgstr ""
+
+#. What a crash leaves in the Outbox says why it is there; a failure
+#. that is reported replaces it.
+msgid "The app closed before the message was sent."
+msgstr ""
+
+msgid "Cancelled: {subject}"
+msgstr ""
+
+msgid "Invitation: {subject}"
+msgstr ""
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Added to {calendar}"
+msgstr ""
+
+msgid "Could not add it to the calendar: {e}"
+msgstr ""
+
+msgid "Choose Thunderbird’s Profile Folder"
+msgstr ""
+
+msgid "{folder} in {account}"
+msgstr ""
+
+msgid "Run every filter over the mail already in your inboxes"
+msgstr ""
+
+msgid "Keys are managed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
+msgid "Only the recipients see the subject. Others see “…”."
+msgstr ""
+
+msgid "Send your key with your mail"
+msgstr ""
+
+msgid "Autocrypt. Keys others send this way are kept too."
+msgstr ""
+
+msgid "Encrypt by default"
+msgstr ""
+
+msgid "Mail to people who ask for the same is encrypted."
+msgstr ""
+
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "The Send menu turns it off for one message."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+msgid "Certificate directory"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Incoming protocol"
+msgstr ""
+
+msgid "SMTP server (optional)"
+msgstr ""
+
+msgid "SMTP port (default 587)"
+msgstr ""
+
+msgid "Delete signature"
+msgstr ""
+
+msgid "Sender name"
+msgstr ""
+
+msgid "Replaces the account’s name in From. Aliases keep their own."
+msgstr ""
+
+msgid "Keep mail cached"
+msgstr ""
+
+msgid "Leaves out Trash, Junk and Drafts."
+msgstr ""
+
+msgid "Include attachments"
+msgstr ""
+
+msgid "Can consume a lot of hard drive space."
+msgstr ""
+
+msgid "Copy mail to On This Computer"
+msgstr ""
+
+msgid "Mail already here is not imported again."
+msgstr ""
+
+msgid "Maildir folders"
+msgstr ""
+
+msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
+msgstr ""
+
+msgid "Mbox files"
+msgstr ""
+
+msgid "Thunderbird’s folders and other mbox files."
+msgstr ""
+
+msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
+msgstr ""
+
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
+msgid "Version {n} of {total}"
+msgstr ""
+
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+msgid "Set up under Contacts"
+msgstr ""
+
+msgid "Its sign-in and its Calendars switch are on its page there."
+msgstr ""
+
+msgid "Back to Accounts"
+msgstr ""
+
+msgid "Set up in Evolution"
+msgstr ""
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Drag buttons between the groups."
+msgstr ""
+
+msgid "Always fold the right group into ⋯"
+msgstr ""
+
+msgid "Composer"
+msgstr ""
+
+msgid "Keep compose windows above the main window"
+msgstr ""
+
+msgid "Composer appearance"
+msgstr ""
+
+msgid "Formatting"
+msgstr ""
+
+msgid "Ask before switching to plain text"
+msgstr ""
+
+msgid "Only when formatting, images or links would be removed."
+msgstr ""
+
+msgid "Replies and Signatures"
+msgstr ""
+
+msgid "Fold quoted text"
+msgstr ""
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+
+msgid "Reply Header"
+msgstr ""
+
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr ""
+
+msgid "Line above the quoted message"
+msgstr ""
+
+msgid "Undo after Discard"
+msgstr ""
+
+msgid "A notice offers the message back. Ctrl+Z works either way."
+msgstr ""
+
+msgid "Ask before sending without a subject"
+msgstr ""
+
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid "Send asks first when the message mentions one of these words and nothing is attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+msgid "Read Receipts"
+msgstr ""
+
+msgid "Request read receipts"
+msgstr ""
+
+msgid "Returned receipts"
+msgstr ""
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+
+msgid "Keep in Inbox"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""

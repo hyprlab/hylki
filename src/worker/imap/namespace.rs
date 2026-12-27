@@ -223,7 +223,7 @@ impl Reader<'_> {
 async fn ask_namespace<T: Wire>(session: &mut Over<T>) -> Option<Option<(String, Option<char>)>> {
     use async_imap::imap_proto::{Response, Status};
     let cmd = "NAMESPACE";
-    wire(cmd);
+    wire(cmd).ok()?;
     session.as_mut().hold_namespace();
     let answered = match session.run_command(cmd).await {
         Ok(id) => loop {

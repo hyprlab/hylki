@@ -1,11 +1,9 @@
 //! Editing contacts and groups: patching the stored vCard so everything
 //! the editor does not know survives, and the EDS calls that write it.
 
+use super::book::OpenBook;
 use super::categories::{category_of, delete_category_group, save_category_group};
 use super::details::{parse_vcard_fields, ContactDetails, GroupFormat, Labeled, Member, Postal};
-use super::eds_write::{
-    book_call, book_get_contact, book_get_uids, factory_dest, open_book, sexpr_escape,
-};
 use super::photos::local_changed;
 use super::read::is_local_book;
 use super::vcard::{escape_vcard_value, insert_after_version, property_name};
@@ -352,11 +350,8 @@ pub(crate) fn move_group(
 /// The people's cards of one book, for giving each group member one.
 pub(super) enum BookCards {
     Local,
-    Eds {
-        conn: zbus::blocking::Connection,
-        bus: String,
-        path: String,
-    },
+    /// Any other book.
+    Kept(OpenBook),
 }
 
 impl BookCards {
@@ -364,10 +359,7 @@ impl BookCards {
         if is_local_book(book_uid) {
             return Ok(Self::Local);
         }
-        let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
-        let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
-        let (bus, path) = open_book(&conn, &dest, book_uid)?;
-        Ok(Self::Eds { conn, bus, path })
+        OpenBook::open(book_uid).map(Self::Kept)
     }
 
     /// The UID of the person in the book with `email` (or, with none, of
@@ -425,22 +417,12 @@ impl BookCards {
                 write_local(crate::contacts::local::create(&card))?;
                 Ok(uid)
             }
-            Self::Eds { conn, bus, path } => {
-                let query = format!("(is \"{field}\" \"{}\")", sexpr_escape(value));
-                for uid in book_get_uids(conn, bus, path, &query)? {
-                    let found = book_get_contact(conn, bus, path, &uid)?;
-                    // By name, only someone else with no address either.
-                    let fits = parse_vcard_fields(&found).is_some_and(|c| {
-                        !c.is_group() && (field == "email" || c.emails.is_empty())
-                    });
-                    if fits {
-                        return Ok(uid);
-                    }
+            Self::Kept(book) => {
+                if let Some(uid) = book.person(name, email)? {
+                    return Ok(uid);
                 }
-                let reply = book_call(conn, bus, path, "CreateContacts", &(vec![card], 0u32))?;
-                let (uids,): (Vec<String>,) =
-                    reply.body().deserialize().map_err(|e| e.to_string())?;
-                uids.into_iter()
+                book.create(vec![card])?
+                    .into_iter()
                     .next()
                     .ok_or_else(|| "The address book made no contact".to_string())
             }
@@ -456,40 +438,32 @@ fn write_local(result: Result<(), String>) -> Result<(), String> {
     result
 }
 
-/// Write a modified vCard back to its book through EDS.
+/// Write a modified vCard back to its book.
 pub(crate) fn modify_contact(book_uid: &str, vcard: &str) -> Result<(), String> {
     if is_local_book(book_uid) {
         return write_local(crate::contacts::local::modify(vcard));
     }
-    let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
-    let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
-    let (bus, path) = open_book(&conn, &dest, book_uid)?;
-    book_call(
-        &conn,
-        &bus,
-        &path,
-        "ModifyContacts",
-        &(vec![vcard.to_string()], 0u32),
-    )?;
-    Ok(())
+    OpenBook::open(book_uid)?.modify(vec![vcard.to_string()])
 }
 
-/// Create a contact from a full vCard through EDS.
+/// [`modify_contact`] with the editor's result, and the card the editor
+/// opened with: a book Hylki syncs itself may have fetched a newer one
+/// while it was open, whose changes are kept.
+pub(crate) fn save_contact(book_uid: &str, from: &str, vcard: &str) -> Result<(), String> {
+    if super::online::is_own(book_uid) {
+        return super::online::modify(book_uid, vec![(vcard.to_string(), Some(from.to_string()))]);
+    }
+    modify_contact(book_uid, vcard)
+}
+
+/// Create a contact from a full vCard.
 pub(crate) fn create_contact(book_uid: &str, vcard: &str) -> Result<(), String> {
     if is_local_book(book_uid) {
         return write_local(crate::contacts::local::create(vcard));
     }
-    let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
-    let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
-    let (bus, path) = open_book(&conn, &dest, book_uid)?;
-    book_call(
-        &conn,
-        &bus,
-        &path,
-        "CreateContacts",
-        &(vec![vcard.to_string()], 0u32),
-    )?;
-    Ok(())
+    OpenBook::open(book_uid)?
+        .create(vec![vcard.to_string()])
+        .map(|_| ())
 }
 
 /// Delete contacts (by their EDS UIDs) from one book, in one call.
@@ -510,11 +484,7 @@ pub(crate) fn delete_contacts(book_uid: &str, uids: &[String]) -> Result<(), Str
         }
         return write_local(Ok(()));
     }
-    let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
-    let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
-    let (bus, path) = open_book(&conn, &dest, book_uid)?;
-    book_call(&conn, &bus, &path, "RemoveContacts", &(uids.to_vec(), 0u32))?;
-    Ok(())
+    OpenBook::open(book_uid)?.remove(uids)
 }
 
 /// A contact's card as a new one for another book: without the UID, the
@@ -567,15 +537,5 @@ pub(super) fn delete_contact(book_uid: &str, uid: &str) -> Result<(), String> {
     if is_local_book(book_uid) {
         return write_local(crate::contacts::local::delete(uid));
     }
-    let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
-    let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
-    let (bus, path) = open_book(&conn, &dest, book_uid)?;
-    book_call(
-        &conn,
-        &bus,
-        &path,
-        "RemoveContacts",
-        &(vec![uid.to_string()], 0u32),
-    )?;
-    Ok(())
+    OpenBook::open(book_uid)?.remove(vec![uid.to_string()])
 }

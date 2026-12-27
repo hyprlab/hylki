@@ -1,0 +1,337 @@
+# Polish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-26 20:07+0200\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Open a message or mbox file"
+msgstr ""
+
+msgid "Turn conversation grouping on or off"
+msgstr ""
+
+msgid "Collapse or expand the sidebar"
+msgstr ""
+
+msgid "Show or hide the New Message button"
+msgstr ""
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr ""
+
+msgid "Turn the classic layout on or off"
+msgstr ""
+
+msgid "Turn Focus Mode on or off"
+msgstr ""
+
+msgid "Turn fullscreen on or off"
+msgstr ""
+
+msgid "Show or hide the day panel"
+msgstr ""
+
+msgid "Show or hide the task panel"
+msgstr ""
+
+msgid "Zoom the message in"
+msgstr ""
+
+msgid "Zoom the message out"
+msgstr ""
+
+msgid "Reset the message zoom"
+msgstr ""
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr ""
+
+msgid "The number keys add and remove tags."
+msgstr ""
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+msgid "This key is not editable."
+msgstr ""
+
+msgid "Text fields and the composer need this key."
+msgstr ""
+
+msgid "Later today ({time})"
+msgstr ""
+
+msgid "Saturday morning ({time})"
+msgstr ""
+
+msgid "Unsnooze"
+msgstr ""
+
+msgid "Keep Folders"
+msgstr ""
+
+msgid "Folders the account does not have are created."
+msgstr ""
+
+msgid "it could not be read"
+msgstr ""
+
+msgid "Add Mail Files"
+msgstr ""
+
+msgid "Add Mail Folders"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Import Mail"
+msgstr ""
+
+msgid "Add Files…"
+msgstr ""
+
+msgid ".eml, .msg and mbox files"
+msgstr ""
+
+msgid "Add Folders…"
+msgstr ""
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
+msgid "To needs the field that holds the address, such as {{Email}}."
+msgstr ""
+
+msgid "No row has an address to send to."
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "In {places}"
+msgstr ""
+
+msgid "Takes under a minute"
+msgstr ""
+
+msgid "Takes about a minute"
+msgstr ""
+
+msgid "Takes about {n} minute"
+msgid_plural "Takes about {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Takes about {n} hour"
+msgid_plural "Takes about {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Mail Merge"
+msgstr ""
+
+msgid "Send to"
+msgstr ""
+
+msgid "A CSV file"
+msgstr ""
+
+msgid "CSV file"
+msgstr ""
+
+msgid "Its first row names the fields."
+msgstr ""
+
+msgid "Fields"
+msgstr ""
+
+msgid "Leave these fields empty"
+msgstr ""
+
+msgid "Limit sending rate"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "per minute"
+msgstr ""
+
+msgid "per hour"
+msgstr ""
+
+msgid "{n} of {total}"
+msgstr ""
+
+msgid "Not in {source}"
+msgstr ""
+
+msgid "{n} row has no address and is left out."
+msgid_plural "{n} rows have no address and are left out."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Send {n} Message"
+msgid_plural "Send {n} Messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Choose a CSV File"
+msgstr ""
+
+msgid "CSV files"
+msgstr ""
+
+msgid "The file could not be read: {error}"
+msgstr ""
+
+msgid "No Matching Messages"
+msgstr ""
+
+msgid "No message here passes the filters."
+msgstr ""
+
+#. The scope button beside it says where it looks.
+msgid "Search…"
+msgstr ""
+
+msgid "Searching the server…"
+msgstr ""
+
+msgid "Has Attachments"
+msgstr ""
+
+msgid "Addressed to Me"
+msgstr ""
+
+msgid "From Contacts"
+msgstr ""
+
+msgid "High Importance"
+msgstr ""
+
+msgid "Untagged"
+msgstr ""
+
+msgid "Customize Columns…"
+msgstr ""
+
+msgid "This account (except Trash and Junk)"
+msgstr ""
+
+msgid "All folders (except Trash and Junk)"
+msgstr ""
+
+msgid "Everywhere"
+msgstr ""
+
+msgid "This account"
+msgstr ""
+
+msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, Trash and Junk included."
+msgstr ""
+
+msgid "Only the folder or view the list is showing."
+msgstr ""
+
+msgid "Every folder of this account, Trash and Junk included."
+msgstr ""
+
+msgid "me"
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
+msgid "Drag to resize, double-click for the usual width"
+msgstr ""
+
+msgid "High importance"
+msgstr ""
+
+msgid "Low importance"
+msgstr ""
+
+msgid "Forwarded"
+msgstr ""
+
+msgid "Snoozed until {when}"
+msgstr ""
+
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
+msgid "In {folder}"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 14 days"
+msgstr ""
+
+msgid "Older"
+msgstr ""
+
+msgid "{n} conversation selected"
+msgid_plural "{n} conversations selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} message selected"
+msgid_plural "{n} messages selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Verification code:"
+msgstr ""
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
+msgid "Not sent:"
+msgstr ""
+
+msgid "The actions above the list apply to all of them."
+msgstr ""
+
+msgid "Show Message"
+msgstr ""

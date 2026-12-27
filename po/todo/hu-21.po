@@ -1,0 +1,324 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
+msgstr ""
+
+msgid "Run every filter over the mail already in your inboxes"
+msgstr ""
+
+msgid "Keys are managed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
+msgid "Hide the subject of encrypted mail"
+msgstr ""
+
+msgid "Only the recipients see the subject. Others see “…”."
+msgstr ""
+
+msgid "Send your key with your mail"
+msgstr ""
+
+msgid "Autocrypt. Keys others send this way are kept too."
+msgstr ""
+
+msgid "Encrypt by default"
+msgstr ""
+
+msgid "Mail to people who ask for the same is encrypted."
+msgstr ""
+
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "The Send menu turns it off for one message."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+msgid "Certificate directory"
+msgstr ""
+
+msgid "Managed by GNOME Online Accounts. Its address, servers and password are changed in Settings → Online Accounts."
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Incoming protocol"
+msgstr ""
+
+msgid "SMTP server (optional)"
+msgstr ""
+
+msgid "SMTP port (default 587)"
+msgstr ""
+
+msgid "Sign in with an API token"
+msgstr ""
+
+msgid "For servers, like Fastmail, that take a token instead of a password."
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Sign in with another app registration"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Tenant (common, organizations, consumers or an ID)"
+msgstr ""
+
+msgid "Redirect URI"
+msgstr ""
+
+msgid "Google and Microsoft sign in through GNOME Online Accounts. Sign in there, then reopen this window and switch the account on under GNOME Online Accounts."
+msgstr ""
+
+msgid "Off uses the credentials above."
+msgstr ""
+
+msgid "For shared hosting. Turn on only when the connection test says the names differ."
+msgstr ""
+
+msgid "Also in the unified Starred, Sent, Drafts, Archive, Filters and Tags."
+msgstr ""
+
+msgid "Sends gravatar.com a hash of the address."
+msgstr ""
+
+msgid "Instead of initials."
+msgstr ""
+
+msgid "Signatures"
+msgstr ""
+
+msgid "Add Signature"
+msgstr ""
+
+msgid "Delete signature"
+msgstr ""
+
+msgid "Sender name"
+msgstr ""
+
+msgid "Replaces the account’s name in From. Aliases keep their own."
+msgstr ""
+
+msgid "Start messages with this signature"
+msgstr ""
+
+msgid "Move list mail to Trash"
+msgstr ""
+
+msgid "Inbox mail with an unsubscribe link older than this gets trashed unless it is starred."
+msgstr ""
+
+msgid "Keep mail cached"
+msgstr ""
+
+msgid "Leaves out Trash, Junk and Drafts."
+msgstr ""
+
+msgid "Include attachments"
+msgstr ""
+
+msgid "Can consume a lot of hard drive space."
+msgstr ""
+
+msgid "Copy mail to On This Computer"
+msgstr ""
+
+msgid "Mail already here is not imported again."
+msgstr ""
+
+msgid "Maildir folders"
+msgstr ""
+
+msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
+msgstr ""
+
+msgid "Mbox files"
+msgstr ""
+
+msgid "Thunderbird’s folders and other mbox files."
+msgstr ""
+
+msgid "Microsoft 365"
+msgstr ""
+
+msgid "Search the organization directory"
+msgstr ""
+
+msgid "Suggests people from your organization as you type."
+msgstr ""
+
+msgid "Suggest only from this account"
+msgstr ""
+
+msgid "Suggestions come from the directory and this account’s mail only."
+msgstr ""
+
+msgid "Show sensitivity label names"
+msgstr ""
+
+msgid "Shows a label’s name when a message gives only its ID."
+msgstr ""
+
+msgid "Also in the right-click menu of its Folders heading."
+msgstr ""
+
+msgid "Follows the server’s own markings unless you pick a folder. Nothing already on the server moves."
+msgstr ""
+
+msgid "Save a copy of replies in"
+msgstr ""
+
+msgid "For Gmail and others that file sent mail themselves."
+msgstr ""
+
+msgid "Hidden folders are not synced. Hide one from its right-click menu in the sidebar."
+msgstr ""
+
+msgid "Your password is kept in the system keyring, never in plain text."
+msgstr ""
+
+msgid "Blocked Senders"
+msgstr ""
+
+msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
+msgstr ""
+
+msgid ""
+"Tags are stored on the server as IMAP keywords, so Thunderbird and other clients show them too.\n"
+"\n"
+"Drag to reorder. The first nine are mapped to the 1–9 keys."
+msgstr ""
+
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
+msgid "Version {n} of {total}"
+msgstr ""
+
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+msgid "Set up under Contacts"
+msgstr ""
+
+msgid "Its sign-in and its Calendars switch are on its page there."
+msgstr ""
+
+msgid "Back to Accounts"
+msgstr ""
+
+msgid "Set up in Evolution"
+msgstr ""
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Messages have their own setting under Reading."
+msgstr ""
+
+msgid "Adjusts the interface and message text size."
+msgstr ""

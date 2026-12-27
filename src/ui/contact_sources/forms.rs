@@ -61,9 +61,15 @@ pub(super) fn name_group(
 ) -> adw::PreferencesGroup {
     let group = adw::PreferencesGroup::new();
     let own = [("own", source.own_title.as_str())];
-    group.set_description(Some(&match source.kind {
-        Kind::Hylki => i18n_f("The name used here and in Contacts. Left blank, it is {own}.", &own),
-        _ => i18n_f(
+    // No other app shows an account Hylki syncs itself.
+    let hylki_alone = match &source.kind {
+        Kind::Hylki => true,
+        Kind::CardDav(a) => a.own,
+        _ => source.synced_here(),
+    };
+    group.set_description(Some(&match hylki_alone {
+        true => i18n_f("The name used here and in Contacts. Left blank, it is {own}.", &own),
+        false => i18n_f(
             "The name used here and in Contacts; GNOME Contacts keeps its own. Left blank, it is {own}.",
             &own,
         ),
@@ -182,8 +188,13 @@ pub(super) fn carddav_form(
     // The same account's calendars (#715), which EDS finds on the server.
     let calendars = adw::SwitchRow::new();
     calendars.set_title(&i18n("Calendars"));
-    calendars.set_subtitle(&i18n("Its calendars show in Calendar."));
-    calendars.set_active(account.calendars);
+    if account.own {
+        calendars.set_subtitle(&i18n("Online calendars need Evolution Data Server."));
+        calendars.set_sensitive(false);
+    } else {
+        calendars.set_subtitle(&i18n("Its calendars show in Calendar."));
+        calendars.set_active(account.calendars);
+    }
     server.add(&calendars);
 
     let signin = adw::PreferencesGroup::new();

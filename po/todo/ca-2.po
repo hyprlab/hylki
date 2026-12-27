@@ -1,0 +1,352 @@
+# Catalan translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# jolupa <jolupa@canpavon.cat>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-10-22 12:00+0200\n"
+"Last-Translator: jolupa <jolupa@canpavon.cat>\n"
+"Language-Team: Catalan\n"
+"Language: ca\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "{name} could not be saved on the server and is now in the Hylki Address Book. {reason}"
+msgstr ""
+
+msgid "{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid "Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
+msgid "The address must start with https:// or http://."
+msgstr ""
+
+msgid "The directory needs a sign-in. Add one in Settings → Contacts."
+msgstr ""
+
+msgid "No Thunderbird address books were found in this folder"
+msgstr ""
+
+msgid "Personal Address Book"
+msgstr ""
+
+msgid "Collected Addresses"
+msgstr ""
+
+msgid "This is not a Thunderbird address book"
+msgstr ""
+
+msgid "Turn on Console mode in Settings → System."
+msgstr ""
+
+msgid "Insert Template"
+msgstr ""
+
+msgid "The template goes in where the cursor is."
+msgstr ""
+
+msgid "Template saved to {folder} in {account}"
+msgstr ""
+
+msgid "Could not load the template."
+msgstr ""
+
+msgid "Message discarded"
+msgstr ""
+
+msgid "This account has no Drafts folder."
+msgstr ""
+
+msgid "This account has no Templates folder."
+msgstr ""
+
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
+msgid_plural ""
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The forward of filter {rule} was refused. The message stays where it is and will be tried again."
+msgstr ""
+
+msgid "The forward of filter {rule} is waiting in the Outbox"
+msgstr ""
+
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
+msgid "started {n} forward"
+msgid_plural "started {n} forwards"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "marked {n} message as read"
+msgid_plural "marked {n} messages as read"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "deleted {n} message"
+msgid_plural "deleted {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Matches that needed nothing: the rules had already done their
+#. work on an earlier sync (#201). Saying "none matched" here
+#. made working rules look broken.
+msgid "Filters looked at {n} message"
+msgid_plural "Filters looked at {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Disable"
+msgstr ""
+
+msgid "Create a folder inside {name}."
+msgstr ""
+
+msgid "This account cannot have folders at the top level."
+msgstr ""
+
+msgid "Folders on this account cannot hold other folders."
+msgstr ""
+
+msgid "{name} cannot hold other folders."
+msgstr ""
+
+msgid "A folder cannot be moved into itself."
+msgstr ""
+
+msgid "Could not read {names}, so it was not attached."
+msgid_plural "Could not read {n} files, so they were not attached: {names}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{names} ({size}). Attach to a new message, a reply or a draft?"
+msgstr ""
+
+msgid "The account has to connect before its folders can change."
+msgstr ""
+
+msgid "This invitation names no organizer to answer."
+msgstr ""
+
+msgid "Recently Read (Ctrl+H)"
+msgstr ""
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr ""
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Waiting for the Keyring"
+msgstr ""
+
+msgid "Could Not Read the Password"
+msgstr ""
+
+msgid "The keyring gave an error for {accounts}: {error}"
+msgstr ""
+
+msgid "The keyring has not answered for {accounts}. Mail connects once it does."
+msgstr ""
+
+msgid "Unlock the keyring, for example the Login keyring in Passwords and Keys."
+msgstr ""
+
+msgid "Unlock the keyring, for example the Login keyring in Passwords and Keys, then choose Retry."
+msgstr ""
+
+msgid "Date (Newest First)"
+msgstr ""
+
+msgid "Date (Oldest First)"
+msgstr ""
+
+msgid "Unread First"
+msgstr ""
+
+msgid "Starred First"
+msgstr ""
+
+msgid "Clear Dates"
+msgstr ""
+
+msgid "Any Date"
+msgstr ""
+
+msgid "{from} to {to}"
+msgstr ""
+
+msgid "Since {date}"
+msgstr ""
+
+msgid "Until {date}"
+msgstr ""
+
+msgid "Use for All Folders"
+msgstr ""
+
+msgid "Dates"
+msgstr ""
+
+msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Mail Is Being Imported"
+msgstr ""
+
+msgid "{done} of {total} messages are done. What is imported already stays if you stop."
+msgstr ""
+
+msgid "Keep Importing"
+msgstr ""
+
+msgid "Stop Import"
+msgstr ""
+
+msgid "Importing {n} messages to {account}…"
+msgstr ""
+
+msgid "Importing {done} of {total} messages…"
+msgstr ""
+
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "the connection to the server was restarted"
+msgstr ""
+
+msgid "Sending {n} message…"
+msgid_plural "Sending {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Each one that failed has said why already, and waits in the
+#. Outbox, a refused one included.
+msgid "Sent {n} of {total} message"
+msgid_plural "Sent {n} of {total} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Sent {n} message"
+msgid_plural "Sent {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Show Outbox"
+msgstr ""
+
+msgid "it holds no messages"
+msgstr ""
+
+msgid "Opening {file}…"
+msgstr ""
+
+msgid "Refresh, or long-press for the status bar"
+msgstr ""
+
+msgid "Copying one message to On This Computer…"
+msgid_plural "Copying {n} messages to On This Computer…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+msgid "Years"
+msgstr ""

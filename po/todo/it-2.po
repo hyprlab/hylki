@@ -1,0 +1,326 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Jimmy Scionti <jimmy.scionti@gmail.com>, 2026.
+# Gabriele Monaco <32201227+glemco@users.noreply.github.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-12-19 17:24+0100\n"
+"Last-Translator: Gabriele Monaco <32201227+glemco@users.noreply.github.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 50.0\n"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgid_plural "{n} mail accounts, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message was not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "{foreign} messages were not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "View All {n} Unread in Inboxes"
+msgid_plural "View All {n} Unread in Inboxes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The dock and the app’s own windows keep the old icon until it restarts."
+msgstr ""
+
+msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to the list. A list can take a few days to update."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to {addr} from {from}. A list can take a few days to update."
+msgstr ""
+
+msgid "This message has no unsubscribe header, so the link in it is used instead."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+msgid "The connection to {account} stopped after an internal error and was restarted. Mail that was being sent is in the Outbox."
+msgstr ""
+
+msgid "The connection to {account} stopped after an internal error and was restarted."
+msgstr ""
+
+msgid "The connection to {account} keeps stopping after an internal error. Mail that was being sent is in the Outbox. Restart Hylki to connect again."
+msgstr ""
+
+msgid "The connection to {account} keeps stopping after an internal error. Restart Hylki to connect again."
+msgstr ""
+
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr ""
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
+msgid "Issued by {name}."
+msgstr ""
+
+msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
+msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has expired."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "These checks are not known to come from your mail provider"
+msgstr ""
+
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, but the signature does not match: the message may have been altered"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
+msgstr ""
+
+msgid "Microsoft 365 could not be reached. Try again later."
+msgstr ""
+
+msgid "Kept on the server; change it in your provider’s webmail."
+msgstr ""
+
+msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
+msgstr ""
+
+msgid "Names that share an address send through this account’s server."
+msgstr ""
+
+msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Searched on the server; nothing is downloaded."
+msgstr ""
+
+msgid "Looks in the system address books and the Hylki Address Book."
+msgstr ""

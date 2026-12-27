@@ -14,6 +14,7 @@ keyboard.
 - [Cloud attachments (Nextcloud, OneDrive, Dropbox, Seafile)](#cloud-attachments-nextcloud-onedrive-dropbox-seafile)
 - [Address books](#address-books)
 - [CardDAV accounts](#carddav-accounts)
+- [Address books without Evolution](#address-books-without-evolution)
 - [LDAP directories](#ldap-directories)
 - [Translating messages](#translating-messages)
 - [Grammar checking](#grammar-checking)
@@ -628,10 +629,18 @@ instead, and pictures under 48 pixels, such as icons, are left alone.
 those to Sushi too, in the drawer and in the reader. Off, as it starts,
 **Space** shows them in Hylki's own preview.
 
+A PDF is shown with all its pages, one under another, and the number of the
+page in view is below them. Scroll, drag the page, or press **↑**, **↓**,
+**Page Up**, **Page Down**, **Home** or **End** to move through it; **←** and
+**→** go to the message's other files. An upright page fills the width up to a
+comfortable size for reading, and a page on its side, such as a slide, is
+shown whole. A PDF locked with a password has no preview.
+
 Hylki's preview prints the file it shows from its printer button or
 **Ctrl+P**: a PDF as it is, a picture centred on one page. A click on the
 picture or page zooms it, and a click on the dimmed area beside it closes the
-preview.
+preview. In the attachments gallery's preview, a double click opens the file
+instead.
 
 Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as
@@ -858,8 +867,9 @@ with **Remove**.
 **Add Address Book…** offers a CardDAV server, iCloud, Nextcloud, Fastmail,
 Yahoo and an LDAP directory, set up in Hylki, and Google and Microsoft 365,
 which are added in GNOME Online Accounts and then listed here; the refresh
-button beside it looks again for one just added there. Every kind but the
-Hylki book is kept by Evolution Data Server; without it, the page says so.
+button beside it looks again for one just added there. LDAP directories need
+Evolution Data Server; the rest work without it (see
+[Address books without Evolution](#address-books-without-evolution)).
 **Save new contacts in**, at the foot of the page, sets the book a contact
 made in Hylki goes to.
 
@@ -1151,12 +1161,33 @@ group with nobody in it has nothing to keep it, so a new one needs at least
 one person. Send as Bcc is kept in Hylki, since a category cannot say it.
 Hylki knows a Nextcloud book by its address, which has `/remote.php/` in it.
 
+### Running filters by hand
+
+Filters run on each Inbox as it syncs. To run them over mail that is already
+there:
+
+- **Settings → Filters → Apply Now** covers every account's Inbox.
+- **Apply Filters** in a folder's right-click menu covers that folder.
+- <kbd>Ctrl+Y</kbd>, or **Apply Filters** in the command palette, covers
+  the selected messages when several are selected, a conversation's row
+  bringing the whole conversation. Otherwise it covers the open folder, or
+  every folder a unified view shows, also while a search is narrowing the
+  list. What it did shows in the status bar.
+
+They do not run in Drafts, Templates, Snoozed, Junk or Trash. In Tags and in a
+smart folder, which hold mail from many folders, select the messages first.
+
+**Run only when you apply filters**, at the end of a filter's editor, keeps
+the filter away from arriving mail: only the three ways above use it. It is
+`manual_only = true` in `filters.toml`. A version of Hylki from before this
+option ignores it and runs the filter on arriving mail as well.
+
 ### Filtering on Contacts
 
 A filter condition can be **Sender is in Contacts** or **Sender is not in
 Contacts**, under **Settings → Filters**. They take no text. The sender's
-address is looked up in the address books Evolution Data Server keeps and
-in the Hylki book. Books that fill themselves from mail you exchange are
+address is looked up in the address books of your accounts and in the
+Hylki book. Books that fill themselves from mail you exchange are
 left out, so writing to someone once does not make them a contact: they are
 recognised by an English name such as "Collected Addresses", "Recently
 contacted" or "Other contacts", and a book named in another language may
@@ -1191,7 +1222,8 @@ form asks for:
 - **Calendars**, on by default: the account's calendars are kept too, over
   CalDAV, and show in [Calendar](#calendar). iCloud, Fastmail and Yahoo keep
   calendars on a server of their own, which Hylki fills in; on other servers
-  Evolution Data Server finds them on the same one.
+  Evolution Data Server finds them on the same one. Without Evolution Data
+  Server the switch is greyed out: online calendars need it.
 
 Saving looks for the address books and says how many it found, or why it
 found none (a password the server refused, a server it could not reach). The
@@ -1204,18 +1236,52 @@ Google and Microsoft 365 address books are added in GNOME Online Accounts
 instead, which **Add Address Book…** points to: Google takes no password over
 CardDAV, and Microsoft 365 has no CardDAV.
 
-An account is kept by Evolution Data Server, the service GNOME Contacts and
-Evolution keep their address books in, as one of Evolution's own collection
-accounts. Hylki adds no CardDAV client of its own, so an account set up in
-Evolution's collection accounts is listed here as well, and one added here
-shows in Evolution and GNOME Contacts. Evolution Data Server keeps the
+Where Evolution Data Server is installed it keeps the account. It is the
+service GNOME Contacts and Evolution keep their address books in, and an
+account is one of Evolution's own collection accounts there: one set up in
+Evolution is listed here as well, and one added here shows in Evolution and
+GNOME Contacts. Evolution Data Server keeps the
 password in the keyring, signs in with it by itself and syncs the address
 books. While Hylki runs it keeps every address book that syncs with a server
 open, so they stay up to date on desktops with no GNOME Contacts to do it,
 and opening Contacts fetches what changed if that was more than five minutes
-ago. Away from GNOME, Evolution Data Server has to be installed: it is the
-`evolution-data-server` package on every major distribution and runs without
-GNOME. Without it, the page says so.
+ago. The refresh button does so at once while Contacts is open.
+
+### Address books without Evolution
+
+On a desktop without Evolution Data Server, such as Linux Mint without GNOME
+Contacts, Hylki syncs the address books itself. Nothing has to be set up:
+
+- **GNOME Online Accounts**: the address books of Google, Nextcloud, iCloud
+  and other WebDAV accounts, and the contacts and contact folders of
+  Microsoft 365. Hylki signs in with what GNOME Online Accounts holds.
+- **CardDAV accounts** added in Hylki. Their password is in the system
+  keyring.
+
+Contacts are added, changed, moved and deleted, with their photos, as in any
+other book. The books are synced when Hylki starts, every 15 minutes, when
+the network comes back, and when Contacts is opened or refreshed.
+
+A change made offline is kept and sent at the next sync, also after a
+restart. When a contact was changed on the server in the meantime, both
+changes are kept if they touch different fields. If both changed the same
+field, the server's contact stays as it is and yours is saved beside it as a
+second contact. A contact deleted in one place and changed in the other is
+kept. A notice says so each time.
+
+The contacts are kept in `~/.local/share/hylki/addressbooks/`, one folder for
+each address book.
+
+If Evolution Data Server is installed later, it takes over the accounts of
+GNOME Online Accounts, once Hylki has sent what was still waiting. CardDAV
+accounts added in Hylki before that stay with Hylki. LDAP directories, online
+calendars and task lists need Evolution Data Server, the
+`evolution-data-server` package on every major distribution, which runs
+without GNOME. Microsoft 365 does not let an app remove a contact's photo, so
+a photo removed there comes back, with a notice.
+
+To try this with Evolution Data Server installed, start Hylki with
+`HYLKI_NO_EDS=1` set. Calendars and directories are then left out too.
 
 ### Calendar
 
@@ -1284,6 +1350,9 @@ service. A meeting someone else organized has **Accept**, **Maybe** and
 **Decline**, which mail the organizer the answer from your account and
 keep it in your copy. For a repeating meeting they ask whether the answer is
 for that event only, that one and the ones after it, or all of them.
+Google takes an answer from one date on only date by date, so on its
+calendars that covers up to 100 dates in the next two years, and a notice
+says where it stopped if the meeting goes on.
 Double-click, or **Edit**, for the editor.
 
 Drag an event to move it, and drag its bottom edge to make it longer or
@@ -1301,9 +1370,13 @@ and notes. Moving an event to another calendar moves its whole series.
 An event's **Color** is its calendar's until another is picked: one of the
 palette's, or any color from the last disc. It is kept in the event (the
 iCalendar `COLOR` property), where Evolution and other apps that read it
-show it too. iCloud, Nextcloud and Fastmail keep it; Google, Microsoft 365
-and Exchange drop it, so on their calendars the row is greyed out and says
-so.
+show it too. iCloud, Nextcloud and Fastmail keep it. Google keeps one of its
+own eleven colors, so a Google calendar offers those: a color picked here
+shows in Google Calendar on the web and on the phone, and one picked there
+shows here. Hylki asks Google's Calendar API (`www.googleapis.com`) for them,
+with the sign-in the calendar already has. An event moved to a Google calendar
+gets the closest of the eleven. Microsoft 365 and Exchange drop the color, so
+on their calendars the row is greyed out and says so.
 People added under **Invitees** get an invitation by mail when it is saved,
 from the account whose address is the organizer's, and a notice when it is
 cancelled. Their answers update the event when they come back to the

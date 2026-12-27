@@ -1,0 +1,337 @@
+# Polish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-26 20:07+0200\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
+msgstr ""
+
+msgid "This server does not store tags, so they are kept on this computer only."
+msgstr ""
+
+msgid "Could not tag messages: {e}"
+msgstr ""
+
+msgid "Could not update messages: {e}"
+msgstr ""
+
+msgid "Could not change the star: {e}"
+msgstr ""
+
+msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
+msgstr ""
+
+msgid "Could not move {len} message: {e}"
+msgid_plural "Could not move {len} messages: {e}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "IMAP connection stopped making progress"
+msgstr ""
+
+msgid "On This Computer does not keep drafts: choose another From address"
+msgstr ""
+
+msgid "Mail is not sent from On This Computer: choose another From address"
+msgstr ""
+
+msgid "Could not import {path}: {e}"
+msgstr ""
+
+msgid "A folder by that name already exists"
+msgstr ""
+
+msgid "The folder still holds mail"
+msgstr ""
+
+msgid "That is not a folder name"
+msgstr ""
+
+msgid "Could not store the message: {e}"
+msgstr ""
+
+msgid "Message sent, but saving it to On This Computer failed: {e}"
+msgstr ""
+
+msgid "Could not open the folders on this computer: {e}"
+msgstr ""
+
+msgid "Reading {n} message…"
+msgid_plural "Reading {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. A merge's message the server would not take: retrying will
+#. not help unless it is edited, or the server's limit resets.
+msgid "Send failed: {e}. The message is in the Outbox."
+msgstr ""
+
+msgid "No network connection. The message is in the Outbox and will be sent when the connection is back."
+msgstr ""
+
+msgid "Could not schedule the message."
+msgstr ""
+
+msgid "The connection stopped after an internal error."
+msgstr ""
+
+msgid "POP3 accounts do not keep drafts"
+msgstr ""
+
+#. What a crash leaves in the Outbox says why it is there; a failure
+#. that is reported replaces it.
+msgid "The app closed before the message was sent."
+msgstr ""
+
+msgid "no network connection"
+msgstr ""
+
+msgid "Cancelled: {subject}"
+msgstr ""
+
+msgid "Invitation: {subject}"
+msgstr ""
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Added to {calendar}"
+msgstr ""
+
+msgid "Could not add it to the calendar: {e}"
+msgstr ""
+
+msgid "No contacts were found in the selected files"
+msgstr ""
+
+msgid "Contacts imported: {added} new, {updated} updated, {skipped} skipped, {errors} damaged"
+msgstr ""
+
+msgid "Contacts imported: {added} new, {updated} updated"
+msgstr ""
+
+msgid "Could not rename the address book: {e}"
+msgstr ""
+
+msgid "{n} contact was not copied: {e}"
+msgid_plural "{n} contacts were not copied: {e}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} contact was not moved: {e}"
+msgid_plural "{n} contacts were not moved: {e}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Choose Thunderbird’s Profile Folder"
+msgstr ""
+
+msgid "Could not import contacts: {e}"
+msgstr ""
+
+msgid "Could not read: {files}"
+msgstr ""
+
+msgid "{folder} in {account}"
+msgstr ""
+
+msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
+msgstr ""
+
+msgid "Run every filter over the mail already in your inboxes"
+msgstr ""
+
+msgid "Keys are managed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
+msgid "Hide the subject of encrypted mail"
+msgstr ""
+
+msgid "Only the recipients see the subject. Others see “…”."
+msgstr ""
+
+msgid "Send your key with your mail"
+msgstr ""
+
+msgid "Autocrypt. Keys others send this way are kept too."
+msgstr ""
+
+msgid "Encrypt by default"
+msgstr ""
+
+msgid "Mail to people who ask for the same is encrypted."
+msgstr ""
+
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "The Send menu turns it off for one message."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+msgid "Certificate directory"
+msgstr ""
+
+msgid "Managed by GNOME Online Accounts. Its address, servers and password are changed in Settings → Online Accounts."
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Incoming protocol"
+msgstr ""
+
+msgid "SMTP server (optional)"
+msgstr ""
+
+msgid "SMTP port (default 587)"
+msgstr ""
+
+msgid "Sign in with an API token"
+msgstr ""
+
+msgid "For servers, like Fastmail, that take a token instead of a password."
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Sign in with another app registration"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Tenant (common, organizations, consumers or an ID)"
+msgstr ""
+
+msgid "Redirect URI"
+msgstr ""
+
+msgid "Google and Microsoft sign in through GNOME Online Accounts. Sign in there, then reopen this window and switch the account on under GNOME Online Accounts."
+msgstr ""
+
+msgid "Off uses the credentials above."
+msgstr ""
+
+msgid "For shared hosting. Turn on only when the connection test says the names differ."
+msgstr ""
+
+msgid "Also in the unified Starred, Sent, Drafts, Archive, Filters and Tags."
+msgstr ""
+
+msgid "Sends gravatar.com a hash of the address."
+msgstr ""
+
+msgid "Instead of initials."
+msgstr ""
+
+msgid "Signatures"
+msgstr ""
+
+msgid "Add Signature"
+msgstr ""
+
+msgid "Delete signature"
+msgstr ""
+
+msgid "Sender name"
+msgstr ""
+
+msgid "Replaces the account’s name in From. Aliases keep their own."
+msgstr ""
+
+msgid "Start messages with this signature"
+msgstr ""
+
+msgid "Move list mail to Trash"
+msgstr ""
+
+msgid "Inbox mail with an unsubscribe link older than this gets trashed unless it is starred."
+msgstr ""
+
+msgid "Keep mail cached"
+msgstr ""
+
+msgid "Leaves out Trash, Junk and Drafts."
+msgstr ""
+
+msgid "Include attachments"
+msgstr ""
+
+msgid "Can consume a lot of hard drive space."
+msgstr ""
+
+msgid "Copy mail to On This Computer"
+msgstr ""
+
+msgid "Mail already here is not imported again."
+msgstr ""
+
+msgid "Maildir folders"
+msgstr ""
+
+msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
+msgstr ""
+
+msgid "Mbox files"
+msgstr ""
+
+msgid "Thunderbird’s folders and other mbox files."
+msgstr ""
+
+msgid "Microsoft 365"
+msgstr ""
+
+msgid "Search the organization directory"
+msgstr ""
+
+msgid "Suggests people from your organization as you type."
+msgstr ""
+
+msgid "Suggest only from this account"
+msgstr ""
+
+msgid "Suggestions come from the directory and this account’s mail only."
+msgstr ""
+
+msgid "Show sensitivity label names"
+msgstr ""

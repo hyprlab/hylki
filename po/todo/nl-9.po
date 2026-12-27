@@ -1,0 +1,326 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-11-23 15:24+0100\n"
+"Last-Translator: Bastian <git.zebra504@passmail.net>\n"
+"Language-Team: Dutch <vertaling@vrijschrift.org>\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "No telemetry is collected and no analytics are sent."
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Classic layout"
+msgstr ""
+
+msgid "Show accounts"
+msgstr ""
+
+msgid "Show New Message button"
+msgstr ""
+
+msgid "Refresh button position"
+msgstr ""
+
+msgid "Show folders on long press in rail"
+msgstr ""
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Show the sidebar when hovering its button"
+msgstr ""
+
+msgid "Unread dots instead of counts on rail"
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
+msgid "Show message totals"
+msgstr ""
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "A count turns gray once you have looked at the folder."
+msgstr ""
+
+msgid "Show unified section"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr ""
+
+msgid "Only used when Classic Layout is enabled."
+msgstr ""
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
+msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
+msgstr ""
+
+msgid "With “Ask each time”, the desktop asks before each link."
+msgstr ""
+
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+msgid "address book vCard"
+msgstr ""
+
+msgid "System language ({language})"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "Remove Link"
+msgstr ""
+
+msgid "Could not read the task lists: {e}"
+msgstr ""
+
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
+msgid "All Tasks"
+msgstr ""
+
+msgid "Next due {date}"
+msgstr ""
+
+msgid "Task completed"
+msgstr ""
+
+msgid "Task moved"
+msgstr ""
+
+msgid "Task deleted"
+msgstr ""
+
+msgid "Task Lists"
+msgstr ""
+
+msgid "Show Only This List"
+msgstr ""
+
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This Week"
+msgstr ""
+
+msgid "Completed ({n})"
+msgstr ""
+
+msgid "Add to {list}"
+msgstr ""
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+msgid "No Task Lists"
+msgstr ""
+
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "No Tasks"
+msgstr ""
+
+msgid "Delete “{task}”?"
+msgstr ""
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Show or hide favorites"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""

@@ -215,6 +215,16 @@ impl<E: Emit> ImapWorker<E> {
                 }),
             });
         }
+        // The preview in Attachments turns a spinner until it hears (#880).
+        if let MailRequest::LoadAttachments {
+            path, message_id, ..
+        } = &req
+        {
+            emit(WorkerEvent::AttachmentsFailed {
+                path: path.clone(),
+                message_id: *message_id,
+            });
+        }
         // The next look finds the old mail (#842).
         if let MailRequest::FindOld { gen, .. } = &req {
             emit(WorkerEvent::OldFound {
@@ -233,6 +243,9 @@ impl<E: Emit> ImapWorker<E> {
         | MailRequest::SyncFolder { folder_id, .. } = &req
         {
             emit(WorkerEvent::BackfillDone {
+                folder_id: *folder_id,
+            });
+            emit(WorkerEvent::FolderSynced {
                 folder_id: *folder_id,
             });
         }

@@ -40,7 +40,6 @@ const FIXED: &[&str] = &[
     "<Control>x",
     "<Control>z",
     "<Control><Shift>z",
-    "<Control>y",
     "<Control>q",
     "<Control>w",
     "<Control>question",
@@ -61,6 +60,7 @@ const COMPOSER: &[&str] = &[
     "<Control>b",
     "<Control>i",
     "<Control>u",
+    "<Control>y",
     "<Control>f",
     "<Control>g",
     "<Control><Shift>g",
@@ -75,6 +75,13 @@ const COMPOSER: &[&str] = &[
     "<Control><Shift>m",
     "<Control><Shift>t",
 ];
+
+/// Those, as the table spells each and as it is shown.
+#[cfg(test)]
+pub(crate) fn composer_keys() -> Vec<(&'static str, String)> {
+    let shown = |s: &str| Combo::parse(s).map(|c| c.label().replace("Return", "Enter"));
+    COMPOSER.iter().map(|s| (*s, shown(s).unwrap_or_default())).collect()
+}
 
 fn lists(table: &[&str], combo: &Combo) -> bool {
     table.iter().any(|s| Combo::parse(s).as_ref() == Some(combo))
@@ -305,7 +312,7 @@ mod tests {
     #[test]
     fn the_defaults_follow_other_mail_apps() {
         set_key_changes(KeyChanges::default());
-        // #328, #785, #824, PR #834.
+        // #328, #785, #824, #888, PR #834.
         for (key, id) in [
             ("<Control>n", "compose"),
             ("<Control><Shift>n", "new-from-template"),
@@ -315,6 +322,7 @@ mod tests {
             ("<Control><Shift>t", "plain-text"),
             ("<Control>t", "group-conversations"),
             ("<Control>i", "remote-content"),
+            ("<Control>y", "apply-filters"),
             ("<Control>h", "recently-read"),
             ("<Control><Shift>Tab", "recently-read"),
             ("<Alt>Left", "go-back"),
@@ -377,6 +385,8 @@ mod tests {
         // first; an ordinary key is left to it there anyway.
         assert!(refused("focus-mode", "<Control>b"));
         assert!(refused("command-palette", "<Control>b"));
+        assert!(refused("focus-mode", "<Control>y"));
+        assert!(!refused("archive", "<Control>y"));
         assert!(refused("focus-mode", "<Control>Left"));
         assert!(!refused("archive", "<Control>b"));
         // Its own key always comes back.

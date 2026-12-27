@@ -1,0 +1,326 @@
+# Danish translation for Hylki.
+# Distributed under the same license as Hylki (AGPL-3.0-or-later).
+# AI-assisted translation, reviewed by Anders (aoedk).
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki \n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"POT-Creation-Date: 2026-12-03 21:39+0000\n"
+"PO-Revision-Date: 2026-12-04 11:10+0000\n"
+"Last-Translator: Anders (aoedk)\n"
+"Language-Team: Danish\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Restore the Default Shortcuts?"
+msgstr ""
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Refresh button position"
+msgstr ""
+
+msgid "Show folders on long press in rail"
+msgstr ""
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "Remove Link"
+msgstr ""
+
+msgid "Could not read the task lists: {e}"
+msgstr ""
+
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
+msgid "All Tasks"
+msgstr ""
+
+msgid "Next due {date}"
+msgstr ""
+
+msgid "Task completed"
+msgstr ""
+
+msgid "Task moved"
+msgstr ""
+
+msgid "Task deleted"
+msgstr ""
+
+msgid "Task Lists"
+msgstr ""
+
+msgid "Show Only This List"
+msgstr ""
+
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This Week"
+msgstr ""
+
+msgid "Completed ({n})"
+msgstr ""
+
+msgid "Add to {list}"
+msgstr ""
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+msgid "No Task Lists"
+msgstr ""
+
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "No Tasks"
+msgstr ""
+
+msgid "Delete “{task}”?"
+msgstr ""
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Check mark"
+msgstr ""
+
+msgid "Information"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+msgid "Symbols"
+msgstr ""
+
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr ""
+
+msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
+msgstr ""
+
+msgid "The draft is not an encrypted message."
+msgstr ""
+
+msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
+msgstr ""

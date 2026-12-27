@@ -1,0 +1,345 @@
+# Turkish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-11-23 23:00+0300\n"
+"Last-Translator: f4646\n"
+"Language-Team: f4646\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr ""
+
+msgid "The old messages could not be moved."
+msgstr ""
+
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+
+msgid "Could not decrypt the message: {e}"
+msgstr ""
+
+msgid "Insert an emoji at the cursor"
+msgstr ""
+
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
+
+msgid "Go Back"
+msgstr ""
+
+msgid "Go Forward"
+msgstr ""
+
+msgid "Expand or Collapse the Sidebar"
+msgstr ""
+
+msgid "Show Reading Pane on the Right"
+msgstr ""
+
+msgid "Show Reading Pane Below the List"
+msgstr ""
+
+msgid "Hide Reading Pane"
+msgstr ""
+
+msgid "Turn Conversation Grouping Off"
+msgstr ""
+
+msgid "Turn Conversation Grouping On"
+msgstr ""
+
+msgid "Calendars"
+msgstr ""
+
+msgid "Customize…"
+msgstr ""
+
+msgid "Customize Shortcuts"
+msgstr ""
+
+msgid "Show Status Bar"
+msgstr ""
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Could not load the formatted message."
+msgstr ""
+
+msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgid_plural "{n} mail accounts, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The new renderer applies after app restarts."
+msgstr ""
+
+msgid "The new language applies after app restarts."
+msgstr ""
+
+msgid "Quote Selection"
+msgstr ""
+
+msgid "Send All"
+msgstr ""
+
+msgid "This is a read receipt for the message sent to {to} on {date} with the subject “{subject}”."
+msgstr ""
+
+msgid "Fetching the message to save…"
+msgstr ""
+
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Expand Sidebar"
+msgstr ""
+
+msgid "Collapse Sidebar"
+msgstr ""
+
+msgid "The smart folder is removed from the sidebar. The mail it shows stays where it is."
+msgstr ""
+
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message was not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "{foreign} messages were not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "View All {n} Unread in Inboxes"
+msgid_plural "View All {n} Unread in Inboxes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The dock and the app’s own windows keep the old icon until it restarts."
+msgstr ""
+
+msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
+msgstr ""

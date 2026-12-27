@@ -455,6 +455,9 @@ msgstr "个人"
 msgid "There is no data folder to keep calendars in."
 msgstr "没有用于保存日历的数据文件夹。"
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "订阅功能需要 Evolution Data Server，但它不可用。"
 
@@ -581,6 +584,99 @@ msgstr "国家"
 msgid "Hylki Address Book"
 msgstr "Hylki 地址簿"
 
+msgid "Enter the password to sign in."
+msgstr "请输入密码以登录。"
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "服务器未接受该用户名或密码。"
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "无法验证服务器的证书。"
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "本机"
 
@@ -595,15 +691,6 @@ msgstr "“{text}”不是服务器地址。"
 
 msgid "The address must start with https:// or http://."
 msgstr "地址必须以 https:// 或 http:// 开头。"
-
-msgid "Enter the password to sign in."
-msgstr "请输入密码以登录。"
-
-msgid "The server did not accept the user name or password."
-msgstr "服务器未接受该用户名或密码。"
-
-msgid "The server’s certificate could not be verified."
-msgstr "无法验证服务器的证书。"
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "无法验证服务器的证书：{error}"
@@ -806,6 +893,15 @@ msgstr "过滤规则 {rule} 的转发被拒绝。邮件保留在原处，将会�
 
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "过滤规则 {rule} 的转发正在发件箱中等待"
+
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
 
 msgid "No filters to apply here yet"
 msgstr "此处还没有可应用的过滤规则"
@@ -1043,9 +1139,8 @@ msgstr "搜索邮件（Ctrl+F）"
 msgid "Search Messages"
 msgstr "搜索邮件"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "最近阅读"
+msgstr ""
 
 msgid "Recently Read"
 msgstr "最近阅读"
@@ -1380,8 +1475,8 @@ msgstr "粗体、斜体、下划线"
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "撤销上一步操作，撰写时则撤销上一次编辑"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "重做（Ctrl+Y 效果相同）"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "搜索设置窗口（当其打开时）"
@@ -1451,6 +1546,9 @@ msgstr "标记为已读或未读"
 
 msgid "Move to Folder"
 msgstr "移动到文件夹"
+
+msgid "Apply Filters"
+msgstr "应用过滤规则"
 
 msgid "Go Back"
 msgstr "后退"
@@ -1524,6 +1622,10 @@ msgid ""
 "Single-key shortcuts are switched off. Turn them on in Settings → System."
 msgstr "单键快捷键已关闭。请在设置 → 系统中开启。"
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " 或 "
+
 msgid "Your tags"
 msgstr "你的标签"
 
@@ -1541,6 +1643,205 @@ msgstr "显示状态栏"
 
 msgid "Console"
 msgstr "控制台"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "全选"
+
+msgid "Select None"
+msgstr "全不选"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+msgid "Attach Files"
+msgstr "附加文件"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "粗体"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Insert Emoji"
+msgstr "插入表情符号"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "以纯文本粘贴"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "发送"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "新建事件"
+
+msgid "Go to Today"
+msgstr "转到今天"
+
+msgid "Previous"
+msgstr "上一个"
+
+msgid "Next"
+msgstr "下一个"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "删除事件"
+
+msgid "Writing"
+msgstr "撰写"
+
+#. Time.
+msgid "Calendar"
+msgstr "日历"
 
 msgid "Back"
 msgstr "返回"
@@ -3226,15 +3527,14 @@ msgid "ends with"
 msgstr "结尾是"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " 或 "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " 且 "
 
 msgid ", tagged {tag}"
 msgstr "，标签为 {tag}"
+
+msgid "only when you apply filters"
+msgstr ""
 
 msgid "Remove filter"
 msgstr "移除过滤规则"
@@ -3274,6 +3574,9 @@ msgstr "统计未读邮件"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr "将该文件夹的未读邮件计入托盘图标的未读数"
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -3784,14 +4087,8 @@ msgstr[0] "{n} 个版本"
 msgid "Version {n}"
 msgstr "版本 {n}"
 
-msgid "Previous"
-msgstr "上一个"
-
 msgid "No preview available"
 msgstr "无可用预览"
-
-msgid "Next"
-msgstr "下一个"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · 第 {current} 个，共 {total} 个"
@@ -4012,18 +4309,14 @@ msgstr "以未加密方式存储邮件？"
 msgid "Store Unencrypted"
 msgstr "以未加密方式存储"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "编辑别名"
+msgstr ""
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
 msgid "Edit Task"
 msgstr "编辑任务"
-
-msgid "New Event"
-msgstr "新建事件"
 
 msgid "New Task"
 msgstr "新建任务"
@@ -4033,10 +4326,6 @@ msgstr "在日历中打开"
 
 msgid "Title"
 msgstr "标题"
-
-#. Time.
-msgid "Calendar"
-msgstr "日历"
 
 msgid "Task list"
 msgstr "任务列表"
@@ -4099,6 +4388,9 @@ msgstr "无标题"
 msgid "Deleted “{title}”"
 msgstr "已删除“{title}”"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "更改重复事件？"
 
@@ -4155,9 +4447,6 @@ msgstr "给参加者发邮件"
 
 msgid "New Event Here"
 msgstr "在此新建事件"
-
-msgid "Go to Today"
-msgstr "转到今天"
 
 msgid "No Events Found"
 msgstr "未找到事件"
@@ -4277,9 +4566,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "备注"
-
-msgid "Delete Event"
-msgstr "删除事件"
 
 msgid "Every"
 msgstr "每"
@@ -4592,9 +4878,8 @@ msgstr "名称和颜色…"
 msgid "Color…"
 msgstr "颜色…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "添加别名…"
+msgstr ""
 
 msgid "Refresh"
 msgstr "刷新"
@@ -5140,9 +5425,6 @@ msgstr "{name}（链接）"
 msgid "Uploading…"
 msgstr "正在上传…"
 
-msgid "Attach Files"
-msgstr "附加文件"
-
 msgid "Attach {name}"
 msgstr "附加 {name}"
 
@@ -5531,9 +5813,6 @@ msgstr "将此草稿移到垃圾箱"
 msgid "Delete Draft"
 msgstr "删除草稿"
 
-msgid "Send"
-msgstr "发送"
-
 msgid "Send options"
 msgstr "发送选项"
 
@@ -5563,12 +5842,6 @@ msgstr "导入到"
 
 msgid "Search names and addresses"
 msgstr "搜索姓名和地址"
-
-msgid "Select All"
-msgstr "全选"
-
-msgid "Select None"
-msgstr "全不选"
 
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -5624,6 +5897,9 @@ msgstr "地址簿"
 
 msgid "Server"
 msgstr "服务器"
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "其日历会显示在“日历”中。"
@@ -5698,6 +5974,11 @@ msgstr "打开在线账户"
 msgid "Add Address Book"
 msgstr "添加地址簿"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "在 GNOME 在线账户中添加"
 
@@ -5734,6 +6015,9 @@ msgstr "来自 GNOME 在线账户"
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr "由 Evolution Data Server 保存，在 Evolution 或 GNOME 联系人中设置"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -5789,14 +6073,6 @@ msgstr "重新查找地址簿"
 
 msgid "Add Address Book…"
 msgstr "添加地址簿…"
-
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"地址簿需要 Evolution Data Server，但它尚未安装。请安装 evolution-data-server "
-"软件包（它无需 GNOME 即可运行），然后重新打开此页面。"
 
 msgid "New Contacts"
 msgstr "新建联系人"
@@ -5858,13 +6134,16 @@ msgstr "没有联系人"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "在“联系人”视图中添加联系人后即可在此看到。"
 
-msgid "Rename Address Book"
-msgstr "重命名地址簿"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
 "该名称仅在 Hylki 中使用；GNOME 联系人和 Evolution 仍保留地址簿自身的名称。"
+
+msgid "Rename Address Book"
+msgstr "重命名地址簿"
 
 msgid "Use Its Own Name"
 msgstr "使用其自身名称"
@@ -6169,10 +6448,8 @@ msgstr "正在加载联系人…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
-"使用 + 按钮添加联系人，或导入 vCard、CSV 文件。GNOME 联系人的地址簿也会列在这"
-"里。"
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "搜索联系人（Ctrl+F）"
@@ -6294,9 +6571,6 @@ msgstr "移动浏览"
 
 msgid "Act on a message"
 msgstr "对邮件执行操作"
-
-msgid "Writing"
-msgstr "撰写"
 
 msgid "Everything else"
 msgstr "其他所有操作"
@@ -6420,6 +6694,9 @@ msgstr "显示纯文本或格式化文本"
 
 msgid "Load remote content"
 msgstr "加载远程内容"
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "打印正在阅读的邮件"
@@ -7229,6 +7506,9 @@ msgstr "在密钥环中。任何能解锁它的人都能使用该密钥。"
 
 msgid "issued by {issuer}"
 msgstr "由 {issuer} 颁发"
+
+msgid "Page {page} of {pages}"
+msgstr "第 {page} 页，共 {pages} 页"
 
 msgid "Paste the fingerprint they gave you"
 msgstr "粘贴对方提供的密钥指纹"
@@ -8350,9 +8630,8 @@ msgstr "关闭后也会停止下载预览。"
 msgid "Group by date"
 msgstr "按日期分组"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "最近阅读"
+msgstr ""
 
 msgid "Avatars and Tags"
 msgstr "头像与标签"
@@ -8688,22 +8967,17 @@ msgstr "系统语言（{language}）"
 msgid "Forget this word"
 msgstr "忘记此单词"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "无法读取它"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "无法翻译"
+msgstr ""
 
 msgid "Print Message"
 msgstr "打印邮件"
 
 msgid "No PDF writer is available on this system"
 msgstr "此系统上没有可用的 PDF 写入器"
-
-msgid "Page {page} of {pages}"
-msgstr "第 {page} 页，共 {pages} 页"
 
 msgid "Save as PDF…"
 msgstr "另存为 PDF…"
@@ -8755,15 +9029,6 @@ msgstr "标题 3"
 
 msgid "Preformatted"
 msgstr "预格式化文本"
-
-msgid "Bold"
-msgstr "粗体"
-
-msgid "Italic"
-msgstr "斜体"
-
-msgid "Underline"
-msgstr "下划线"
 
 msgid "Strikethrough"
 msgstr "删除线"
@@ -8948,9 +9213,6 @@ msgstr "从收藏中移除"
 
 msgid "Add to Favorites"
 msgstr "添加到收藏"
-
-msgid "Apply Filters"
-msgstr "应用过滤规则"
 
 msgid "Edit Filter…"
 msgstr "编辑过滤规则…"
@@ -10709,14 +10971,8 @@ msgstr "发送时重新压缩至此大小"
 msgid "Paste with Formatting"
 msgstr "带格式粘贴"
 
-msgid "Paste as Plain Text"
-msgstr "以纯文本粘贴"
-
 msgid "Cut"
 msgstr "剪切"
-
-msgid "Insert Emoji"
-msgstr "插入表情符号"
 
 msgid "Email Client"
 msgstr "电子邮件客户端"
@@ -10824,490 +11080,3 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "阅读窗格位于列表右侧、下方，或关闭"
-
-#~ msgid "Copy All To…"
-#~ msgstr "全部复制到…"
-
-#~ msgid "Hover Actions"
-#~ msgstr "悬停操作"
-
-#~ msgid "Show actions on hover"
-#~ msgstr "悬停时显示操作"
-
-#, fuzzy
-#~ msgid "Plain Emoji"
-#~ msgstr "表情符号"
-
-#, fuzzy
-#~ msgid "In one color, like the other icons."
-#~ msgstr "包括其他文件夹"
-
-#, fuzzy
-#~ msgid "This emoji has no plain version."
-#~ msgstr "此账户没有模板文件夹。"
-
-#~ msgid "This list"
-#~ msgstr "此列表"
-
-#~ msgid ""
-#~ "Move down or up the list without opening; while reading, open the next or "
-#~ "previous conversation"
-#~ msgstr "在列表中向下或向上移动而不打开；阅读时则打开下一个或上一个会话"
-
-#~ msgid "Next or previous message in the conversation"
-#~ msgstr "会话中的下一封或上一封邮件"
-
-#, fuzzy
-#~ msgid ""
-#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
-#~ "Settings leaves it out here instead."
-#~ msgstr "由 Evolution Data Server 保存；其登录信息在 Evolution 中更改。"
-
-#~ msgid ""
-#~ "Your key signs what you send and opens what is encrypted to you. Share "
-#~ "its public half with people who write to you."
-#~ msgstr ""
-#~ "你的密钥会为你发送的内容签名，并解密发送给你的加密内容。请把它的公钥部分分"
-#~ "享给给你写信的人。"
-
-#~ msgid ""
-#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
-#~ "its owner before trusting it."
-#~ msgstr "你用于加密和验证签名的密钥。信任之前，请与密钥所有者核对指纹。"
-
-#~ msgid "Certificates are managed with gpgsm."
-#~ msgstr "证书由 gpgsm 管理。"
-
-#~ msgid "{account}: {count} message"
-#~ msgid_plural "{account}: {count} messages"
-#~ msgstr[0] "{account}：{count} 封邮件"
-
-#, fuzzy
-#~ msgid ""
-#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
-#~ "the main menu."
-#~ msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
-
-#, fuzzy
-#~ msgid "Copying the code…"
-#~ msgstr "正在检查连接…"
-
-#, fuzzy
-#~ msgid "Copy every message to a folder"
-#~ msgstr "将所有附件保存到文件夹"
-
-#~ msgid "Fold the sidebar to the icon rail"
-#~ msgstr "将侧边栏折叠为图标栏"
-
-#~ msgid "Hide the accounts in the sidebar"
-#~ msgstr "隐藏侧边栏中的账户"
-
-#~ msgid "Fold up the accounts"
-#~ msgstr "折叠账户"
-
-#~ msgid "Collapses expanded accounts into their avatars"
-#~ msgstr "将展开的账户收拢为头像"
-
-#~ msgid "Fold up the unified rows"
-#~ msgstr "折叠统一行"
-
-#~ msgid "Sections"
-#~ msgstr "区域"
-
-#, fuzzy
-#~ msgid ""
-#~ "In the account rail and the icon rail. The count stays in the tooltip."
-#~ msgstr "计数保留在工具提示中。"
-
-#~ msgid "Expand the sidebar on hover"
-#~ msgstr "悬停时展开侧边栏"
-
-#, fuzzy
-#~ msgid "Hovering either rail floats the full sidebar out."
-#~ msgstr "悬停图标栏会浮出完整侧边栏。"
-
-#~ msgid "Could not delete message: {e}"
-#~ msgstr "无法删除邮件：{e}"
-
-#, fuzzy
-#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
-#~ msgstr "关闭后仅保留统一区域。可用 Ctrl+Shift+A 或主菜单切换。"
-
-#, fuzzy
-#~ msgid "Account Rail"
-#~ msgstr "账户"
-
-#, fuzzy
-#~ msgid "Account rail"
-#~ msgstr "图标栏"
-
-#, fuzzy
-#~ msgid "A New Sidebar Layout"
-#~ msgstr "记住侧边栏布局"
-
-#, fuzzy
-#~ msgid "Use Old Layout"
-#~ msgstr "布局"
-
-#, fuzzy
-#~ msgid "Search Attachments"
-#~ msgstr "有附件"
-
-#, fuzzy
-#~ msgid "Leave the Message"
-#~ msgstr "保存邮件？"
-
-#~ msgid "Unified style"
-#~ msgstr "统一风格"
-
-#~ msgid "Tree style"
-#~ msgstr "树状风格"
-
-#~ msgid "Above the accounts"
-#~ msgstr "在账户上方"
-
-#~ msgid "Below the accounts"
-#~ msgstr "在账户下方"
-
-#~ msgid "Section style"
-#~ msgstr "区域样式"
-
-#~ msgid "Favorites placement"
-#~ msgstr "收藏位置"
-
-#~ msgid "Filters placement"
-#~ msgstr "过滤规则位置"
-
-#~ msgid "Tags placement"
-#~ msgstr "标签位置"
-
-#~ msgid "All Address Books"
-#~ msgstr "所有地址簿"
-
-#, fuzzy
-#~ msgid "Contacts sidebar placement"
-#~ msgstr "联系人位置"
-
-#, fuzzy
-#~ msgid "Not in sidebar"
-#~ msgstr "侧边栏中的账户"
-
-#~ msgid "In the footer"
-#~ msgstr "在页脚中"
-
-#, fuzzy
-#~ msgid "Set up in Settings → Contacts"
-#~ msgstr "发件人在联系人中"
-
-#~ msgid "Show Attachments Browser"
-#~ msgstr "显示附件浏览器"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "所有账户"
-
-#, fuzzy
-#~ msgid "CalDAV Accounts"
-#~ msgstr "邮件账户"
-
-#, fuzzy
-#~ msgid "No CalDAV accounts"
-#~ msgstr "添加账户…"
-
-#, fuzzy
-#~ msgid "CalDAV Account"
-#~ msgstr "添加账户…"
-
-#, fuzzy
-#~ msgid "Add CalDAV Account"
-#~ msgstr "添加账户…"
-
-#~ msgid "Contributors and translators"
-#~ msgstr "贡献者与翻译者"
-
-#~ msgid "Hylki couldn’t save your password"
-#~ msgstr "Hylki 无法保存你的密码"
-
-#~ msgid "Hylki cannot change this kind of group"
-#~ msgstr "Hylki 无法更改此类群组"
-
-#~ msgid ""
-#~ "The directory cannot be searched without signing in. Add a sign-in to it "
-#~ "in Settings → Contacts."
-#~ msgstr "未登录时无法搜索该目录。请在“设置 → 联系人”中为其添加登录信息。"
-
-#~ msgid "The new message starts as a copy of the template you pick."
-#~ msgstr "新邮件将以你所选模板的副本开始。"
-
-#~ msgid "No Drafts folder available for this account"
-#~ msgstr "此账户没有可用的草稿文件夹"
-
-#~ msgid "No Templates folder available for this account"
-#~ msgstr "此账户没有可用的模板文件夹"
-
-#~ msgid "Unstar"
-#~ msgstr "移除星标"
-
-#~ msgid "Create a new folder for this account."
-#~ msgstr "为此账户创建新文件夹。"
-
-#~ msgid "{names} ({size}). What should the files go into?"
-#~ msgstr "{names}（{size}）。这些文件要放入哪里？"
-
-#~ msgid "Waiting for the keyring"
-#~ msgstr "正在等待密钥环"
-
-#~ msgid "Star or unstar"
-#~ msgstr "加星标或取消星标"
-
-#~ msgid "Mark read or unread"
-#~ msgstr "标记为已读或未读"
-
-#~ msgid "Preview it as a PDF first"
-#~ msgstr "先以 PDF 预览"
-
-#~ msgid "Reading Pane Off"
-#~ msgstr "关闭阅读窗格"
-
-#~ msgid "Reveal Status Bar"
-#~ msgstr "显示状态栏"
-
-#~ msgid "The language applies the next time Hylki starts."
-#~ msgstr "语言将在下次启动 Hylki 时生效。"
-
-#~ msgid ""
-#~ "Hylki will ask the list to stop sending you mail. A list can take a few "
-#~ "days to act on the request."
-#~ msgstr ""
-#~ "Hylki 将请求该邮件列表停止向你发送邮件。邮件列表可能需要几天时间才能处理该"
-#~ "请求。"
-
-#~ msgid "Waiting since {ago}"
-#~ msgstr "自 {ago} 起等待"
-
-#~ msgid "Use this account in Hylki"
-#~ msgstr "在 Hylki 中使用此账户"
-
-#~ msgid ""
-#~ "Switching this off returns the account to the import list. It stays in "
-#~ "GNOME Online Accounts."
-#~ msgstr "关闭此项后，该账户会回到导入列表。它仍会保留在 GNOME 在线账户中。"
-
-#~ msgid ""
-#~ "Store mail in folders that live on this computer. Move or copy mail from "
-#~ "any account to here."
-#~ msgstr "将邮件存放在本机的文件夹中。可将任意账户的邮件移动或复制到此处。"
-
-#~ msgid "{n} messages"
-#~ msgstr "{n} 封邮件"
-
-#~ msgid "That key was imported before."
-#~ msgstr "该密钥此前已导入过。"
-
-#~ msgid "Sorted Z to A — switch to A to Z"
-#~ msgstr "已按 Z 到 A 排序 — 切换到 A 到 Z"
-
-#~ msgid "Sorted A to Z — switch to Z to A"
-#~ msgstr "已按 A 到 Z 排序 — 切换到 Z 到 A"
-
-#~ msgid "Thumbnail grid"
-#~ msgstr "缩略图网格"
-
-#~ msgid "Table"
-#~ msgstr "表格"
-
-#~ msgid ""
-#~ "For a self-hosted server behind Cloudflare: files over 100 MB go up in 90 "
-#~ "MB pieces."
-#~ msgstr ""
-#~ "对于位于 Cloudflare 之后的自托管服务器：超过 100 MB 的文件会分成 90 MB 的"
-#~ "片段上传。"
-
-#~ msgid "Used unless you change them in the upload dialog for one email."
-#~ msgstr "除非你在某封邮件的上传对话框中修改，否则将使用这些默认值。"
-
-#~ msgid "Check Connection"
-#~ msgstr "检查连接"
-
-#~ msgid "User name"
-#~ msgstr "用户名"
-
-#~ msgid "E-mail"
-#~ msgstr "电子邮件"
-
-#~ msgid "Days; 0 keeps the link indefinitely"
-#~ msgstr "天；0 表示链接永久有效"
-
-#~ msgid "Protect with a password"
-#~ msgstr "用密码保护"
-
-#~ msgid "“{addr}” is not an email address."
-#~ msgstr "“{addr}”不是电子邮件地址。"
-
-#~ msgid "Send now instead"
-#~ msgstr "改为立即发送"
-
-#~ msgid "Use in Hylki"
-#~ msgstr "在 Hylki 中使用"
-
-#~ msgid "Password (saved; type to replace it)"
-#~ msgstr "密码（已保存；输入以替换）"
-
-#~ msgid "Contacts in the Hylki book"
-#~ msgstr "Hylki 地址簿中的联系人"
-
-#~ msgid ""
-#~ "Adds contacts from .vcf or .csv files. Importing a file again updates "
-#~ "existing entries."
-#~ msgstr "从 .vcf 或 .csv 文件添加联系人。再次导入同一文件会更新已有条目。"
-
-#~ msgid "Saves every contact in the Hylki book in one .vcf file."
-#~ msgstr "将 Hylki 地址簿中的所有联系人保存到一个 .vcf 文件中。"
-
-#~ msgid "Use an app-specific password, not your usual one."
-#~ msgstr "请使用应用专用密码，而不是常用密码。"
-
-#~ msgid "Address Books"
-#~ msgstr "地址簿"
-
-#~ msgid "'In the footer' disables expand/collapse."
-#~ msgstr "“在页脚中”会禁用展开/折叠。"
-
-#~ msgid "Hylki, on this computer"
-#~ msgstr "Hylki，本机"
-
-#~ msgid ""
-#~ "This will move {name} out of {from} and into {to}, locally and on the "
-#~ "server. A group in {from} that holds the contact will no longer have it."
-#~ msgstr ""
-#~ "这会将 {name} 从 {from} 移出并移入 {to}，在本地和服务器上都会生效。{from} "
-#~ "中包含该联系人的群组将不再包含它。"
-
-#~ msgid ""
-#~ "This will move {n} contact out of the address book it is in and into "
-#~ "{to}, locally and on the server. A group there that holds it will no "
-#~ "longer have it."
-#~ msgid_plural ""
-#~ "This will move {n} contacts out of the address books they are in and into "
-#~ "{to}, locally and on the server. Groups there that hold them will no "
-#~ "longer have them."
-#~ msgstr[0] ""
-#~ "这会将 {n} 个联系人从所在地址簿移入 {to}，在本地和服务器上都会生效。其中包"
-#~ "含这些联系人的群组将不再包含它们。"
-
-#~ msgid "This group names its members by contact, which Hylki does not edit."
-#~ msgstr "此群组按联系人指定成员，Hylki 不会编辑这一点。"
-
-#~ msgid "Move to…"
-#~ msgstr "移动到…"
-
-#~ msgid ""
-#~ "Pictures insert where the cursor is placed, other files attach normally"
-#~ msgstr "图片插入到光标所在位置，其他文件作为普通附件"
-
-#~ msgid "There's nothing here right now."
-#~ msgstr "此处目前没有任何内容。"
-
-#~ msgid ""
-#~ "Message zoom. Ctrl+ and Ctrl-, or Ctrl and the scroll wheel, change it; a "
-#~ "click here, or Ctrl+0, puts it back to the default from Settings."
-#~ msgstr ""
-#~ "邮件缩放。使用 Ctrl+ 和 Ctrl-，或 Ctrl 加滚轮可进行调整；单击此处或按 "
-#~ "Ctrl+0 可恢复为设置中的默认值。"
-
-#~ msgid ""
-#~ "Reader View shows a message as its text alone, in one plain format, "
-#~ "without the sender's layout, colors and fonts."
-#~ msgstr "阅读视图仅以纯文本形式显示邮件，不带发件人的排版、颜色和字体。"
-
-#~ msgid "Copy Email Address"
-#~ msgstr "复制电子邮件地址"
-
-#~ msgid "Unsubscribing didn't work: {why}"
-#~ msgstr "退订失败：{why}"
-
-#~ msgid "The same keyring the gpg command and other mail apps use."
-#~ msgstr "与 gpg 命令及其他邮件应用使用相同的密钥环。"
-
-#~ msgid "Grant access to entire account (except Trash and Junk)"
-#~ msgstr "授予整个账户的访问权限（垃圾箱和垃圾邮件除外）"
-
-#~ msgid "Reset to Defaults"
-#~ msgstr "重置为默认值"
-
-#~ msgid "Hylki collects no telemetry and sends no analytics."
-#~ msgstr "Hylki 不收集遥测数据，也不发送分析数据。"
-
-#~ msgid "Installed. Restart Files to load it; it needs nautilus-python"
-#~ msgstr "已安装。重新启动文件管理器以加载它；它需要 nautilus-python"
-
-#~ msgid "{email} — sending (SMTP): {e}"
-#~ msgstr "{email} — 发送（SMTP）：{e}"
-
-#~ msgid "Fetch Gravatar portraits"
-#~ msgstr "获取 Gravatar 头像"
-
-#~ msgid "Asks gravatar.com about each sender's address"
-#~ msgstr "向 gravatar.com 查询每位发件人的地址"
-
-#~ msgid "Fetch sender logos"
-#~ msgstr "获取发件人徽标"
-
-#~ msgid "Sender avatars"
-#~ msgstr "发件人头像"
-
-#~ msgid "Conversation view"
-#~ msgstr "会话视图"
-
-#~ msgid "Group messages into threads"
-#~ msgstr "将邮件归入同一会话"
-
-#~ msgid "No address book available to add contacts"
-#~ msgstr "没有可用于添加联系人的地址簿"
-
-#~ msgid "Show in Hylki"
-#~ msgstr "在 Hylki 中显示"
-
-#~ msgid "SMTP Username"
-#~ msgstr "SMTP 用户名"
-
-#~ msgid "SMTP Password"
-#~ msgstr "SMTP 密码"
-
-#~ msgid ""
-#~ "Downloads copies of every message from every folder of this account to "
-#~ "this computer (except Trash, Junk and Drafts) and stores them in On This "
-#~ "Computer."
-#~ msgstr ""
-#~ "将此账户每个文件夹中的每封邮件副本下载到此计算机（垃圾箱、垃圾邮件和草稿除"
-#~ "外），并存储到“本机”中。"
-
-#~ msgid "Folder Order"
-#~ msgstr "文件夹顺序"
-
-#~ msgid ""
-#~ "Drag buttons between the groups. The right group folds into ⋯ when the "
-#~ "pane is narrow."
-#~ msgstr "在各组之间拖动按钮。窗格较窄时，右侧组会折叠进 ⋯。"
-
-#~ msgid ""
-#~ "Hylki is a desktop email client for GNOME on Wayland, written in Rust "
-#~ "with libadwaita. Your mail and credentials stay on your machine, remote "
-#~ "content is blocked until you allow it, and there is no telemetry. It "
-#~ "works with IMAP, POP3, JMAP and Microsoft 365, and with any server from "
-#~ "iCloud to Proton Bridge to a Stalwart of your own."
-#~ msgstr ""
-#~ "Hylki 是一款面向 Wayland 上 GNOME 的桌面电子邮件客户端，使用 Rust 和 "
-#~ "libadwaita 编写。你的邮件和凭据都保留在你的机器上，远程内容在你允许之前会"
-#~ "被阻止，并且没有任何遥测。它支持 IMAP、POP3、JMAP 和 Microsoft 365，并可与"
-#~ "从 iCloud 到 Proton Bridge 再到你自己的 Stalwart 的任何服务器配合使用。"
-
-#~ msgid ""
-#~ "Where contacts come from for Contacts, suggestions, sender pictures and "
-#~ "filters. Switching one off leaves it out of Hylki."
-#~ msgstr ""
-#~ "“联系人”、建议、发件人图片和过滤规则中的联系人来源于此。关闭某一地址簿会将"
-#~ "其从 Hylki 中排除。"

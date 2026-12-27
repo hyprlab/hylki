@@ -1,0 +1,317 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "Verified sender"
+msgstr ""
+
+msgid "Sender not verified"
+msgstr ""
+
+msgid "Check this sender"
+msgstr ""
+
+msgid "Possible forgery"
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by another address"
+msgstr ""
+
+msgid "Harper is not available for this computer."
+msgstr ""
+
+msgid "Harper is not downloaded. Download it in Settings → Composing."
+msgstr ""
+
+msgid "Harper could not be started: {e}"
+msgstr ""
+
+msgid "Harper’s answer could not be read."
+msgstr ""
+
+msgid "There is no folder to install to."
+msgstr ""
+
+msgid "There is not enough free space: {size} is needed."
+msgstr ""
+
+msgid "The download could not start: {e}"
+msgstr ""
+
+msgid "The download was canceled."
+msgstr ""
+
+msgid "The download stopped: {e}"
+msgstr ""
+
+msgid "The downloaded file is not the one expected, so it was not installed."
+msgstr ""
+
+msgid "The download could not be unpacked: {e}"
+msgstr ""
+
+msgid "The files could not be written: {e}"
+msgstr ""
+
+msgid "{n} MB"
+msgstr ""
+
+msgid "The server’s answer could not be read."
+msgstr ""
+
+msgid "Nothing answers at that address. Check that the server is running."
+msgstr ""
+
+msgid "The server’s name could not be found."
+msgstr ""
+
+msgid "The server’s address is not valid."
+msgstr ""
+
+msgid "The server could not be reached: {e}"
+msgstr ""
+
+msgid "The server did not accept the username and key."
+msgstr ""
+
+msgid "The message is too long for the server."
+msgstr ""
+
+msgid "Too many requests: try again in a moment."
+msgstr ""
+
+msgid "The server refused the request (error {code})."
+msgstr ""
+
+msgid "LanguageTool is not available for this computer."
+msgstr ""
+
+msgid "LanguageTool stopped unexpectedly."
+msgstr ""
+
+msgid "LanguageTool is not downloaded. Download it in Settings → Composing."
+msgstr ""
+
+msgid "LanguageTool could not be started: {e}"
+msgstr ""
+
+msgid "LanguageTool could not be started."
+msgstr ""
+
+msgid "LanguageTool took too long to start."
+msgstr ""
+
+msgid "Enter the LanguageTool server’s address in Settings → Composing."
+msgstr ""
+
+msgid "Enter the server’s address first."
+msgstr ""
+
+msgid "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again."
+msgstr ""
+
+msgid "Microsoft 365 has no mailbox at {address}."
+msgstr ""
+
+msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
+msgstr ""
+
+msgid "Microsoft 365 could not be reached. Try again later."
+msgstr ""
+
+msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
+msgstr ""
+
+msgid "The service’s answer could not be read."
+msgstr ""
+
+msgid "The service could not be reached: {e}"
+msgstr ""
+
+msgid "The service did not accept the key."
+msgstr ""
+
+msgid "This month’s allowance is used up."
+msgstr ""
+
+msgid "The service refused the request (error {code})."
+msgstr ""
+
+msgid "Enter the LibreTranslate server’s address in Settings → Translation."
+msgstr ""
+
+msgid "Choose a translation service in Settings → Translation first."
+msgstr ""
+
+msgid "No key for {service}: add one in Settings → Translation."
+msgstr ""
+
+msgid "There is no text to translate."
+msgstr ""
+
+msgid "This message is too long to send for translation."
+msgstr ""
+
+msgid "This text is too long to send for translation."
+msgstr ""
+
+msgid "Mail"
+msgstr ""
+
+msgid "Use this account"
+msgstr ""
+
+msgid "Shared mailbox, opened with a GNOME Online Account"
+msgstr ""
+
+msgid "Paused: Mail is switched off for this account in GNOME Settings"
+msgstr ""
+
+msgid "Forward to"
+msgstr ""
+
+msgid "forwards to {to}"
+msgstr ""
+
+msgid "marked as read"
+msgstr ""
+
+msgid "deleted for good"
+msgstr ""
+
+msgid "Add Action"
+msgstr ""
+
+msgid "Remove action"
+msgstr ""
+
+msgid "Addresses, separated by commas"
+msgstr ""
+
+msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Kept on the server; change it in your provider’s webmail."
+msgstr ""
+
+msgid "Edit Alias"
+msgstr ""
+
+msgid "Add Alias"
+msgstr ""
+
+msgid "Default From address"
+msgstr ""
+
+msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
+msgstr ""
+
+msgid "Only when this server files sent mail in this account."
+msgstr ""
+
+msgid "Names that share an address send through this account’s server."
+msgstr ""
+
+msgid "Separate alternatives with commas."
+msgstr ""
+
+msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
+msgstr ""
+
+msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
+msgstr ""
+
+msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
+msgstr ""
+
+msgid "From address"
+msgstr ""
+
+msgid "To or Cc"
+msgstr ""
+
+msgid "Reply-To address"
+msgstr ""
+
+msgid "Message body"
+msgstr ""
+
+msgid "Sender is in Contacts"
+msgstr ""
+
+msgid "Sender is not in Contacts"
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Searched on the server; nothing is downloaded."
+msgstr ""
+
+msgid "Looks in the system address books and the Hylki Address Book."
+msgstr ""
+
+msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
+msgid "Any folder, the Inbox included. Applies only to mail sent from here, starting now."
+msgstr ""
+
+msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
+msgstr ""
+
+msgid "API Token"
+msgstr ""
+
+msgid "Incoming server"
+msgstr ""
+
+msgid "Import Mbox Files"
+msgstr ""

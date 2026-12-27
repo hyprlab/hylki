@@ -1,0 +1,330 @@
+# Turkish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-11-23 23:00+0300\n"
+"Last-Translator: f4646\n"
+"Language-Team: f4646\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
+msgstr ""
+
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr ""
+
+msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
+msgstr ""
+
+msgid "The draft is not an encrypted message."
+msgstr ""
+
+msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
+msgstr ""
+
+msgid "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign with S/MIME in the Send menu."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt."
+msgstr ""
+
+msgid "Could not mark {len} message as not spam: {e}"
+msgid_plural "Could not mark {len} messages as not spam: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
+msgstr ""
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
+msgstr ""
+
+msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
+msgstr ""
+
+msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
+msgstr ""
+
+msgid "This server does not store tags, so they are kept on this computer only."
+msgstr ""
+
+msgid "Could not tag messages: {e}"
+msgstr ""
+
+msgid "Could not update messages: {e}"
+msgstr ""
+
+msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
+msgstr ""
+
+msgid "Could not move {len} message: {e}"
+msgid_plural "Could not move {len} messages: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "On This Computer does not keep drafts: choose another From address"
+msgstr ""
+
+msgid "Reading {n} message…"
+msgid_plural "Reading {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "POP3 accounts do not keep drafts"
+msgstr ""
+
+#. What a crash leaves in the Outbox says why it is there; a failure
+#. that is reported replaces it.
+msgid "The app closed before the message was sent."
+msgstr ""
+
+msgid "Cancelled: {subject}"
+msgstr ""
+
+msgid "Invitation: {subject}"
+msgstr ""
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Added to {calendar}"
+msgstr ""
+
+msgid "Could not add it to the calendar: {e}"
+msgstr ""
+
+msgid "Run every filter over the mail already in your inboxes"
+msgstr ""
+
+msgid "Keys are managed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
+msgid "Only the recipients see the subject. Others see “…”."
+msgstr ""
+
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "The Send menu turns it off for one message."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+msgid "Certificate directory"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Incoming protocol"
+msgstr ""
+
+msgid "SMTP server (optional)"
+msgstr ""
+
+msgid "SMTP port (default 587)"
+msgstr ""
+
+msgid "Delete signature"
+msgstr ""
+
+msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
+msgstr ""
+
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
+msgid "Version {n} of {total}"
+msgstr ""
+
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+msgid "Set up under Contacts"
+msgstr ""
+
+msgid "Its sign-in and its Calendars switch are on its page there."
+msgstr ""
+
+msgid "Back to Accounts"
+msgstr ""
+
+msgid "Set up in Evolution"
+msgstr ""
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Drag buttons between the groups."
+msgstr ""
+
+msgid "Composer"
+msgstr ""
+
+msgid "Keep compose windows above the main window"
+msgstr ""
+
+msgid "Composer appearance"
+msgstr ""
+
+msgid "Formatting"
+msgstr ""
+
+msgid "Replies and Signatures"
+msgstr ""
+
+msgid "Ask before sending without a subject"
+msgstr ""
+
+msgid "Read Receipts"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
+msgid "Mark as read when moved to Trash"
+msgstr ""
+
+msgid "Scale wide messages to fit the reading pane"
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
+msgid "Message Header"
+msgstr ""
+
+msgid "Show Light / Dark Mode switch"
+msgstr ""
+
+msgid "Fonts and Colors"
+msgstr ""
+
+msgid "Plain Text"
+msgstr ""
+
+msgid "Always display in plain text"
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
+msgid "A GNOME-native email client built with Rust and libadwaita."
+msgstr ""
+
+msgid "Email;Mail;IMAP;Calendar;CalDAV;"
+msgstr ""
+
+msgid "Hylki is an email client for the Linux desktop made to fit in with GNOME. It sends no telemetry or analytics. It is free software built to be both feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 accounts as well as iCloud, Gmail and Proton Bridge."
+msgstr ""
+
+msgid "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a “Send with Hylki” entry in GNOME Files"
+msgstr ""

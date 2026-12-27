@@ -11,7 +11,7 @@
 use chrono::NaiveDateTime;
 
 use super::edit::{detached, set_partstat, Change, Scope};
-use super::model::{Comp, Occ, Series};
+use super::model::{Book, Comp, Occ, Series};
 use super::time::{utc_now_value, vtimezone, Stamp, Zones};
 use super::tree::Node;
 use crate::mail::invite::{Answered, ReplyTo};
@@ -20,6 +20,12 @@ use crate::mail::invite::{Answered, ReplyTo};
 /// answered "from here on", the latest first. Each is a write to the
 /// server, and a daily meeting may have years behind it.
 const KEPT: usize = 100;
+
+/// The most occurrences still to come that are answered one by one when
+/// those from one on are, as many again that are over, and how far ahead
+/// they are looked for. Each is a write to the server too.
+const FOLLOWING: usize = 100;
+const AHEAD: i64 = 2 * 366 * 86_400;
 
 /// An answer, worked out: what to write, and what to tell the organizer.
 #[derive(Debug)]
@@ -115,18 +121,57 @@ pub(crate) fn answer(
     out
 }
 
+/// The occurrences to answer one by one for those from one on.
+#[derive(Debug)]
+pub(crate) struct Following {
+    pub(crate) occs: Vec<Occ>,
+    /// The start of the last one, where the series goes on after it.
+    pub(crate) until: Option<i64>,
+}
+
+/// `occ` and those after it that don't have the answer `status` yet, for
+/// [`each`].
+pub(crate) fn following(occ: &Occ, book: &Book, me: &[String], status: &str, now: i64, zones: &mut Zones) -> Following {
+    let mut find = |from: i64, to: i64| -> Vec<Occ> {
+        let mut v = book.occurrences(&occ.key.calendar, zones, from, to);
+        v.retain(|o| {
+            o.key.uid == occ.key.uid
+                && o.start >= from
+                && o.key.rid != occ.key.rid
+                && !o.comp.my_status(me).is_some_and(|s| s.eq_ignore_ascii_case(status))
+        });
+        v
+    };
+    let end = occ.start + AHEAD;
+    let mut found = find(occ.start, end);
+    let beyond = !find(end, end + AHEAD).is_empty();
+    found.sort_by_key(|o| o.start);
+    let (mut over, mut coming): (Vec<Occ>, Vec<Occ>) = found.into_iter().partition(|o| o.end <= now);
+    let more = beyond || coming.len() >= FOLLOWING;
+    coming.truncate(FOLLOWING - 1);
+    let mut occs = vec![occ.clone()];
+    occs.extend(over.split_off(over.len().saturating_sub(FOLLOWING)));
+    occs.extend(coming);
+    let until = occs.last().filter(|_| more).map(|o| o.start);
+    Following { occs, until }
+}
+
 /// `status` given for each of `occs` on its own, as one answer: for
 /// Google, which keeps what a guest says of an occurrence but not of the
-/// series from one on (#815).
+/// series from one on (#815). The organizer is told about the first, and
+/// about the others that aren't over.
 pub(crate) fn each(occs: &[Occ], series: &Series, me: &[String], status: &str, now: i64, zones: &mut Zones) -> Answer {
     let mut out = Answer {
         changes: Vec::new(),
         reply: ReplyTo::default(),
         address: String::new(),
     };
-    for occ in occs {
+    for (i, occ) in occs.iter().enumerate() {
         let a = answer(occ, series, me, status, Scope::This, now, zones);
         out.changes.extend(a.changes);
+        if i > 0 && occ.end <= now {
+            continue;
+        }
         out.reply.events.extend(a.reply.events);
         for z in a.reply.zones {
             if !out.reply.zones.iter().any(|x| x.text("TZID") == z.text("TZID")) {

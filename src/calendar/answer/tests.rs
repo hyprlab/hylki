@@ -179,3 +179,69 @@ fn the_reply_names_each_occurrence_once_with_one_attendee() {
     assert_eq!(names, ["VTIMEZONE", "VEVENT", "VEVENT"]);
     assert!(doc.children[1..].iter().all(|e| e.all("ATTENDEE").len() == 1));
 }
+
+/// Answer those from `on` on one by one, as on Google.
+fn one_by_one(events: &[&str], on: (u32, u32), status: &str, now: i64) -> (Vec<Node>, Answer, Following) {
+    let mut zones = Zones::default();
+    let book = Book::read(&events.iter().map(|e| e.to_string()).collect::<Vec<_>>(), &mut zones);
+    let occ = book
+        .occurrences("c", &mut zones, day(on.0, on.1), day(on.0, on.1) + 86_400)
+        .remove(0);
+    let f = following(&occ, &book, &me(), status, now, &mut zones);
+    let a = each(&f.occs, &book.series["m"], &me(), status, now, &mut zones);
+    let mut nodes: Vec<Node> = events.iter().map(|e| Node::parse(e).unwrap()).collect();
+    apply_to(&mut nodes, &a.changes);
+    (nodes, a, f)
+}
+
+#[test]
+fn one_by_one_the_series_keeps_its_answer() {
+    let ends = MASTER.replace("FREQ=WEEKLY", "FREQ=WEEKLY;COUNT=7");
+    let (nodes, a, f) = one_by_one(&[&ends], (11, 30), "DECLINED", day(11, 10));
+    let late = [("1130", "DECLINED"), ("1207", "DECLINED"), ("1214", "DECLINED")];
+    assert_eq!(standings(&nodes), with(&late, "ACCEPTED"));
+    assert_eq!(nodes[0], Node::parse(&ends).unwrap());
+    // Google drops an occurrence written with the series' own answer.
+    assert!(a.changes.iter().all(
+        |c| matches!(c, Change::Replace(n) if n.prop("RECURRENCE-ID").is_some() && n.write().contains("PARTSTAT=DECLINED"))
+    ));
+    assert_eq!(told(&a).len(), 3);
+    assert_eq!(f.until, None);
+}
+
+#[test]
+fn one_by_one_leaves_out_those_with_the_answer_already() {
+    let ends = MASTER.replace("FREQ=WEEKLY", "FREQ=WEEKLY;COUNT=7");
+    // Only the moved one, on the 24th, stood apart.
+    let (nodes, a, f) = one_by_one(&[&ends, MOVED], (11, 16), "ACCEPTED", day(11, 10));
+    assert!(standings(&nodes).iter().all(|(_, s)| s == "ACCEPTED"));
+    assert_eq!(told(&a), [("20261116T090000", "ACCEPTED"), ("20261123T090000", "ACCEPTED")]);
+    assert_eq!(f.until, None);
+}
+
+#[test]
+fn one_by_one_says_where_it_stops() {
+    let daily = MASTER.replace("FREQ=WEEKLY", "FREQ=DAILY");
+    let (_, a, f) = one_by_one(&[&daily], (11, 30), "DECLINED", day(11, 10));
+    assert_eq!(a.changes.len(), FOLLOWING);
+    assert_eq!(f.until, Some(f.occs[FOLLOWING - 1].start));
+    // Few enough, but it goes on for longer than is looked ahead.
+    let monthly = MASTER.replace("FREQ=WEEKLY", "FREQ=MONTHLY");
+    let (_, a, f) = one_by_one(&[&monthly], (12, 2), "DECLINED", day(11, 10));
+    assert!(a.changes.len() < FOLLOWING);
+    assert!(f.until.is_some());
+}
+
+#[test]
+fn one_by_one_from_a_past_one_answers_those_since_too() {
+    let daily = MASTER.replace("FREQ=WEEKLY", "FREQ=DAILY");
+    let now = day(12, 15);
+    let (_, a, f) = one_by_one(&[&daily], (11, 3), "DECLINED", now);
+    let (over, coming): (Vec<&Occ>, Vec<&Occ>) = f.occs.iter().partition(|o| o.end <= now);
+    // 3 November to 14 December, none left out.
+    assert_eq!((over.len(), coming.len()), (42, FOLLOWING - 1));
+    assert!(f.occs.windows(2).all(|w| w[1].start - w[0].start == 86_400));
+    // Of those over, the organizer hears only of the one that was picked.
+    assert_eq!(told(&a).len(), FOLLOWING);
+    assert_eq!(told(&a)[0].0, "20261103T090000");
+}

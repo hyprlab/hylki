@@ -1,0 +1,94 @@
+# Danish translation for Hylki.
+# Distributed under the same license as Hylki (AGPL-3.0-or-later).
+# AI-assisted translation, reviewed by Anders (aoedk).
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki \n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"POT-Creation-Date: 2026-12-03 21:39+0000\n"
+"PO-Revision-Date: 2026-12-04 11:10+0000\n"
+"Last-Translator: Anders (aoedk)\n"
+"Language-Team: Danish\n"
+"Language: da\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
+msgstr ""
+
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
+msgstr ""
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
+msgstr ""
+
+msgid "Could not tag messages: {e}"
+msgstr ""
+
+msgid "Could not update messages: {e}"
+msgstr ""
+
+msgid "Keys are managed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+msgid "Certificate directory"
+msgstr ""
+
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
+msgid "Version {n} of {total}"
+msgstr ""
+
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
+msgid "Mark as read when moved to Trash"
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""

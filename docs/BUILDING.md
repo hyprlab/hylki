@@ -53,7 +53,8 @@ CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 cargo build
 
 `tools/build-locale.sh` compiles `po/*.po` so a source-tree run picks them up;
 the Flatpak, the RPM, the Debian package and `install.sh` all do it as part of
-their own build.
+their own build. After changing a string, `tools/update-pot.sh` refreshes the
+template and the files translators work from.
 See [po/README.md](../po/README.md).
 
 ## Flatpak

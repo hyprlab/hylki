@@ -20,6 +20,7 @@ use crate::worker::send_journal::Written;
 use crate::worker::OutgoingMessage;
 
 use super::attachments::AttachmentTarget;
+use super::filter_run::FilterScope;
 use super::hand_off::{FileHandOff, HandOffTarget};
 use super::types::UnifiedView;
 use crate::ui::keymap::{Shortcut, WindowCompose};
@@ -785,7 +786,12 @@ pub(crate) enum AppMsg {
     /// Right-click on the sidebar's Contacts row: the external app.
     LaunchGnomeContacts,
     /// Contact editor writes (run on a background thread against EDS).
-    SaveContact { book_uid: String, vcard: String },
+    SaveContact {
+        book_uid: String,
+        /// The card as the editor opened with it.
+        from: String,
+        vcard: String,
+    },
     /// A new contact, into the book picked in the editor (`None`: the
     /// default one).
     CreateContact {
@@ -1035,7 +1041,7 @@ pub(crate) enum AppMsg {
     // ---- on_undo (undo.rs) ----
     /// Ctrl+Z: undo the most recent action.
     Undo,
-    /// Ctrl+Shift+Z / Ctrl+Y: put back what undo took away.
+    /// Ctrl+Shift+Z: put back what undo took away.
     Redo,
     /// An undone move landed and the folder has been reloaded: put the
     /// user on the restored messages (by Message-ID).
@@ -1427,15 +1433,15 @@ pub(crate) enum AppMsg {
     ExportLogTo(std::path::PathBuf),
 
     // ---- on_filter_run (filter_run.rs) ----
-    /// Run the filter rules over mail that is already in these (account,
-    /// folder) pairs (#198), rather than waiting for the next arrival. An
-    /// empty list means every account's Inbox.
-    ApplyFilters(Vec<(u32, u32)>),
-    /// A manual filter run has waited long enough: report what it managed.
-    FilterRunTimeout,
-    /// The progress dialog of a manual filter run was dismissed: it goes on
-    /// in the background and reports in the status bar instead (#198).
-    FilterRunToBackground,
+    /// Run the filter rules over mail that is already here (#198), rather
+    /// than waiting for the next arrival.
+    ApplyFilters(FilterScope),
+    /// The manual filter run of this number has waited long enough: report
+    /// what it managed.
+    FilterRunTimeout(u64),
+    /// The progress dialog of that run was dismissed: it goes on in the
+    /// background and reports in the status bar instead (#198).
+    FilterRunToBackground(u64),
     /// A folder's load has been to the server and back (#198).
     FolderSynced { account_id: u32, folder_id: u32 },
 
@@ -1728,6 +1734,12 @@ pub(crate) enum AppMsg {
         path: String,
         message_id: u32,
         items: Vec<Attachment>,
+    },
+    /// The attachments of a message could not be downloaded.
+    AttachmentsFailed {
+        account_id: u32,
+        path: String,
+        message_id: u32,
     },
     /// A message has attachments that are not on disk yet: fetch them.
     AttachmentsPending {

@@ -309,7 +309,8 @@ impl AppModel {
             | BulkAction::Unflag
             | BulkAction::DeleteForever
             | BulkAction::Snooze
-            | BulkAction::Unsnooze => return,
+            | BulkAction::Unsnooze
+            | BulkAction::ApplyFilters => return,
         };
         let messages = self.as_listed(messages);
         // (account, source path) → (dest path, uids, the rows for undo).

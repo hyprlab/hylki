@@ -1,0 +1,332 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Jimmy Scionti <jimmy.scionti@gmail.com>, 2026.
+# Gabriele Monaco <32201227+glemco@users.noreply.github.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-12-19 17:24+0100\n"
+"Last-Translator: Gabriele Monaco <32201227+glemco@users.noreply.github.com>\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 50.0\n"
+
+msgid "Tells the organizer you might be there"
+msgstr ""
+
+msgid "Tells the organizer you will not be there"
+msgstr ""
+
+msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
+msgid "The sender’s key was taken from the message."
+msgstr ""
+
+msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
+msgstr ""
+
+msgid "Fetch Sender’s Key"
+msgstr ""
+
+msgid "Trust This Key…"
+msgstr ""
+
+msgid "A pass proves the address was not forged, not that the message is safe."
+msgstr ""
+
+msgid "Open Messages"
+msgstr ""
+
+msgid "Close Others"
+msgstr ""
+
+msgid "Clear All"
+msgstr ""
+
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "Sequoia’s key store"
+msgstr ""
+
+msgid "Sequoia’s certificate store"
+msgstr ""
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Forget Passphrase"
+msgstr ""
+
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr ""
+
+msgid "Import one with gpgsm --import."
+msgstr ""
+
+msgid "Other People’s Certificates"
+msgstr ""
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Look up recipients’ keys"
+msgstr ""
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
+msgstr ""
+
+msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
+msgstr ""
+
+msgid "Compare the fingerprint with the one {uid} gives you in person or another way. Trusting an unchecked key lets an impostor’s signature pass."
+msgstr ""
+
+msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
+msgstr ""
+
+msgid "Drop actions on the row · up to {n}"
+msgstr ""
+
+msgid "Drop actions here"
+msgstr ""
+
+msgid "Drop an action here to hide it"
+msgstr ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Under the text"
+msgstr ""
+
+#. Above every group, as it is about them all.
+msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
+msgstr ""
+
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
+msgid "Drafts an agent prepared. You accept each edit."
+msgstr ""
+
+msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
+msgid "Replaces everything in place. Do not remove accounts first: that deletes their passwords."
+msgstr ""
+
+msgid "Off, a conversation’s messages show only in the reading pane."
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
+msgstr ""
+
+msgid "With “Ask each time”, the desktop asks before each link."
+msgstr ""
+
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "Remove Link"
+msgstr ""
+
+msgid "Next due {date}"
+msgstr ""
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
+msgstr ""
+
+msgid ""
+"A clean, fast home for your mail.\n"
+"Setting up takes about a minute."
+msgstr ""
+
+msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
+msgstr ""
+
+msgid "A few popular choices. Everything can be changed later in Settings."
+msgstr ""
+
+msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
+msgstr ""
+
+msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
+msgstr ""
+
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr ""
+
+msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
+msgstr ""
+
+msgid "The draft is not an encrypted message."
+msgstr ""
+
+msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
+msgstr ""
+
+msgid "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign with S/MIME in the Send menu."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt."
+msgstr ""
+
+msgid "Could not mark {len} message as not spam: {e}"
+msgid_plural "Could not mark {len} messages as not spam: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
+msgstr ""
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
+msgstr ""
+
+msgid "This account may not send from {address}. Your organization gives that right in Exchange."
+msgstr ""
+
+msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
+msgstr ""
+
+msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
+msgstr ""

@@ -227,7 +227,7 @@ These work with or without single-key shortcuts too, and most can be
 
 | Key | What it does |
 | --- | --- |
-| <kbd>Ctrl+K</kbd> | Command palette: type to find an action, a folder, a view, a tag or a smart folder, and Enter runs it; start with `>` for actions only |
+| <kbd>Ctrl+K</kbd> | Command palette: type to find an action, a folder, a view, a tag or a smart folder, and Enter runs it; start with `>` for actions only. Every shortcut that applies at that moment is there with its key, apart from the list's arrow keys and Gmail's cursor keys. While you are writing, the composer's come first; in the calendar, the calendar's |
 | <kbd>Ctrl+Shift+K</kbd> | Command palette with `>` already typed: actions only |
 | <kbd>Delete</kbd> | Delete the selected messages, or the message you are reading, in the main window or its own |
 | <kbd>Backspace</kbd> | Delete the selected messages, with the list focused |
@@ -236,10 +236,11 @@ These work with or without single-key shortcuts too, and most can be
 | <kbd>Shift+Delete</kbd> | Delete the selected messages permanently, without going to Trash, after asking |
 | <kbd>Ctrl+F</kbd> | Search the message list, or find in the message when it has the focus; in the message source, find in the source |
 | <kbd>Ctrl+I</kbd> | Load the blocked remote content of the message you are reading, as the bar's **Load** does, in the main window or a message's own |
+| <kbd>Ctrl+Y</kbd> | Apply the filters to the selected messages, or to the open folder when fewer than two are selected |
 | <kbd>Ctrl+P</kbd> | Print the message you are reading |
 | <kbd>Ctrl+Shift+P</kbd> | Preview before printing |
 | <kbd>Ctrl+Z</kbd> | Undo the last action (a move, a delete, a star) |
-| <kbd>Ctrl+Shift+Z</kbd> <kbd>Ctrl+Y</kbd> | Redo it |
+| <kbd>Ctrl+Shift+Z</kbd> | Redo it |
 | <kbd>F5</kbd> | Check for new mail, as Refresh does |
 | <kbd>Ctrl+Shift+S</kbd> | Reveal the status bar (also: long-press Refresh) |
 | <kbd>F9</kbd> | Collapse or expand the sidebar, as the sidebar button does (in Focus Mode, slide it out over the panes) |
@@ -268,7 +269,8 @@ and the one before, <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> to one by its place,
 [A message in its own window](DOCUMENTATION.md#a-message-in-its-own-window).
 
 In the composer, <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd> undo and redo
-your typing instead, and <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd> and
+your typing instead, <kbd>Ctrl+Y</kbd> redoes it too, there and in any text
+field, and <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd> and
 <kbd>Ctrl+U</kbd> set bold, italic and underline. <kbd>Ctrl+F</kbd> finds in
 the text you are writing: <kbd>Enter</kbd> or <kbd>Ctrl+G</kbd> goes to the
 next match, <kbd>Ctrl+Shift+G</kbd> to the one before, and <kbd>Esc</kbd> closes the find bar with the match selected, so
@@ -282,8 +284,11 @@ not a picture or a PDF (pictures and PDFs too, if Settings says so), and
 The same two keys work on an attachment beneath a message in the reader,
 reached with <kbd>Tab</kbd>.
 In Hylki's preview of a picture or a PDF, <kbd>Ctrl+P</kbd> prints that
-file rather than the message. In the attachments gallery's preview, <kbd>←</kbd> and
-<kbd>→</kbd> step to the previous and next one, and <kbd>Esc</kbd> closes it.
+file rather than the message. <kbd>←</kbd> and <kbd>→</kbd> step to the
+previous and next file, and <kbd>Esc</kbd> closes the preview, in the
+attachments gallery's preview too. In a PDF, <kbd>↑</kbd>, <kbd>↓</kbd>,
+<kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd>
+move through its pages.
 In the attachments gallery itself, <kbd>Ctrl+F</kbd> puts the cursor in
 its search.
 

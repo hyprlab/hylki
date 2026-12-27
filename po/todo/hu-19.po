@@ -1,0 +1,327 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr ""
+
+msgid "Other Font…"
+msgstr ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+msgid "address book vCard"
+msgstr ""
+
+msgid "System language ({language})"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "No PDF writer is available on this system"
+msgstr ""
+
+msgid "No Preview"
+msgstr ""
+
+msgid "Saved {name}"
+msgstr ""
+
+msgid "Filled in by Mail Merge"
+msgstr ""
+
+msgid "Sans Serif"
+msgstr ""
+
+msgid "Serif"
+msgstr ""
+
+msgid "Monospace"
+msgstr ""
+
+msgid "Grammar check failed: {error}"
+msgstr ""
+
+msgid "No suggestions"
+msgstr ""
+
+msgid "Remove Link"
+msgstr ""
+
+msgid "Spelling Language"
+msgstr ""
+
+msgid "Heading 1"
+msgstr ""
+
+msgid "Heading 2"
+msgstr ""
+
+msgid "Heading 3"
+msgstr ""
+
+msgid "Preformatted"
+msgstr ""
+
+msgid "Decrease indent"
+msgstr ""
+
+msgid "Increase indent"
+msgstr ""
+
+msgid "Insert emoji"
+msgstr ""
+
+msgid "Insert picture"
+msgstr ""
+
+msgid "Paragraph style"
+msgstr ""
+
+msgid "Font"
+msgstr ""
+
+msgid "Font size"
+msgstr ""
+
+msgid "Text color"
+msgstr ""
+
+msgid "Highlight"
+msgstr ""
+
+msgid "No highlight"
+msgstr ""
+
+msgid "Fewer formatting tools"
+msgstr ""
+
+msgid "More formatting tools"
+msgstr ""
+
+msgid "Pictures"
+msgstr ""
+
+msgid "Insert Picture"
+msgstr ""
+
+msgid "Could not read the task lists: {e}"
+msgstr ""
+
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
+msgid "All Tasks"
+msgstr ""
+
+msgid "Next due {date}"
+msgstr ""
+
+msgid "Task completed"
+msgstr ""
+
+msgid "Task moved"
+msgstr ""
+
+msgid "Task deleted"
+msgstr ""
+
+msgid "Task Lists"
+msgstr ""
+
+msgid "Show Only This List"
+msgstr ""
+
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This Week"
+msgstr ""
+
+msgid "Completed ({n})"
+msgstr ""
+
+msgid "Add to {list}"
+msgstr ""
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+msgid "No Task Lists"
+msgstr ""
+
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "No Tasks"
+msgstr ""
+
+msgid "Delete “{task}”?"
+msgstr ""
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Show or hide favorites"
+msgstr ""
+
+msgid "Show or hide labels"
+msgstr ""
+
+msgid "Labels ({len})"
+msgstr ""
+
+msgid "Labels"
+msgstr ""
+
+msgid "Remove from Favorites"
+msgstr ""
+
+msgid "Add to Favorites"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Show each smart folder"
+msgstr ""
+
+msgid "Show each address book"
+msgstr ""
+
+msgid "Edit Smart Folder…"
+msgstr ""
+
+msgid "Delete Smart Folder…"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""

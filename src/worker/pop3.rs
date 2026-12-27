@@ -198,7 +198,9 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             }
             MailRequest::LoadMessages { folder_id, path }
             | MailRequest::SyncFolder { folder_id, path } => {
-                self.on_load_messages(folder_id, path).await
+                self.on_load_messages(folder_id, path).await;
+                // However it went, as on IMAP (#198).
+                (self.emit)(WorkerEvent::FolderSynced { folder_id });
             }
 
             MailRequest::LoadBody {
@@ -623,10 +625,13 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                     items,
                 });
             }
-            Err(e) => emit(WorkerEvent::net_error(i18n_f(
-                "Could not load attachments: {e}",
-                &[("e", &(e).to_string())],
-            ))),
+            Err(e) => {
+                emit(WorkerEvent::net_error(i18n_f(
+                    "Could not load attachments: {e}",
+                    &[("e", &(e).to_string())],
+                )));
+                emit(WorkerEvent::AttachmentsFailed { path, message_id });
+            }
         }
     }
 

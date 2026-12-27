@@ -26,8 +26,34 @@ pub(super) fn sync_contact_books(sender: &ComponentSender<AppModel>, force: bool
         if crate::contacts::carddav::sync_books(force) {
             s.input(AppMsg::ContactBooksSynced);
         }
+        tell_contact_notices(&s);
     });
 }
+
+/// [`sync_contact_books`] for the books Hylki syncs itself, which nothing
+/// else brings up to date (#882).
+pub(super) fn sync_own_contact_books(sender: &ComponentSender<AppModel>) {
+    if demo_mode() {
+        return;
+    }
+    let s = sender.clone();
+    std::thread::spawn(move || {
+        if crate::contacts::carddav::sync_own_books() {
+            s.input(AppMsg::ContactBooksSynced);
+        }
+        tell_contact_notices(&s);
+    });
+}
+
+/// Tell what became of changes to contacts sent to their server late.
+fn tell_contact_notices(sender: &ComponentSender<AppModel>) {
+    for text in crate::contacts::online::take_notices() {
+        sender.input(AppMsg::Notice(text));
+    }
+}
+
+/// How often the address books Hylki syncs itself are.
+const OWN_SYNC_EVERY: u32 = 15 * 60;
 
 /// Runs a contact write off the main thread (EDS is talked to over
 /// blocking D-Bus) and reports its error, if any, as ContactWriteDone.
@@ -39,6 +65,7 @@ fn spawn_contact_write(
     std::thread::spawn(move || {
         let err = write();
         s.input(AppMsg::ContactWriteDone(err));
+        tell_contact_notices(&s);
     });
 }
 
@@ -380,9 +407,13 @@ impl AppModel {
 
             AppMsg::LaunchGnomeContacts => crate::ui::contacts_browser::launch_gnome_contacts(),
 
-            AppMsg::SaveContact { book_uid, vcard } => {
+            AppMsg::SaveContact {
+                book_uid,
+                from,
+                vcard,
+            } => {
                 spawn_contact_write(&sender, move || {
-                    let result = crate::contacts::modify_contact(&book_uid, &vcard);
+                    let result = crate::contacts::save_contact(&book_uid, &from, &vcard);
                     result.err()
                 });
             }
@@ -699,6 +730,11 @@ impl AppModel {
 pub(super) fn start_contacts_sync(sender: &ComponentSender<AppModel>) {
     if !demo_mode() {
         sync_contact_books(sender, false, 5000);
+        let s = sender.clone();
+        gtk::glib::timeout_add_seconds_local(OWN_SYNC_EVERY, move || {
+            sync_own_contact_books(&s);
+            gtk::glib::ControlFlow::Continue
+        });
     }
     // Contacts is read and listed in the background, so the first visit
     // shows it at once (#477); a visit re-reads it to catch up.

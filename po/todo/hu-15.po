@@ -1,0 +1,338 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "To needs the field that holds the address, such as {{Email}}."
+msgstr ""
+
+msgid "No row has an address to send to."
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "In {places}"
+msgstr ""
+
+msgid "Takes under a minute"
+msgstr ""
+
+msgid "Takes about a minute"
+msgstr ""
+
+msgid "Takes about {n} minute"
+msgid_plural "Takes about {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Takes about {n} hour"
+msgid_plural "Takes about {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Mail Merge"
+msgstr ""
+
+msgid "Send to"
+msgstr ""
+
+msgid "A CSV file"
+msgstr ""
+
+msgid "CSV file"
+msgstr ""
+
+msgid "Its first row names the fields."
+msgstr ""
+
+msgid "Fields"
+msgstr ""
+
+msgid "Leave these fields empty"
+msgstr ""
+
+msgid "Limit sending rate"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "per minute"
+msgstr ""
+
+msgid "per hour"
+msgstr ""
+
+msgid "{n} of {total}"
+msgstr ""
+
+msgid "Not in {source}"
+msgstr ""
+
+msgid "{n} row has no address and is left out."
+msgid_plural "{n} rows have no address and are left out."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send {n} Message"
+msgid_plural "Send {n} Messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Choose a CSV File"
+msgstr ""
+
+msgid "CSV files"
+msgstr ""
+
+msgid "The file could not be read: {error}"
+msgstr ""
+
+msgid "No Matching Messages"
+msgstr ""
+
+msgid "No message here passes the filters."
+msgstr ""
+
+#. The scope button beside it says where it looks.
+msgid "Search…"
+msgstr ""
+
+msgid "Searching the server…"
+msgstr ""
+
+msgid "Has Attachments"
+msgstr ""
+
+msgid "Addressed to Me"
+msgstr ""
+
+msgid "From Contacts"
+msgstr ""
+
+msgid "High Importance"
+msgstr ""
+
+msgid "Untagged"
+msgstr ""
+
+msgid "Customize Columns…"
+msgstr ""
+
+msgid "This account (except Trash and Junk)"
+msgstr ""
+
+msgid "All folders (except Trash and Junk)"
+msgstr ""
+
+msgid "Everywhere"
+msgstr ""
+
+msgid "This account"
+msgstr ""
+
+msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, Trash and Junk included."
+msgstr ""
+
+msgid "Only the folder or view the list is showing."
+msgstr ""
+
+msgid "Every folder of this account, Trash and Junk included."
+msgstr ""
+
+msgid "me"
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
+msgid "Drag to resize, double-click for the usual width"
+msgstr ""
+
+msgid "High importance"
+msgstr ""
+
+msgid "Low importance"
+msgstr ""
+
+msgid "Forwarded"
+msgstr ""
+
+msgid "Snoozed until {when}"
+msgstr ""
+
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
+msgid "In {folder}"
+msgstr ""
+
+msgid "Last 7 days"
+msgstr ""
+
+msgid "Last 14 days"
+msgstr ""
+
+msgid "Older"
+msgstr ""
+
+msgid "{n} conversation selected"
+msgid_plural "{n} conversations selected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} message selected"
+msgid_plural "{n} messages selected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Verification code:"
+msgstr ""
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
+msgid "Not sent:"
+msgstr ""
+
+msgid "The actions above the list apply to all of them."
+msgstr ""
+
+msgid "Show Message"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Always Allow Sender"
+msgstr ""
+
+msgid "Show this message in light or dark mode. Other messages are not affected."
+msgstr ""
+
+msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Show quoted text"
+msgstr ""
+
+msgid "Hide quoted text"
+msgstr ""
+
+msgid "Copy Address"
+msgstr ""
+
+msgid "Click to open this message"
+msgstr ""
+
+msgid "Repeats every {n} day"
+msgid_plural "Repeats every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} week"
+msgid_plural "Repeats every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} month"
+msgid_plural "Repeats every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} year"
+msgid_plural "Repeats every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Canceled"
+msgstr ""
+
+msgid "Organized by {name}"
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
+msgid "Tells the organizer you might be there"
+msgstr ""
+
+msgid "Tells the organizer you will not be there"
+msgstr ""
+
+msgid "Translate"
+msgstr ""
+
+msgid "Encrypted messages are not sent for translation."
+msgstr ""
+
+msgid "The message has not loaded yet."
+msgstr ""
+
+msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
+msgid "From:"
+msgstr ""
+
+msgid "Bcc:"
+msgstr ""
+
+msgid "Date:"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "{name} asked for a read receipt."
+msgstr ""
+
+msgid "{name} asked for a read receipt, to be sent to {addr}."
+msgstr ""
+
+msgid "Send Receipt"
+msgstr ""
+
+msgid "Tells the sender you opened this message"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Sends nothing and stops asking"
+msgstr ""
+
+msgid "The sender’s key was taken from the message."
+msgstr ""
+
+msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
+msgstr ""

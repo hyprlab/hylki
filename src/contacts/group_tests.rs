@@ -480,7 +480,7 @@ fn live_move() {
             .collect::<Vec<_>>()
     };
     let (uid, stored) = find(from).pop().expect("made in the first book");
-    let mut c = super::parse_vcard_details(&stored).unwrap();
+    let mut c = super::parse_vcard_details(&stored, true).unwrap();
     c.raw_vcard = stored;
     println!("photo bytes: {:?}", c.photo.as_ref().map(Vec::len));
     let moved = super::moved_vcard(&c);
@@ -488,7 +488,7 @@ fn live_move() {
     assert!(find(from).is_empty(), "gone from the first book");
     let (new_uid, there) = find(to).pop().expect("in the second book");
     println!("=== in the second book:\n{there}");
-    assert!(super::parse_vcard_details(&there).unwrap().photo.is_some());
+    assert!(super::parse_vcard_details(&there, true).unwrap().photo.is_some());
     super::delete_contact(to, &new_uid).unwrap();
 }
 
@@ -534,7 +534,7 @@ fn live_copy_into_group() {
     }
     super::create_contact(from, card).unwrap();
     let (src_uid, stored) = find(from, by_name).pop().expect("made");
-    let mut c = super::parse_vcard_details(&stored).unwrap();
+    let mut c = super::parse_vcard_details(&stored, true).unwrap();
     c.raw_vcard = stored;
     let member = super::Member {
         name: c.name.clone(),
@@ -629,7 +629,7 @@ fn live_move_group() {
     )
     .unwrap();
     let (person_uid, stored) = find(from, person_q).pop().unwrap();
-    let mut person = super::parse_vcard_details(&stored).unwrap();
+    let mut person = super::parse_vcard_details(&stored, true).unwrap();
     person.raw_vcard = stored;
     let member = super::Member {
         name: person.name.clone(),

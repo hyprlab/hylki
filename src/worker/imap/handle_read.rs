@@ -21,6 +21,7 @@ use crate::worker::imap::prefetch::{
 use crate::worker::imap::retry::{
     load_bodies_retry, load_body_retry, load_messages_retry, load_raw_retry, load_source_retry,
 };
+use crate::worker::imap::snooze::search_message_ids;
 use crate::worker::imap::structure::structure_attachments;
 use crate::worker::imap::sweep::{emit_body_hits, selected_chip_count, selected_total};
 use crate::worker::imap::watch::{watch_active_folder, watchable};
@@ -384,6 +385,7 @@ impl<E: Emit> ImapWorker<E> {
                     "Could not load attachments: {e}",
                     &[("e", &(e).to_string())],
                 )));
+                emit(WorkerEvent::AttachmentsFailed { path, message_id });
             }
         }
         After::Done
@@ -430,11 +432,13 @@ impl<E: Emit> ImapWorker<E> {
         let account = &self.account;
         let session = &mut self.session;
         let emit = &self.emit;
-        // A folder at a time: SELECT, then a HEADER search. Servers
+        // A folder at a time: EXAMINE, then a HEADER search: the id comes
+        // from a link, and looking for it changes nothing. Servers
         // whose header index lags (see UndoMove below) are the reason
         // the cache is asked first; this is the fallback for a message
         // Hylki has never listed.
         let sess = ensured(session);
+        let wanted = std::slice::from_ref(&message_id);
         let mut hit: Option<(String, u32)> = None;
         match list_folders(
             account_id,
@@ -446,15 +450,13 @@ impl<E: Emit> ImapWorker<E> {
         {
             Ok(folders) => {
                 for f in folders {
-                    if sel(sess, &f.path).await.is_err() {
+                    if exam(sess, &f.path).await.is_err() {
                         continue;
                     }
-                    let Ok(set) =
-                        search_uids(sess, format!("HEADER Message-ID \"{message_id}\"")).await
-                    else {
+                    let Ok(uids) = search_message_ids(sess, wanted).await else {
                         continue;
                     };
-                    if let Some(uid) = set.into_iter().max() {
+                    if let Some(uid) = uids.into_iter().max() {
                         hit = Some((f.path.clone(), uid));
                         break;
                     }

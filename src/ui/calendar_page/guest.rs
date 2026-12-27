@@ -19,14 +19,14 @@ use crate::calendar::answer::{self, Answer};
 use crate::calendar::edit::{Change, Scope};
 use crate::calendar::model::{Comp, Occ};
 use crate::calendar::prefs::{CalendarPrefs, Dropped};
-use crate::calendar::store::{self, Backend, CalKind};
+use crate::calendar::store::{self, Backend, CalInfo, CalKind};
+use crate::calendar::time::Stamp;
 use crate::i18n::{i18n, i18n_f};
 
-/// The most occurrences declined when those from one on are deleted, and
-/// how far ahead they are looked for. Each is a write to the server; the
-/// ones after are hidden all the same.
-const FOLLOWING: usize = 100;
-const AHEAD: i64 = 2 * 366 * 86_400;
+/// Whether those from `rid` on are the whole of `master`'s series.
+fn from_the_first(master: &Comp, rid: &Stamp) -> bool {
+    master.anchor().is_none_or(|f| rid.wall() <= f.wall())
+}
 
 impl CalendarPage {
     /// Whether deleting `occ` over `scope` has to be a decline instead.
@@ -40,7 +40,7 @@ impl CalendarPage {
         let whole = match scope {
             Scope::All => true,
             Scope::This => false,
-            Scope::ThisAndFuture => m.anchor().is_none_or(|f| rid.wall() <= f.wall()),
+            Scope::ThisAndFuture => from_the_first(m, rid),
         };
         let Some(cal) = self.cal(&occ.key.calendar) else {
             return false;
@@ -50,6 +50,21 @@ impl CalendarPage {
             && cal.kind == CalKind::Remote
             && !crate::calendar::server_invites(&cal.uid)
             && is_guest(m, Some(cal), &self.ctx.borrow().me)
+    }
+
+    /// Whether an answer for `occ` over `scope` has to be given to each
+    /// occurrence by itself. Google drops the earlier ones written out with
+    /// the answer they had, and the new one would be theirs too.
+    pub(super) fn answers_each(&self, occ: &Occ, scope: Scope) -> bool {
+        let Some(rid) = occ.rid.as_ref().or(occ.comp.rid.as_ref()) else {
+            return false;
+        };
+        scope == Scope::ThisAndFuture
+            && self.backend == Backend::Eds
+            && self.cal(&occ.key.calendar).is_some_and(CalInfo::on_google)
+            && self
+                .master(&occ.key)
+                .is_some_and(|m| m.repeats() && !from_the_first(&m, rid))
     }
 
     /// Decline `occ` over `scope`, and hide what that covers.
@@ -71,20 +86,13 @@ impl CalendarPage {
         // One by one: Google drops a guest's occurrences written as the
         // series has them, so declining the series from one on declines
         // those before it too.
-        let occs: Vec<Occ> = if scope == Scope::This {
+        let now = crate::datefmt::now();
+        let occs = if scope == Scope::This {
             vec![occ.clone()]
         } else {
-            let mut v: Vec<Occ> = l
-                .book
-                .occurrences(&cal, &mut l.zones, occ.start, occ.start + AHEAD)
-                .into_iter()
-                .filter(|o| o.key.uid == uid && o.start >= occ.start)
-                .collect();
-            v.sort_by_key(|o| o.start);
-            v.truncate(FOLLOWING);
-            v
+            answer::following(occ, &l.book, &me, "DECLINED", now, &mut l.zones).occs
         };
-        let mut given = answer::each(&occs, series, &me, "DECLINED", crate::datefmt::now(), &mut l.zones);
+        let mut given = answer::each(&occs, series, &me, "DECLINED", now, &mut l.zones);
         let before = store::whole(&l.book, &uid);
         let mark = Dropped {
             calendar: cal.clone(),

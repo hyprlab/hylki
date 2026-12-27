@@ -165,12 +165,13 @@ impl ContactsPage {
         let entry = gtk::Entry::new();
         entry.set_text(&own);
         entry.set_activates_default(true);
-        let dialog = adw::AlertDialog::new(
-            Some(&i18n("Rename Address Book")),
-            Some(&i18n(
-                "The name is used here only. GNOME Contacts and Evolution keep the book’s own.",
-            )),
-        );
+        // No other app shows a book Hylki syncs itself.
+        let what = if crate::contacts::online::is_own_uid(&uid) {
+            i18n("The name is used here only.")
+        } else {
+            i18n("The name is used here only. GNOME Contacts and Evolution keep the book’s own.")
+        };
+        let dialog = adw::AlertDialog::new(Some(&i18n("Rename Address Book")), Some(&what));
         dialog.set_extra_child(Some(&entry));
         dialog.add_response("cancel", &i18n("Cancel"));
         if given {

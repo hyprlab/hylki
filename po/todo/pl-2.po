@@ -1,0 +1,355 @@
+# Polish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-26 20:07+0200\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Email label"
+msgstr ""
+
+msgid "Phone label"
+msgstr ""
+
+msgid "Address label"
+msgstr ""
+
+msgid "Website label"
+msgstr ""
+
+msgid "Street"
+msgstr ""
+
+msgid "Apartment or suite"
+msgstr ""
+
+msgid "PO box"
+msgstr ""
+
+msgid "City"
+msgstr ""
+
+msgid "State or region"
+msgstr ""
+
+msgid "Postal code"
+msgstr ""
+
+msgid "Country"
+msgstr ""
+
+msgid "Hylki Address Book"
+msgstr ""
+
+msgid "Enter the password to sign in."
+msgstr ""
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid "GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr ""
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr ""
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "{name} could not be saved on the server and is now in the Hylki Address Book. {reason}"
+msgstr ""
+
+msgid "{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid "Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
+msgid "Enter the server’s address."
+msgstr ""
+
+msgid "“{text}” is not a server address."
+msgstr ""
+
+msgid "The address must start with https:// or http://."
+msgstr ""
+
+msgid "The server’s certificate could not be verified: {error}"
+msgstr ""
+
+msgid "Could not connect to the server."
+msgstr ""
+
+msgid "{n} address book"
+msgid_plural "{n} address books"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} contact, kept by Hylki"
+msgid_plural "{n} contacts, kept by Hylki"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{books} · kept by GNOME Contacts and Evolution"
+msgstr ""
+
+msgid "Contacts is switched off for this account in GNOME Online Accounts."
+msgstr ""
+
+msgid "Looking for address books…"
+msgstr ""
+
+msgid "This address book is switched off in Evolution."
+msgstr ""
+
+msgid "Evolution Data Server is not available"
+msgstr ""
+
+msgid "The directory needs a sign-in. Add one in Settings → Contacts."
+msgstr ""
+
+msgid "The directory did not accept the password."
+msgstr ""
+
+msgid "The directory’s certificate could not be verified."
+msgstr ""
+
+msgid "The directory’s certificate could not be verified: {error}"
+msgstr ""
+
+msgid "Could not connect to {server} over TLS. Check the server, the port and that it takes LDAPS."
+msgstr ""
+
+msgid "Could not connect to {server}. Check the server and the port."
+msgstr ""
+
+msgid "Could not start StartTLS with {server}: the server does not offer it, or its certificate is not trusted."
+msgstr ""
+
+msgid "Could not reach {server}. Check the server’s name and the network."
+msgstr ""
+
+msgid "The directory needs a password. Add it in Settings → Contacts."
+msgstr ""
+
+msgid "{name} did not answer: {error}"
+msgstr ""
+
+msgid "No Thunderbird address books were found in this folder"
+msgstr ""
+
+msgid "A contact needs a name, an email address or a phone number"
+msgstr ""
+
+msgid "The contact is too large"
+msgstr ""
+
+msgid "UTF-16 files are not supported"
+msgstr ""
+
+msgid "The file is not a text file"
+msgstr ""
+
+msgid "The file is larger than {size} MB"
+msgstr ""
+
+msgid "Personal Address Book"
+msgstr ""
+
+msgid "Collected Addresses"
+msgstr ""
+
+msgid "This is not a Thunderbird address book"
+msgstr ""
+
+msgid "{n} person, in Bcc"
+msgid_plural "{n} people, in Bcc"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} person"
+msgid_plural "{n} people"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Turn on Console mode in Settings → System."
+msgstr ""
+
+msgid "No templates yet. Save one from the composer’s ⋯ menu with Save as Template."
+msgstr ""
+
+msgid "New Message from Template"
+msgstr ""
+
+msgid "Insert Template"
+msgstr ""
+
+msgid "The template goes in where the cursor is."
+msgstr ""
+
+msgid "Templates"
+msgstr ""
+
+msgid "Template saved to {folder} in {account}"
+msgstr ""
+
+msgid "Could not load the template."
+msgstr ""
+
+msgid "Message discarded"
+msgstr ""
+
+msgid "This account has no Drafts folder."
+msgstr ""
+
+msgid "This account has no Templates folder."
+msgstr ""
+
+msgid ""
+"{count} message will be erased from the server.\n"
+"This cannot be undone."
+msgid_plural ""
+"{count} messages will be erased from the server.\n"
+"This cannot be undone."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Empty Trash in Every Account?"
+msgstr ""
+
+msgid "Empty Junk in Every Account?"
+msgstr ""
+
+msgid ""
+"Every message in them will be erased from the server.\n"
+"This cannot be undone."
+msgstr ""
+
+msgid "{count} message"
+msgid_plural "{count} messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "The forward of filter {rule} was refused. The message stays where it is and will be tried again."
+msgstr ""
+
+msgid "The forward of filter {rule} is waiting in the Outbox"
+msgstr ""
+
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
+
+msgid "started {n} forward"
+msgid_plural "started {n} forwards"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "marked {n} message as read"
+msgid_plural "marked {n} messages as read"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "deleted {n} message"
+msgid_plural "deleted {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. Matches that needed nothing: the rules had already done their
+#. work on an earlier sync (#201). Saying "none matched" here
+#. made working rules look broken.
+msgid "Filters looked at {n} message"
+msgid_plural "Filters looked at {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Disable"
+msgstr ""

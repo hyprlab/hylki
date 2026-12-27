@@ -1,0 +1,316 @@
+# Polish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-26 20:07+0200\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Add and remove stars"
+msgstr ""
+
+msgid "Add and remove tags"
+msgstr ""
+
+msgid "Move and archive"
+msgstr ""
+
+msgid "See open conversation"
+msgstr ""
+
+msgid "The one you are reading, as you read it."
+msgstr ""
+
+msgid "Read and edit open drafts"
+msgstr ""
+
+msgid "Drafts an agent prepared. You accept each edit."
+msgstr ""
+
+msgid "Include drafts you started"
+msgstr ""
+
+msgid "What you are writing, unsaved text too."
+msgstr ""
+
+msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
+msgstr ""
+
+msgid "Allow AI agent access"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
+msgid "Command for the agent"
+msgstr ""
+
+msgid "Address books and directories"
+msgstr ""
+
+msgid "People in your mail"
+msgstr ""
+
+msgid "From every account, shared or not."
+msgstr ""
+
+msgid "Full access"
+msgstr ""
+
+msgid "Every folder but Trash and Junk."
+msgstr ""
+
+msgid "Trash and Junk are hidden until you allow them."
+msgstr ""
+
+msgid "Reset Permissions?"
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
+msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
+msgstr ""
+
+msgid "Replaces everything in place. Do not remove accounts first: that deletes their passwords."
+msgstr ""
+
+msgid "Off, a conversation’s messages show only in the reading pane."
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "In the reading pane."
+msgstr ""
+
+msgid "Fold earlier messages"
+msgstr ""
+
+msgid "The newest always opens."
+msgstr ""
+
+msgid "Reply editor position"
+msgstr ""
+
+msgid "Following the reading order puts it where the conversation ends."
+msgstr ""
+
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "Dates follow the system unless a format is chosen here."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Fold the sidebar"
+msgstr ""
+
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
+
+msgid "Show column headings"
+msgstr ""
+
+msgid "Everything but the sidebar toggle goes into ⋯."
+msgstr ""
+
+msgid "Tag chips hide with it."
+msgstr ""
+
+msgid "Tags and labels under the text"
+msgstr ""
+
+msgid "Hide stars"
+msgstr ""
+
+msgid "Hide attachment icons"
+msgstr ""
+
+msgid "Open messages in Reader View."
+msgstr ""
+
+msgid "Instant new mail (push)"
+msgstr ""
+
+msgid "Microsoft 365 accounts check at the interval above."
+msgstr ""
+
+msgid "Save data on metered connections"
+msgstr ""
+
+msgid "New mail still arrives. Nothing else is fetched ahead."
+msgstr ""
+
+msgid "For new mail and errors, while the window is in the background."
+msgstr ""
+
+msgid "Read receipts"
+msgstr ""
+
+msgid "When someone opens mail you asked a receipt for."
+msgstr ""
+
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "Always notify about codes"
+msgstr ""
+
+msgid "Even with desktop notifications off."
+msgstr ""
+
+msgid "After copying from a notification"
+msgstr ""
+
+msgid "Leave as is"
+msgstr ""
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+msgid "Automatic uses single lines in wide windows."
+msgstr ""
+
+msgid "Resize the list with the window"
+msgstr ""
+
+msgid "Off, it keeps its width and the reader resizes."
+msgstr ""
+
+msgid "Off also stops downloading previews."
+msgstr ""
+
+msgid "Group by date"
+msgstr ""
+
+msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr ""
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr ""
+
+msgid "Gives the subject its full width."
+msgstr ""
+
+msgid "Tint tagged messages"
+msgstr ""
+
+msgid "In the color of its first tag."
+msgstr ""
+
+msgid "Search and Selection"
+msgstr ""
+
+msgid "Search field position"
+msgstr ""
+
+msgid "Search starts in"
+msgstr ""
+
+msgid "Selection bar position"
+msgstr ""
+
+msgid "Swipe Actions"
+msgstr ""
+
+msgid "Left deletes, right archives. Drag with the mouse or swipe with two fingers."
+msgstr ""
+
+msgid "Raise it if swipes stop short. Mouse drags are unaffected."
+msgstr ""
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "For the single-line layout. Drag columns to reorder them or out to remove them. Due Date shows only for Microsoft 365 mail."
+msgstr ""
+
+msgid "Fit columns to the list"
+msgstr ""
+
+msgid "Off, a narrow list scrolls sideways."
+msgstr ""
+
+msgid "No telemetry is collected and no analytics are sent."
+msgstr ""
+
+msgid "Pre-load remote content for the next messages"
+msgstr ""
+
+msgid "Remove trackers from links"
+msgstr ""
+
+msgid "Off hides the banner. Remote content stays blocked."
+msgstr ""
+
+msgid "Sends a hash of the sender’s address to Gravatar."
+msgstr ""
+
+msgid "Send read receipts"
+msgstr ""
+
+#. Not "On This Computer": that names an account kind.
+msgid "Stored Mail"
+msgstr ""
+
+msgid "Encrypt stored mail"
+msgstr ""

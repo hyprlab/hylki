@@ -6,7 +6,7 @@ use crate::models::{FolderKind, Message};
 use crate::worker::MailRequest;
 
 use super::filter_actions::{plan_actions, ForwardJob, PlanContext};
-use super::filter_run::FolderTally;
+use super::filter_run::{ByHand, FolderTally};
 use super::model::AppModel;
 use super::msg::AppMsg;
 
@@ -109,23 +109,24 @@ impl AppModel {
     /// this sync (paired with their destination path) so the caller can still
     /// count them as new mail when notifying.
     ///
-    /// A manual run (#198) adds the folder it was pointed at to the pass, even
-    /// when that is not the Inbox, and tallies what the rules did there so the
-    /// run can report it.
+    /// A manual run (#198) adds the folder it was pointed at to the pass, or
+    /// the messages of it that were selected (#888), even when that is not the
+    /// Inbox, and tallies what the rules did there so the run can report it.
     pub(super) fn apply_filters(
         &mut self,
         account_id: u32,
         folder_id: u32,
         messages: Vec<Message>,
     ) -> (Vec<Message>, Vec<(Message, String)>) {
-        let manual = self
+        let key = (account_id, folder_id);
+        let run = self
             .filter_run
             .as_ref()
-            .is_some_and(|r| r.folders.contains_key(&(account_id, folder_id)));
-        let followup = self.filter_followups.remove(&(account_id, folder_id));
-        let (kept, filed, pass) =
-            self.filter_pass(account_id, folder_id, messages, manual || followup);
-        if manual {
+            .map_or(ByHand::None, |r| r.by_hand(key));
+        let in_run = run != ByHand::None;
+        let by_hand = run.and(self.filter_followups.remove(&key).unwrap_or_default());
+        let (kept, filed, pass) = self.filter_pass(account_id, folder_id, messages, &by_hand);
+        if in_run {
             self.filter_run_folder_pass(account_id, folder_id, pass);
         }
         (kept, filed)
@@ -201,17 +202,19 @@ impl AppModel {
     }
 
     /// One pass of the rules over a folder's messages. Returns what stays,
-    /// what was filed elsewhere, and (for a manual run) the pass's count:
-    /// how many messages were looked at, how many a rule matched, and how
-    /// many tags were put on and messages filed.
+    /// what was filed elsewhere, and (for a manual run) the count over the
+    /// messages it is for: how many were looked at, how many a rule matched,
+    /// and how many tags were put on and messages filed.
     fn filter_pass(
         &mut self,
         account_id: u32,
         folder_id: u32,
         messages: Vec<Message>,
-        manual: bool,
+        by_hand: &ByHand,
     ) -> (Vec<Message>, Vec<(Message, String)>, FolderTally) {
-        let Some(email) = self.filtered_account(account_id, folder_id, manual) else {
+        let manual = *by_hand != ByHand::None;
+        let is_inbox = self.inbox_of(account_id).map(|f| f.id) == Some(folder_id);
+        let Some(email) = self.filtered_account(account_id, is_inbox || manual) else {
             return (messages, Vec::new(), FolderTally::default());
         };
         self.purge_stale_auto_forwards();
@@ -223,14 +226,15 @@ impl AppModel {
         if rules.is_empty() {
             return (messages, Vec::new(), FolderTally::default());
         }
-        let checked = messages.len();
-        let mut matched = 0usize;
-        let mut tagged = 0usize;
-        let mut read = 0usize;
+        let mut tally = FolderTally::default();
+        // Every message purged, the run's or not.
         let mut deleted = 0usize;
         // Forwards to start once the loop is done with its borrows of the
         // rules: a forward is asynchronous (see `start_auto_forward`).
-        let mut to_forward: Vec<(Message, ForwardJob)> = Vec::new();
+        let mut to_forward: Vec<(Message, ForwardJob, bool)> = Vec::new();
+        // Mail a manual run is still forwarding: an automatic rule that moved
+        // or deleted it now could lose the forward.
+        let forwarding = self.forwarding_by_hand(account_id, folder_id);
         let own_addrs = self.own_identities(account_id);
         let now = crate::datefmt::now();
         let outbox = self.outbox_by_account.get(&account_id);
@@ -269,6 +273,13 @@ impl AppModel {
             None
         };
         for mut m in messages {
+            let asked = by_hand.covers(m.uid);
+            if !asked && (!is_inbox || forwarding.contains(&m.uid)) {
+                kept.push(m);
+                continue;
+            }
+            let count = usize::from(asked);
+            tally.checked += count;
             if own.iter().any(|a| a.eq_ignore_ascii_case(&m.from_addr)) {
                 kept.push(m);
                 continue;
@@ -280,16 +291,17 @@ impl AppModel {
             let matching: Vec<&&config::FilterRule> =
                 rules_matching(&rules, &m, body_hits, contacts.as_deref())
                     .into_iter()
+                    .filter(|&i| asked || !rules[i].manual_only)
                     .map(|i| {
-                        per_rule[i] += 1;
+                        per_rule[i] += count;
                         &rules[i]
                     })
                     .collect();
             if !matching.is_empty() {
-                matched += 1;
+                tally.matched += count;
             }
             if let Some(src) = &src {
-                tagged += self.tag_by_rules(account_id, src, &mut m, &matching);
+                tally.tagged += count * self.tag_by_rules(account_id, src, &mut m, &matching);
             }
             // A destination that vanished from the server keeps the mail in
             // the inbox rather than erroring it into limbo.
@@ -317,7 +329,8 @@ impl AppModel {
             if !plan.forwards.is_empty() {
                 for job in plan.forwards {
                     if !self.auto_forward_inflight.contains(&job.key) {
-                        to_forward.push((m.clone(), job));
+                        tally.forwarded += count;
+                        to_forward.push((m.clone(), job, asked));
                     }
                 }
                 kept.push(m);
@@ -337,7 +350,7 @@ impl AppModel {
                     },
                 );
                 m.unread = false;
-                read += 1;
+                tally.read += count;
             }
             if plan.delete {
                 still_pending.insert(m.uid);
@@ -354,6 +367,7 @@ impl AppModel {
                     },
                 );
                 deleted += 1;
+                tally.deleted += count;
                 continue;
             }
             match plan.move_to {
@@ -367,6 +381,7 @@ impl AppModel {
                         continue;
                     }
                     self.request_filter_move(account_id, src, &m, &dest, &matching_rules);
+                    tally.filed += count;
                     filed.push((m, dest));
                 }
                 None => kept.push(m),
@@ -379,7 +394,7 @@ impl AppModel {
                 .insert((account_id, folder_id), still_pending);
         }
         if manual {
-            log_rule_counts(&rules, &per_rule, checked, src.as_deref());
+            log_rule_counts(&rules, &per_rule, tally.checked, src.as_deref());
         }
         // The worker answers each purge with a `BulkComplete`, which would
         // otherwise end the count of somebody else's bulk action early.
@@ -387,29 +402,17 @@ impl AppModel {
             self.bulk_pending += deleted;
             self.update_busy_indicator();
         }
-        let forwarded = to_forward.len();
-        for (m, job) in to_forward {
-            self.start_auto_forward(m, job);
+        for (m, job, asked) in to_forward {
+            self.start_auto_forward(m, job, asked);
         }
-        let pass = FolderTally {
-            checked,
-            matched,
-            tagged,
-            filed: filed.len(),
-            forwarded,
-            read,
-            deleted,
-        };
-        (kept, filed, pass)
+        (kept, filed, tally)
     }
 
     /// The address of `account_id` when this pass runs the filters at all:
-    /// there are rules, and the folder is the account's Inbox or the run
-    /// was asked for by hand.
-    fn filtered_account(&self, account_id: u32, folder_id: u32, manual: bool) -> Option<String> {
-        if self.filters.is_empty()
-            || (!manual && self.inbox_of(account_id).map(|f| f.id) != Some(folder_id))
-        {
+    /// there are rules, and they are `wanted` (the folder is the account's
+    /// Inbox, or the run was asked for by hand).
+    fn filtered_account(&self, account_id: u32, wanted: bool) -> Option<String> {
+        if self.filters.is_empty() || !wanted {
             return None;
         }
         self.email_of(account_id)

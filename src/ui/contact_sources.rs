@@ -100,8 +100,9 @@ pub(super) struct ContactSources {
     books: Vec<crate::contacts::Book>,
     local_count: usize,
     list: gtk::ListBox,
-    add_btn: gtk::Button,
-    no_eds: gtk::Label,
+    /// Whether Evolution Data Server is there, which an LDAP directory
+    /// needs.
+    eds: bool,
     book_row: adw::ComboRow,
     /// Set while the book row's model is replaced, which fires its notify.
     book_guard: Rc<std::cell::Cell<bool>>,
@@ -278,7 +279,6 @@ impl SimpleComponent for ContactSources {
                                             set_tooltip_text: Some(&i18n("Look again for address books")),
                                             connect_clicked => ContactSourcesInput::Load,
                                         },
-                                        #[name = "add_btn"]
                                         gtk::Button {
                                             set_label: &i18n("Add Address Book…"),
                                             connect_clicked => ContactSourcesInput::Add,
@@ -291,15 +291,6 @@ impl SimpleComponent for ContactSources {
                                         connect_row_activated[sender] => move |_, row| {
                                             sender.input(ContactSourcesInput::Open(row.index() as usize));
                                         },
-                                    },
-                                    #[name = "no_eds"]
-                                    gtk::Label {
-                                        set_label: &i18n("Address books need Evolution Data Server, which is not installed. Install the evolution-data-server package (it runs without GNOME) and reopen this page."),
-                                        add_css_class: "dim-label",
-                                        set_wrap: true,
-                                        set_xalign: 0.0,
-                                        set_margin_top: 12,
-                                        set_visible: false,
                                     },
                                 },
                                 add = &adw::PreferencesGroup {
@@ -423,8 +414,7 @@ impl SimpleComponent for ContactSources {
             books: Vec::new(),
             local_count: 0,
             list: widgets.list.clone(),
-            add_btn: widgets.add_btn.clone(),
-            no_eds: widgets.no_eds.clone(),
+            eds: true,
             book_row: widgets.book_row.clone(),
             book_guard: Rc::new(std::cell::Cell::new(false)),
             toasts: widgets.toasts.clone(),
@@ -504,9 +494,7 @@ impl SimpleComponent for ContactSources {
             }
             ContactSourcesInput::Loaded { sources, eds } => {
                 self.sources = sources;
-                // Every kind that can be added is kept by EDS.
-                self.add_btn.set_sensitive(eds);
-                self.no_eds.set_visible(!eds);
+                self.eds = eds;
                 self.rebuild(&sender);
                 // An open page about a source follows it, wherever it is
                 // listed now, unless it holds a form being typed in. Only

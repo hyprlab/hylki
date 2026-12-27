@@ -1,0 +1,321 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "Save the Template?"
+msgstr ""
+
+msgid "Its changes have not been saved. Save them to the template, or discard them."
+msgstr ""
+
+msgid "Save Template"
+msgstr ""
+
+msgid "They prefer encrypted mail."
+msgstr ""
+
+msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "OpenPGP key from older mail: their recent mail came without it, so they may no longer read encrypted mail."
+msgstr ""
+
+msgid "OpenPGP key in your keyring."
+msgstr ""
+
+msgid "OpenPGP key sent with their mail (Autocrypt)."
+msgstr ""
+
+msgid "OpenPGP key passed on in someone else’s encrypted mail."
+msgstr ""
+
+msgid "OpenPGP key published by their mail domain (WKD)."
+msgstr ""
+
+msgid "OpenPGP key from the keyserver keys.openpgp.org."
+msgstr ""
+
+msgid "Cannot Merge an Encrypted Message"
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "Check the From Address"
+msgstr ""
+
+msgid "Insert merge field"
+msgstr ""
+
+msgid "Contact Groups"
+msgstr ""
+
+msgid "Choose a CSV File…"
+msgstr ""
+
+msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
+msgstr ""
+
+msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
+msgstr ""
+
+msgid "Encrypt to Keys You Have Not Checked?"
+msgstr ""
+
+msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
+msgstr ""
+
+msgid "OpenPGP Key"
+msgstr ""
+
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "The From has to be one address, such as Ann <ann@example.com>."
+msgstr ""
+
+msgid "“{address}” is not an email address."
+msgstr ""
+
+msgid "An Attachment Is Missing"
+msgstr ""
+
+msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
+msgstr ""
+
+msgid "Type a From address"
+msgstr ""
+
+msgid "Choose from your addresses"
+msgstr ""
+
+msgid "“{addr}” is a mail merge field. Send with Mail Merge…, in the menu beside Send."
+msgstr ""
+
+msgid "Check the Address"
+msgstr ""
+
+msgid "Mail Merge…"
+msgstr ""
+
+msgid "Request a read receipt"
+msgstr ""
+
+msgid "Not every mail app sends one."
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Translate what you wrote"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "No Signature"
+msgstr ""
+
+msgid "Insert Before the Text"
+msgstr ""
+
+msgid "Insert After the Text"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
+msgid "Show Original"
+msgstr ""
+
+msgid "Show Translation"
+msgstr ""
+
+msgid "{language} (the quoted message)"
+msgstr ""
+
+msgid "Other Languages"
+msgstr ""
+
+msgid "Translate into"
+msgstr ""
+
+msgid "Not Translated"
+msgstr ""
+
+msgid "This message is set to be encrypted, so its text is not sent for translation."
+msgstr ""
+
+msgid "Nothing to Translate Yet"
+msgstr ""
+
+msgid "Write something first, or select the text to translate."
+msgstr ""
+
+msgid "Could Not Translate"
+msgstr ""
+
+msgid "Save to Templates"
+msgstr ""
+
+msgid "More ways to save"
+msgstr ""
+
+msgid "Keep a copy in Templates to start new messages from"
+msgstr ""
+
+msgid "Save as Template"
+msgstr ""
+
+msgid "Send options"
+msgstr ""
+
+msgid "Look in"
+msgstr ""
+
+msgid "All Mail"
+msgstr ""
+
+msgid "Import from Mail"
+msgstr ""
+
+msgid "Import into"
+msgstr ""
+
+msgid "Search names and addresses"
+msgstr ""
+
+msgid "{n} selected"
+msgid_plural "{n} selected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Reading your mail…"
+msgstr ""
+
+msgid "No One New"
+msgstr ""
+
+msgid "Everyone in this mail is in Contacts already."
+msgstr ""
+
+msgid "No Results Found"
+msgstr ""
+
+msgid "Match a column to a name, an email address or a phone number."
+msgstr ""
+
+msgid "Import Contacts"
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
+msgid "Not imported"
+msgstr ""
+
+msgid "vCard files"
+msgstr ""
+
+msgid "The name used here and in Contacts. Left blank, it is {own}."
+msgstr ""
+
+msgid "The name used here and in Contacts; GNOME Contacts keeps its own. Left blank, it is {own}."
+msgstr ""
+
+msgid "Address books"
+msgstr ""
+
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Use this address book"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "Enter the user name."
+msgstr ""
+
+msgid "Enter the password."
+msgstr ""
+
+msgid "Recipients are looked up here as you type, and Contacts searches it too."
+msgstr ""
+
+msgid "Leave empty for a directory that needs no sign-in."
+msgstr ""
+
+msgid "The server took too long to answer."
+msgstr ""
+
+msgid "Kept by Evolution Data Server"
+msgstr ""
+
+msgid "The address books GNOME Contacts and Evolution keep on this computer."
+msgstr ""

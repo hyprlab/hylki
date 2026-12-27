@@ -641,13 +641,10 @@ fn modifier_key(
         s.input(AppMsg::ShowShortcuts);
         return Some(gtk::glib::Propagation::Stop);
     }
-    // Ctrl+Z undoes the last action, Ctrl+Shift+Z and Ctrl+Y put
-    // it back (#200). Text fields and the composer keep all three
-    // for their own text history.
+    // Ctrl+Z undoes the last action, Ctrl+Shift+Z puts it back (#200).
+    // Text fields and the composer keep both for their own text history.
     let undo_key = ctrl && !shift && keyval == gtk::gdk::Key::z;
-    let redo_key = ctrl
-        && ((shift && matches!(keyval, gtk::gdk::Key::z | gtk::gdk::Key::Z))
-            || keyval == gtk::gdk::Key::y);
+    let redo_key = ctrl && shift && matches!(keyval, gtk::gdk::Key::z | gtk::gdk::Key::Z);
     if undo_key || redo_key {
         if focus_is_text(window) || focus_in_compose(window) {
             return Some(gtk::glib::Propagation::Proceed);
@@ -671,9 +668,10 @@ fn modifier_key(
     }
     // The keys other mail apps use (#328), and any given in Settings. A
     // composer keeps them: Ctrl+U underlines there, and a reply should not
-    // start from the middle of another.
+    // start from the middle of another. A text field keeps Ctrl+Y, its redo,
+    // which it lets through when there is nothing to put back.
     if let Some((combo, action)) = keymap::held_shortcut(keyval, state) {
-        if focus_in_compose(window) {
+        if focus_in_compose(window) || (combo.redoes_text() && focus_is_text(window)) {
             return Some(gtk::glib::Propagation::Proceed);
         }
         tracing::debug!("keys: {} runs {action:?}", combo.label());

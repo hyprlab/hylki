@@ -113,6 +113,15 @@ impl AppModel {
                 folder_path,
                 uid,
             } => {
+                // An account that is off has nobody to answer.
+                if !self.workers.contains_key(&account_id) {
+                    self.gallery.emit(GalleryInput::FetchFailed {
+                        account_id,
+                        path: folder_path,
+                        uid,
+                    });
+                    return;
+                }
                 // The gallery knows this file exists because the scan described
                 // it, but its bytes were never downloaded. Reuse the reader's
                 // own fetch: it stores what comes back, so the next visit finds

@@ -3,7 +3,7 @@
 //! folder without the menus. The app hands it the entries that apply at that
 //! moment; typing narrows them, Enter or a click runs one.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -165,6 +165,15 @@ pub(crate) fn show(parent: &impl IsA<gtk::Widget>, entries: Vec<Entry>, typed: &
             }
         });
     }
+    // The search takes Esc for itself, so the dialog never sees it.
+    {
+        let dialog = dialog.downgrade();
+        search.connect_stop_search(move |_| {
+            if let Some(dialog) = dialog.upgrade() {
+                dialog.close();
+            }
+        });
+    }
     // The arrows move through the rows while the typing stays in the search.
     {
         let keys = gtk::EventControllerKey::new();
@@ -209,17 +218,30 @@ pub(crate) fn show(parent: &impl IsA<gtk::Widget>, entries: Vec<Entry>, typed: &
     if let Some(first) = shown(&list).first() {
         list.select_row(Some(first));
     }
-    dialog.present(Some(parent));
-    search.grab_focus();
     if !typed.is_empty() {
-        // Past what was typed for the user, not selecting it: the dialog
-        // gives the entry its focus once mapped, and that selects all.
-        let search = search.clone();
-        gtk::glib::idle_add_local_once(move || {
-            search.select_region(-1, -1);
-            search.set_position(-1);
+        // Past what was typed for the user, not selecting it, or the first
+        // letter would replace it. The entry selects all whenever it is given
+        // the focus, and the dialog does that again some time after it opens:
+        // until a key is pressed, no selection stays. From the end, so that
+        // selecting all moves the bound and is noticed.
+        search.set_position(-1);
+        let touched = Rc::new(Cell::new(false));
+        let keys = gtk::EventControllerKey::new();
+        keys.set_propagation_phase(gtk::PropagationPhase::Capture);
+        let pressed = touched.clone();
+        keys.connect_key_pressed(move |_, _, _, _| {
+            pressed.set(true);
+            gtk::glib::Propagation::Proceed
+        });
+        search.add_controller(keys);
+        search.connect_selection_bound_notify(move |entry| {
+            if !touched.get() && entry.selection_bounds().is_some() {
+                entry.set_position(-1);
+            }
         });
     }
+    dialog.present(Some(parent));
+    search.grab_focus();
 }
 
 #[cfg(test)]

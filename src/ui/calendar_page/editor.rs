@@ -9,6 +9,7 @@ use std::rc::Rc;
 use adw::prelude::*;
 use chrono::{Datelike, Duration, Local, NaiveDate, NaiveDateTime, TimeZone, Weekday};
 
+use super::event_color::Colors;
 use super::repeat::{Preset, PRESETS};
 use crate::calendar::edit::{Draft, Span};
 use crate::calendar::model::Status;
@@ -116,18 +117,18 @@ pub(crate) fn open(
     let color_row = super::event_color::ColorRow::new(
         draft.color.as_deref(),
         picked.map_or("", |c| c.color.as_str()),
-        picked.and_then(|c| c.drops_event_color.as_deref()),
+        picked.map_or(Colors::Any, Colors::of),
     );
     cal_group.append(&color_row.row);
     {
-        let looks: Vec<(String, Option<String>)> = calendars
+        let looks: Vec<(String, Colors)> = calendars
             .iter()
-            .map(|c| (c.color.clone(), c.drops_event_color.clone()))
+            .map(|c| (c.color.clone(), Colors::of(c)))
             .collect();
         let color_row = color_row.clone();
         cal_row.connect_selected_notify(move |r| {
-            if let Some((color, drops)) = looks.get(r.selected() as usize) {
-                color_row.set_calendar(color, drops.as_deref());
+            if let Some((color, colors)) = looks.get(r.selected() as usize) {
+                color_row.set_calendar(color, colors.clone());
             }
         });
     }

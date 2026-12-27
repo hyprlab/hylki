@@ -1,0 +1,66 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-11-23 15:24+0100\n"
+"Last-Translator: Bastian <git.zebra504@passmail.net>\n"
+"Language-Team: Dutch <vertaling@vrijschrift.org>\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Read Receipts"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
+msgid "Mark as read when moved to Trash"
+msgstr ""
+
+msgid "Scale wide messages to fit the reading pane"
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
+msgid "Message Header"
+msgstr ""
+
+msgid "Show Light / Dark Mode switch"
+msgstr ""
+
+msgid "Fonts and Colors"
+msgstr ""
+
+msgid "Plain Text"
+msgstr ""
+
+msgid "Always display in plain text"
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
+msgid "A GNOME-native email client built with Rust and libadwaita."
+msgstr ""
+
+msgid "Email;Mail;IMAP;Calendar;CalDAV;"
+msgstr ""
+
+msgid "Hylki is an email client for the Linux desktop made to fit in with GNOME. It sends no telemetry or analytics. It is free software built to be both feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 accounts as well as iCloud, Gmail and Proton Bridge."
+msgstr ""
+
+msgid "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a “Send with Hylki” entry in GNOME Files"
+msgstr ""

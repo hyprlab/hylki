@@ -424,8 +424,8 @@ impl AppModel {
             | AppMsg::SetAccount(..)) => self.on_accounts(msg, sender),
             msg @ (AppMsg::OpenConsole | AppMsg::ExportLogTo(..)) => self.on_diagnostics(msg),
             msg @ (AppMsg::ApplyFilters(..)
-            | AppMsg::FilterRunTimeout
-            | AppMsg::FilterRunToBackground
+            | AppMsg::FilterRunTimeout(..)
+            | AppMsg::FilterRunToBackground(..)
             | AppMsg::FolderSynced { .. }) => self.on_filter_run(msg, sender),
             msg @ (AppMsg::SmartSelected(..)
             | AppMsg::SmartViewLoaded { .. }
@@ -482,6 +482,7 @@ impl AppModel {
             | AppMsg::Body { .. }
             | AppMsg::Source { .. }
             | AppMsg::Attachments { .. }
+            | AppMsg::AttachmentsFailed { .. }
             | AppMsg::AttachmentsPending { .. }
             | AppMsg::NoAttachments { .. }
             | AppMsg::HasAttachments { .. }) => self.on_events_bodies(msg, sender),

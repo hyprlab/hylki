@@ -1,0 +1,322 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "The check stopped unexpectedly."
+msgstr ""
+
+msgid "It works: {server} answered."
+msgstr ""
+
+msgid "Drop actions on the row · up to {n}"
+msgstr ""
+
+msgid "Drop actions here"
+msgstr ""
+
+msgid "Drop an action here to hide it"
+msgstr ""
+
+msgid "Lunch on Friday?"
+msgstr ""
+
+msgid "Are you free at noon? There is a new place by the station."
+msgstr ""
+
+msgid "Messages already read"
+msgstr ""
+
+msgid "All but the newest"
+msgstr ""
+
+msgid "Top of the message"
+msgstr ""
+
+msgid "Bottom of the message"
+msgstr ""
+
+msgid "Ctrl+0 returns to the default."
+msgstr ""
+
+msgid "Needs Sushi, the GNOME file previewer."
+msgstr ""
+
+msgid "Same as reading pane zoom"
+msgstr ""
+
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "System language"
+msgstr ""
+
+#. A group's description is markup: "<code>" would be
+#. read as a tag and the whole line dropped.
+msgid "No dictionaries found. On Flatpak, add a language with: flatpak config --set extra-languages <code>"
+msgstr ""
+
+msgid "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main menu."
+msgstr ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Bottom of the sidebar"
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Single line"
+msgstr ""
+
+msgid "Top of the list"
+msgstr ""
+
+msgid "Bottom of the list"
+msgstr ""
+
+msgid "Under the text"
+msgstr ""
+
+msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "F11 switches fullscreen on and off."
+msgstr ""
+
+msgid "A year"
+msgstr ""
+
+msgid "90 days"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "Bottom of the window"
+msgstr ""
+
+msgid "Top of the window"
+msgstr ""
+
+#. Above every group, as it is about them all.
+msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
+msgstr ""
+
+msgid "Restore Default"
+msgstr ""
+
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
+msgstr ""
+
+msgid "Set Shortcut"
+msgstr ""
+
+msgid "Remove Key"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
+msgstr ""
+
+msgid "Restore the Default Shortcuts?"
+msgstr ""
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Translation"
+msgstr ""
+
+msgid "MCP"
+msgstr ""
+
+msgid "Your changes are lost if you discard them."
+msgstr ""
+
+msgid "Save the Smart Folder?"
+msgstr ""
+
+msgid "Save the Address Book?"
+msgstr ""
+
+msgid "Save the CalDAV Account?"
+msgstr ""
+
+msgid "See message lists"
+msgstr ""
+
+msgid "Senders, subjects, dates, previews and folders."
+msgstr ""
+
+msgid "Read message text"
+msgstr ""
+
+msgid "Search on the mail server"
+msgstr ""
+
+msgid "Finds mail not downloaded yet."
+msgstr ""
+
+msgid "Read attachments"
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
+msgid "Prepare messages"
+msgstr ""
+
+msgid "Each opens in a window for you to check and send."
+msgstr ""
+
+msgid "Add and remove stars"
+msgstr ""
+
+msgid "Add and remove tags"
+msgstr ""
+
+msgid "Move and archive"
+msgstr ""
+
+msgid "See open conversation"
+msgstr ""
+
+msgid "The one you are reading, as you read it."
+msgstr ""
+
+msgid "Read and edit open drafts"
+msgstr ""
+
+msgid "Drafts an agent prepared. You accept each edit."
+msgstr ""
+
+msgid "Include drafts you started"
+msgstr ""
+
+msgid "What you are writing, unsaved text too."
+msgstr ""
+
+msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
+msgstr ""
+
+msgid "Allow AI agent access"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
+msgid "Command for the agent"
+msgstr ""
+
+msgid "Address books and directories"
+msgstr ""
+
+msgid "People in your mail"
+msgstr ""
+
+msgid "From every account, shared or not."
+msgstr ""
+
+msgid "Full access"
+msgstr ""
+
+msgid "Every folder but Trash and Junk."
+msgstr ""
+
+msgid "Trash and Junk are hidden until you allow them."
+msgstr ""
+
+msgid "Reset Permissions?"
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
+msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
+msgstr ""
+
+msgid "Replaces everything in place. Do not remove accounts first: that deletes their passwords."
+msgstr ""
+
+msgid "Off, a conversation’s messages show only in the reading pane."
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "In the reading pane."
+msgstr ""
+
+msgid "Fold earlier messages"
+msgstr ""
+
+msgid "The newest always opens."
+msgstr ""
+
+msgid "Reply editor position"
+msgstr ""
+
+msgid "Following the reading order puts it where the conversation ends."
+msgstr ""
+
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "Dates follow the system unless a format is chosen here."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""

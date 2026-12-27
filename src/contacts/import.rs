@@ -1,18 +1,16 @@
 //! Importing contacts into an address book (#655): `.vcf` files as they
 //! are, CSV files with their columns matched to contact fields in the
-//! import dialog, and Thunderbird's books read in place (#681). The Hylki book takes them in one transaction; an EDS book
-//! through its CreateContacts and ModifyContacts calls.
+//! import dialog, and Thunderbird's books read in place (#681). The Hylki book takes them in one transaction; any other
+//! the way it is kept ([`super::book`]).
 
 use std::collections::HashSet;
 use std::path::PathBuf;
 
+use super::book::{Find, OpenBook};
 use super::csv_import::CsvContacts;
 pub(crate) use super::csv_import::{can_import, contacts_from, detect, targets, Target};
 use super::details::{parse_vcard_fields, ContactDetails, GroupFormat, Member};
 use super::edit::{save_group, GroupEdit};
-use super::eds_write::{
-    book_call, book_get_contact, book_get_uids, factory_dest, open_book, sexpr_escape,
-};
 use super::local::{self, content_uid, insert_uid, ImportOutcome, MAX_VCARD_BYTES};
 use super::read::{is_local_book, Book};
 use super::thunderbird::{self, TbBook};
@@ -203,7 +201,7 @@ pub(crate) fn run(req: &ImportRequest) -> Result<ImportOutcome, String> {
         }
         wrote
     } else {
-        store_in_eds(&req.book, &cards, &groups)?
+        store_in_book(&req.book, &cards, &groups)?
     };
     out.merge(wrote);
     Ok(out)
@@ -255,20 +253,18 @@ pub(super) fn group_members(
         .collect()
 }
 
-/// How many cards go to an EDS book in one call.
+/// How many cards go to a book in one call.
 const BATCH: usize = 100;
 
-/// Write the cards to an EDS book: a card whose UID the book has replaces
+/// Write the cards to a book other than the Hylki one: a card whose UID the book has replaces
 /// it, the others are made. A card without a UID gets one from its text, so
 /// importing a file again updates what the first import made.
-fn store_in_eds(
+fn store_in_book(
     book: &Book,
     cards: &[String],
     groups: &[(String, Vec<usize>)],
 ) -> Result<ImportOutcome, String> {
-    let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
-    let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
-    let (bus, path) = open_book(&conn, &dest, &book.uid)?;
+    let open = OpenBook::open(&book.uid)?;
     let mut out = ImportOutcome::default();
     // The UID each card has in the book, once written.
     let mut uids = vec![String::new(); cards.len()];
@@ -297,7 +293,7 @@ fn store_in_eds(
             continue;
         }
         uids[i] = uid.clone();
-        if book_get_contact(&conn, &bus, &path, &uid).is_ok() {
+        if open.get(&uid).is_ok() {
             changed.push((i, card));
         } else {
             new.push((i, card));
@@ -305,8 +301,7 @@ fn store_in_eds(
     }
     for chunk in new.chunks(BATCH) {
         let batch: Vec<String> = chunk.iter().map(|(_, c)| c.clone()).collect();
-        let reply = book_call(&conn, &bus, &path, "CreateContacts", &(batch, 0u32))?;
-        let (made,): (Vec<String>,) = reply.body().deserialize().map_err(|e| e.to_string())?;
+        let made = open.create(batch)?;
         // The book may give a card a UID of its own.
         for ((i, _), uid) in chunk.iter().zip(made) {
             uids[*i] = uid;
@@ -315,14 +310,14 @@ fn store_in_eds(
     }
     for chunk in changed.chunks(BATCH) {
         let batch: Vec<String> = chunk.iter().map(|(_, c)| c.clone()).collect();
-        book_call(&conn, &bus, &path, "ModifyContacts", &(batch, 0u32))?;
+        open.modify(batch)?;
         out.updated += chunk.len();
     }
     let Some(format) = book.groups else {
         return Ok(out);
     };
     for (name, members) in group_members(cards, &uids, groups, format) {
-        let found = existing_group(&conn, &bus, &path, &name, format)?;
+        let found = existing_group(&open, &name, format)?;
         match found {
             Some(g) => {
                 let mut all = g.members.clone();
@@ -364,15 +359,12 @@ fn store_in_eds(
 
 /// The book's group of `format` named `name`, any case, with its text.
 fn existing_group(
-    conn: &zbus::blocking::Connection,
-    bus: &str,
-    path: &str,
+    book: &OpenBook,
     name: &str,
     format: GroupFormat,
 ) -> Result<Option<ContactDetails>, String> {
-    let query = format!("(is \"full_name\" \"{}\")", sexpr_escape(name));
-    for uid in book_get_uids(conn, bus, path, &query)? {
-        let card = book_get_contact(conn, bus, path, &uid)?;
+    for uid in book.find(Find::Name(name))? {
+        let card = book.get(&uid)?;
         if let Some(mut g) = parse_vcard_fields(&card).filter(|g| g.group == Some(format)) {
             g.raw_vcard = card;
             return Ok(Some(g));

@@ -1,0 +1,327 @@
+# Turkish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-11-23 23:00+0300\n"
+"Last-Translator: f4646\n"
+"Language-Team: f4646\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "No Due Date"
+msgstr ""
+
+msgid "New Task Here"
+msgstr ""
+
+msgid "Go to today (T)"
+msgstr ""
+
+msgid "New Event (Ctrl+N)"
+msgstr ""
+
+msgid "Search Events (Ctrl+F)"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Search events"
+msgstr ""
+
+msgid "No Calendars"
+msgstr ""
+
+msgid "Calendars set up on this computer show here."
+msgstr ""
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hours"
+msgstr ""
+
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Tasks"
+msgstr ""
+
+msgid "Show tasks in the calendar"
+msgstr ""
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+msgid "Show completed tasks"
+msgstr ""
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "Dim past events"
+msgstr ""
+
+msgid "Show the day's hours"
+msgstr ""
+
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Coming Up shows"
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+msgid "As the system has it"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+msgid "All seven days"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Show week numbers"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+msgid "New Events"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Meetings and Reminders"
+msgstr ""
+
+msgid "Show declined meetings"
+msgstr ""
+
+msgid "Show reminders"
+msgstr ""
+
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr ""
+
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "Files over 100 MB are uploaded in 90 MB pieces."
+msgstr ""
+
+msgid "The upload dialog can change them for one message."
+msgstr ""
+
+msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
+msgstr ""
+
+msgid "Fill in the server URL, email and password first."
+msgstr ""
+
+msgid "links expire after {n} day"
+msgid_plural "links expire after {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Verification Code"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied"
+msgstr ""
+
+msgid "Download password (leave empty to generate one)"
+msgstr ""
+
+msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "Insert merge field"
+msgstr ""
+
+msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
+msgstr ""
+
+msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
+msgstr ""
+
+msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
+msgstr ""
+
+msgid "OpenPGP Key"
+msgstr ""
+
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
+msgstr ""
+
+msgid "Send Now"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Use this address book"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Kept in the app’s own data folder. Works without GNOME."
+msgstr ""
+
+msgid "Importing a file again updates its contacts."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "CalDAV and CardDAV Server"
+msgstr ""
+
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
+msgid "Off removes it from the sidebar."
+msgstr ""
+
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""

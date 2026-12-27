@@ -1,0 +1,338 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "Calendars set up on this computer show here."
+msgstr ""
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hours"
+msgstr ""
+
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Tasks"
+msgstr ""
+
+msgid "Show tasks in the calendar"
+msgstr ""
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+msgid "Show completed tasks"
+msgstr ""
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "Dim past events"
+msgstr ""
+
+msgid "Show the day's hours"
+msgstr ""
+
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Coming Up shows"
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+msgid "As the system has it"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+msgid "All seven days"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Show week numbers"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+msgid "New Events"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Meetings and Reminders"
+msgstr ""
+
+msgid "Show declined meetings"
+msgstr ""
+
+msgid "Show reminders"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr ""
+
+msgid "Evolution"
+msgstr ""
+
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "Two-step verification code (if used)"
+msgstr ""
+
+msgid "Your Seafile password, and the current code if two-step verification is on. They are swapped once for an API token, which is kept instead. A token can also be pasted as the password."
+msgstr ""
+
+msgid "Files over 100 MB are uploaded in 90 MB pieces."
+msgstr ""
+
+msgid "Days. 0 keeps links forever."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on."
+msgstr ""
+
+msgid "The upload dialog can change them for one message."
+msgstr ""
+
+msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
+msgstr ""
+
+msgid "OneDrive signs in through the online account above. No password needed."
+msgstr ""
+
+msgid "Link expiry and passwords need Microsoft 365 or OneDrive for Business. A free personal OneDrive refuses links with either set."
+msgstr ""
+
+msgid "Days. 0 keeps links forever. Needs Microsoft 365 or OneDrive for Business."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on. Needs Microsoft 365 or OneDrive for Business."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on. Paid Dropbox plans only."
+msgstr ""
+
+msgid ""
+"Dropbox needs an app registered to you:\n"
+"1. At dropbox.com/developers/apps, press Create app.\n"
+"2. Choose Scoped access, then App folder or Full Dropbox.\n"
+"3. Give it a name no one else has used and press Create app.\n"
+"4. On Permissions, tick account_info.read, files.content.write and sharing.write, then press Submit.\n"
+"5. On Settings, under OAuth 2, add the redirect URI {uri} and press Add.\n"
+"6. Copy the App key into the field above.\n"
+"Development status is enough. Leave the field empty to use this build’s own key, if it has one."
+msgstr ""
+
+msgid "Fill in the server URL, email and password first."
+msgstr ""
+
+msgid "Uploads and plain links work. Link expiry and passwords need a Microsoft 365 subscription, so both are off for this account."
+msgstr ""
+
+msgid "Uploads, links and expiry work. OneDrive for Business links take no password, so that is off for this account."
+msgstr ""
+
+msgid "Uploads, links and passwords work. Link expiry is not available, so it is off for this account."
+msgstr ""
+
+msgid ""
+"Upload large files and send a link instead of attaching them.\n"
+"\n"
+"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile."
+msgstr ""
+
+msgid "Files already uploaded and links sent stay active on the provider’s service."
+msgstr ""
+
+msgid "links expire after {n} day"
+msgid_plural "links expire after {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Verification Code"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied"
+msgstr ""
+
+msgid "Command Palette"
+msgstr ""
+
+msgid "Type an action, a folder or a tag, or > for actions only"
+msgstr ""
+
+msgid "An AI agent prepared this message. Check who it goes to before you send it."
+msgstr ""
+
+msgid "It has no recipients yet."
+msgstr ""
+
+msgid "Bcc, hidden from the others:"
+msgstr ""
+
+msgid "In Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Outside your own domains"
+msgstr ""
+
+msgid "Not now"
+msgstr ""
+
+msgid "Accept or reject the AI agent’s suggested changes first."
+msgstr ""
+
+msgid "Wait for the translation to come back, then accept the changes."
+msgstr ""
+
+msgid "Changes suggested by an AI agent"
+msgstr ""
+
+msgid "Nothing changes until you accept them."
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "To:"
+msgstr ""
+
+msgid "Cc:"
+msgstr ""
+
+msgid "Subject:"
+msgstr ""
+
+msgid "Accepting removes this text’s formatting, links and pictures."
+msgstr ""
+
+msgid "Taken out"
+msgstr ""
+
+msgid "Added in Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Added, outside your own domains"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Send Without an Attachment?"
+msgstr ""
+
+msgid "The message mentions “{word}”, but nothing is attached."
+msgstr ""
+
+msgid "Send Anyway"
+msgstr ""
+
+msgid "The file was moved or deleted. Attach it again from where it is now."
+msgstr ""
+
+msgid "Not found"
+msgstr ""
+
+msgid "Download password (leave empty to generate one)"
+msgstr ""
+
+msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
+msgstr ""
+
+msgid "HTML source"
+msgstr ""
+
+msgid "Format as you type; it is sent as HTML"
+msgstr ""
+
+msgid "Zoom of the text on screen, not of the message sent. A click here, or Ctrl+0, puts it back to 100%."
+msgstr ""
+
+msgid "Show the editor in light or dark mode. The message sent is not affected."
+msgstr ""
+
+msgid "Light / Dark Mode"
+msgstr ""
+
+msgid "Switch to Plain Text?"
+msgstr ""
+
+msgid "Formatting, images and links are removed."
+msgstr ""
+
+msgid "Switch"
+msgstr ""

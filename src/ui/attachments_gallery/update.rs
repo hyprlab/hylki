@@ -9,8 +9,8 @@ use crate::models::{GalleryItem, GallerySort};
 
 use super::cell::fade_out;
 use super::{
-    key_of, thumb_cache_key, AttachmentsGallery, AttachmentsGalleryWidgets, FileKey,
-    GalleryAccount, GalleryInput, GalleryOutput, SEARCH_DEBOUNCE_MS,
+    key_of, AttachmentsGallery, AttachmentsGalleryWidgets, FileKey, GalleryAccount, GalleryInput,
+    GalleryOutput, Shown, SEARCH_DEBOUNCE_MS,
 };
 
 impl AttachmentsGallery {
@@ -72,9 +72,37 @@ impl AttachmentsGallery {
         }
         if touched {
             self.rebuild_view(sender);
-            if self.preview.is_some() {
-                self.refresh_preview(sender);
-            }
+        }
+        self.fetch_answered(account_id, &path, uid, sender);
+    }
+
+    /// The download of a file failed, or there was nobody to ask.
+    pub(super) fn on_fetch_failed(
+        &mut self,
+        account_id: u32,
+        path: &str,
+        uid: u32,
+        sender: &ComponentSender<Self>,
+    ) {
+        self.fetching = false;
+        self.fetch_answered(account_id, path, uid, sender);
+    }
+
+    /// The message `uid` was downloaded, or could not be: the lightbox shows
+    /// its file, says there is none, or asks for the one stepped to since.
+    fn fetch_answered(
+        &mut self,
+        account_id: u32,
+        path: &str,
+        uid: u32,
+        sender: &ComponentSender<Self>,
+    ) {
+        let Some(item) = self.current() else { return };
+        let answered = item.account_id == account_id && item.folder_path == path && item.uid == uid;
+        if answered && item.data.is_none() {
+            self.shown = Shown::Failed;
+        } else if answered || item.data.is_none() {
+            self.refresh_preview(sender);
         }
     }
 
@@ -122,7 +150,7 @@ impl AttachmentsGallery {
         if self.all_items[at].versions > 1 {
             // The version before it takes its place, once the cache says
             // which that is.
-            self.preview = None;
+            self.close_preview();
             let of = self.all_items[at].version_key.clone();
             self.request_versions(&of, sender);
             return true;
@@ -280,15 +308,10 @@ impl AttachmentsGallery {
         }
     }
 
-    /// A lightbox-size PDF render landed: show it if that PDF is still the
-    /// one on show.
-    pub(super) fn on_preview_rendered(&mut self, key: u64, sender: &ComponentSender<Self>) {
-        let still_current = self
-            .current()
-            .and_then(|i| i.data.as_ref())
-            .is_some_and(|d| thumb_cache_key(d) == key);
-        if still_current {
-            self.refresh_preview(sender);
+    /// The lightbox's PDF was opened, or could not be.
+    pub(super) fn on_preview_opened(&mut self, serial: u32, opened: bool) {
+        if self.preview.is_some() && self.pages.is_current(serial) {
+            self.shown = if opened { Shown::Pages } else { Shown::Failed };
         }
     }
 

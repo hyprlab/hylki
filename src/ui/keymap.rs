@@ -19,6 +19,8 @@ pub(crate) use bindings::{
 };
 pub(crate) use combo::Combo;
 pub(crate) use follow::{follow, keys_changed, keys_tooltip};
+#[cfg(test)]
+pub(crate) use held::composer_keys;
 pub(crate) use held::{
     action_named, held_accel, held_accels, held_assign, held_clear, held_holder, held_is_default, held_key,
     held_refusal, held_shortcut, held_shortcut_anywhere, install, set_asking,
@@ -108,6 +110,8 @@ pub(crate) enum Command {
     ViewSource,
     PlainText,
     RemoteContent,
+    /// Run the filters over the selected messages, or the open folder (#888).
+    ApplyFilters,
     Print,
     PrintPreview,
     NewFromTemplate,

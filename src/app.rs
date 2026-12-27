@@ -99,6 +99,8 @@ mod old_mail;
 mod outbox;
 mod outgoing;
 mod palette;
+mod palette_actions;
+mod palette_here;
 mod pending;
 mod phone;
 mod picker;

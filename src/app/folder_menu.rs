@@ -7,6 +7,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::ui::sidebar::CtxAction;
 use crate::worker::MailRequest;
 
+use super::filter_run::FilterScope;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::sidebar::folder_key;
@@ -317,7 +318,7 @@ impl AppModel {
                 account_id,
                 folder_id,
             } => {
-                self.start_filter_run(vec![(account_id, folder_id)], &sender);
+                sender.input(AppMsg::ApplyFilters(FilterScope::Folder(account_id, folder_id)));
             }
             CtxAction::EditFilter { account_id, path } => {
                 // The first rule filing into this folder, in the

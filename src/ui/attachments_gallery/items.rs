@@ -11,9 +11,8 @@ use crate::ui::attachment_io::save_attachment_as;
 use crate::ui::context_menu::{show_context_menu, MenuEntry};
 
 use super::{
-    build_cell, build_row, is_pdf_name, key_of, lightbox_pdf_texture, open_bytes, texture_from,
-    thumb_cache_key, AttachmentsGallery, GalleryInput, GalleryOutput, GalleryRequest, PAGE_SIZE,
-    PDF_PREVIEWS,
+    build_cell, build_row, is_pdf_name, key_of, open_bytes, AttachmentsGallery, GalleryInput,
+    GalleryOutput, GalleryRequest, Shown, PAGE_SIZE,
 };
 
 /// A grid cell's widest on a phone: two to a row in 360 pixels, with the
@@ -91,9 +90,8 @@ impl AttachmentsGallery {
     /// toolbar, so a search would lose the focus of whoever was typing it
     /// after the first letter.
     pub(super) fn reload(&mut self, sender: &ComponentSender<Self>) {
-        self.preview = None;
+        self.close_preview();
         self.versions.shown = None;
-        self.preview_texture = None;
         self.loading = true;
         self.request_page(0, sender);
     }
@@ -163,42 +161,43 @@ impl AttachmentsGallery {
         }
     }
 
+    /// Close the lightbox, and let go of what it showed.
+    pub(super) fn close_preview(&mut self) {
+        self.preview = None;
+        self.shown = Shown::default();
+        self.pages.clear();
+    }
+
     /// Work out what the lightbox shows for the current item: an image decodes
-    /// on the spot; a PDF's first page comes from the full-size render cache,
-    /// or a worker renders it now and [`GalleryInput::PreviewRendered`] circles
-    /// back here. Anything else has no texture — the file-icon page shows.
+    /// on the spot; a PDF is opened on a worker, whose
+    /// [`GalleryInput::PreviewOpened`] shows it. Anything else has its icon.
     pub(super) fn refresh_preview(&mut self, sender: &ComponentSender<Self>) {
-        self.preview_texture = None;
-        self.preview_failed = false;
+        self.shown = Shown::default();
         let Some(item) = self.current() else { return };
-        let Some(data) = item.data.as_ref() else {
+        let Some(data) = item.data.clone() else {
             // Never downloaded (or too big to have ridden along with the page):
-            // ask for it, and the spinner shows until `Fetched` circles back.
+            // ask for it, and `Fetched` circles back.
+            let previewed = item.is_image() || is_pdf_name(&item.name);
             if !self.fetching {
                 self.fetch_item(item, sender);
             }
+            if previewed {
+                self.shown = Shown::Loading;
+            }
+            self.pages.clear();
             return;
         };
         if item.is_image() {
-            self.preview_texture = texture_from(data);
+            self.shown = Shown::image(&data);
+        } else if is_pdf_name(&item.name) {
+            self.shown = Shown::Loading;
+            let s = sender.clone();
+            self.pages.open(data, move |serial, opened| {
+                s.input(GalleryInput::PreviewOpened(serial, opened));
+            });
             return;
         }
-        if !is_pdf_name(&item.name) {
-            return;
-        }
-        let key = thumb_cache_key(data);
-        match PDF_PREVIEWS.with(|c| c.borrow().get(&key).cloned()) {
-            Some(texture) => {
-                self.preview_failed = texture.is_none();
-                self.preview_texture = texture;
-            }
-            None => {
-                let s = sender.clone();
-                lightbox_pdf_texture(data.clone(), move |_| {
-                    s.input(GalleryInput::PreviewRendered(key));
-                });
-            }
-        }
+        self.pages.clear();
     }
 
     /// Repopulate whichever view is showing. The other keeps stale children;
@@ -330,7 +329,7 @@ impl AttachmentsGallery {
     pub(super) fn goto_item(&mut self, index: usize, sender: &ComponentSender<Self>) {
         if let Some(item) = self.item_at(index) {
             self.goto(item, sender);
-            self.preview = None;
+            self.close_preview();
         }
     }
 

@@ -13,6 +13,9 @@ use crate::ui::keymap::{
 };
 use crate::ui::sidebar::CtxAction;
 
+use super::filter_run::FilterScope;
+use super::palette_actions::{contacts_key, key_of, view_key};
+use super::palette_here::merged;
 use super::read_history::HistoryStep;
 use super::types::UnifiedView;
 use super::{AppModel, AppMsg};
@@ -96,11 +99,6 @@ const KEYED_ITEMS: [&str; 7] = [
     "win.console",
 ];
 
-/// The key of `action` as the palette shows it, empty with none.
-fn key_of(action: Shortcut) -> String {
-    held_key(action).map(|k| k.label()).unwrap_or_default()
-}
-
 /// The rows of the reference window that no setting changes, by section:
 /// the others come first, from the keymap's table (#803).
 const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
@@ -155,7 +153,7 @@ const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
                 "Ctrl+Z",
                 i18n_noop("Undo the last action, or the last edit while you are writing"),
             ),
-            ("Ctrl+Shift+Z", i18n_noop("Redo it (Ctrl+Y does the same)")),
+            ("Ctrl+Shift+Z", i18n_noop("Redo it (Ctrl+Y does the same while you are writing)")),
             (
                 "Ctrl+F",
                 i18n_noop("Search the Settings window, when it is open"),
@@ -235,14 +233,15 @@ fn help_sections(scheme: Scheme) -> Vec<(String, Vec<(String, String)>)> {
 }
 
 impl AppModel {
-    /// What the command palette offers now (#399): the actions that apply
-    /// to what is open or selected, then the views, every account's folders
-    /// and the tags.
+    /// What the command palette offers now (#399): what the composer or the
+    /// calendar in use has keys for, the actions that apply to what is open
+    /// or selected, then the views, every account's folders and the tags.
     pub(super) fn command_palette_entries(
         &self,
         sender: &ComponentSender<Self>,
     ) -> Vec<crate::ui::command_palette::Entry> {
         use crate::ui::command_palette::Entry;
+        let here = self.here_entries();
         let mut out = Vec::new();
         let action = i18n("Action");
         let mut add = |title: String, detail: &str, key: &str, msg: fn() -> AppMsg| {
@@ -306,6 +305,11 @@ impl AppModel {
             add(i18n("Move to Folder"), &action, &key_of(Shortcut::MoveTo), || AppMsg::MoveToMenu);
             add(i18n("Tags"), &action, &key_of(Shortcut::Label), || AppMsg::ReaderTagMenu);
         }
+        if !self.filters.is_empty() {
+            add(i18n("Apply Filters"), &action, &key_of(Shortcut::Run(Command::ApplyFilters)), || {
+                AppMsg::ApplyFilters(FilterScope::OnShow)
+            });
+        }
         // The messages read before (#824).
         if self.read_history.can_go_back() {
             add(i18n("Go Back"), &action, &key_of(Shortcut::Run(Command::GoBack)), || {
@@ -329,9 +333,12 @@ impl AppModel {
         add(i18n("Check for New Mail"), &action, &key_of(Shortcut::Refresh), || {
             AppMsg::Refresh
         });
-        add(i18n("Search Messages"), &action, &key_of(Shortcut::Search), || {
-            AppMsg::OpenListSearch
-        });
+        // In a composer or the calendar that searches there, which they list.
+        if here.is_empty() {
+            add(i18n("Search Messages"), &action, &key_of(Shortcut::Search), || {
+                AppMsg::OpenListSearch
+            });
+        }
         add(i18n("Expand or Collapse the Sidebar"), &action, &key_of(Shortcut::Run(Command::Sidebar)), || {
             AppMsg::ToggleSidebar
         });
@@ -378,13 +385,15 @@ impl AppModel {
             });
         }
 
+        out.extend(self.more_palette_entries(sender));
+
         let view = i18n("View");
-        let mut go = |title: String, detail: String, msg: Box<dyn Fn() -> AppMsg>| {
+        let mut go = |title: String, detail: String, key: &str, msg: Box<dyn Fn() -> AppMsg>| {
             let s = sender.input_sender().clone();
             out.push(Entry {
                 title,
                 detail,
-                key: String::new(),
+                key: key.to_string(),
                 action: false,
                 run: Box::new(move || {
                     let _ = s.send(msg());
@@ -412,6 +421,7 @@ impl AppModel {
                 go(
                     crate::ui::sidebar::kind_label(kind),
                     every.clone(),
+                    view_key(kind),
                     Box::new(move || AppMsg::UnifiedSelected(UnifiedView::Kind(kind))),
                 );
             }
@@ -419,33 +429,39 @@ impl AppModel {
         go(
             i18n("Contacts"),
             view.clone(),
+            contacts_key(),
             Box::new(|| AppMsg::OpenContacts),
         );
         if self.show_calendar {
             go(
                 i18n("Calendars"),
                 view.clone(),
+                "",
                 Box::new(|| AppMsg::ShowCalendar),
             );
             go(
                 i18n("Day Panel"),
                 view.clone(),
+                &key_of(Shortcut::Run(Command::DayPanel)),
                 Box::new(|| AppMsg::ToggleDayPanel),
             );
             go(
                 i18n("Task Panel"),
                 view.clone(),
+                &key_of(Shortcut::Run(Command::TaskPanel)),
                 Box::new(|| AppMsg::ToggleTaskPanel),
             );
         }
         go(
             i18n("Attachments"),
             view.clone(),
+            "",
             Box::new(|| AppMsg::ShowAttachments),
         );
         go(
             i18n("Outbox"),
             view.clone(),
+            "",
             Box::new(|| AppMsg::ShowOutbox),
         );
         for email in self.ordered_emails() {
@@ -458,6 +474,7 @@ impl AppModel {
                 go(
                     f.name.clone(),
                     format!("{} · {}", account.label, f.path),
+                    "",
                     Box::new(move || AppMsg::FolderSelected {
                         account_id,
                         folder_id,
@@ -473,6 +490,7 @@ impl AppModel {
             go(
                 t.name.clone(),
                 tag.clone(),
+                "",
                 Box::new(move || AppMsg::TagSelected {
                     keyword: Some(keyword.clone()),
                     account: None,
@@ -485,10 +503,11 @@ impl AppModel {
             go(
                 f.name.clone(),
                 smart.clone(),
+                "",
                 Box::new(move || AppMsg::SmartSelected(id.clone())),
             );
         }
-        out
+        merged(here, out)
     }
 
     /// A plain window listing every keyboard shortcut.

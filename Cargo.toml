@@ -105,11 +105,21 @@ sequoia-keystore-softkeys = "0.7"
 sequoia-wot = { version = "0.15", default-features = false }
 
 # Gravatar (opt-in): MD5 of the email + a simple blocking HTTPS fetch
-ureq = { version = "2", features = ["json"] }
+# native-tls beside ureq's own rustls: an address book's server is checked
+# against the system's certificates, as mail servers are, so a home server
+# whose authority the user installed works (#882). Every other request keeps
+# the bundled roots.
+ureq = { version = "2", features = ["json", "native-tls"] }
 serde_json = "1"
 
 # GNOME Contacts integration via Evolution Data Server (D-Bus)
 zbus = "4"
+# Hylki's own address book sync, where Evolution Data Server is not installed
+# (#882): WebDAV answers are XML, and their addresses are relative. All three
+# are already in the graph (wayland-scanner, ureq, the mail stack).
+quick-xml = { version = "0.41", default-features = false }
+url = "2"
+native-tls = "0.2"
 ammonia = "4.1.10"
 # Tray icon (StatusNotifierItem / AppIndicator) for desktops that have a tray
 ksni = { version = "0.3.6", default-features = false, features = ["tokio", "blocking"] }

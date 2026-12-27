@@ -32,6 +32,8 @@ pub(crate) enum BulkAction {
     Snooze,
     /// Out of the Snoozed folder now.
     Unsnooze,
+    /// The filters, over the selection alone (#888).
+    ApplyFilters,
 }
 
 /// A row's slot and the keywords and labels it now has.

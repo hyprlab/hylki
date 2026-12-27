@@ -6,9 +6,9 @@
 
 use std::collections::{BTreeMap, HashMap, HashSet};
 
+use super::book::Find;
 use super::details::{ContactDetails, GroupFormat, Member};
 use super::edit::{kept_lines_by, BookCards, GroupEdit};
-use super::eds_write::{book_call, book_get_contact, book_get_uids, sexpr_escape};
 use super::vcard::{
     escape_vcard_value, property_name, split_unescaped, split_vcard_line, unescape_vcard_text,
     unfold_vcard,
@@ -188,21 +188,20 @@ pub(super) fn save_category_group(
             "A group in this address book is kept on its people’s cards, so it needs at least one person.",
         ));
     }
-    let BookCards::Eds { conn, bus, path } = &cards else {
+    let BookCards::Kept(book) = &cards else {
         return Err(i18n("This kind of group cannot be changed here"));
     };
     // The cards that may change: the members, and whoever has the name or
     // the old one now.
     let mut touched: Vec<String> = wanted.iter().cloned().collect();
     for n in old.iter().chain(std::iter::once(&name)) {
-        let query = format!("(is \"category_list\" \"{}\")", sexpr_escape(n));
-        touched.extend(book_get_uids(conn, bus, path, &query)?);
+        touched.extend(book.find(Find::Category(n))?);
     }
     touched.sort();
     touched.dedup();
     let mut changed = Vec::new();
     for uid in &touched {
-        let vcard = book_get_contact(conn, bus, path, uid)?;
+        let vcard = book.get(uid)?;
         let before = card_categories(&vcard);
         let after = categories_after(&before, old.as_deref(), &name, wanted.contains(uid));
         if after != before {
@@ -210,7 +209,7 @@ pub(super) fn save_category_group(
         }
     }
     if !changed.is_empty() {
-        book_call(conn, bus, path, "ModifyContacts", &(changed, 0u32))?;
+        book.modify(changed)?;
     }
     crate::contacts::contact_sources::set_bcc_group(
         book_uid,
@@ -248,6 +247,7 @@ pub(super) fn delete_category_group(book_uid: &str, name: &str) -> Result<(), St
 
 #[cfg(test)]
 mod tests {
+    use super::super::eds_write::{book_call, book_get_contact, book_get_uids};
     use super::*;
 
     fn person(uid: &str, name: &str, email: &str, categories: &str) -> ContactDetails {

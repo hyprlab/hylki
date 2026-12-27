@@ -1,0 +1,338 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "Folders on this account cannot hold other folders."
+msgstr ""
+
+msgid "{name} cannot hold other folders."
+msgstr ""
+
+msgid "archive"
+msgstr ""
+
+msgid "trash"
+msgstr ""
+
+msgid "destination"
+msgstr ""
+
+msgid "A folder cannot be moved into itself."
+msgstr ""
+
+msgid "Could not read {names}, so it was not attached."
+msgid_plural "Could not read {n} files, so they were not attached: {names}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{names} ({size}). Attach to a new message, a reply or a draft?"
+msgstr ""
+
+msgid "The account has to connect before its folders can change."
+msgstr ""
+
+msgid "This invitation names no organizer to answer."
+msgstr ""
+
+msgid "Search Messages"
+msgstr ""
+
+msgid "Recently Read (Ctrl+H)"
+msgstr ""
+
+msgid "Recently Read"
+msgstr ""
+
+msgid "Task Panel (Ctrl+Shift+O)"
+msgstr ""
+
+msgid "Day Panel (Ctrl+Shift+D)"
+msgstr ""
+
+msgid "Retry"
+msgstr ""
+
+msgid "Waiting for the Keyring"
+msgstr ""
+
+msgid "Could Not Read the Password"
+msgstr ""
+
+msgid "The keyring gave an error for {accounts}: {error}"
+msgstr ""
+
+msgid "The keyring has not answered for {accounts}. Mail connects once it does."
+msgstr ""
+
+msgid "Unlock the keyring, for example the Login keyring in Passwords and Keys."
+msgstr ""
+
+msgid "Unlock the keyring, for example the Login keyring in Passwords and Keys, then choose Retry."
+msgstr ""
+
+msgid "Date (Newest First)"
+msgstr ""
+
+msgid "Date (Oldest First)"
+msgstr ""
+
+msgid "Unread First"
+msgstr ""
+
+msgid "Starred First"
+msgstr ""
+
+msgid "Clear Dates"
+msgstr ""
+
+msgid "Any Date"
+msgstr ""
+
+msgid "{from} to {to}"
+msgstr ""
+
+msgid "Since {date}"
+msgstr ""
+
+msgid "Until {date}"
+msgstr ""
+
+msgid "Sender"
+msgstr ""
+
+msgid "Recipients"
+msgstr ""
+
+msgid "Use for All Folders"
+msgstr ""
+
+msgid "Show only"
+msgstr ""
+
+msgid "Clear Filters"
+msgstr ""
+
+msgid "Dates"
+msgstr ""
+
+msgid "Sort and filter messages"
+msgstr ""
+
+msgid "Filtered: {names}"
+msgstr ""
+
+msgid "Filter"
+msgstr ""
+
+msgid "New Message from Template…"
+msgstr ""
+
+msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
+msgstr ""
+
+msgid "That mail is already there"
+msgstr ""
+
+msgid "Imported one message"
+msgid_plural "Imported {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Imported one message, {held} already there"
+msgid_plural "Imported {n} messages, {held} already there"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Mail Is Being Imported"
+msgstr ""
+
+msgid "{done} of {total} messages are done. What is imported already stays if you stop."
+msgstr ""
+
+msgid "Keep Importing"
+msgstr ""
+
+msgid "Stop Import"
+msgstr ""
+
+msgid "Importing {n} messages to {account}…"
+msgstr ""
+
+msgid "Importing {done} of {total} messages…"
+msgstr ""
+
+msgid "One message could not be imported to {account}: {error}"
+msgid_plural "{n} messages could not be imported to {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "the connection to the server was restarted"
+msgstr ""
+
+msgid "Sending {n} message…"
+msgid_plural "Sending {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Each one that failed has said why already, and waits in the
+#. Outbox, a refused one included.
+msgid "Sent {n} of {total} message"
+msgid_plural "Sent {n} of {total} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Sent {n} message"
+msgid_plural "Sent {n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Stop"
+msgstr ""
+
+msgid "Show Outbox"
+msgstr ""
+
+#. Other programs name files .msg too (Tcl's catalogues).
+msgid "it is not an Outlook message"
+msgstr ""
+
+msgid "it holds no messages"
+msgstr ""
+
+msgid "Save Message"
+msgstr ""
+
+msgid "Could not save the message: {e}"
+msgstr ""
+
+msgid "Open Message File"
+msgstr ""
+
+msgid "Email messages"
+msgstr ""
+
+msgid "Opening {file}…"
+msgstr ""
+
+msgid "Could not open {file}: {e}"
+msgstr ""
+
+msgid "Refresh, or long-press for the status bar"
+msgstr ""
+
+msgid "Copying one message to On This Computer…"
+msgid_plural "Copying {n} messages to On This Computer…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Old messages will stay in this folder."
+msgstr ""
+
+msgid "Turn Off"
+msgstr ""
+
+msgid "Move to Trash"
+msgstr ""
+
+msgid "Days"
+msgstr ""
+
+msgid "Weeks"
+msgstr ""
+
+msgid "Months"
+msgstr ""
+
+msgid "Years"
+msgstr ""
+
+msgid "Counting messages…"
+msgstr ""
+
+msgid "No messages are that old yet."
+msgstr ""
+
+msgid "{count} message will be moved now."
+msgid_plural "{count} messages will be moved now."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The messages could not be counted."
+msgstr ""
+
+msgid "Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgstr ""
+
+msgid "On Gmail they lose their other labels too."
+msgstr ""
+
+msgid "Delete Old Messages"
+msgstr ""
+
+msgid "Delete automatically"
+msgstr ""
+
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
+msgid "The old messages could not be moved now. They will be at a later check."
+msgstr ""
+
+msgid "The old messages could not be moved."
+msgstr ""
+
+msgid "This message is encrypted. Edit it to read it."
+msgstr ""
+
+msgid "Could not decrypt the message: {e}"
+msgstr ""
+
+msgid "Sending message…"
+msgstr ""
+
+msgid "Sending “{subject}”…"
+msgstr ""
+
+msgid "Open or fold a conversation in the list"
+msgstr ""
+
+msgid "Go to To, Cc or Bcc, showing the row"
+msgstr ""
+
+msgid "Insert an emoji at the cursor"
+msgstr ""
+
+msgid "New paragraph (Return starts a new line, unless Settings swaps them)"
+msgstr ""
+
+msgid "Bold, italic, underline"
+msgstr ""
+
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
+
+msgid "Search the Settings window, when it is open"
+msgstr ""
+
+msgid "Preview the highlighted attachment"
+msgstr ""
+
+msgid "Open the highlighted attachment"
+msgstr ""
+
+msgid "Previous or next in the gallery’s preview"
+msgstr ""

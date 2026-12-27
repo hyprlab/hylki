@@ -85,10 +85,6 @@ impl TextureCache {
 /// Pixel bytes the thumbnail cache may hold: 360px-wide renders, so a few
 /// hundred of them.
 const THUMB_CACHE_BUDGET: u64 = 96 * 1024 * 1024;
-/// Pixel bytes the lightbox PDF cache may hold: 1600px-wide pages, so a
-/// dozen or so.
-const PDF_PREVIEW_BUDGET: u64 = 64 * 1024 * 1024;
-
 thread_local! {
     /// Finished thumbnail renders — decoded images and PDF pages alike,
     /// successes and failures, keyed by content hash — so a gallery rebuild or
@@ -96,10 +92,6 @@ thread_local! {
     /// Main-thread only; results land here from `spawn_thumbnail_render`.
     static THUMB_CACHE: std::cell::RefCell<TextureCache> =
         std::cell::RefCell::new(TextureCache::new(THUMB_CACHE_BUDGET));
-    /// Lightbox-size PDF page renders, cached separately from the thumbnails
-    /// (same key, much bigger pixels). Failures cache too.
-    pub(super) static PDF_PREVIEWS: std::cell::RefCell<TextureCache> =
-        std::cell::RefCell::new(TextureCache::new(PDF_PREVIEW_BUDGET));
     /// Thumbnail renders under way, by content hash, with everyone waiting
     /// on each. A grid built again while its thumbnails render asks for the
     /// same files again, and the asks wait for the render already running:
@@ -134,14 +126,10 @@ fn finish_render(key: u64, tex: &Option<gdk::Texture>) {
     }
 }
 
-/// The session's render caches, for the memory section of an export:
-/// thumbnails (entries, of which rendered, pixel bytes) then the lightbox
-/// PDF pages the same way.
-pub(crate) fn cache_stats() -> ((usize, usize, u64), (usize, usize, u64)) {
-    (
-        THUMB_CACHE.with(|c| c.borrow().stats()),
-        PDF_PREVIEWS.with(|c| c.borrow().stats()),
-    )
+/// The session's thumbnails, for the memory section of an export: entries, of
+/// which rendered, pixel bytes.
+pub(crate) fn cache_stats() -> (usize, usize, u64) {
+    THUMB_CACHE.with(|c| c.borrow().stats())
 }
 
 #[cfg(test)]
@@ -176,19 +164,6 @@ mod texture_cache_tests {
     }
 
     #[test]
-    fn a_cached_failure_is_not_a_miss() {
-        let (failed, rendered, unseen) = (&b"locked"[..], &b"fine"[..], &b"unseen"[..]);
-        PDF_PREVIEWS.with(|c| {
-            let mut c = c.borrow_mut();
-            c.insert(thumb_cache_key(failed), None);
-            c.insert(thumb_cache_key(rendered), Some(texture(1)));
-        });
-        assert!(matches!(cached_pdf_preview(failed), Some(None)));
-        assert!(matches!(cached_pdf_preview(rendered), Some(Some(_))));
-        assert!(cached_pdf_preview(unseen).is_none());
-    }
-
-    #[test]
     fn a_render_asked_for_twice_runs_once_and_answers_both() {
         let answered = std::rc::Rc::new(std::cell::Cell::new(0));
         let ask = || -> OnRendered {
@@ -218,46 +193,8 @@ pub(super) fn is_pdf_name(name: &str) -> bool {
     name.to_ascii_lowercase().ends_with(".pdf")
 }
 
-/// The content hash the thumbnail/preview caches key on — for callers that
-/// need to correlate an async render with the item it belongs to.
-pub(super) fn content_key(data: &[u8]) -> u64 {
-    thumb_cache_key(data)
-}
-
-/// What the preview cache holds for a PDF: `None` while it has not been
-/// rendered, `Some(None)` once poppler could not open it, such as a PDF locked
-/// with a password. Callers must tell those apart: asking for a render of a
-/// failure answers at once, so treating it as "not rendered yet" never ends
-/// (#582).
-pub(super) fn cached_pdf_preview(data: &[u8]) -> Option<Option<gdk::Texture>> {
-    PDF_PREVIEWS.with(|c| c.borrow().get(&thumb_cache_key(data)).cloned())
-}
-
-/// A lightbox-size render of a PDF's first page: handed to `on_done` on the
-/// main thread — at once from the cache, or after a worker renders it.
-/// Failures cache too, so a broken PDF is rendered at most once.
-pub(super) fn lightbox_pdf_texture(
-    data: Arc<[u8]>,
-    on_done: impl FnOnce(Option<gdk::Texture>) + 'static,
-) {
-    let key = thumb_cache_key(&data);
-    if let Some(cached) = PDF_PREVIEWS.with(|c| c.borrow().get(&key).cloned()) {
-        on_done(cached);
-        return;
-    }
-    glib::spawn_future_local(async move {
-        let tex = gtk::gio::spawn_blocking(move || pdf_page_texture(&data, PREVIEW_RENDER_WIDTH))
-            .await
-            .ok()
-            .flatten();
-        PDF_PREVIEWS.with(|c| {
-            c.borrow_mut().insert(key, tex.clone());
-        });
-        on_done(tex);
-    });
-}
-
-pub(super) fn thumb_cache_key(data: &[u8]) -> u64 {
+/// What the thumbnail cache keys on.
+fn thumb_cache_key(data: &[u8]) -> u64 {
     use std::hash::{Hash, Hasher};
     let mut h = std::collections::hash_map::DefaultHasher::new();
     data.len().hash(&mut h);
@@ -328,10 +265,6 @@ pub(super) fn thumbnail_spinner() -> gtk::Spinner {
 /// Width thumbnails render at: sharp in a grid of one to a row on a usual
 /// window, still cheap to cache.
 const THUMB_RENDER_WIDTH: f64 = 720.0;
-/// Width the lightbox renders a PDF page at: sharp on a large window without
-/// tripping the decoder's pixel ceiling (A4 portrait at 1600 ≈ 3.6M pixels).
-const PREVIEW_RENDER_WIDTH: f64 = 1600.0;
-
 /// One PDF render at a time, process-wide: every poppler call holds this.
 /// Poppler's color management (lcms2) shares state across documents: two
 /// thumbnail threads rendering concurrently crashed with heap corruption, one
@@ -344,13 +277,38 @@ pub(crate) fn pdf_render_lock() -> std::sync::MutexGuard<'static, ()> {
         .unwrap_or_else(|poisoned| poisoned.into_inner())
 }
 
-/// Render a PDF's first page to a texture at `target_width`, by way of an
-/// in-memory PNG — the same route every other thumbnail here already goes
-/// through, so cropping, caching, and format all stay uniform.
+/// A PDF's first page as a texture `target_width` pixels wide.
 pub(super) fn pdf_page_texture(data: &[u8], target_width: f64) -> Option<gdk::Texture> {
+    render_pdf_page(&glib::Bytes::from(data), 0, target_width)
+}
+
+/// The size of every page of a PDF in points, or `None` for one poppler
+/// cannot open, such as one locked with a password. Slow on a big file, so
+/// it belongs on a worker.
+pub(super) fn pdf_page_sizes(data: &glib::Bytes) -> Option<Vec<(f64, f64)>> {
     let _guard = pdf_render_lock();
-    let doc = poppler::Document::from_bytes(&glib::Bytes::from(data), None).ok()?;
-    let page = doc.page(0)?;
+    let doc = poppler::Document::from_bytes(data, None).ok()?;
+    let sizes: Vec<(f64, f64)> = (0..doc.n_pages())
+        .map(|n| {
+            doc.page(n)
+                .map(|page| page.size())
+                .filter(|(w, h)| *w > 0.0 && *h > 0.0)
+                // A page that cannot be read keeps its place: a blank A4.
+                .unwrap_or((595.0, 842.0))
+        })
+        .collect();
+    (!sizes.is_empty()).then_some(sizes)
+}
+
+/// Page `n` of a PDF, from 0, as a texture `target_width` pixels wide.
+pub(super) fn render_pdf_page(
+    data: &glib::Bytes,
+    n: usize,
+    target_width: f64,
+) -> Option<gdk::Texture> {
+    let _guard = pdf_render_lock();
+    let doc = poppler::Document::from_bytes(data, None).ok()?;
+    let page = doc.page(i32::try_from(n).ok()?)?;
     let (w, h) = page.size();
     if w <= 0.0 || h <= 0.0 {
         return None;
@@ -361,7 +319,7 @@ pub(super) fn pdf_page_texture(data: &[u8], target_width: f64) -> Option<gdk::Te
     let surface = gtk::cairo::ImageSurface::create(
         gtk::cairo::Format::ARgb32,
         target_width.round() as i32,
-        (h * scale).round() as i32,
+        (h * scale).round().max(1.0) as i32,
     )
     .ok()?;
     let cr = gtk::cairo::Context::new(&surface).ok()?;
@@ -373,9 +331,25 @@ pub(super) fn pdf_page_texture(data: &[u8], target_width: f64) -> Option<gdk::Te
     cr.scale(scale, scale);
     page.render(&cr);
     drop(cr);
-    let mut png = Vec::new();
-    surface.write_to_png(&mut png).ok()?;
-    texture_from(&png)
+    surface_texture(surface).ok()
+}
+
+/// What was drawn on an ARGB32 `surface`, as a texture.
+pub(super) fn surface_texture(
+    mut surface: gtk::cairo::ImageSurface,
+) -> Result<gdk::Texture, gtk::cairo::BorrowError> {
+    surface.flush();
+    let (width, height, stride) = (surface.width(), surface.height(), surface.stride());
+    let data = surface.data()?.to_vec();
+    // Cairo's ARGB32 is premultiplied BGRA in memory on a little-endian
+    // machine, and the native-endian equivalent on any other.
+    let format = if cfg!(target_endian = "little") {
+        gdk::MemoryFormat::B8g8r8a8Premultiplied
+    } else {
+        gdk::MemoryFormat::A8r8g8b8Premultiplied
+    };
+    let bytes = glib::Bytes::from_owned(data);
+    Ok(gdk::MemoryTexture::new(width, height, format, &bytes, stride as usize).upcast())
 }
 
 /// A symbolic icon name for a filename by extension.

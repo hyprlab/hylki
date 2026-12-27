@@ -49,6 +49,22 @@ const REMOVAL_WATCH: StdDuration = StdDuration::from_secs(60);
 /// How long the calendar list is trusted before a visit lists it again.
 const LIST_AGAIN: StdDuration = StdDuration::from_secs(20);
 
+/// Read `cal` in the background, then its events' colors where they are
+/// kept elsewhere (Google's), so that a slow answer holds nothing up.
+fn read(backend: store::Backend, cal: CalInfo, s: relm4::Sender<Cmd>) {
+    std::thread::spawn(move || {
+        let r = store::load(backend, &cal);
+        let _ = s.send(Cmd::Loaded(cal.uid.clone(), r));
+        sync_colors(backend, &cal, &s);
+    });
+}
+
+fn sync_colors(backend: store::Backend, cal: &CalInfo, s: &relm4::Sender<Cmd>) {
+    if store::sync_colors(backend, cal) {
+        let _ = s.send(Cmd::Changed(cal.uid.clone()));
+    }
+}
+
 impl CalendarPage {
     pub(super) fn on_shown(&mut self, sender: &ComponentSender<Self>) {
         let stale = self.listed_at.is_none_or(|t| t.elapsed() >= LIST_AGAIN);
@@ -127,6 +143,9 @@ impl CalendarPage {
         let mut pending = Vec::new();
         for c in self.calendars.clone() {
             if self.loaded.contains_key(&c.uid) {
+                // A color given at Google moves no revision here.
+                let (backend, s) = (self.backend, sender.command_sender().clone());
+                std::thread::spawn(move || sync_colors(backend, &c, &s));
                 continue;
             }
             self.load(&c, sender);
@@ -154,13 +173,7 @@ impl CalendarPage {
     }
 
     fn load(&self, cal: &CalInfo, sender: &ComponentSender<Self>) {
-        let backend = self.backend;
-        let cal = cal.clone();
-        let s = sender.command_sender().clone();
-        std::thread::spawn(move || {
-            let r = store::load(backend, &cal);
-            let _ = s.send(Cmd::Loaded(cal.uid.clone(), r));
-        });
+        read(self.backend, cal.clone(), sender.command_sender().clone());
     }
 
     pub(super) fn on_loaded(&mut self, uid: String, r: Result<Loaded, String>, sender: &ComponentSender<Self>) {
@@ -247,10 +260,7 @@ impl CalendarPage {
         let backend = self.backend;
         let s = sender.command_sender().clone();
         glib::timeout_add_local_once(StdDuration::from_millis(400), move || {
-            std::thread::spawn(move || {
-                let r = store::load(backend, &cal);
-                let _ = s.send(Cmd::Loaded(cal.uid.clone(), r));
-            });
+            read(backend, cal, s);
         });
     }
 

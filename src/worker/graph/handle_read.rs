@@ -372,10 +372,13 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                     items,
                 });
             }
-            Err(e) => emit(WorkerEvent::net_error(i18n_f(
-                "Could not load attachments: {e}",
-                &[("e", &(e).to_string())],
-            ))),
+            Err(e) => {
+                emit(WorkerEvent::net_error(i18n_f(
+                    "Could not load attachments: {e}",
+                    &[("e", &(e).to_string())],
+                )));
+                emit(WorkerEvent::AttachmentsFailed { path, message_id });
+            }
         }
     }
 

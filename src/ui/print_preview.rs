@@ -583,7 +583,7 @@ fn page_textures(path: &Path, scale: f64) -> Result<Vec<(gdk::Texture, f64, f64)
         let (w, h) = page.size();
         let zoom = px * scale;
         let (pw, ph) = ((w * zoom).round() as i32, (h * zoom).round() as i32);
-        let mut surface = cairo::ImageSurface::create(cairo::Format::ARgb32, pw, ph)
+        let surface = cairo::ImageSurface::create(cairo::Format::ARgb32, pw, ph)
             .map_err(|e| e.to_string())?;
         {
             let cr = cairo::Context::new(&surface).map_err(|e| e.to_string())?;
@@ -593,19 +593,8 @@ fn page_textures(path: &Path, scale: f64) -> Result<Vec<(gdk::Texture, f64, f64)
             cr.scale(zoom, zoom);
             page.render_for_printing(&cr);
         }
-        surface.flush();
-        let stride = surface.stride() as usize;
-        let data = surface.data().map_err(|e| e.to_string())?.to_vec();
-        // Cairo's ARGB32 is premultiplied BGRA in memory on a little-endian
-        // machine, and the native-endian equivalent on any other.
-        let format = if cfg!(target_endian = "little") {
-            gdk::MemoryFormat::B8g8r8a8Premultiplied
-        } else {
-            gdk::MemoryFormat::A8r8g8b8Premultiplied
-        };
-        let texture =
-            gdk::MemoryTexture::new(pw, ph, format, &glib::Bytes::from_owned(data), stride);
-        textures.push((texture.upcast(), w * px, h * px));
+        let texture = crate::ui::thumbnails::surface_texture(surface).map_err(|e| e.to_string())?;
+        textures.push((texture, w * px, h * px));
     }
     Ok(textures)
 }

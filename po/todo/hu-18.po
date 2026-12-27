@@ -1,0 +1,318 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Fold the sidebar"
+msgstr ""
+
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
+
+msgid "Show column headings"
+msgstr ""
+
+msgid "Everything but the sidebar toggle goes into ⋯."
+msgstr ""
+
+msgid "Tag chips hide with it."
+msgstr ""
+
+msgid "Tags and labels under the text"
+msgstr ""
+
+msgid "Hide stars"
+msgstr ""
+
+msgid "Hide attachment icons"
+msgstr ""
+
+msgid "Open messages in Reader View."
+msgstr ""
+
+msgid "Instant new mail (push)"
+msgstr ""
+
+msgid "Microsoft 365 accounts check at the interval above."
+msgstr ""
+
+msgid "Save data on metered connections"
+msgstr ""
+
+msgid "New mail still arrives. Nothing else is fetched ahead."
+msgstr ""
+
+msgid "For new mail and errors, while the window is in the background."
+msgstr ""
+
+msgid "Read receipts"
+msgstr ""
+
+msgid "When someone opens mail you asked a receipt for."
+msgstr ""
+
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "Always notify about codes"
+msgstr ""
+
+msgid "Even with desktop notifications off."
+msgstr ""
+
+msgid "After copying from a notification"
+msgstr ""
+
+msgid "Leave as is"
+msgstr ""
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+msgid "Automatic uses single lines in wide windows."
+msgstr ""
+
+msgid "Resize the list with the window"
+msgstr ""
+
+msgid "Off, it keeps its width and the reader resizes."
+msgstr ""
+
+msgid "Off also stops downloading previews."
+msgstr ""
+
+msgid "Group by date"
+msgstr ""
+
+msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Show sender avatars"
+msgstr ""
+
+msgid "The account’s picture or emoji, as in the sidebar."
+msgstr ""
+
+msgid "Gives the subject its full width."
+msgstr ""
+
+msgid "Tint tagged messages"
+msgstr ""
+
+msgid "In the color of its first tag."
+msgstr ""
+
+msgid "Search and Selection"
+msgstr ""
+
+msgid "Search field position"
+msgstr ""
+
+msgid "Search starts in"
+msgstr ""
+
+msgid "Selection bar position"
+msgstr ""
+
+msgid "Swipe Actions"
+msgstr ""
+
+msgid "Left deletes, right archives. Drag with the mouse or swipe with two fingers."
+msgstr ""
+
+msgid "Raise it if swipes stop short. Mouse drags are unaffected."
+msgstr ""
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Columns"
+msgstr ""
+
+msgid "For the single-line layout. Drag columns to reorder them or out to remove them. Due Date shows only for Microsoft 365 mail."
+msgstr ""
+
+msgid "Fit columns to the list"
+msgstr ""
+
+msgid "Off, a narrow list scrolls sideways."
+msgstr ""
+
+msgid "No telemetry is collected and no analytics are sent."
+msgstr ""
+
+msgid "Pre-load remote content for the next messages"
+msgstr ""
+
+msgid "Remove trackers from links"
+msgstr ""
+
+msgid "Off hides the banner. Remote content stays blocked."
+msgstr ""
+
+msgid "Sends a hash of the sender’s address to Gravatar."
+msgstr ""
+
+msgid "Send read receipts"
+msgstr ""
+
+#. Not "On This Computer": that names an account kind.
+msgid "Stored Mail"
+msgstr ""
+
+msgid "Encrypt stored mail"
+msgstr ""
+
+msgid "Encrypt Stored Mail?"
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Encrypt"
+msgstr ""
+
+msgid "Classic layout"
+msgstr ""
+
+msgid "Show accounts"
+msgstr ""
+
+msgid "Show New Message button"
+msgstr ""
+
+msgid "Refresh button position"
+msgstr ""
+
+msgid "Show folders on long press in rail"
+msgstr ""
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Off starts every launch folded up."
+msgstr ""
+
+msgid "Show the sidebar when hovering its button"
+msgstr ""
+
+msgid "Unread dots instead of counts on rail"
+msgstr ""
+
+msgid "Dragging a folder switches to Custom Order."
+msgstr ""
+
+msgid "Fold accounts with one click"
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
+msgid "Show message totals"
+msgstr ""
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "Highlight only new unread mail"
+msgstr ""
+
+msgid "A count turns gray once you have looked at the folder."
+msgstr ""
+
+msgid "Shown only with more than one account."
+msgstr ""
+
+msgid "Show unified section"
+msgstr ""
+
+msgid "Snoozed"
+msgstr ""
+
+msgid "Shown only while mail is snoozed."
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Shown on the unified rows while they are folded up."
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr ""
+
+msgid "Only used when Classic Layout is enabled."
+msgstr ""
+
+msgid "The items below start folded up in the rail. Long-press to open one."
+msgstr ""
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
+msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
+msgstr ""
+
+msgid "With “Ask each time”, the desktop asks before each link."
+msgstr ""
+
+msgid "Installed, but nautilus-python is missing"
+msgstr ""
+
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Installed, but from another version"
+msgstr ""
+
+msgid "Measuring…"
+msgstr ""
+
+msgid "Messages {bodies}, attachments {files}. {total} in all, with the message list."
+msgstr ""
+
+msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
+msgstr ""

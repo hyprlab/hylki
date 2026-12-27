@@ -462,7 +462,12 @@ pub(crate) enum ContactsPageOutput {
     /// The pointer rested on that button.
     SidebarButtonRest([f32; 4]),
     /// Persist an edit: the patched vCard back to its book.
-    SaveContact { book_uid: String, vcard: String },
+    SaveContact {
+        book_uid: String,
+        /// The card as the editor opened with it.
+        from: String,
+        vcard: String,
+    },
     /// Create a brand-new contact in the book picked in the editor
     /// (`None`: the default book).
     CreateContact {

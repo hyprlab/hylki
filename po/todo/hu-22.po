@@ -1,0 +1,317 @@
+# Translation template for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# László Lang <system7@protonmail.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-30 22:31+0200\n"
+"Last-Translator: László Lang <system7@protonmail.com>\n"
+"Language-Team: Hungarian\n"
+"Language: hu\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 51.0\n"
+
+msgid "Use your desktop environment’s icon set"
+msgstr ""
+
+msgid "Drag buttons between the groups."
+msgstr ""
+
+msgid "Always fold the right group into ⋯"
+msgstr ""
+
+msgid "Composer"
+msgstr ""
+
+msgid "Off opens new messages in their own window."
+msgstr ""
+
+msgid "Keep compose windows above the main window"
+msgstr ""
+
+msgid "Off folds them behind a button."
+msgstr ""
+
+msgid "Composer appearance"
+msgstr ""
+
+msgid "Formatting"
+msgstr ""
+
+msgid "Start new messages in"
+msgstr ""
+
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr ""
+
+msgid "For rich text, in points."
+msgstr ""
+
+msgid "Formatting toolbar"
+msgstr ""
+
+msgid "For new messages. The toolbar’s chevron toggles it."
+msgstr ""
+
+msgid "Always collapsed"
+msgstr ""
+
+msgid "Always expanded"
+msgstr ""
+
+msgid "Ask before switching to plain text"
+msgstr ""
+
+msgid "Only when formatting, images or links would be removed."
+msgstr ""
+
+msgid "Right-clicking the editor offers both either way."
+msgstr ""
+
+msgid "Shift+Return does the other."
+msgstr ""
+
+msgid "Replies and Signatures"
+msgstr ""
+
+msgid "Reply in the original’s format"
+msgstr ""
+
+msgid "Fold quoted text"
+msgstr ""
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+
+msgid "The standard “-- ” line, which other mail apps recognize."
+msgstr ""
+
+msgid "Reply Header"
+msgstr ""
+
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr ""
+
+msgid "Line above the quoted message"
+msgstr ""
+
+msgid "Replies answer from the address they were sent to."
+msgstr ""
+
+msgid "Undo Send"
+msgstr ""
+
+msgid "How long Undo is offered after sending."
+msgstr ""
+
+msgid "Undo after Discard"
+msgstr ""
+
+msgid "A notice offers the message back. Ctrl+Z works either way."
+msgstr ""
+
+msgid "Ask before sending without a subject"
+msgstr ""
+
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid "Send asks first when the message mentions one of these words and nothing is attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+msgid "Read Receipts"
+msgstr ""
+
+msgid "Request read receipts"
+msgstr ""
+
+msgid "Returned receipts"
+msgstr ""
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+
+msgid "Keep in Inbox"
+msgstr ""
+
+msgid "Right-click a word for corrections."
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
+msgid "Conversations mark each message as it comes into view."
+msgstr ""
+
+msgid "Mark as read when moved to Trash"
+msgstr ""
+
+msgid "Scale wide messages to fit the reading pane"
+msgstr ""
+
+msgid "Off fills the pane edge to edge."
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
+msgid "Find bar position"
+msgstr ""
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+msgid "Message Header"
+msgstr ""
+
+msgid "Show account in message header"
+msgstr ""
+
+msgid "The account a message is in, above its subject."
+msgstr ""
+
+msgid "Off shows the icons alone."
+msgstr ""
+
+msgid "Show Light / Dark Mode switch"
+msgstr ""
+
+msgid "Shown in the message header and the composer."
+msgstr ""
+
+msgid "Fonts and Colors"
+msgstr ""
+
+msgid "The font below replaces the sender’s."
+msgstr ""
+
+msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
+msgid "Plain Text"
+msgstr ""
+
+msgid "Always display in plain text"
+msgstr ""
+
+msgid "Formatted messages are not affected."
+msgstr ""
+
+msgid "A message’s text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
+msgid "Show Reader View switch in message header"
+msgstr ""
+
+msgid "The header’s switch still changes the open message."
+msgstr ""
+
+msgid "Printing"
+msgstr ""
+
+msgid "Page numbers"
+msgstr ""
+
+msgid "Date printed"
+msgstr ""
+
+msgid "Wider left margin"
+msgstr ""
+
+msgid "25 mm, so punched holes miss the text."
+msgstr ""
+
+msgid "Renderer"
+msgstr ""
+
+msgid "Try OpenGL or Software on older graphics. Applies after a restart."
+msgstr ""
+
+msgid "Closing the window hides it. Quit from Background Apps."
+msgstr ""
+
+msgid "Starts hidden."
+msgstr ""
+
+msgid "Start fullscreen"
+msgstr ""
+
+msgid "To use on GNOME, install an AppIndicator extension."
+msgstr ""
+
+msgid "To use on GNOME, install a dock extension such as Dash to Dock."
+msgstr ""
+
+msgid "Press Ctrl+? to list all shortcuts."
+msgstr ""
+
+msgid "Gmail keys"
+msgstr ""
+
+msgid "Swaps the single-key shortcuts for Gmail equivalents."
+msgstr ""
+
+msgid "Status bar"
+msgstr ""
+
+msgid "Shows a console in the status bar."
+msgstr ""
+
+msgid "Check for updates"
+msgstr ""
+
+msgid "Asks the server this copy was installed from, once a day."
+msgstr ""
+
+msgid "For bug reports. Addresses are cut to their domain for privacy."
+msgstr ""
+
+msgid "Downloaded mail"
+msgstr ""
+
+msgid "Remove…"
+msgstr ""
+
+msgid "Keep downloaded mail"
+msgstr ""
+
+msgid "Mail inside an account’s offline period is kept."
+msgstr ""
+
+msgid "Adds “Send with Hylki” to the right-click menu in Files. Needs the nautilus-python package and a restart of Files."
+msgstr ""
+
+msgid "Install nautilus-python first"
+msgstr ""
+
+msgid "Closes every Files window, like “nautilus -q”."
+msgstr ""
+
+msgid "Without a cloud storage account, files are attached."
+msgstr ""
+
+msgid "Cut"
+msgstr ""
+
+msgid "A GNOME-native email client built with Rust and libadwaita."
+msgstr ""
+
+msgid "Email;Mail;IMAP;Calendar;CalDAV;"
+msgstr ""
+
+msgid "Hylki is an email client for the Linux desktop made to fit in with GNOME. It sends no telemetry or analytics. It is free software built to be both feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 accounts as well as iCloud, Gmail and Proton Bridge."
+msgstr ""

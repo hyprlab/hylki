@@ -1,21 +1,44 @@
 //! The event editor's Color row (#756): the event's own color (RFC 7986
-//! `COLOR`), or none, which draws it in its calendar's. Greyed out on a
-//! calendar whose server drops the color, which would lose it unseen.
+//! `COLOR`), or none, which draws it in its calendar's. A Google calendar
+//! offers Google's colors, the only ones it keeps. Greyed out on a calendar
+//! whose server drops the color, which would lose it unseen.
 
 use std::cell::RefCell;
 use std::rc::Rc;
 
 use adw::prelude::*;
 
-use crate::calendar::PALETTE;
+use crate::calendar::store::CalInfo;
+use crate::calendar::{google_colors, PALETTE};
 use crate::i18n::{i18n, i18n_f};
 use crate::ui::context_menu::{custom_swatch_widget, swatch_widget};
+
+/// The colors a calendar keeps for an event.
+#[derive(Clone, PartialEq)]
+pub(super) enum Colors {
+    Any,
+    /// Google's own, through its API.
+    Google,
+    /// None, and whose server drops them.
+    Dropped(String),
+}
+
+impl Colors {
+    pub(super) fn of(cal: &CalInfo) -> Colors {
+        match &cal.drops_event_color {
+            None => Colors::Any,
+            Some(_) if cal.on_google() && google_colors::ready(&cal.uid) => Colors::Google,
+            Some(p) => Colors::Dropped(p.clone()),
+        }
+    }
+}
 
 /// What one disc in the picker stands for.
 #[derive(Clone, PartialEq)]
 enum Disc {
     Calendar,
     Palette(&'static str),
+    Google(&'static str),
     Custom,
 }
 
@@ -24,21 +47,21 @@ pub(super) struct ColorRow {
     pub(super) row: adw::ActionRow,
     chosen: Rc<RefCell<Option<String>>>,
     calendar: Rc<RefCell<String>>,
-    /// The provider of the calendar picked, when its server drops the color.
-    drops: Rc<RefCell<Option<String>>>,
+    /// What the calendar picked keeps.
+    colors: Rc<RefCell<Colors>>,
     dot: gtk::DrawingArea,
     discs: Rc<Vec<(Disc, gtk::ToggleButton)>>,
 }
 
 impl ColorRow {
-    /// `color` is the event's own, `calendar` its calendar's, `drops` who
-    /// serves that calendar when it drops an event's color.
-    pub(super) fn new(color: Option<&str>, calendar: &str, drops: Option<&str>) -> ColorRow {
+    /// `color` is the event's own, `calendar` its calendar's, `colors`
+    /// what that calendar keeps.
+    pub(super) fn new(color: Option<&str>, calendar: &str, colors: Colors) -> ColorRow {
         // Kept as written, even a color GTK can't read, so an edit of
         // something else doesn't drop it.
         let chosen = Rc::new(RefCell::new(color.map(str::to_string)));
         let cal_color = Rc::new(RefCell::new(calendar.to_string()));
-        let drops = Rc::new(RefCell::new(drops.map(str::to_string)));
+        let colors = Rc::new(RefCell::new(colors));
         let row = adw::ActionRow::new();
         row.set_title(&i18n("Color"));
 
@@ -46,12 +69,10 @@ impl ColorRow {
         dot.set_content_width(16);
         dot.set_content_height(16);
         {
-            let (chosen, cal_color, drops) = (chosen.clone(), cal_color.clone(), drops.clone());
+            let (chosen, cal_color, colors) = (chosen.clone(), cal_color.clone(), colors.clone());
             dot.set_draw_func(move |_, cr, w, h| {
-                let c = chosen
-                    .borrow()
-                    .clone()
-                    .filter(|_| drops.borrow().is_none())
+                let c = Self::kept(&chosen.borrow(), &colors.borrow())
+                    .filter(|_| !matches!(*colors.borrow(), Colors::Dropped(_)))
                     .filter(|c| gtk::gdk::RGBA::parse(c).is_ok())
                     .unwrap_or_else(|| cal_color.borrow().clone());
                 super::paint::dot(cr, f64::from(w) / 2.0, f64::from(h) / 2.0, 7.0, super::paint::Rgba::hex(&c));
@@ -77,6 +98,9 @@ impl ColorRow {
         for c in PALETTE {
             discs.push((Disc::Palette(c), Self::disc(swatch_widget(c, true).upcast(), c)));
         }
+        for c in google_colors::PALETTE {
+            discs.push((Disc::Google(c), Self::disc(swatch_widget(c, true).upcast(), c)));
+        }
         let custom = Self::own_color(&chosen.borrow());
         discs.push((
             Disc::Custom,
@@ -92,7 +116,7 @@ impl ColorRow {
             row,
             chosen,
             calendar: cal_color,
-            drops,
+            colors,
             dot,
             discs: Rc::new(discs),
         };
@@ -102,7 +126,7 @@ impl ColorRow {
                 pop.popdown();
                 match &disc {
                     Disc::Calendar => me2.pick(None),
-                    Disc::Palette(c) => me2.pick(Some(c.to_string())),
+                    Disc::Palette(c) | Disc::Google(c) => me2.pick(Some(c.to_string())),
                     Disc::Custom => {
                         // The disc stays as it was until a color comes back.
                         me2.mark();
@@ -113,6 +137,15 @@ impl ColorRow {
         }
         me.mark();
         me
+    }
+
+    /// What becomes of the color `chosen` in a calendar that keeps `colors`:
+    /// Google's closest one there.
+    fn kept(chosen: &Option<String>, colors: &Colors) -> Option<String> {
+        match (chosen, colors) {
+            (Some(c), Colors::Google) => google_colors::nearest(c).map(str::to_string),
+            (c, _) => c.clone(),
+        }
     }
 
     /// A color the palette doesn't have.
@@ -151,21 +184,29 @@ impl ColorRow {
 
     /// Press the disc of the color chosen, and say it on the row.
     fn mark(&self) {
-        let chosen = self.chosen.borrow().clone();
+        let colors = self.colors.borrow().clone();
+        let chosen = self.color();
         let custom = Self::own_color(&chosen);
         for (disc, b) in self.discs.iter() {
+            let offered = match disc {
+                Disc::Calendar => true,
+                Disc::Google(_) => colors == Colors::Google,
+                Disc::Palette(_) | Disc::Custom => colors != Colors::Google,
+            };
+            if let Some(cell) = b.parent() {
+                cell.set_visible(offered);
+            }
             b.set_active(match disc {
                 Disc::Calendar => chosen.is_none(),
-                Disc::Palette(c) => chosen.as_deref().is_some_and(|x| x.eq_ignore_ascii_case(c)),
+                Disc::Palette(c) | Disc::Google(c) => chosen.as_deref().is_some_and(|x| x.eq_ignore_ascii_case(c)),
                 Disc::Custom => custom.is_some(),
             });
         }
-        let drops = self.drops.borrow().clone();
-        self.row.set_sensitive(drops.is_none());
-        self.row.set_subtitle(&match drops {
-            Some(p) => i18n_f("Not supported by {provider}", &[("provider", &p)]),
-            None if chosen.is_none() => i18n("Calendar color"),
-            None => String::new(),
+        self.row.set_sensitive(!matches!(colors, Colors::Dropped(_)));
+        self.row.set_subtitle(&match colors {
+            Colors::Dropped(p) => i18n_f("Not supported by {provider}", &[("provider", &p)]),
+            _ if chosen.is_none() => i18n("Calendar color"),
+            _ => String::new(),
         });
         self.dot.queue_draw();
     }
@@ -195,10 +236,11 @@ impl ColorRow {
     }
 
     /// The Calendar row changed: the default color is the new calendar's,
-    /// and the row is greyed out when its server drops the color.
-    pub(super) fn set_calendar(&self, color: &str, drops: Option<&str>) {
+    /// the discs are the colors it keeps, and the row is greyed out when it
+    /// keeps none.
+    pub(super) fn set_calendar(&self, color: &str, colors: Colors) {
         *self.calendar.borrow_mut() = color.to_string();
-        *self.drops.borrow_mut() = drops.map(str::to_string);
+        *self.colors.borrow_mut() = colors;
         self.mark();
         if let Some((_, b)) = self.discs.first() {
             if let Some(c) = b.child() {
@@ -209,6 +251,6 @@ impl ColorRow {
 
     /// The event's own color, or `None` for its calendar's.
     pub(super) fn color(&self) -> Option<String> {
-        self.chosen.borrow().clone()
+        Self::kept(&self.chosen.borrow(), &self.colors.borrow())
     }
 }

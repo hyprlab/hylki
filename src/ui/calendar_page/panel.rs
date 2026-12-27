@@ -225,6 +225,11 @@ impl CalendarPage {
         }
     }
 
+    /// Whether an event is selected.
+    pub(crate) fn has_selection(&self) -> bool {
+        self.ctx.borrow().selected.is_some()
+    }
+
     /// The search bar (a showcase opens it).
     pub(crate) fn parts_search(&self) -> gtk::SearchBar {
         self.parts.search_bar.clone()

@@ -468,6 +468,9 @@ msgstr "Pessoal"
 msgid "There is no data folder to keep calendars in."
 msgstr "Não existe uma pasta de dados onde salvar os calendários."
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "As assinaturas precisam do Evolution Data Server, que não está disponível."
@@ -597,6 +600,99 @@ msgstr "País"
 msgid "Hylki Address Book"
 msgstr "Catálogo de endereços do Hylki"
 
+msgid "Enter the password to sign in."
+msgstr "Digite a senha para entrar."
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "O servidor não aceitou o nome de usuário ou a senha."
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "Não foi possível verificar o certificado do servidor."
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "Neste computador"
 
@@ -611,15 +707,6 @@ msgstr "“{text}” não é um endereço de servidor."
 
 msgid "The address must start with https:// or http://."
 msgstr "O endereço precisa começar com https:// ou http://."
-
-msgid "Enter the password to sign in."
-msgstr "Digite a senha para entrar."
-
-msgid "The server did not accept the user name or password."
-msgstr "O servidor não aceitou o nome de usuário ou a senha."
-
-msgid "The server’s certificate could not be verified."
-msgstr "Não foi possível verificar o certificado do servidor."
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "Não foi possível verificar o certificado do servidor: {error}"
@@ -844,6 +931,15 @@ msgstr ""
 
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "O encaminhamento do filtro {rule} está aguardando na Caixa de saída"
+
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
 
 msgid "No filters to apply here yet"
 msgstr "Ainda não há filtros para aplicar aqui"
@@ -1113,9 +1209,8 @@ msgstr "Pesquisar mensagens (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Pesquisar mensagens"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "Lidas recentemente"
+msgstr ""
 
 msgid "Recently Read"
 msgstr "Lidas recentemente"
@@ -1475,8 +1570,8 @@ msgstr "Negrito, itálico, sublinhado"
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "Desfazer a última ação ou a última edição durante a redação"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "Refazer (Ctrl+Y faz o mesmo)"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "Pesquisar na janela de Configurações, quando estiver aberta"
@@ -1546,6 +1641,9 @@ msgstr "Marcar como lida ou não lida"
 
 msgid "Move to Folder"
 msgstr "Mover para uma pasta"
+
+msgid "Apply Filters"
+msgstr "Aplicar filtros"
 
 msgid "Go Back"
 msgstr "Retroceder"
@@ -1623,6 +1721,10 @@ msgstr ""
 "Os atalhos de uma só tecla estão desativados. Ative-os em Configurações → "
 "Sistema."
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " ou "
+
 msgid "Your tags"
 msgstr "Suas etiquetas"
 
@@ -1640,6 +1742,205 @@ msgstr "Mostrar a barra de status"
 
 msgid "Console"
 msgstr "Console"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "Selecionar tudo"
+
+msgid "Select None"
+msgstr "Desmarcar tudo"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+msgid "Attach Files"
+msgstr "Anexar arquivos"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Negrito"
+
+msgid "Italic"
+msgstr "Itálico"
+
+msgid "Underline"
+msgstr "Sublinhado"
+
+msgid "Insert Emoji"
+msgstr "Inserir emoji"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Colar como texto sem formatação"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Novo evento"
+
+msgid "Go to Today"
+msgstr "Ir para hoje"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Próximo"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "Excluir evento"
+
+msgid "Writing"
+msgstr "Escrita"
+
+#. Time.
+msgid "Calendar"
+msgstr "Calendário"
 
 msgid "Back"
 msgstr "Voltar"
@@ -3489,15 +3790,14 @@ msgid "ends with"
 msgstr "termina com"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " ou "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " e "
 
 msgid ", tagged {tag}"
 msgstr ", com a etiqueta {tag}"
+
+msgid "only when you apply filters"
+msgstr ""
 
 msgid "Remove filter"
 msgstr "Remover filtro"
@@ -3539,6 +3839,9 @@ msgstr "Contar email não lido"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr "Adiciona os emails não lidos da pasta à contagem do ícone da bandeja."
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -4084,14 +4387,8 @@ msgstr[1] "{n} versões"
 msgid "Version {n}"
 msgstr "Versão {n}"
 
-msgid "Previous"
-msgstr "Anterior"
-
 msgid "No preview available"
 msgstr "Visualização indisponível"
-
-msgid "Next"
-msgstr "Próximo"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} de {total}"
@@ -4331,18 +4628,14 @@ msgstr "Salvar emails sem criptografia?"
 msgid "Store Unencrypted"
 msgstr "Salvar sem criptografia"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "Editar endereço alternativo"
+msgstr ""
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
 msgid "Edit Task"
 msgstr "Editar tarefa"
-
-msgid "New Event"
-msgstr "Novo evento"
 
 msgid "New Task"
 msgstr "Nova tarefa"
@@ -4352,10 +4645,6 @@ msgstr "Abrir no calendário"
 
 msgid "Title"
 msgstr "Cargo"
-
-#. Time.
-msgid "Calendar"
-msgstr "Calendário"
 
 msgid "Task list"
 msgstr "Lista de tarefas"
@@ -4422,6 +4711,9 @@ msgstr "Sem título"
 msgid "Deleted “{title}”"
 msgstr "Excluído “{title}”"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "Alterar evento recorrente?"
 
@@ -4482,9 +4774,6 @@ msgstr "Enviar email aos participantes"
 
 msgid "New Event Here"
 msgstr "Novo evento aqui"
-
-msgid "Go to Today"
-msgstr "Ir para hoje"
 
 msgid "No Events Found"
 msgstr "Não foram encontrados eventos"
@@ -4607,9 +4896,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "Notas"
-
-msgid "Delete Event"
-msgstr "Excluir evento"
 
 msgid "Every"
 msgstr "A cada"
@@ -4941,9 +5227,8 @@ msgstr "Nome e cor…"
 msgid "Color…"
 msgstr "Cor…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "Adicionar endereço alternativo…"
+msgstr ""
 
 msgid "Refresh"
 msgstr "Atualizar"
@@ -5531,9 +5816,6 @@ msgstr "{name} (link)"
 msgid "Uploading…"
 msgstr "Enviando…"
 
-msgid "Attach Files"
-msgstr "Anexar arquivos"
-
 msgid "Attach {name}"
 msgstr "Anexar {name}"
 
@@ -5675,9 +5957,8 @@ msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr ""
 "Sem chave OpenPGP: não é possível criptografar emails para este destinatário."
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "Chave OpenPGP enviada com os emails deste destinatário (Autocrypt)."
+msgstr ""
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -5947,9 +6228,6 @@ msgstr "Mover este rascunho para a Lixeira"
 msgid "Delete Draft"
 msgstr "Excluir rascunho"
 
-msgid "Send"
-msgstr "Enviar"
-
 msgid "Send options"
 msgstr "Opções de envio"
 
@@ -5979,12 +6257,6 @@ msgstr "Importar para"
 
 msgid "Search names and addresses"
 msgstr "Pesquisar nomes e endereços"
-
-msgid "Select All"
-msgstr "Selecionar tudo"
-
-msgid "Select None"
-msgstr "Desmarcar tudo"
 
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -6047,6 +6319,9 @@ msgstr "Catálogo de endereços"
 
 msgid "Server"
 msgstr "Servidor"
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "Os respectivos calendários aparecem em Calendário."
@@ -6125,6 +6400,11 @@ msgstr "Abrir Contas online"
 msgid "Add Address Book"
 msgstr "Adicionar catálogo de endereços"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "Adicionado nas Contas online do GNOME"
 
@@ -6163,6 +6443,9 @@ msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Mantido pelo Evolution Data Server, configurado no Evolution ou nos Contatos "
 "do GNOME"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6226,15 +6509,6 @@ msgstr "Procurar novamente catálogos de endereços"
 msgid "Add Address Book…"
 msgstr "Adicionar catálogo de endereços…"
 
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"Os catálogos de endereços requerem o Evolution Data Server, que não está "
-"instalado. Instale o pacote evolution-data-server (funciona sem o GNOME) e "
-"reabra esta página."
-
 msgid "New Contacts"
 msgstr "Novos contatos"
 
@@ -6297,14 +6571,17 @@ msgstr "Sem contatos"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "Adicione contatos na visualização Contatos para vê-los aqui."
 
-msgid "Rename Address Book"
-msgstr "Renomear catálogo de endereços"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
 "O nome é usado somente aqui. Os Contatos do GNOME e o Evolution mantêm o "
 "nome do próprio catálogo de endereços."
+
+msgid "Rename Address Book"
+msgstr "Renomear catálogo de endereços"
 
 msgid "Use Its Own Name"
 msgstr "Usar o nome próprio"
@@ -6647,10 +6924,8 @@ msgstr "Carregando contatos…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
-"Adicione um contato com o botão + ou importe arquivos vCard ou CSV. Os "
-"catálogos de endereços dos Contatos do GNOME também aparecem aqui."
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "Pesquisar contatos (Ctrl+F)"
@@ -6783,9 +7058,6 @@ msgstr "Navegação"
 msgid "Act on a message"
 msgstr "Ações em uma mensagem"
 
-msgid "Writing"
-msgstr "Escrita"
-
 msgid "Everything else"
 msgstr "Tudo o resto"
 
@@ -6908,6 +7180,9 @@ msgstr "Mostrar o texto sem formatação ou o texto formatado"
 
 msgid "Load remote content"
 msgstr "Carregar conteúdo remoto"
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "Imprimir a mensagem que você está lendo"
@@ -7748,6 +8023,9 @@ msgstr "No chaveiro. Quem conseguir desbloqueá-lo pode usar a chave."
 
 msgid "issued by {issuer}"
 msgstr "emitido por {issuer}"
+
+msgid "Page {page} of {pages}"
+msgstr "Página {page} de {pages}"
 
 msgid "Paste the fingerprint they gave you"
 msgstr "Cole a impressão digital que você recebeu"
@@ -8916,9 +9194,8 @@ msgstr "Desativado, também deixa de baixar visualizações."
 msgid "Group by date"
 msgstr "Agrupar por data"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "Lidas recentemente"
+msgstr ""
 
 msgid "Avatars and Tags"
 msgstr "Avatares e etiquetas"
@@ -9272,22 +9549,17 @@ msgstr "Idioma do sistema ({language})"
 msgid "Forget this word"
 msgstr "Esquecer esta palavra"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "não foi possível ler"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "Não foi possível traduzir"
+msgstr ""
 
 msgid "Print Message"
 msgstr "Imprimir mensagem"
 
 msgid "No PDF writer is available on this system"
 msgstr "Não está disponível nenhum gerador de PDF neste sistema"
-
-msgid "Page {page} of {pages}"
-msgstr "Página {page} de {pages}"
 
 msgid "Save as PDF…"
 msgstr "Salvar como PDF…"
@@ -9339,15 +9611,6 @@ msgstr "Título 3"
 
 msgid "Preformatted"
 msgstr "Pré-formatado"
-
-msgid "Bold"
-msgstr "Negrito"
-
-msgid "Italic"
-msgstr "Itálico"
-
-msgid "Underline"
-msgstr "Sublinhado"
 
 msgid "Strikethrough"
 msgstr "Rasurado"
@@ -9535,9 +9798,6 @@ msgstr "Remover dos favoritos"
 
 msgid "Add to Favorites"
 msgstr "Adicionar aos favoritos"
-
-msgid "Apply Filters"
-msgstr "Aplicar filtros"
 
 msgid "Edit Filter…"
 msgstr "Editar filtro…"
@@ -11410,14 +11670,8 @@ msgstr "Recomprimir para este tamanho ao enviar"
 msgid "Paste with Formatting"
 msgstr "Colar com formatação"
 
-msgid "Paste as Plain Text"
-msgstr "Colar como texto sem formatação"
-
 msgid "Cut"
 msgstr "Cortar"
-
-msgid "Insert Emoji"
-msgstr "Inserir emoji"
 
 msgid "Email Client"
 msgstr "Cliente de email"
@@ -11547,20 +11801,3 @@ msgstr "A caixa de entrada unificada no modo claro"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Back to the message read before, or forward again"
-#~ msgstr "Voltar à mensagem lida anteriormente, ou avançar novamente"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "Painel de leitura à direita da lista, abaixo da lista ou oculto"
-
-#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-#~ msgstr ""
-#~ "As combinações com Ctrl ou Alt não são editáveis. Pressione uma tecla "
-#~ "isolada."
-
-#~ msgid "Give an action another single key."
-#~ msgstr "Atribuir outra tecla isolada a uma ação."
-
-#~ msgid "Copy All To…"
-#~ msgstr "Copiar tudo para…"

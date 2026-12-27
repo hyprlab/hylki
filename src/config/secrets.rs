@@ -299,6 +299,12 @@ pub(crate) fn load_cloud_password(key: &str) -> Option<String> {
     load_key(key)
 }
 
+/// [`load_cloud_password`], with a keyring that could not be read as an
+/// error.
+pub(crate) fn read_cloud_password(key: &str) -> Result<Option<String>, String> {
+    read_key(key)
+}
+
 pub(crate) fn delete_cloud_password(key: &str) {
     let _ = delete_secret(key);
 }
@@ -375,6 +381,15 @@ pub(crate) fn store_eds_password(uid: &str, label: &str, password: &str) -> keyr
 pub(crate) fn has_eds_password(uid: &str) -> bool {
     let uid = uid.to_owned();
     on_keyring_thread(move || eds_entry(&uid, "").and_then(|e| get_from(&e)).is_ok())
+}
+
+/// EDS's password for the source `uid`, for an account Hylki takes over
+/// where EDS is no longer installed (#882).
+pub(crate) fn load_eds_password(uid: &str) -> Option<String> {
+    let uid = uid.to_owned();
+    on_keyring_thread(move || eds_entry(&uid, "").and_then(|e| get_from(&e)))
+        .ok()
+        .filter(|p| !p.is_empty())
 }
 
 pub(crate) fn delete_eds_password(uid: &str) {

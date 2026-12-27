@@ -68,6 +68,10 @@ pub(crate) struct FilterRule {
     /// destination folder.
     #[serde(default, skip_serializing_if = "is_false")]
     pub(crate) delete: bool,
+    /// Left alone as mail arrives (#888): only a run asked for by hand
+    /// (Apply Now, Apply Filters, the key) uses the rule.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) manual_only: bool,
 }
 
 fn is_zero_i64(v: &i64) -> bool {
@@ -239,6 +243,8 @@ struct FilterRuleDisk {
     mark_read: bool,
     #[serde(default, skip_serializing_if = "is_false")]
     delete: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    manual_only: bool,
 }
 
 impl From<FilterRuleDisk> for FilterRule {
@@ -266,6 +272,7 @@ impl From<FilterRuleDisk> for FilterRule {
             forward_since: d.forward_since,
             mark_read: d.mark_read,
             delete,
+            manual_only: d.manual_only,
         }
     }
 }
@@ -294,6 +301,7 @@ impl From<FilterRule> for FilterRuleDisk {
             forward_since: r.forward_since,
             mark_read: r.mark_read,
             delete: r.delete,
+            manual_only: r.manual_only,
         }
     }
 }
@@ -508,6 +516,7 @@ impl FilterRule {
             forward_since: 0,
             mark_read: false,
             delete: false,
+            manual_only: false,
         };
         rule.set_conditions(conditions);
         rule

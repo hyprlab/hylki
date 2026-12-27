@@ -207,9 +207,8 @@ msgstr "Vypsal přílohy"
 msgid "Read an attachment"
 msgstr "Přečetl přílohu"
 
-#, fuzzy
 msgid "Saved an attachment"
-msgstr "Přečetl přílohu"
+msgstr ""
 
 msgid "Looked up contacts"
 msgstr "Vyhledal kontakty"
@@ -281,9 +280,8 @@ msgstr "Rozložení"
 msgid "Open Message File…"
 msgstr "Otevřít soubor zprávy…"
 
-#, fuzzy
 msgid "Import Mail…"
-msgstr "Importovat soubor…"
+msgstr ""
 
 msgid "Print Preview…"
 msgstr "Náhled tisku…"
@@ -468,6 +466,9 @@ msgstr "Osobní"
 msgid "There is no data folder to keep calendars in."
 msgstr "Chybí datová složka pro ukládání kalendářů."
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "Odběry vyžadují Evolution Data Server, který není k dispozici."
 
@@ -596,6 +597,99 @@ msgstr "Země"
 msgid "Hylki Address Book"
 msgstr "Adresář Hylki"
 
+msgid "Enter the password to sign in."
+msgstr "Pro přihlášení zadejte heslo."
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "Server nepřijal uživatelské jméno nebo heslo."
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "Nepodařilo se ověřit certifikát serveru."
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "V tomto počítači"
 
@@ -610,15 +704,6 @@ msgstr "„{text}“ není adresa serveru."
 
 msgid "The address must start with https:// or http://."
 msgstr "Adresa musí začínat na https:// nebo http://."
-
-msgid "Enter the password to sign in."
-msgstr "Pro přihlášení zadejte heslo."
-
-msgid "The server did not accept the user name or password."
-msgstr "Server nepřijal uživatelské jméno nebo heslo."
-
-msgid "The server’s certificate could not be verified."
-msgstr "Nepodařilo se ověřit certifikát serveru."
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "Nepodařilo se ověřit certifikát serveru: {error}"
@@ -846,6 +931,15 @@ msgstr ""
 
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Přeposlání z filtru {rule} čeká v Poště k odeslání"
+
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
 
 msgid "No filters to apply here yet"
 msgstr "Zatím zde nejsou žádné filtry k použití"
@@ -1126,9 +1220,8 @@ msgstr "Hledat ve zprávách (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Hledat ve zprávách"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "Nová událost (Ctrl+N)"
+msgstr ""
 
 msgid "Recently Read"
 msgstr ""
@@ -1267,12 +1360,11 @@ msgstr ""
 msgid "That mail is already there"
 msgstr ""
 
-#, fuzzy
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] "Připravil zprávu"
-msgstr[1] "Připravil zprávu"
-msgstr[2] "Připravil zprávu"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
@@ -1283,36 +1375,31 @@ msgstr[2] ""
 msgid "Inbox"
 msgstr "Doručená pošta"
 
-#, fuzzy
 msgid "Mail Is Being Imported"
-msgstr "Nastavení importováno"
+msgstr ""
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
 msgstr ""
 
-#, fuzzy
 msgid "Keep Importing"
-msgstr "Pokračovat v úpravách"
+msgstr ""
 
-#, fuzzy
 msgid "Stop Import"
-msgstr "Importovat"
+msgstr ""
 
-#, fuzzy
 msgid "Importing {n} messages to {account}…"
-msgstr "Přesouvání jedné zprávy do účtu {account}…"
+msgstr ""
 
 msgid "Importing {done} of {total} messages…"
 msgstr "Importování {done} z {total} zpráv…"
 
-#, fuzzy
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] "Jednu zprávu se nepodařilo přesunout do účtu {account}: {error}"
-msgstr[1] "{n} zprávy se nepodařilo přesunout do účtu {account}: {error}"
-msgstr[2] "{n} zpráv se nepodařilo přesunout do účtu {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "the connection to the server was restarted"
 msgstr "připojení k serveru bylo restartováno"
@@ -1404,24 +1491,20 @@ msgstr "Měsíce"
 msgid "Years"
 msgstr "Roky"
 
-#, fuzzy
 msgid "Counting messages…"
-msgstr "Odesílání zprávy…"
+msgstr ""
 
-#, fuzzy
 msgid "No messages are that old yet."
-msgstr "Zatím nejsou žádné zprávy, na které by šlo odpovědět."
+msgstr ""
 
-#, fuzzy
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] "{count} zpráva"
-msgstr[1] "{count} zprávy"
-msgstr[2] "{count} zpráv"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#, fuzzy
 msgid "The messages could not be counted."
-msgstr "Kód se nepodařilo zkopírovat"
+msgstr ""
 
 msgid "No {v1} folder available"
 msgstr "Složka {v1} není k dispozici"
@@ -1433,32 +1516,26 @@ msgstr ""
 msgid "On Gmail they lose their other labels too."
 msgstr ""
 
-#, fuzzy
 msgid "Delete Old Messages"
-msgstr "Smazat zprávy ({n})"
+msgstr ""
 
-#, fuzzy
 msgid "Delete automatically"
-msgstr "Automaticky vysypávat Nevyžádanou poštu"
+msgstr ""
 
 msgid "Keeps checking this folder for old messages"
 msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
-msgstr "Jednu zprávu se na serveru nepodařilo přesunout."
+msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved."
-msgstr "Kód se nepodařilo zkopírovat"
+msgstr ""
 
-#, fuzzy
 msgid "This message is encrypted. Edit it to read it."
-msgstr "Zpráva je podepsaná nebo šifrovaná a odebrání souboru by ji porušilo"
+msgstr ""
 
-#, fuzzy
 msgid "Could not decrypt the message: {e}"
-msgstr "Nepodařilo se uložit zprávu: {e}"
+msgstr ""
 
 msgid "Sending message…"
 msgstr "Odesílání zprávy…"
@@ -1500,8 +1577,8 @@ msgstr "Tučné, kurzíva, podtržené"
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "Vrátit zpět poslední akci nebo poslední úpravu při psaní"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "Znovu provést (Ctrl+Y udělá totéž)"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "Hledat v okně Nastavení, pokud je otevřené"
@@ -1572,13 +1649,14 @@ msgstr "Označit jako přečtené nebo nepřečtené"
 msgid "Move to Folder"
 msgstr "Přesunout do složky"
 
-#, fuzzy
-msgid "Go Back"
-msgstr "Zpět"
+msgid "Apply Filters"
+msgstr "Použít filtry"
 
-#, fuzzy
+msgid "Go Back"
+msgstr ""
+
 msgid "Go Forward"
-msgstr "Přeposlat"
+msgstr ""
 
 msgid "Redo"
 msgstr "Znovu provést"
@@ -1601,9 +1679,8 @@ msgstr "Skrýt panel čtení"
 msgid "Turn Conversation Grouping Off"
 msgstr ""
 
-#, fuzzy
 msgid "Turn Conversation Grouping On"
-msgstr "Přidat konverzaci hvězdičku"
+msgstr ""
 
 msgid "Mail Accounts"
 msgstr "Poštovní účty"
@@ -1649,6 +1726,10 @@ msgid ""
 "Single-key shortcuts are switched off. Turn them on in Settings → System."
 msgstr "Jednoklávesové zkratky jsou vypnuté. Zapnete je v Nastavení → Systém."
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " nebo "
+
 msgid "Your tags"
 msgstr "Vaše štítky"
 
@@ -1666,6 +1747,205 @@ msgstr "Zobrazit stavovou lištu"
 
 msgid "Console"
 msgstr "Konzole"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "Vybrat vše"
+
+msgid "Select None"
+msgstr "Zrušit výběr"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+msgid "Attach Files"
+msgstr "Připojit soubory"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Tučné"
+
+msgid "Italic"
+msgstr "Kurzíva"
+
+msgid "Underline"
+msgstr "Podtržené"
+
+msgid "Insert Emoji"
+msgstr "Vložit emodži"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Vložit jako prostý text"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Odeslat"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Nová událost"
+
+msgid "Go to Today"
+msgstr "Přejít na dnešek"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "Smazat událost"
+
+msgid "Writing"
+msgstr "Psaní"
+
+#. Time.
+msgid "Calendar"
+msgstr "Kalendář"
 
 msgid "Back"
 msgstr "Zpět"
@@ -2456,11 +2736,8 @@ msgid ""
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
-#, fuzzy
 msgid "The passphrase prompt was canceled, so the message was not signed."
 msgstr ""
-"Výzva k zadání heslové fráze byla zrušena. Pro dešifrování zprávu znovu "
-"otevřete."
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2533,9 +2810,8 @@ msgstr ""
 "otevřete."
 
 #. gpg counts it as a missing key too.
-#, fuzzy
 msgid "Wrong passphrase, so the message was not decrypted."
-msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+msgstr ""
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Zašifrováno pro klíč {id}, který není ve vaší klíčence."
@@ -2694,72 +2970,56 @@ msgstr ""
 "Organizace odesílatele označila tuto zprávu štítkem „{label}“. Pravidla "
 "štítku se zde neuplatňují."
 
-#, fuzzy
 msgid "The server did not answer."
-msgstr "Odpověď serveru trvala příliš dlouho."
+msgstr ""
 
-#, fuzzy
 msgid "The server’s answer is not LDAP."
-msgstr "Odpověď serveru se nepodařilo přečíst."
+msgstr ""
 
-#, fuzzy
 msgid "Decrypted with your certificate."
-msgstr "Dešifrováno vaším klíčem."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so this message cannot be read."
-msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+msgstr ""
 
-#, fuzzy
 msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+msgstr ""
 
-#, fuzzy
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+msgstr ""
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
-msgstr "Certifikát S/MIME pro {address} byl odvolán."
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted to a certificate you do not have."
-msgstr "Šifrováno; podepsáno klíčem, který nemáte ({id})"
+msgstr ""
 
-#, fuzzy
 msgid "The encrypted message is damaged."
-msgstr "Šifrovaná zpráva"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm could not check the signature."
-msgstr "Program gpg nemohl klíč smazat."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr "GnuPG (gpg) není nainstalováno, takže tuto zprávu nelze přečíst."
+msgstr ""
 
-#, fuzzy
 msgid "Issued by {name}."
-msgstr "Zahájil(a) {name}"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "The certificate is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
 msgstr ""
-"Podpisový klíč nepatří adrese {addr}, ze které byla tato zpráva odeslána, "
-"takže podpis neprokazuje, kdo ji poslal."
 
 msgid ""
 "The certificate expired on {expired}. The signature gives its date as "
 "{signed}, before that."
 msgstr ""
 
-#, fuzzy
 msgid "The certificate expired on {expired}."
-msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+msgstr ""
 
 msgid ""
 "The authority that issued the certificate is not trusted on this computer."
@@ -2768,31 +3028,27 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
-#, fuzzy
 msgid "not trusted on this computer"
-msgstr "Složky v tomto počítači"
+msgstr ""
 
 msgid "its issuer’s certificate is missing"
 msgstr ""
 
-#, fuzzy
 msgid "revoked"
-msgstr "Odvolaný"
+msgstr ""
 
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
 "read the message in Sent."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "There is no S/MIME certificate for {address}. It comes with any signed "
 "message from them."
-msgstr "Certifikát S/MIME pro {address} byl odvolán."
+msgstr ""
 
-#, fuzzy
 msgid "The S/MIME certificate for {address} is only for signing."
-msgstr "Certifikát S/MIME pro {address} byl odvolán."
+msgstr ""
 
 msgid "The S/MIME certificate for {address} has expired."
 msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
@@ -2800,36 +3056,30 @@ msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
 msgid "The S/MIME certificate for {address} has been revoked."
 msgstr "Certifikát S/MIME pro {address} byl odvolán."
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} was issued by {issuer}, which is not "
 "trusted on this computer."
-msgstr "Certifikát S/MIME pro {address} byl odvolán."
+msgstr ""
 
 msgid ""
 "The certificate that issued the S/MIME certificate for {address} is missing. "
 "Import your certificate authority’s certificates with gpgsm."
 msgstr ""
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+msgstr ""
 
-#, fuzzy
 msgid "S/MIME certificate from {issuer}."
-msgstr "Platnost certifikátu S/MIME pro {address} vypršela."
+msgstr ""
 
-#, fuzzy
 msgid "The certificate directory could not be asked: {error}"
-msgstr "Nepodařilo se ověřit certifikát serveru: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
-msgstr "Program gpg zprávu nezašifroval."
+msgstr ""
 
-#, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
-msgstr "Nepodařilo se ověřit certifikát serveru."
+msgstr ""
 
 msgid "gpgsm did not sign the message."
 msgstr "Program gpgsm zprávu nepodepsal."
@@ -2969,17 +3219,13 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Přečteno: {count} z {total}"
 
-#, fuzzy
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
 "address {addr}"
 msgstr ""
-"Šifrováno a podepsáno ({signer}), klíč však neodpovídá adrese odesílatele "
-"{addr}"
 
 msgid "Encrypted, and signed by {signer}"
 msgstr "Šifrováno a podepsáno ({signer})"
@@ -2989,53 +3235,42 @@ msgid ""
 "altered"
 msgstr "Šifrováno, ale podpis nesouhlasí: zpráva mohla být pozměněna"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr "Šifrováno a podepsáno ({signer}) prošlým klíčem"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr "Šifrováno a podepsáno ({signer}) odvolaným klíčem"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME"
-msgstr "Podepsat pomocí S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr "Podepsáno ({signer}), klíč však neodpovídá adrese odesílatele {addr}"
+msgstr ""
 
 msgid "Signed by {signer}"
 msgstr "Podepsáno ({signer})"
 
-#, fuzzy
 msgid "The S/MIME signature does not match; the message may have been altered"
-msgstr "Podpis OpenPGP nesouhlasí; zpráva mohla být pozměněna"
+msgstr ""
 
-#, fuzzy
 msgid "Signed by {signer} with an expired certificate"
-msgstr "Podepsáno ({signer}) prošlým klíčem"
+msgstr ""
 
-#, fuzzy
 msgid "Signed by {signer} with a revoked certificate"
-msgstr "Podepsáno ({signer}) odvolaným klíčem"
+msgstr ""
 
-#, fuzzy
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr "Podepsáno pomocí OpenPGP; podpis se nepodařilo ověřit"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate not trusted"
-msgstr "Podepsáno, nedůvěryhodný klíč"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate expired"
-msgstr "Podepsáno, prošlý klíč"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate revoked"
-msgstr "Podepsáno, odvolaný klíč"
+msgstr ""
 
 msgid "Verified sender"
 msgstr "Ověřený odesílatel"
@@ -3540,15 +3775,14 @@ msgid "ends with"
 msgstr "končí na"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " nebo "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " a "
 
 msgid ", tagged {tag}"
 msgstr ", označeno štítkem {tag}"
+
+msgid "only when you apply filters"
+msgstr ""
 
 msgid "Remove filter"
 msgstr "Odebrat filtr"
@@ -3589,6 +3823,9 @@ msgstr "Počítat nepřečtenou poštu"
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
 "Přičte nepřečtenou poštu z této složky k počtu na ikoně v oznamovací oblasti."
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -4120,25 +4357,17 @@ msgstr "Načítání dalších…"
 msgid "{shown} of {total}"
 msgstr "{shown} z {total}"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} osoba"
-msgstr[1] "{n} osoby"
-msgstr[2] "{n} osob"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#, fuzzy
 msgid "Version {n}"
-msgstr "Verze"
-
-msgid "Previous"
-msgstr "Předchozí"
+msgstr ""
 
 msgid "No preview available"
 msgstr "Náhled není k dispozici"
-
-msgid "Next"
-msgstr "Další"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} z {total}"
@@ -4149,9 +4378,8 @@ msgstr "Typ"
 msgid "Folders to pull from"
 msgstr "Složky pro načítání"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "Seskupovat zprávy podle konverzací"
+msgstr ""
 
 msgid "File"
 msgstr "Soubor"
@@ -4377,18 +4605,14 @@ msgstr "Ukládat poštu nezašifrovaně?"
 msgid "Store Unencrypted"
 msgstr "Ukládat nezašifrovaně"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "Upravit alias"
+msgstr ""
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
 msgid "Edit Task"
 msgstr "Upravit úkol"
-
-msgid "New Event"
-msgstr "Nová událost"
 
 msgid "New Task"
 msgstr "Nový úkol"
@@ -4398,10 +4622,6 @@ msgstr "Otevřít v kalendáři"
 
 msgid "Title"
 msgstr "Název"
-
-#. Time.
-msgid "Calendar"
-msgstr "Kalendář"
 
 msgid "Task list"
 msgstr "Seznam úkolů"
@@ -4472,6 +4692,9 @@ msgstr "Bez názvu"
 msgid "Deleted “{title}”"
 msgstr "Smazáno „{title}“"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Change a Repeating Event?"
 msgstr "Změnit opakující se událost?"
 
@@ -4535,9 +4758,6 @@ msgstr "Poslat e-mail účastníkům"
 msgid "New Event Here"
 msgstr "Nová událost zde"
 
-msgid "Go to Today"
-msgstr "Přejít na dnešek"
-
 msgid "No Events Found"
 msgstr "Nebyly nalezeny žádné události"
 
@@ -4577,9 +4797,8 @@ msgstr[2] "Načítání kalendářů: {names}"
 msgid "Could not save the change to {calendar}: {e}"
 msgstr "Nepodařilo se uložit změnu do „{calendar}“: {e}"
 
-#, fuzzy
 msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr "Nepodařilo se přidat do kalendáře: {e}"
+msgstr ""
 
 msgid "{n} minutes after"
 msgstr "{n} minut po"
@@ -4660,9 +4879,6 @@ msgstr "URL"
 msgid "Notes"
 msgstr "Poznámky"
 
-msgid "Delete Event"
-msgstr "Smazat událost"
-
 msgid "Every"
 msgstr "Každých"
 
@@ -4720,12 +4936,11 @@ msgstr "Nepodařilo se přečíst soubor: {e}"
 msgid "The file holds no events."
 msgstr "Soubor neobsahuje žádné události."
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "Importovat události"
-msgstr[1] "Importovat události"
-msgstr[2] "Importovat události"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
 msgid "Import"
 msgstr "Importovat"
@@ -5009,9 +5224,8 @@ msgstr "Název a barva…"
 msgid "Color…"
 msgstr "Barva…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "Přidat alias…"
+msgstr ""
 
 msgid "Refresh"
 msgstr "Obnovit"
@@ -5205,17 +5419,14 @@ msgid ""
 "later."
 msgstr ""
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "Soubory kalendáře"
+msgstr ""
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "Zobrazit nebo skrýt"
+msgstr ""
 
-#, fuzzy
 msgid "Show Once"
-msgstr "Zobrazeno"
+msgstr ""
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Vítejte v aplikaci Hylki, dříve {old}"
@@ -5592,9 +5803,6 @@ msgstr "{name} (odkaz)"
 msgid "Uploading…"
 msgstr "Nahrávání…"
 
-msgid "Attach Files"
-msgstr "Připojit soubory"
-
 msgid "Attach {name}"
 msgstr "Připojit {name}"
 
@@ -5735,9 +5943,8 @@ msgstr "Příjemce upřednostňuje šifrovanou poštu."
 msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
 msgstr "Chybí klíč OpenPGP: poštu pro tohoto příjemce nelze zašifrovat."
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "Klíč OpenPGP odeslaný se zprávou příjemce (Autocrypt)."
+msgstr ""
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -5764,12 +5971,9 @@ msgstr "Klíč OpenPGP ze serveru klíčů keys.openpgp.org."
 msgid "Cannot Merge an Encrypted Message"
 msgstr "Nelze použít hromadnou korespondenci pro šifrovanou zprávu"
 
-#, fuzzy
 msgid ""
 "Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
-"Každá zpráva by vyžadovala klíč svého příjemce. Pro použití hromadné "
-"korespondence vypněte šifrování."
 
 msgid "Check the From Address"
 msgstr "Zkontrolujte adresu odesílatele"
@@ -5914,17 +6118,14 @@ msgstr "Vložit za text"
 msgid "Sign with S/MIME"
 msgstr "Podepsat pomocí S/MIME"
 
-#, fuzzy
 msgid "Encrypt with S/MIME"
-msgstr "Podepsat pomocí S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr "Šifrováno pomocí OpenPGP; nepodařilo se dešifrovat"
+msgstr ""
 
 msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
@@ -5932,28 +6133,23 @@ msgstr ""
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr "Pošta odesílaná přes OpenPGP se nepodepisuje pomocí S/MIME."
 
-#, fuzzy
 msgid "This message is encrypted with OpenPGP."
-msgstr "Šifrováno pomocí OpenPGP"
+msgstr ""
 
-#, fuzzy
 msgid "The subject is not encrypted."
-msgstr "Skrýt předmět šifrovaných zpráv"
+msgstr ""
 
-#, fuzzy
 msgid "Cannot Encrypt With S/MIME"
-msgstr "Podepsat pomocí S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
-msgstr[0] "Příjemci"
-msgstr[1] "Příjemci"
-msgstr[2] "Příjemci"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#, fuzzy
 msgid "Send Unencrypted"
-msgstr "Ukládat nezašifrovaně"
+msgstr ""
 
 msgid "Send Without a Subject?"
 msgstr "Odeslat bez předmětu?"
@@ -6015,9 +6211,6 @@ msgstr "Přesunout tento koncept do koše"
 msgid "Delete Draft"
 msgstr "Smazat koncept"
 
-msgid "Send"
-msgstr "Odeslat"
-
 msgid "Send options"
 msgstr "Možnosti odeslání"
 
@@ -6047,12 +6240,6 @@ msgstr "Importovat do"
 
 msgid "Search names and addresses"
 msgstr "Hledat jména a adresy"
-
-msgid "Select All"
-msgstr "Vybrat vše"
-
-msgid "Select None"
-msgstr "Zrušit výběr"
 
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -6113,6 +6300,9 @@ msgstr "Adresář"
 
 msgid "Server"
 msgstr "Server"
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "Jeho kalendáře se zobrazují v Kalendáři."
@@ -6189,6 +6379,11 @@ msgstr "Otevřít Účty on-line"
 msgid "Add Address Book"
 msgstr "Přidat adresář"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "Přidáno v Účtech on-line GNOME"
 
@@ -6227,6 +6422,9 @@ msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Uchováváno službou Evolution Data Server, nastaveno v Evolution nebo "
 "Kontaktech GNOME"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6288,15 +6486,6 @@ msgstr "Znovu vyhledat adresáře"
 msgid "Add Address Book…"
 msgstr "Přidat adresář…"
 
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"Adresáře vyžadují Evolution Data Server, který není nainstalovaný. "
-"Nainstalujte balíček evolution-data-server (funguje i bez GNOME) a tuto "
-"stránku znovu otevřete."
-
 msgid "New Contacts"
 msgstr "Nové kontakty"
 
@@ -6357,14 +6546,17 @@ msgstr "Žádné kontakty"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "Přidejte kontakty v zobrazení Kontakty, aby se zde zobrazily."
 
-msgid "Rename Address Book"
-msgstr "Přejmenovat adresář"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
 "Tento název se používá pouze zde. Kontakty GNOME a Evolution si ponechají "
 "vlastní název adresáře."
+
+msgid "Rename Address Book"
+msgstr "Přejmenovat adresář"
 
 msgid "Use Its Own Name"
 msgstr "Použít vlastní název"
@@ -6413,9 +6605,8 @@ msgstr "Přidat do kontaktů"
 msgid "Directory"
 msgstr "Katalog"
 
-#, fuzzy
 msgid "S/MIME Certificates"
-msgstr "certifikuje"
+msgstr ""
 
 msgid "Members"
 msgstr "Členové"
@@ -6714,10 +6905,8 @@ msgstr "Načítání kontaktů…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
-"Přidejte kontakt tlačítkem +, nebo importujte soubory vCard či CSV. Jsou zde "
-"uvedeny i adresáře z Kontaktů GNOME."
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "Hledat kontakty (Ctrl+F)"
@@ -6801,9 +6990,8 @@ msgstr[0] "Vytvořit zprávu s odkazem ke stažení"
 msgstr[1] "Vytvořit zprávu s odkazy ke stažení"
 msgstr[2] "Vytvořit zprávu s odkazy ke stažení"
 
-#, fuzzy
 msgid "One Color"
-msgstr "Barva"
+msgstr ""
 
 msgid "One message"
 msgid_plural "{n} messages"
@@ -6811,9 +6999,8 @@ msgstr[0] "Jedna zpráva"
 msgstr[1] "{n} zprávy"
 msgstr[2] "{n} zpráv"
 
-#, fuzzy
 msgid "Import All…"
-msgstr "Importovat vše"
+msgstr ""
 
 msgid "Search senders and subjects"
 msgstr "Hledat odesílatele a předměty"
@@ -6836,21 +7023,17 @@ msgstr "Další výskyt"
 msgid "Close find"
 msgstr "Zavřít hledání"
 
-#, fuzzy
 msgid "Icon"
-msgstr "Lišta ikon"
+msgstr ""
 
-#, fuzzy
 msgid "In place of the folder icon."
-msgstr "Zahrnout ostatní složky"
+msgstr ""
 
-#, fuzzy
 msgid "Emoji…"
-msgstr "Emodži"
+msgstr ""
 
-#, fuzzy
 msgid "Symbol…"
-msgstr "Symbolická"
+msgstr ""
 
 msgid "Search folders"
 msgstr "Hledat složky"
@@ -6863,9 +7046,6 @@ msgstr "Pohyb"
 
 msgid "Act on a message"
 msgstr "Akce se zprávou"
-
-msgid "Writing"
-msgstr "Psaní"
 
 msgid "Everything else"
 msgstr "Vše ostatní"
@@ -6906,25 +7086,20 @@ msgstr "Rozbalit všechny zprávy v konverzaci"
 msgid "Collapse every message of the conversation"
 msgstr "Sbalit všechny zprávy v konverzaci"
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
+msgstr ""
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "Rozbalit nebo sbalit konverzaci v seznamu"
+msgstr ""
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
+msgstr ""
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Přeposlat"
+msgstr ""
 
-#, fuzzy
 msgid "Switch to the message read before, and back"
-msgstr "Zobrazuje se v záhlaví zprávy a v editoru zprávy."
+msgstr ""
 
 msgid "Reply to all"
 msgstr "Odpovědět všem"
@@ -6995,6 +7170,9 @@ msgstr "Zobrazit prostý nebo formátovaný text"
 msgid "Load remote content"
 msgstr "Načíst vzdálený obsah"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Vytisknout právě čtenou zprávu"
 
@@ -7025,9 +7203,8 @@ msgstr "Paleta příkazů, pouze akce"
 msgid "Open a message or mbox file"
 msgstr "Otevřít zprávu nebo soubor mbox"
 
-#, fuzzy
 msgid "Turn conversation grouping on or off"
-msgstr "Zapnout nebo vypnout režim soustředění"
+msgstr ""
 
 msgid "Collapse or expand the sidebar"
 msgstr "Sbalit nebo rozbalit postranní panel"
@@ -7035,16 +7212,14 @@ msgstr "Sbalit nebo rozbalit postranní panel"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Zobrazit nebo skrýt účty v postranním panelu"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Zobrazit tlačítko Nová zpráva"
+msgstr ""
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr "Zobrazit konzoli (je-li v Nastavení zapnutý režim konzole)"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Zapnout nebo vypnout režim soustředění"
+msgstr ""
 
 msgid "Turn Focus Mode on or off"
 msgstr "Zapnout nebo vypnout režim soustředění"
@@ -7052,21 +7227,17 @@ msgstr "Zapnout nebo vypnout režim soustředění"
 msgid "Turn fullscreen on or off"
 msgstr "Zapnout nebo vypnout celou obrazovku"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Zobrazit nebo skrýt štítky"
+msgstr ""
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Zobrazit nebo skrýt štítky"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Přiblížit nebo oddálit zprávu"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Přiblížit nebo oddálit zprávu"
+msgstr ""
 
 msgid "Reset the message zoom"
 msgstr "Obnovit výchozí přiblížení zprávy"
@@ -7084,9 +7255,8 @@ msgstr ""
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr "Jednoklávesovou zkratkou může být pouze písmeno nebo symbol."
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "Soubor není textový soubor"
+msgstr ""
 
 msgid "Text fields and the composer need this key."
 msgstr ""
@@ -7128,59 +7298,47 @@ msgstr ""
 "• Aktualizace „xdg-desktop-portal“ a opětovné přihlášení může opravit přímé "
 "otevírání odkazů"
 
-#, fuzzy
 msgid "Keep Folders"
-msgstr "Složky"
+msgstr ""
 
-#, fuzzy
 msgid "Folders the account does not have are created."
-msgstr "Složky v tomto účtu nemohou obsahovat další složky."
+msgstr ""
 
-#, fuzzy
 msgid "it could not be read"
-msgstr "Soubor se nepodařilo otevřít"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Files"
-msgstr "Přidat filtr"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Folders"
-msgstr "Přidat složku"
+msgstr ""
 
-#, fuzzy
 msgid "No messages"
-msgstr "Žádné zprávy"
+msgstr ""
 
-#, fuzzy
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] "Ve složce {folder}"
-msgstr[1] "Ve složce {folder}"
-msgstr[2] "Ve složce {folder}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
 
-#, fuzzy
 msgid "Import Mail"
-msgstr "Importovat z pošty"
+msgstr ""
 
-#, fuzzy
 msgid "Add Files…"
-msgstr "Přidat filtr…"
+msgstr ""
 
-#, fuzzy
 msgid ".eml, .msg and mbox files"
-msgstr "Otevřít zprávu nebo soubor mbox"
+msgstr ""
 
-#, fuzzy
 msgid "Add Folders…"
-msgstr "Přidat složku"
+msgstr ""
 
 msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
-#, fuzzy
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr "Účty Microsoft 365 kontrolují poštu v intervalu nastaveném výše."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr "Pole „Komu“ vyžaduje sloupec obsahující adresu, například {{Email}}."
@@ -7392,13 +7550,11 @@ msgstr "Přeposláno"
 msgid "Snoozed until {when}"
 msgstr "Odloženo do {when}"
 
-#, fuzzy
 msgid "Fold replies"
-msgstr "Složky"
+msgstr ""
 
-#, fuzzy
 msgid "Show replies"
-msgstr "Zobrazit příjemce"
+msgstr ""
 
 msgid "In {folder}"
 msgstr "Ve složce {folder}"
@@ -7499,11 +7655,8 @@ msgstr ""
 "Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
 "velikost."
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
 msgstr ""
-"Přiblížení zprávy. Kliknutím nebo stisknutím Ctrl+0 obnovíte výchozí "
-"velikost."
 
 msgid "Show quoted text"
 msgstr "Zobrazit citovaný text"
@@ -7817,9 +7970,8 @@ msgstr "Odhlásit odběr…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Otevře stránku pro odhlášení odběru v prohlížeči"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "Otevřít soubor se zprávou"
+msgstr ""
 
 msgid "Close Others"
 msgstr ""
@@ -7845,37 +7997,35 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Stavový řádek ({n})"
 
-#, fuzzy
 msgid "Wrong passphrase. Try again."
-msgstr "Chybné heslo. Zkuste to znovu."
+msgstr ""
 
 msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
 
-#, fuzzy
 msgid "Enter the passphrase of your key to sign this message."
-msgstr "Pro přihlášení zadejte heslo."
+msgstr ""
 
-#, fuzzy
 msgid "Passphrase Needed"
-msgstr "Heslová fráze"
+msgstr ""
 
-#, fuzzy
 msgid "Unlock"
-msgstr "Hodiny"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Heslová fráze"
 
-#, fuzzy
 msgid "Remember passphrase"
-msgstr "Potvrdit heslovou frázi"
+msgstr ""
 
 msgid "In the keyring. Whoever can unlock that can use the key."
 msgstr ""
 
 msgid "issued by {issuer}"
 msgstr "vydavatel: {issuer}"
+
+msgid "Page {page} of {pages}"
+msgstr "Strana {page} z {pages}"
 
 msgid "Paste the fingerprint they gave you"
 msgstr "Vložte otisk, který jste obdrželi"
@@ -7937,18 +8087,14 @@ msgstr "Klíče"
 msgid "Key Details"
 msgstr "Podrobnosti klíče"
 
-#, fuzzy
 msgid "Forget Passphrase"
-msgstr "Heslová fráze"
+msgstr ""
 
 msgid "gpgsm {version} found."
 msgstr "Nalezen nástroj gpgsm {version}."
 
-#, fuzzy
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
-"Nástroj gpgsm nebyl nalezen. Chcete-li podepisovat poštu pomocí S/MIME, "
-"nainstalujte jej."
 
 msgid "No certificate of your own"
 msgstr "Žádný vlastní certifikát"
@@ -7956,9 +8102,8 @@ msgstr "Žádný vlastní certifikát"
 msgid "Import one with gpgsm --import."
 msgstr "Importujte jej pomocí příkazu gpgsm --import."
 
-#, fuzzy
 msgid "Other People’s Certificates"
-msgstr "Klíče ostatních"
+msgstr ""
 
 msgid "{n} certificate, from signed mail or a directory"
 msgid_plural "{n} certificates, from signed mail or a directory"
@@ -8477,11 +8622,8 @@ msgstr ""
 "Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
 "nebo v hlavní nabídce."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
 msgstr ""
-"Při vypnutí zůstane jen sjednocená sekce. Přepnete klávesami Ctrl+Shift+A "
-"nebo v hlavní nabídce."
 
 msgid "Top of the sidebar"
 msgstr "Nahoře v postranním panelu"
@@ -8522,9 +8664,8 @@ msgstr "Nahoře v seznamu"
 msgid "Bottom of the list"
 msgstr "Dole v seznamu"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "Skrýt citovaný text"
+msgstr ""
 
 msgid "Theme"
 msgstr "Motiv"
@@ -8582,27 +8723,20 @@ msgid "Restore Defaults"
 msgstr "Obnovit výchozí"
 
 #. Above every group, as it is about them all.
-#, fuzzy
 msgid ""
 "Click an action to give it a single key, or one held with Ctrl or Alt. The "
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
-"Kliknutím na akci jí přiřadíte jinou klávesu. Šipky, číselné klávesy pro "
-"štítky a zkratky s klávesou Ctrl nelze upravovat."
 
 msgid "Restore Default"
 msgstr "Obnovit výchozí"
 
-#, fuzzy
 msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""
-"Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
 
-#, fuzzy
 msgid "Press a key for “{action}”."
 msgstr ""
-"Stiskněte klávesu pro „{action}“. Klávesou Backspace zkratku odeberete."
 
 msgid "Set Shortcut"
 msgstr "Nastavit zkratku"
@@ -8828,9 +8962,8 @@ msgstr "Při vypnutí se zprávy konverzace zobrazují pouze v podokně čtení.
 msgid "Expand conversations by default"
 msgstr "Ve výchozím nastavení rozbalovat konverzace"
 
-#, fuzzy
 msgid "Show replies as a tree"
-msgstr "Zobrazit jako seznam"
+msgstr ""
 
 msgid "In the one-line list, under the message each one answers."
 msgstr ""
@@ -8902,13 +9035,10 @@ msgstr ""
 "Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
 "vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
-"Když je zapnutý, seznam zpráv a čtečka se řídí touto stránkou místo "
-"vlastních nastavení. Zapnete jej zkratkou Ctrl+Shift+F nebo z hlavní nabídky."
 
 msgid "Start in Focus Mode"
 msgstr "Spouštět v režimu soustředění"
@@ -9049,9 +9179,8 @@ msgstr "Při vypnutí se také přestanou stahovat náhledy."
 msgid "Group by date"
 msgstr "Seskupit podle data"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "Zobrazit tlačítko Nová zpráva"
+msgstr ""
 
 msgid "Avatars and Tags"
 msgstr "Avatary a štítky"
@@ -9105,16 +9234,14 @@ msgstr "Citlivost přejetí na touchpadu"
 msgid "Raise it if swipes stop short. Mouse drags are unaffected."
 msgstr "Zvyšte ji, pokud se přejetí nedokončí. Tažení myší to neovlivní."
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "Zobrazovat vlastní odpovědi v seznamu zpráv"
+msgstr ""
 
 msgid "Only on hover"
 msgstr ""
 
-#, fuzzy
 msgid "Position"
-msgstr "cíl"
+msgstr ""
 
 msgid "Columns"
 msgstr "Sloupce"
@@ -9398,22 +9525,17 @@ msgstr "Jazyk systému ({language})"
 msgid "Forget this word"
 msgstr "Zapomenout toto slovo"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "Soubor se nepodařilo otevřít"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "Nepodařilo se přeložit"
+msgstr ""
 
 msgid "Print Message"
 msgstr "Vytisknout zprávu"
 
 msgid "No PDF writer is available on this system"
 msgstr "V tomto systému není k dispozici žádný nástroj pro zápis PDF"
-
-msgid "Page {page} of {pages}"
-msgstr "Strana {page} z {pages}"
 
 msgid "Save as PDF…"
 msgstr "Uložit jako PDF…"
@@ -9448,9 +9570,8 @@ msgstr "Kontrola gramatiky se nezdařila: {error}"
 msgid "No suggestions"
 msgstr "Žádné návrhy"
 
-#, fuzzy
 msgid "Remove Link"
-msgstr "Odebrat akci"
+msgstr ""
 
 msgid "Spelling Language"
 msgstr "Jazyk kontroly pravopisu"
@@ -9466,15 +9587,6 @@ msgstr "Nadpis 3"
 
 msgid "Preformatted"
 msgstr "Předformátovaný text"
-
-msgid "Bold"
-msgstr "Tučné"
-
-msgid "Italic"
-msgstr "Kurzíva"
-
-msgid "Underline"
-msgstr "Podtržené"
 
 msgid "Strikethrough"
 msgstr "Přeškrtnuté"
@@ -9665,15 +9777,11 @@ msgstr "Odebrat z oblíbených"
 msgid "Add to Favorites"
 msgstr "Přidat do oblíbených"
 
-msgid "Apply Filters"
-msgstr "Použít filtry"
-
 msgid "Edit Filter…"
 msgstr "Upravit filtr…"
 
-#, fuzzy
 msgid "Delete Old Messages…"
-msgstr "Smazat zprávy ({n})"
+msgstr ""
 
 msgid "Rename Folder…"
 msgstr "Přejmenovat složku…"
@@ -9729,9 +9837,8 @@ msgstr "Upravit chytrou složku…"
 msgid "Delete Smart Folder…"
 msgstr "Smazat chytrou složku…"
 
-#, fuzzy
 msgid "Downloads"
-msgstr "Stáhnout"
+msgstr ""
 
 msgid "Music"
 msgstr ""
@@ -9739,35 +9846,30 @@ msgstr ""
 msgid "Videos"
 msgstr ""
 
-#, fuzzy
 msgid "Projects"
-msgstr "Projekt"
+msgstr ""
 
 msgid "Envelope"
 msgstr ""
 
-#, fuzzy
 msgid "Paper plane"
-msgstr "Vkládat jako prostý text"
+msgstr ""
 
 msgid "Paperclip"
 msgstr ""
 
-#, fuzzy
 msgid "Important"
-msgstr "Důležitost"
+msgstr ""
 
 msgid "Bookmark"
 msgstr ""
 
-#, fuzzy
 msgid "Conversation"
-msgstr "Konverzace"
+msgstr ""
 
 #. People and places.
-#, fuzzy
 msgid "Person"
-msgstr "Osobní"
+msgstr ""
 
 msgid "People"
 msgstr ""
@@ -9793,9 +9895,8 @@ msgstr ""
 msgid "Food"
 msgstr ""
 
-#, fuzzy
 msgid "Nature"
-msgstr "Podpis"
+msgstr ""
 
 msgid "Activities"
 msgstr ""
@@ -9807,16 +9908,14 @@ msgid "Bell"
 msgstr ""
 
 #. Work and things.
-#, fuzzy
 msgid "Document"
-msgstr "Dokumenty"
+msgstr ""
 
 msgid "Spreadsheet"
 msgstr ""
 
-#, fuzzy
 msgid "Presentation"
-msgstr "cíl"
+msgstr ""
 
 msgid "Pencil"
 msgstr ""
@@ -9824,20 +9923,17 @@ msgstr ""
 msgid "Book"
 msgstr ""
 
-#, fuzzy
 msgid "Certificate"
-msgstr "certifikuje"
+msgstr ""
 
 msgid "Package"
 msgstr ""
 
-#, fuzzy
 msgid "Printer"
-msgstr "Vytisknout…"
+msgstr ""
 
-#, fuzzy
 msgid "Code"
-msgstr "Kopírovat kód"
+msgstr ""
 
 msgid "Terminal"
 msgstr ""
@@ -9851,13 +9947,11 @@ msgstr ""
 msgid "Puzzle"
 msgstr ""
 
-#, fuzzy
 msgid "Light bulb"
-msgstr "Světlý"
+msgstr ""
 
-#, fuzzy
 msgid "Computer"
-msgstr "Editor zpráv"
+msgstr ""
 
 msgid "Camera"
 msgstr ""
@@ -9865,24 +9959,21 @@ msgstr ""
 msgid "Picture"
 msgstr "Obrázek"
 
-#, fuzzy
 msgid "Music note"
-msgstr "není"
+msgstr ""
 
 msgid "Cloud"
 msgstr ""
 
-#, fuzzy
 msgid "Sun"
-msgstr "Zvuk"
+msgstr ""
 
 msgid "Moon"
 msgstr ""
 
 #. Signs.
-#, fuzzy
 msgid "Shield"
-msgstr "Pole"
+msgstr ""
 
 msgid "Lock"
 msgstr ""
@@ -9890,28 +9981,23 @@ msgstr ""
 msgid "Key"
 msgstr "Klíč"
 
-#, fuzzy
 msgid "Verified"
-msgstr "certifikuje"
+msgstr ""
 
-#, fuzzy
 msgid "Check mark"
-msgstr "Nástroj pro kontrolu"
+msgstr ""
 
-#, fuzzy
 msgid "Information"
-msgstr "Pozvánka"
+msgstr ""
 
 msgid "Warning"
 msgstr ""
 
-#, fuzzy
 msgid "Question"
-msgstr "Žádné návrhy"
+msgstr ""
 
-#, fuzzy
 msgid "Symbols"
-msgstr "Symbolická"
+msgstr ""
 
 msgid ""
 "Uses a translation service under your own key. A message’s text is sent only "
@@ -10143,9 +10229,8 @@ msgstr ""
 "Nepodařilo se načíst heslo pro {email} z klíčenky ({e}). Při dalším "
 "připojení proběhne nový pokus."
 
-#, fuzzy
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
+msgstr ""
 
 msgid "Still could not send “{subject}”: {e}"
 msgstr "Zprávu „{subject}“ se stále nepodařilo odeslat: {e}"
@@ -10155,9 +10240,8 @@ msgid ""
 "could not be opened."
 msgstr ""
 
-#, fuzzy
 msgid "The draft is not an encrypted message."
-msgstr "Koncept není zprávou OpenPGP."
+msgstr ""
 
 msgid "The draft could not be decrypted."
 msgstr "Koncept se nepodařilo dešifrovat."
@@ -10175,14 +10259,11 @@ msgstr ""
 "Pro {address} chybí certifikát S/MIME. Importujte jej pomocí gpgsm, nebo v "
 "nabídce Odeslat vypněte možnost Podepsat pomocí S/MIME."
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} has no private key. Import the "
 "certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn "
 "off Sign with S/MIME in the Send menu."
 msgstr ""
-"Pro {address} chybí certifikát S/MIME. Importujte jej pomocí gpgsm, nebo v "
-"nabídce Odeslat vypněte možnost Podepsat pomocí S/MIME."
 
 msgid ""
 "The S/MIME certificate for {address} is not trusted. Add its root "
@@ -10648,22 +10729,19 @@ msgstr "Certifikáty jsou uvedeny v části Šifrování v postranním panelu."
 msgid "The Send menu turns it off for one message."
 msgstr "V nabídce Odeslat lze toto nastavení pro jednu zprávu vypnout."
 
-#, fuzzy
 msgid "Encrypt when possible"
-msgstr "Šifrováno a podepsáno"
+msgstr ""
 
-#, fuzzy
 msgid "When every recipient has a certificate."
-msgstr "Šifrovat, když mají klíč všichni příjemci"
+msgstr ""
 
 msgid ""
 "Certificates come with signed mail. An organization’s LDAP directory can "
 "have more, for example at {address}. It is told the addresses you write to."
 msgstr ""
 
-#, fuzzy
 msgid "Certificate directory"
-msgstr "certifikuje"
+msgstr ""
 
 msgid "GNOME Online Account"
 msgstr "Účet on-line GNOME"
@@ -10959,17 +11037,14 @@ msgstr "Přidat štítek…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Prohledat všechny schránky na štítky nastavené jinými klienty"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP v{version}"
+msgstr ""
 
-#, fuzzy
 msgid "Newer version"
-msgstr "Smazat konverzaci"
+msgstr ""
 
-#, fuzzy
 msgid "Version {n} of {total}"
-msgstr "{n} z {total}"
+msgstr ""
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr "Přihlášení a přepínač Kalendáře jsou v Nastavení GNOME."
@@ -10995,9 +11070,8 @@ msgstr "Uloženo na tomto počítači"
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr "Po vypnutí zmizí kalendář i ze seznamu kalendářů."
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "V: {places}"
+msgstr ""
 
 msgid "Add Account"
 msgstr "Přidat účet"
@@ -11264,9 +11338,8 @@ msgstr "Projeví se po restartování aplikace."
 msgid "Conversations mark each message as it comes into view."
 msgstr "V konverzacích se každá zpráva označí, jakmile se zobrazí."
 
-#, fuzzy
 msgid "Mark as read when moved to Trash"
-msgstr "Označit jako přečtené nebo nepřečtené"
+msgstr ""
 
 msgid "Scale wide messages to fit the reading pane"
 msgstr "Přizpůsobit široké zprávy panelu čtení"
@@ -11277,9 +11350,8 @@ msgstr "Jednotlivé zprávy jako karty"
 msgid "Off fills the pane edge to edge."
 msgstr "Při vypnutí zpráva vyplní panel od kraje ke kraji."
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "Otevírat zprávy v režimu čtení."
+msgstr ""
 
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
@@ -11546,14 +11618,8 @@ msgstr "Při odeslání zkomprimovat na tuto velikost"
 msgid "Paste with Formatting"
 msgstr "Vložit s formátováním"
 
-msgid "Paste as Plain Text"
-msgstr "Vložit jako prostý text"
-
 msgid "Cut"
 msgstr "Vyjmout"
-
-msgid "Insert Emoji"
-msgstr "Vložit emodži"
 
 msgid "Email Client"
 msgstr "E-mailový klient"
@@ -11684,35 +11750,3 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "Panel čtení napravo od seznamu, pod ním nebo skrytý"
-
-#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-#~ msgstr ""
-#~ "Zkratky s klávesou Ctrl nebo Alt nelze upravovat. Stiskněte samostatnou "
-#~ "klávesu."
-
-#~ msgid "Give an action another single key."
-#~ msgstr "Přiřadit akci jinou jednoklávesovou zkratku."
-
-#~ msgid "Copy All To…"
-#~ msgstr "Zkopírovat vše do…"
-
-#~ msgid "Hover Actions"
-#~ msgstr "Akce po najetí myší"
-
-#~ msgid "Show actions on hover"
-#~ msgstr "Zobrazit akce při najetí myší"
-
-#, fuzzy
-#~ msgid "Plain Emoji"
-#~ msgstr "Emodži"
-
-#, fuzzy
-#~ msgid "In one color, like the other icons."
-#~ msgstr "Zahrnout ostatní složky"
-
-#, fuzzy
-#~ msgid "This emoji has no plain version."
-#~ msgstr "Tento účet nemá složku Šablony."

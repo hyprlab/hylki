@@ -210,9 +210,8 @@ msgstr "Allegati elencati"
 msgid "Read an attachment"
 msgstr "Leggere un allegato"
 
-#, fuzzy
 msgid "Saved an attachment"
-msgstr "Leggere un allegato"
+msgstr ""
 
 msgid "Looked up contacts"
 msgstr "Contatti cercati"
@@ -284,9 +283,8 @@ msgstr "Disposizione"
 msgid "Open Message File…"
 msgstr "Apri file messaggio…"
 
-#, fuzzy
 msgid "Import Mail…"
-msgstr "Importa file…"
+msgstr ""
 
 msgid "Print Preview…"
 msgstr "Anteprima di stampa…"
@@ -471,6 +469,9 @@ msgstr "Personale"
 msgid "There is no data folder to keep calendars in."
 msgstr "Non esiste una cartella dati dove salvare i calendari."
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
 "Le iscrizioni hanno bisogno di Evolution Data Server, che non è disponibile."
@@ -600,6 +601,99 @@ msgstr "Paese"
 msgid "Hylki Address Book"
 msgstr "Rubrica Hylki"
 
+msgid "Enter the password to sign in."
+msgstr "Inserire la password per accedere."
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "Il server non ha accettato il nome utente o la password."
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "Il certificato del server non può essere verificato."
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "Su questo dispositivo"
 
@@ -614,15 +708,6 @@ msgstr "“{text}” non è un indirizzo server."
 
 msgid "The address must start with https:// or http://."
 msgstr "L'indirizzo deve iniziare con https:// o http://."
-
-msgid "Enter the password to sign in."
-msgstr "Inserire la password per accedere."
-
-msgid "The server did not accept the user name or password."
-msgstr "Il server non ha accettato il nome utente o la password."
-
-msgid "The server’s certificate could not be verified."
-msgstr "Il certificato del server non può essere verificato."
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "Il certificato del server non può essere verificato: {error}"
@@ -658,11 +743,8 @@ msgstr "Questa rubrica è disattivata in Evolution."
 msgid "Evolution Data Server is not available"
 msgstr "Evolution Data Server non è disponibile"
 
-#, fuzzy
 msgid "The directory needs a sign-in. Add one in Settings → Contacts."
 msgstr ""
-"La directory richiede una password. Aggiungila in Impostazioni → Directory "
-"LDAP."
 
 msgid "The directory did not accept the password."
 msgstr "La directory non ha accettato la password."
@@ -847,6 +929,15 @@ msgstr ""
 
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "L'inoltro del filtro {rule} è in attesa in Posta in uscita"
+
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
 
 msgid "No filters to apply here yet"
 msgstr "Ancora nessun filtro da applicare qui"
@@ -1114,9 +1205,8 @@ msgstr "Cerca messaggi (Ctrl+F)"
 msgid "Search Messages"
 msgstr "Cerca messaggi"
 
-#, fuzzy
 msgid "Recently Read (Ctrl+H)"
-msgstr "Letto di Recente"
+msgstr ""
 
 msgid "Recently Read"
 msgstr "Letto di Recente"
@@ -1257,11 +1347,10 @@ msgstr ""
 msgid "That mail is already there"
 msgstr ""
 
-#, fuzzy
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] "Ha preparato un messaggio"
-msgstr[1] "Ha preparato un messaggio"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
@@ -1271,35 +1360,30 @@ msgstr[1] ""
 msgid "Inbox"
 msgstr "Posta in arrivo"
 
-#, fuzzy
 msgid "Mail Is Being Imported"
-msgstr "Impostazioni importate"
+msgstr ""
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
 msgstr ""
 
-#, fuzzy
 msgid "Keep Importing"
-msgstr "Continua a modificare"
+msgstr ""
 
-#, fuzzy
 msgid "Stop Import"
-msgstr "Importa"
+msgstr ""
 
-#, fuzzy
 msgid "Importing {n} messages to {account}…"
-msgstr "Spostamento di un messaggio in {account}…"
+msgstr ""
 
 msgid "Importing {done} of {total} messages…"
 msgstr "Importazione {done} di {total} messaggi…"
 
-#, fuzzy
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] "Un messaggio non è stato spostato in {account}: {error}"
-msgstr[1] "{n} messaggi non sono stati spostati in {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "the connection to the server was restarted"
 msgstr "la connessione al server è stata riavviata"
@@ -1387,23 +1471,19 @@ msgstr "Mesi"
 msgid "Years"
 msgstr "Anni"
 
-#, fuzzy
 msgid "Counting messages…"
-msgstr "Invio messaggio…"
+msgstr ""
 
-#, fuzzy
 msgid "No messages are that old yet."
-msgstr "Ancora nessun messaggio a cui rispondere."
+msgstr ""
 
-#, fuzzy
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] "{count} messaggio"
-msgstr[1] "{count} messaggi"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "The messages could not be counted."
-msgstr "Impossibile trovare il nome del server."
+msgstr ""
 
 msgid "No {v1} folder available"
 msgstr "Nessuna cartella {v1} disponibile"
@@ -1415,33 +1495,26 @@ msgstr ""
 msgid "On Gmail they lose their other labels too."
 msgstr ""
 
-#, fuzzy
 msgid "Delete Old Messages"
-msgstr "Elimina {n} messaggi"
+msgstr ""
 
-#, fuzzy
 msgid "Delete automatically"
-msgstr "Svuota Indesiderata automaticamente"
+msgstr ""
 
 msgid "Keeps checking this folder for old messages"
 msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved now. They will be at a later check."
-msgstr "Impossibile spostare un messaggio sul server."
+msgstr ""
 
-#, fuzzy
 msgid "The old messages could not be moved."
-msgstr "Impossibile trovare il nome del server."
+msgstr ""
 
-#, fuzzy
 msgid "This message is encrypted. Edit it to read it."
 msgstr ""
-"Il messaggio è firmato o crittografato e rimuovere un file lo romperebbe"
 
-#, fuzzy
 msgid "Could not decrypt the message: {e}"
-msgstr "Impossibile salvare il messaggio: {e}"
+msgstr ""
 
 msgid "Sending message…"
 msgstr "Invio messaggio…"
@@ -1485,8 +1558,8 @@ msgstr "Grassetto, corsivo, sottolineato"
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "Annulla l'ultima azione, o l'ultima modifica durante la scrittura"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "Ripristina (Ctrl+Y fa lo stesso)"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "Cerca nella finestra Impostazioni, quando è aperta"
@@ -1556,6 +1629,9 @@ msgstr "Segna come letto o non letto"
 
 msgid "Move to Folder"
 msgstr "Sposta nella cartella"
+
+msgid "Apply Filters"
+msgstr "Applica filtri"
 
 msgid "Go Back"
 msgstr "Indietro"
@@ -1633,6 +1709,10 @@ msgstr ""
 "Le scorciatoie a tasto singolo sono disattivate. Attivale in Impostazioni → "
 "Sistema."
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " o "
+
 msgid "Your tags"
 msgstr "Tag"
 
@@ -1650,6 +1730,205 @@ msgstr "Mostra barra di stato"
 
 msgid "Console"
 msgstr "Console"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "Seleziona tutto"
+
+msgid "Select None"
+msgstr "Seleziona niente"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+msgid "Attach Files"
+msgstr "Allega file"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Grassetto"
+
+msgid "Italic"
+msgstr "Corsivo"
+
+msgid "Underline"
+msgstr "Sottolineato"
+
+msgid "Insert Emoji"
+msgstr "Inserisci emoji"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Incolla come testo normale"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Invia"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Nuovo evento"
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr "Precedente"
+
+msgid "Next"
+msgstr "Successivo"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "Cancella evento"
+
+msgid "Writing"
+msgstr "Scrittura"
+
+#. Time.
+msgid "Calendar"
+msgstr "Calendario"
 
 msgid "Back"
 msgstr "Indietro"
@@ -1729,7 +2008,6 @@ msgstr "Importa impostazioni"
 msgid "Settings Imported"
 msgstr "Impostazioni importate"
 
-#, fuzzy
 msgid ""
 "{n} mail account, the cloud storage accounts and all preferences were "
 "imported. Restart Hylki to apply them. Passwords and sign-ins are not in a "
@@ -1739,15 +2017,7 @@ msgid_plural ""
 "imported. Restart Hylki to apply them. Passwords and sign-ins are not in a "
 "backup: enter them again on a new computer."
 msgstr[0] ""
-"{n} account e-mail, gli account di archiviazione cloud e tutte le preferenze "
-"sono stati importati. Riavvia Hylki per applicarli. Le password e gli "
-"accessi non fanno parte di un backup; reinseriscili al primo utilizzo se si "
-"tratta di una nuova macchina."
 msgstr[1] ""
-"{n} account e-mail, gli account di archiviazione cloud e tutte le preferenze "
-"sono stati importati. Riavvia Hylki per applicarli. Le password e gli "
-"accessi non fanno parte di un backup; reinseriscili al primo utilizzo se si "
-"tratta di una nuova macchina."
 
 msgid "Later"
 msgstr "Più tardi"
@@ -2003,18 +2273,12 @@ msgid_plural "Moving {n} messages to {account}…"
 msgstr[0] "Spostamento di un messaggio in {account}…"
 msgstr[1] "Spostamento di {n} messaggi in {account}…"
 
-#, fuzzy
 msgid "One message was not moved: this account cannot take mail from another"
 msgstr ""
-"Un messaggio è rimasto al suo posto: questo account non può ricevere posta "
-"da un altro"
 
-#, fuzzy
 msgid ""
 "{foreign} messages were not moved: this account cannot take mail from another"
 msgstr ""
-"{foreign} messaggi sono rimasti al loro posto: questo account non può "
-"ricevere posta da un altro"
 
 msgid "Could not decrypt the draft: {e}"
 msgstr "Impossibile decriptare la bozza: {e}"
@@ -2022,11 +2286,10 @@ msgstr "Impossibile decriptare la bozza: {e}"
 msgid "Open Hylki"
 msgstr "Apri Hylki"
 
-#, fuzzy
 msgid "View All {n} Unread in Inboxes"
 msgid_plural "View All {n} Unread in Inboxes"
-msgstr[0] "Visualizza tutti i {n} non letti in Posta in arrivo…"
-msgstr[1] "Visualizza tutti i {n} non letti in Posta in arrivo…"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "No unread mail in Inboxes"
 msgstr "Nessuna posta non letta nella Posta in arrivo"
@@ -2047,22 +2310,16 @@ msgstr ""
 msgid "Restart to Finish Switching Icons?"
 msgstr "Riavviare per completare il cambio di icone?"
 
-#, fuzzy
 msgid "The dock and the app’s own windows keep the old icon until it restarts."
 msgstr ""
-"Il dock e le finestre di Hylki mantengono la vecchia icona fino al riavvio "
-"di Hylki."
 
 msgid "Restart Now"
 msgstr "Riavvia ora"
 
-#, fuzzy
 msgid ""
 "Could not restart automatically. Quit and reopen Hylki to finish switching "
 "the icon."
 msgstr ""
-"Impossibile riavviare automaticamente — esci e riapri Hylki per completare "
-"il cambio dell'icona."
 
 msgid "Move to {name}"
 msgstr "Sposta in {name}"
@@ -2076,21 +2333,15 @@ msgstr "Rimuovi etichetta {name}"
 msgid "Unsubscribe From {name}?"
 msgstr "Disiscriversi da {name}?"
 
-#, fuzzy
 msgid ""
 "An unsubscribe request will be sent to the list. A list can take a few days "
 "to update."
 msgstr ""
-"Verrà inviata una richiesta di disiscrizione a {addr} da {from}. Una lista "
-"può impiegare qualche giorno per elaborarla."
 
-#, fuzzy
 msgid ""
 "An unsubscribe request will be sent to {addr} from {from}. A list can take a "
 "few days to update."
 msgstr ""
-"Verrà inviata una richiesta di disiscrizione a {addr} da {from}. Una lista "
-"può impiegare qualche giorno per elaborarla."
 
 msgid ""
 "This list offers no direct way to unsubscribe. Its unsubscribe page will "
@@ -2099,12 +2350,9 @@ msgstr ""
 "Questa lista non offre un modo diretto per disiscriversi. La sua pagina di "
 "disiscrizione verrà aperta nel browser."
 
-#, fuzzy
 msgid ""
 "This message has no unsubscribe header, so the link in it is used instead."
 msgstr ""
-"Questo messaggio non contiene nessuna intestazione di disiscrizione, quindi "
-"Hylki usa il link presente nel messaggio."
 
 msgid "Unsubscribe"
 msgstr "Disiscriviti"
@@ -2411,9 +2659,8 @@ msgid ""
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
-#, fuzzy
 msgid "The passphrase prompt was canceled, so the message was not signed."
-msgstr "L'app si è chiusa prima che il messaggio fosse inviato."
+msgstr ""
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2472,10 +2719,8 @@ msgid ""
 msgstr ""
 
 #. gpg counts it as a missing key too.
-#, fuzzy
 msgid "Wrong passphrase, so the message was not decrypted."
 msgstr ""
-"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr "Crittografato per la chiave {id}, che non è nel portachiavi."
@@ -2567,9 +2812,8 @@ msgstr "Firmato con la chiave {id}."
 msgid "Import the sender’s public key to verify it."
 msgstr "Importa la chiave pubblica del mittente per verificarla."
 
-#, fuzzy
 msgid "No key of yours in Sequoia’s key store opened the message."
-msgstr "La chiave del mittente è stata importata dal messaggio."
+msgstr ""
 
 msgid "no OpenPGP key for {addr}"
 msgstr "nessuna chiave OpenPGP per {addr}"
@@ -2619,83 +2863,59 @@ msgstr "Riservato"
 msgid "The sender marked this message “{label}”."
 msgstr "Il mittente ha contrassegnato questo messaggio come \"{label}\"."
 
-#, fuzzy
 msgid ""
 "The sender’s organization labeled this message without naming the label. For "
 "a Microsoft 365 account, turn on “Show sensitivity label names” in its "
 "settings to see the name. The label’s rules are not applied here."
 msgstr ""
-"L'organizzazione del mittente ha etichettato questo messaggio, senza "
-"indicare il nome dell'etichetta. Hylki mostra l'etichetta ma non ne applica "
-"le regole."
 
-#, fuzzy
 msgid ""
 "The sender’s organization labeled this message “{label}”. The label’s rules "
 "are not applied here."
 msgstr ""
-"L'organizzazione del mittente ha etichettato questo messaggio come \"{label}"
-"\". Hylki mostra l'etichetta ma non ne applica le regole."
 
-#, fuzzy
 msgid "The server did not answer."
-msgstr "Il server ha impiegato troppo tempo a rispondere."
+msgstr ""
 
-#, fuzzy
 msgid "The server’s answer is not LDAP."
-msgstr "Impossibile leggere la risposta del server."
+msgstr ""
 
-#, fuzzy
 msgid "Decrypted with your certificate."
-msgstr "Decrittografato con la chiave."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so this message cannot be read."
 msgstr ""
-"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
 
-#, fuzzy
 msgid "gpg-agent is not running, so the message cannot be decrypted."
 msgstr ""
-"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
 
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
-msgstr "Il certificato del server non può essere verificato: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted to a certificate you do not have."
-msgstr "Crittografato; firmato con una chiave che non hai ({id})"
+msgstr ""
 
-#, fuzzy
 msgid "The encrypted message is damaged."
-msgstr "Messaggio crittografato"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm could not check the signature."
-msgstr "gpg non è riuscito a eliminare la chiave."
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm is not installed, so the signature cannot be checked."
 msgstr ""
-"GnuPG (gpg) non è installato, quindi questo messaggio non può essere letto."
 
-#, fuzzy
 msgid "Issued by {name}."
-msgstr "Organizzato da {name}"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "The certificate is not for {addr}, the address this message is from, so the "
 "signature does not show who sent it."
 msgstr ""
-"La chiave di firma non corrisponde a {addr}, l'indirizzo da cui proviene "
-"questo messaggio; pertanto, la firma non indica chi lo ha inviato."
 
 msgid ""
 "The certificate expired on {expired}. The signature gives its date as "
@@ -2712,16 +2932,14 @@ msgstr ""
 msgid "A certificate between the sender’s and a trusted authority is missing."
 msgstr ""
 
-#, fuzzy
 msgid "not trusted on this computer"
-msgstr "Cartelle su questo dispositivo"
+msgstr ""
 
 msgid "its issuer’s certificate is missing"
 msgstr ""
 
-#, fuzzy
 msgid "revoked"
-msgstr "Revocata"
+msgstr ""
 
 msgid ""
 "There is no S/MIME certificate of your own for {address}, so you could not "
@@ -2758,17 +2976,14 @@ msgstr ""
 msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
-#, fuzzy
 msgid "The certificate directory could not be asked: {error}"
-msgstr "Il certificato del server non può essere verificato: {error}"
+msgstr ""
 
-#, fuzzy
 msgid "gpgsm did not encrypt the message: {error}"
-msgstr "gpg non ha crittografato il messaggio."
+msgstr ""
 
-#, fuzzy
 msgid "Whether the certificate has been revoked could not be checked."
-msgstr "Il certificato del server non può essere verificato."
+msgstr ""
 
 msgid "gpgsm did not sign the message."
 msgstr "gpgsm non ha firmato il messaggio."
@@ -2904,77 +3119,58 @@ msgstr "{who}, {when}"
 msgid "Read by {count} of {total}"
 msgstr "Letto da {count} di {total}"
 
-#, fuzzy
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr "Crittografato con OpenPGP; impossibile decrittografare"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose certificate is not for the sender’s "
 "address {addr}"
-msgstr "Crittografato e firmato da {signer}; la firma è scaduta"
+msgstr ""
 
 msgid "Encrypted, and signed by {signer}"
 msgstr "Crittografato e firmato da {signer}"
 
-#, fuzzy
 msgid ""
 "Encrypted, but the signature does not match: the message may have been "
 "altered"
 msgstr ""
-"Crittografato; la firma non corrisponde, il messaggio potrebbe essere stato "
-"alterato"
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr "Crittografato e firmato da {signer} con una chiave scaduta"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr "Crittografato e firmato da {signer} con una chiave revocata"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME"
-msgstr "Firma con S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
-"Firmato da {signer}, la cui chiave non è disponibile per l'indirizzo del "
-"mittente {addr}"
 
 msgid "Signed by {signer}"
 msgstr "Firmato da {signer}"
 
-#, fuzzy
 msgid "The S/MIME signature does not match; the message may have been altered"
 msgstr ""
-"La firma OpenPGP non corrisponde; il messaggio potrebbe essere stato alterato"
 
-#, fuzzy
 msgid "Signed by {signer} with an expired certificate"
-msgstr "Firmato da {signer} con una chiave scaduta"
+msgstr ""
 
-#, fuzzy
 msgid "Signed by {signer} with a revoked certificate"
-msgstr "Firmato da {signer} con una chiave revocata"
+msgstr ""
 
-#, fuzzy
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr "Firmato con OpenPGP; impossibile verificare la firma"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate not trusted"
-msgstr "Firmato, chiave non attendibile"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate expired"
-msgstr "Firmato, chiave scaduta"
+msgstr ""
 
-#, fuzzy
 msgid "Signed, certificate revoked"
-msgstr "Firmato, chiave revocata"
+msgstr ""
 
 msgid "Verified sender"
 msgstr "Mittente verificato"
@@ -3000,11 +3196,10 @@ msgstr "Crittografato con OpenPGP; impossibile decrittografare"
 msgid "Encrypted with OpenPGP"
 msgstr "Crittografato con OpenPGP"
 
-#, fuzzy
 msgid ""
 "Encrypted, and signed by {signer}, whose key is not for the sender’s address "
 "{addr}"
-msgstr "Crittografato e firmato da {signer}; la firma è scaduta"
+msgstr ""
 
 msgid "Encrypted; signed with a key you do not have ({id})"
 msgstr "Crittografato; firmato con una chiave che non hai ({id})"
@@ -3191,11 +3386,8 @@ msgid ""
 "shared mailbox in Exchange."
 msgstr ""
 
-#, fuzzy
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
-"Riceve i messaggi nel momento in cui arrivano. Gli account Microsoft 365 "
-"controllano all'intervallo sopra."
 
 msgid ""
 "{reason} If your organization manages your account, an administrator can "
@@ -3311,11 +3503,8 @@ msgstr "Invia tramite {host}"
 msgid "Remove this alias"
 msgstr "Rimuovi questo alias"
 
-#, fuzzy
 msgid "Kept on the server; change it in your provider’s webmail."
 msgstr ""
-"Conservato sul server; modificalo tramite l'interfaccia webmail del tuo "
-"provider."
 
 msgid "Edit Alias"
 msgstr "Modifica alias"
@@ -3425,14 +3614,10 @@ msgstr ""
 msgid "POP3 accounts have no server folders to save a copy in."
 msgstr "Gli account POP3 non hanno cartelle server in cui salvare una copia."
 
-#, fuzzy
 msgid ""
 "Only for a Microsoft 365 / Outlook account added here, not one from GNOME "
 "Online Accounts."
 msgstr ""
-"Solo per un account che ha effettuato l'accesso in Hylki. Per usarlo, "
-"aggiungi questo account con Microsoft 365 / Outlook come provider, invece "
-"che da GNOME Account online."
 
 msgid ""
 "Asks Microsoft for access. Some organizations need an administrator to "
@@ -3493,15 +3678,14 @@ msgid "ends with"
 msgstr "termina con"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " o "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " e "
 
 msgid ", tagged {tag}"
 msgstr ", etichettato {tag}"
+
+msgid "only when you apply filters"
+msgstr ""
 
 msgid "Remove filter"
 msgstr "Rimuovi filtro"
@@ -3521,16 +3705,14 @@ msgstr "Aggiungi filtro"
 msgid "Name (optional)"
 msgstr "Nome (opzionale)"
 
-#, fuzzy
 msgid "Searched on the server; nothing is downloaded."
-msgstr "Ricercato sul server; niente viene scaricato"
+msgstr ""
 
 msgid "From address when no Reply-To is set"
 msgstr "Indirizzo mittente quando non è impostato Rispondi a"
 
-#, fuzzy
 msgid "Looks in the system address books and the Hylki Address Book."
-msgstr "Cerca nelle rubriche di sistema e nella rubrica Hylki"
+msgstr ""
 
 msgid "Tag with"
 msgstr "Etichetta con"
@@ -3541,11 +3723,11 @@ msgstr "Nessuno"
 msgid "Count unread mail"
 msgstr "Conta posta non letta"
 
-#, fuzzy
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
-"Includi la posta non letta della cartella nel conteggio non letti dell'icona "
-"nella barra"
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -3579,9 +3761,8 @@ msgstr "Server (nome host o URL)"
 msgid "Port (default 443)"
 msgstr "Porta (predefinita 443)"
 
-#, fuzzy
 msgid "Incoming server"
-msgstr "Server in entrata"
+msgstr ""
 
 msgid "Port (IMAP 993 / POP3 995)"
 msgstr "Porta (IMAP 993 / POP3 995)"
@@ -3595,10 +3776,8 @@ msgstr "Importa cartelle Maildir"
 msgid "Signed in as {address}, not {email}."
 msgstr "Accesso effettuato come {address}, non come {email}."
 
-#, fuzzy
 msgid "Enter a client ID first, and the endpoints for a custom provider."
 msgstr ""
-"Inserisci prima un ID client (e gli endpoint per un provider personalizzato)"
 
 msgid "Complete the sign-in in the window that opened."
 msgstr "Completa l'accesso nella finestra che si è aperta."
@@ -3653,9 +3832,8 @@ msgstr ""
 msgid "Add"
 msgstr "Aggiungi"
 
-#, fuzzy
 msgid "Shared Mailboxes"
-msgstr "Proton Mail"
+msgstr ""
 
 msgid ""
 "Microsoft 365 mailboxes your organization shares with an account from GNOME "
@@ -3674,13 +3852,10 @@ msgstr "Account email da Impostazioni GNOME. Attivarne uno per usarlo."
 msgid "Smart Folders"
 msgstr "Cartelle intelligenti"
 
-#, fuzzy
 msgid ""
 "Each lists the messages that match its conditions, in the sidebar under the "
 "unified rows."
 msgstr ""
-"Come questo account viene mostrato nella barra laterale e nella vista Posta "
-"in arrivo."
 
 msgid "Add Smart Folder…"
 msgstr "Nuova cartella intelligente…"
@@ -3700,15 +3875,10 @@ msgstr "Ogni tag nelle caselle di posta è già configurato qui."
 msgid "Tags Found"
 msgstr "Tag trovati"
 
-#, fuzzy
 msgid "{n} tag is in use in your mailboxes but not set up here."
 msgid_plural "{n} tags are in use in your mailboxes but not set up here."
 msgstr[0] ""
-"Nessun tag trovato nelle tue caselle di posta che non sia già configurato "
-"qui."
 msgstr[1] ""
-"Nessun tag trovato nelle tue caselle di posta che non sia già configurato "
-"qui."
 
 msgid "Import Selected"
 msgstr "Importa selezionati"
@@ -3738,14 +3908,10 @@ msgstr "Aggiungi etichetta"
 msgid "Keyword"
 msgstr "Parola chiave"
 
-#, fuzzy
 msgid ""
 "How the server stores the tag, without spaces. Thunderbird’s built-in tags "
 "are $label1 to $label5."
 msgstr ""
-"Come il tag viene memorizzato sul server: lettere, cifre e la maggior parte "
-"della punteggiatura, senza spazi. I tag integrati di Thunderbird vanno da "
-"$label1 a $label5."
 
 msgid "Color"
 msgstr "Colore"
@@ -3765,11 +3931,8 @@ msgstr "Inserisci manualmente i dettagli del server."
 msgid "Enter your provider’s OAuth endpoints, then sign in."
 msgstr "Inserisci gli endpoint OAuth del tuo provider, quindi accedi."
 
-#, fuzzy
 msgid "Your JMAP server’s address or session URL. No SMTP settings needed."
 msgstr ""
-"Inserisci l'indirizzo del tuo server Stalwart. La posta viene letta e "
-"inviata tramite JMAP; non sono necessarie impostazioni SMTP."
 
 msgid "Signs in through your browser. No password needed."
 msgstr "Accede tramite il browser. Non è richiesta alcuna password."
@@ -3784,11 +3947,8 @@ msgstr ""
 "Accede tramite un token API creato in Fastmail, nella sezione Privacy e "
 "sicurezza, con autorizzazioni per l'accesso alla posta e l'invio di messaggi."
 
-#, fuzzy
 msgid "Your Stalwart server’s address. No SMTP settings needed."
 msgstr ""
-"Inserisci l'indirizzo del tuo server Stalwart. La posta viene letta e "
-"inviata tramite JMAP; non sono necessarie impostazioni SMTP."
 
 msgid "Enable POP/IMAP access in GMX settings first."
 msgstr "Abilita prima l'accesso POP/IMAP nelle impostazioni GMX."
@@ -3817,9 +3977,8 @@ msgstr "Account IMAP/POP3 su {host}"
 msgid "Mail account"
 msgstr "Account email"
 
-#, fuzzy
 msgid "Enter a client ID and sign in before saving."
-msgstr "Inserisci un ID client e accedi prima di salvare"
+msgstr ""
 
 msgid ""
 "Remove {name}? Its folders and the mail in them stay on this computer, in "
@@ -3846,17 +4005,14 @@ msgstr "Attivato"
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr ""
 
-#, fuzzy
 msgid "Add Shared Mailbox"
-msgstr "Proton Mail"
+msgstr ""
 
-#, fuzzy
 msgid "Open with"
-msgstr "termina con"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Add Mailbox"
-msgstr "Impossibile leggere il file"
+msgstr ""
 
 msgid "{address} is already in Mail Accounts."
 msgstr ""
@@ -3942,9 +4098,8 @@ msgstr "Modifica cartella intelligente"
 msgid "Add Smart Folder"
 msgstr "Aggiungi cartella intelligente"
 
-#, fuzzy
 msgid "“All accounts” means those in All Inboxes."
-msgstr "Tutti gli account significa quelli nella sezione unificata"
+msgstr ""
 
 msgid "Folders"
 msgstr "Cartelle"
@@ -3979,13 +4134,10 @@ msgstr "Elimina dal server…"
 msgid "Key imported"
 msgstr "Chiave importata"
 
-#, fuzzy
 msgid ""
 "The key is in your keyring now. Trust it under Settings → Encryption, once "
 "you have checked its fingerprint with its owner."
 msgstr ""
-"La chiave è ora nel tuo portachiavi. Rendila attendibile in Impostazioni, "
-"OpenPGP, una volta verificata la sua impronta digitale con il proprietario."
 
 msgid "Already in your keyring"
 msgstr "Già nel portachiavi"
@@ -4074,11 +4226,10 @@ msgstr "Sconosciuto"
 
 #. Deliberately counts messages, not attachments: until a message has
 #. been described there is no telling how many files it holds.
-#, fuzzy
 msgid "Indexing {n} message…"
 msgid_plural "Indexing {n} messages…"
-msgstr[0] "Indicizzazione di {n} messaggi…"
-msgstr[1] "Indicizzazione di {n} messaggi…"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Loading more…"
 msgstr "Caricamento altro…"
@@ -4086,24 +4237,16 @@ msgstr "Caricamento altro…"
 msgid "{shown} of {total}"
 msgstr "{shown} di {total}"
 
-#, fuzzy
 msgid "{n} version"
 msgid_plural "{n} versions"
-msgstr[0] "{n} persona"
-msgstr[1] "{n} persone"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Version {n}"
-msgstr "Versione"
-
-msgid "Previous"
-msgstr "Precedente"
+msgstr ""
 
 msgid "No preview available"
 msgstr "Nessuna anteprima disponibile"
-
-msgid "Next"
-msgstr "Successivo"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} di {total}"
@@ -4114,9 +4257,8 @@ msgstr "Tipo"
 msgid "Folders to pull from"
 msgstr "Cartelle da cui recuperare"
 
-#, fuzzy
 msgid "Group file versions"
-msgstr "Messaggi raggruppati per conversazione"
+msgstr ""
 
 msgid "File"
 msgstr "File"
@@ -4124,9 +4266,8 @@ msgstr "File"
 msgid "Search by sender, subject, type, filename…"
 msgstr "Cerca per mittente, oggetto, tipo, nome file…"
 
-#, fuzzy
 msgid "Sort and filter attachments"
-msgstr "Ordina e filtra contatti"
+msgstr ""
 
 msgid "Loading attachments…"
 msgstr "Caricamento allegati in corso…"
@@ -4213,13 +4354,10 @@ msgstr "Tipo (Z–A)"
 msgid "Open in the default app"
 msgstr "Apri nell'app predefinita"
 
-#, fuzzy
 msgid ""
 "Mail kept on this computer is encrypted with a key stored in the keyring. "
 "Unlock the keyring if it asks."
 msgstr ""
-"Ogni messaggio e allegato conservato su questo computer viene rimosso e "
-"recuperato di nuovo dal server quando viene aperto. Niente sul server cambia."
 
 msgid ""
 "This happens once and can take a few minutes. If you quit, your mail is left "
@@ -4346,18 +4484,14 @@ msgstr "Memorizzare la posta non crittografata?"
 msgid "Store Unencrypted"
 msgstr "Registra non crittografati"
 
-#, fuzzy
 msgid "Set Alias"
-msgstr "Modifica alias"
+msgstr ""
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
 msgid "Edit Task"
 msgstr "Modifica Attività"
-
-msgid "New Event"
-msgstr "Nuovo evento"
 
 msgid "New Task"
 msgstr "Nuova Attività"
@@ -4367,10 +4501,6 @@ msgstr "Apri in Calendario"
 
 msgid "Title"
 msgstr "Titolo"
-
-#. Time.
-msgid "Calendar"
-msgstr "Calendario"
 
 msgid "Task list"
 msgstr "Elenco attività"
@@ -4425,20 +4555,20 @@ msgstr ""
 msgid "Event saved"
 msgstr ""
 
-#, fuzzy
 msgid "Moved to {calendar}"
-msgstr "Sposta in {name}"
+msgstr ""
 
 msgid "This calendar is read-only."
 msgstr ""
 
-#, fuzzy
 msgid "Untitled"
-msgstr "Titolo"
+msgstr ""
 
-#, fuzzy
 msgid "Deleted “{title}”"
-msgstr "Eliminare \"{name}\"?"
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
 
 msgid "Change a Repeating Event?"
 msgstr ""
@@ -4448,18 +4578,16 @@ msgid ""
 "series."
 msgstr ""
 
-#, fuzzy
 msgid "Delete a Repeating Event?"
-msgstr "Eliminare definitivamente"
+msgstr ""
 
 msgid ""
 "Delete only this event, this and the ones after it, or every event in the "
 "series."
 msgstr ""
 
-#, fuzzy
 msgid "Answer a Repeating Event?"
-msgstr "Eliminare definitivamente"
+msgstr ""
 
 msgid ""
 "Answer for only this event, this and the ones after it, or every event in "
@@ -4472,17 +4600,14 @@ msgstr ""
 msgid "This and Following"
 msgstr ""
 
-#, fuzzy
 msgid "All Events"
-msgstr "Tutte"
+msgstr ""
 
-#, fuzzy
 msgid "Edit…"
-msgstr "Modifica etichetta…"
+msgstr ""
 
-#, fuzzy
 msgid "Details…"
-msgstr "Dettagli"
+msgstr ""
 
 msgid "Duplicate"
 msgstr ""
@@ -4496,25 +4621,17 @@ msgstr "Forse"
 msgid "Decline"
 msgstr "Rifiuta"
 
-#, fuzzy
 msgid "Email Attendees"
-msgstr "Indirizzo email"
+msgstr ""
 
-#, fuzzy
 msgid "New Event Here"
-msgstr "Nuovo evento"
+msgstr ""
 
-#, fuzzy
-msgid "Go to Today"
-msgstr "Vai ai Contatti"
-
-#, fuzzy
 msgid "No Events Found"
-msgstr "Nessun risultato"
+msgstr ""
 
-#, fuzzy
 msgid "Try other words."
-msgstr "Inserire la password."
+msgstr ""
 
 msgid "Today"
 msgstr "Oggi"
@@ -4534,30 +4651,25 @@ msgstr "Segna come Completato"
 msgid "Overdue"
 msgstr ""
 
-#, fuzzy
 msgid "Loading the calendar list"
-msgstr "Ricerca di rubriche…"
+msgstr ""
 
 msgid "Could not read the calendars: {e}"
 msgstr "Impossibile leggere i calendari: {e}"
 
-#, fuzzy
 msgid "Loading calendar: {names}"
 msgid_plural "Loading calendars: {names}"
-msgstr[0] "Trovata {n} rubrica in {name}"
-msgstr[1] "Trovate {n} rubriche in {name}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Could not save the change to {calendar}: {e}"
-msgstr "Impossibile salvare il messaggio: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr "Impossibile aggiungere l'evento: {e}"
+msgstr ""
 
-#, fuzzy
 msgid "{n} minutes after"
-msgstr "{n} minuti fa"
+msgstr ""
 
 msgid "Edit Event"
 msgstr "Modifica Evento"
@@ -4577,9 +4689,8 @@ msgstr "Ripeti"
 msgid "End repeat"
 msgstr "Termina ripetizione"
 
-#, fuzzy
 msgid "On date"
-msgstr "Da {date}"
+msgstr ""
 
 msgid "After a number of times"
 msgstr ""
@@ -4635,9 +4746,6 @@ msgstr ""
 
 msgid "Notes"
 msgstr "Note"
-
-msgid "Delete Event"
-msgstr "Cancella evento"
 
 msgid "Every"
 msgstr "Ogni"
@@ -4695,11 +4803,10 @@ msgstr "Impossibile leggere il file: {e}"
 msgid "The file holds no events."
 msgstr "Il file non ha nessun evento."
 
-#, fuzzy
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] "Importa eventi"
-msgstr[1] "Importa eventi"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Import"
 msgstr "Importa"
@@ -4745,9 +4852,8 @@ msgstr "Nome e Colore"
 msgid "New Calendar"
 msgstr "Nuovo Calendario"
 
-#, fuzzy
 msgid "Kept on this computer."
-msgstr "Cartelle su questo dispositivo"
+msgstr ""
 
 msgid "Could not add the calendar: {e}"
 msgstr "Impossibile aggiungere il calendario: {e}"
@@ -4842,9 +4948,8 @@ msgstr[1] "Tra {n} minuti"
 msgid "{when}, at {time}"
 msgstr "{when}, alle {time}"
 
-#, fuzzy
 msgid "Now, until {time}"
-msgstr "Fino a {date}"
+msgstr ""
 
 msgid "Every Day"
 msgstr "Ogni Giorno"
@@ -4972,9 +5077,8 @@ msgstr "Nome e Colore…"
 msgid "Color…"
 msgstr "Colore…"
 
-#, fuzzy
 msgid "Set Alias…"
-msgstr "Aggiungi alias…"
+msgstr ""
 
 msgid "Refresh"
 msgstr "Aggiorna"
@@ -5076,13 +5180,11 @@ msgstr ""
 msgid "Appearance"
 msgstr "Aspetto"
 
-#, fuzzy
 msgid "Dim past events"
-msgstr "Importa in"
+msgstr ""
 
-#, fuzzy
 msgid "Show the day's hours"
-msgstr "Mostra gli allegati"
+msgstr ""
 
 msgid "{n} week"
 msgid_plural "{n} weeks"
@@ -5164,17 +5266,14 @@ msgid ""
 "later."
 msgstr ""
 
-#, fuzzy
 msgid "Calendars Show Twice"
-msgstr "File calendario"
+msgstr ""
 
-#, fuzzy
 msgid "Show Twice"
-msgstr "Mostra o nascondi"
+msgstr ""
 
-#, fuzzy
 msgid "Show Once"
-msgstr "Mostrato"
+msgstr ""
 
 msgid "Welcome to Hylki, formerly {old}"
 msgstr "Benvenuto in Hylki, ex {old}"
@@ -5253,11 +5352,8 @@ msgstr "Ogni file ha una sua password, mostrata per comunicarla ad altri."
 msgid "Link defaults"
 msgstr "Impostazioni predefinite link"
 
-#, fuzzy
 msgid "The upload dialog can change them for one message."
 msgstr ""
-"Ogni messaggio si apre in Modalità lettore. L'interruttore dell'intestazione "
-"cambia ancora quello sullo schermo."
 
 msgid "Test Connection"
 msgstr "Test connessione"
@@ -5265,14 +5361,10 @@ msgstr "Test connessione"
 msgid "{email} (Files is off)"
 msgstr "{email} (File è disattivato)"
 
-#, fuzzy
 msgid ""
 "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → "
 "Online Accounts."
 msgstr ""
-"Nessun account Microsoft 365 ancora in GNOME Account online. Aggiungine uno "
-"in Impostazioni, Account online; OneDrive accede tramite esso e non è "
-"necessario altro qui."
 
 msgid "OneDrive signs in through the online account above. No password needed."
 msgstr ""
@@ -5322,7 +5414,6 @@ msgstr ""
 msgid "Connect with Dropbox…"
 msgstr "Connetti con Dropbox…"
 
-#, fuzzy
 msgid ""
 "Dropbox needs an app registered to you:\n"
 "1. At dropbox.com/developers/apps, press Create app.\n"
@@ -5335,24 +5426,6 @@ msgid ""
 "Development status is enough. Leave the field empty to use this build’s own "
 "key, if it has one."
 msgstr ""
-"Dropbox consente l'accesso di un'app solo quando è registrata, quindicreane "
-"una per te (richiede un minuto e rimane privata):\n"
-"1. Apri dropbox.com/developers/apps, con accesso al tuo Dropbox, e premiCrea "
-"app.\n"
-"2. Scegli Accesso con ambiti, quindi Cartella app (Hylki vede solo la "
-"propriacartella sotto App) o Dropbox completo (i caricamenti vanno nella "
-"cartellaindicata sopra).\n"
-"3. Dai all'app un nome che nessun altro abbia usato, come Hylki per il tuo "
-"nome,e premi Crea app.\n"
-"4. Nella scheda Autorizzazioni, spunta account_info.read,files.content.write "
-"e sharing.write, poi premi Invia.\n"
-"5. Nella scheda Impostazioni, sotto OAuth 2, aggiungi l'URI di "
-"reindirizzamento{uri} e premi Aggiungi.\n"
-"6. Copia la Chiave app dalla parte superiore della scheda Impostazioni nel "
-"campo sopra.\n"
-"L'app può rimanere in stato di Sviluppo; ciò consente il tuo account. Lascia "
-"il campovuoto per usare la chiave app con cui è stata compilata questa "
-"versione, quando ne ha una."
 
 msgid "Connected as {who}."
 msgstr "Connesso come {who}."
@@ -5369,9 +5442,8 @@ msgstr "Inserisci prima la chiave app di un'app Dropbox."
 msgid "Waiting for the sign-in in your browser…"
 msgstr "In attesa dell'accesso nel browser…"
 
-#, fuzzy
 msgid "Fill in the server URL, email and password first."
-msgstr "Inserisci prima l'URL del server, l'e-mail e la password."
+msgstr ""
 
 msgid "Fill in the server URL, user name and app password first."
 msgstr "Inserisci prima l'URL del server, il nome utente e la password app."
@@ -5565,9 +5637,6 @@ msgstr "{name} (link)"
 msgid "Uploading…"
 msgstr "Caricamento in corso…"
 
-msgid "Attach Files"
-msgstr "Allega file"
-
 msgid "Attach {name}"
 msgstr "Allega {name}"
 
@@ -5596,13 +5665,10 @@ msgstr "Impossibile caricare {name}"
 msgid "Not Signed In"
 msgstr "Non connesso"
 
-#, fuzzy
 msgid ""
 "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, "
 "and enter it again."
 msgstr ""
-"L'accesso per {name} non è nel portachiavi. Apri Impostazioni, Archiviazione "
-"cloud, e reinseriscilo."
 
 msgid "Rich text"
 msgstr "Testo formattato"
@@ -5635,12 +5701,9 @@ msgstr ""
 "Zoom del testo sullo schermo, non del messaggio inviato. Un clic qui, oppure "
 "Ctrl+0, lo riporta al 100%."
 
-#, fuzzy
 msgid ""
 "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
-"Mostra questo messaggio in modalità chiara o scura. Gli altri messaggi non "
-"vengono influenzati."
 
 msgid "Light / Dark Mode"
 msgstr "Modalità chiara / scura"
@@ -5713,9 +5776,8 @@ msgstr ""
 "Nessuna chiave OpenPGP: le email destinate a questo destinatario non possono "
 "essere crittografate."
 
-#, fuzzy
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr "Chiave OpenPGP inviata insieme alla loro email (Autocrypt)."
+msgstr ""
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -5740,23 +5802,18 @@ msgstr "Chiave OpenPGP pubblicata dal relativo dominio di posta (WKD)."
 msgid "OpenPGP key from the keyserver keys.openpgp.org."
 msgstr "Chiave OpenPGP dal keyserver keys.openpgp.org."
 
-#, fuzzy
 msgid "Cannot Merge an Encrypted Message"
-msgstr "Messaggio crittografato"
+msgstr ""
 
-#, fuzzy
 msgid ""
 "Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
-"Ogni messaggio richiederebbe la chiave del destinatario. Disattivare la "
-"crittografia per eseguire l'unione."
 
 msgid "Check the From Address"
 msgstr "Controlla l'indirizzo Da"
 
-#, fuzzy
 msgid "Insert merge field"
-msgstr "Inserisci dopo il testo"
+msgstr ""
 
 msgid "Contact Groups"
 msgstr "Gruppi di contatti"
@@ -5764,42 +5821,28 @@ msgstr "Gruppi di contatti"
 msgid "Choose a CSV File…"
 msgstr "Scegli un file CSV…"
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key of your own for {addr}. Generate one under Settings "
 "→ Encryption, or choose a key in the account’s settings."
 msgstr ""
-"Non esiste nessuna chiave OpenPGP tua per {addr}. Generane una in "
-"Impostazioni, OpenPGP, o scegli una chiave nelle impostazioni dell'account."
 
-#, fuzzy
 msgid ""
 "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch "
 "it under Settings → Encryption."
 msgstr ""
-"Non esiste nessuna chiave OpenPGP per {addr}. Chiedi loro la chiave "
-"pubblica, o recuperala in Impostazioni, OpenPGP."
 
 msgid "Encrypt to Keys You Have Not Checked?"
 msgstr ""
 
-#, fuzzy
 msgid ""
 "Nothing confirms that the keys for {addresses} belong to them. If one is "
 "someone else’s, that person can read this message and the recipient cannot. "
 "To check a key, compare its fingerprint with its owner and trust it under "
 "Settings → Encryption. Send Anyway does not ask about these keys again."
 msgstr ""
-"Non vi è alcuna conferma che le chiavi per {addresses} appartengano a loro. "
-"Se una di esse appartiene a un'altra persona, quest'ultima potrebbe leggere "
-"il messaggio, non il destinatario. Per verificare una chiave, confrontarne "
-"l'impronta digitale con quella del proprietario e impostarla come "
-"attendibile in Impostazioni → OpenPGP. Invia comunque non richiederà "
-"ulteriori conferme riguardo a tali chiavi."
 
-#, fuzzy
 msgid "OpenPGP Key"
-msgstr "Chiavi OpenPGP"
+msgstr ""
 
 msgid "In Sequoia’s key store"
 msgstr ""
@@ -5823,13 +5866,10 @@ msgstr "Impossibile inviare con OpenPGP"
 msgid "An Attachment Is Missing"
 msgstr "Un allegato è mancante"
 
-#, fuzzy
 msgid ""
 "{names} cannot be read. It was moved or deleted after it was attached. "
 "Remove it, or attach it again from where it is now."
 msgstr ""
-"Hylki non riesce a leggere {names}. È stato spostato o eliminato dopo essere "
-"stato allegato. Rimuovilo, o allegalo di nuovo da dove si trova ora."
 
 msgid "Type a From address"
 msgstr "Digita un indirizzo Da"
@@ -5847,9 +5887,8 @@ msgstr ""
 msgid "Check the Address"
 msgstr "Controlla l'indirizzo"
 
-#, fuzzy
 msgid "Send Now"
-msgstr "Invia ora"
+msgstr ""
 
 msgid "Tomorrow morning ({time})"
 msgstr "Domani mattina ({time})"
@@ -5902,17 +5941,14 @@ msgstr "Inserisci dopo il testo"
 msgid "Sign with S/MIME"
 msgstr "Firma con S/MIME"
 
-#, fuzzy
 msgid "Encrypt with S/MIME"
-msgstr "Firma con S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr "Crittografato con OpenPGP; impossibile decrittografare"
+msgstr ""
 
-#, fuzzy
 msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr "Crittografato con OpenPGP; impossibile decrittografare"
+msgstr ""
 
 msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""
@@ -5920,35 +5956,28 @@ msgstr ""
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
 
-#, fuzzy
 msgid "This message is encrypted with OpenPGP."
-msgstr "Crittografato con OpenPGP"
+msgstr ""
 
-#, fuzzy
 msgid "The subject is not encrypted."
-msgstr "Nascondere l'oggetto della posta crittografata"
+msgstr ""
 
-#, fuzzy
 msgid "Cannot Encrypt With S/MIME"
-msgstr "Firma con S/MIME"
+msgstr ""
 
-#, fuzzy
 msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
-msgstr[0] "Destinatari"
-msgstr[1] "Destinatari"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Send Unencrypted"
-msgstr "Registra non crittografati"
+msgstr ""
 
-#, fuzzy
 msgid "Send Without a Subject?"
-msgstr "Invia come allegato normale"
+msgstr ""
 
-#, fuzzy
 msgid "The message has no subject."
-msgstr "Il messaggio non è ancora stato caricato."
+msgstr ""
 
 msgid "Show Original"
 msgstr "Mostra originale"
@@ -6004,9 +6033,6 @@ msgstr "Sposta questa bozza nel Cestino"
 msgid "Delete Draft"
 msgstr "Elimina bozza"
 
-msgid "Send"
-msgstr "Invia"
-
 msgid "Send options"
 msgstr "Opzioni di invio"
 
@@ -6028,31 +6054,22 @@ msgstr ""
 msgid "All Mail"
 msgstr "Tutte le Email"
 
-#, fuzzy
 msgid "Import from Mail"
-msgstr "Importa file…"
+msgstr ""
 
 msgid "Import into"
 msgstr "Importa in"
 
-#, fuzzy
 msgid "Search names and addresses"
-msgstr "Cerca, filtri e ordinamento"
-
-msgid "Select All"
-msgstr "Seleziona tutto"
-
-msgid "Select None"
-msgstr "Seleziona niente"
+msgstr ""
 
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] "{n} selezionato"
 msgstr[1] "{n} selezionati"
 
-#, fuzzy
 msgid "Reading your mail…"
-msgstr "Indicizzazione di {n} messaggi…"
+msgstr ""
 
 msgid "No One New"
 msgstr ""
@@ -6103,6 +6120,9 @@ msgstr "Rubrica"
 
 msgid "Server"
 msgstr "Server"
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr ""
@@ -6182,6 +6202,11 @@ msgstr "Apri Account online"
 msgid "Add Address Book"
 msgstr "Aggiungi rubrica"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "Aggiunto in GNOME Account online"
 
@@ -6192,12 +6217,8 @@ msgstr ""
 "L'autenticazione per Google e Microsoft 365 si effettua da Account online di "
 "GNOME. Aggiungere l'account lì e abilitare Contatti, sarà mostrato qui."
 
-#, fuzzy
 msgid "Kept in the app’s own data folder. Works without GNOME."
 msgstr ""
-"Contatti che Hylki conserva autonomamente, nella sua cartella dati. Sono "
-"elencati in Contatti accanto alle rubriche di GNOME Contatti, e funzionano "
-"senza GNOME."
 
 msgid "Import vCard or CSV files"
 msgstr "Importa file vCard o CSV"
@@ -6223,6 +6244,9 @@ msgstr "Da GNOME Account online"
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Tenuto da Evolution Data Server, configurato in Evolution o GNOME Contatti"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6261,35 +6285,22 @@ msgid ""
 "in Nextcloud under Settings → Security."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "Use an app password with access to contacts and calendars, made in Fastmail "
 "under Settings → Privacy & Security."
 msgstr ""
-"Utilizzare una password per le app con accesso ai contatti, creata in "
-"Fastmail su Impostazioni → Privacy e sicurezza."
 
 msgid "LDAP Directory"
 msgstr "Directory LDAP"
 
-#, fuzzy
 msgid "Off removes it from the sidebar."
-msgstr "Trascinare per riordinarli nella barra laterale."
+msgstr ""
 
 msgid "Look again for address books"
 msgstr "Cerca di nuovo rubriche"
 
 msgid "Add Address Book…"
 msgstr "Aggiungere rubrica…"
-
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"Le rubriche richiedono Evolution Data Server, che non è installato. "
-"Installare il pacchetto evolution-data-server (funziona anche senza GNOME) e "
-"riaprire questa pagina."
 
 msgid "New Contacts"
 msgstr "Nuovi contatti"
@@ -6351,12 +6362,15 @@ msgstr "Nessun contatto"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "Aggiungere contatti in Contatti per vederli qui."
 
-msgid "Rename Address Book"
-msgstr "Rinomina rubrica"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
+
+msgid "Rename Address Book"
+msgstr "Rinomina rubrica"
 
 msgid "Use Its Own Name"
 msgstr "Usare il nome originale"
@@ -6364,20 +6378,16 @@ msgstr "Usare il nome originale"
 msgid "Move Contact?"
 msgstr "Spostare contatto?"
 
-#, fuzzy
 msgid ""
 "{name} moves from {from} to {to}, locally and on the server, and leaves any "
 "group in {from}."
 msgstr ""
-"{name} viene rimosso dalla rubrica, e per una rubrica sincronizzata, anche "
-"dal server."
 
 msgid "Move {n} Contact?"
 msgid_plural "Move {n} Contacts?"
 msgstr[0] "Spostare {n} contatto?"
 msgstr[1] "Spostare {n} contatti?"
 
-#, fuzzy
 msgid ""
 "{n} contact moves to {to}, locally and on the server, and leaves any group "
 "in its old address book."
@@ -6385,11 +6395,7 @@ msgid_plural ""
 "{n} contacts move to {to}, locally and on the server, and leave any group in "
 "their old address books."
 msgstr[0] ""
-"{name} viene rimosso dalla rubrica, e per una rubrica sincronizzata, anche "
-"dal server."
 msgstr[1] ""
-"{name} viene rimosso dalla rubrica, e per una rubrica sincronizzata, anche "
-"dal server."
 
 msgid "Move"
 msgstr "Sposta"
@@ -6403,9 +6409,8 @@ msgstr "Aggiungi ai contatti"
 msgid "Directory"
 msgstr "Directory"
 
-#, fuzzy
 msgid "S/MIME Certificates"
-msgstr "Certificato"
+msgstr ""
 
 msgid "Members"
 msgstr "Membri"
@@ -6547,20 +6552,17 @@ msgstr "Nessun indirizzo email · {book}"
 msgid "Sort and filter contacts"
 msgstr "Ordina e filtra contatti"
 
-#, fuzzy
 msgid "From Files…"
-msgstr "Importa file…"
+msgstr ""
 
 msgid "From Thunderbird…"
 msgstr ""
 
-#, fuzzy
 msgid "From Mail…"
-msgstr "Importa file…"
+msgstr ""
 
-#, fuzzy
 msgid "Contact files"
-msgstr "Contatti"
+msgstr ""
 
 msgid "All files"
 msgstr "Tutti i file"
@@ -6693,14 +6695,10 @@ msgstr "Nuovo contatto o gruppo"
 msgid "Loading Contacts…"
 msgstr "Caricamento contatti in corso…"
 
-#, fuzzy
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
-"Aggiungi un contatto con il pulsante +, o importa file vCard. I contatti "
-"vengono conservati nella rubrica di Hylki, e le rubriche di GNOME Contatti "
-"sono elencate qui."
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "Ricerca contatti (Ctrl+F)"
@@ -6785,9 +6783,8 @@ msgid_plural "{n} messages"
 msgstr[0] "Un messaggio"
 msgstr[1] "{n} messaggi"
 
-#, fuzzy
 msgid "Import All…"
-msgstr "Importa tutti"
+msgstr ""
 
 msgid "Search senders and subjects"
 msgstr "Cerca mittenti e oggetti"
@@ -6834,9 +6831,6 @@ msgstr "Naviga"
 msgid "Act on a message"
 msgstr "Agisci su un messaggio"
 
-msgid "Writing"
-msgstr "Scrittura"
-
 msgid "Everything else"
 msgstr "Tutto il resto"
 
@@ -6846,13 +6840,11 @@ msgstr "Messaggio successivo"
 msgid "Previous message"
 msgstr "Messaggio precedente"
 
-#, fuzzy
 msgid "Move down the list without opening"
-msgstr "Seleziona questa riga senza aprirla"
+msgstr ""
 
-#, fuzzy
 msgid "Move up the list without opening"
-msgstr "Seleziona questa riga senza aprirla"
+msgstr ""
 
 msgid "Open the message the cursor is on"
 msgstr "Apri il messaggio su cui si trova il cursore"
@@ -6872,29 +6864,23 @@ msgstr "Messaggio successivo nella conversazione"
 msgid "Previous message in the conversation"
 msgstr "Messaggio precedente nella conversazione"
 
-#, fuzzy
 msgid "Expand every message of the conversation"
-msgstr "Espande o raggruppa ogni messaggio della conversazione"
+msgstr ""
 
-#, fuzzy
 msgid "Collapse every message of the conversation"
-msgstr "Espande o raggruppa ogni messaggio della conversazione"
+msgstr ""
 
-#, fuzzy
 msgid "Open every conversation in the list"
-msgstr "Apre o chiude una conversazione nella lista"
+msgstr ""
 
-#, fuzzy
 msgid "Fold every conversation in the list"
-msgstr "Apre o chiude una conversazione nella lista"
+msgstr ""
 
-#, fuzzy
 msgid "Go back to the message read before"
-msgstr "Passa al messaggio letto prima, e viceversa"
+msgstr ""
 
-#, fuzzy
 msgid "Go forward again"
-msgstr "Avanti"
+msgstr ""
 
 msgid "Switch to the message read before, and back"
 msgstr "Passa al messaggio letto prima, e viceversa"
@@ -6926,9 +6912,8 @@ msgstr "Elimina permanentemente, senza passare dal cestino"
 msgid "Mark as spam"
 msgstr "Segna come spam"
 
-#, fuzzy
 msgid "Star or remove star"
-msgstr "Aggiungi/rimuovi contrassegno"
+msgstr ""
 
 msgid "Mark as read or unread"
 msgstr "Segnare come letto o non letto"
@@ -6969,6 +6954,9 @@ msgstr "Mostra il testo normale o il testo formattato"
 msgid "Load remote content"
 msgstr "Carica il contenuto remoto"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Print the message you are reading"
 msgstr "Stampa il messaggio che stai leggendo"
 
@@ -7008,16 +6996,14 @@ msgstr "Comprimi o espandi barra laterale"
 msgid "Show or hide the accounts in the sidebar"
 msgstr "Mostra o nascondi gli account nella barra laterale"
 
-#, fuzzy
 msgid "Show or hide the New Message button"
-msgstr "Mostra Pulsante Nuovo Messaggio"
+msgstr ""
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr "Mostra la console (se la modalità Console è attiva nelle Impostazioni)"
 
-#, fuzzy
 msgid "Turn the classic layout on or off"
-msgstr "Modalità focus attiva o disattiva"
+msgstr ""
 
 msgid "Turn Focus Mode on or off"
 msgstr "Modalità focus attiva o disattiva"
@@ -7025,21 +7011,17 @@ msgstr "Modalità focus attiva o disattiva"
 msgid "Turn fullscreen on or off"
 msgstr "Modalità schermo intero attiva o disattiva"
 
-#, fuzzy
 msgid "Show or hide the day panel"
-msgstr "Mostra o nascondi la barra laterale"
+msgstr ""
 
-#, fuzzy
 msgid "Show or hide the task panel"
-msgstr "Mostra o nascondi le etichette"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message in"
-msgstr "Zoom del messaggio avanti o indietro"
+msgstr ""
 
-#, fuzzy
 msgid "Zoom the message out"
-msgstr "Zoom del messaggio avanti o indietro"
+msgstr ""
 
 msgid "Reset the message zoom"
 msgstr "Ripristina zoom messaggio"
@@ -7047,9 +7029,8 @@ msgstr "Ripristina zoom messaggio"
 msgid "Show the status bar (also: long-press Refresh)"
 msgstr "Mostra la barra di stato (anche: tieni premuto Aggiorna)"
 
-#, fuzzy
 msgid "The number keys add and remove tags."
-msgstr "Aggiungere e rimuovere tag"
+msgstr ""
 
 msgid "With Gmail keys, g and * start a two-key shortcut."
 msgstr ""
@@ -7057,9 +7038,8 @@ msgstr ""
 msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr ""
 
-#, fuzzy
 msgid "This key is not editable."
-msgstr "Il file non è un file di testo"
+msgstr ""
 
 msgid "Text fields and the composer need this key."
 msgstr ""
@@ -7100,58 +7080,46 @@ msgstr ""
 "• Aggiornare “xdg-desktop-portal” e rieseguire l'accesso potrebbe risolvere "
 "l'apertura diretta dei link"
 
-#, fuzzy
 msgid "Keep Folders"
-msgstr "Cartelle"
+msgstr ""
 
-#, fuzzy
 msgid "Folders the account does not have are created."
-msgstr "Le cartelle in questo account non possono contenere altre cartelle."
+msgstr ""
 
-#, fuzzy
 msgid "it could not be read"
-msgstr "Impossibile aprire il file"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Files"
-msgstr "Aggiungi filtro"
+msgstr ""
 
-#, fuzzy
 msgid "Add Mail Folders"
-msgstr "Aggiungi cartella"
+msgstr ""
 
-#, fuzzy
 msgid "No messages"
-msgstr "Nessun messaggio"
+msgstr ""
 
-#, fuzzy
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] "In {folder}"
-msgstr[1] "In {folder}"
+msgstr[0] ""
+msgstr[1] ""
 
-#, fuzzy
 msgid "Import Mail"
-msgstr "Importa file…"
+msgstr ""
 
-#, fuzzy
 msgid "Add Files…"
-msgstr "Nuovo filtro…"
+msgstr ""
 
-#, fuzzy
 msgid ".eml, .msg and mbox files"
-msgstr "Apri un messaggio o file mbox"
+msgstr ""
 
-#, fuzzy
 msgid "Add Folders…"
-msgstr "Aggiungi cartella"
+msgstr ""
 
 msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
-#, fuzzy
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr "Gli account Microsoft 365 controllano seguendo l'intervallo sopra."
+msgstr ""
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7277,9 +7245,8 @@ msgstr "Dai contatti"
 msgid "High Importance"
 msgstr "Alta importanza"
 
-#, fuzzy
 msgid "Untagged"
-msgstr "Etichettato"
+msgstr ""
 
 msgid "Customize Columns…"
 msgstr "Personalizza le colonne…"
@@ -7296,13 +7263,11 @@ msgstr "Segna tutto come letto"
 msgid "Mark All as Unread"
 msgstr "Segna tutto come non letto"
 
-#, fuzzy
 msgid "This account (except Trash and Junk)"
-msgstr "Tutto tranne Cestino e Posta indesiderata"
+msgstr ""
 
-#, fuzzy
 msgid "All folders (except Trash and Junk)"
-msgstr "Tutto tranne Cestino e Posta indesiderata"
+msgstr ""
 
 msgid "Everywhere"
 msgstr "Ovunque"
@@ -7345,9 +7310,8 @@ msgstr "io"
 msgid "Show conversation"
 msgstr "Mostra conversazione"
 
-#, fuzzy
 msgid "Started by {name}"
-msgstr "{name} salvato"
+msgstr ""
 
 msgid "Drag to resize, double-click for the usual width"
 msgstr "Trascina per ridimensionare, doppio clic per la larghezza normale"
@@ -7425,10 +7389,8 @@ msgstr "Scegliere un messaggio dall'elenco per leggerlo qui."
 msgid "Show Message"
 msgstr "Mostra messaggio"
 
-#, fuzzy
 msgid "Remote content is blocked to protect your privacy."
 msgstr ""
-"Il contenuto remoto (immagini, tracker) è bloccato per proteggere la privacy."
 
 msgid "Load"
 msgstr "Carica"
@@ -7448,13 +7410,10 @@ msgstr ""
 "Mostra questo messaggio in modalità chiara o scura. Gli altri messaggi non "
 "vengono influenzati."
 
-#, fuzzy
 msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-"La modalità lettore mostra un messaggio solo come testo, in un formato "
-"semplice, senza il layout, i colori e i caratteri del mittente."
 
 msgid "Reader View"
 msgstr "Modalità lettore"
@@ -7465,13 +7424,11 @@ msgstr "Modalità lettore"
 msgid "Loading…"
 msgstr "Caricamento in corso…"
 
-#, fuzzy
 msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr "Ripristina lo zoom del messaggio al valore predefinito"
+msgstr ""
 
-#, fuzzy
 msgid "Message zoom. Click to go back to the default."
-msgstr "Ripristina lo zoom del messaggio al valore predefinito"
+msgstr ""
 
 msgid "Show quoted text"
 msgstr "Mostra testo citato"
@@ -7581,17 +7538,14 @@ msgstr "Hai rifiutato questo invito."
 msgid "You declined this invitation on {date}."
 msgstr "Hai rifiutato questo invito il {date}."
 
-#, fuzzy
 msgid "Tells the organizer you will be there"
-msgstr "Comunica all'organizzatore che sarai presente"
+msgstr ""
 
-#, fuzzy
 msgid "Tells the organizer you might be there"
-msgstr "Comunica all'organizzatore che potresti essere presente"
+msgstr ""
 
-#, fuzzy
 msgid "Tells the organizer you will not be there"
-msgstr "Comunica all'organizzatore che non sarai presente"
+msgstr ""
 
 msgid "Opens the meeting in your calendar application"
 msgstr "Apre la riunione nell'applicazione calendario"
@@ -7632,13 +7586,10 @@ msgstr "Quella chiave non è più nel portachiavi."
 msgid "Key trusted."
 msgstr "Chiave resa attendibile."
 
-#, fuzzy
 msgid ""
 "Generate a key of your own first (Settings → Encryption): trusting a key "
 "means signing it with yours."
 msgstr ""
-"Genera prima una tua chiave (Impostazioni, OpenPGP): rendere attendibile una "
-"chiave significa firmarla con la tua."
 
 msgid "From:"
 msgstr "Da:"
@@ -7686,9 +7637,8 @@ msgstr ""
 msgid "Trust"
 msgstr "Rendi attendibile"
 
-#, fuzzy
 msgid "The sender’s key was taken from the message."
-msgstr "La chiave del mittente è stata importata dal messaggio."
+msgstr ""
 
 msgid "The sender’s key was fetched and imported."
 msgstr "La chiave del mittente è stata recuperata e importata."
@@ -7701,19 +7651,14 @@ msgid ""
 "on its way."
 msgstr ""
 
-#, fuzzy
 msgid "Fetch Sender’s Key"
-msgstr "Recupera la chiave del mittente"
+msgstr ""
 
-#, fuzzy
 msgid "Trust This Key…"
-msgstr "Rendi attendibile questa chiave…"
+msgstr ""
 
-#, fuzzy
 msgid "A pass proves the address was not forged, not that the message is safe."
 msgstr ""
-"Un pass conferma che l'indirizzo non è stato contraffatto — non che il "
-"messaggio sia sicuro."
 
 msgid "This message is a template."
 msgstr "Questo messaggio è un modello."
@@ -7787,16 +7732,14 @@ msgstr "Disiscriviti…"
 msgid "Opens the list’s unsubscribe page in your browser"
 msgstr "Apre la pagina di disiscrizione della lista nel browser"
 
-#, fuzzy
 msgid "Open Messages"
-msgstr "Apri file messaggio"
+msgstr ""
 
 msgid "Close Others"
 msgstr ""
 
-#, fuzzy
 msgid "Clear All"
-msgstr "Cancella tutto"
+msgstr ""
 
 msgid "Export log"
 msgstr "Esporta log"
@@ -7817,38 +7760,35 @@ msgstr ""
 msgid "Status bar ({n})"
 msgstr "Barra di stato ({n})"
 
-#, fuzzy
 msgid "Wrong passphrase. Try again."
-msgstr "Password sbagliata. Riprova."
+msgstr ""
 
 msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
 
-#, fuzzy
 msgid "Enter the passphrase of your key to sign this message."
-msgstr "Inserire la password per accedere."
+msgstr ""
 
-#, fuzzy
 msgid "Passphrase Needed"
-msgstr "Passphrase"
+msgstr ""
 
-#, fuzzy
 msgid "Unlock"
-msgstr "Orologio"
+msgstr ""
 
 msgid "Passphrase"
 msgstr "Passphrase"
 
-#, fuzzy
 msgid "Remember passphrase"
-msgstr "Conferma passphrase"
+msgstr ""
 
 msgid "In the keyring. Whoever can unlock that can use the key."
 msgstr ""
 
-#, fuzzy
 msgid "issued by {issuer}"
-msgstr "Firmato da {signer}"
+msgstr ""
+
+msgid "Page {page} of {pages}"
+msgstr "Pagina {page} di {pages}"
 
 msgid "Paste the fingerprint they gave you"
 msgstr ""
@@ -7910,18 +7850,14 @@ msgstr "Chiavi"
 msgid "Key Details"
 msgstr "Dettagli Chiavi"
 
-#, fuzzy
 msgid "Forget Passphrase"
-msgstr "Passphrase"
+msgstr ""
 
 msgid "gpgsm {version} found."
 msgstr "Trovato gpgsm {version}."
 
-#, fuzzy
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""
-"GnuPG non è stato trovato. Installare il pacchetto gnupg per leggere le "
-"email crittografate e verificare le firme."
 
 msgid "No certificate of your own"
 msgstr "Nessun certificato tuo"
@@ -7929,9 +7865,8 @@ msgstr "Nessun certificato tuo"
 msgid "Import one with gpgsm --import."
 msgstr ""
 
-#, fuzzy
 msgid "Other People’s Certificates"
-msgstr "Chiavi di altre persone"
+msgstr ""
 
 msgid "{n} certificate, from signed mail or a directory"
 msgid_plural "{n} certificates, from signed mail or a directory"
@@ -8023,9 +7958,8 @@ msgstr "Ricerca chiavi"
 msgid "Keys found here are kept apart from your keyring."
 msgstr "Le chiavi trovate qui sono tenute fuori dal portachiavi."
 
-#, fuzzy
 msgid "Look up recipients’ keys"
-msgstr "Cerca i destinatari in questa directory"
+msgstr ""
 
 msgid "Each recipient’s domain (WKD) learns that you write to them."
 msgstr ""
@@ -8101,15 +8035,11 @@ msgstr "Esporta chiave pubblica"
 msgid "Delete Your Key?"
 msgstr "Eliminare la tua chiave?"
 
-#, fuzzy
 msgid ""
 "{uid} will be removed from Sequoia’s key store, secret half included, so sq "
 "loses it too. Mail encrypted to it can never be read again, unless you have "
 "a backup of the key."
 msgstr ""
-"{uid} verrà rimosso, metà segreta inclusa. La posta crittografata per essa "
-"non potrà mai essere letta di nuovo, a meno che non si abbia un backup della "
-"chiave."
 
 msgid ""
 "{uid} will be removed, secret half included. Mail encrypted to it can never "
@@ -8154,15 +8084,10 @@ msgstr ""
 "Generare prima una chiave: rendere attendibile una chiave significa firmarla "
 "con una propria chiave."
 
-#, fuzzy
 msgid ""
 "Compare the fingerprint with the one {uid} gives you in person or another "
 "way. Trusting an unchecked key lets an impostor’s signature pass."
 msgstr ""
-"Confronta l'impronta digitale con quella che {uid} ti dà di persona o "
-"tramite un altro canale. Rendere attendibile una chiave senza averla "
-"verificata permette a un impostore di far passare la propria firma per "
-"quella di {uid}."
 
 msgid "Could not sign the key: {e}"
 msgstr "Impossibile firmare la chiave: {e}"
@@ -8356,17 +8281,14 @@ msgstr "Il controllo si è interrotto inaspettatamente."
 msgid "It works: {server} answered."
 msgstr "Funziona: {server} ha risposto."
 
-#, fuzzy
 msgid "Drop actions on the row · up to {n}"
-msgstr "Sempre visibile · fino a {n}"
+msgstr ""
 
-#, fuzzy
 msgid "Drop actions here"
-msgstr "Trascina un pulsante qui per nasconderlo"
+msgstr ""
 
-#, fuzzy
 msgid "Drop an action here to hide it"
-msgstr "Trascina un pulsante qui per nasconderlo"
+msgstr ""
 
 msgid "Lunch on Friday?"
 msgstr "Pranzo Venerdì?"
@@ -8452,13 +8374,11 @@ msgstr ""
 "Se disattivato, resta solo la sezione unificata. Si attiva con Maiusc+Ctrl+A "
 "o dal menu principale."
 
-#, fuzzy
 msgid "Off leaves only the unified section."
-msgstr "Rimane solo la sezione unificata."
+msgstr ""
 
-#, fuzzy
 msgid "Top of the sidebar"
-msgstr "Attiva/disattiva barra laterale"
+msgstr ""
 
 msgid "Bottom of the sidebar"
 msgstr "Fine della barra laterale"
@@ -8496,9 +8416,8 @@ msgstr "Inizio dell'elenco"
 msgid "Bottom of the list"
 msgstr "Fine dell'elenco"
 
-#, fuzzy
 msgid "Under the text"
-msgstr "Nascondi testo citato"
+msgstr ""
 
 msgid "Theme"
 msgstr "Tema"
@@ -8772,14 +8691,10 @@ msgstr "Esporta impostazioni"
 msgid "Import settings"
 msgstr "Importa impostazioni"
 
-#, fuzzy
 msgid ""
 "Replaces everything in place. Do not remove accounts first: that deletes "
 "their passwords."
 msgstr ""
-"Sostituisce gli account e le preferenze correnti. Non rimuovere prima gli "
-"account: la rimozione elimina anche le loro password nel portachiavi, che "
-"nessun backup conserva."
 
 msgid "Group messages by conversation"
 msgstr "Messaggi raggruppati per conversazione"
@@ -8862,21 +8777,15 @@ msgstr "Formato data"
 msgid "Clock"
 msgstr "Orologio"
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
-"Quando attiva, la disposizione usata è quella impostata qui. La modalità si "
-"attiva con Maiusc+Ctrl+F o dal menu principale."
 
-#, fuzzy
 msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
-"Quando attiva, la disposizione usata è quella impostata qui. La modalità si "
-"attiva con Maiusc+Ctrl+F o dal menu principale."
 
 msgid "Start in Focus Mode"
 msgstr "Avvia in Modalità focus"
@@ -8971,9 +8880,8 @@ msgstr "Riproduci"
 msgid "Sound file"
 msgstr "File audio"
 
-#, fuzzy
 msgid "Also play while the window is in front"
-msgstr "Riproduci anche quando Hylki è in primo piano"
+msgstr ""
 
 msgid "Notification Buttons"
 msgstr "Pulsanti notifica"
@@ -9022,9 +8930,8 @@ msgstr "Se disattivato non vengono scaricate nemmeno le anteprime."
 msgid "Group by date"
 msgstr "Raggruppa per data"
 
-#, fuzzy
 msgid "Show Recently Read button"
-msgstr "Letto di Recente"
+msgstr ""
 
 msgid "Avatars and Tags"
 msgstr "Avatar e Etichette"
@@ -9082,16 +8989,14 @@ msgstr ""
 "Aumentare se lo scorrimento si interrompe troppo presto. Non si applica al "
 "trascinamento col mouse."
 
-#, fuzzy
 msgid "Show actions in the message list"
-msgstr "Includere le risposte nell'elenco messaggi"
+msgstr ""
 
 msgid "Only on hover"
 msgstr ""
 
-#, fuzzy
 msgid "Position"
-msgstr "destinazione"
+msgstr ""
 
 msgid "Columns"
 msgstr "Colonne"
@@ -9217,9 +9122,8 @@ msgstr "Mostra totale messaggi"
 msgid "Beside each folder's unread count."
 msgstr "A fianco del conteggio non letti di ciascuna cartella."
 
-#, fuzzy
 msgid "Show unread counts on Trash and Junk"
-msgstr "Tutto tranne Cestino e Posta indesiderata"
+msgstr ""
 
 msgid "Highlight only new unread mail"
 msgstr "Evidenzia solo la nuova posta non letta"
@@ -9300,9 +9204,8 @@ msgstr "Installato e caricato da File"
 msgid "Installed, but nautilus-python is missing"
 msgstr "Installato, ma manca nautilus-python"
 
-#, fuzzy
 msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr "Installa prima il pacchetto nautilus-python: incollalo in un terminale"
+msgstr ""
 
 msgid "Installed, but from another version"
 msgstr "Installato, ma da un'altra versione"
@@ -9353,13 +9256,10 @@ msgstr "Cerca nelle impostazioni"
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-#, fuzzy
 msgid ""
 "mail contacts calendars address books CardDAV CalDAV LDAP directory "
 "directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
 msgstr ""
-"rubriche CardDAV cartella cartelle LDAP Account online Nextcloud iCloud "
-"Google Microsoft vCard"
 
 msgid "calendar calendars week working hours events alert reminders declined"
 msgstr ""
@@ -9375,22 +9275,17 @@ msgstr "Lingua di sistema ({language})"
 msgid "Forget this word"
 msgstr "Dimentica questa parola"
 
-#, fuzzy
 msgid "The picture could not be read."
-msgstr "Impossibile aprire il file"
+msgstr ""
 
-#, fuzzy
 msgid "Could Not Print"
-msgstr "Traduzione non riuscita"
+msgstr ""
 
 msgid "Print Message"
 msgstr "Stampa messaggio"
 
 msgid "No PDF writer is available on this system"
 msgstr "Nessun programma di scrittura PDF disponibile su questo sistema"
-
-msgid "Page {page} of {pages}"
-msgstr "Pagina {page} di {pages}"
 
 msgid "Save as PDF…"
 msgstr "Salva come PDF…"
@@ -9442,15 +9337,6 @@ msgstr "Titolo 3"
 
 msgid "Preformatted"
 msgstr "Preformattato"
-
-msgid "Bold"
-msgstr "Grassetto"
-
-msgid "Italic"
-msgstr "Corsivo"
-
-msgid "Underline"
-msgstr "Sottolineato"
 
 msgid "Strikethrough"
 msgstr "Barrato"
@@ -9526,9 +9412,8 @@ msgstr "Impossibile leggere l'elenco attività: {e}"
 msgid "All Tasks"
 msgstr "Tutte le Attività"
 
-#, fuzzy
 msgid "Next due {date}"
-msgstr "scade il {date}"
+msgstr ""
 
 msgid "Task completed"
 msgstr "Attività completata"
@@ -9565,13 +9450,10 @@ msgstr ""
 msgid "No Task Lists"
 msgstr "Nessun Elenco Attività"
 
-#, fuzzy
 msgid ""
 "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with "
 "Calendar switched on."
 msgstr ""
-"L'autenticazione per Google e Microsoft 365 si effettua da Account online di "
-"GNOME. Aggiungere l'account lì e abilitare Contatti, sarà mostrato qui."
 
 msgid "Every Task List Hidden"
 msgstr ""
@@ -9641,15 +9523,11 @@ msgstr "Rimuovi dai preferiti"
 msgid "Add to Favorites"
 msgstr "Aggiungi ai preferiti"
 
-msgid "Apply Filters"
-msgstr "Applica filtri"
-
 msgid "Edit Filter…"
 msgstr "Modifica filtro…"
 
-#, fuzzy
 msgid "Delete Old Messages…"
-msgstr "Elimina {n} messaggi"
+msgstr ""
 
 msgid "Rename Folder…"
 msgstr "Rinomina cartella…"
@@ -9943,13 +9821,10 @@ msgstr "{email} (server posta in uscita): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} accesso effettuato e aggiunto"
 
-#, fuzzy
 msgid ""
 "A clean, fast home for your mail.\n"
 "Setting up takes about a minute."
 msgstr ""
-"Una casa pulita e veloce per la tua posta.nConfiguriamo le cose — ci vorrà "
-"circa un minuto."
 
 msgid "Language"
 msgstr "Lingua"
@@ -9988,13 +9863,10 @@ msgstr "Scansiona di nuovo"
 msgid "Privacy, your way"
 msgstr "Privacy, come vuoi tu"
 
-#, fuzzy
 msgid ""
 "Hylki sends no telemetry. These control what leaves your computer while you "
 "read."
 msgstr ""
-"Hylki non invia mai telemetria. Questi controllano cosa lascia il tuo "
-"computer mentre leggi."
 
 msgid "Block remote images"
 msgstr "Blocca immagini remote"
@@ -10015,11 +9887,8 @@ msgstr ""
 msgid "Make it yours"
 msgstr "Personalizzalo"
 
-#, fuzzy
 msgid "A few popular choices. Everything can be changed later in Settings."
 msgstr ""
-"Alcune scelte popolari — tutto può essere modificato in seguito in "
-"Impostazioni."
 
 msgid "Message text shown under each subject"
 msgstr "Testo del messaggio mostrato sotto ogni oggetto"
@@ -10089,17 +9958,13 @@ msgid ""
 "is back. Click to try now, or long-press for the status bar."
 msgstr ""
 
-#, fuzzy
 msgid ""
 "Could not read the password for {email} from the keyring ({e}). It is tried "
 "again at the next connection."
 msgstr ""
-"Impossibile leggere la password per {email} dal portachiavi ({e}). Hylki "
-"riproverà alla prossima connessione."
 
-#, fuzzy
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr "Ancora impossibile inviare \"{subject}\": {e}"
+msgstr ""
 
 msgid "Still could not send “{subject}”: {e}"
 msgstr "Ancora impossibile inviare \"{subject}\": {e}"
@@ -10109,18 +9974,15 @@ msgid ""
 "could not be opened."
 msgstr ""
 
-#, fuzzy
 msgid "The draft is not an encrypted message."
-msgstr "La bozza non è un messaggio OpenPGP."
+msgstr ""
 
 msgid "The draft could not be decrypted."
 msgstr "Non è stato possibile decrittografare la bozza."
 
-#, fuzzy
 msgid ""
 "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
-"nessuna tua chiave OpenPGP per {addr}; generane una in Impostazioni, OpenPGP"
 
 msgid ""
 "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign "
@@ -10180,11 +10042,10 @@ msgstr "Impossibile contrassegnare come spam: {e}"
 msgid "Could not mark as not spam: {e}"
 msgstr "Impossibile contrassegnare come non spam: {e}"
 
-#, fuzzy
 msgid "Could not mark {len} message as not spam: {e}"
 msgid_plural "Could not mark {len} messages as not spam: {e}"
-msgstr[0] "Impossibile contrassegnare {len} messaggi come non spam: {e}"
-msgstr[1] "Impossibile contrassegnare {len} messaggi come non spam: {e}"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Could not move messages: {e}"
 msgstr "Impossibile spostare i messaggi: {e}"
@@ -10218,24 +10079,18 @@ msgstr "Impossibile rimuovere l'allegato: {e}"
 
 #. Signed in through Hylki's own Microsoft app (#329) rather
 #. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-#, fuzzy
 msgid ""
 "Microsoft did not accept the saved sign-in for {email} ({reason}). Open "
 "Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""
-"Microsoft non ha accettato l'accesso salvato per {email}. Aprire le "
-"Impostazioni di Hylki → Account di posta ed effettuare nuovamente l'accesso."
 
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
-#, fuzzy
 msgid ""
 "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the "
 "next sync."
 msgstr ""
-"Impossibile leggere la password per {email} dal portachiavi ({e}). Hylki "
-"riproverà alla prossima connessione."
 
 msgid "The attachment is no longer in the message on the server"
 msgstr "L'allegato non è più nel messaggio sul server"
@@ -10263,14 +10118,11 @@ msgstr "Impossibile elencare le cartelle: {e}"
 msgid "Connection failed: {e}"
 msgstr "Connessione non riuscita: {e}"
 
-#, fuzzy
 msgid ""
 "This account has no IMAP server. Exchange accounts from Online Accounts "
 "cannot be used here: remove it and add it as an IMAP or Microsoft 365 "
 "account."
 msgstr ""
-"Questo account non ha server IMAP. Hylki non può usare gli account Exchange "
-"da Account online: rimuovilo e aggiungilo come account IMAP o Microsoft 365."
 
 msgid "could not reach the server"
 msgstr "impossibile raggiungere il server"
@@ -10323,13 +10175,10 @@ msgstr "Impossibile contrassegnare la cartella come letta: {e}"
 msgid "Could not mark {len} messages as not spam: {e}"
 msgstr "Impossibile contrassegnare {len} messaggi come non spam: {e}"
 
-#, fuzzy
 msgid ""
 "Gmail keeps a copy of every message in All Mail, so the attachment cannot be "
 "removed there"
 msgstr ""
-"Gmail conserva una copia di ogni messaggio in Tutti i messaggi, quindi Hylki "
-"non può rimuovere un allegato da lì"
 
 msgid "Could not move {len} message: {e}"
 msgid_plural "Could not move {len} messages: {e}"
@@ -10379,9 +10228,8 @@ msgstr "Non è il nome di una cartella"
 msgid "Could not store the message: {e}"
 msgstr "Impossibile salvare il messaggio: {e}"
 
-#, fuzzy
 msgid "Message sent, but saving it to On This Computer failed: {e}"
-msgstr "Messaggio inviato, ma il salvataggio negli Inviati non è riuscito: {e}"
+msgstr ""
 
 msgid "Could not open the folders on this computer: {e}"
 msgstr "Impossibile aprire le cartelle su questo dispositivo: {e}"
@@ -10470,11 +10318,10 @@ msgid_plural "The cancellation has been sent to {n} people."
 msgstr[0] ""
 msgstr[1] ""
 
-#, fuzzy
 msgid "The invitation has been sent to {n} person."
 msgid_plural "The invitation has been sent to {n} people."
-msgstr[0] "Questo invito non indica nessun organizzatore a cui rispondere."
-msgstr[1] "Questo invito non indica nessun organizzatore a cui rispondere."
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Added to {calendar}"
 msgstr "Aggiunto a {calendar}"
@@ -10535,9 +10382,8 @@ msgstr "Impossibile importare i contatti: {e}"
 msgid "Could not read: {files}"
 msgstr "Impossibile leggere: {files}"
 
-#, fuzzy
 msgid "{folder} in {account}"
-msgstr "Crea una nuova cartella per questo account."
+msgstr ""
 
 msgid "Search filters"
 msgstr "Filtri di ricerca"
@@ -10553,14 +10399,11 @@ msgstr ""
 msgid "Add Filter…"
 msgstr "Nuovo filtro…"
 
-#, fuzzy
 msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
-"Esegui ogni regola sulla posta già nelle tue caselle di posta in arrivo"
 
-#, fuzzy
 msgid "Keys are managed under Encryption in the sidebar."
-msgstr "Le chiavi sono gestite sotto OpenPGP nella barra laterale."
+msgstr ""
 
 msgid "Automatic uses the key whose address matches."
 msgstr "Automatico usa la chiave il cui indirizzo corrisponde."
@@ -10568,9 +10411,8 @@ msgstr "Automatico usa la chiave il cui indirizzo corrisponde."
 msgid "Sign messages by default"
 msgstr "Firma i messaggi per impostazione predefinita"
 
-#, fuzzy
 msgid "Encrypt when every recipient has a key"
-msgstr "Crittografa con OpenPGP usando la chiave di ogni destinatario"
+msgstr ""
 
 msgid "Hide the subject of encrypted mail"
 msgstr "Nascondere l'oggetto della posta crittografata"
@@ -10592,30 +10434,25 @@ msgstr "Crittografa per impostazione predefinita"
 msgid "Mail to people who ask for the same is encrypted."
 msgstr "Le email inviate a chi ne fa richiesta sono crittografate."
 
-#, fuzzy
 msgid "Certificates are listed under Encryption in the sidebar."
-msgstr "Le chiavi sono gestite sotto OpenPGP nella barra laterale."
+msgstr ""
 
-#, fuzzy
 msgid "The Send menu turns it off for one message."
-msgstr "La chiave del mittente è stata importata dal messaggio."
+msgstr ""
 
-#, fuzzy
 msgid "Encrypt when possible"
-msgstr "Crittografato e firmato"
+msgstr ""
 
-#, fuzzy
 msgid "When every recipient has a certificate."
-msgstr "Crittografa con OpenPGP usando la chiave di ogni destinatario"
+msgstr ""
 
 msgid ""
 "Certificates come with signed mail. An organization’s LDAP directory can "
 "have more, for example at {address}. It is told the addresses you write to."
 msgstr ""
 
-#, fuzzy
 msgid "Certificate directory"
-msgstr "Certificato"
+msgstr ""
 
 msgid "GNOME Online Account"
 msgstr "Account online GNOME"
@@ -10770,14 +10607,10 @@ msgstr "Svuota Cestino automaticamente"
 msgid "Move list mail to Trash"
 msgstr "Sposta la posta nel Cestino"
 
-#, fuzzy
 msgid ""
 "Inbox mail with an unsubscribe link older than this gets trashed unless it "
 "is starred."
 msgstr ""
-"Posta in arrivo da mailing list e newsletter (qualsiasi cosa con un link di "
-"disiscrizione)più vecchia di questo periodo, a meno che non sia "
-"contrassegnata. Controllato ad ogni sincronizzazione."
 
 msgid "Keep mail cached"
 msgstr "Mantenere in memoria la posta"
@@ -10806,9 +10639,8 @@ msgstr ""
 msgid "Mbox files"
 msgstr "File Mbox"
 
-#, fuzzy
 msgid "Thunderbird’s folders and other mbox files."
-msgstr "Le cartelle sotto la riga Filtri."
+msgstr ""
 
 msgid "Microsoft 365"
 msgstr "Microsoft 365"
@@ -10828,12 +10660,8 @@ msgstr ""
 msgid "Show sensitivity label names"
 msgstr "Mostra i nomi delle etichette di riservatezza"
 
-#, fuzzy
 msgid "Shows a label’s name when a message gives only its ID."
 msgstr ""
-"Suggerisci persone della tua organizzazione mentre digiti un destinatario. "
-"Attivando questa opzione si richiede a Microsoft l'accesso alla directory; "
-"alcune organizzazioni richiedono l'approvazione di un amministratore."
 
 msgid "Also in the right-click menu of its Folders heading."
 msgstr ""
@@ -10892,15 +10720,10 @@ msgstr "Autorizza questo mittente"
 msgid "Blocked Senders"
 msgstr "Mittenti bloccati"
 
-#, fuzzy
 msgid ""
 "Their mail is moved to Trash on arrival. A domain, such as “example.com”, "
 "blocks every address in it."
 msgstr ""
-"La posta in arrivo da questi mittenti viene eliminata "
-"automaticamente(spostata nel Cestino). Inserisci un indirizzo e-mail, o un "
-"intero dominio come\"example.com\" per bloccare tutti i mittenti di quel "
-"dominio."
 
 msgid "Address or domain"
 msgstr "Indirizzo o dominio"
@@ -10925,32 +10748,23 @@ msgstr "Aggiungi etichetta…"
 msgid "Look through every mailbox for tags other clients have set"
 msgstr "Cerca in tutte le caselle di posta i tag impostati da altri client"
 
-#, fuzzy
 msgid "Older version"
-msgstr "OpenPGP v{version}"
+msgstr ""
 
-#, fuzzy
 msgid "Newer version"
-msgstr "Elimina conversazione"
+msgstr ""
 
-#, fuzzy
 msgid "Version {n} of {total}"
-msgstr "{n} di {total}"
+msgstr ""
 
-#, fuzzy
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
 msgstr ""
-"L'accesso e l'interruttore per i contatti si trovano nelle Impostazioni "
-"GNOME."
 
 msgid "Set up under Contacts"
 msgstr "Configurato in Contatti"
 
-#, fuzzy
 msgid "Its sign-in and its Calendars switch are on its page there."
 msgstr ""
-"L'accesso e l'interruttore per i contatti si trovano nelle Impostazioni "
-"GNOME."
 
 msgid "Back to Accounts"
 msgstr "Torna agli Account"
@@ -10967,28 +10781,22 @@ msgstr "Tenuto su questo dispositivo"
 msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
-#, fuzzy
 msgid "Shown from {place}"
-msgstr "In {places}"
+msgstr ""
 
 msgid "Add Account"
 msgstr "Aggiungi Account"
 
-#, fuzzy
 msgid ""
 "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the "
 "account there with Calendar on, and its calendars show here."
 msgstr ""
-"L'autenticazione per Google e Microsoft 365 si effettua da Account online di "
-"GNOME. Aggiungere l'account lì e abilitare Contatti, sarà mostrato qui."
 
-#, fuzzy
 msgid "Looking for calendars on {name}…"
-msgstr "Ricerca di rubriche su {name} in corso…"
+msgstr ""
 
-#, fuzzy
 msgid "No calendars were found on {name} yet."
-msgstr "Nessuna rubrica è stata ancora trovata su {name}."
+msgstr ""
 
 msgid "Found {n} calendar on {name}"
 msgid_plural "Found {n} calendars on {name}"
@@ -11240,13 +11048,11 @@ msgid "Conversations mark each message as it comes into view."
 msgstr ""
 "Le conversazioni segnano ogni messaggio al momento della visualizzazione."
 
-#, fuzzy
 msgid "Mark as read when moved to Trash"
-msgstr "Segnare come letto o non letto"
+msgstr ""
 
-#, fuzzy
 msgid "Scale wide messages to fit the reading pane"
-msgstr "Inizia un messaggio con il file allegato"
+msgstr ""
 
 msgid "Single messages as cards"
 msgstr "Messaggi singoli come schede"
@@ -11254,9 +11060,8 @@ msgstr "Messaggi singoli come schede"
 msgid "Off fills the pane edge to edge."
 msgstr "Se disattivato, viene riempito il pannello intero."
 
-#, fuzzy
 msgid "Open messages in one window"
-msgstr "Messaggi aperti in visualizzazione Lettura."
+msgstr ""
 
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
@@ -11350,11 +11155,8 @@ msgstr ""
 msgid "When a message is opened"
 msgstr "Quando si apre un messaggio"
 
-#, fuzzy
 msgid "The header’s switch still changes the open message."
 msgstr ""
-"Ogni messaggio si apre in Modalità lettore. L'interruttore dell'intestazione "
-"cambia ancora quello sullo schermo."
 
 msgid "Printing"
 msgstr "Stampa"
@@ -11532,14 +11334,8 @@ msgstr "Ricomprimi a questa dimensione all'invio"
 msgid "Paste with Formatting"
 msgstr "Incolla con formattazione"
 
-msgid "Paste as Plain Text"
-msgstr "Incolla come testo normale"
-
 msgid "Cut"
 msgstr "Taglia"
-
-msgid "Insert Emoji"
-msgstr "Inserisci emoji"
 
 msgid "Email Client"
 msgstr "Client email"
@@ -11670,1733 +11466,3 @@ msgstr "La posta in arrivo unificata in modalità chiara"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Back to the message read before, or forward again"
-#~ msgstr "Torna al messaggio letto prima, oppure vai avanti di nuovo"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "Pannello di lettura a destra della lista, sotto o disattivato"
-
-#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-#~ msgstr ""
-#~ "Le combinazioni con Ctrl o Alt non sono modificabili. Premi un tasto da "
-#~ "solo."
-
-#~ msgid "Give an action another single key."
-#~ msgstr "Assegna un altro tasto singolo a un'azione."
-
-#~ msgid "Copy All To…"
-#~ msgstr "Copia Tutto in…"
-
-#~ msgid "Hover Actions"
-#~ msgstr "Azioni al passaggio del mouse"
-
-#~ msgid "Show actions on hover"
-#~ msgstr "Mostra azioni al passaggio del mouse"
-
-#, fuzzy
-#~ msgid "Plain Emoji"
-#~ msgstr "Emoji"
-
-#, fuzzy
-#~ msgid "In one color, like the other icons."
-#~ msgstr "Includi altre cartelle"
-
-#, fuzzy
-#~ msgid "This emoji has no plain version."
-#~ msgstr "Offri questo account nel compositore"
-
-#~ msgid "This list"
-#~ msgstr "Questo elenco"
-
-#~ msgid ""
-#~ "Move down or up the list without opening; while reading, open the next or "
-#~ "previous conversation"
-#~ msgstr ""
-#~ "Scorri su o giù nell'elenco senza aprire; durante la lettura, apri la "
-#~ "conversazione precedente o successiva"
-
-#~ msgid "Next or previous message in the conversation"
-#~ msgstr "Messaggio successivo o precedente nella conversazione"
-
-#~ msgid ""
-#~ "Your key signs what you send and opens what is encrypted to you. Share "
-#~ "its public half with people who write to you."
-#~ msgstr ""
-#~ "Una chiave firma quello che è inviato e apre ciò che è crittografato. "
-#~ "Condividere la sua parte pubblica con le persone che mandano messaggi."
-
-#~ msgid ""
-#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
-#~ "its owner before trusting it."
-#~ msgstr ""
-#~ "Chiavi utilizzate per crittografare e per verificare le firme. Prima di "
-#~ "considerare attendibile un'impronta digitale, verificarla col "
-#~ "proprietario."
-
-#, fuzzy
-#~ msgid "{account}: {count} message"
-#~ msgid_plural "{account}: {count} messages"
-#~ msgstr[0] "Trova nel messaggio"
-#~ msgstr[1] "Trova nel messaggio"
-
-#, fuzzy
-#~ msgid ""
-#~ "Off, the + above the message list starts one. Toggle with Ctrl+Shift+B or "
-#~ "the main menu."
-#~ msgstr ""
-#~ "Se disattivato, resta solo la sezione unificata. Si attiva con "
-#~ "Maiusc+Ctrl+A o dal menu principale."
-
-#, fuzzy
-#~ msgid "Copying the code…"
-#~ msgstr "Verifica della connessione in corso…"
-
-#, fuzzy
-#~ msgid "Copy every message to a folder"
-#~ msgstr "Salva tutti gli allegati in una cartella"
-
-#~ msgid "Fold the sidebar to the icon rail"
-#~ msgstr "Barra laterale compressa a icone"
-
-#~ msgid "Hide the accounts in the sidebar"
-#~ msgstr "Account nascosti nella barra laterale"
-
-#~ msgid "Fold up the accounts"
-#~ msgstr "Account compressi"
-
-#~ msgid "Collapses expanded accounts into their avatars"
-#~ msgstr "Comprimere gli account aperti nei loro avatar"
-
-#~ msgid "Fold up the unified rows"
-#~ msgstr "Righe unificate compresse"
-
-#~ msgid "Sections"
-#~ msgstr "Sezioni"
-
-#, fuzzy
-#~ msgid ""
-#~ "In the account rail and the icon rail. The count stays in the tooltip."
-#~ msgstr "Il contatore rimane nel fumetto di suggerimento."
-
-#~ msgid "Expand the sidebar on hover"
-#~ msgstr "Barra laterale estesa al passaggio del mouse"
-
-#, fuzzy
-#~ msgid "Hovering either rail floats the full sidebar out."
-#~ msgstr "Al passaggio del mouse sulle icone si apre l'intera barra laterale."
-
-#~ msgid "Could not delete message: {e}"
-#~ msgstr "Impossibile eliminare il messaggio: {e}"
-
-#, fuzzy
-#~ msgid "No account rail. Toggle with Ctrl+Shift+L or the main menu."
-#~ msgstr ""
-#~ "Se disattivato, resta solo la sezione unificata. Si attiva con "
-#~ "Maiusc+Ctrl+A o dal menu principale."
-
-#, fuzzy
-#~ msgid "Account Rail"
-#~ msgstr "Account"
-
-#, fuzzy
-#~ msgid "Account rail"
-#~ msgstr "Barra icone"
-
-#, fuzzy
-#~ msgid "A New Sidebar Layout"
-#~ msgstr "Ricorda la disposizione della barra laterale"
-
-#, fuzzy
-#~ msgid "Use Old Layout"
-#~ msgstr "Disposizione"
-
-#, fuzzy
-#~ msgid "Search Attachments"
-#~ msgstr "Ha allegati"
-
-#, fuzzy
-#~ msgid "Leave the Message"
-#~ msgstr "Salvare il messaggio?"
-
-#~ msgid "Unified style"
-#~ msgstr "Unificato"
-
-#~ msgid "Tree style"
-#~ msgstr "Albero"
-
-#~ msgid "Above the accounts"
-#~ msgstr "Sopra gli account"
-
-#~ msgid "Below the accounts"
-#~ msgstr "Sotto gli account"
-
-#~ msgid "Section style"
-#~ msgstr "Stile sezione"
-
-#~ msgid "Favorites placement"
-#~ msgstr "Posizione preferiti"
-
-#~ msgid "Filters placement"
-#~ msgstr "Posizione filtri"
-
-#~ msgid "Tags placement"
-#~ msgstr "Posizione etichette"
-
-#~ msgid "All Address Books"
-#~ msgstr "Tutte le rubriche"
-
-#, fuzzy
-#~ msgid "Contacts sidebar placement"
-#~ msgstr "Posizione Contatti"
-
-#, fuzzy
-#~ msgid "Not in sidebar"
-#~ msgstr "Account nella barra laterale"
-
-#~ msgid "In the footer"
-#~ msgstr "In fondo"
-
-#, fuzzy
-#~ msgid "Set up in Settings → Contacts"
-#~ msgstr "Mittente nei Contatti"
-
-#~ msgid "Show Attachments Browser"
-#~ msgstr "Mostra il menu degli allegati"
-
-#, fuzzy
-#~ msgid "All Accounts"
-#~ msgstr "Tutti gli account"
-
-#, fuzzy
-#~ msgid "CalDAV Accounts"
-#~ msgstr "Account email"
-
-#, fuzzy
-#~ msgid "No CalDAV accounts"
-#~ msgstr "Aggiungi account…"
-
-#, fuzzy
-#~ msgid "CalDAV Account"
-#~ msgstr "Aggiungi account…"
-
-#, fuzzy
-#~ msgid "Add CalDAV Account"
-#~ msgstr "Aggiungi account…"
-
-#~ msgid ""
-#~ "This is a beta build for trying upcoming changes early. Expect bugs and "
-#~ "instability — please report anything broken on GitHub. It shares your "
-#~ "accounts and mail with the stable Hylki install."
-#~ msgstr ""
-#~ "Questa è una versione beta per provare le modifiche in arrivo in "
-#~ "anticipo. Aspettati bug e instabilità — segnala qualsiasi problema su "
-#~ "GitHub. Condivide gli account e la posta con l'installazione stabile di "
-#~ "Hylki."
-
-#~ msgid "Contributors and translators"
-#~ msgstr "Contributori e traduttori"
-
-#~ msgid "Report an issue or feature request"
-#~ msgstr "Segnala un problema o una richiesta di funzionalità"
-
-#~ msgid "Hylki couldn’t save your password"
-#~ msgstr "Hylki non è riuscito a salvare la password"
-
-#~ msgid "Keyring setup on Linux Mint"
-#~ msgstr "Configurazione del portachiavi su Linux Mint"
-
-#~ msgid "Got it"
-#~ msgstr "Capito"
-
-#~ msgid "Delete the attachment from the server?"
-#~ msgstr "Eliminare l'allegato dal server?"
-
-#~ msgid ""
-#~ "“{name}” will be removed from the message on the server. The rest of the "
-#~ "message stays. This can’t be undone."
-#~ msgstr ""
-#~ "\"{name}\" verrà rimosso dal messaggio sul server. Il resto del messaggio "
-#~ "rimarrà. Questa azione non può essere annullata."
-
-#~ msgid ""
-#~ "A group in this address book is kept on its people's cards, so it needs "
-#~ "at least one person."
-#~ msgstr ""
-#~ "In questa rubrica un gruppo è memorizzato all'interno delle schede delle "
-#~ "persone che ne fanno parte; pertanto, deve includere almeno una persona."
-
-#~ msgid "Hylki cannot change this kind of group"
-#~ msgstr "Hylki non può cambiare questo tipo di gruppo"
-
-#~ msgid "Enter the server's address."
-#~ msgstr "Inserire l'indirizzo del server."
-
-#~ msgid "The address starts with https:// or http://."
-#~ msgstr "L'indirizzo inizia con https:// o http://."
-
-#~ msgid ""
-#~ "The directory cannot be searched without signing in. Add a sign-in to it "
-#~ "in Settings → Contacts."
-#~ msgstr ""
-#~ "La directory non può essere cercata senza aver effettuato l'accesso. "
-#~ "Aggiungere un accesso in Impostazioni → Contatti."
-
-#~ msgid "The directory's certificate could not be verified."
-#~ msgstr "Il certificato della directory non può essere verificato."
-
-#~ msgid "The directory's certificate could not be verified: {error}"
-#~ msgstr "Il certificato della directory non può essere verificato: {error}"
-
-#~ msgid "Could not reach {server}. Check the server's name and the network."
-#~ msgstr ""
-#~ "Impossibile raggiungere {server}. Controlla il nome del server e la rete."
-
-#~ msgid "Enable Console mode in Settings → System & Appearance"
-#~ msgstr "Abilita la modalità Console in Impostazioni → Sistema e aspetto"
-
-#~ msgid ""
-#~ "No templates yet. Save one from the composer's ⋯ menu with Save as "
-#~ "Template."
-#~ msgstr ""
-#~ "Nessun modello configurato. Salvarne uno dal menu del compositore con "
-#~ "Salva come modello."
-
-#~ msgid "The new message starts as a copy of the template you pick."
-#~ msgstr "Il nuovo messaggio inizia come copia del modello che sceglierai."
-
-#~ msgid "No Drafts folder available for this account"
-#~ msgstr "Nessuna cartella Bozze disponibile per questo account"
-
-#~ msgid "No Templates folder available for this account"
-#~ msgstr "Nessuna cartella Modelli disponibile per questo account"
-
-#~ msgid ""
-#~ "The forward of filter {rule} was refused. The message was left where it "
-#~ "is and will be tried again"
-#~ msgstr ""
-#~ "L'inoltro del filtro {rule} è stato rifiutato. Il messaggio è in attesa e "
-#~ "sarà tentato un nuovo inoltro"
-
-#~ msgid "Unstar"
-#~ msgstr "Rimuovi contrassegno"
-
-#~ msgid "Create a new folder for this account."
-#~ msgstr "Crea una nuova cartella per questo account."
-
-#~ msgid ""
-#~ "Every message in it will be erased from the server. This can’t be undone."
-#~ msgstr ""
-#~ "Ogni messaggio in essa verrà cancellato dal server. Questa azione non può "
-#~ "essere annullata."
-
-#~ msgid ""
-#~ "Every message in them will be erased from the server. This can’t be "
-#~ "undone."
-#~ msgstr ""
-#~ "Ogni messaggio in essi verrà cancellato dal server. Questa azione non può "
-#~ "essere annullata."
-
-#~ msgid "This account can't have folders at the top level."
-#~ msgstr "Questo account non può avere cartelle nel livello più alto."
-
-#~ msgid "{name} can't hold other folders."
-#~ msgstr "{name} non può contenere altre cartelle."
-
-#~ msgid "A folder can't be moved into itself."
-#~ msgstr "Una cartella non può essere spostata dentro sé stessa."
-
-#~ msgid "Could not attach {names}: Hylki cannot read the file."
-#~ msgid_plural "Could not attach {n} files (Hylki cannot read them): {names}"
-#~ msgstr[0] ""
-#~ "Impossibile allegare {names}: Hylki non riesce a leggere il file."
-#~ msgstr[1] ""
-#~ "Impossibile allegare {n} file (Hylki non riesce a leggerli): {names}"
-
-#~ msgid "{names} ({size}). What should the files go into?"
-#~ msgstr "{names} ({size}). In quale messaggio devono andare i file?"
-
-#~ msgid "Large files"
-#~ msgstr "File grandi"
-
-#~ msgid "Waiting for the keyring"
-#~ msgstr "In attesa del portachiavi"
-
-#~ msgid "Couldn’t read the password"
-#~ msgstr "Impossibile leggere la password"
-
-#~ msgid ""
-#~ "The keyring hasn’t answered for {accounts}. Mail connects once it does."
-#~ msgstr ""
-#~ "Il portachiavi non ha risposto per {accounts}. La posta si collegherà "
-#~ "dopo."
-
-#~ msgid "Date (Newest first)"
-#~ msgstr "Data (più recenti prima)"
-
-#~ msgid "Date (Oldest first)"
-#~ msgstr "Data (più vecchi prima)"
-
-#~ msgid "Unread first"
-#~ msgstr "Non letti"
-
-#~ msgid "Starred first"
-#~ msgstr "Contrassegnati"
-
-#~ msgid "Refresh or long-press for Status Bar"
-#~ msgstr "Aggiorna o tieni premuto per la barra di stato"
-
-#~ msgid "Waiting to send"
-#~ msgstr "In attesa dell'invio"
-
-#~ msgid "Star or unstar"
-#~ msgstr "Aggiungi/rimuovi contrassegno"
-
-#~ msgid "Mark read or unread"
-#~ msgstr "Segna come letto o non letto"
-
-#~ msgid "Preview it as a PDF first"
-#~ msgstr "Visualizza prima l'anteprima in PDF"
-
-#~ msgid "Emoji chooser, at the cursor"
-#~ msgstr "Selettore emoji, in corrispondenza del cursore"
-
-#~ msgid "Previous or next in the gallery's preview"
-#~ msgstr "Precedente o successivo nell'anteprima della galleria"
-
-#~ msgid "Close the gallery's preview"
-#~ msgstr "Chiudi l'anteprima della galleria"
-
-#~ msgid "Reveal the status bar (also: long-press Refresh)"
-#~ msgstr "Mostra la barra di stato (anche: tieni premuto Aggiorna)"
-
-#~ msgid "Focus Mode on or off"
-#~ msgstr "Modalità focus attiva/disattiva"
-
-#~ msgid "Fullscreen on or off"
-#~ msgstr "Schermo intero attivo o disattivo"
-
-#~ msgid "Message zoom in or out"
-#~ msgstr "Zoom del messaggio avanti o indietro"
-
-#~ msgid "Console mode (when enabled in Settings)"
-#~ msgstr "Modalità console (se abilitata in Impostazioni)"
-
-#~ msgid "Reading Pane Right"
-#~ msgstr "Pannello di lettura a destra"
-
-#~ msgid "Reading Pane Below"
-#~ msgstr "Pannello di lettura sotto"
-
-#~ msgid "Reading Pane Off"
-#~ msgstr "Riquadro di lettura disattivato"
-
-#~ msgid "Reveal Status Bar"
-#~ msgstr "Mostra barra di stato"
-
-#~ msgid ""
-#~ "{n} mail account(s), the cloud storage accounts and all preferences were "
-#~ "imported. Restart Hylki to apply them. Passwords and sign-ins are not "
-#~ "part of a backup; re-enter them on first use if this is a new machine."
-#~ msgstr ""
-#~ "{n} account email, gli account di archiviazione cloud e tutte le "
-#~ "preferenze sono stati importati. Riavvia Hylki per applicarli. Le "
-#~ "password e gli accessi non fanno parte di un backup; reinseriscili al "
-#~ "primo utilizzo se si tratta di una nuova macchina."
-
-#~ msgid "The renderer applies the next time Hylki starts."
-#~ msgstr "Il renderer verrà applicato al prossimo avvio di Hylki."
-
-#~ msgid "The language applies the next time Hylki starts."
-#~ msgstr "La lingua verrà applicata al prossimo avvio di Hylki."
-
-#~ msgid "Send all"
-#~ msgstr "Invia tutti"
-
-#~ msgid ""
-#~ "This is a read receipt for the message sent to {to} on {date} with the "
-#~ "subject \"{subject}\"."
-#~ msgstr ""
-#~ "Questa è una ricevuta di lettura per il messaggio inviato a {to} il "
-#~ "{date} con oggetto \"{subject}\"."
-
-#~ msgid ""
-#~ "It means the message was shown on the recipient's screen, not that it was "
-#~ "read or understood."
-#~ msgstr ""
-#~ "Significa che il messaggio è stato mostrato sullo schermo del "
-#~ "destinatario, non che sia stato letto."
-
-#~ msgid "Delete this conversation?"
-#~ msgstr "Eliminare questa conversazione?"
-
-#~ msgid "Delete this message permanently?"
-#~ msgid_plural "Delete {n} messages permanently?"
-#~ msgstr[0] "Eliminare definitivamente questo messaggio?"
-#~ msgstr[1] "Eliminare definitivamente {n} messaggi?"
-
-#~ msgid ""
-#~ "It is already in Trash, so it will be erased from the server. This can’t "
-#~ "be undone."
-#~ msgstr ""
-#~ "È già nel Cestino, quindi verrà cancellato dal server. Questa azione non "
-#~ "può essere annullata."
-
-#~ msgid ""
-#~ "They are already in Trash, so they will be erased from the server. This "
-#~ "can’t be undone."
-#~ msgstr ""
-#~ "Sono già nel Cestino, quindi verranno cancellati dal server. Questa "
-#~ "azione non può essere annullata."
-
-#~ msgid ""
-#~ "It will be erased from the server instead of going to Trash. This can’t "
-#~ "be undone."
-#~ msgstr ""
-#~ "Sarà eliminato dal server invece che finire nel Cestino. L'azione non può "
-#~ "essere annullata."
-
-#~ msgid ""
-#~ "They will be erased from the server instead of going to Trash. This can’t "
-#~ "be undone."
-#~ msgstr ""
-#~ "Saranno eliminati dal server invece che finire nel Cestino. L'azione non "
-#~ "può essere annullata."
-
-#~ msgid ""
-#~ "The smart folder goes from the sidebar. The mail it shows stays where it "
-#~ "is."
-#~ msgstr ""
-#~ "La cartella intelligente viene rimossa dalla barra laterale. La posta che "
-#~ "mostra rimane dov'è."
-
-#~ msgid "One message stayed put: this account can't take mail from another"
-#~ msgstr ""
-#~ "Un messaggio è rimasto al suo posto: questo account non può ricevere "
-#~ "posta da un altro"
-
-#~ msgid ""
-#~ "{foreign} messages stayed put: this account can't take mail from another"
-#~ msgstr ""
-#~ "{foreign} messaggi sono rimasti al loro posto: questo account non può "
-#~ "ricevere posta da un altro"
-
-#~ msgid "View all {n} unread in Inboxes…"
-#~ msgstr "Visualizza tutti i {n} non letti in Posta in arrivo…"
-
-#~ msgid "Restart to finish switching icons?"
-#~ msgstr "Riavviare per completare il cambio di icone?"
-
-#~ msgid ""
-#~ "The dock and Hylki's own windows keep the old icon until Hylki restarts."
-#~ msgstr ""
-#~ "Il dock e le finestre di Hylki mantengono la vecchia icona fino al "
-#~ "riavvio di Hylki."
-
-#~ msgid ""
-#~ "Couldn't restart automatically — quit and reopen Hylki to finish "
-#~ "switching the icon."
-#~ msgstr ""
-#~ "Impossibile riavviare automaticamente — esci e riapri Hylki per "
-#~ "completare il cambio dell'icona."
-
-#~ msgid ""
-#~ "Hylki will ask the list to stop sending you mail. A list can take a few "
-#~ "days to act on the request."
-#~ msgstr ""
-#~ "Hylki chiederà alla lista di smettere di inviarti posta. Una lista può "
-#~ "impiegare qualche giorno per elaborare la richiesta."
-
-#~ msgid ""
-#~ "An unsubscribe request will be sent to {addr} from {from}. A list can "
-#~ "take a few days to act on it."
-#~ msgstr ""
-#~ "Verrà inviata una richiesta di disiscrizione a {addr} da {from}. Una "
-#~ "lista può impiegare qualche giorno per elaborarla."
-
-#~ msgid ""
-#~ "This message carries no unsubscribe header, so Hylki is going by the link "
-#~ "in it."
-#~ msgstr ""
-#~ "Questo messaggio non contiene nessuna intestazione di disiscrizione, "
-#~ "quindi Hylki usa il link presente nel messaggio."
-
-#~ msgid "the list's mail address could not be read"
-#~ msgstr "impossibile leggere l'indirizzo email della lista"
-
-#~ msgid "The list's unsubscribe page is open in your browser."
-#~ msgstr "La pagina di disiscrizione della lista è aperta nel browser."
-
-#~ msgid ""
-#~ "Signing key {id} came with the sender's mail or from their domain, not "
-#~ "from your keyring; check its fingerprint with the sender before trusting "
-#~ "it."
-#~ msgstr ""
-#~ "La chiave di firma {id} proviene dall'email del mittente o dal suo "
-#~ "dominio, e non dal portachiavi di sistema; verificare la sua impronta "
-#~ "digitale con il mittente prima di considerarla affidabile."
-
-#~ msgid "Import the sender's public key to verify it."
-#~ msgstr "Importa la chiave pubblica del mittente per verificarla."
-
-#~ msgid ""
-#~ "The sender's organization labeled this message without naming the label "
-#~ "in it. For a Microsoft 365 account, turning on “Show sensitivity label "
-#~ "names” in its settings shows the name. Hylki shows the label but does not "
-#~ "apply its rules."
-#~ msgstr ""
-#~ "L'organizzazione del mittente ha etichettato questo messaggio, senza "
-#~ "indicare il nome dell'etichetta. Per un account Microsoft 365, abilitare "
-#~ "\"Mostra nomi delle etichette sensibili\" nelle impostazioni ne mostra il "
-#~ "nome. Hylki mostra l'etichetta ma non ne applica le regole."
-
-#~ msgid ""
-#~ "The sender's organization labeled this message “{label}”. Hylki shows the "
-#~ "label but does not apply its rules."
-#~ msgstr ""
-#~ "L'organizzazione del mittente ha etichettato questo messaggio come "
-#~ "\"{label}\". Hylki mostra l'etichetta ma non ne applica le regole."
-
-#~ msgid "Nothing here proves this came from {from} — or that it didn't."
-#~ msgstr "Niente qui prova che sia arrivato da {from} — né che non lo sia."
-
-#~ msgid "These checks aren't known to come from your mail provider"
-#~ msgstr ""
-#~ "Non risulta che questi controlli provengano dal fornitore di posta "
-#~ "elettronica"
-
-#~ msgid ""
-#~ "{from} checks out, but the addressing doesn't match the name on the "
-#~ "message."
-#~ msgstr ""
-#~ "{from} è verificato, ma l'indirizzamento non corrisponde al nome sul "
-#~ "messaggio."
-
-#~ msgid ""
-#~ "This message couldn't be confirmed as coming from {from}, and the checks "
-#~ "that ran on it failed."
-#~ msgstr ""
-#~ "Questo messaggio non può essere confermato come proveniente da {from}, e "
-#~ "i controlli eseguiti su di esso hanno fallito."
-
-#~ msgid "Your mail provider didn't report any sender checks for this message."
-#~ msgstr ""
-#~ "Il fornitore di posta non ha segnalato nessun controllo del mittente per "
-#~ "questo messaggio."
-
-#~ msgid "The sender's name says \"{claimed}\" but the address is {from}"
-#~ msgstr "Il nome del mittente dice \"{claimed}\" ma l'indirizzo è {from}"
-
-#~ msgid "A folder name can't contain “{c}” on this account."
-#~ msgstr "Il nome di una cartella non può contenere “{c}” su questo account."
-
-#~ msgid "{n} days ago"
-#~ msgstr "{n} giorni fa"
-
-#~ msgid "Waiting since {ago}"
-#~ msgstr "In attesa da {ago}"
-
-#~ msgid ""
-#~ "Encrypted, and signed by {signer}, whose key is not for the sender's "
-#~ "address {addr}"
-#~ msgstr ""
-#~ "Crittografato, e firmato da {signer}, la cui chiave non è per l'indirizzo "
-#~ "del mittente {addr}"
-
-#~ msgid ""
-#~ "Encrypted; the signature does not match, the message may have been altered"
-#~ msgstr ""
-#~ "Crittografato; la firma non corrisponde, il messaggio potrebbe essere "
-#~ "stato alterato"
-
-#~ msgid "Encrypted; signed with a key you don't have ({id})"
-#~ msgstr "Crittografato; firmato con una chiave che non hai ({id})"
-
-#~ msgid "Signed with a key you don't have ({id})"
-#~ msgstr "Firmato con una chiave che non hai ({id})"
-
-#~ msgid "This message hasn't been checked."
-#~ msgstr "Questo messaggio non è stato verificato."
-
-#~ msgid "Harper's answer could not be read."
-#~ msgstr "Impossibile leggere la risposta di Harper."
-
-#~ msgid "The download was cancelled."
-#~ msgstr "Lo scaricamento è stato cancellato."
-
-#~ msgid "The server's answer could not be read."
-#~ msgstr "Impossibile leggere la risposta del server."
-
-#~ msgid "The server's address is not valid."
-#~ msgstr "L'indirizzo del server non è valido."
-
-#~ msgid "Enter the LanguageTool server's address in Settings → Composing."
-#~ msgstr ""
-#~ "Inserire l'indirizzo del server LanguageTool in Impostazioni → "
-#~ "Composizione."
-
-#~ msgid "Enter the server's address first."
-#~ msgstr "Inserire l'indirizzo del server prima."
-
-#~ msgid "The service's answer could not be read."
-#~ msgstr "Impossibile leggere la risposta del servizio."
-
-#~ msgid "This month's allowance is used up."
-#~ msgstr "La quota mensile è esaurita."
-
-#~ msgid "Enter the LibreTranslate server's address in Settings → Translation."
-#~ msgstr ""
-#~ "Inserisci l'indirizzo del server LibreTranslate in Impostazioni → "
-#~ "Traduzione."
-
-#~ msgid "This is too long to send for translation."
-#~ msgstr "È troppo lungo per essere inviato per la traduzione."
-
-#~ msgid "Use this account in Hylki"
-#~ msgstr "Usa questo account in Hylki"
-
-#~ msgid "Permanently deletes the message"
-#~ msgstr "Elimina definitivamente il messaggio"
-
-#~ msgid "Kept on the server; change it in your provider's webmail."
-#~ msgstr "Conservato sul server; modificarlo nella webmail del fornitore."
-
-#~ msgid ""
-#~ "Needed when this account's provider, such as Gmail, rewrites the sender."
-#~ msgstr ""
-#~ "Necessario quando il fornitore dell'account, come Gmail, riscrive il "
-#~ "mittente."
-
-#~ msgid "Names that share an address send through this account's server."
-#~ msgstr ""
-#~ "Nomi che condividono un indirizzo inviano messaggi tramite il server di "
-#~ "questo account."
-
-#~ msgid ""
-#~ "Only for an account added in Hylki with Microsoft 365 / Outlook as the "
-#~ "provider, not from GNOME Online Accounts."
-#~ msgstr ""
-#~ "Solo per un account aggiunto in Hylki con Microsoft 365 / Outlook come "
-#~ "fornitore, non da GNOME Account online."
-
-#~ msgid ""
-#~ "Switching this off returns the account to the import list. It stays in "
-#~ "GNOME Online Accounts."
-#~ msgstr ""
-#~ "La disattivazione riporta l'account nell'elenco di importazione. Rimane "
-#~ "in GNOME Account online."
-
-#~ msgid "Searched on the server; nothing is downloaded"
-#~ msgstr "Ricercato sul server; niente viene scaricato"
-
-#~ msgid "Looks in the system address books and the Hylki book"
-#~ msgstr "Cerca nelle rubriche di sistema e nella rubrica Hylki"
-
-#~ msgid "Include the folder's unread mail in the tray icon's unread count"
-#~ msgstr ""
-#~ "Include la posta non letta nel contatore dei non letti sull'icona nella "
-#~ "barra"
-
-#~ msgid ""
-#~ "Uses the original's folder at the time the reply is sent. Replies to mail "
-#~ "in Sent, Drafts, Trash or Junk go with sent mail."
-#~ msgstr ""
-#~ "Utilizza la cartella originale al momento in cui la risposta viene "
-#~ "inviata. Le risposte alla posta in Inviata, Bozze, Cestino o Indesiderata "
-#~ "vanno con la posta inviata."
-
-#~ msgid "Incoming Server"
-#~ msgstr "Server in entrata"
-
-#~ msgid "Enter a client ID (and endpoints for a custom provider) first"
-#~ msgstr ""
-#~ "Inserisci prima un ID client (e gli endpoint per un provider "
-#~ "personalizzato)"
-
-#~ msgid ""
-#~ "Store mail in folders that live on this computer. Move or copy mail from "
-#~ "any account to here."
-#~ msgstr ""
-#~ "Salva la posta nelle cartelle di questo dispositivo. Sposta o copia la "
-#~ "posta di ogni account qui."
-
-#~ msgid ""
-#~ "Lists the messages that match its conditions. Shown in the sidebar under "
-#~ "the unified rows."
-#~ msgstr ""
-#~ "Elenca i messaggi che corrispondono alle condizioni. Mostrato nella barra "
-#~ "laterale nelle righe unificate."
-
-#~ msgid "{n} tags are in use in your mailboxes but not set up here."
-#~ msgstr ""
-#~ "{n} tag sono in uso negli account di posta ma non sono configurati qui."
-
-#~ msgid "{n} messages"
-#~ msgstr "{n} messaggi"
-
-#~ msgid ""
-#~ "How the server stores the tag, without spaces. Thunderbird's built-in "
-#~ "tags are $label1 to $label5."
-#~ msgstr ""
-#~ "Come il server memorizza l'etichetta, senza spazi. Le etichette integrate "
-#~ "in Thunderbird vanno da $label1 a $label5."
-
-#~ msgid "Enter your provider's OAuth endpoints, then sign in."
-#~ msgstr "Inserire gli endpoint OAuth del fornitore, quindi accedere."
-
-#~ msgid "Your JMAP server's address or session URL. No SMTP settings needed."
-#~ msgstr ""
-#~ "Indirizzo o URL di sessione del server JMAP. Non sono necessarie "
-#~ "impostazioni SMTP."
-
-#~ msgid "Your Stalwart server's address. No SMTP settings needed."
-#~ msgstr ""
-#~ "L'indirizzo del server Stalwart. Non sono necessarie impostazioni SMTP."
-
-#~ msgid "Enter a client ID and sign in before saving"
-#~ msgstr "Inserire un ID client e accedere prima di salvare"
-
-#~ msgid ""
-#~ "Remove {name} from Hylki? Its folders and the mail in them stay on this "
-#~ "computer, in {dir}, and come back if it is added again."
-#~ msgstr ""
-#~ "Rimuovere {name} da Hylki? Le sue cartelle e la posta in esse contenuta "
-#~ "rimarranno su questo dispositivo, in {dir}, e riappariranno qualora "
-#~ "venisse aggiunto di nuovo."
-
-#~ msgid "Edit the signature's HTML source"
-#~ msgstr "Modifica il sorgente HTML della firma"
-
-#~ msgid ""
-#~ "The key is in your keyring now. Trust it under Settings, OpenPGP, once "
-#~ "you have checked its fingerprint with its owner."
-#~ msgstr ""
-#~ "La chiave è ora nel portachiavi. Renderla attendibile in Impostazioni, "
-#~ "OpenPGP, una volta verificata la sua impronta digitale con il "
-#~ "proprietario."
-
-#~ msgid "That key was imported before."
-#~ msgstr "Quella chiave era già stata importata."
-
-#~ msgid "Sorted Z to A — switch to A to Z"
-#~ msgstr "Ordinato da Z a A — passa ad A a Z"
-
-#~ msgid "Sorted A to Z — switch to Z to A"
-#~ msgstr "Ordinato da A a Z — passa da Z a A"
-
-#~ msgid "Indexing {n} messages…"
-#~ msgstr "Indicizzazione di {n} messaggi…"
-
-#~ msgid "Thumbnail grid"
-#~ msgstr "Griglia miniature"
-
-#~ msgid "Table"
-#~ msgstr "Tabella"
-
-#~ msgid ""
-#~ "Mail stored on this computer is encrypted with a key stored in the "
-#~ "keyring. Unlock the keyring if it asks."
-#~ msgstr ""
-#~ "La posta salvata su questo dispositivo è crittografata con una chiave "
-#~ "salvata nel portachiavi. Sbloccare il portachiavi se richiesto."
-
-#~ msgid ""
-#~ "Mail that exists only on this computer is lost: a POP3 account's mail, "
-#~ "and unsent mail in the Outbox."
-#~ msgstr ""
-#~ "La posta presente esclusivamente su questo dispositivo è andata persa: la "
-#~ "posta di un account POP3, e la posta non ancora inviata in Posta in "
-#~ "uscita."
-
-#~ msgid ""
-#~ "For a self-hosted server behind Cloudflare: files over 100 MB go up in 90 "
-#~ "MB pieces."
-#~ msgstr ""
-#~ "Per un server ospitato in locale dietro Cloudflare: i file di dimensioni "
-#~ "superiori a 100 MB sono caricati in parti da 90 MB."
-
-#~ msgid "Used unless you change them in the upload dialog for one email."
-#~ msgstr ""
-#~ "Usate a meno che non siano cambiate nella finestra di dialogo al "
-#~ "caricamento."
-
-#~ msgid "Check Connection"
-#~ msgstr "Verifica connessione"
-
-#~ msgid ""
-#~ "No Microsoft 365 account in GNOME Online Accounts yet. Add one in "
-#~ "Settings, Online Accounts."
-#~ msgstr ""
-#~ "Nessun account Microsoft 365 configurato in GNOME Account online. "
-#~ "Aggiungerne uno in Impostazioni → Account online."
-
-#~ msgid "User name"
-#~ msgstr "Nome utente"
-
-#~ msgid "E-mail"
-#~ msgstr "Email"
-
-#~ msgid ""
-#~ "Dropbox needs an app registered to you:\n"
-#~ "1. At dropbox.com/developers/apps, press Create app.\n"
-#~ "2. Choose Scoped access, then App folder or Full Dropbox.\n"
-#~ "3. Give it a name no one else has used and press Create app.\n"
-#~ "4. On Permissions, tick account_info.read, files.content.write and "
-#~ "sharing.write, then press Submit.\n"
-#~ "5. On Settings, under OAuth 2, add the redirect URI {uri} and press Add.\n"
-#~ "6. Copy the App key into the field above.\n"
-#~ "Development status is enough. Leave the field empty to use this build's "
-#~ "own key, if it has one."
-#~ msgstr ""
-#~ "Dropbox necessita di un'app registrata:\n"
-#~ "1. Su dropbox.com/developers/apps, premere Crea un'applicazione.\n"
-#~ "2. Scegliere Accesso circoscritto, quindi Cartella applicazioni o "
-#~ "Dropbox.\n"
-#~ "3. Dare all'app un nome che nessun altro abbia usato e premere Crea "
-#~ "applicazione.\n"
-#~ "4. In Autorizzazioni, spuntare account_info.read, files.content.write e "
-#~ "sharing.write, poi premere Salva modifiche.\n"
-#~ "5. Nella scheda Impostazioni, sotto OAuth 2, aggiungere l'URI di "
-#~ "reindirizzamento {uri} e premere Aggiungi.\n"
-#~ "6. Copiare la Chiave applicazione nel campo qui sopra.\n"
-#~ "Lo stato In sviluppo è sufficiente. Lasciare il campo vuoto per usare la "
-#~ "chiave specifica di questa compilazione, se ne possiede una."
-
-#~ msgid "Fill in the server URL, e-mail and password first."
-#~ msgstr "Inserisci prima l'URL del server, l'email e la password."
-
-#~ msgid ""
-#~ "Files already uploaded and links sent stay active on the provider's "
-#~ "service."
-#~ msgstr ""
-#~ "I file già caricati e i link inviati rimangono attivi sul servizio del "
-#~ "fornitore."
-
-#~ msgid "links expire after {n} days"
-#~ msgstr "i link scadono dopo {n} giorni"
-
-#~ msgid "Accept or reject the AI agent's suggested changes first."
-#~ msgstr "Accettare o rifiutare le modifiche suggerite dall'agente IA prima."
-
-#~ msgid "Accepting removes this text's formatting, links and pictures."
-#~ msgstr ""
-#~ "Accettando, la formattazione, i link e le immagini in questo testo "
-#~ "verranno rimossi."
-
-#~ msgid "Send without an attachment?"
-#~ msgstr "Inviare senza un allegato?"
-
-#~ msgid "Days; 0 keeps the link indefinitely"
-#~ msgstr "Giorni; 0 mantiene il link a tempo indeterminato"
-
-#~ msgid "Protect with a password"
-#~ msgstr "Proteggi con una password"
-
-#~ msgid "Download password (empty: generated)"
-#~ msgstr "Password di download (vuota: generata automaticamente)"
-
-#~ msgid "Could not upload {name}"
-#~ msgstr "Impossibile caricare {name}"
-
-#~ msgid "Not signed in"
-#~ msgstr "Non connesso"
-
-#~ msgid ""
-#~ "The sign-in for {name} is not in the keyring. Open Settings, Cloud "
-#~ "Storage, and enter it again."
-#~ msgstr ""
-#~ "L'accesso per {name} non è nel portachiavi. Aprire Impostazioni → "
-#~ "Archiviazione cloud, e reinserirlo."
-
-#~ msgid "Write the message's HTML by hand"
-#~ msgstr "Scrivi l'HTML del messaggio a mano"
-
-#~ msgid "Switch to plain text?"
-#~ msgstr "Passare a testo semplice?"
-
-#~ msgid "Save the template?"
-#~ msgstr "Salvare il modello?"
-
-#~ msgid "Save the message?"
-#~ msgstr "Salvare il messaggio?"
-
-#~ msgid "OpenPGP key passed on in someone else's encrypted mail."
-#~ msgstr ""
-#~ "Chiave OpenPGP trasmessa all'interno di un'email crittografata di qualcun "
-#~ "altro."
-
-#~ msgid "Cannot merge an encrypted message"
-#~ msgstr "Impossibile unire un messaggio crittografato"
-
-#~ msgid "Check the From address"
-#~ msgstr "Controlla l'indirizzo Da"
-
-#~ msgid "Insert Merge Field"
-#~ msgstr "Inserisci campo unione"
-
-#~ msgid ""
-#~ "There is no OpenPGP key of your own for {addr}. Generate one under "
-#~ "Settings, OpenPGP, or choose a key in the account's settings."
-#~ msgstr ""
-#~ "Non esiste nessuna chiave OpenPGP per {addr}. Generarne una in "
-#~ "Impostazioni → OpenPGP, o scegliere una chiave nelle impostazioni "
-#~ "dell'account."
-
-#~ msgid ""
-#~ "There is no OpenPGP key for {addr}. Ask them for their public key, or "
-#~ "fetch it under Settings, OpenPGP."
-#~ msgstr ""
-#~ "Non esiste nessuna chiave OpenPGP per {addr}. Chiedi loro la chiave "
-#~ "pubblica, o recuperala in Impostazioni → OpenPGP."
-
-#~ msgid "Encrypt to keys you have not checked?"
-#~ msgstr "Crittografare verso chiavi che non sono controllate?"
-
-#~ msgid "Cannot send with OpenPGP"
-#~ msgstr "Impossibile inviare con OpenPGP"
-
-#~ msgid "An attachment is missing"
-#~ msgstr "Un allegato è mancante"
-
-#~ msgid ""
-#~ "Hylki cannot read {names}. It was moved or deleted after it was attached. "
-#~ "Remove it, or attach it again from where it is now."
-#~ msgstr ""
-#~ "Hylki non riesce a leggere {names}. È stato spostato o eliminato dopo "
-#~ "essere stato allegato. Rimuovilo, o allegalo di nuovo da dove si trova "
-#~ "ora."
-
-#~ msgid "“{addr}” is not an email address."
-#~ msgstr "\"{addr}\" non è un indirizzo email."
-
-#~ msgid "Check the address"
-#~ msgstr "Controlla l'indirizzo"
-
-#~ msgid "Send now"
-#~ msgstr "Invia ora"
-
-#~ msgid "Insert Signature"
-#~ msgstr "Inserisci firma"
-
-#~ msgid "Not translated"
-#~ msgstr "Non tradotto"
-
-#~ msgid "Nothing to translate yet"
-#~ msgstr "Niente da tradurre ancora"
-
-#~ msgid "Could not translate"
-#~ msgstr "Traduzione non riuscita"
-
-#~ msgid "Send now instead"
-#~ msgstr "Invia ora invece"
-
-#~ msgid "Keeps no groups: their names stay on each contact."
-#~ msgstr ""
-#~ "Non mantiene gruppi: i relativi nomi rimangono associati a ciascun "
-#~ "contatto."
-
-#~ msgid "Rename a book for Hylki, or switch it off to leave it out."
-#~ msgstr "Rinominare una rubrica per Hylki, o disattivarla per escluderla."
-
-#~ msgid "Use in Hylki"
-#~ msgstr "Usare in Hylki"
-
-#~ msgid "Password (saved; type to replace it)"
-#~ msgstr "Password (salvata; digita per sostituirla)"
-
-#~ msgid "Enter the directory's server."
-#~ msgstr "Inserisci il server della directory."
-
-#~ msgid "Kept in Hylki's own data folder. Works without GNOME."
-#~ msgstr "Tenuti nella cartella dati di Hylki. Funziona senza GNOME."
-
-#~ msgid "Contacts in the Hylki book"
-#~ msgstr "Contatti nella rubrica Hylki"
-
-#~ msgid ""
-#~ "Adds contacts from .vcf or .csv files. Importing a file again updates "
-#~ "existing entries."
-#~ msgstr ""
-#~ "Aggiunge contatti da file .vcf o .csv. Se un file viene importato "
-#~ "nuovamente, le voci esistenti vengono aggiornate."
-
-#~ msgid "Saves every contact in the Hylki book in one .vcf file."
-#~ msgstr ""
-#~ "Salva tutti i contatti presenti nella rubrica Hylki in un unico file .vcf."
-
-#~ msgid "Use an app-specific password, not your usual one."
-#~ msgstr "Richiede una password specifica per l'app, non la solita password."
-
-#~ msgid ""
-#~ "The server's address is usually enough. Two-step sign-in needs an app "
-#~ "password."
-#~ msgstr ""
-#~ "L'indirizzo del server è generalmente sufficiente. L'autenticazione a due "
-#~ "fattori richiede una password per l'app."
-
-#~ msgid ""
-#~ "Such as cloud.example.org. With two-factor sign-in, make an app password "
-#~ "in Nextcloud under Settings → Security."
-#~ msgstr ""
-#~ "Ad esempio cloud.example.org. Se si utilizza l'accesso a due fattori, "
-#~ "creare una password specifica per l'applicazione in Nextcloud in "
-#~ "Impostazioni → Sicurezza."
-
-#~ msgid "Address Books"
-#~ msgstr "Rubriche"
-
-#~ msgid ""
-#~ "Where contacts come from for Contacts, suggestions, sender pictures and "
-#~ "filters. Switching one off leaves it out of Hylki."
-#~ msgstr ""
-#~ "Da dove provengono i contatti per le sezioni Contatti, suggerimenti, "
-#~ "immagini del mittente e filtri. Disattivandone una, la relativa fonte "
-#~ "viene esclusa da Hylki."
-
-#~ msgid "Saved addresses show the contact's name, not the mail's."
-#~ msgstr "Gli indirizzi salvati mostrano il nome del contatto, non l'email."
-
-#~ msgid "'In the footer' disables expand/collapse."
-#~ msgstr "'In fondo' disabilita espandi/comprimi."
-
-#~ msgid "Hylki, on this computer"
-#~ msgstr "Hylki, su questo dispositivo"
-
-#~ msgid ""
-#~ "The name is used in Hylki only; GNOME Contacts and Evolution keep the "
-#~ "book's own."
-#~ msgstr ""
-#~ "Il nome è usato solo in Hylki; GNOME Contatti ed Evolution mantengono "
-#~ "quello originale della rubrica."
-
-#~ msgid ""
-#~ "This will move {name} out of {from} and into {to}, locally and on the "
-#~ "server. A group in {from} that holds the contact will no longer have it."
-#~ msgstr ""
-#~ "Questo sposta {name} da {from} a {to}, in locale e sul server. Un gruppo "
-#~ "in {from} a cui appartiene il contatto non lo conterrà più."
-
-#~ msgid ""
-#~ "This will move {n} contact out of the address book it is in and into "
-#~ "{to}, locally and on the server. A group there that holds it will no "
-#~ "longer have it."
-#~ msgid_plural ""
-#~ "This will move {n} contacts out of the address books they are in and into "
-#~ "{to}, locally and on the server. Groups there that hold them will no "
-#~ "longer have them."
-#~ msgstr[0] ""
-#~ "Questo sposta {n} contatti dalle rubriche in cui si trovano a {to}, in "
-#~ "locale e sul server. I gruppi presenti in quelle rubriche non li "
-#~ "conterranno più."
-#~ msgstr[1] ""
-#~ "{name} viene rimosso dalla rubrica, e per una rubrica sincronizzata, "
-#~ "anche dal server."
-
-#~ msgid "This group names its members by contact, which Hylki does not edit."
-#~ msgstr ""
-#~ "Questo gruppo nomina i suoi membri per contatto, che Hylki non modifica."
-
-#~ msgid "Members do not see each other's addresses."
-#~ msgstr "I membri non vedono i rispettivi indirizzi."
-
-#~ msgid "Move to…"
-#~ msgstr "Sposta in…"
-
-#~ msgid "vCard and CSV files"
-#~ msgstr "File vCard e CSV"
-
-#~ msgid "Import vCard or CSV files into the Hylki address book"
-#~ msgstr "Importa file vCard o CSV nella rubrica Hylki"
-
-#~ msgid ""
-#~ "Add a contact with the + button, or import vCard or CSV files. Contacts "
-#~ "are kept in Hylki's own address book, and the address books of GNOME "
-#~ "Contacts are listed here too."
-#~ msgstr ""
-#~ "Aggiungere un contatto tramite il pulsante +, oppure importare file vCard "
-#~ "o CSV. I contatti vengono conservati nella rubrica di Hylki; qui sono "
-#~ "elencate anche le rubriche di Contatti GNOME."
-
-#~ msgid ""
-#~ "Pictures insert where the cursor is placed, other files attach normally"
-#~ msgstr ""
-#~ "Le immagini si inseriscono dove è posizionato il cursore, gli altri file "
-#~ "vengono allegati normalmente"
-
-#~ msgid "That time has passed"
-#~ msgstr "Quell'ora è passata"
-
-#~ msgid "There's nothing here right now."
-#~ msgstr "Non c'è niente qui al momento."
-
-#~ msgid "This Account (Except Trash & Junk)"
-#~ msgstr "Questo account (tranne Cestino e Indesiderata)"
-
-#~ msgid "All folders (except trash & junk)"
-#~ msgstr "Tutte le cartelle (tranne Cestino e Indesiderata)"
-
-#~ msgid "This Account"
-#~ msgstr "Questo account"
-
-#~ msgid "What this searches"
-#~ msgstr "Ambito di ricerca"
-
-#~ msgid "Always allow sender"
-#~ msgstr "Autorizza sempre il mittente"
-
-#~ msgid ""
-#~ "Message zoom. Ctrl+ and Ctrl-, or Ctrl and the scroll wheel, change it; a "
-#~ "click here, or Ctrl+0, puts it back to the default from Settings."
-#~ msgstr ""
-#~ "Zoom del messaggio. Ctrl+ e Ctrl-, o Ctrl e la rotellina del mouse, lo "
-#~ "cambiano; un clic qui, o Ctrl+0, lo riporta al valore predefinito dalle "
-#~ "Impostazioni."
-
-#~ msgid ""
-#~ "Reader View shows a message as its text alone, in one plain format, "
-#~ "without the sender's layout, colors and fonts."
-#~ msgstr ""
-#~ "La modalità lettore mostra un messaggio solo come testo, in un formato "
-#~ "semplice, senza il layout, i colori e i caratteri del mittente."
-
-#~ msgid "Repeats every {n} weeks"
-#~ msgstr "Si ripete ogni {n} settimane"
-
-#~ msgid "Repeats every {n} months"
-#~ msgstr "Si ripete ogni {n} mesi"
-
-#~ msgid "Repeats every {n} years"
-#~ msgstr "Si ripete ogni {n} anni"
-
-#~ msgid "Tells the organiser you will be there"
-#~ msgstr "Comunica all'organizzatore che sarai presente"
-
-#~ msgid "Tells the organiser you might be there"
-#~ msgstr "Comunica all'organizzatore che potresti essere presente"
-
-#~ msgid "Tells the organiser you will not be there"
-#~ msgstr "Comunica all'organizzatore che non sarai presente"
-
-#~ msgid "Copy Email Address"
-#~ msgstr "Copia indirizzo email"
-
-#~ msgid ""
-#~ "Generate a key of your own first (Settings, OpenPGP): trusting a key "
-#~ "means signing it with yours."
-#~ msgstr ""
-#~ "Generare prima una propria chiave (Impostazioni → OpenPGP): rendere "
-#~ "attendibile una chiave significa firmarla con una propria chiave."
-
-#~ msgid "Trust this key?"
-#~ msgstr "Rendere attendibile questa chiave?"
-
-#~ msgid ""
-#~ "Compare the fingerprint with the one {uid} gives you in person or over "
-#~ "another channel. Trusting a key you have not checked lets an impostor's "
-#~ "signature pass as theirs."
-#~ msgstr ""
-#~ "Confronta l'impronta digitale con quella che {uid} ti dà di persona o "
-#~ "tramite un altro canale. Rendere attendibile una chiave senza averla "
-#~ "verificata permette a un impostore di far passare la propria firma per "
-#~ "quella di {uid}."
-
-#~ msgid "The sender's key was taken from the message."
-#~ msgstr "La chiave del mittente è stata importata dal messaggio."
-
-#~ msgid "The sender's key was fetched and imported."
-#~ msgstr "La chiave del mittente è stata recuperata e importata."
-
-#~ msgid "The sender's key was already in your keyring."
-#~ msgstr "La chiave del mittente era già nel portachiavi."
-
-#~ msgid "Fetch the sender's key"
-#~ msgstr "Recupera la chiave del mittente"
-
-#~ msgid "Trust this key…"
-#~ msgstr "Rendi attendibile questa chiave…"
-
-#~ msgid ""
-#~ "A pass proves the address wasn't forged — not that the message is safe."
-#~ msgstr ""
-#~ "Un pass conferma che l'indirizzo non è stato contraffatto — non che il "
-#~ "messaggio sia sicuro."
-
-#~ msgid "Unsubscribing didn't work: {why}"
-#~ msgstr "Disiscrizione non riuscita: {why}"
-
-#~ msgid "Opens the list's unsubscribe page in your browser"
-#~ msgstr "Apre la pagina di disiscrizione della lista nel browser"
-
-#~ msgid "Clear all"
-#~ msgstr "Cancella tutto"
-
-#~ msgid "The same keyring the gpg command and other mail apps use."
-#~ msgstr ""
-#~ "Lo stesso portachiavi usato dal comando gpg e da altri programmi di posta."
-
-#~ msgid "Look up recipients' keys"
-#~ msgstr "Cerca le chiavi dei destinatari"
-
-#~ msgid "Each recipient's domain (WKD) learns that you write to them."
-#~ msgstr ""
-#~ "Il dominio di ciascun destinatario (WKD) viene a sapere che si scrive a "
-#~ "loro."
-
-#~ msgid "Other people's keys"
-#~ msgstr "Chiavi di altri"
-
-#~ msgid "The passphrases differ"
-#~ msgstr "Le passphrase sono diverse"
-
-#~ msgid "Delete your key?"
-#~ msgstr "Eliminare la chiave?"
-
-#~ msgid "Remove this key?"
-#~ msgstr "Rimuovere questa chiave?"
-
-#~ msgid ""
-#~ "Compare the fingerprint with the one {uid} gives you in person or another "
-#~ "way. Trusting an unchecked key lets an impostor's signature pass."
-#~ msgstr ""
-#~ "Confronta l'impronta digitale con quella che {uid} fornisce di persona o "
-#~ "tramite un altro canale. Fidarsi di una chiave non verificata permette "
-#~ "l'accettazione della firma di un malintenzionato."
-
-#~ msgid ""
-#~ "Multi-language support. Nothing leaves this computer. Uses 1GB of RAM"
-#~ msgstr ""
-#~ "Supporto multilingue. Niente lascia questo dispositivo. Utilizza 1GB di "
-#~ "RAM."
-
-#~ msgid "The last account's inbox"
-#~ msgstr "La posta in arrivo dell'ultimo account"
-
-#~ msgid "Save the filter?"
-#~ msgstr "Salvare il filtro?"
-
-#~ msgid "Save the smart folder?"
-#~ msgstr "Salvare la cartella intelligente?"
-
-#~ msgid "Save the address book?"
-#~ msgstr "Salvare la rubrica?"
-
-#~ msgid "Save the account?"
-#~ msgstr "Salvare l'account?"
-
-#~ msgid "Those agents prepared. You accept each edit."
-#~ msgstr "Gli agenti le preparano. Le modifiche devono essere accettate."
-
-#~ msgid ""
-#~ "Hylki contains no AI agent of its own but you can allow outside agents to "
-#~ "access your mail using MCP (Model Context Protocol)"
-#~ msgstr ""
-#~ "Hylki non contiene un agente IA ma è possibile permettere ad agenti "
-#~ "esterni l'accesso alle email usando MCP (Model Context Protocol)"
-
-#~ msgid "Recent Activity"
-#~ msgstr "Attività recente"
-
-#~ msgid ""
-#~ "Nothing is shared until you allow it. Agents can't send mail, erase it "
-#~ "permanently (moving to Trash is ok) or read encrypted mail."
-#~ msgstr ""
-#~ "Niente viene condiviso senza consenso. Gli agenti non possono mandare "
-#~ "email, eliminarla definitivamente (spostare nel cestino è permesso) o "
-#~ "leggere messaggi crittografati."
-
-#~ msgid "Grant access to entire account (except Trash and Junk)"
-#~ msgstr ""
-#~ "Abilita l'accesso totale all'account (tranne Cestino e Indesiderata)"
-
-#~ msgid "Junk and Trash are hidden until you allow them."
-#~ msgstr "Indesiderata e Cestino sono nascosti se non consentiti."
-
-#~ msgid "Reset to Defaults"
-#~ msgstr "Ripristina alle impostazioni predefinite"
-
-#~ msgid "Reset permissions?"
-#~ msgstr "Reimpostare le autorizzazioni?"
-
-#~ msgid ""
-#~ "The account stays shared, but only for reading and preparing messages. "
-#~ "Junk and Trash are hidden again."
-#~ msgstr ""
-#~ "L'account rimane condiviso, ma solo per la lettura e la preparazione dei "
-#~ "messaggi. Le cartelle Indesiderata e Cestino sono nuovamente nascoste."
-
-#~ msgid ""
-#~ "Replaces everything in place. Don't remove accounts first: that deletes "
-#~ "their passwords."
-#~ msgstr ""
-#~ "Sovrascrive tutto. Non rimuovere gli account prima: la rimozione elimina "
-#~ "anche le loro password."
-
-#~ msgid "Off, a conversation's messages show only in the reading pane."
-#~ msgstr ""
-#~ "Se disattivato, i messaggi di una conversazione appaiono solo nel "
-#~ "pannello di lettura."
-
-#~ msgid "Fold the message list's header"
-#~ msgstr "Intestazione dell'elenco messaggi compressa"
-
-#~ msgid "Fold the reading pane's toolbar"
-#~ msgstr "Comprimere la barra degli strumenti nel pannello di lettura"
-
-#~ msgid "Also play while Hylki is in front"
-#~ msgstr "Riproduci anche quando Hylki è in primo piano"
-
-#~ msgid "The account's picture or emoji, as in the sidebar."
-#~ msgstr "La foto o l'emoji dell'account, come nella barra laterale."
-
-#~ msgid "Hylki collects no telemetry and sends no analytics."
-#~ msgstr "Hylki non raccoglie dati telemetrici e non invia dati di analisi."
-
-#~ msgid "Warn when the addressing doesn't match"
-#~ msgstr "Avvisa quando l'indirizzo non corrisponde"
-
-#~ msgid "Sends a hash of the sender's address to Gravatar."
-#~ msgstr "Invia un hash dell'indirizzo del mittente a Gravatar."
-
-#~ msgid ""
-#~ "Mail stored on this computer will be encrypted at the next start which "
-#~ "can take a few minutes. Earlier versions of the app cannot open it. Turn "
-#~ "this setting off and restart before going back to an older version."
-#~ msgstr ""
-#~ "Le email salvate su questo dispositivo verranno crittografate al prossimo "
-#~ "avvio; l'operazione potrebbe richiedere alcuni minuti. Le versioni "
-#~ "precedenti dell'applicazione non saranno in grado di aprirle. Disattivare "
-#~ "questa impostazione ed effettuare un riavvio prima di tornare a una "
-#~ "versione precedente."
-
-#~ msgid "When off, only its chevron or a double click activates the fold."
-#~ msgstr ""
-#~ "Se disattivato, solo la freccia o un click doppio attiva lo srotolamento."
-
-#~ msgid "Browse every account's attachments in one place."
-#~ msgstr "Sfoglia gli allegati di ogni account in un posto unico."
-
-#~ msgid "A count turns grey once you have looked at the folder."
-#~ msgstr "Un contatore diventa grigio dopo aver esaminato la cartella."
-
-#~ msgid ""
-#~ "Inside the Flatpak sandbox, links open through the desktop's chooser. "
-#~ "\"Ask each time\" picks the browser per link with the option to remember "
-#~ "it."
-#~ msgstr ""
-#~ "All'interno del sandbox Flatpak, i link sono aperti con il selezionatore "
-#~ "di sistema. \"Chiedi ogni volta\" seleziona il programma da usare e lo "
-#~ "conserva in memoria."
-
-#~ msgid "\"Ask each time\" lets the desktop ask before each link."
-#~ msgstr "\"Chiedi ogni volta\" permette di selezionare prima di ogni link."
-
-#~ msgid "Installed. Restart Files to load it; it needs nautilus-python"
-#~ msgstr ""
-#~ "Installato. Riavviare File per caricarlo; necessita di nautilus-python"
-
-#~ msgid "Could not install the extension"
-#~ msgstr "Impossibile installare l'estensione"
-
-#~ msgid "Remove downloaded mail?"
-#~ msgstr "Rimuovere la posta scaricata?"
-
-#~ msgid "Could not remove the extension"
-#~ msgstr "Impossibile rimuovere l'estensione"
-
-#~ msgid "Could not restart Files"
-#~ msgstr "Impossibile riavviare File"
-
-#~ msgid "System language — {language}"
-#~ msgstr "Lingua di sistema — {language}"
-
-#~ msgid ""
-#~ "Uses a translation service under your own key. A message's text is sent "
-#~ "only when you translate it."
-#~ msgstr ""
-#~ "Utilizza un servizio di traduzione tramite chiave personale. Il testo di "
-#~ "un messaggio viene inviato solo dopo la traduzione."
-
-#~ msgid "Hylki's language ({language})"
-#~ msgstr "La lingua di Hylki ({language})"
-
-#~ msgid "✓ {email} — added"
-#~ msgstr "✓ {email} — aggiunto"
-
-#~ msgid "✓ {email} — connected and added"
-#~ msgstr "✓ {email} — connesso e aggiunto"
-
-#~ msgid "{email} — mail server: {e}"
-#~ msgstr "{email} — server di posta: {e}"
-
-#~ msgid "{email} — sending (SMTP): {e}"
-#~ msgstr "{email} — invio (SMTP): {e}"
-
-#~ msgid "✓ {email} — signed in and added"
-#~ msgstr "✓ {email} — accesso effettuato e aggiunto"
-
-#~ msgid ""
-#~ "A clean, fast home for your mail.\n"
-#~ "Let's set things up — it takes about a minute."
-#~ msgstr ""
-#~ "Un luogo pulito e veloce per la posta.\n"
-#~ "Configuriamo ciò che serve — ci vorrà circa un minuto."
-
-#~ msgid ""
-#~ "Hylki sends no telemetry, ever. These control what leaves your machine "
-#~ "while you read."
-#~ msgstr ""
-#~ "Hylki non invia mai telemetria. Questi osservano ciò che viene inviato "
-#~ "dal dispositivo durante la lettura."
-
-#~ msgid "Fetch Gravatar portraits"
-#~ msgstr "Recupera ritratti Gravatar"
-
-#~ msgid "Asks gravatar.com about each sender's address"
-#~ msgstr "Chiede a gravatar.com informazioni sull'indirizzo di ogni mittente"
-
-#~ msgid "Fetch sender logos"
-#~ msgstr "Recupera loghi mittenti"
-
-#~ msgid "A few popular choices — everything can be changed later in Settings."
-#~ msgstr ""
-#~ "Alcune scelte popolari — tutto può essere modificato in seguito in "
-#~ "Impostazioni."
-
-#~ msgid "Sender avatars"
-#~ msgstr "Avatar mittenti"
-
-#~ msgid "Conversation view"
-#~ msgstr "Vista conversazione"
-
-#~ msgid "Group messages into threads"
-#~ msgstr "Raggruppa i messaggi in thread"
-
-#~ msgid "You're all set"
-#~ msgstr "Sei pronto"
-
-#~ msgid ""
-#~ "Enjoy! If you encounter an issue or have a feature request,\n"
-#~ "please open an issue on our <a href=\"{url}\">Github</a>."
-#~ msgstr ""
-#~ "Buon utilizzo! Se incontri un problema o hai una richiesta di "
-#~ "funzionalità,\n"
-#~ "aprila su <a href=\"{url}\">Github</a>."
-
-#~ msgid ""
-#~ "Offline: there is no network connection. Mail syncs again once the "
-#~ "network is back. Click to try now, or long-press for Status Bar"
-#~ msgstr ""
-#~ "Non in linea: nessuna connessione di rete. La posta verrà sincronizzata "
-#~ "di nuovo non appena la rete tornerà disponibile. Fare clic per riprovare "
-#~ "ora, o tenere premuto per la barra di stato."
-
-#~ msgid ""
-#~ "no OpenPGP key of your own for {addr}; generate one under Settings, "
-#~ "OpenPGP"
-#~ msgstr ""
-#~ "nessuna chiave OpenPGP per {addr}; generarne una in Impostazioni, OpenPGP"
-
-#~ msgid "A Microsoft account can't receive mail from another account"
-#~ msgstr "Un account Microsoft non può ricevere posta da un altro account"
-
-#~ msgid ""
-#~ "This account has no IMAP server. Hylki can't use Exchange accounts from "
-#~ "Online Accounts: remove it and add it as an IMAP or Microsoft 365 account."
-#~ msgstr ""
-#~ "Questo account non ha server IMAP. Hylki non può usare gli account "
-#~ "Exchange da Account online: rimuovilo e aggiungilo come account IMAP o "
-#~ "Microsoft 365."
-
-#~ msgid "the server's reply could not be read (it began: {reply})"
-#~ msgstr ""
-#~ "la risposta del server non ha potuto essere letta (iniziava con: {reply})"
-
-#~ msgid ""
-#~ "This server does not store tags, so Hylki keeps them on this computer only"
-#~ msgstr ""
-#~ "Questo server non memorizza le etichette, quindi Hylki le conserva solo "
-#~ "su questo dispositivo"
-
-#~ msgid ""
-#~ "Gmail keeps a copy of every message in All Mail, so Hylki cannot remove "
-#~ "an attachment there"
-#~ msgstr ""
-#~ "Gmail conserva una copia di ogni messaggio in Tutti i messaggi, quindi "
-#~ "Hylki non può rimuovere un allegato da lì"
-
-#~ msgid "Could not move {len} messages: {e}"
-#~ msgstr "Impossibile spostare {len} messaggi: {e}"
-
-#~ msgid "POP3 accounts don't support folders"
-#~ msgstr "Gli account POP3 non supportano le cartelle"
-
-#~ msgid "A POP3 account can't receive mail from another account"
-#~ msgstr "Un account POP3 non può ricevere posta da un altro account"
-
-#~ msgid "No address book available to add contacts"
-#~ msgstr "Nessuna rubrica disponibile per aggiungere contatti"
-
-#~ msgid "Run every rule over the mail already in your inboxes"
-#~ msgstr "Eseguire ogni regola sulla posta già nella posta in arrivo"
-
-#~ msgid "Show in Hylki"
-#~ msgstr "Mostra in Hylki"
-
-#~ msgid "Display Name"
-#~ msgstr "Nome visualizzato"
-
-#~ msgid "Incoming Protocol"
-#~ msgstr "Protocollo in entrata"
-
-#~ msgid "SMTP Server (optional)"
-#~ msgstr "Server SMTP (opzionale)"
-
-#~ msgid "SMTP Port (default 587)"
-#~ msgstr "Porta SMTP (predefinita 587)"
-
-#~ msgid "SMTP Username"
-#~ msgstr "Nome utente SMTP"
-
-#~ msgid "SMTP Password"
-#~ msgstr "Password SMTP"
-
-#~ msgid "Replaces the account's name in From. Aliases keep their own."
-#~ msgstr ""
-#~ "Sostituisce il nome dell'account nel campo Da. Gli alias mantengono il "
-#~ "proprio."
-
-#~ msgid ""
-#~ "Inbox mail with an unsubscribe link older than this gets trashed unless "
-#~ "it's starred."
-#~ msgstr ""
-#~ "La posta in arrivo con un collegamento per disiscriversi più vecchia di "
-#~ "quanto indicato viene cestinata a meno che non sia contrassegnata."
-
-#~ msgid ""
-#~ "Downloads copies of every message from every folder of this account to "
-#~ "this computer (except Trash, Junk and Drafts) and stores them in On This "
-#~ "Computer."
-#~ msgstr ""
-#~ "Scarica e salva copie di ogni messaggio da ogni cartella di questo "
-#~ "account su questo dispositivo (eccetto Cestino, Indesiderata e Bozze)."
-
-#~ msgid "Evolution's On This Computer, Dovecot and other Maildir trees."
-#~ msgstr "Su questo dispositivo di Evolution, Dovecot e altri alberi Maildir."
-
-#~ msgid "Thunderbird's folders and other mbox files."
-#~ msgstr "Cartelle di Thunderbird e altri file mbox."
-
-#~ msgid "Suggestions come from the directory and this account's mail only."
-#~ msgstr ""
-#~ "I suggerimenti provengono esclusivamente dalla directory e dalla posta di "
-#~ "questo account."
-
-#~ msgid "Shows a label's name when a message gives only its ID."
-#~ msgstr ""
-#~ "Mostra il nome di un'etichetta quando un messaggio ne riporta solo l'ID."
-
-#~ msgid "Folder Order"
-#~ msgstr "Ordine cartelle"
-
-#~ msgid ""
-#~ "Follows the server's own markings unless you pick a folder. Nothing "
-#~ "already on the server moves."
-#~ msgstr ""
-#~ "Si seguono le indicazioni del server stesso a meno che non si scelga una "
-#~ "cartella. Nulla di quanto è già sul server viene spostato."
-
-#~ msgid "Only the recipients see the subject. Others see \"...\"."
-#~ msgstr "Solo i destinatari vedono l'oggetto. Gli altri vedono \"...\"."
-
-#~ msgid ""
-#~ "Their mail is moved to Trash on arrival. Enter an address, or a domain "
-#~ "like \"example.com\" to apply to all senders from that domain."
-#~ msgstr ""
-#~ "La loro posta viene spostata nel Cestino all'arrivo. Inserire un "
-#~ "indirizzo, o un dominio come \"example.com\" per bloccare tutti i "
-#~ "mittenti di quel dominio."
-
-#~ msgid "Use your desktop environment's icon set"
-#~ msgstr "Usa l'icona di sistema"
-
-#~ msgid ""
-#~ "Drag buttons between the groups. The right group folds into ⋯ when the "
-#~ "pane is narrow."
-#~ msgstr ""
-#~ "Trascinare i pulsanti tra i gruppi. Il gruppo di destra si riduce a ⋯ con "
-#~ "spazio limitato."
-
-#~ msgid "For new messages. The toolbar's chevron toggles it."
-#~ msgstr "Per i nuovi messaggi. La freccia nella barra ne cambia lo stato."
-
-#~ msgid "Reply in the original's format"
-#~ msgstr "Il formato delle risposte segue quello del messaggio precedente"
-
-#~ msgid "For rich text. Default leaves it to the recipient's own font."
-#~ msgstr ""
-#~ "Per testo formattato. 'Predefinito' segue il carattere del destinatario."
-
-#~ msgid "Changes apply after a restart."
-#~ msgstr "Le modifiche sono applicate dopo un riavvio."
-
-#~ msgid "Light / Dark Mode switch"
-#~ msgstr "Interruttore Modalità chiara / scura"
-
-#~ msgid "Displays in the message header for each message."
-#~ msgstr "Mostrato sull'intestazione di ogni messaggio."
-
-#~ msgid "The font below replaces the sender's."
-#~ msgstr "Il carattere sottostante sostituisce quello del mittente."
-
-#~ msgid ""
-#~ "Ignores the sender's colors. Pictures stay; links use the accent color."
-#~ msgstr ""
-#~ "Ignora i colori del mittente. Le foto restano; i link usano il colore di "
-#~ "sistema."
-
-#~ msgid "The system's monospace font unless another is chosen."
-#~ msgstr ""
-#~ "Il carattere a spaziatura singola del sistema a meno che non ne venga "
-#~ "scelto un altro."
-
-#~ msgid ""
-#~ "A message's text alone, without the sender's layout, colors and fonts."
-#~ msgstr ""
-#~ "Il solo testo del messaggio, senza il riquadro del mittente, colori e "
-#~ "caratteri."
-
-#~ msgid "The header's switch still changes the open message."
-#~ msgstr "L'interruttore nell'intestazione modifica il messaggio aperto."
-
-#~ msgid "Applies after a restart."
-#~ msgstr "Applicato dopo il riavvio."
-
-#~ msgid "Mail inside an account's offline period is kept."
-#~ msgstr "Conserva la posta di un account offline."
-
-#~ msgid ""
-#~ "A fast, GNOME-native email client, built with Rust and libadwaita. Open "
-#~ "source and private by default."
-#~ msgstr ""
-#~ "Un client email veloce, nativo di GNOME, costruito con Rust e libadwaita. "
-#~ "Open source e privato per impostazione predefinita."
-
-#~ msgid ""
-#~ "Hylki is a desktop email client for GNOME on Wayland, written in Rust "
-#~ "with libadwaita. Your mail and credentials stay on your machine, remote "
-#~ "content is blocked until you allow it, and there is no telemetry. It "
-#~ "works with IMAP, POP3, JMAP and Microsoft 365, and with any server from "
-#~ "iCloud to Proton Bridge to a Stalwart of your own."
-#~ msgstr ""
-#~ "Hylki è un client email desktop per GNOME su Wayland, scritto in Rust con "
-#~ "libadwaita. La posta e le credenziali rimangono sul dispositivo, il "
-#~ "contenuto remoto è bloccato finché non consentito, e non c'è telemetria. "
-#~ "Funziona con IMAP, POP3, JMAP e Microsoft 365, e con qualsiasi server da "
-#~ "iCloud a Proton Bridge, fino a un proprio Stalwart."
-
-#~ msgid ""
-#~ "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; "
-#~ "a Send with Hylki entry in GNOME Files"
-#~ msgstr ""
-#~ "File grandi caricati su Nextcloud, OneDrive, Dropbox o Seafile; una voce "
-#~ "Invia con Hylki in File GNOME"

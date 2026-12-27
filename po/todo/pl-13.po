@@ -1,0 +1,324 @@
+# Polish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Tomasz Bojanowski <tomasz@bojanowski.me>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-09-26 20:07+0200\n"
+"Last-Translator: Tomasz Bojanowski <tomasz@bojanowski.me>\n"
+"Language-Team: Polish\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Reading your mail…"
+msgstr ""
+
+msgid "No One New"
+msgstr ""
+
+msgid "Everyone in this mail is in Contacts already."
+msgstr ""
+
+msgid "No Results Found"
+msgstr ""
+
+msgid "Match a column to a name, an email address or a phone number."
+msgstr ""
+
+msgid "Import Contacts"
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
+msgid "Not imported"
+msgstr ""
+
+msgid "vCard files"
+msgstr ""
+
+msgid "The name used here and in Contacts. Left blank, it is {own}."
+msgstr ""
+
+msgid "The name used here and in Contacts; GNOME Contacts keeps its own. Left blank, it is {own}."
+msgstr ""
+
+msgid "Address books"
+msgstr ""
+
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Use this address book"
+msgstr ""
+
+msgid "Server"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "Sign-in"
+msgstr ""
+
+msgid "Enter the user name."
+msgstr ""
+
+msgid "Enter the password."
+msgstr ""
+
+msgid "Recipients are looked up here as you type, and Contacts searches it too."
+msgstr ""
+
+msgid "Encryption"
+msgstr ""
+
+msgid "StartTLS"
+msgstr ""
+
+msgid "TLS (LDAPS)"
+msgstr ""
+
+msgid "Search base, such as dc=example,dc=com"
+msgstr ""
+
+msgid "Whole tree"
+msgstr ""
+
+msgid "First level"
+msgstr ""
+
+msgid "Leave empty for a directory that needs no sign-in."
+msgstr ""
+
+msgid "Sign in as, such as cn=jane,ou=people,dc=example,dc=com"
+msgstr ""
+
+msgid "Enter the directory’s server."
+msgstr ""
+
+msgid "The server took too long to answer."
+msgstr ""
+
+msgid "Kept by Evolution Data Server"
+msgstr ""
+
+msgid "The address books GNOME Contacts and Evolution keep on this computer."
+msgstr ""
+
+msgid "Set up in GNOME Online Accounts"
+msgstr ""
+
+msgid "Its sign-in and its Contacts switch are in GNOME Settings."
+msgstr ""
+
+msgid "Open Online Accounts"
+msgstr ""
+
+msgid "Add Address Book"
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Added in GNOME Online Accounts"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Contacts on, and it will be listed here."
+msgstr ""
+
+msgid "Kept in the app’s own data folder. Works without GNOME."
+msgstr ""
+
+msgid "Import vCard or CSV files"
+msgstr ""
+
+msgid "Importing a file again updates its contacts."
+msgstr ""
+
+msgid "Export as a vCard file"
+msgstr ""
+
+msgid "Delete all contacts"
+msgstr ""
+
+msgid "Other address books are not touched."
+msgstr ""
+
+msgid "Set up in Hylki"
+msgstr ""
+
+msgid "From GNOME Online Accounts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "Evolution and other apps stop seeing it too. Nothing on the server changes."
+msgstr ""
+
+msgid "Evolution and other apps stop seeing them too. Nothing on the server changes."
+msgstr ""
+
+msgid "{name}: {problem}"
+msgstr ""
+
+msgid "No address books were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} address book on {name}"
+msgid_plural "Found {n} address books on {name}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Connected to {name}"
+msgstr ""
+
+msgid "CalDAV and CardDAV Server"
+msgstr ""
+
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
+msgid "LDAP Directory"
+msgstr ""
+
+msgid "Off removes it from the sidebar."
+msgstr ""
+
+msgid "Look again for address books"
+msgstr ""
+
+msgid "Add Address Book…"
+msgstr ""
+
+msgid "New Contacts"
+msgstr ""
+
+msgid "Save new contacts in"
+msgstr ""
+
+msgid "Unless another is picked when the contact is made."
+msgstr ""
+
+msgid "In Mail"
+msgstr ""
+
+msgid "Show names from Contacts"
+msgstr ""
+
+msgid "Saved addresses show the contact’s name, not the mail’s."
+msgstr ""
+
+msgid "Show the Reply-To sender"
+msgstr ""
+
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "Keep the search field open"
+msgstr ""
+
+msgid "Address Book"
+msgstr ""
+
+msgid "Looking for address books on {name}…"
+msgstr ""
+
+msgid "Edit Group"
+msgstr ""
+
+msgid "Delete Group…"
+msgstr ""
+
+msgid "New Group"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "Show or hide"
+msgstr ""
+
+msgid "Add contacts in the Contacts view to see them here."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
+msgstr ""
+
+msgid "Rename Address Book"
+msgstr ""
+
+msgid "Use Its Own Name"
+msgstr ""
+
+msgid "Move Contact?"
+msgstr ""
+
+msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
+msgstr ""
+
+msgid "Move {n} Contact?"
+msgid_plural "Move {n} Contacts?"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
+msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "No email address"
+msgstr ""
+
+msgid "No one is in this group yet."
+msgstr ""
+
+msgid "Changed in the app it came from"
+msgstr ""
+
+msgid "Its members are listed by contact, which cannot be edited here."
+msgstr ""
+
+msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
+msgstr ""
+
+msgid "Groups here hold addresses, so people with no email address are left out."
+msgstr ""
+
+msgid "Group"
+msgstr ""

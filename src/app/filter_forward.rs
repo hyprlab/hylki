@@ -27,6 +27,9 @@ pub(super) struct SentForward {
     /// rule there once the forward is recorded) and date (for the log).
     account_id: u32,
     folder_id: u32,
+    uid: u32,
+    /// Started by a manual run, so what follows is one too (#888).
+    by_hand: bool,
     date: i64,
     /// What the worker hands back if the server refuses it (`Unsent`): the
     /// destinations, subject and body, to tell it from a message of the
@@ -43,6 +46,7 @@ pub(super) struct SentForward {
 pub(super) struct AutoForward {
     message: Message,
     job: ForwardJob,
+    by_hand: bool,
     started: std::time::Instant,
 }
 
@@ -114,7 +118,7 @@ impl AppModel {
 
     /// Start forwarding `m` as `job` says. The message is fetched in full
     /// first when the list only carries its preview.
-    pub(super) fn start_auto_forward(&mut self, m: Message, job: ForwardJob) {
+    pub(super) fn start_auto_forward(&mut self, m: Message, job: ForwardJob, by_hand: bool) {
         if !self.auto_forward_inflight.insert(job.key.clone()) {
             return;
         }
@@ -135,6 +139,7 @@ impl AppModel {
         self.auto_forwards.push(AutoForward {
             message: m,
             job,
+            by_hand,
             started: std::time::Instant::now(),
         });
         if !busy {
@@ -255,6 +260,8 @@ impl AppModel {
                     rule: f.job.rule.clone(),
                     account_id,
                     folder_id,
+                    uid,
+                    by_hand: f.by_hand,
                     date: m.timestamp,
                     to: out.to.clone(),
                     subject: out.subject.clone(),
@@ -327,21 +334,47 @@ impl AppModel {
             ));
             return;
         }
+        if f.by_hand {
+            self.filter_followups
+                .entry((f.account_id, f.folder_id))
+                .or_default()
+                .insert(f.uid);
+        }
         self.rerun_filters_on(f.account_id, f.folder_id);
     }
 
     /// Run the filters over a folder again, by reloading it: the rest of a
-    /// rule's actions on a message whose forward has just gone. A folder
-    /// other than the Inbox is filtered on this one load, as it was by the
-    /// manual run that started the forward.
+    /// rule's actions on a message whose forward has just gone. One a manual
+    /// run started is in `filter_followups` by now.
     fn rerun_filters_on(&mut self, account_id: u32, folder_id: u32) {
         let Some(path) = self.folder_path(account_id, folder_id) else {
             return;
         };
-        if self.inbox_of(account_id).map(|f| f.id) != Some(folder_id) {
-            self.filter_followups.insert((account_id, folder_id));
-        }
         self.send_to(account_id, MailRequest::LoadMessages { folder_id, path });
+    }
+
+    /// The messages of a folder, by UID, with a forward under way that a
+    /// manual run started.
+    pub(super) fn forwarding_by_hand(
+        &self,
+        account_id: u32,
+        folder_id: u32,
+    ) -> std::collections::HashSet<u32> {
+        let waiting = self
+            .auto_forwards
+            .iter()
+            .filter(|f| f.by_hand)
+            .map(|f| body_key(&f.message));
+        let sending = self
+            .auto_forward_tickets
+            .values()
+            .filter(|f| f.by_hand)
+            .map(|f| (f.account_id, f.folder_id, f.uid));
+        waiting
+            .chain(sending)
+            .filter(|k| (k.0, k.1) == (account_id, folder_id))
+            .map(|k| k.2)
+            .collect()
     }
 }
 

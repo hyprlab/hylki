@@ -7,7 +7,6 @@
 //! icon. Clicking a cell opens a large overlay preview.
 
 use adw::prelude::*;
-use gtk::gdk;
 use gtk::glib;
 use relm4::prelude::*;
 
@@ -36,9 +35,11 @@ use msg::key_of;
 pub(crate) use msg::{FileKey, GalleryInput, GalleryOutput, GalleryRequest};
 
 use crate::ui::attachment_io::open_bytes;
+use crate::ui::lightbox::{loading_spinner, Shown};
+use crate::ui::pdf_pages::PdfPages;
 use crate::ui::thumbnails::{
-    icon_color_class, icon_for, is_pdf_name, lightbox_pdf_texture, spawn_thumbnail_render,
-    texture_from, thumb_cache_key, thumbnail_spinner, thumbnail_texture, Thumbnail, PDF_PREVIEWS,
+    icon_color_class, icon_for, is_pdf_name, spawn_thumbnail_render, thumbnail_spinner,
+    thumbnail_texture, Thumbnail,
 };
 use ratio_box::RatioBox;
 pub(crate) use scope::{GalleryAccount, GalleryFolder};
@@ -84,13 +85,10 @@ pub(crate) struct AttachmentsGallery {
     sort: GallerySort,
     /// Index into `items` currently shown in the lightbox, if any.
     preview: Option<usize>,
-    /// What the lightbox shows for the current item: a decoded image, or a
-    /// PDF's first page once its full-size render lands (None while a PDF
-    /// render is in flight, and for types with nothing to show).
-    preview_texture: Option<gdk::Texture>,
-    /// The PDF being previewed could not be rendered, such as one locked
-    /// with a password: its page is not on its way.
-    preview_failed: bool,
+    /// What the lightbox shows for the current item.
+    shown: Shown,
+    /// Holds the PDF while one is shown.
+    pages: PdfPages,
     loading: bool,
     /// Show the sortable table instead of the thumbnail grid (persisted).
     view_table: bool,
@@ -682,18 +680,12 @@ impl Component for AttachmentsGallery {
                             set_can_shrink: true,
                             set_content_fit: gtk::ContentFit::Contain,
                             #[watch]
-                            set_paintable: model.preview_texture.as_ref(),
+                            set_paintable: model.shown.texture(),
                         },
 
-                        add_named[Some("rendering")] = &gtk::Box {
-                            set_halign: gtk::Align::Center,
-                            set_valign: gtk::Align::Center,
-                            gtk::Spinner {
-                                set_spinning: true,
-                                set_width_request: 36,
-                                set_height_request: 36,
-                            },
-                        },
+                        add_named[Some("pages")] = model.pages.widget(),
+
+                        add_named[Some("loading")] = &loading_spinner(),
 
                         add_named[Some("file")] = &gtk::Box {
                             add_css_class: "gallery-lightbox-file",
@@ -721,21 +713,12 @@ impl Component for AttachmentsGallery {
                                 set_label: &i18n("No preview available"),
                                 add_css_class: "dim-label",
                                 #[watch]
-                                set_visible: model.preview_failed,
+                                set_visible: model.shown.failed(),
                             },
                         },
 
                         #[watch]
-                        set_visible_child_name: if model.preview_texture.is_some() {
-                            "image"
-                        } else if !model.preview_failed
-                            && model.current().is_some_and(|i| is_pdf_name(&i.name) && i.data.is_some())
-                        {
-                            // A PDF whose full-size render is still on its way.
-                            "rendering"
-                        } else {
-                            "file"
-                        },
+                        set_visible_child_name: model.shown.page(),
                     },
 
                     gtk::Button {
@@ -761,6 +744,7 @@ impl Component for AttachmentsGallery {
                         set_ellipsize: gtk::pango::EllipsizeMode::End,
                         add_css_class: "dim-label",
                     },
+                    set_center_widget: Some(model.pages.label()),
                     #[wrap(Some)]
                     set_end_widget = &gtk::Box {
                         set_spacing: 8,
@@ -802,8 +786,8 @@ impl Component for AttachmentsGallery {
             query: String::new(),
             sort: GallerySort::from_index(sort_index),
             preview: None,
-            preview_texture: None,
-            preview_failed: false,
+            shown: Shown::default(),
+            pages: PdfPages::new(),
             loading: false,
             view_table,
             columns,
@@ -855,6 +839,7 @@ impl Component for AttachmentsGallery {
 
         lightbox::wire(
             &widgets.preview_picture,
+            &model.pages,
             &widgets.preview_ground,
             &root,
             &sender,
@@ -890,6 +875,11 @@ impl Component for AttachmentsGallery {
                 uid,
                 items,
             } => self.on_fetched(account_id, path, uid, items, &sender),
+            GalleryInput::FetchFailed {
+                account_id,
+                path,
+                uid,
+            } => self.on_fetch_failed(account_id, &path, uid, &sender),
             GalleryInput::SetDeleting(key, on) => self.on_set_deleting(key, on, &sender),
             GalleryInput::Removed(key) => self.on_removed(key, &sender),
             GalleryInput::RemoveNow(key) => {
@@ -959,11 +949,8 @@ impl Component for AttachmentsGallery {
             GalleryInput::PickVersion(version) => self.pick_version(version, &sender),
             GalleryInput::Prev => self.step(-1, &sender),
             GalleryInput::Next => self.step(1, &sender),
-            GalleryInput::ClosePreview => {
-                self.preview = None;
-                self.preview_texture = None;
-            }
-            GalleryInput::PreviewRendered(key) => self.on_preview_rendered(key, &sender),
+            GalleryInput::ClosePreview => self.close_preview(),
+            GalleryInput::PreviewOpened(serial, opened) => self.on_preview_opened(serial, opened),
             GalleryInput::OpenCurrent => self.open_current(&sender),
             GalleryInput::GoToCurrent => self.goto_current(&sender),
             GalleryInput::OpenItem(i) => self.open_item(i, &sender),
@@ -974,7 +961,7 @@ impl Component for AttachmentsGallery {
             GalleryInput::DeleteItem(i) => self.on_delete_item(i, &sender),
             GalleryInput::OpenExternal(i) => {
                 // Double-click: skip/close the preview and open the file directly.
-                self.preview = None;
+                self.close_preview();
                 self.open_item(i, &sender);
             }
             GalleryInput::ContextMenu { index, x, y } => {

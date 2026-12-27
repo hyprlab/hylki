@@ -32,11 +32,13 @@ Everyone whose work is in the app is named in
   user-facing strings go through `i18n()`. A word whose translation depends
   on where it is used ("To" for a recipient, "To" ending a time span) goes
   through `i18n_c()` with a context instead.
-- New or changed strings mean the template needs a refresh:
-  `tools/update-pot.sh`.
+- New or changed strings mean the template and the translators' files need a
+  refresh: `tools/update-pot.sh`.
 - There's no CLA. By opening a pull request you agree your contribution ships
   under the [AGPL-3.0-or-later](../LICENSE), and that it may be adapted before
   it lands. A translation's pull request lists what was changed in it.
+- A translation update sends back only the files it filled in from `po/todo`;
+  see [po/README.md](../po/README.md).
 - Contributions are credited by name and handle, so say if you would rather be
   credited differently, or not at all.
 

@@ -1,6 +1,7 @@
 //! Writing through Evolution Data Server over D-Bus: finding the address
 //! book factory, opening a book, and adding an address.
 
+use super::book::{Find, OpenBook};
 use super::details::parse_vcard_fields;
 use super::photos::local_changed;
 use super::read::{is_local_book, read_contacts};
@@ -17,32 +18,31 @@ use super::vcard::is_group_vcard;
 /// and holds none of the host's EDS service files, so the file scan below
 /// finds nothing there. The bus, however, lists the host's EDS names (the
 /// `--talk-name=org.gnome.evolution.dataserver.*` grant makes them visible),
-/// so query it first and keep the file scan as a fallback.
-fn bus_dest(prefix: &str) -> Option<String> {
+/// so query it first and keep the file scan as a fallback. `None` when the
+/// bus could not be asked; a name it does not list is one it cannot start.
+fn bus_dest(prefix: &str) -> Option<Option<String>> {
     let conn = zbus::blocking::Connection::session().ok()?;
     let proxy = zbus::blocking::fdo::DBusProxy::new(&conn).ok()?;
-    let mut names: Vec<String> = proxy
-        .list_names()
-        .unwrap_or_default()
-        .iter()
+    let startable = proxy.list_activatable_names().ok()?;
+    let running = proxy.list_names().ok()?;
+    let names: Vec<String> = (startable.iter().chain(running.iter()))
         .map(|n| n.as_str().to_string())
         .collect();
-    names.extend(
-        proxy
-            .list_activatable_names()
-            .unwrap_or_default()
-            .iter()
-            .map(|n| n.as_str().to_string()),
-    );
     // Highest interface version wins if several are present.
-    names
+    let newest = names
         .into_iter()
         .filter_map(|n| {
             let ver: u32 = n.strip_prefix(prefix)?.parse().ok()?;
             Some((ver, n))
         })
         .max_by_key(|(ver, _)| *ver)
-        .map(|(_, n)| n)
+        .map(|(_, n)| n);
+    Some(newest)
+}
+
+/// Whether the bus was asked and has no such EDS name.
+pub(super) fn bus_lacks(prefix: &str) -> bool {
+    bus_dest(prefix) == Some(None)
 }
 
 /// The EDS name for `prefix`, from the bus or else the service files, looked
@@ -55,15 +55,25 @@ pub(super) fn remembered(
     from_files: fn() -> Option<String>,
 ) -> Option<String> {
     static FOUND: std::sync::Mutex<Vec<(&'static str, String)>> = std::sync::Mutex::new(Vec::new());
+    if left_out() {
+        return None;
+    }
     if let Some((_, name)) = FOUND.lock().ok()?.iter().find(|(p, _)| *p == prefix) {
         return Some(name.clone());
     }
-    let name = bus_dest(prefix).or_else(from_files)?;
+    let name = bus_dest(prefix).unwrap_or_else(from_files)?;
     tracing::debug!("EDS: {prefix} is {name}");
     if let Ok(mut found) = FOUND.lock() {
         found.push((prefix, name.clone()));
     }
     Some(name)
+}
+
+/// Whether Hylki is told to do without EDS though it is installed
+/// (`HYLKI_NO_EDS=1`), to try what someone without it gets.
+pub(super) fn left_out() -> bool {
+    static LEFT_OUT: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *LEFT_OUT.get_or_init(|| std::env::var_os("HYLKI_NO_EDS").is_some_and(|v| v != "0"))
 }
 
 /// Discover the versioned AddressBook factory bus name (e.g. `…AddressBook10`).
@@ -175,34 +185,24 @@ pub(crate) fn add_or_merge(book_uid: &str, name: &str, email: &str) -> Result<Ad
         return add_or_merge_local(name, email);
     }
 
-    let dest = factory_dest().ok_or("Evolution Data Server is not available")?;
-    let conn = zbus::blocking::Connection::session().map_err(|e| e.to_string())?;
-    let (bus, path) = open_book(&conn, &dest, book_uid)?;
+    let book = OpenBook::open(book_uid)?;
 
     // 2. A contact with the same name in this book → merge the email into it.
     if !name.trim().is_empty() {
-        let query = format!("(is \"full_name\" \"{}\")", sexpr_escape(name.trim()));
-        let uids = book_get_uids(&conn, &bus, &path, &query)?;
         // A list of the same name is not that person.
-        for uid in &uids {
-            let vcard = book_get_contact(&conn, &bus, &path, uid)?;
+        for uid in &book.find(Find::Name(name.trim()))? {
+            let vcard = book.get(uid)?;
             if is_group_vcard(&vcard) {
                 continue;
             }
             let merged = add_email_to_vcard(&vcard, email.trim());
-            book_call(&conn, &bus, &path, "ModifyContacts", &(vec![merged], 0u32))?;
+            book.modify(vec![merged])?;
             return Ok(AddOutcome::Merged(name.trim().to_string()));
         }
     }
 
     // 3. Create a new contact.
-    book_call(
-        &conn,
-        &bus,
-        &path,
-        "CreateContacts",
-        &(vec![vcard_for(name, email)], 0u32),
-    )?;
+    book.create(vec![vcard_for(name, email)])?;
     Ok(AddOutcome::Created)
 }
 

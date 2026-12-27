@@ -1,5 +1,6 @@
-//! Reading the address books: the EDS SQLite files, opened read-only,
-//! which books are wanted, and the Hylki book beside them.
+//! Reading the address books: the SQLite files of EDS and of the accounts
+//! Hylki syncs itself, opened read-only, which books are wanted, and the
+//! Hylki book beside them.
 
 use std::collections::{HashMap, HashSet};
 use std::path::PathBuf;
@@ -12,7 +13,9 @@ use super::details::{
 };
 use super::eds_write::{factory_dest, open_book, wait_writable};
 use super::photos::find_dbs;
-use super::registry::{book_uid_active, book_uid_name, registry_books, registry_books_and_formats};
+use super::registry::{
+    book_uid_active, book_uid_name, eds_present, registry_books, registry_books_and_formats,
+};
 use super::vcard::{is_group_vcard, vcard_display_name, vcard_photo_with};
 use super::Contact;
 use crate::i18n::i18n;
@@ -49,8 +52,8 @@ pub(super) fn cache_dir() -> Option<PathBuf> {
     host_xdg(dirs::cache_dir, ".cache").map(|d| d.join("evolution/addressbook"))
 }
 
-/// How EDS lays out one kind of address book on disk: a book kept on this
-/// computer is a `contacts.db` under the data directory, a book mirrored
+/// How one kind of address book is laid out on disk. In EDS a book kept on
+/// this computer is a `contacts.db` under the data directory, a book mirrored
 /// from a server (CardDAV, Google…) a `cache.db` under the cache directory,
 /// each with its own table and column names.
 pub(super) struct EdsLayout {
@@ -92,15 +95,48 @@ pub(super) const CACHED_BOOKS: EdsLayout = EdsLayout {
     unnamed: "CardDAV Address Book",
 };
 
-/// Both layouts, in the order the books are read.
-pub(super) const EDS_LAYOUTS: [&EdsLayout; 2] = [&LOCAL_BOOKS, &CACHED_BOOKS];
+/// The books Hylki keeps in step itself ([`crate::contacts::online`]).
+pub(super) const OWN_BOOKS: EdsLayout = EdsLayout {
+    root: crate::contacts::online::root,
+    file: crate::contacts::online::FILE,
+    cards: "card",
+    vcard: "vcard",
+    uid: "uid",
+    emails: "card_email",
+    cached: true,
+    unnamed: "CardDAV Address Book",
+};
+
+/// Every layout, in the order the books are read.
+pub(super) const LAYOUTS: [&EdsLayout; 3] = [&LOCAL_BOOKS, &CACHED_BOOKS, &OWN_BOOKS];
 
 impl EdsLayout {
     /// Every book database of this layout.
     pub(super) fn dbs(&self) -> Vec<PathBuf> {
-        (self.root)()
+        let mut dbs = (self.root)()
             .map(|dir| find_dbs(&dir, self.file))
-            .unwrap_or_default()
+            .unwrap_or_default();
+        if self.is_own() {
+            // Those of an account handed back to EDS may still be there.
+            let kept = crate::contacts::online::books();
+            dbs.retain(|db| {
+                db.parent()
+                    .and_then(|p| p.file_name())
+                    .is_some_and(|f| kept.contains_key(f.to_string_lossy().as_ref()))
+            });
+        }
+        dbs
+    }
+
+    /// The books Hylki writes itself.
+    pub(super) fn is_own(&self) -> bool {
+        self.file == OWN_BOOKS.file
+    }
+
+    /// Whether a photo may be a file a card names: only in EDS's own cache,
+    /// never on the word of a server.
+    pub(super) fn photo_files(&self) -> bool {
+        !self.is_own()
     }
 
     /// The book databases [`db_book_wanted`] keeps.
@@ -118,19 +154,10 @@ impl EdsLayout {
     /// local book's folder is `system`, its source UID
     /// `system-address-book`.
     pub(super) fn books(&self) -> Vec<(PathBuf, String)> {
-        let Some(dir) = (self.root)() else {
-            return Vec::new();
-        };
-        std::fs::read_dir(&dir)
+        self.dbs()
             .into_iter()
-            .flatten()
-            .flatten()
-            .filter_map(|entry| {
-                let db = entry.path().join(self.file);
-                if !db.is_file() {
-                    return None;
-                }
-                let folder = entry.file_name().to_string_lossy().to_string();
+            .filter_map(|db| {
+                let folder = db.parent()?.file_name()?.to_string_lossy().to_string();
                 let uid = if !self.cached && folder == "system" {
                     "system-address-book".to_string()
                 } else {
@@ -153,7 +180,7 @@ impl EdsLayout {
     }
 }
 
-fn config_dir() -> Option<PathBuf> {
+pub(super) fn config_dir() -> Option<PathBuf> {
     host_xdg(dirs::config_dir, ".config").map(|d| d.join("evolution"))
 }
 
@@ -273,7 +300,7 @@ pub(super) fn read_contacts_in(
     // Local books, then cached ones (CardDAV etc.). Read the vCard (not
     // `full_name`, which EDS stores case-folded for search) so the display
     // name keeps its original capitalisation.
-    for layout in EDS_LAYOUTS {
+    for layout in LAYOUTS {
         let sql = layout.cards_and_addresses();
         for db in layout.wanted_dbs(active, saved_only) {
             complete &= read_book_db(&db, &sql, &mut out, &mut seen);
@@ -321,7 +348,7 @@ pub(super) fn read_groups_in(
             out.push(c);
         }
     };
-    for layout in EDS_LAYOUTS {
+    for layout in LAYOUTS {
         for db in layout.wanted_dbs(active, false) {
             read(&db, layout.cards, layout.vcard, layout.uid);
         }
@@ -360,8 +387,10 @@ fn read_category_groups(
     formats: &HashMap<String, Option<GroupFormat>>,
 ) -> Vec<ContactDetails> {
     let mut cards = Vec::new();
-    let layout = &CACHED_BOOKS;
-    for (db, uid) in layout.books() {
+    let books = [&CACHED_BOOKS, &OWN_BOOKS]
+        .into_iter()
+        .flat_map(|layout| layout.books().into_iter().map(move |b| (layout, b)));
+    for (layout, (db, uid)) in books {
         if formats.get(&uid) != Some(&Some(GroupFormat::Categories))
             || !book_uid_active(&uid, active)
         {
@@ -509,7 +538,13 @@ pub(super) fn open_book_db(path: &std::path::Path) -> rusqlite::Result<rusqlite:
     // Under Flatpak the book DB lives on a read-only host mount; a WAL database
     // can't be opened read-only there (it needs to touch the -shm/-wal files), so
     // open it `immutable=1` to read the committed snapshot without any locking.
-    if crate::desktop::platform::is_flatpak() {
+    let own = path.file_name().is_some_and(|f| f == OWN_BOOKS.file);
+    if own {
+        // Hylki may be writing it.
+        let conn = rusqlite::Connection::open_with_flags(path, flags)?;
+        conn.busy_timeout(Duration::from_secs(5))?;
+        Ok(conn)
+    } else if crate::desktop::platform::is_flatpak() {
         rusqlite::Connection::open_with_flags(
             format!("file:{}?immutable=1", path.to_string_lossy()),
             flags,
@@ -574,7 +609,13 @@ fn read_book_db(
 pub(crate) fn writable_books() -> Vec<Book> {
     let mut books = Vec::new();
     let (active, formats) = registry_books_and_formats();
-    for layout in EDS_LAYOUTS {
+    let own = crate::contacts::online::books();
+    // With EDS gone, nothing writes the books it left.
+    let factory = factory_dest();
+    for layout in LAYOUTS {
+        if !layout.is_own() && factory.is_none() && !eds_present() {
+            continue;
+        }
         // A book whose groups the registry does not describe keeps them as
         // its kind of book usually does.
         let usual = if layout.cached {
@@ -583,7 +624,7 @@ pub(crate) fn writable_books() -> Vec<Book> {
             GroupFormat::Evolution
         };
         for (_, uid) in layout.books() {
-            if !book_uid_active(&uid, &active) {
+            if !book_uid_active(&uid, &active) || own.get(&uid) == Some(&false) {
                 continue;
             }
             let name = book_uid_name(&uid, &active, layout.unnamed);
@@ -591,12 +632,14 @@ pub(crate) fn writable_books() -> Vec<Book> {
             books.push(Book { uid, name, groups });
         }
     }
-    if let (Some(dest), Ok(conn)) = (factory_dest(), zbus::blocking::Connection::session()) {
+    if let (Some(dest), Ok(conn)) = (factory, zbus::blocking::Connection::session()) {
         // Side by side: a read-only book takes the whole wait to tell.
         let read_only: Vec<bool> = std::thread::scope(|s| {
             let checks: Vec<_> = books
                 .iter()
-                .map(|b| s.spawn(|| book_read_only(&conn, &dest, &b.uid)))
+                .map(|b| {
+                    s.spawn(|| !own.contains_key(&b.uid) && book_read_only(&conn, &dest, &b.uid))
+                })
                 .collect();
             checks
                 .into_iter()

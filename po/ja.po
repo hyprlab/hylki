@@ -463,6 +463,9 @@ msgstr "個人用"
 msgid "There is no data folder to keep calendars in."
 msgstr "カレンダーを保存するデータフォルダーがありません。"
 
+msgid "Google did not take the color ({e})"
+msgstr ""
+
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr "購読にはEvolution Data Serverが必要ですが、利用できません。"
 
@@ -591,6 +594,99 @@ msgstr "国"
 msgid "Hylki Address Book"
 msgstr "Hylkiのアドレス帳"
 
+msgid "Enter the password to sign in."
+msgstr "ログインするにはパスワードを入力してください。"
+
+msgid "The system keyring did not answer."
+msgstr ""
+
+msgid ""
+"GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
+msgstr ""
+
+msgid "No address books were found at this address."
+msgstr ""
+
+msgid "The server did not take it."
+msgstr ""
+
+msgid "This account does not let Hylki use its contacts."
+msgstr ""
+
+msgid "The contact was saved, but Microsoft 365 did not take its photo."
+msgstr ""
+
+msgid "The server is not available right now."
+msgstr ""
+
+#. Changing all the while on the server: the next round tries again.
+msgid "It was changed somewhere else."
+msgstr ""
+
+msgid "It is not on the server any more."
+msgstr ""
+
+msgid "The server did not accept the user name or password."
+msgstr "ユーザー名またはパスワードがサーバーに拒否されました。"
+
+msgid "The server sent Hylki on to {address}, which is not secure."
+msgstr ""
+
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
+msgid "The server redirects without end."
+msgstr ""
+
+msgid "The server’s certificate could not be verified."
+msgstr "サーバーの証明書を検証できませんでした。"
+
+msgid "Could not connect to {server}."
+msgstr ""
+
+msgid "The server answered {status}: {message}"
+msgstr ""
+
+msgid "The server answered {status}."
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "It was changed somewhere else, so it was kept."
+msgstr ""
+
+msgid "It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid ""
+"{name} could not be saved on the server and is now in the Hylki Address "
+"Book. {reason}"
+msgstr ""
+
+msgid ""
+"{name} was never sent to its server and is now in the Hylki Address Book."
+msgstr ""
+
+msgid "This contact is no longer in the address book."
+msgstr ""
+
+msgid ""
+"Microsoft 365 does not let a contact’s photo be removed, so it was kept."
+msgstr ""
+
+msgid "{name}: It was changed somewhere else too, so both versions were kept."
+msgstr ""
+
+msgid "This address book is no longer there."
+msgstr ""
+
+msgid "This address book cannot be changed."
+msgstr ""
+
+msgid "The change is kept here until {account} can sign in. {reason}"
+msgstr ""
+
 msgid "On This Computer"
 msgstr "このコンピューター"
 
@@ -605,15 +701,6 @@ msgstr "「{text}」はサーバーのアドレスではありません。"
 
 msgid "The address must start with https:// or http://."
 msgstr "アドレスは https:// または http:// で始まる必要があります。"
-
-msgid "Enter the password to sign in."
-msgstr "ログインするにはパスワードを入力してください。"
-
-msgid "The server did not accept the user name or password."
-msgstr "ユーザー名またはパスワードがサーバーに拒否されました。"
-
-msgid "The server’s certificate could not be verified."
-msgstr "サーバーの証明書を検証できませんでした。"
 
 msgid "The server’s certificate could not be verified: {error}"
 msgstr "サーバーの証明書を検証できませんでした: {error}"
@@ -830,6 +917,15 @@ msgstr ""
 
 msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "フィルター「{rule}」による転送は送信トレイで待機中です"
+
+msgid "Select the messages to apply filters to."
+msgstr ""
+
+msgid "Filters cannot be applied in this folder."
+msgstr ""
+
+msgid "Filters are still being applied."
+msgstr ""
 
 msgid "No filters to apply here yet"
 msgstr "ここに適用できるフィルターはまだありません"
@@ -1424,8 +1520,8 @@ msgstr "太字・斜体・下線"
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "直前の操作を元に戻す（メッセージ作成中は直前の編集を元に戻す）"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "やり直す（Ctrl+Yでも可）"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "開いている設定ウィンドウ内を検索"
@@ -1495,6 +1591,9 @@ msgstr "既読・未読を切り替え"
 
 msgid "Move to Folder"
 msgstr "フォルダーに移動"
+
+msgid "Apply Filters"
+msgstr "フィルターを適用"
 
 msgid "Go Back"
 msgstr "戻る"
@@ -1572,6 +1671,10 @@ msgstr ""
 "単一キーのショートカットはオフです。「設定」→「システム」でオンにしてくださ"
 "い。"
 
+#. Every condition, joined the way the rule combines them (#192).
+msgid " or "
+msgstr " または "
+
 msgid "Your tags"
 msgstr "自分のタグ"
 
@@ -1589,6 +1692,205 @@ msgstr "ステータスバーを表示"
 
 msgid "Console"
 msgstr "コンソール"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "すべて選択"
+
+msgid "Select None"
+msgstr "選択をすべて解除"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+msgid "Attach Files"
+msgstr "ファイルを添付"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下線"
+
+msgid "Insert Emoji"
+msgstr "絵文字を挿入"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "プレーンテキストとして貼り付け"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "新しい予定"
+
+msgid "Go to Today"
+msgstr "今日に移動"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "予定を削除"
+
+msgid "Writing"
+msgstr "メッセージの作成"
+
+#. Time.
+msgid "Calendar"
+msgstr "カレンダー"
 
 msgid "Back"
 msgstr "戻る"
@@ -3381,15 +3683,14 @@ msgid "ends with"
 msgstr "次で終わる"
 
 #. Every condition, joined the way the rule combines them (#192).
-msgid " or "
-msgstr " または "
-
-#. Every condition, joined the way the rule combines them (#192).
 msgid " and "
 msgstr " かつ "
 
 msgid ", tagged {tag}"
 msgstr "、タグ「{tag}」を付ける"
+
+msgid "only when you apply filters"
+msgstr ""
 
 msgid "Remove filter"
 msgstr "フィルターを削除"
@@ -3429,6 +3730,9 @@ msgstr "未読メールをカウント"
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr "このフォルダーの未読メールをトレイアイコンの件数に含めます。"
+
+msgid "Run only when you apply filters"
+msgstr ""
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -3968,14 +4272,8 @@ msgstr[0] "全{n}バージョン"
 msgid "Version {n}"
 msgstr "バージョン {n}"
 
-msgid "Previous"
-msgstr "前へ"
-
 msgid "No preview available"
 msgstr "プレビューできません"
-
-msgid "Next"
-msgstr "次へ"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} / {total}"
@@ -4225,9 +4523,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr "タスクを編集"
 
-msgid "New Event"
-msgstr "新しい予定"
-
 msgid "New Task"
 msgstr "新しいタスク"
 
@@ -4236,10 +4531,6 @@ msgstr "カレンダーで開く"
 
 msgid "Title"
 msgstr "タイトル"
-
-#. Time.
-msgid "Calendar"
-msgstr "カレンダー"
 
 msgid "Task list"
 msgstr "タスクリスト"
@@ -4301,6 +4592,9 @@ msgstr "無題"
 
 msgid "Deleted “{title}”"
 msgstr "「{title}」を削除しました"
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
 
 msgid "Change a Repeating Event?"
 msgstr "繰り返す予定を変更しますか？"
@@ -4364,9 +4658,6 @@ msgstr "参加者にメール"
 
 msgid "New Event Here"
 msgstr "ここに予定を作成"
-
-msgid "Go to Today"
-msgstr "今日に移動"
 
 msgid "No Events Found"
 msgstr "予定が見つかりません"
@@ -4488,9 +4779,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "メモ"
-
-msgid "Delete Event"
-msgstr "予定を削除"
 
 msgid "Every"
 msgstr "繰り返す間隔"
@@ -5389,9 +5677,6 @@ msgstr "{name}（リンク）"
 msgid "Uploading…"
 msgstr "アップロード中…"
 
-msgid "Attach Files"
-msgstr "ファイルを添付"
-
 msgid "Attach {name}"
 msgstr "{name}を添付"
 
@@ -5802,9 +6087,6 @@ msgstr "この下書きをごみ箱に移動"
 msgid "Delete Draft"
 msgstr "下書きを削除"
 
-msgid "Send"
-msgstr "送信"
-
 msgid "Send options"
 msgstr "送信オプション"
 
@@ -5834,12 +6116,6 @@ msgstr "インポート先"
 
 msgid "Search names and addresses"
 msgstr "名前やアドレスを検索"
-
-msgid "Select All"
-msgstr "すべて選択"
-
-msgid "Select None"
-msgstr "選択をすべて解除"
 
 msgid "{n} selected"
 msgid_plural "{n} selected"
@@ -5898,6 +6174,9 @@ msgstr "アドレス帳"
 
 msgid "Server"
 msgstr "サーバー"
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "このサーバーのカレンダーは「カレンダー」に表示されます。"
@@ -5973,6 +6252,11 @@ msgstr "オンラインアカウントを開く"
 msgid "Add Address Book"
 msgstr "アドレス帳を追加"
 
+msgid ""
+"LDAP directories need the evolution-data-server package, which is not "
+"installed."
+msgstr ""
+
 msgid "Added in GNOME Online Accounts"
 msgstr "GNOME オンラインアカウントで追加済み"
 
@@ -6011,6 +6295,9 @@ msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
 "Evolution Data Server で管理します。設定は Evolution または GNOME の連絡先で"
 "行います。"
+
+msgid "Nothing on the server changes."
+msgstr ""
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6072,15 +6359,6 @@ msgstr "アドレス帳を再検索"
 
 msgid "Add Address Book…"
 msgstr "アドレス帳を追加…"
-
-msgid ""
-"Address books need Evolution Data Server, which is not installed. Install "
-"the evolution-data-server package (it runs without GNOME) and reopen this "
-"page."
-msgstr ""
-"アドレス帳に必要な Evolution Data Server がインストールされていません。"
-"evolution-data-server パッケージをインストールして、このページを開き直してく"
-"ださい。GNOME 以外でも動作します。"
 
 msgid "New Contacts"
 msgstr "新しい連絡先"
@@ -6144,14 +6422,17 @@ msgstr "連絡先がありません"
 msgid "Add contacts in the Contacts view to see them here."
 msgstr "「連絡先」画面で連絡先を追加すると、ここに表示されます。"
 
-msgid "Rename Address Book"
-msgstr "アドレス帳の名前を変更"
+msgid "The name is used here only."
+msgstr ""
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
 msgstr ""
 "この名前は Hylki 内でのみ使用します。GNOME の連絡先と Evolution ではアドレス"
 "帳本来の名前を使用します。"
+
+msgid "Rename Address Book"
+msgstr "アドレス帳の名前を変更"
 
 msgid "Use Its Own Name"
 msgstr "元の名前を使用"
@@ -6461,10 +6742,8 @@ msgstr "連絡先を読み込み中…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
-"books of GNOME Contacts are listed here too."
+"books of your online accounts are listed here too."
 msgstr ""
-"「+」ボタンで連絡先を追加するか、vCard または CSV ファイルをインポートしてく"
-"ださい。GNOME の連絡先のアドレス帳もここに表示されます。"
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "連絡先を検索（Ctrl+F）"
@@ -6586,9 +6865,6 @@ msgstr "移動"
 
 msgid "Act on a message"
 msgstr "メッセージの操作"
-
-msgid "Writing"
-msgstr "メッセージの作成"
 
 msgid "Everything else"
 msgstr "その他の操作"
@@ -6712,6 +6988,9 @@ msgstr "プレーンテキスト表示と書式付き表示を切り替え"
 
 msgid "Load remote content"
 msgstr "リモートコンテンツを読み込む"
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
 
 msgid "Print the message you are reading"
 msgstr "表示中のメッセージを印刷"
@@ -7542,6 +7821,9 @@ msgstr ""
 
 msgid "issued by {issuer}"
 msgstr "発行者：{issuer}"
+
+msgid "Page {page} of {pages}"
+msgstr "{page} / {pages} ページ"
 
 msgid "Paste the fingerprint they gave you"
 msgstr "相手から受け取ったフィンガープリントを貼り付けてください"
@@ -9069,9 +9351,6 @@ msgstr "メッセージを印刷"
 msgid "No PDF writer is available on this system"
 msgstr "このシステムでは PDF を作成できません"
 
-msgid "Page {page} of {pages}"
-msgstr "{page} / {pages} ページ"
-
 msgid "Save as PDF…"
 msgstr "PDF として保存…"
 
@@ -9122,15 +9401,6 @@ msgstr "見出し3"
 
 msgid "Preformatted"
 msgstr "整形済み"
-
-msgid "Bold"
-msgstr "太字"
-
-msgid "Italic"
-msgstr "斜体"
-
-msgid "Underline"
-msgstr "下線"
 
 msgid "Strikethrough"
 msgstr "取り消し線"
@@ -9316,9 +9586,6 @@ msgstr "お気に入りから削除"
 
 msgid "Add to Favorites"
 msgstr "お気に入りに追加"
-
-msgid "Apply Filters"
-msgstr "フィルターを適用"
 
 msgid "Edit Filter…"
 msgstr "フィルターを編集…"
@@ -11172,14 +11439,8 @@ msgstr "送信時にこのサイズに再圧縮する"
 msgid "Paste with Formatting"
 msgstr "書式を保持して貼り付け"
 
-msgid "Paste as Plain Text"
-msgstr "プレーンテキストとして貼り付け"
-
 msgid "Cut"
 msgstr "切り取り"
-
-msgid "Insert Emoji"
-msgstr "絵文字を挿入"
 
 msgid "Email Client"
 msgstr "メールクライアント"
@@ -11300,79 +11561,3 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
-
-#~ msgid "Reading pane right of the list, below it, or off"
-#~ msgstr "閲覧ペインの位置を一覧の右・下・非表示の順に切り替え"
-
-#~ msgid "Keys held with Ctrl or Alt are not editable. Press a key on its own."
-#~ msgstr ""
-#~ "Ctrl キーや Alt キーと組み合わせるショートカットは変更できません。キーを単"
-#~ "独で押してください。"
-
-#~ msgid "Give an action another single key."
-#~ msgstr "単一キーのショートカットを変更します。"
-
-#~ msgid "Copy All To…"
-#~ msgstr "すべて別の場所にコピー…"
-
-#~ msgid "Hover Actions"
-#~ msgstr "ポインターを重ねたときの操作"
-
-#~ msgid "Show actions on hover"
-#~ msgstr "ポインターを重ねたときに操作ボタンを表示する"
-
-#, fuzzy
-#~ msgid "Plain Emoji"
-#~ msgstr "絵文字"
-
-#, fuzzy
-#~ msgid "In one color, like the other icons."
-#~ msgstr "その他のフォルダーを含める"
-
-#, fuzzy
-#~ msgid "This emoji has no plain version."
-#~ msgstr "このアカウントにはテンプレートフォルダーがありません。"
-
-#~ msgid "This list"
-#~ msgstr "この一覧を表示"
-
-#~ msgid ""
-#~ "Move down or up the list without opening; while reading, open the next or "
-#~ "previous conversation"
-#~ msgstr "一覧で項目を開かずに上下に移動。閲覧中は次または前のスレッドを開く"
-
-#~ msgid "Next or previous message in the conversation"
-#~ msgstr "スレッド内の次または前のメッセージに移動"
-
-#~ msgid "Hylki {new} is available. You have {old}."
-#~ msgstr "Hylki {new} が利用できます。現在のバージョンは {old} です。"
-
-#~ msgid "Hylki {new} is installed. Restart to use it."
-#~ msgstr ""
-#~ "Hylki {new} をインストールしました。再起動すると新しいバージョンを使えま"
-#~ "す。"
-
-#, fuzzy
-#~ msgid ""
-#~ "Evolution Data Server keeps it. Its switch under On This Computer in "
-#~ "Settings leaves it out here instead."
-#~ msgstr ""
-#~ "Evolution Data Server が管理しています。サインイン情報は Evolution で変更"
-#~ "できます。"
-
-#~ msgid ""
-#~ "Your key signs what you send and opens what is encrypted to you. Share "
-#~ "its public half with people who write to you."
-#~ msgstr ""
-#~ "自分の鍵は、送信するメールへの署名と、自分宛てに暗号化されたメールの復号に"
-#~ "使います。メールを送ってくれる相手に公開鍵を共有してください。"
-
-#~ msgid ""
-#~ "Keys you encrypt to and check signatures with. Check a fingerprint with "
-#~ "its owner before trusting it."
-#~ msgstr ""
-#~ "相手へのメールの暗号化や、相手の署名の検証に使う鍵です。信頼する前に、所有"
-#~ "者本人とフィンガープリントを照合してください。"
-
-#~ msgid "Certificates are managed with gpgsm."
-#~ msgstr "証明書は gpgsm で管理します。"

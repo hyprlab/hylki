@@ -120,6 +120,7 @@ pub(crate) enum CalendarInput {
     Today,
     Step(i32),
     Search(String),
+    OpenSearch,
     QuickAdd(String),
     NewEvent,
     DeleteSelected,
@@ -430,6 +431,7 @@ impl Component for CalendarPage {
             }
             CalendarInput::QuickAdd(text) => self.quick_add(&text, &sender),
             CalendarInput::NewEvent => self.new_event_now(&sender),
+            CalendarInput::OpenSearch => self.open_search(),
             CalendarInput::DeleteSelected => {
                 if self.ctx.borrow().selected.is_some() {
                     self.on_ask(Ask::Delete, &sender);

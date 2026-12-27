@@ -233,10 +233,12 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   guide to the sender badge, the "or" between shortcuts in every language, and
   the Japanese translation.
 - [**Gabriele Monaco**](https://github.com/glemco) ([#834](https://github.com/hyprlab/hylki/pull/834), [#837](https://github.com/hyprlab/hylki/pull/837),
-  [#850](https://github.com/hyprlab/hylki/pull/850), [#857](https://github.com/hyprlab/hylki/pull/857)):
+  [#850](https://github.com/hyprlab/hylki/pull/850), [#857](https://github.com/hyprlab/hylki/pull/857),
+  [#864](https://github.com/hyprlab/hylki/pull/864)):
   Ctrl+T for conversation grouping, with the open message kept in view, mail
   marked read as it goes to Trash, people's names kept in replies and in the
-  reader, and a review of the Italian translation.
+  reader, the next messages kept in sight when moving through the list by
+  keyboard, and a review of the Italian translation.
 - [**Guillaume Fourrier**](https://github.com/EkilDeew) ([#839](https://github.com/hyprlab/hylki/pull/839)):
   a keychain of Hylki's own for its passwords and sign-in tokens.
 - [**Edwin Krisnha**](https://github.com/edwinkrisnha) ([#872](https://github.com/hyprlab/hylki/pull/872)):

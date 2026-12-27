@@ -151,7 +151,9 @@ static MID_PENDING: std::sync::Mutex<Vec<String>> = std::sync::Mutex::new(Vec::n
 
 /// The Message-ID a `mid:` URI (RFC 2392) names, normalized the way the cache
 /// stores them: percent-decoded, angle brackets and whitespace stripped,
-/// lowercased, and without any `/cid` part. `None` for anything else.
+/// lowercased, and without any `/cid` part. `None` for anything else, an id
+/// with a control character among them: none has one, and a line break in it
+/// would go on to the servers' line protocols.
 fn parse_mid(uri: &str) -> Option<String> {
     let rest = uri
         .strip_prefix("mid:")
@@ -174,7 +176,7 @@ fn parse_mid(uri: &str) -> Option<String> {
         .trim_end_matches('>')
         .trim()
         .to_ascii_lowercase();
-    (!id.is_empty()).then_some(id)
+    (!id.is_empty() && !id.contains(char::is_control)).then_some(id)
 }
 
 /// Route a message file (.eml) to the app (from main's `connect_open`, #398).
@@ -359,7 +361,7 @@ impl AppModel {
         // across accounts, and answers at once. Only a miss asks the
         // servers, one HEADER search per folder per account.
         let Some(id) = parse_mid(&uri) else {
-            tracing::warn!("mid: link not understood: {uri}");
+            tracing::warn!("mid: link not understood: {uri:?}");
             return;
         };
         let hits: Vec<(u32, String, u32)> = crate::cache::Cache::open()
@@ -519,6 +521,29 @@ mod tests {
         assert_eq!(super::parse_mid("mid:"), None);
         assert_eq!(super::parse_mid("mid:not-an-id"), None);
         assert_eq!(super::parse_mid("mailto:a@b.c"), None);
+    }
+
+    /// Nothing of a link that carries a line break is searched for, as it
+    /// is written and as GFile hands it over.
+    #[test]
+    fn mid_links_with_control_characters_are_refused() {
+        use gtk::prelude::FileExt;
+        for link in [
+            "mid:x%22%0D%0Aa1%20noop%0D%0A@b",
+            "mid:x%0Aa1%20noop%0A@b",
+            "mid:a%0D@b",
+            "mid:a%00@b",
+            "mid:a@b%0D%0Aa1%20noop%0D%0Ac",
+        ] {
+            assert_eq!(super::parse_mid(link), None, "{link}");
+            let opened = gtk::gio::File::for_uri(link).uri();
+            assert_eq!(super::parse_mid(&opened), None, "{opened}");
+        }
+        // A quote is part of an id like any other character.
+        assert_eq!(
+            super::parse_mid("mid:%22a%20b%22@example.com").as_deref(),
+            Some("\"a b\"@example.com")
+        );
     }
 
     #[test]
