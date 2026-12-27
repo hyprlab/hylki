@@ -10,7 +10,6 @@ use gtk::graphene;
 
 use crate::config::{HoloQuality, HoloSettings, HoloTheme};
 
-use super::gallery::takes_power;
 use super::live::{self, Hues, Moment, Wants};
 use super::place::{Made, Place};
 use super::{HoloEvent, HoloStage, State};
@@ -69,7 +68,6 @@ impl HoloStage {
         // Drawn anew at once, not when the next picture is due.
         self.0.drawn.set(0);
         self.0.gallery.follow(settings);
-        self.mark_power();
         if self.0.state.get() != State::Off {
             self.build_place();
             self.wake();
@@ -106,11 +104,6 @@ impl HoloStage {
         });
     }
 
-    /// Automatic may have found out about the card.
-    fn mark_power(&self) {
-        self.0.gallery.mark_power(takes_power(self.0.scenery.wants.get().quality));
-    }
-
     /// `place` is ready, or what the card can do of it, which is then what
     /// Automatic wants.
     fn settle_for(&self, place: Place, painter: &mut super::draw::Painter) -> Place {
@@ -120,7 +113,6 @@ impl HoloStage {
             scenery.wanted.set(is);
             scenery.makes_do.set(true);
         }
-        self.mark_power();
         is
     }
 

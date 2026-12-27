@@ -68,7 +68,7 @@ pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
 pub(crate) use slip::Marks;
 use drawer::Drawer;
-pub(crate) use gallery::{ask_for_rays, power_mark, say_no_rays, takes_power, theme_picture, Tuned};
+pub(crate) use gallery::{ask_for_rays, say_no_rays, theme_picture, ultra_mark, Tuned};
 use gallery::Gallery;
 use panel::Panel;
 pub(crate) use scene::{DeskEnd, Key};

@@ -11,7 +11,7 @@ use super::super::rows::no_truncate;
 use super::super::{PrefInput, Preferences, ViewSender};
 use crate::config::{HoloQuality, HoloTheme, RELAX_MINUTES};
 use crate::i18n::i18n;
-use crate::ui::holo::{ask_for_rays, power_mark, say_no_rays, takes_power, theme_picture};
+use crate::ui::holo::{ask_for_rays, say_no_rays, theme_picture, ultra_mark};
 use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
 /// How many themes stand side by side, and the least a picture of one is
@@ -29,8 +29,6 @@ pub(in crate::ui::preferences) struct HoloPage {
     enabled: adw::SwitchRow,
     theme: adw::PreferencesRow,
     themes: gtk::FlowBox,
-    /// On the pictures of the themes that ask much of the graphics card.
-    marks: Vec<gtk::Image>,
     resolution: adw::ComboRow,
     quality: adw::ComboRow,
     ray_tracing: adw::SwitchRow,
@@ -51,7 +49,7 @@ fn combo<T>(title: &str, choices: &[(&str, T)], on_pick: impl Fn(u32) + 'static)
 }
 
 /// One card per theme, in the order of [`HoloTheme::ALL`].
-fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> (gtk::FlowBox, Vec<gtk::Image>) {
+fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> gtk::FlowBox {
     let grid = gtk::FlowBox::new();
     grid.add_css_class("icon-gallery");
     grid.add_css_class("holo-gallery");
@@ -63,7 +61,6 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> (gtk::FlowBox, Vec<gtk::Image>) {
     grid.set_column_spacing(2);
     grid.set_row_spacing(2);
     grid.set_hexpand(true);
-    let mut marks = Vec::new();
     for theme in HoloTheme::ALL {
         let name = i18n(theme.label());
         let picture = gtk::Picture::new();
@@ -75,9 +72,8 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> (gtk::FlowBox, Vec<gtk::Image>) {
         view.set_child(Some(&picture));
         view.set_overflow(gtk::Overflow::Hidden);
         view.add_css_class("holo-theme");
-        if let Some(mark) = power_mark(theme) {
+        if let Some(mark) = ultra_mark(theme) {
             view.add_overlay(&mark);
-            marks.push(mark);
         }
         let label = gtk::Label::new(Some(&name));
         label.set_ellipsize(gtk::pango::EllipsizeMode::End);
@@ -96,7 +92,7 @@ fn gallery(on_pick: Rc<dyn Fn(HoloTheme)>) -> (gtk::FlowBox, Vec<gtk::Image>) {
             on_pick(*theme);
         }
     });
-    (grid, marks)
+    grid
 }
 
 impl HoloPage {
@@ -120,7 +116,7 @@ impl HoloPage {
         group.add(&enabled);
 
         let s = sender.clone();
-        let (themes, marks) = gallery(Rc::new(move |theme| s.input(PrefInput::SetHoloTheme(theme))));
+        let themes = gallery(Rc::new(move |theme| s.input(PrefInput::SetHoloTheme(theme))));
         let title = gtk::Label::new(Some(&i18n("Theme")));
         title.set_xalign(0.0);
         title.add_css_class("title");
@@ -178,7 +174,7 @@ impl HoloPage {
         page.add(&drawing);
 
         let can_trace = Rc::new(Cell::new(None));
-        let page = Self { page, enabled, theme, themes, marks, resolution, quality, ray_tracing, can_trace, relax, relax_after };
+        let page = Self { page, enabled, theme, themes, resolution, quality, ray_tracing, can_trace, relax, relax_after };
         page.update_view(model);
         page
     }
@@ -199,9 +195,6 @@ impl HoloPage {
         self.resolution.set_sensitive(on);
         self.quality.set_selected(index_of(HOLO_QUALITIES, &model.holo.quality));
         self.quality.set_sensitive(on);
-        for mark in &self.marks {
-            mark.set_visible(takes_power(model.holo.quality));
-        }
         let ultra = on && model.holo.quality == HoloQuality::Ultra;
         let traces = ultra && self.can_trace.get() != Some(false);
         // In this order, or showing it off would be taken for a choice.

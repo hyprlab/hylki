@@ -10,11 +10,10 @@ use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use gtk::{gdk, glib};
 
-use crate::config::{HoloQuality, HoloSettings, HoloTheme};
+use crate::config::{HoloSettings, HoloTheme};
 use crate::i18n::i18n;
 
 use super::drawer::{Drawer, EDGE};
-use super::live;
 use tune::Tune;
 pub(crate) use tune::{ask_for_rays, say_no_rays, Tuned};
 
@@ -130,8 +129,9 @@ pub(crate) fn theme_picture(theme: HoloTheme) -> Option<gdk::Texture> {
     gdk::Texture::from_bytes(&glib::Bytes::from_static(file)).ok()
 }
 
-/// The mark on the picture of a theme that is a lot of work, or none.
-pub(crate) fn power_mark(theme: HoloTheme) -> Option<gtk::Image> {
+/// The mark on the picture of a theme that has an Ultra, whatever the quality
+/// is set to, or none.
+pub(crate) fn ultra_mark(theme: HoloTheme) -> Option<gtk::Image> {
     theme.is_heavy().then(|| {
         let mark = gtk::Image::from_icon_name("hylki-gpu-symbolic");
         mark.set_halign(gtk::Align::End);
@@ -140,16 +140,6 @@ pub(crate) fn power_mark(theme: HoloTheme) -> Option<gtk::Image> {
         mark.add_css_class("holo-power");
         mark
     })
-}
-
-/// Whether that is so at `quality`: not on Medium, nor where Automatic has
-/// found the card too slow for High.
-pub(crate) fn takes_power(quality: HoloQuality) -> bool {
-    match quality {
-        HoloQuality::Medium => false,
-        HoloQuality::Auto => !live::is_slow(),
-        HoloQuality::High | HoloQuality::Ultra => true,
-    }
 }
 
 /// Where the card that leads to Settings stands among the themes.
@@ -182,7 +172,6 @@ pub(super) struct Gallery {
     cards: Vec<(HoloTheme, gtk::ToggleButton)>,
     /// Leads to the page in Settings.
     pub(super) settings: gtk::Button,
-    marks: Vec<gtk::Image>,
     /// How finely they are drawn.
     tune: Tune,
 }
@@ -193,16 +182,14 @@ impl Gallery {
         let pick = Rc::new(pick);
         let themes = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         themes.set_layout_manager(Some(Rows::of(4)));
-        let mut marks = Vec::new();
         let cards = HoloTheme::ALL.map(|theme| {
             let name = i18n(theme.label());
             let view = gtk::Overlay::new();
             if let Some(texture) = theme_picture(theme) {
                 view.set_child(Some(&picture(&texture)));
             }
-            if let Some(mark) = power_mark(theme) {
+            if let Some(mark) = ultra_mark(theme) {
                 view.add_overlay(&mark);
-                marks.push(mark);
             }
             let card = gtk::ToggleButton::new();
             card.set_child(Some(&cell(&view, &name)));
@@ -236,7 +223,7 @@ impl Gallery {
         scroller.add_css_class("holo-gallery-drawer");
         let drawer = Drawer::new(&scroller, gtk::PositionType::Top);
         drawer.linger(LINGER);
-        Self { drawer, all, cards: cards.into(), settings, marks, tune }
+        Self { drawer, all, cards: cards.into(), settings, tune }
     }
 
     pub(super) fn drawer(&self) -> &Drawer {
@@ -274,13 +261,6 @@ impl Gallery {
     pub(super) fn mark(&self, shows: HoloTheme) {
         for (theme, card) in &self.cards {
             card.set_active(*theme == shows);
-        }
-    }
-
-    /// Tell which themes ask much of the graphics card, or none.
-    pub(super) fn mark_power(&self, much: bool) {
-        for mark in &self.marks {
-            mark.set_visible(much);
         }
     }
 
