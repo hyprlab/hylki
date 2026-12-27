@@ -62,6 +62,8 @@
   a `hylki-<version>-arch-<arch>.tar.zst` for x86_64 and ARM, built against
   Arch's own libraries, so that an Arch package can be made without compiling
   Hylki.
+- **View Source is under View** (#887) in the menu of a message in the reading
+  pane, from a right click or its ⋯. It was under **More**.
 
 ## 2.3.2 — 2026-12-26
 
