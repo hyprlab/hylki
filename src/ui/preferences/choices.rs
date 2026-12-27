@@ -63,7 +63,7 @@ pub(super) const APP_THEMES: &[(&str, AppTheme)] = &[
 ];
 
 /// How finely Holo Mode's background is drawn, in combo order.
-pub(super) const HOLO_RESOLUTIONS: &[(&str, HoloResolution)] = &[
+pub(in crate::ui) const HOLO_RESOLUTIONS: &[(&str, HoloResolution)] = &[
     (i18n_noop("Automatic (up to 1080p)"), HoloResolution::Auto),
     (i18n_noop("Native"), HoloResolution::Native),
     ("1440p", HoloResolution::P1440),
@@ -73,7 +73,7 @@ pub(super) const HOLO_RESOLUTIONS: &[(&str, HoloResolution)] = &[
 ];
 
 /// How much there is in it.
-pub(super) const HOLO_QUALITIES: &[(&str, HoloQuality)] = &[
+pub(in crate::ui) const HOLO_QUALITIES: &[(&str, HoloQuality)] = &[
     (i18n_noop("Automatic"), HoloQuality::Auto),
     (i18n_noop("Medium"), HoloQuality::Medium),
     (i18n_noop("High"), HoloQuality::High),
@@ -82,12 +82,12 @@ pub(super) const HOLO_QUALITIES: &[(&str, HoloQuality)] = &[
 
 /// The value at row `index` of a combo with these choices, past the end the
 /// first.
-pub(super) fn at<T: Copy>(choices: &[(&str, T)], index: u32) -> T {
+pub(in crate::ui) fn at<T: Copy>(choices: &[(&str, T)], index: u32) -> T {
     choices.get(index as usize).unwrap_or(&choices[0]).1
 }
 
 /// The row that shows `value`.
-pub(super) fn index_of<T: PartialEq>(choices: &[(&str, T)], value: &T) -> u32 {
+pub(in crate::ui) fn index_of<T: PartialEq>(choices: &[(&str, T)], value: &T) -> u32 {
     choices.iter().position(|(_, v)| v == value).unwrap_or(0) as u32
 }
 

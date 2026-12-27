@@ -6588,7 +6588,20 @@ msgstr ""
 "• 右键单击链接，复制后在浏览器中打开\n"
 "• 更新“xdg-desktop-portal”并重新登录，可能可以修复直接打开链接的问题"
 
-msgid "Requires powerful GPU"
+msgid "This computer's graphics card has no ray tracing."
+msgstr ""
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Ray tracing"
+msgstr ""
+
+msgid "Ultra mode compatible"
 msgstr ""
 
 #, fuzzy
@@ -8441,10 +8454,6 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "专注模式"
 
-#, fuzzy
-msgid "Show the background"
-msgstr "分别显示每个账户"
-
 msgid "Relaxation timer"
 msgstr ""
 
@@ -8455,20 +8464,7 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Evolution"
 
-#, fuzzy
-msgid "Resolution"
-msgstr "Evolution"
-
-msgid "Quality"
-msgstr ""
-
-msgid "Ray tracing"
-msgstr ""
-
 msgid "Background Rendering"
-msgstr ""
-
-msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -10957,6 +10953,10 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Show the background"
+#~ msgstr "分别显示每个账户"
 
 #, fuzzy
 #~ msgid "Back to the message"

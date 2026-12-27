@@ -374,7 +374,6 @@ pub(crate) enum PrefInput {
     SetFocusMode(crate::config::FocusMode),
     ToggleHolo(bool),
     SetHoloTheme(crate::config::HoloTheme),
-    ToggleHoloBackground(bool),
     /// The rows in their combos.
     SetHoloResolution(u32),
     SetHoloQuality(u32),

@@ -35,12 +35,11 @@
   **Rainforest**; and **Coral Reef**, with fish and jellyfish that come and
   go, octopuses, squid, eels, sea horses and crabs. Pick one in
   **Settings → Holo Mode** or from the handle on the top edge of the mode itself:
-  the new scene spreads out from there behind a wave of light. The **Settings**
-  tile there opens that page over the mode, and what you change in it shows at
-  once. An icon marks the scenes that need a powerful graphics card. **Show the
-  background** in Settings turns the scene off, and **Use Holo Mode** the whole
-  mode, with its button and shortcut. **Resolution** and **Quality** fit the
-  scene to the graphics card by themselves, at 1080p at most, or as you choose.
+  the new scene spreads out from there behind a wave of light. **Resolution**
+  and **Quality** fit it to the graphics card by themselves, at 1080p at most, or
+  as you choose there, where the **Settings** tile leads to the rest. An icon
+  marks the scenes that are made for Ultra. **Use Holo Mode** in Settings turns
+  the whole mode off, with its button and shortcut.
   A computer that is too slow for a scene shows a picture of it.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
   cards, and for **Coral Reef** and **Rainforest** so far: corals with every polyp,

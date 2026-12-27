@@ -4,7 +4,7 @@
 
 use std::cell::Cell;
 use std::rc::Rc;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use gtk::prelude::*;
 use gtk::glib;
@@ -21,6 +21,11 @@ struct Inner {
     slot: Morph,
     pointer: gtk::EventControllerMotion,
     waits: Cell<bool>,
+    /// How long it stays once a menu of its own has closed, which can leave
+    /// the pointer off the drawer.
+    lingers: Cell<Duration>,
+    /// When one was last seen open.
+    menu: Cell<Option<Instant>>,
 }
 
 /// Cheap to clone.
@@ -41,7 +46,7 @@ impl Drawer {
         }
         let pointer = gtk::EventControllerMotion::new();
         slot.add_controller(pointer.clone());
-        let this = Self(Rc::new(Inner { slot, pointer, waits: Cell::new(false) }));
+        let this = Self(Rc::new(Inner { slot, pointer, waits: Cell::new(false), lingers: Cell::default(), menu: Cell::default() }));
         let weak = Rc::downgrade(&this.0);
         this.0.pointer.connect_leave(move |_| {
             if let Some(inner) = weak.upgrade() {
@@ -53,6 +58,10 @@ impl Drawer {
 
     pub(super) fn widget(&self) -> &Morph {
         &self.0.slot
+    }
+
+    pub(super) fn linger(&self, long: Duration) {
+        self.0.lingers.set(long);
     }
 
     pub(super) fn is_open(&self) -> bool {
@@ -131,9 +140,20 @@ impl Drawer {
         self.0.pointer.contains_pointer() || at().unwrap_or(false)
     }
 
+    /// Whether a menu of the drawer's is open, which is kept in mind.
+    fn has_menu(&self) -> bool {
+        let open = crate::ui::has_open_popover(self.0.slot.upcast_ref());
+        if open {
+            self.0.menu.set(Some(Instant::now()));
+        }
+        open
+    }
+
     /// Go once the pointer has stayed away, unless a menu of the drawer's is
     /// open: the pointer is in that.
     fn wait_to_close(&self) {
+        // A quick pick is over before the first look below.
+        self.has_menu();
         if self.0.waits.replace(true) {
             return;
         }
@@ -144,7 +164,10 @@ impl Drawer {
             };
             let this = Self(inner);
             if this.is_open() && !this.under_pointer() {
-                if crate::ui::has_open_popover(this.0.slot.upcast_ref()) {
+                if this.has_menu() {
+                    return glib::ControlFlow::Continue;
+                }
+                if this.0.menu.get().is_some_and(|t| t.elapsed() < this.0.lingers.get()) {
                     return glib::ControlFlow::Continue;
                 }
                 this.close();

@@ -243,10 +243,10 @@ impl AppModel {
             HoloEvent::Browse(on) => self.on_browse(on),
             HoloEvent::Tiles(range) => self.on_tiles(range),
             HoloEvent::Mails => self.look_mails(),
-            // Picking one brings back a background that was off.
             HoloEvent::Theme(theme) => {
-                self.set_holo_settings(config::HoloSettings { theme, background: true, ..self.holo.settings });
+                self.set_holo_settings(config::HoloSettings { theme, ..self.holo.settings });
             }
+            HoloEvent::Tune(tuned) => self.set_holo_settings(tuned.of(self.holo.settings)),
             HoloEvent::Settings => {
                 self.open_settings_window(sender, false, false);
                 sender.input(AppMsg::ShowSettingsPage("holo".into()));

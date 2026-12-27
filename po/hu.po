@@ -7578,7 +7578,20 @@ msgstr ""
 "• Az „xdg-desktop-portal” frissítése és az újbóli bejelentkezés megoldhatja "
 "a hivatkozások közvetlen megnyitásának problémáját"
 
-msgid "Requires powerful GPU"
+msgid "This computer's graphics card has no ray tracing."
+msgstr ""
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Frissített meghívó"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Ray tracing"
+msgstr ""
+
+msgid "Ultra mode compatible"
 msgstr ""
 
 #, fuzzy
@@ -9658,10 +9671,6 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Fókusz mód"
 
-#, fuzzy
-msgid "Show the background"
-msgstr "Minden fiók megjelenítése"
-
 msgid "Relaxation timer"
 msgstr ""
 
@@ -9672,20 +9681,7 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Frissített meghívó"
 
-#, fuzzy
-msgid "Resolution"
-msgstr "Frissített meghívó"
-
-msgid "Quality"
-msgstr ""
-
-msgid "Ray tracing"
-msgstr ""
-
 msgid "Background Rendering"
-msgstr ""
-
-msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -12524,6 +12520,10 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Show the background"
+#~ msgstr "Minden fiók megjelenítése"
 
 #, fuzzy
 #~ msgid "Back to the message"

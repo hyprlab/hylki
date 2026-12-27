@@ -7474,7 +7474,20 @@ msgstr ""
 "• Обновление пакета «xdg-desktop-portal» и повторный вход в систему могут "
 "исправить прямое открытие ссылок"
 
-msgid "Requires powerful GPU"
+msgid "This computer's graphics card has no ray tracing."
+msgstr ""
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Ray tracing"
+msgstr ""
+
+msgid "Ultra mode compatible"
 msgstr ""
 
 #, fuzzy
@@ -9490,10 +9503,6 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Режим фокусировки"
 
-#, fuzzy
-msgid "Show the background"
-msgstr "Показывать каждую учётную запись"
-
 msgid "Relaxation timer"
 msgstr ""
 
@@ -9504,20 +9513,7 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Evolution"
 
-#, fuzzy
-msgid "Resolution"
-msgstr "Evolution"
-
-msgid "Quality"
-msgstr ""
-
-msgid "Ray tracing"
-msgstr ""
-
 msgid "Background Rendering"
-msgstr ""
-
-msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -12309,6 +12305,10 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Show the background"
+#~ msgstr "Показывать каждую учётную запись"
 
 #, fuzzy
 #~ msgid "Back to the message"

@@ -41,7 +41,6 @@ pub(super) enum Place {
 impl Place {
     pub(super) fn of(settings: &HoloSettings) -> Self {
         match settings.theme {
-            _ if !settings.background => Place::Plain,
             HoloTheme::Space => Place::Space,
             HoloTheme::Meadow => Place::Meadow,
             HoloTheme::Bliss => Place::Bliss,
@@ -232,9 +231,8 @@ mod tests {
     use super::*;
 
     #[test]
-    fn without_a_background_every_theme_is_plain() {
+    fn every_theme_has_a_place() {
         for theme in HoloTheme::ALL {
-            assert_eq!(Place::of(&HoloSettings { theme, background: false, ..Default::default() }), Place::Plain);
             assert_ne!(Place::of(&HoloSettings { theme, ..Default::default() }), Place::Plain);
         }
     }

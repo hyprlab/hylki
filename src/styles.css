@@ -3491,6 +3491,33 @@ window.code-toast-window {
 .holo-to-settings .holo-scene {
   background-color: rgba(255, 255, 255, 0.08);
 }
+/* How finely they are drawn, under them: tiles as wide as a card and a
+   third. */
+.holo-gallery-drawer .holo-tune {
+  margin: 0 6px 6px 6px;
+}
+.holo-gallery-drawer button.holo-tune,
+.holo-gallery-drawer dropdown.holo-tune > button {
+  background-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+  color: white;
+  padding: 7px 12px;
+  border-radius: 11px;
+  transition: background-color 220ms ease;
+}
+.holo-gallery-drawer button.holo-tune:hover,
+.holo-gallery-drawer dropdown.holo-tune > button:hover,
+.holo-gallery-drawer dropdown.holo-tune > button:checked {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+/* Once is enough: GTK dims the tile, and the switch in it again. */
+.holo-gallery-drawer button.holo-tune:disabled switch {
+  filter: none;
+}
+.holo-tune-name {
+  font-size: 0.82em;
+  color: rgba(255, 255, 255, 0.66);
+}
 /* On the picture of a theme that takes a strong graphics card. */
 .holo-power {
   margin: 6px;

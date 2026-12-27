@@ -11,7 +11,7 @@ use super::super::rows::no_truncate;
 use super::super::{PrefInput, Preferences, ViewSender};
 use crate::config::{HoloQuality, HoloTheme, RELAX_MINUTES};
 use crate::i18n::i18n;
-use crate::ui::holo::{power_mark, takes_power, theme_picture, traces_rays};
+use crate::ui::holo::{ask_for_rays, power_mark, say_no_rays, takes_power, theme_picture};
 use crate::ui::keymap::{follow, held_is_default, Command, Shortcut};
 
 /// How many themes stand side by side, and the least a picture of one is
@@ -31,7 +31,6 @@ pub(in crate::ui::preferences) struct HoloPage {
     themes: gtk::FlowBox,
     /// On the pictures of the themes that ask much of the graphics card.
     marks: Vec<gtk::Image>,
-    background: adw::SwitchRow,
     resolution: adw::ComboRow,
     quality: adw::ComboRow,
     ray_tracing: adw::SwitchRow,
@@ -139,14 +138,6 @@ impl HoloPage {
         theme.set_child(Some(&body));
         group.add(&theme);
 
-        let background = adw::SwitchRow::new();
-        background.set_title(&i18n("Show the background"));
-        let s = sender.clone();
-        background.connect_active_notify(move |row| {
-            s.input(PrefInput::ToggleHoloBackground(row.is_active()));
-        });
-        group.add(&background);
-
         let relax = adw::SwitchRow::new();
         relax.set_title(&i18n("Relaxation timer"));
         let s = sender.clone();
@@ -180,7 +171,7 @@ impl HoloPage {
         page.add(&drawing);
 
         let can_trace = Rc::new(Cell::new(None));
-        let page = Self { page, enabled, theme, themes, marks, background, resolution, quality, ray_tracing, can_trace, relax, relax_after };
+        let page = Self { page, enabled, theme, themes, marks, resolution, quality, ray_tracing, can_trace, relax, relax_after };
         page.update_view(model);
         page
     }
@@ -193,44 +184,37 @@ impl HoloPage {
             // One that is not offered. Any card selected would replace it.
             None => self.themes.unselect_all(),
         }
-        let (on, shown) = (model.holo.enabled, model.holo.enabled && model.holo.background);
+        let on = model.holo.enabled;
         self.enabled.set_active(on);
-        self.background.set_active(model.holo.background);
-        self.background.set_sensitive(on);
         self.theme.set_sensitive(on);
-        self.themes.set_sensitive(shown);
+        self.themes.set_sensitive(on);
         self.resolution.set_selected(index_of(HOLO_RESOLUTIONS, &model.holo.resolution));
-        self.resolution.set_sensitive(shown);
+        self.resolution.set_sensitive(on);
         self.quality.set_selected(index_of(HOLO_QUALITIES, &model.holo.quality));
-        self.quality.set_sensitive(shown);
+        self.quality.set_sensitive(on);
         for mark in &self.marks {
             mark.set_visible(takes_power(model.holo.quality));
         }
-        let ultra = shown && model.holo.quality == HoloQuality::Ultra;
+        let ultra = on && model.holo.quality == HoloQuality::Ultra;
         self.ray_tracing.set_active(model.holo.ray_tracing);
         self.ray_tracing.set_sensitive(ultra && self.can_trace.get() != Some(false));
         if ultra && self.can_trace.get().is_none() {
             self.ask_the_card();
         }
         self.relax.set_active(model.holo.relax);
-        self.relax.set_sensitive(shown);
+        self.relax.set_sensitive(on);
         self.relax_after.set_value(f64::from(model.holo.relax_minutes()));
-        self.relax_after.set_sensitive(shown && model.holo.relax);
+        self.relax_after.set_sensitive(on && model.holo.relax);
     }
 
-    /// Gray the switch where no graphics card can trace rays. That takes the
-    /// Vulkan drivers a moment, so it is only asked once Ultra is picked.
+    /// Gray the switch where no graphics card can trace rays.
     fn ask_the_card(&self) {
         self.can_trace.set(Some(true));
         let (can_trace, row) = (self.can_trace.clone(), self.ray_tracing.downgrade());
-        gtk::glib::spawn_future_local(async move {
-            if gtk::gio::spawn_blocking(traces_rays).await.unwrap_or(false) {
-                return;
-            }
-            can_trace.set(Some(false));
-            if let Some(row) = row.upgrade() {
-                row.set_sensitive(false);
-                row.set_tooltip_text(Some(&i18n("This computer's graphics card has no ray tracing.")));
+        ask_for_rays(move |can| {
+            can_trace.set(Some(can));
+            if let Some(row) = row.upgrade().filter(|_| !can) {
+                say_no_rays(&row);
             }
         });
     }

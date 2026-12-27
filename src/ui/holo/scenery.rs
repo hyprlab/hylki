@@ -68,7 +68,7 @@ impl HoloStage {
         self.want_list(settings.list);
         // Drawn anew at once, not when the next picture is due.
         self.0.drawn.set(0);
-        self.0.gallery.mark(settings.background.then_some(settings.theme));
+        self.0.gallery.follow(settings);
         self.mark_power();
         if self.0.state.get() != State::Off {
             self.build_place();
@@ -84,12 +84,19 @@ impl HoloStage {
         let (w, h) = (stage.width().max(1) as f32, stage.height().max(1) as f32);
         self.0.scenery.from.set(at.map(|p| (p.x() / w, p.y() / h)));
         // GTK took the mark off a card clicked again.
-        self.0.gallery.mark(Some(theme));
+        self.0.gallery.mark(theme);
         self.emit(HoloEvent::Theme(theme));
     }
 
-    /// The card among the themes that leads to Settings.
+    /// The card among the themes that leads to Settings, and the settings
+    /// under them.
     pub(super) fn wire_gallery(&self) {
+        let weak = Rc::downgrade(&self.0);
+        self.0.gallery.connect_tuned(move |tuned| {
+            if let Some(inner) = weak.upgrade() {
+                (inner.emit)(HoloEvent::Tune(tuned));
+            }
+        });
         let weak = Rc::downgrade(&self.0);
         self.0.gallery.settings.connect_clicked(move |_| {
             if let Some(inner) = weak.upgrade().filter(|i| i.state.get() == State::On) {

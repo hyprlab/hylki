@@ -2,33 +2,32 @@
 //! the messages changes while it stays out, so one can be tried after another.
 
 use std::rc::Rc;
+use std::time::Duration;
+
+mod tune;
 
 use gtk::prelude::*;
 use gtk::subclass::prelude::*;
 use gtk::{gdk, glib};
 
-use crate::config::{HoloQuality, HoloTheme};
+use crate::config::{HoloQuality, HoloSettings, HoloTheme};
 use crate::i18n::i18n;
 
 use super::drawer::{Drawer, EDGE};
 use super::live;
+use tune::Tune;
+pub(crate) use tune::{ask_for_rays, say_no_rays, Tuned};
 
 /// How wide it is where there is room.
 const WIDE: i32 = 700;
+/// For the way back from a menu under the themes to what is beside it.
+const LINGER: Duration = Duration::from_secs(3);
 /// Between two cards.
 const GAP: i32 = 6;
 
-/// How many cards stand side by side in `w`. Every row is a full one.
-fn across(w: i32) -> i32 {
-    match w {
-        ..480 => 2,
-        _ => 4,
-    }
-}
-
-/// How wide a card is then.
-fn card_wide(w: i32) -> i32 {
-    ((w - GAP * (across(w) - 1)) / across(w)).max(1)
+/// How wide a card is with so many `across` in `w`.
+fn card_wide(across: i32, w: i32) -> i32 {
+    ((w - GAP * (across - 1)) / across).max(1)
 }
 
 fn cards_of(row: &gtk::Widget) -> impl Iterator<Item = gtk::Widget> {
@@ -36,8 +35,8 @@ fn cards_of(row: &gtk::Widget) -> impl Iterator<Item = gtk::Widget> {
 }
 
 /// How high every row is: as the highest card.
-fn row_high(all: &gtk::Widget, w: i32) -> i32 {
-    let wide = card_wide(w);
+fn row_high(all: &gtk::Widget, across: i32, w: i32) -> i32 {
+    let wide = card_wide(across, w);
     cards_of(all).map(|c| c.measure(gtk::Orientation::Vertical, wide).1).max().unwrap_or(0)
 }
 
@@ -46,7 +45,20 @@ mod imp {
 
     /// The cards in rows.
     #[derive(Default)]
-    pub struct Rows;
+    pub struct Rows {
+        /// How many stand side by side where there is room.
+        pub(super) most: std::cell::Cell<i32>,
+    }
+
+    impl Rows {
+        /// How many do in `w`. Every row is a full one.
+        fn across(&self, w: i32) -> i32 {
+            match w {
+                ..480 => (self.most.get() / 2).max(1),
+                _ => self.most.get().max(1),
+            }
+        }
+    }
 
     #[glib::object_subclass]
     impl ObjectSubclass for Rows {
@@ -65,17 +77,20 @@ mod imp {
         fn measure(&self, all: &gtk::Widget, orientation: gtk::Orientation, w: i32) -> (i32, i32, i32, i32) {
             if orientation == gtk::Orientation::Horizontal {
                 let card = cards_of(all).map(|c| c.measure(orientation, -1).0).max().unwrap_or(0);
-                let least = card * across(0) + GAP * (across(0) - 1);
+                let across = self.across(0);
+                let least = card * across + GAP * (across - 1);
                 return (least, least.max(WIDE), -1, -1);
             }
             let w = if w < 0 { WIDE } else { w };
-            let rows = (cards_of(all).count() as i32 + across(w) - 1) / across(w);
-            let whole = rows * row_high(all, w) + GAP * (rows - 1).max(0);
+            let across = self.across(w);
+            let rows = (cards_of(all).count() as i32 + across - 1) / across;
+            let whole = rows * row_high(all, across, w) + GAP * (rows - 1).max(0);
             (whole, whole, -1, -1)
         }
 
         fn allocate(&self, all: &gtk::Widget, w: i32, _: i32, _: i32) {
-            let (wide, high, across) = (card_wide(w), row_high(all, w), across(w));
+            let across = self.across(w);
+            let (wide, high) = (card_wide(across, w), row_high(all, across, w));
             let mirrored = all.direction() == gtk::TextDirection::Rtl;
             for (i, card) in (0..).zip(cards_of(all)) {
                 let (x, y) = (i % across, i / across);
@@ -88,6 +103,14 @@ mod imp {
 
 glib::wrapper! {
     pub struct Rows(ObjectSubclass<imp::Rows>) @extends gtk::LayoutManager;
+}
+
+impl Rows {
+    fn of(most: i32) -> Self {
+        let rows: Self = glib::Object::new();
+        rows.imp().most.set(most);
+        rows
+    }
 }
 
 /// A small picture of `theme`.
@@ -113,7 +136,7 @@ pub(crate) fn power_mark(theme: HoloTheme) -> Option<gtk::Image> {
         let mark = gtk::Image::from_icon_name("hylki-gpu-symbolic");
         mark.set_halign(gtk::Align::End);
         mark.set_valign(gtk::Align::Start);
-        mark.set_tooltip_text(Some(&i18n("Requires powerful GPU")));
+        mark.set_tooltip_text(Some(&i18n("Ultra mode compatible")));
         mark.add_css_class("holo-power");
         mark
     })
@@ -160,14 +183,16 @@ pub(super) struct Gallery {
     /// Leads to the page in Settings.
     pub(super) settings: gtk::Button,
     marks: Vec<gtk::Image>,
+    /// How finely they are drawn.
+    tune: Tune,
 }
 
 impl Gallery {
     /// `pick` is told the theme clicked, and its card.
     pub(super) fn new(pick: impl Fn(HoloTheme, &gtk::ToggleButton) + 'static) -> Self {
         let pick = Rc::new(pick);
-        let all = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        all.set_layout_manager(Some(glib::Object::new::<Rows>()));
+        let themes = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        themes.set_layout_manager(Some(Rows::of(4)));
         let mut marks = Vec::new();
         let cards = HoloTheme::ALL.map(|theme| {
             let name = i18n(theme.label());
@@ -186,7 +211,7 @@ impl Gallery {
             card.update_property(&[gtk::accessible::Property::Label(&name)]);
             let pick = pick.clone();
             card.connect_clicked(move |card| pick(theme, card));
-            all.append(&card);
+            themes.append(&card);
             (theme, card)
         });
         let view = gtk::Overlay::new();
@@ -200,12 +225,18 @@ impl Gallery {
         settings.add_css_class("holo-to-settings");
         settings.set_focus_on_click(false);
         settings.update_property(&[gtk::accessible::Property::Label(&i18n("Settings"))]);
-        settings.insert_after(&all, Some(&cards[SETTINGS_AT - 1].1));
+        settings.insert_after(&themes, Some(&cards[SETTINGS_AT - 1].1));
+        let tune = Tune::new();
+        let all = gtk::Box::new(gtk::Orientation::Vertical, 8);
+        all.append(&themes);
+        all.append(&tune.all);
         let scroller = gtk::ScrolledWindow::new();
         scroller.set_policy(gtk::PolicyType::Never, gtk::PolicyType::Automatic);
         scroller.set_child(Some(&all));
         scroller.add_css_class("holo-gallery-drawer");
-        Self { drawer: Drawer::new(&scroller, gtk::PositionType::Top), all, cards: cards.into(), settings, marks }
+        let drawer = Drawer::new(&scroller, gtk::PositionType::Top);
+        drawer.linger(LINGER);
+        Self { drawer, all, cards: cards.into(), settings, marks, tune }
     }
 
     pub(super) fn drawer(&self) -> &Drawer {
@@ -227,11 +258,22 @@ impl Gallery {
         });
     }
 
-    /// Mark the theme that shows, if one does. A card clicked again is let
-    /// go of by GTK, so all are set each time.
-    pub(super) fn mark(&self, shows: Option<HoloTheme>) {
+    /// `tuned` is told what is changed under the themes.
+    pub(super) fn connect_tuned(&self, tuned: impl Fn(Tuned) + 'static) {
+        self.tune.connect(tuned);
+    }
+
+    /// Everything as the settings now are.
+    pub(super) fn follow(&self, settings: &HoloSettings) {
+        self.mark(settings.theme);
+        self.tune.show(settings);
+    }
+
+    /// Mark the theme that shows. A card clicked again is let go of by GTK,
+    /// so all are set each time.
+    pub(super) fn mark(&self, shows: HoloTheme) {
         for (theme, card) in &self.cards {
-            card.set_active(Some(*theme) == shows);
+            card.set_active(*theme == shows);
         }
     }
 

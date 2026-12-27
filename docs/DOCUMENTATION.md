@@ -3091,9 +3091,10 @@ keys as usual.
   out of its way, and they spring back once it is shut. Where there is no room
   beside it they go out of sight until then.
 - The handle on the top edge opens into the themes. A click on one changes what
-  is behind the messages, and the drawer stays while the pointer is on it. The
-  **Settings** tile among them opens **Settings → Holo Mode** over the mode, which
-  stays on: what you change there shows behind it at once.
+  is behind the messages, and the drawer stays while the pointer is on it. Under
+  them are **Resolution**, **Quality** and **Ray tracing**, the same as in
+  Settings, and the scene follows at once. The **Settings** tile opens
+  **Settings → Holo Mode** over the mode, which stays on.
 - <kbd>Esc</kbd> or **Exit** at the bottom left puts the window together again.
 
 #### The message list in Holo Mode
@@ -3181,10 +3182,10 @@ rush past.
 
 **Rainforest** and **Coral Reef** are far more work for the graphics card than the
 others when **Quality** is **High** or **Ultra**, or when **Automatic** has chosen
-**High**. Their pictures then have a graphics card icon in the corner.
+**High**. Their pictures then have a graphics card icon in the corner,
+which says **Ultra mode compatible**.
 
-**Show the background** there turns all of it off, for a plain dark background
-with nothing moving in it. The background also stands still with power saver on.
+The background stands still with power saver on.
 
 **Relaxation timer** there clears the view when you leave the mode alone. After
 three idle minutes, or as many as you set from 1 to 120, the messages and all
@@ -3192,13 +3193,13 @@ the controls sink away and only the scene is left. Moving the mouse, a key, a
 click or the wheel brings everything back as it was, a reply being written
 included. The key or click that does so does nothing else, except that a letter
 typed into a reply is written there. Hylki waits while a menu, a dialog or
-Settings is open. The timer is off until you turn it on, and needs **Show the background**.
+Settings is open. The timer is off until you turn it on.
 
 While Holo Mode is on, the system does not blank or lock the screen for lack of
 input. It may again when the mode ends, or while the window is minimized or
 completely covered.
 
-Two settings under **Background Rendering** decide how much work the scene is for
+Three settings under **Background Rendering**, and in the drawer with the themes, decide how much work the scene is for
 the graphics card. Messages, arrows and drawers always have every pixel of the
 screen.
 

@@ -6956,7 +6956,20 @@ msgstr ""
 "• xdg-desktop-portal を更新して再度ログインすると、リンクを直接開けるようにな"
 "ることがあります。"
 
-msgid "Requires powerful GPU"
+msgid "This computer's graphics card has no ray tracing."
+msgstr ""
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Ray tracing"
+msgstr ""
+
+msgid "Ultra mode compatible"
 msgstr ""
 
 #, fuzzy
@@ -8897,10 +8910,6 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "集中モード"
 
-#, fuzzy
-msgid "Show the background"
-msgstr "各アカウントを表示"
-
 msgid "Relaxation timer"
 msgstr ""
 
@@ -8911,20 +8920,7 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Evolution"
 
-#, fuzzy
-msgid "Resolution"
-msgstr "Evolution"
-
-msgid "Quality"
-msgstr ""
-
-msgid "Ray tracing"
-msgstr ""
-
 msgid "Background Rendering"
-msgstr ""
-
-msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -11568,6 +11564,10 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Show the background"
+#~ msgstr "各アカウントを表示"
 
 #, fuzzy
 #~ msgid "Back to the message"

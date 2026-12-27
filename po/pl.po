@@ -7706,7 +7706,20 @@ msgstr ""
 "• Zaktualizowanie pakietu „xdg-desktop-portal” i ponowne zalogowanie się "
 "może rozwiązać problem z bezpośrednim otwieraniem odnośników"
 
-msgid "Requires powerful GPU"
+msgid "This computer's graphics card has no ray tracing."
+msgstr ""
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Zaktualizowane zaproszenie"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Ray tracing"
+msgstr ""
+
+msgid "Ultra mode compatible"
 msgstr ""
 
 #, fuzzy
@@ -9804,10 +9817,6 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Tryb skupienia"
 
-#, fuzzy
-msgid "Show the background"
-msgstr "Wyświetl poszczególne konta"
-
 msgid "Relaxation timer"
 msgstr ""
 
@@ -9818,20 +9827,7 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Zaktualizowane zaproszenie"
 
-#, fuzzy
-msgid "Resolution"
-msgstr "Zaktualizowane zaproszenie"
-
-msgid "Quality"
-msgstr ""
-
-msgid "Ray tracing"
-msgstr ""
-
 msgid "Background Rendering"
-msgstr ""
-
-msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -12670,6 +12666,10 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Show the background"
+#~ msgstr "Wyświetl poszczególne konta"
 
 #, fuzzy
 #~ msgid "Back to the message"

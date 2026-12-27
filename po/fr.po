@@ -7128,7 +7128,20 @@ msgstr ""
 "• Mettre à jour « xdg-desktop-portal » et vous reconnecter peut résoudre "
 "l’ouverture directe des liens"
 
-msgid "Requires powerful GPU"
+msgid "This computer's graphics card has no ray tracing."
+msgstr ""
+
+#, fuzzy
+msgid "Resolution"
+msgstr "Evolution"
+
+msgid "Quality"
+msgstr ""
+
+msgid "Ray tracing"
+msgstr ""
+
+msgid "Ultra mode compatible"
 msgstr ""
 
 #, fuzzy
@@ -9076,10 +9089,6 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Mode Focus"
 
-#, fuzzy
-msgid "Show the background"
-msgstr "Afficher chaque compte"
-
 msgid "Relaxation timer"
 msgstr ""
 
@@ -9090,20 +9099,7 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Evolution"
 
-#, fuzzy
-msgid "Resolution"
-msgstr "Evolution"
-
-msgid "Quality"
-msgstr ""
-
-msgid "Ray tracing"
-msgstr ""
-
 msgid "Background Rendering"
-msgstr ""
-
-msgid "This computer's graphics card has no ray tracing."
 msgstr ""
 
 msgid "Automatic uses single lines in wide windows."
@@ -11774,6 +11770,10 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Show the background"
+#~ msgstr "Afficher chaque compte"
 
 #, fuzzy
 #~ msgid "Back to the message"

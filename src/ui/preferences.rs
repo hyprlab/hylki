@@ -17,7 +17,7 @@ use std::rc::Rc;
 mod alerts;
 mod appearance;
 mod chips;
-mod choices;
+pub(in crate::ui) mod choices;
 mod composing;
 mod contacts;
 mod grammar;
@@ -720,9 +720,6 @@ impl Component for Preferences {
             }
             PrefInput::SetHoloTheme(theme) => {
                 self.set_holo(crate::config::HoloSettings { theme, ..self.holo }, &sender);
-            }
-            PrefInput::ToggleHoloBackground(background) => {
-                self.set_holo(crate::config::HoloSettings { background, ..self.holo }, &sender);
             }
             PrefInput::SetHolo(holo) => {
                 self.holo = holo;

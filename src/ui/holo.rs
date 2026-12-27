@@ -68,8 +68,7 @@ pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
 pub(crate) use slip::Marks;
 use drawer::Drawer;
-pub(crate) use gallery::{power_mark, takes_power, theme_picture};
-pub(in crate::ui) use live::traces_rays;
+pub(crate) use gallery::{ask_for_rays, power_mark, say_no_rays, takes_power, theme_picture, Tuned};
 use gallery::Gallery;
 use panel::Panel;
 pub(crate) use scene::{DeskEnd, Key};
@@ -105,6 +104,8 @@ pub(crate) enum HoloEvent {
     Mails,
     /// A theme was picked.
     Theme(HoloTheme),
+    /// How finely it is drawn was changed.
+    Tune(Tuned),
     /// To the page of the mode in Settings, over it.
     Settings,
     /// What is being written can be written on.

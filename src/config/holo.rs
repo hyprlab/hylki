@@ -113,9 +113,6 @@ pub(crate) struct HoloSettings {
     pub(crate) enabled: bool,
     #[serde(default)]
     pub(crate) theme: HoloTheme,
-    /// The theme shows behind the messages; off, it is plain and still there.
-    #[serde(default = "default_on")]
-    pub(crate) background: bool,
     #[serde(default)]
     pub(crate) resolution: HoloResolution,
     #[serde(default)]
@@ -154,7 +151,6 @@ impl Default for HoloSettings {
         Self {
             enabled: true,
             theme: HoloTheme::default(),
-            background: true,
             resolution: HoloResolution::default(),
             quality: HoloQuality::default(),
             ray_tracing: true,

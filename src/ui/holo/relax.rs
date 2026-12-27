@@ -191,10 +191,10 @@ impl Relax {
 }
 
 impl HoloStage {
-    /// The timer by the settings. With no place to look at there is none.
+    /// The timer by the settings.
     pub(super) fn set_relax(&self, settings: &HoloSettings) {
         let after = Duration::from_secs(60 * u64::from(settings.relax_minutes()));
-        let wanted = (settings.relax && settings.background).then(|| hurried().unwrap_or(after));
+        let wanted = settings.relax.then(|| hurried().unwrap_or(after));
         if self.0.relax.after.replace(wanted) != wanted {
             self.touch();
             self.arm();
