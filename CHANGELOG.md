@@ -29,6 +29,7 @@
   show beside their actions while they are on.
 - **Fixed: typing after Ctrl+Shift+K searched everything**, not actions only.
   The `>` it opens with was selected, so the first letter replaced it.
+- **Fixed: Esc did not close the command palette.**
 - **Filters that never run by themselves** (#888). **Run only when you apply
   filters**, in a filter's editor, keeps it away from arriving mail, for a
   cleanup you start yourself.

@@ -165,6 +165,15 @@ pub(crate) fn show(parent: &impl IsA<gtk::Widget>, entries: Vec<Entry>, typed: &
             }
         });
     }
+    // The search takes Esc for itself, so the dialog never sees it.
+    {
+        let dialog = dialog.downgrade();
+        search.connect_stop_search(move |_| {
+            if let Some(dialog) = dialog.upgrade() {
+                dialog.close();
+            }
+        });
+    }
     // The arrows move through the rows while the typing stays in the search.
     {
         let keys = gtk::EventControllerKey::new();
