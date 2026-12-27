@@ -233,6 +233,8 @@ pub(crate) enum ComposeInput {
     /// Show a recipient row, with the field rows if a compact reply has
     /// them folded away, and put the cursor in it (#491).
     FocusField(Field),
+    /// What an editing key does to the body, asked for by name.
+    Body(super::keys::BodyEdit),
     AddAttachments(Vec<std::path::PathBuf>),
     RemoveAttachment(usize),
     OpenContacts,

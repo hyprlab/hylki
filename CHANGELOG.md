@@ -27,6 +27,10 @@
   unread, select by kind, zoom, load remote content, plain text, fullscreen,
   the classic layout, a tag to add or remove and more. Single keys and Gmail's
   show beside their actions while they are on.
+- **The composer's and the calendar's shortcuts are in the palette too**, at
+  the top, while you are writing or the calendar is on show: send, attach
+  files, go to Cc, bold, insert an emoji, find in the text and more in the
+  composer; new event, today, the views and search in the calendar.
 - **Fixed: typing after Ctrl+Shift+K searched everything**, not actions only.
   The `>` it opens with was selected, so the first letter replaced it.
 - **Fixed: Esc did not close the command palette.**

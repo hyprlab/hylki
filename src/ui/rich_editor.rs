@@ -340,6 +340,22 @@ impl RichEditor {
         }
     }
 
+    /// Whether the body is rich text, neither plain nor a source.
+    pub(super) fn is_rich(&self) -> bool {
+        !self.plain.get() && self.source.get().is_none()
+    }
+
+    /// An editing command of the document's, as the format bar's buttons
+    /// run it.
+    pub(super) fn command(&self, name: &str) {
+        exec(&self.webview, &format!("document.execCommand('{name}')"));
+    }
+
+    /// Open the emoji chooser at the caret.
+    pub(super) fn pick_emoji(&self) {
+        show_emoji_chooser(&self.webview, &self.stack);
+    }
+
     /// Ctrl+F (#825): open the find bar, close it from inside it, or bring
     /// the keyboard back to it. Not over the preview, which is no text to
     /// edit.

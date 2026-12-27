@@ -76,6 +76,13 @@ const COMPOSER: &[&str] = &[
     "<Control><Shift>t",
 ];
 
+/// Those, as the table spells each and as it is shown.
+#[cfg(test)]
+pub(crate) fn composer_keys() -> Vec<(&'static str, String)> {
+    let shown = |s: &str| Combo::parse(s).map(|c| c.label().replace("Return", "Enter"));
+    COMPOSER.iter().map(|s| (*s, shown(s).unwrap_or_default())).collect()
+}
+
 fn lists(table: &[&str], combo: &Combo) -> bool {
     table.iter().any(|s| Combo::parse(s).as_ref() == Some(combo))
 }

@@ -44,7 +44,8 @@ use cloud::not_signed_in;
 pub(crate) use format::forget_zoom;
 use format::{markdown_body, session_zoom, theme_switch, zoom_chip, SHOWCASE_PLAIN_LOG};
 use host::{fold_on_first_map, set_toggle_icon, size_for_host, COMPOSE_MIN_WIDTH};
-pub(crate) use keys::composer_key;
+pub(crate) use keys::{composer_key, BodyEdit};
+pub(crate) use merge_fields::FieldTarget;
 pub(crate) use messages::{ComposeInput, ComposeOutput};
 pub(crate) use model::Compose;
 use send::{pick_send_time, start_autosave};
@@ -53,7 +54,7 @@ use showcase::showcase_hooks;
 use signature::sig_html;
 use subject::wire_subject;
 use suggest::{load_suggestions, wire_recipient_rows};
-pub(crate) use types::{ComposeAccount, ComposeInit, ComposePrefill, Original};
+pub(crate) use types::{ComposeAccount, ComposeInit, ComposePrefill, Field, Original};
 
 #[relm4::component(pub(crate))]
 impl Component for Compose {
@@ -862,6 +863,7 @@ impl Component for Compose {
 
                 ComposeInput::Zoom(step) => self.on_zoom(step),
                 ComposeInput::Find => self.editor.toggle_find(),
+                ComposeInput::Body(edit) => self.on_body_edit(edit),
                 ComposeInput::EditorDark(on) => self.on_editor_dark(on),
                 ComposeInput::SetThemeSwitchShown(on) => self.theme_switch.set_visible(on),
                 ComposeInput::SetEditorTheme(pick) => self.on_set_editor_theme(pick),

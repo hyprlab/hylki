@@ -29,6 +29,27 @@ pub(crate) fn composer_key(
     }
 }
 
+/// What the body's own editing keys do, for the command palette, which has
+/// no key to hand the editor.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum BodyEdit {
+    Bold,
+    Italic,
+    Underline,
+    Emoji,
+    PasteText,
+}
+
+impl ComposeInput {
+    /// Whether this means nothing in a body without formatting.
+    pub(crate) fn needs_formatting(&self) -> bool {
+        matches!(
+            self,
+            ComposeInput::Body(BodyEdit::Bold | BodyEdit::Italic | BodyEdit::Underline)
+        )
+    }
+}
+
 /// Ctrl+ (or Ctrl+=, for layouts where + needs Shift), Ctrl- and Ctrl+0,
 /// keypad included, as the zoom step they ask for: the reader's keys.
 pub(super) fn zoom_key(keyval: gtk::gdk::Key, state: gtk::gdk::ModifierType) -> Option<i8> {
@@ -105,6 +126,24 @@ fn cycle_focus(root: &gtk::Widget, direction: gtk::DirectionType) {
 }
 
 impl Compose {
+    /// Whether the body takes bold, italic and the rest: not in plain text,
+    /// nor in HTML or Markdown source.
+    pub(crate) fn formats_text(&self) -> bool {
+        self.editor.is_rich()
+    }
+
+    /// Handles [`ComposeInput::Body`].
+    pub(super) fn on_body_edit(&self, edit: BodyEdit) {
+        self.editor.grab_focus();
+        match edit {
+            BodyEdit::Bold => self.editor.command("bold"),
+            BodyEdit::Italic => self.editor.command("italic"),
+            BodyEdit::Underline => self.editor.command("underline"),
+            BodyEdit::Emoji => self.editor.pick_emoji(),
+            BodyEdit::PasteText => self.editor.paste(rich_editor::PasteAs::Text),
+        }
+    }
+
     pub(super) fn install_keys(&self, root: &adw::BreakpointBin, sender: &ComponentSender<Self>) {
         // Drive the suggestion list from a single capture-phase key handler on
         // the window — the toplevel sees every key first, regardless of focus.

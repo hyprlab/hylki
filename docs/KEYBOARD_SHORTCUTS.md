@@ -227,7 +227,7 @@ These work with or without single-key shortcuts too, and most can be
 
 | Key | What it does |
 | --- | --- |
-| <kbd>Ctrl+K</kbd> | Command palette: type to find an action, a folder, a view, a tag or a smart folder, and Enter runs it; start with `>` for actions only. Every shortcut of the main window that applies at that moment is there with its key, apart from the arrow keys and Gmail's cursor keys |
+| <kbd>Ctrl+K</kbd> | Command palette: type to find an action, a folder, a view, a tag or a smart folder, and Enter runs it; start with `>` for actions only. Every shortcut that applies at that moment is there with its key, apart from the list's arrow keys and Gmail's cursor keys. While you are writing, the composer's come first; in the calendar, the calendar's |
 | <kbd>Ctrl+Shift+K</kbd> | Command palette with `>` already typed: actions only |
 | <kbd>Delete</kbd> | Delete the selected messages, or the message you are reading, in the main window or its own |
 | <kbd>Backspace</kbd> | Delete the selected messages, with the list focused |

@@ -15,6 +15,7 @@ use crate::ui::sidebar::CtxAction;
 
 use super::filter_run::FilterScope;
 use super::palette_actions::{contacts_key, key_of, view_key};
+use super::palette_here::merged;
 use super::read_history::HistoryStep;
 use super::types::UnifiedView;
 use super::{AppModel, AppMsg};
@@ -232,14 +233,15 @@ fn help_sections(scheme: Scheme) -> Vec<(String, Vec<(String, String)>)> {
 }
 
 impl AppModel {
-    /// What the command palette offers now (#399): the actions that apply
-    /// to what is open or selected, then the views, every account's folders
-    /// and the tags.
+    /// What the command palette offers now (#399): what the composer or the
+    /// calendar in use has keys for, the actions that apply to what is open
+    /// or selected, then the views, every account's folders and the tags.
     pub(super) fn command_palette_entries(
         &self,
         sender: &ComponentSender<Self>,
     ) -> Vec<crate::ui::command_palette::Entry> {
         use crate::ui::command_palette::Entry;
+        let here = self.here_entries();
         let mut out = Vec::new();
         let action = i18n("Action");
         let mut add = |title: String, detail: &str, key: &str, msg: fn() -> AppMsg| {
@@ -331,9 +333,12 @@ impl AppModel {
         add(i18n("Check for New Mail"), &action, &key_of(Shortcut::Refresh), || {
             AppMsg::Refresh
         });
-        add(i18n("Search Messages"), &action, &key_of(Shortcut::Search), || {
-            AppMsg::OpenListSearch
-        });
+        // In a composer or the calendar that searches there, which they list.
+        if here.is_empty() {
+            add(i18n("Search Messages"), &action, &key_of(Shortcut::Search), || {
+                AppMsg::OpenListSearch
+            });
+        }
         add(i18n("Expand or Collapse the Sidebar"), &action, &key_of(Shortcut::Run(Command::Sidebar)), || {
             AppMsg::ToggleSidebar
         });
@@ -502,7 +507,7 @@ impl AppModel {
                 Box::new(move || AppMsg::SmartSelected(id.clone())),
             );
         }
-        out
+        merged(here, out)
     }
 
     /// A plain window listing every keyboard shortcut.
