@@ -145,8 +145,7 @@ impl Sidebar {
         // Freeze the sidebar's last-rendered pixels over the swap: even with
         // the scroll pinned, tearing down and recreating every row can
         // shimmer for a frame. The snapshot covers the rebuild and lifts a
-        // few frames later, once the fresh tree has painted beneath it —
-        // identical pixels, so the crossover is invisible. The snapshot is of
+        // few frames later, once the fresh tree has its layout. The snapshot is of
         // the overlay's whole child (pinned block + scroller + footer),
         // matching the area the freeze-frame Picture stretches over.
         //
@@ -172,14 +171,21 @@ impl Sidebar {
                 }
                 let pending = self.freeze_timer.borrow_mut().take();
                 if let Some(prev) = pending {
+                    // Keep the last visible frame through a burst of rebuilds.
+                    // The live rows are transparent until the timer fires.
                     prev.remove();
+                } else {
+                    if !area.is_mapped() || area.width() <= 0 || area.height() <= 0 {
+                        return (scroller, saved_scroll);
+                    }
+                    let live = gtk::WidgetPaintable::new(Some(&area));
+                    freeze.set_paintable(Some(&live.current_image()));
+                    freeze.set_size_request(area.width(), -1);
                 }
-                let live = gtk::WidgetPaintable::new(Some(&area));
-                freeze.set_paintable(Some(&live.current_image()));
-                freeze.set_size_request(area.width().max(1), -1);
                 freeze.set_opacity(1.0);
                 freeze.set_visible(true);
                 if rail_toggle {
+                    area.set_opacity(1.0);
                     let target = adw::CallbackAnimationTarget::new({
                         let freeze = freeze.clone();
                         move |v| freeze.set_opacity(v)
@@ -198,12 +204,16 @@ impl Sidebar {
                     *self.freeze_fade.borrow_mut() = Some(anim.clone());
                     anim.play();
                 } else {
+                    // The snapshot has a transparent background. Painting the
+                    // same glyphs under it doubles their antialiased edges.
+                    area.set_opacity(0.0);
                     let timer =
                         gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(80), {
                             let freeze = freeze.clone();
                             let slot = self.freeze_timer.clone();
                             move || {
                                 slot.borrow_mut().take();
+                                area.set_opacity(1.0);
                                 freeze.set_visible(false);
                             }
                         });
