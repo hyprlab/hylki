@@ -57,25 +57,24 @@ fn flight(kind: Kind) -> Flight {
     }
 }
 
-/// How quickly what a landing set swinging comes to rest, for each number of
-/// how a bird holds itself.
+/// How quickly what a landing set moving comes to rest, for each number of how
+/// a bird holds itself. Its muscles take all of it up: it goes down on its
+/// legs once and comes up again, and nothing swings past where it belongs.
 fn settles(kind: Kind, n: usize) -> (f32, f32) {
     let quick = match kind {
-        Kind::Owl => 6.6,
-        Kind::Dove => 13.0,
-        _ => 17.0,
+        Kind::Owl => 4.4,
+        Kind::Dove => 8.5,
+        _ => 11.0,
     };
-    match n {
-        // The body: forward over its feet, down on its legs, and back.
-        AT..YAW => (quick, 0.30),
-        YAW..REACH => (quick * 0.9, 0.42),
-        REACH..FEET => (quick * 1.5, 0.80),
-        FEET..TAILS => (40.0, 1.0),
-        TAILS..WINGS => (quick * 0.9, 0.45),
+    let quick = match n {
+        // The head is held stiller than the body, and the feet have hold.
+        REACH..FEET => quick * 1.5,
+        FEET..TAILS => 40.0,
         // The wings stay out for balance before they shut.
-        WINGS..FOLDS => (quick * 1.25, 0.55),
-        _ => (quick, 1.0),
-    }
+        WINGS..FOLDS => quick * 1.25,
+        _ => quick,
+    };
+    (quick, 1.0)
 }
 
 /// How high its middle is over a place.
@@ -464,7 +463,7 @@ impl Bird {
         let rises = if owl { 1.18 } else { 1.12 };
         let pitch = mix(mix(self.leans(from.on), 0.16 + 0.55 * climbs, gone), rises, in_);
         let mut p = at(since);
-        p[2] += if owl { 0.022 } else { 0.012 } * -(phase - 0.5).sin() * strong * gone * (1.0 - in_ * 0.6);
+        p[2] += if owl { 0.022 } else { 0.012 } * -(phase - 0.5).sin() * strong * gone * (1.0 - in_);
         let mut h = Held { at: p, yaw, pitch, roll: bank, reach: self.rests(), looks: [0.0, 0.25 * climbs * (1.0 - in_), -0.5 * bank], ..Held::default() };
         h.tail = [mix(-0.05, 0.62, in_), mix(1.6, 3.6, in_.max(1.0 - gone))];
         h.wings = [arm, hand, sweep, 1.0 - step(0.0, if owl { 0.30 } else { 0.09 }, since)];
@@ -585,11 +584,10 @@ impl Bird {
             }
             h.fluff = 0.7 * preens;
         }
-        // Once it has sat for a moment it shakes its feathers into place.
+        // Once it has sat for a moment it raises its feathers and lays them
+        // into place. Its body stays where it is.
         let shakes = step(1.7, 2.1, since) * step(3.4, 2.7, since) * f32::from(owl || luck(own + 51.0, 1.0) > 0.45);
         h.fluff = h.fluff.max(shakes);
-        h.roll += 0.055 * shakes * (since * if owl { 34.0 } else { 62.0 }).sin();
-        looks[2] += 0.10 * shakes * (since * if owl { 30.0 } else { 55.0 }).sin();
         // A flick of the tail now and then.
         let beat = time * 0.37 + luck(self.own, 8.0);
         let flick = (-((beat.fract() - 0.1) / 0.022).powi(2)).exp() * f32::from(!owl);
@@ -643,6 +641,50 @@ mod tests {
                     last = Some((pose.mid, goes, head));
                 } else {
                     last = Some((pose.mid, [0.0; 3], head));
+                }
+            }
+        }
+    }
+
+    /// How often something turns back by more than `least`.
+    fn turns_back(all: &[f32], least: f32) -> usize {
+        let (mut low, mut high, mut way, mut turns) = (all[0], all[0], 0, 0);
+        for v in all {
+            (low, high) = (low.min(*v), high.max(*v));
+            if way >= 0 && *v < high - least {
+                turns += usize::from(way > 0);
+                (way, low) = (-1, *v);
+            } else if way <= 0 && *v > low + least {
+                turns += usize::from(way < 0);
+                (way, high) = (1, *v);
+            }
+        }
+        turns
+    }
+
+    #[test]
+    fn it_comes_down_once_and_does_not_wobble() {
+        for bird in woods().iter().flatten() {
+            let f = frame(bird.kind);
+            for (k, stay) in bird.stays.iter().enumerate() {
+                if stay.sets_out >= stay.there || stay.spot.on == On::Away {
+                    continue;
+                }
+                // On the snow it soon walks off.
+                let long = if stay.spot.on == On::Snow { 0.7 } else if bird.kind == Kind::Owl { 4.5 } else { 3.4 };
+                let held: Vec<Held> = (0..(long * 60.0) as usize).map(|n| bird.held(k, stay.there + n as f32 / 60.0)).collect();
+                let (s, c) = stay.spot.yaw.sin_cos();
+                // Down on its legs and up again, forward and back.
+                let ways: [(&str, f32, usize, Box<dyn Fn(&Held) -> f32>); 5] = [
+                    ("down", 0.03 * f.high, 2, Box::new(|h| h.at[2])),
+                    ("ahead", 0.05 * f.high, 2, Box::new(move |h| h.at[0] * c + h.at[1] * s)),
+                    ("aside", 0.05 * f.high, 2, Box::new(move |h| h.at[1] * c - h.at[0] * s)),
+                    ("pitch", 0.05, 2, Box::new(|h| h.pitch)),
+                    ("roll", 0.03, 1, Box::new(|h| h.roll)),
+                ];
+                for (name, least, most, of) in ways {
+                    let turns = turns_back(&held.iter().map(of).collect::<Vec<_>>(), least);
+                    assert!(turns <= most, "{:?} goes {turns} times back and forth ({name}) at {}", bird.kind, stay.there);
                 }
             }
         }
