@@ -1192,13 +1192,50 @@ fn render_expanded_message(
                                                 .tooltip("Copy sender email"),
                                         ),
                                 )
-                                .child(
+                                .child(if msg.date.starts_with("Sent ·") {
+                                    pill_tag(
+                                        tokens,
+                                        tokens.positive_soft,
+                                        tokens.positive,
+                                        format!("✓ {}", msg.date),
+                                    )
+                                    .into_any_element()
+                                } else if msg.date.starts_with("Sending")
+                                    || msg.date.starts_with("Scheduled")
+                                {
+                                    pill_tag(
+                                        tokens,
+                                        tokens.accent_soft,
+                                        tokens.accent,
+                                        msg.date.clone(),
+                                    )
+                                    .into_any_element()
+                                } else if msg.date.starts_with("Queued")
+                                    || msg.date.starts_with("Send unconfirmed")
+                                {
+                                    pill_tag(
+                                        tokens,
+                                        tokens.notice_soft,
+                                        tokens.notice,
+                                        msg.date.clone(),
+                                    )
+                                    .into_any_element()
+                                } else if msg.date.starts_with("Send failed") {
+                                    pill_tag(
+                                        tokens,
+                                        tokens.negative_soft,
+                                        tokens.negative,
+                                        msg.date.clone(),
+                                    )
+                                    .into_any_element()
+                                } else {
                                     div()
                                         .flex_shrink_0()
                                         .text_size(px(tokens.text(TYPE_DETAIL)))
                                         .text_color(tokens.text_muted)
-                                        .child(msg.date.clone()),
-                                ),
+                                        .child(msg.date.clone())
+                                        .into_any_element()
+                                }),
                         )
                         .child(
                             div()

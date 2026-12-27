@@ -21,25 +21,24 @@ use gpui_kit::component::{Selectable as _, Sizable as _};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     AppContext as _, Context, Entity, EventEmitter, FocusHandle, Focusable,
-    InteractiveElement as _, IntoElement, KeyDownEvent, ParentElement as _, Render,
-    StatefulInteractiveElement as _, Styled as _, Subscription, Task, Window, canvas, div, px,
+    InteractiveElement as _, IntoElement, KeyDownEvent, MouseButton, ParentElement as _, Pixels,
+    Point, Render, StatefulInteractiveElement as _, Styled as _, Subscription, Task, Window,
+    canvas, div, px,
 };
 
 use crate::store::{
-    ComposeDraft, ComposeFont, EmailSignature, MailStore, QuickSnippet, RichComposeOptions,
-    SendLaterPreset, TextAlign, apply_merge_vars, compose_body_to_plain, compose_rich_to_html,
-    parse_mass_recipients,
+    ComposeDraft, ComposeFont, ComposerDockMode, EmailSignature, MailStore, QuickSnippet,
+    RichComposeOptions, SendLaterPreset, TextAlign, apply_merge_vars, compose_body_to_plain,
+    compose_rich_to_html, parse_mass_recipients,
 };
 use crate::ui::atoms::{
-    DialogAlign, DialogBodyMode, DialogConfig, DialogHeight, action_btn, dialog_bounds,
-    dialog_shell, hairline_h, hairline_v, input_shell, kit_btn, pill_tag, row_bond, row_peer,
-    toolbar_bar,
+    action_btn, dialog_bounds, hairline_h, hairline_v, input_shell, kit_btn, pill_tag, row_bond,
+    row_peer, surface, toolbar_bar,
 };
 use crate::ui::icons;
-use crate::ui::motion;
 use crate::ui::tokens::{
-    ButtonTone, RADIUS_MD, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12, SurfaceLayer,
-    TYPE_BODY_S, TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM,
+    ButtonTone, RADIUS_CONTAINER, RADIUS_MD, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12,
+    SurfaceLayer, TYPE_BODY_S, TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM,
 };
 use crate::views::blitz_pane::{
     RenderedTile, blitz_cache_key, lookup_cached_snapshot, render_static_preview_tiles,
@@ -54,6 +53,8 @@ use crate::views::signature_editor::{
 pub enum ComposerEvent {
     Send(ComposeDraft),
     Discard,
+    SetDockMode(ComposerDockMode),
+    StartDrag(Point<Pixels>),
 }
 
 const SPLIT_MIN_VIEWPORT_W: f32 = 820.0;
@@ -158,6 +159,7 @@ pub struct ComposerView {
     draft_id: String,
     account_id: String,
     in_reply_to: Option<String>,
+    dock_mode: ComposerDockMode,
     agent_draft_id: Option<String>,
     agent_note: Option<String>,
     to_input: Entity<InputState>,
@@ -200,6 +202,7 @@ impl EventEmitter<ComposerEvent> for ComposerView {}
 impl ComposerView {
     pub fn new(
         draft: ComposeDraft,
+        dock_mode: ComposerDockMode,
         store: Entity<MailStore>,
         window: &mut Window,
         cx: &mut Context<Self>,
@@ -287,12 +290,14 @@ impl ComposerView {
         let obs = cx.observe(&store, |_, _, cx| cx.notify());
 
         let wide_viewport = f32::from(window.viewport_size().width) >= 960.0;
+        let prefer_split = mass_mode || (dock_mode == ComposerDockMode::Floating && wide_viewport);
         Self {
             focus_handle: cx.focus_handle(),
             store,
             draft_id: draft.id,
             account_id: draft.account_id,
             in_reply_to: draft.in_reply_to,
+            dock_mode,
             agent_draft_id: draft.agent_draft_id,
             agent_note,
             to_input,
@@ -303,7 +308,7 @@ impl ComposerView {
             mass_mode,
             mass_recipients_input,
             show_cc_bcc,
-            view_mode: if mass_mode || wide_viewport {
+            view_mode: if prefer_split {
                 ComposerViewMode::SplitLive
             } else {
                 ComposerViewMode::Write
@@ -332,6 +337,13 @@ impl ComposerView {
             preview_tiles: Vec::new(),
             _preview_task: None,
             _obs: obs,
+        }
+    }
+
+    pub fn set_dock_mode(&mut self, mode: ComposerDockMode, cx: &mut Context<Self>) {
+        if self.dock_mode != mode {
+            self.dock_mode = mode;
+            cx.notify();
         }
     }
 
@@ -779,7 +791,6 @@ impl Render for ComposerView {
         } else {
             "New Message"
         };
-        let reduced = motion::prefers_reduced(prefs.reduced_motion, cx);
 
         // Data-driven formatting toolbar (secondary tools collapse into "More" below 760px)
         let mut fmt_left = row_bond(&tokens).flex_wrap();
@@ -1559,7 +1570,20 @@ impl Render for ComposerView {
             }
         };
 
+        let is_floating = self.dock_mode == ComposerDockMode::Floating;
+        let dock_mode_now = self.dock_mode;
+        let e_drag = entity.clone();
+
         let header = toolbar_bar(&tokens)
+            .when(is_floating, |el| {
+                el.cursor_grab()
+                    .on_mouse_down(MouseButton::Left, move |ev, _, cx| {
+                        cx.stop_propagation();
+                        e_drag.update(cx, |_, cx| {
+                            cx.emit(ComposerEvent::StartDrag(ev.position));
+                        });
+                    })
+            })
             .child(
                 row_peer(&tokens)
                     .child(
@@ -1569,6 +1593,14 @@ impl Render for ComposerView {
                             .text_color(tokens.text_primary)
                             .child(title),
                     )
+                    .when(is_floating, |el| {
+                        el.child(
+                            div()
+                                .text_size(px(tokens.text(TYPE_DETAIL)))
+                                .text_color(tokens.text_muted)
+                                .child("Drag to move"),
+                        )
+                    })
                     .when(!accounts.is_empty(), |el| {
                         let accts = accounts.clone();
                         let cur_id = self.account_id.clone();
@@ -1676,6 +1708,70 @@ impl Render for ComposerView {
                                 }
                                 cx.notify();
                             });
+                        })
+                    })
+                    .child({
+                        let e_dock = entity.clone();
+                        let dock_icon = match dock_mode_now {
+                            ComposerDockMode::DockedBelow => icons::arrow_down(),
+                            ComposerDockMode::DockedAbove => icons::arrow_up(),
+                            ComposerDockMode::Floating => icons::external_link(),
+                        };
+                        kit_btn(
+                            "composer-dock-menu",
+                            ButtonTone::Quiet,
+                            Some(dock_icon),
+                            Some(dock_mode_now.label()),
+                            Some("Move composer: Below email, Above email, or Draggable floating"),
+                        )
+                        .xsmall()
+                        .dropdown_caret(true)
+                        .dropdown_menu(move |menu, _window, _cx| {
+                            let e1 = e_dock.clone();
+                            let e2 = e_dock.clone();
+                            let e3 = e_dock.clone();
+                            menu.item(
+                                PopupMenuItem::new("Dock below email")
+                                    .icon(icons::arrow_down())
+                                    .checked(dock_mode_now == ComposerDockMode::DockedBelow)
+                                    .on_click(move |_, _, cx| {
+                                        e1.update(cx, |this, cx| {
+                                            this.dock_mode = ComposerDockMode::DockedBelow;
+                                            cx.emit(ComposerEvent::SetDockMode(
+                                                ComposerDockMode::DockedBelow,
+                                            ));
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
+                            .item(
+                                PopupMenuItem::new("Dock above email")
+                                    .icon(icons::arrow_up())
+                                    .checked(dock_mode_now == ComposerDockMode::DockedAbove)
+                                    .on_click(move |_, _, cx| {
+                                        e2.update(cx, |this, cx| {
+                                            this.dock_mode = ComposerDockMode::DockedAbove;
+                                            cx.emit(ComposerEvent::SetDockMode(
+                                                ComposerDockMode::DockedAbove,
+                                            ));
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
+                            .item(
+                                PopupMenuItem::new("Pop out (Draggable)")
+                                    .icon(icons::external_link())
+                                    .checked(dock_mode_now == ComposerDockMode::Floating)
+                                    .on_click(move |_, _, cx| {
+                                        e3.update(cx, |this, cx| {
+                                            this.dock_mode = ComposerDockMode::Floating;
+                                            cx.emit(ComposerEvent::SetDockMode(
+                                                ComposerDockMode::Floating,
+                                            ));
+                                            cx.notify();
+                                        });
+                                    }),
+                            )
                         })
                     })
                     .child({
@@ -2133,24 +2229,58 @@ impl Render for ComposerView {
             })
             .into_any_element();
 
-        dialog_shell(
-            &tokens,
-            window,
-            &self.focus_handle,
-            DialogConfig {
-                id: "composer-modal",
-                max_w,
-                max_h: 820.0,
-                align: DialogAlign::Center,
-                height: DialogHeight::Fill,
-                body_mode: DialogBodyMode::FlexPane,
-                reduced_motion: reduced,
-            },
-            header,
-            body,
-            Some(footer),
-            cx.listener(Self::on_key_down),
-            cx.listener(|_, _, _, cx| cx.emit(ComposerEvent::Discard)),
-        )
+        if is_floating {
+            let (float_w, float_h) = dialog_bounds(window, max_w.min(720.0), 600.0);
+            surface(&tokens, SurfaceLayer::Elevated)
+                .id("composer-floating")
+                .w(px(float_w))
+                .h(px(float_h))
+                .rounded(px(RADIUS_CONTAINER))
+                .overflow_hidden()
+                .flex()
+                .flex_col()
+                .track_focus(&self.focus_handle)
+                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+                .on_mouse_down(MouseButton::Right, |_, _, cx| cx.stop_propagation())
+                .on_click(|_, _, cx| cx.stop_propagation())
+                .on_key_down(cx.listener(Self::on_key_down))
+                .child(div().w_full().flex_shrink_0().child(header))
+                .child(hairline_h(&tokens))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_h_0()
+                        .w_full()
+                        .overflow_hidden()
+                        .flex()
+                        .flex_col()
+                        .child(body),
+                )
+                .child(hairline_h(&tokens))
+                .child(div().w_full().flex_shrink_0().child(footer))
+        } else {
+            surface(&tokens, SurfaceLayer::Layer1)
+                .id("composer-docked")
+                .size_full()
+                .overflow_hidden()
+                .flex()
+                .flex_col()
+                .track_focus(&self.focus_handle)
+                .on_key_down(cx.listener(Self::on_key_down))
+                .child(div().w_full().flex_shrink_0().child(header))
+                .child(hairline_h(&tokens))
+                .child(
+                    div()
+                        .flex_1()
+                        .min_h_0()
+                        .w_full()
+                        .overflow_hidden()
+                        .flex()
+                        .flex_col()
+                        .child(body),
+                )
+                .child(hairline_h(&tokens))
+                .child(div().w_full().flex_shrink_0().child(footer))
+        }
     }
 }

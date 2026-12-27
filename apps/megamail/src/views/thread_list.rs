@@ -1,6 +1,7 @@
 //! Organized, date-grouped Spectrum 2 thread list (`Layer2`) backed by `v_virtual_list`
 //! with Filter/Sort/Layout dropdowns, pill `TabBar` splits, real avatars, and row context menus.
 
+use std::collections::{HashMap, HashSet};
 use std::ops::Range;
 use std::rc::Rc;
 use std::sync::Arc;
@@ -20,9 +21,10 @@ use gpui_kit::{
     px, size,
 };
 
+use crate::store::triage::{parse_date_range_bound, unix_now};
 use crate::store::{
-    ActionTarget, DmarcStatus, FilterMode, FolderKind, LayoutMode, MailAction, MailStore,
-    SnoozePreset, SortMode, SplitKind, ThreadRow,
+    ActionTarget, DmarcStatus, FilterMode, FolderKind, GroupMode, LayoutMode, MailAction,
+    MailStore, SnoozePreset, SortMode, SplitKind, ThreadRow, TimeRange,
 };
 use crate::ui::atoms::{
     date_group_header, empty_state, hairline_h, hairline_v, kit_btn, pill_tag, row_bond, row_peer,
@@ -165,59 +167,331 @@ pub enum ThreadListEvent {
 }
 
 #[derive(Clone, Debug)]
+struct BundleEntry {
+    key: String,
+    sender_name: String,
+    sender_email: String,
+    avatar_path: Option<std::path::PathBuf>,
+    type_label: String,
+    latest_timestamp: String,
+    latest_snippet: String,
+    latest_ts: i64,
+    total_count: usize,
+    unread_count: usize,
+    thread_indices: Vec<usize>,
+    expanded: bool,
+}
+
+#[derive(Clone, Debug)]
 enum ListEntry {
     Header { label: String, count: usize },
-    Thread(usize),
+    Bundle(Box<BundleEntry>),
+    Thread { idx: usize, indented: bool },
+}
+
+struct BuiltListEntries {
+    entries: Vec<ListEntry>,
+    item_sizes: Rc<Vec<Size<Pixels>>>,
+    thread_to_entry: Vec<usize>,
+    bundle_count: usize,
 }
 
 fn build_list_entries(
     threads: &[Arc<ThreadRow>],
+    group_mode: GroupMode,
+    expanded_bundles: &HashSet<String>,
     header_h: f32,
     row_h: f32,
-) -> (Vec<ListEntry>, Rc<Vec<Size<Pixels>>>, Vec<usize>) {
-    let mut entries = Vec::with_capacity(threads.len() + 4);
-    let mut sizes = Vec::with_capacity(threads.len() + 4);
-    let mut thread_to_entry = vec![0usize; threads.len()];
+) -> BuiltListEntries {
+    let mut entries = Vec::with_capacity(threads.len() + 8);
+    let mut sizes = Vec::with_capacity(threads.len() + 8);
+    let mut thread_to_entry = vec![usize::MAX; threads.len()];
 
-    let mut i = 0;
-    while i < threads.len() {
-        let group = if threads[i].date_group.is_empty() {
-            "Earlier"
-        } else {
-            threads[i].date_group.as_str()
-        };
-        let mut end = i + 1;
-        while end < threads.len() {
-            let next_group = if threads[end].date_group.is_empty() {
+    if !group_mode.is_bundled() {
+        let mut i = 0;
+        while i < threads.len() {
+            let group = if threads[i].date_group.is_empty() {
                 "Earlier"
             } else {
-                threads[end].date_group.as_str()
+                threads[i].date_group.as_str()
             };
-            if next_group != group {
-                break;
+            let mut end = i + 1;
+            while end < threads.len() {
+                let next_group = if threads[end].date_group.is_empty() {
+                    "Earlier"
+                } else {
+                    threads[end].date_group.as_str()
+                };
+                if next_group != group {
+                    break;
+                }
+                end += 1;
             }
-            end += 1;
+            let count = end - i;
+            entries.push(ListEntry::Header {
+                label: group.to_owned(),
+                count,
+            });
+            sizes.push(size(px(1.0), px(header_h)));
+            for (idx, slot) in thread_to_entry.iter_mut().enumerate().take(end).skip(i) {
+                *slot = entries.len();
+                entries.push(ListEntry::Thread {
+                    idx,
+                    indented: false,
+                });
+                sizes.push(size(px(1.0), px(row_h)));
+            }
+            i = end;
         }
-        let count = end - i;
-        entries.push(ListEntry::Header {
-            label: group.to_owned(),
-            count,
-        });
-        sizes.push(size(px(1.0), px(header_h)));
-        for idx in i..end {
-            thread_to_entry[idx] = entries.len();
-            entries.push(ListEntry::Thread(idx));
-            sizes.push(size(px(1.0), px(row_h)));
-        }
-        i = end;
+        return BuiltListEntries {
+            entries,
+            item_sizes: Rc::new(sizes),
+            thread_to_entry,
+            bundle_count: 0,
+        };
     }
 
-    (entries, Rc::new(sizes), thread_to_entry)
+    // Separate Pinned threads at the top, then cluster all remaining threads by semantic email type.
+    let mut pinned_indices: Vec<usize> = Vec::new();
+    let mut key_to_slot: HashMap<String, usize> = HashMap::new();
+    let mut clusters: Vec<Vec<usize>> = Vec::new();
+
+    for (idx, row) in threads.iter().enumerate() {
+        if row.date_group == "Pinned" {
+            pinned_indices.push(idx);
+            continue;
+        }
+        let key = if row.email_type_key.is_empty() {
+            format!("{}::{}", row.sender_email, row.subject)
+        } else {
+            row.email_type_key.clone()
+        };
+        if let Some(&slot) = key_to_slot.get(&key) {
+            clusters[slot].push(idx);
+        } else {
+            let slot = clusters.len();
+            key_to_slot.insert(key, slot);
+            clusters.push(vec![idx]);
+        }
+    }
+
+    if !pinned_indices.is_empty() {
+        entries.push(ListEntry::Header {
+            label: "Pinned".to_owned(),
+            count: pinned_indices.len(),
+        });
+        sizes.push(size(px(1.0), px(header_h)));
+        for idx in pinned_indices {
+            thread_to_entry[idx] = entries.len();
+            entries.push(ListEntry::Thread {
+                idx,
+                indented: false,
+            });
+            sizes.push(size(px(1.0), px(row_h)));
+        }
+    }
+
+    enum ClusterItem {
+        Bundle(Box<BundleEntry>),
+        Single { idx: usize, ts: i64 },
+    }
+
+    let mut bundles: Vec<BundleEntry> = Vec::new();
+    let mut singles: Vec<(usize, i64)> = Vec::new();
+    let mut mixed: Vec<ClusterItem> = Vec::new();
+
+    for mut idxs in clusters {
+        idxs.sort_by(|&a, &b| threads[b].timestamp_secs.cmp(&threads[a].timestamp_secs));
+        let lead = &threads[idxs[0]];
+        if idxs.len() == 1 {
+            match group_mode {
+                GroupMode::ByTypeCount => singles.push((idxs[0], lead.timestamp_secs)),
+                GroupMode::ByTypeNewest | GroupMode::None => mixed.push(ClusterItem::Single {
+                    idx: idxs[0],
+                    ts: lead.timestamp_secs,
+                }),
+            }
+        } else {
+            let key = if lead.email_type_key.is_empty() {
+                format!("{}::{}", lead.sender_email, lead.subject)
+            } else {
+                lead.email_type_key.clone()
+            };
+            let unread_count = idxs.iter().filter(|&&i| threads[i].unread).count();
+            let type_label = if lead.email_type_label.is_empty() {
+                lead.subject.clone()
+            } else {
+                lead.email_type_label.clone()
+            };
+            let entry = BundleEntry {
+                expanded: expanded_bundles.contains(&key),
+                key,
+                sender_name: if lead.sender_name.is_empty() {
+                    lead.sender_email.clone()
+                } else {
+                    lead.sender_name.clone()
+                },
+                sender_email: lead.sender_email.clone(),
+                avatar_path: lead.avatar_path.clone(),
+                type_label,
+                latest_timestamp: lead.timestamp.clone(),
+                latest_snippet: lead.snippet.clone(),
+                latest_ts: lead.timestamp_secs,
+                total_count: idxs.len(),
+                unread_count,
+                thread_indices: idxs,
+            };
+            match group_mode {
+                GroupMode::ByTypeCount => bundles.push(entry),
+                GroupMode::ByTypeNewest | GroupMode::None => {
+                    mixed.push(ClusterItem::Bundle(Box::new(entry)))
+                }
+            }
+        }
+    }
+
+    let bundle_count = match group_mode {
+        GroupMode::ByTypeCount => {
+            bundles.sort_by(|a, b| {
+                b.total_count
+                    .cmp(&a.total_count)
+                    .then(b.latest_ts.cmp(&a.latest_ts))
+            });
+            singles.sort_by_key(|a| std::cmp::Reverse(a.1));
+            let bc = bundles.len();
+            if !bundles.is_empty() {
+                let bundled_total: usize = bundles.iter().map(|b| b.total_count).sum();
+                entries.push(ListEntry::Header {
+                    label: format!("Email types · {bc} groups"),
+                    count: bundled_total,
+                });
+                sizes.push(size(px(1.0), px(header_h)));
+                for bundle in bundles {
+                    let expanded = bundle.expanded;
+                    let child_idxs = bundle.thread_indices.clone();
+                    let bundle_entry_idx = entries.len();
+                    entries.push(ListEntry::Bundle(Box::new(bundle)));
+                    sizes.push(size(px(1.0), px(row_h)));
+                    for idx in child_idxs {
+                        if expanded {
+                            thread_to_entry[idx] = entries.len();
+                            entries.push(ListEntry::Thread {
+                                idx,
+                                indented: true,
+                            });
+                            sizes.push(size(px(1.0), px(row_h)));
+                        } else {
+                            thread_to_entry[idx] = bundle_entry_idx;
+                        }
+                    }
+                }
+            }
+            if !singles.is_empty() {
+                entries.push(ListEntry::Header {
+                    label: "Individual".to_owned(),
+                    count: singles.len(),
+                });
+                sizes.push(size(px(1.0), px(header_h)));
+                for (idx, _) in singles {
+                    thread_to_entry[idx] = entries.len();
+                    entries.push(ListEntry::Thread {
+                        idx,
+                        indented: false,
+                    });
+                    sizes.push(size(px(1.0), px(row_h)));
+                }
+            }
+            bc
+        }
+        GroupMode::ByTypeNewest | GroupMode::None => {
+            mixed.sort_by(|a, b| {
+                let ts_a = match a {
+                    ClusterItem::Bundle(x) => x.latest_ts,
+                    ClusterItem::Single { ts, .. } => *ts,
+                };
+                let ts_b = match b {
+                    ClusterItem::Bundle(x) => x.latest_ts,
+                    ClusterItem::Single { ts, .. } => *ts,
+                };
+                ts_b.cmp(&ts_a)
+            });
+            let bc = mixed
+                .iter()
+                .filter(|m| matches!(m, ClusterItem::Bundle(_)))
+                .count();
+            let total_non_pinned = threads.len().saturating_sub(
+                entries
+                    .iter()
+                    .filter(|e| matches!(e, ListEntry::Thread { .. }))
+                    .count(),
+            );
+            if total_non_pinned > 0 {
+                let label = if bc > 0 {
+                    format!("Grouped by type · {bc} bundles")
+                } else {
+                    "Grouped by type".to_owned()
+                };
+                entries.push(ListEntry::Header {
+                    label,
+                    count: total_non_pinned,
+                });
+                sizes.push(size(px(1.0), px(header_h)));
+            }
+            for item in mixed {
+                match item {
+                    ClusterItem::Bundle(bundle) => {
+                        let expanded = bundle.expanded;
+                        let child_idxs = bundle.thread_indices.clone();
+                        let bundle_entry_idx = entries.len();
+                        entries.push(ListEntry::Bundle(bundle));
+                        sizes.push(size(px(1.0), px(row_h)));
+                        for idx in child_idxs {
+                            if expanded {
+                                thread_to_entry[idx] = entries.len();
+                                entries.push(ListEntry::Thread {
+                                    idx,
+                                    indented: true,
+                                });
+                                sizes.push(size(px(1.0), px(row_h)));
+                            } else {
+                                thread_to_entry[idx] = bundle_entry_idx;
+                            }
+                        }
+                    }
+                    ClusterItem::Single { idx, .. } => {
+                        thread_to_entry[idx] = entries.len();
+                        entries.push(ListEntry::Thread {
+                            idx,
+                            indented: false,
+                        });
+                        sizes.push(size(px(1.0), px(row_h)));
+                    }
+                }
+            }
+            bc
+        }
+    };
+
+    BuiltListEntries {
+        entries,
+        item_sizes: Rc::new(sizes),
+        thread_to_entry,
+        bundle_count,
+    }
 }
 
 pub struct ThreadListView {
     store: Entity<MailStore>,
     search_input: Entity<InputState>,
+    range_from_input: Entity<InputState>,
+    range_to_input: Entity<InputState>,
+    show_custom_range: bool,
+    custom_range_error: Option<String>,
+    expanded_bundles: HashSet<String>,
+    bundle_expand_version: u64,
+    cached_bundle_expand_version: u64,
+    cached_group_mode: GroupMode,
+    bundle_count: usize,
     scroll_handle: VirtualListScrollHandle,
     cached_version: u64,
     cached_row_height_bits: u32,
@@ -239,6 +513,16 @@ impl ThreadListView {
                 .clean_on_escape()
                 .default_value(initial_q)
         });
+        let range_from_input = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("From (e.g. 2026-12-20 or 7d)")
+                .clean_on_escape()
+        });
+        let range_to_input = cx.new(|cx| {
+            InputState::new(window, cx)
+                .placeholder("To (e.g. today or 2026-12-27)")
+                .clean_on_escape()
+        });
 
         let sub_input = cx.subscribe_in(&search_input, window, {
             let store = store.clone();
@@ -253,11 +537,32 @@ impl ThreadListView {
             }
         });
 
+        let on_range_event = |this: &mut Self,
+                              _: &Entity<InputState>,
+                              ev: &InputEvent,
+                              _: &mut Window,
+                              cx: &mut Context<Self>| match ev {
+            InputEvent::PressEnter { .. } => this.apply_custom_range(cx),
+            InputEvent::Change if this.custom_range_error.take().is_some() => cx.notify(),
+            _ => {}
+        };
+        let sub_from = cx.subscribe_in(&range_from_input, window, on_range_event);
+        let sub_to = cx.subscribe_in(&range_to_input, window, on_range_event);
+
         let sub_store = cx.observe(&store, |_, _, cx| cx.notify());
 
         Self {
             store,
             search_input,
+            range_from_input,
+            range_to_input,
+            show_custom_range: false,
+            custom_range_error: None,
+            expanded_bundles: HashSet::new(),
+            bundle_expand_version: 0,
+            cached_bundle_expand_version: u64::MAX,
+            cached_group_mode: GroupMode::None,
+            bundle_count: 0,
             scroll_handle: VirtualListScrollHandle::new(),
             cached_version: u64::MAX,
             cached_row_height_bits: 0,
@@ -265,13 +570,140 @@ impl ThreadListView {
             entries: Vec::new(),
             item_sizes: Rc::new(Vec::new()),
             thread_to_entry: Vec::new(),
-            _subscriptions: vec![sub_input, sub_store],
+            _subscriptions: vec![sub_input, sub_from, sub_to, sub_store],
         }
+    }
+
+    fn toggle_bundle(&mut self, key: String, cx: &mut Context<Self>) {
+        if !self.expanded_bundles.remove(&key) {
+            self.expanded_bundles.insert(key);
+        }
+        self.bundle_expand_version = self.bundle_expand_version.wrapping_add(1);
+        cx.notify();
+    }
+
+    fn apply_custom_range(&mut self, cx: &mut Context<Self>) {
+        let from_raw = self.range_from_input.read(cx).value().trim().to_owned();
+        let to_raw = self.range_to_input.read(cx).value().trim().to_owned();
+        let now = unix_now();
+        if from_raw.is_empty() && to_raw.is_empty() {
+            self.custom_range_error = None;
+            self.show_custom_range = false;
+            self.store.update(cx, |s, cx| {
+                s.set_time_range(TimeRange::AllTime);
+                cx.notify();
+            });
+            cx.notify();
+            return;
+        }
+        let start_ts = if from_raw.is_empty() {
+            i64::MIN
+        } else {
+            let Some(ts) = parse_date_range_bound(&from_raw, now, false) else {
+                self.custom_range_error = Some(
+                    "Invalid From date. Try YYYY-MM-DD, '7d', 'Dec 20', or 'yesterday'.".into(),
+                );
+                cx.notify();
+                return;
+            };
+            ts
+        };
+        let end_ts = if to_raw.is_empty() {
+            i64::MAX
+        } else {
+            let Some(ts) = parse_date_range_bound(&to_raw, now, true) else {
+                self.custom_range_error =
+                    Some("Invalid To date. Try YYYY-MM-DD, 'today', or 'Dec 27'.".into());
+                cx.notify();
+                return;
+            };
+            ts
+        };
+        if start_ts > end_ts {
+            self.custom_range_error = Some("From date must be on or before To date.".into());
+            cx.notify();
+            return;
+        }
+        let label = match (from_raw.is_empty(), to_raw.is_empty()) {
+            (false, false) => format!("{from_raw} → {to_raw}"),
+            (false, true) => format!("From {from_raw}"),
+            (true, false) => format!("Until {to_raw}"),
+            (true, true) => "All time".into(),
+        };
+        self.custom_range_error = None;
+        self.store.update(cx, |s, cx| {
+            s.set_time_range(TimeRange::Custom {
+                start_ts,
+                end_ts,
+                label,
+            });
+            cx.notify();
+        });
+        cx.notify();
     }
 
     pub fn focus_search(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.search_input
             .update(cx, |input, cx| input.focus(window, cx));
+    }
+
+    /// Navigate threads in visual list order (matching bundle order when grouped).
+    /// Returns `true` if navigation was handled against the rendered entries.
+    pub fn move_visual_selection(&mut self, delta: isize, cx: &mut Context<Self>) -> bool {
+        if !self.cached_group_mode.is_bundled() || self.entries.is_empty() {
+            return false;
+        }
+        let ordered: Vec<(usize, usize)> = self
+            .entries
+            .iter()
+            .enumerate()
+            .filter_map(|(entry_idx, entry)| match entry {
+                ListEntry::Thread { idx, .. } => Some((entry_idx, *idx)),
+                ListEntry::Bundle(b) if !b.expanded => {
+                    b.thread_indices.first().map(|&idx| (entry_idx, idx))
+                }
+                _ => None,
+            })
+            .collect();
+        if ordered.is_empty() {
+            return false;
+        }
+        let target_entry = {
+            let store = self.store.read(cx);
+            let threads = store.visible_threads();
+            let current_pos = store
+                .selected_thread_id()
+                .and_then(|sel| {
+                    ordered.iter().position(|&(entry_idx, tidx)| {
+                        if threads.get(tidx).is_some_and(|t| t.id == sel) {
+                            return true;
+                        }
+                        if let Some(ListEntry::Bundle(b)) = self.entries.get(entry_idx) {
+                            return b
+                                .thread_indices
+                                .iter()
+                                .any(|&i| threads.get(i).is_some_and(|t| t.id == sel));
+                        }
+                        false
+                    })
+                })
+                .unwrap_or(0);
+            let next_pos =
+                (current_pos as isize + delta).clamp(0, (ordered.len() - 1) as isize) as usize;
+            let (entry_idx, tidx) = ordered[next_pos];
+            let next_id = threads.get(tidx).map(|t| t.id.clone());
+            (entry_idx, next_id)
+        };
+        if let (entry_idx, Some(tid)) = target_entry {
+            self.store.update(cx, |s, cx| {
+                s.select_thread(Some(tid));
+                cx.notify();
+            });
+            self.scroll_handle
+                .scroll_to_item(entry_idx, ScrollStrategy::Nearest);
+            return true;
+        }
+        false
     }
 
     pub fn scroll_selected_into_view(&self, cx: &Context<Self>) {
@@ -283,7 +715,9 @@ impl ThreadListView {
         let Some(thread_idx) = threads.iter().position(|t| t.id == sel_id) else {
             return;
         };
-        if let Some(&entry_idx) = self.thread_to_entry.get(thread_idx) {
+        if let Some(&entry_idx) = self.thread_to_entry.get(thread_idx)
+            && entry_idx != usize::MAX
+        {
             self.scroll_handle
                 .scroll_to_item(entry_idx, ScrollStrategy::Nearest);
         }
@@ -313,7 +747,32 @@ impl ThreadListView {
                     ListEntry::Header { label, count } => {
                         Some(date_group_header(&tokens, label, *count).into_any_element())
                     }
-                    ListEntry::Thread(thread_idx) => {
+                    ListEntry::Bundle(bundle) => {
+                        let thread_ids: Vec<String> = bundle
+                            .thread_indices
+                            .iter()
+                            .filter_map(|&idx| threads.get(idx).map(|t| t.id.clone()))
+                            .collect();
+                        let contains_selected = !bundle.expanded
+                            && selected_id.is_some_and(|sel| thread_ids.iter().any(|id| id == sel));
+                        Some(
+                            render_bundle_row(
+                                entry_idx,
+                                bundle,
+                                contains_selected,
+                                thread_ids,
+                                Rc::clone(&move_targets),
+                                &tokens,
+                                store_handle.clone(),
+                                list_entity.clone(),
+                            )
+                            .into_any_element(),
+                        )
+                    }
+                    ListEntry::Thread {
+                        idx: thread_idx,
+                        indented,
+                    } => {
                         let row = threads.get(*thread_idx)?;
                         let selected = selected_id == Some(row.id.as_str());
                         let checked = store.is_checked(&row.id);
@@ -323,6 +782,7 @@ impl ThreadListView {
                             render_thread_row(
                                 *thread_idx,
                                 row.as_ref(),
+                                *indented,
                                 selected,
                                 checked,
                                 pinned,
@@ -344,9 +804,306 @@ impl ThreadListView {
 }
 
 #[allow(clippy::too_many_arguments)]
+fn render_bundle_row(
+    entry_idx: usize,
+    bundle: &BundleEntry,
+    contains_selected: bool,
+    thread_ids: Vec<String>,
+    move_targets: Rc<[FolderKind]>,
+    tokens: &S2Tokens,
+    store: Entity<MailStore>,
+    list_entity: Entity<ThreadListView>,
+) -> impl IntoElement {
+    let hover_bg = tokens.hover_bg;
+    let group_name: SharedString = format!("bundle-row-{entry_idx}").into();
+    let toggle_key = bundle.key.clone();
+    let list_toggle = list_entity.clone();
+    let target = ActionTarget::Threads(thread_ids.clone());
+    let bundle_label_sel = format!("{} · {}", bundle.sender_name, bundle.type_label);
+
+    let quick_actions = {
+        let store_sel = store.clone();
+        let ids_sel = thread_ids.clone();
+        let label_sel = bundle_label_sel.clone();
+        div()
+            .invisible()
+            .group_hover(group_name.clone(), |s| s.visible())
+            .absolute()
+            .right(px(tokens.pad_x()))
+            .top_0()
+            .bottom_0()
+            .flex()
+            .items_center()
+            .child(
+                row_bond(tokens)
+                    .px(px(tokens.gap_bond()))
+                    .py(px(2.0))
+                    .rounded(px(RADIUS_MD))
+                    .bg(tokens.surface(SurfaceLayer::Elevated))
+                    .border_1()
+                    .border_color(tokens.border)
+                    .shadow(tokens.shadow_elevated())
+                    .child(action_btn(
+                        ("bundle-done", entry_idx),
+                        ButtonTone::Quiet,
+                        icons::check(),
+                        None,
+                        "Done — archive all in group",
+                        false,
+                        &store,
+                        target.clone(),
+                        MailAction::Archive,
+                    ))
+                    .child(action_btn(
+                        ("bundle-read", entry_idx),
+                        ButtonTone::Quiet,
+                        icons::mail(),
+                        None,
+                        "Mark all read in group",
+                        false,
+                        &store,
+                        target.clone(),
+                        MailAction::SetRead(true),
+                    ))
+                    .child(
+                        kit_btn(
+                            ("bundle-select", entry_idx),
+                            ButtonTone::Quiet,
+                            Some(icons::shield_check()),
+                            None,
+                            Some("Select all emails in this group"),
+                        )
+                        .xsmall()
+                        .on_click(move |_, _, cx| {
+                            cx.stop_propagation();
+                            store_sel.update(cx, |s, cx| {
+                                s.select_threads_checked(&ids_sel, &label_sel);
+                                cx.notify();
+                            });
+                        }),
+                    )
+                    .child(action_btn(
+                        ("bundle-trash", entry_idx),
+                        ButtonTone::Quiet,
+                        icons::trash(),
+                        None,
+                        "Move all in group to Trash",
+                        false,
+                        &store,
+                        target.clone(),
+                        MailAction::Trash,
+                    )),
+            )
+    };
+
+    let row_bg = if contains_selected {
+        tokens.selected_bg
+    } else if bundle.expanded {
+        tokens.surface(SurfaceLayer::Layer1)
+    } else {
+        tokens.surface(SurfaceLayer::Layer2)
+    };
+
+    let store_ctx = store.clone();
+    let ids_ctx = thread_ids;
+    let label_ctx = bundle_label_sel;
+    let move_targets_ctx = move_targets;
+
+    div()
+        .id(("bundle-row", entry_idx))
+        .group(group_name)
+        .relative()
+        .w_full()
+        .h(px(tokens.row_height()))
+        .pl(px(tokens.gap_bond()))
+        .pr(px(tokens.pad_x()))
+        .py(px(tokens.pad_y()))
+        .bg(row_bg)
+        .border_b_1()
+        .border_color(tokens.border)
+        .flex()
+        .flex_row()
+        .items_center()
+        .gap(px(tokens.gap_peer()))
+        .cursor_pointer()
+        .hover(move |s| s.bg(hover_bg))
+        .on_click(move |_, _, cx| {
+            let key = toggle_key.clone();
+            list_toggle.update(cx, |view, cx| view.toggle_bundle(key, cx));
+        })
+        .child(
+            row_bond(tokens)
+                .flex_shrink_0()
+                .child(icons::icon(
+                    if bundle.expanded {
+                        icons::chevron_down()
+                    } else {
+                        icons::chevron_right()
+                    },
+                    13.0,
+                    tokens.text_muted,
+                ))
+                .child(sender_avatar(
+                    tokens,
+                    &bundle.sender_email,
+                    &bundle.sender_name,
+                    bundle.avatar_path.as_deref(),
+                    28.0,
+                )),
+        )
+        .child(
+            div()
+                .flex_1()
+                .min_w_0()
+                .flex()
+                .flex_col()
+                .gap(px(2.0))
+                .child(
+                    div()
+                        .w_full()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .justify_between()
+                        .gap(px(tokens.gap_peer()))
+                        .child(
+                            row_bond(tokens)
+                                .min_w_0()
+                                .flex_1()
+                                .overflow_hidden()
+                                .child(
+                                    div()
+                                        .min_w_0()
+                                        .truncate()
+                                        .text_size(px(tokens.text(TYPE_TITLE_S)))
+                                        .font_weight(WEIGHT_BOLD)
+                                        .text_color(tokens.text_primary)
+                                        .child(bundle.sender_name.clone()),
+                                )
+                                .child(pill_tag(
+                                    tokens,
+                                    if bundle.unread_count > 0 {
+                                        tokens.accent_soft
+                                    } else {
+                                        tokens.gray_100
+                                    },
+                                    if bundle.unread_count > 0 {
+                                        tokens.accent
+                                    } else {
+                                        tokens.text_secondary
+                                    },
+                                    bundle.total_count.to_string(),
+                                ))
+                                .when(bundle.unread_count > 0, |el| {
+                                    let unread_lbl = if bundle.unread_count == bundle.total_count {
+                                        "all unread".to_owned()
+                                    } else {
+                                        format!("{} new", bundle.unread_count)
+                                    };
+                                    el.child(pill_tag(
+                                        tokens,
+                                        tokens.gray_100,
+                                        tokens.text_secondary,
+                                        unread_lbl,
+                                    ))
+                                }),
+                        )
+                        .child(
+                            div()
+                                .flex_shrink_0()
+                                .text_size(px(tokens.text(TYPE_DETAIL)))
+                                .font_weight(if bundle.unread_count > 0 {
+                                    WEIGHT_BOLD
+                                } else {
+                                    WEIGHT_REGULAR
+                                })
+                                .text_color(if bundle.unread_count > 0 {
+                                    tokens.accent
+                                } else {
+                                    tokens.text_muted
+                                })
+                                .child(bundle.latest_timestamp.clone()),
+                        ),
+                )
+                .child(
+                    div()
+                        .w_full()
+                        .min_w_0()
+                        .truncate()
+                        .text_size(px(tokens.text(TYPE_BODY_S)))
+                        .font_weight(if bundle.unread_count > 0 {
+                            WEIGHT_MEDIUM
+                        } else {
+                            WEIGHT_REGULAR
+                        })
+                        .text_color(tokens.text_secondary)
+                        .child(if bundle.latest_snippet.is_empty() {
+                            bundle.type_label.clone()
+                        } else {
+                            format!("{} — {}", bundle.type_label, bundle.latest_snippet)
+                        }),
+                ),
+        )
+        .child(quick_actions)
+        .context_menu(move |mut menu, _window, _cx| {
+            let store_s = store_ctx.clone();
+            let ids_s = ids_ctx.clone();
+            let lbl_s = label_ctx.clone();
+            let batch_target = ActionTarget::Threads(ids_ctx.clone());
+            menu = menu
+                .item(
+                    PopupMenuItem::new(format!("Select all ({})", ids_s.len()))
+                        .icon(icons::shield_check())
+                        .on_click(move |_, _, cx| {
+                            store_s.update(cx, |s, cx| {
+                                s.select_threads_checked(&ids_s, &lbl_s);
+                                cx.notify();
+                            });
+                        }),
+                )
+                .item(action_menu_item(
+                    format!("Archive all ({})", ids_ctx.len()),
+                    icons::archive(),
+                    &store_ctx,
+                    batch_target.clone(),
+                    MailAction::Archive,
+                ))
+                .item(action_menu_item(
+                    "Mark all read",
+                    icons::mail(),
+                    &store_ctx,
+                    batch_target.clone(),
+                    MailAction::SetRead(true),
+                ))
+                .separator();
+            for dest in move_targets_ctx.iter() {
+                if matches!(dest, FolderKind::Archive | FolderKind::Trash) {
+                    continue;
+                }
+                let dest_label = dest.label();
+                menu = menu.item(action_menu_item(
+                    format!("Move all to {dest_label}"),
+                    folder_menu_icon(dest),
+                    &store_ctx,
+                    batch_target.clone(),
+                    MailAction::MoveTo(dest_label),
+                ));
+            }
+            menu.separator().item(action_menu_item(
+                format!("Move all ({}) to Trash", ids_ctx.len()),
+                icons::trash(),
+                &store_ctx,
+                batch_target,
+                MailAction::Trash,
+            ))
+        })
+}
+
+#[allow(clippy::too_many_arguments)]
 fn render_thread_row(
     idx: usize,
     row: &ThreadRow,
+    indented: bool,
     selected: bool,
     checked: bool,
     pinned: bool,
@@ -590,11 +1347,18 @@ fn render_thread_row(
         .relative()
         .w_full()
         .h(px(tokens.row_height()))
-        .pl(px(tokens.gap_bond()))
+        .pl(px(if indented {
+            tokens.gap_bond() + 18.0
+        } else {
+            tokens.gap_bond()
+        }))
         .pr(px(tokens.pad_x()))
         .py(px(tokens.pad_y()))
         .bg(row_bg)
         .border_b_1()
+        .when(indented, |el| {
+            el.border_l_2().border_color(tokens.accent_soft)
+        })
         .border_color(tokens.border)
         .flex()
         .flex_row()
@@ -951,6 +1715,8 @@ impl Render for ThreadListView {
         let active_split = store.active_split();
         let active_filter = store.filter_mode();
         let active_sort = store.sort_mode();
+        let active_group = store.group_mode();
+        let active_range = store.time_range().clone();
         let checked_count = store.checked_count();
         let move_targets = (checked_count > 0).then(|| store.available_move_targets());
         let split_counts = show_splits.then(|| SplitKind::ALL.map(|s| (s, store.split_count(s))));
@@ -964,15 +1730,25 @@ impl Render for ThreadListView {
         if self.cached_version != list_ver
             || self.cached_row_height_bits != row_h_bits
             || self.cached_header_height_bits != header_h_bits
+            || self.cached_bundle_expand_version != self.bundle_expand_version
+            || self.cached_group_mode != active_group
         {
-            let (entries, item_sizes, thread_to_entry) =
-                build_list_entries(threads_snapshot, header_h, row_h);
-            self.entries = entries;
-            self.item_sizes = item_sizes;
-            self.thread_to_entry = thread_to_entry;
+            let built = build_list_entries(
+                threads_snapshot,
+                active_group,
+                &self.expanded_bundles,
+                header_h,
+                row_h,
+            );
+            self.entries = built.entries;
+            self.item_sizes = built.item_sizes;
+            self.thread_to_entry = built.thread_to_entry;
+            self.bundle_count = built.bundle_count;
             self.cached_version = list_ver;
             self.cached_row_height_bits = row_h_bits;
             self.cached_header_height_bits = header_h_bits;
+            self.cached_bundle_expand_version = self.bundle_expand_version;
+            self.cached_group_mode = active_group;
         }
         let item_sizes = self.item_sizes.clone();
         let has_query = !store.search_query().trim().is_empty();
@@ -1026,18 +1802,84 @@ impl Render for ThreadListView {
                 })
             });
 
-        // Data-driven filter / sort / layout dropdown toolbar (Gestalt-grouped)
+        // Data-driven filter / semantic group / time-range / sort / layout toolbar
+        let range_label = active_range.label();
+        let range_active = active_range.is_active();
+        let range_store = store_handle.clone();
+        let range_entity = list_entity.clone();
+        let active_range_menu = active_range.clone();
+        let time_range_btn = kit_btn(
+            "list-time-range",
+            ButtonTone::Quiet,
+            Some(icons::clock()),
+            Some(&range_label),
+            Some("Filter by time range"),
+        )
+        .xsmall()
+        .selected(range_active || self.show_custom_range)
+        .dropdown_caret(true)
+        .dropdown_menu(move |mut menu, _window, _cx| {
+            for preset in TimeRange::PRESETS {
+                let sh = range_store.clone();
+                let le = range_entity.clone();
+                menu = menu.item(
+                    PopupMenuItem::new(preset.label())
+                        .checked(preset.matches_range(&active_range_menu))
+                        .on_click(move |_, _, cx| {
+                            le.update(cx, |v, cx| {
+                                v.show_custom_range = false;
+                                v.custom_range_error = None;
+                                cx.notify();
+                            });
+                            sh.update(cx, |s, cx| {
+                                s.set_time_range(preset.to_range());
+                                cx.notify();
+                            });
+                        }),
+                );
+            }
+            let le_custom = range_entity.clone();
+            let is_custom = matches!(active_range_menu, TimeRange::Custom { .. });
+            menu.separator().item(
+                PopupMenuItem::new("Custom date range…")
+                    .checked(is_custom)
+                    .on_click(move |_, _, cx| {
+                        le_custom.update(cx, |v, cx| {
+                            v.show_custom_range = !v.show_custom_range;
+                            v.custom_range_error = None;
+                            cx.notify();
+                        });
+                    }),
+            )
+        });
+
+        let group_btn = store_dropdown_btn(
+            "list-group",
+            icons::folder(),
+            active_group.short_label(),
+            "Group repetitive emails automatically by type with totals",
+            active_group.is_bundled(),
+            active_group,
+            &GroupMode::ALL,
+            GroupMode::label,
+            store_handle.clone(),
+            MailStore::set_group_mode,
+        );
+
         let controls_row = div()
             .w_full()
-            .h(px((30.0 * tokens.scale()).round()))
+            .min_h(px((30.0 * tokens.scale()).round()))
             .px(px(tokens.pad_x()))
+            .py(px(2.0))
             .flex()
             .flex_row()
+            .flex_wrap()
             .items_center()
             .justify_between()
-            .gap(px(tokens.gap_group()))
+            .gap(px(tokens.gap_bond()))
             .child(
                 row_bond(&tokens)
+                    .flex_wrap()
                     .child(store_dropdown_btn(
                         "list-filter",
                         icons::filter(),
@@ -1050,18 +1892,22 @@ impl Render for ThreadListView {
                         store_handle.clone(),
                         MailStore::set_filter_mode,
                     ))
-                    .child(store_dropdown_btn(
-                        "list-sort",
-                        icons::sort(),
-                        active_sort.label(),
-                        "Sort order",
-                        false,
-                        active_sort,
-                        &SortMode::ALL,
-                        SortMode::label,
-                        store_handle.clone(),
-                        MailStore::set_sort_mode,
-                    )),
+                    .child(group_btn)
+                    .child(time_range_btn)
+                    .when(!active_group.is_bundled(), |el| {
+                        el.child(store_dropdown_btn(
+                            "list-sort",
+                            icons::sort(),
+                            active_sort.label(),
+                            "Sort order",
+                            false,
+                            active_sort,
+                            &SortMode::ALL,
+                            SortMode::label,
+                            store_handle.clone(),
+                            MailStore::set_sort_mode,
+                        ))
+                    }),
             )
             .child(store_dropdown_btn(
                 "list-layout",
@@ -1075,6 +1921,113 @@ impl Render for ThreadListView {
                 store_handle.clone(),
                 MailStore::set_layout,
             ));
+
+        let custom_range_bar = self.show_custom_range.then(|| {
+            let le_apply = list_entity.clone();
+            let le_clear = list_entity.clone();
+            let sh_clear = store_handle.clone();
+            div()
+                .w_full()
+                .px(px(tokens.pad_x()))
+                .py(px(tokens.gap_peer()))
+                .bg(tokens.surface(SurfaceLayer::Layer1))
+                .flex()
+                .flex_col()
+                .gap(px(tokens.gap_bond()))
+                .child(
+                    div()
+                        .w_full()
+                        .flex()
+                        .flex_row()
+                        .flex_wrap()
+                        .items_center()
+                        .gap(px(tokens.gap_bond()))
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w(px(108.0))
+                                .px(px(6.0))
+                                .py(px(2.0))
+                                .rounded(px(RADIUS_MD))
+                                .bg(tokens.surface(SurfaceLayer::Layer2))
+                                .border_1()
+                                .border_color(tokens.border)
+                                .child(
+                                    Input::new(&self.range_from_input)
+                                        .appearance(false)
+                                        .bordered(false),
+                                ),
+                        )
+                        .child(
+                            div()
+                                .text_size(px(tokens.text(TYPE_DETAIL)))
+                                .text_color(tokens.text_muted)
+                                .child("→"),
+                        )
+                        .child(
+                            div()
+                                .flex_1()
+                                .min_w(px(108.0))
+                                .px(px(6.0))
+                                .py(px(2.0))
+                                .rounded(px(RADIUS_MD))
+                                .bg(tokens.surface(SurfaceLayer::Layer2))
+                                .border_1()
+                                .border_color(tokens.border)
+                                .child(
+                                    Input::new(&self.range_to_input)
+                                        .appearance(false)
+                                        .bordered(false),
+                                ),
+                        )
+                        .child(
+                            kit_btn(
+                                "custom-range-apply",
+                                ButtonTone::Accent,
+                                Some(icons::check()),
+                                Some("Apply"),
+                                Some("Apply custom date range"),
+                            )
+                            .xsmall()
+                            .on_click(move |_, _, cx| {
+                                le_apply.update(cx, |v, cx| v.apply_custom_range(cx));
+                            }),
+                        )
+                        .child(
+                            kit_btn(
+                                "custom-range-clear",
+                                ButtonTone::Quiet,
+                                Some(icons::close()),
+                                None,
+                                Some("Reset time range to All time"),
+                            )
+                            .xsmall()
+                            .on_click(move |_, window, cx| {
+                                le_clear.update(cx, |v, cx| {
+                                    v.show_custom_range = false;
+                                    v.custom_range_error = None;
+                                    v.range_from_input
+                                        .update(cx, |i, cx| i.set_value(String::new(), window, cx));
+                                    v.range_to_input
+                                        .update(cx, |i, cx| i.set_value(String::new(), window, cx));
+                                    cx.notify();
+                                });
+                                sh_clear.update(cx, |s, cx| {
+                                    s.set_time_range(TimeRange::AllTime);
+                                    cx.notify();
+                                });
+                            }),
+                        ),
+                )
+                .when_some(self.custom_range_error.clone(), |el, err| {
+                    el.child(
+                        div()
+                            .text_size(px(tokens.text(TYPE_DETAIL)))
+                            .text_color(tokens.negative)
+                            .child(err),
+                    )
+                })
+        });
 
         // Idiomatic pill TabBar for Inbox Splits
         let split_bar = split_counts.map(|split_counts| {
@@ -1285,6 +2238,19 @@ impl Render for ThreadListView {
                 )
         });
 
+        let footer_summary = match (
+            active_group.is_bundled() && self.bundle_count > 0,
+            range_active,
+        ) {
+            (true, true) => format!(
+                "{thread_count} threads · {} groups · {range_label}",
+                self.bundle_count
+            ),
+            (true, false) => format!("{thread_count} threads · {} groups", self.bundle_count),
+            (false, true) => format!("{thread_count} threads · {range_label}"),
+            (false, false) => format!("{thread_count} threads"),
+        };
+
         surface(&tokens, SurfaceLayer::Layer2)
             .size_full()
             .flex()
@@ -1292,6 +2258,9 @@ impl Render for ThreadListView {
             .child(search_row)
             .child(hairline_h(&tokens))
             .child(controls_row)
+            .when_some(custom_range_bar, |el, bar| {
+                el.child(hairline_h(&tokens)).child(bar)
+            })
             .when_some(bulk_bar, |el, bar| el.child(hairline_h(&tokens)).child(bar))
             .when_some(split_bar, |el, bar| {
                 el.child(hairline_h(&tokens)).child(bar)
@@ -1312,12 +2281,224 @@ impl Render for ThreadListView {
                         .text_size(px(TYPE_DETAIL))
                         .text_color(tokens.text_muted)
                         .child(div().min_w_0().truncate().child(status_line))
-                        .child(
-                            div()
-                                .flex_shrink_0()
-                                .child(format!("{thread_count} threads")),
-                        ),
+                        .child(div().flex_shrink_0().child(footer_summary)),
                 )
             })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::store::triage::classify_email_type;
+
+    fn sample_row(
+        id: &str,
+        sender: &str,
+        email: &str,
+        subject: &str,
+        ts: i64,
+        unread: bool,
+    ) -> Arc<ThreadRow> {
+        let (email_type_key, email_type_label) = classify_email_type(email, sender, subject);
+        Arc::new(ThreadRow {
+            id: id.into(),
+            account_id: "1".into(),
+            folder_id: "INBOX".into(),
+            uid: 1,
+            sender_name: sender.into(),
+            sender_email: email.into(),
+            recipients_label: "me@example.com".into(),
+            subject: subject.into(),
+            snippet: "snippet".into(),
+            timestamp: "17:00".into(),
+            unread,
+            starred: false,
+            has_attachments: false,
+            message_count: 1,
+            split: SplitKind::Updates,
+            dmarc: DmarcStatus::Pass,
+            snoozed_until: None,
+            needs_reply: false,
+            avatar_path: None,
+            date_group: "Today".into(),
+            timestamp_secs: ts,
+            email_type_key,
+            email_type_label,
+        })
+    }
+
+    #[test]
+    fn semantic_bundling_groups_by_count_and_expands_cleanly() {
+        let threads = vec![
+            sample_row(
+                "p1",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($0.00)!",
+                1000,
+                true,
+            ),
+            sample_row(
+                "p2",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($0.00)!",
+                990,
+                true,
+            ),
+            sample_row(
+                "p3",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($0.00)!",
+                980,
+                false,
+            ),
+            sample_row(
+                "l1",
+                "Loops",
+                "loopsbot@mail.loops.so",
+                "New contact added to Matari Audio",
+                1010,
+                true,
+            ),
+            sample_row(
+                "l2",
+                "Loops",
+                "loopsbot@mail.loops.so",
+                "New contact added to Matari Audio",
+                970,
+                false,
+            ),
+            sample_row(
+                "paid1",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($69.00)!",
+                960,
+                true,
+            ),
+            sample_row(
+                "paid2",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($24.90)!",
+                950,
+                false,
+            ),
+            sample_row(
+                "solo",
+                "David",
+                "dmoz@bigpond.com",
+                "thank you Matari Audio",
+                1020,
+                true,
+            ),
+        ];
+
+        // ByTypeCount puts highest-volume bundle (Polar $0.00 = 3) first, then Loops (2) and Paid Polar (2)
+        let expanded = HashSet::new();
+        let built = build_list_entries(&threads, GroupMode::ByTypeCount, &expanded, 28.0, 64.0);
+        assert_eq!(built.bundle_count, 3);
+        assert_eq!(built.entries.len(), built.item_sizes.len());
+        let bundle_counts: Vec<(String, usize, usize)> = built
+            .entries
+            .iter()
+            .filter_map(|e| match e {
+                ListEntry::Bundle(b) => Some((b.type_label.clone(), b.total_count, b.unread_count)),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(
+            bundle_counts,
+            vec![
+                ("You've made a new sale ($0.00)!".into(), 3, 2),
+                ("New contact added to Matari Audio".into(), 2, 1),
+                ("You've made a new sale ($…)!".into(), 2, 1),
+            ]
+        );
+        // Collapsed bundles should not emit child Thread rows; only the 1 singleton emits a Thread row
+        let thread_rows = built
+            .entries
+            .iter()
+            .filter(|e| matches!(e, ListEntry::Thread { .. }))
+            .count();
+        assert_eq!(thread_rows, 1);
+
+        // Expanding the Polar $0.00 bundle reveals its 3 indented child rows
+        let polar_free_key = threads[0].email_type_key.clone();
+        let mut expanded = HashSet::new();
+        expanded.insert(polar_free_key);
+        let built_exp = build_list_entries(&threads, GroupMode::ByTypeCount, &expanded, 28.0, 64.0);
+        let indented_rows = built_exp
+            .entries
+            .iter()
+            .filter(|e| matches!(e, ListEntry::Thread { indented: true, .. }))
+            .count();
+        assert_eq!(indented_rows, 3);
+    }
+
+    #[test]
+    fn semantic_bundling_by_newest_orders_by_latest_timestamp() {
+        let threads = vec![
+            sample_row(
+                "l1",
+                "Loops",
+                "loopsbot@mail.loops.so",
+                "New contact added to Matari Audio",
+                2000,
+                true,
+            ),
+            sample_row(
+                "l2",
+                "Loops",
+                "loopsbot@mail.loops.so",
+                "New contact added to Matari Audio",
+                1500,
+                true,
+            ),
+            sample_row(
+                "p1",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($0.00)!",
+                1800,
+                true,
+            ),
+            sample_row(
+                "p2",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($0.00)!",
+                1700,
+                true,
+            ),
+            sample_row(
+                "p3",
+                "Polar",
+                "mail@notifications.polar.sh",
+                "You've made a new sale ($0.00)!",
+                1600,
+                true,
+            ),
+        ];
+        let built = build_list_entries(
+            &threads,
+            GroupMode::ByTypeNewest,
+            &HashSet::new(),
+            28.0,
+            64.0,
+        );
+        assert_eq!(built.bundle_count, 2);
+        let senders: Vec<String> = built
+            .entries
+            .iter()
+            .filter_map(|e| match e {
+                ListEntry::Bundle(b) => Some(b.sender_name.clone()),
+                _ => None,
+            })
+            .collect();
+        assert_eq!(senders, vec!["Loops".to_owned(), "Polar".to_owned()]);
     }
 }

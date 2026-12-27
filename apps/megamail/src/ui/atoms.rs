@@ -484,10 +484,15 @@ pub fn empty_state(tokens: &S2Tokens, icon: IconName, title: &str, subtitle: &st
         )
 }
 
-/// Elevated Spectrum 2 undo toast bar with explicit Undo and Dismiss actions.
+/// Callback signature for optional toast primary/recovery actions.
+pub type ToastActionCallback = Box<dyn Fn(&mut Window, &mut App) + 'static>;
+
+/// Elevated Spectrum 2 undo toast bar with explicit Undo, optional primary action
+/// (e.g. "Send now"), and Dismiss actions.
 pub fn undo_toast(
     tokens: &S2Tokens,
     message: &str,
+    primary_action: Option<(&str, ToastActionCallback)>,
     on_undo: impl Fn(&mut Window, &mut App) + 'static,
     on_dismiss: impl Fn(&mut Window, &mut App) + 'static,
 ) -> Div {
@@ -506,6 +511,18 @@ pub fn undo_toast(
                 .text_color(tokens.text_primary)
                 .child(message.to_owned()),
         )
+        .when_some(primary_action, |el, (label, on_primary)| {
+            el.child(action_btn(
+                "s2-toast-primary",
+                tokens,
+                ButtonTone::Accent,
+                Some(icons::send()),
+                Some(label),
+                None,
+                false,
+                move |w, cx| on_primary(w, cx),
+            ))
+        })
         .child(action_btn(
             "s2-toast-undo",
             tokens,
@@ -518,6 +535,60 @@ pub fn undo_toast(
         ))
         .child(action_btn(
             "s2-toast-dismiss",
+            tokens,
+            ButtonTone::Quiet,
+            Some(IconName::Close),
+            None,
+            None,
+            false,
+            on_dismiss,
+        ))
+}
+
+/// Elevated Spectrum 2 delivery status toast (Sending / Sent / Queued / Failed / Unconfirmed)
+/// with optional recovery action (e.g. "Reopen draft" on failure).
+#[allow(clippy::too_many_arguments)]
+pub fn delivery_notice_toast(
+    tokens: &S2Tokens,
+    icon: IconName,
+    tone_color: Hsla,
+    message: &str,
+    action_label: Option<&str>,
+    on_action: Option<ToastActionCallback>,
+    on_dismiss: impl Fn(&mut Window, &mut App) + 'static,
+) -> Div {
+    surface(tokens, SurfaceLayer::Elevated)
+        .px(px(SP_16))
+        .py(px(SP_8))
+        .rounded(px(RADIUS_CONTAINER))
+        .border_1()
+        .border_color(tone_color)
+        .flex()
+        .flex_row()
+        .items_center()
+        .gap(px(SP_12))
+        .child(render_icon(icon, 15.0, tone_color))
+        .child(
+            div()
+                .text_size(px(TYPE_BODY_S))
+                .font_weight(WEIGHT_MEDIUM)
+                .text_color(tokens.text_primary)
+                .child(message.to_owned()),
+        )
+        .when_some(action_label.zip(on_action), |el, (label, cb)| {
+            el.child(action_btn(
+                "s2-delivery-action",
+                tokens,
+                ButtonTone::Secondary,
+                Some(icons::compose()),
+                Some(label),
+                None,
+                false,
+                move |w, cx| cb(w, cx),
+            ))
+        })
+        .child(action_btn(
+            "s2-delivery-dismiss",
             tokens,
             ButtonTone::Quiet,
             Some(IconName::Close),
@@ -550,6 +621,7 @@ pub enum DialogBodyMode {
     /// Single vertical scroll container (`flex_1().min_h_0().overflow_y_scroll()`).
     Scroll,
     /// Non-scrolling flex column (`flex_1().min_h_0().overflow_hidden()`) for inner split panes.
+    #[allow(dead_code)]
     FlexPane,
 }
 

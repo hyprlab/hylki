@@ -17,22 +17,20 @@ fn main() {
     if let Ok(result) = Command::new("git")
         .args(["-C", &root, "symbolic-ref", "-q", "HEAD"])
         .output()
+        && result.status.success()
     {
-        if result.status.success() {
-            paths.push(String::from_utf8_lossy(&result.stdout).trim().to_owned());
-        }
+        paths.push(String::from_utf8_lossy(&result.stdout).trim().to_owned());
     }
     for path in &paths {
         if let Ok(result) = Command::new("git")
             .args(["-C", &root, "rev-parse", "--git-path", path.as_str()])
             .output()
+            && result.status.success()
         {
-            if result.status.success() {
-                println!(
-                    "cargo:rerun-if-changed={}",
-                    String::from_utf8_lossy(&result.stdout).trim()
-                );
-            }
+            println!(
+                "cargo:rerun-if-changed={}",
+                String::from_utf8_lossy(&result.stdout).trim()
+            );
         }
     }
     println!("cargo:rerun-if-changed=build.rs");

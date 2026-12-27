@@ -29,20 +29,22 @@ use crate::store::signatures::{
     TextAlign, apply_merge_vars, compose_body_to_plain, compose_rich_to_html,
 };
 use crate::store::triage::{
-    DateGroupCutoffs, TriageState, app_password_guide, clean_app_password,
+    DateGroupCutoffs, TriageState, app_password_guide, classify_email_type, clean_app_password,
     clean_markdown_from_html, date_group_label, domain_of, is_paper_trail_email, normalize_email,
     open_external_url, parse_natural_datetime, plain_reader_text, send_later_ts, snooze_until_ts,
-    subscriptions_from_cache, unix_now, unsubscribe_one_live,
+    subscriptions_from_cache, time_range_bounds, unix_now, unsubscribe_one_live,
 };
 use crate::store::types::{
-    AccountSummary, ActionTarget, AttachmentMeta, ComposeDraft, CustomThemeColors, Density,
-    DmarcStatus, FileCategory, FileGalleryItem, FilterMode, FolderKind, FolderSummary, LayoutMode,
-    MailAction, MessageItem, ReaderMode, SortMode, SplitKind, SubscriptionItem, ThemePreset,
-    ThreadDetail, ThreadRow, UiScale, UndoBanner, UserPrefs,
+    AccountSummary, ActionTarget, AttachmentMeta, ComposeDraft, ComposerDockMode,
+    CustomThemeColors, DeliveryNotice, DeliveryNoticeKind, Density, DmarcStatus, FileCategory,
+    FileGalleryItem, FilterMode, FolderKind, FolderSummary, GroupMode, LayoutMode, MailAction,
+    MessageItem, ReaderMode, SortMode, SplitKind, SubscriptionItem, ThemePreset, ThreadDetail,
+    ThreadRow, TimeRange, UiScale, UndoBanner, UserPrefs,
 };
 
-const UNDO_SEND_SECS: u8 = 10;
+const UNDO_SEND_SECS: u8 = 5;
 const UNDO_ACTION_SECS: u8 = 6;
+const DELIVERY_NOTICE_TTL_SECS: u64 = 5;
 const SUBSCRIPTION_WINDOW_DAYS: i64 = 90;
 /// Initial SQLite header hydration cap for primary interactive folders
 /// (`Inbox`, `Important`, `Sent`, `Drafts`, `Starred`, custom folders).
@@ -192,6 +194,16 @@ impl StoredThread {
             snippet_l
         );
         self.sender_email_lower = sender_email_l;
+        let (type_key, type_label) = classify_email_type(
+            &self.row.sender_email,
+            &self.row.sender_name,
+            &self.row.subject,
+        );
+        if self.row.email_type_key != type_key || self.row.email_type_label != type_label {
+            let row = Arc::make_mut(&mut self.row);
+            row.email_type_key = type_key;
+            row.email_type_label = type_label;
+        }
     }
 
     #[inline]
@@ -287,6 +299,26 @@ enum PendingUndo {
     },
 }
 
+#[derive(Clone, Debug)]
+enum InFlightSendState {
+    Sending,
+    Sent,
+    Queued,
+    Failed(String),
+    Unconfirmed(String),
+}
+
+#[derive(Clone, Debug)]
+struct InFlightSend {
+    request_id: u64,
+    account_id: u32,
+    draft: ComposeDraft,
+    thread_id: String,
+    message_uid: u32,
+    sender_email: String,
+    state: InFlightSendState,
+}
+
 struct WorkerHandle {
     account_id: u32,
     account_key: String,
@@ -364,6 +396,8 @@ pub struct MailStore {
     active_split: SplitKind,
     filter_mode: FilterMode,
     sort_mode: SortMode,
+    group_mode: GroupMode,
+    time_range: TimeRange,
     search_query: String,
     selected_thread_id: Option<String>,
     checked_threads: HashSet<String>,
@@ -397,6 +431,10 @@ pub struct MailStore {
     undo_banner: Option<UndoBanner>,
     undo_deadline: Option<Instant>,
     pending_undo: Option<(u64, PendingUndo)>,
+    in_flight_sends: Vec<InFlightSend>,
+    delivery_notice: Option<DeliveryNotice>,
+    delivery_notice_deadline: Option<Instant>,
+    next_delivery_notice_id: u64,
     next_undo_id: u64,
     next_draft_id: u64,
     next_send_req_id: u64,
@@ -446,6 +484,8 @@ impl MailStore {
             active_split: SplitKind::All,
             filter_mode: FilterMode::All,
             sort_mode: SortMode::Newest,
+            group_mode: GroupMode::None,
+            time_range: TimeRange::AllTime,
             search_query: String::new(),
             selected_thread_id: None,
             checked_threads: HashSet::new(),
@@ -476,6 +516,10 @@ impl MailStore {
             undo_banner: None,
             undo_deadline: None,
             pending_undo: None,
+            in_flight_sends: Vec::new(),
+            delivery_notice: None,
+            delivery_notice_deadline: None,
+            next_delivery_notice_id: 1,
             next_undo_id: 1,
             next_draft_id: 1,
             next_send_req_id: 1,
@@ -491,6 +535,8 @@ impl MailStore {
                 "Ready".into()
             },
         };
+
+        store.group_mode = store.prefs.group_mode;
 
         if demo {
             store.load_demo();
@@ -1165,17 +1211,161 @@ impl MailStore {
                             });
                             dirty_workers.insert(id);
                         }
-                        WorkerEvent::SendFinished { outcome, .. } => {
-                            self.status_line = match outcome {
-                                SendOutcome::Sent => "Message sent".into(),
-                                SendOutcome::Queued => "Message queued in Outbox".into(),
-                                SendOutcome::Failed => "Send failed".into(),
+                        WorkerEvent::SendFinished {
+                            request_id,
+                            outcome,
+                        } => {
+                            let matched = self
+                                .in_flight_sends
+                                .iter_mut()
+                                .find(|s| s.request_id == request_id);
+                            let (recipient, draft_for_retry, acc_for_sync) =
+                                if let Some(send) = matched {
+                                    let to = send.draft.to.clone();
+                                    let acc = send.account_id;
+                                    match outcome {
+                                        SendOutcome::Sent => {
+                                            send.state = InFlightSendState::Sent;
+                                            (to, None, Some(acc))
+                                        }
+                                        SendOutcome::Queued => {
+                                            send.state = InFlightSendState::Queued;
+                                            (to, None, None)
+                                        }
+                                        SendOutcome::Failed => {
+                                            send.state = InFlightSendState::Failed(
+                                                "SMTP server rejected or could not send message."
+                                                    .into(),
+                                            );
+                                            (to, Some(send.draft.clone()), None)
+                                        }
+                                    }
+                                } else {
+                                    (String::new(), None, None)
+                                };
+                            let to_suffix = if recipient.is_empty() {
+                                String::new()
+                            } else {
+                                format!(" to {recipient}")
                             };
+                            match outcome {
+                                SendOutcome::Sent => {
+                                    let msg = format!("Sent{to_suffix}");
+                                    self.status_line = msg.clone();
+                                    self.set_delivery_notice(
+                                        DeliveryNoticeKind::Sent,
+                                        msg,
+                                        None,
+                                        Some(DELIVERY_NOTICE_TTL_SECS),
+                                    );
+                                    // Refresh Sent folder so the server copy replaces the optimistic bubble.
+                                    if let Some(acc_id) = acc_for_sync
+                                        && let Some(worker) = self.workers.get(&acc_id)
+                                        && let Some(sent_f) =
+                                            worker.folder_by_core_kind(CoreFolderKind::Sent)
+                                    {
+                                        worker.send(MailRequest::LoadMessages {
+                                            folder_id: sent_f.id,
+                                            path: sent_f.path.clone(),
+                                        });
+                                    }
+                                }
+                                SendOutcome::Queued => {
+                                    let msg = format!("Queued in Outbox{to_suffix}");
+                                    self.status_line = msg.clone();
+                                    self.set_delivery_notice(
+                                        DeliveryNoticeKind::Queued,
+                                        msg,
+                                        None,
+                                        Some(8),
+                                    );
+                                }
+                                SendOutcome::Failed => {
+                                    let existing_recovery = self
+                                        .delivery_notice
+                                        .as_ref()
+                                        .filter(|n| n.kind == DeliveryNoticeKind::Failed)
+                                        .and_then(|n| n.recoverable_draft.clone());
+                                    let preserved_msg = self
+                                        .delivery_notice
+                                        .as_ref()
+                                        .filter(|n| {
+                                            n.kind == DeliveryNoticeKind::Failed
+                                                && n.recoverable_draft.is_some()
+                                        })
+                                        .map(|n| n.message.clone());
+                                    let msg = preserved_msg
+                                        .unwrap_or_else(|| format!("Send failed{to_suffix}"));
+                                    let recovery = draft_for_retry.or(existing_recovery);
+                                    self.status_line = msg.clone();
+                                    self.set_delivery_notice(
+                                        DeliveryNoticeKind::Failed,
+                                        msg,
+                                        recovery,
+                                        None,
+                                    );
+                                }
+                            }
                             self.status_version = self.status_version.wrapping_add(1);
+                            detail_dirty = true;
+                            changed = true;
                         }
-                        WorkerEvent::SendUnknown { reason, .. } => {
-                            self.status_line = format!("Send unconfirmed: {reason}");
+                        WorkerEvent::SendUnknown { request_id, reason } => {
+                            if let Some(send) = self
+                                .in_flight_sends
+                                .iter_mut()
+                                .find(|s| s.request_id == request_id)
+                            {
+                                send.state = InFlightSendState::Unconfirmed(reason.clone());
+                            }
+                            let msg = format!("Send unconfirmed: {reason}");
+                            self.status_line = msg.clone();
+                            self.set_delivery_notice(
+                                DeliveryNoticeKind::Unconfirmed,
+                                msg,
+                                None,
+                                None,
+                            );
                             self.status_version = self.status_version.wrapping_add(1);
+                            detail_dirty = true;
+                            changed = true;
+                        }
+                        WorkerEvent::Unsent(out) => {
+                            let recovered = ComposeDraft {
+                                id: format!("recovered-{}", self.next_draft_id),
+                                account_id: out.from_account_id.to_string(),
+                                to: out.to.clone(),
+                                cc: out.cc.clone(),
+                                bcc: out.bcc.clone(),
+                                subject: out.subject.clone(),
+                                body: out.body.clone(),
+                                html_body: out.html.clone(),
+                                signature_id: None,
+                                align: TextAlign::Left,
+                                font: ComposeFont::Sans,
+                                font_size_px: 15,
+                                text_color_hex: None,
+                                mass_recipients: Vec::new(),
+                                agent_draft_id: None,
+                                archive_after_send: false,
+                                attachments: out.attachments.clone(),
+                                in_reply_to: (!out.in_reply_to.trim().is_empty())
+                                    .then(|| out.in_reply_to.clone()),
+                                send_later: None,
+                                remind_if_no_reply: false,
+                                remind_at_ts: None,
+                            };
+                            self.next_draft_id += 1;
+                            let msg = format!("Message to {} could not be sent", out.to);
+                            self.status_line = msg.clone();
+                            self.set_delivery_notice(
+                                DeliveryNoticeKind::Failed,
+                                msg,
+                                Some(recovered),
+                                None,
+                            );
+                            self.status_version = self.status_version.wrapping_add(1);
+                            changed = true;
                         }
                         WorkerEvent::Status(text) | WorkerEvent::Notice(text) => {
                             if self.status_line != text {
@@ -1609,6 +1799,8 @@ impl MailStore {
                     avatar_path,
                     date_group: cutoffs.label(timestamp).to_owned(),
                     timestamp_secs: timestamp,
+                    email_type_key: String::new(),
+                    email_type_label: String::new(),
                 });
                 let collapsed_overrides = prev_collapsed.get(&key).cloned().unwrap_or_default();
                 let mut st = StoredThread {
@@ -2093,6 +2285,7 @@ impl MailStore {
         }
 
         let cutoffs = DateGroupCutoffs::from_now(now);
+        let time_bounds = time_range_bounds(&self.time_range, now);
         let (from_only, words) = self.parse_search_terms();
         let group_by_sender = self.sort_mode == SortMode::GroupBySender;
         let is_inbox = self.active_folder == FolderKind::Inbox;
@@ -2163,6 +2356,11 @@ impl MailStore {
                 other => t.folder_kind == *other,
             };
             if !folder_match || !Self::matches_query_terms(t, from_only, &words) {
+                continue;
+            }
+            if let Some((start_ts, end_ts)) = time_bounds
+                && (t.row.timestamp_secs < start_ts || t.row.timestamp_secs > end_ts)
+            {
                 continue;
             }
 
@@ -2321,6 +2519,48 @@ impl MailStore {
                         .get_rsvp(&inv.key())
                         .and_then(Rsvp::from_partstat)
                         .or(msg.rsvp_status);
+                }
+                // Keep optimistic send countdown & live SMTP status fresh on pre-built threads
+                // (both demo replies and newly-composed live standalone threads).
+                if let Some((
+                    _,
+                    PendingUndo::Send {
+                        draft,
+                        thread_id,
+                        message_uid,
+                        ..
+                    },
+                )) = &self.pending_undo
+                    && *thread_id == id
+                    && msg.uid == *message_uid
+                {
+                    let secs = self
+                        .undo_banner
+                        .as_ref()
+                        .map(|b| b.seconds_left)
+                        .unwrap_or(UNDO_SEND_SECS);
+                    msg.date = match draft.send_later {
+                        Some(preset) => format!("Scheduled for {} (undo {secs}s)", preset.label()),
+                        None => format!("Sending in {secs}s…"),
+                    };
+                }
+                if let Some(send) = self
+                    .in_flight_sends
+                    .iter()
+                    .find(|s| s.thread_id == id && s.message_uid == msg.uid)
+                {
+                    msg.date = match &send.state {
+                        InFlightSendState::Sending => "Sending via SMTP…".to_owned(),
+                        InFlightSendState::Sent => match send.draft.send_later {
+                            Some(preset) => format!("Scheduled for {}", preset.label()),
+                            None => "Sent · Just now".to_owned(),
+                        },
+                        InFlightSendState::Queued => "Queued in Outbox".to_owned(),
+                        InFlightSendState::Failed(reason) => format!("Send failed: {reason}"),
+                        InFlightSendState::Unconfirmed(reason) => {
+                            format!("Send unconfirmed: {reason}")
+                        }
+                    };
                 }
             }
             self.active_detail = Some(Arc::new(detail));
@@ -2487,7 +2727,65 @@ impl MailStore {
             for m in &mut items {
                 m.collapsed = true;
             }
-            items.push(optimistic_message(draft, *message_uid));
+            let secs = self
+                .undo_banner
+                .as_ref()
+                .map(|b| b.seconds_left)
+                .unwrap_or(UNDO_SEND_SECS);
+            let status_date = match draft.send_later {
+                Some(preset) => format!("Scheduled for {} (undo {secs}s)", preset.label()),
+                None => format!("Sending in {secs}s…"),
+            };
+            let acc_email = self.account_email_for(&draft.account_id);
+            items.push(optimistic_message(
+                draft,
+                *message_uid,
+                &acc_email,
+                &status_date,
+            ));
+        }
+
+        // Keep in-flight / just-sent replies visible in the thread until the real server
+        // Sent copy arrives, so replies never vanish mid-SMTP.
+        for send in &self.in_flight_sends {
+            if send.thread_id != id || items.iter().any(|m| m.uid == send.message_uid) {
+                continue;
+            }
+            // If the server's real Sent message has already synced into this thread, skip duplicate.
+            let body_prefix = snippet_of(&send.draft.body);
+            let needle: String = body_prefix.chars().take(20).collect();
+            let already_synced = items.iter().any(|m| {
+                m.uid != send.message_uid
+                    && m.sender_email.eq_ignore_ascii_case(&send.sender_email)
+                    && m.subject.trim() == send.draft.subject.trim()
+                    && (needle.is_empty()
+                        || m.text.contains(&needle)
+                        || m.html.as_deref().is_some_and(|h| h.contains(&needle)))
+            });
+            if already_synced {
+                continue;
+            }
+            if collapsed_ov.is_empty() {
+                for m in &mut items {
+                    m.collapsed = true;
+                }
+            }
+            let status_date = match &send.state {
+                InFlightSendState::Sending => "Sending via SMTP…".to_owned(),
+                InFlightSendState::Sent => match send.draft.send_later {
+                    Some(preset) => format!("Scheduled for {}", preset.label()),
+                    None => "Sent · Just now".to_owned(),
+                },
+                InFlightSendState::Queued => "Queued in Outbox".to_owned(),
+                InFlightSendState::Failed(reason) => format!("Send failed: {reason}"),
+                InFlightSendState::Unconfirmed(reason) => format!("Send unconfirmed: {reason}"),
+            };
+            items.push(optimistic_message(
+                &send.draft,
+                send.message_uid,
+                &send.sender_email,
+                &status_date,
+            ));
         }
 
         let norm_sender = normalize_email(&sender_email);
@@ -2840,33 +3138,106 @@ impl MailStore {
             .ok();
     }
 
+    fn account_email_for(&self, account_id: &str) -> String {
+        self.accounts
+            .iter()
+            .find(|a| a.id == account_id)
+            .or_else(|| self.accounts.first())
+            .map(|a| a.email.clone())
+            .unwrap_or_else(|| "me@local".to_owned())
+    }
+
+    fn set_delivery_notice(
+        &mut self,
+        kind: DeliveryNoticeKind,
+        message: impl Into<String>,
+        recoverable_draft: Option<ComposeDraft>,
+        ttl_secs: Option<u64>,
+    ) {
+        let id = self.next_delivery_notice_id;
+        self.next_delivery_notice_id += 1;
+        self.delivery_notice = Some(DeliveryNotice {
+            id,
+            kind,
+            message: message.into(),
+            recoverable_draft,
+        });
+        self.delivery_notice_deadline = ttl_secs.map(|s| Instant::now() + Duration::from_secs(s));
+        self.status_version = self.status_version.wrapping_add(1);
+    }
+
+    pub fn delivery_notice(&self) -> Option<&DeliveryNotice> {
+        self.delivery_notice.as_ref()
+    }
+
+    pub fn dismiss_delivery_notice(&mut self) {
+        if self.delivery_notice.is_some() {
+            self.delivery_notice = None;
+            self.delivery_notice_deadline = None;
+            self.status_version = self.status_version.wrapping_add(1);
+        }
+    }
+
+    pub fn take_recoverable_draft(&mut self) -> Option<ComposeDraft> {
+        let draft = self
+            .delivery_notice
+            .as_mut()
+            .and_then(|n| n.recoverable_draft.take());
+        if let Some(ref recovered) = draft {
+            self.delivery_notice = None;
+            self.delivery_notice_deadline = None;
+            self.in_flight_sends.retain(|s| {
+                !(matches!(s.state, InFlightSendState::Failed(_))
+                    && s.draft.to == recovered.to
+                    && s.draft.subject == recovered.subject)
+            });
+            self.status_version = self.status_version.wrapping_add(1);
+            self.refresh_active_detail();
+        }
+        draft
+    }
+
+    /// Immediately commit any outgoing email waiting in the Undo Send countdown.
+    pub fn send_pending_now(&mut self) {
+        self.flush_pending_send_if_any();
+        self.refresh_active_detail();
+    }
+
     fn flush_pending_send_if_any(&mut self) {
         if matches!(&self.pending_undo, Some((_, PendingUndo::Send { .. }))) {
             let (_, pending) = self.pending_undo.take().unwrap();
             self.undo_banner = None;
             self.undo_deadline = None;
             self.status_version = self.status_version.wrapping_add(1);
-            if let PendingUndo::Send { draft, .. } = pending {
-                self.commit_send_now(draft);
+            if let PendingUndo::Send {
+                draft,
+                thread_id,
+                message_uid,
+                ..
+            } = pending
+            {
+                self.commit_send_now(draft, Some((thread_id, message_uid)));
             }
         }
     }
 
     fn set_undo(&mut self, label: impl Into<String>, seconds: u8, action: PendingUndo) {
         self.flush_pending_send_if_any();
+        let is_send = matches!(action, PendingUndo::Send { .. });
         let id = self.next_undo_id;
         self.next_undo_id += 1;
         self.undo_banner = Some(UndoBanner {
             id,
             label: label.into(),
             seconds_left: seconds,
+            is_send,
         });
         self.undo_deadline = Some(Instant::now() + Duration::from_secs(u64::from(seconds)));
         self.pending_undo = Some((id, action));
         self.status_version = self.status_version.wrapping_add(1);
     }
 
-    fn commit_send_now(&mut self, draft: ComposeDraft) {
+    fn commit_send_now(&mut self, draft: ComposeDraft, optimistic_target: Option<(String, u32)>) {
         if let Some(ad_id) = draft.agent_draft_id.as_deref() {
             self.discard_agent_draft(ad_id);
         }
@@ -2951,10 +3322,27 @@ impl MailStore {
         }
 
         if self.demo {
-            self.status_line = match draft.send_later {
+            let msg = match draft.send_later {
                 Some(preset) => format!("Scheduled for {} (to {})", preset.label(), draft.to),
                 None => format!("Sent to {}", draft.to),
             };
+            self.status_line = msg.clone();
+            if let Some((tid, muid)) = optimistic_target
+                && let Some(&idx) = self.thread_index.get(&tid)
+                && let Some(detail) = self.all_threads[idx].detail.as_mut()
+                && let Some(m) = detail.messages.iter_mut().find(|m| m.uid == muid)
+            {
+                m.date = match draft.send_later {
+                    Some(preset) => format!("Scheduled for {}", preset.label()),
+                    None => "Sent · Just now".into(),
+                };
+            }
+            self.set_delivery_notice(
+                DeliveryNoticeKind::Sent,
+                msg,
+                None,
+                Some(DELIVERY_NOTICE_TTL_SECS),
+            );
             return;
         }
         let target_acc = draft
@@ -2964,10 +3352,22 @@ impl MailStore {
             .or_else(|| self.workers.keys().copied().next());
         let Some(acc_id) = target_acc else {
             self.status_line = "No account available to send".into();
+            self.set_delivery_notice(
+                DeliveryNoticeKind::Failed,
+                "No account available to send",
+                Some(draft),
+                None,
+            );
             return;
         };
         let Some(w) = self.workers.get(&acc_id) else {
             self.status_line = "Account worker not running".into();
+            self.set_delivery_notice(
+                DeliveryNoticeKind::Failed,
+                "Account worker is not running",
+                Some(draft),
+                None,
+            );
             return;
         };
         let send_at = draft
@@ -3004,10 +3404,29 @@ impl MailStore {
             sent_path,
             request_id: Some(req_id),
         });
-        self.status_line = match draft.send_later {
-            Some(preset) => format!("Scheduled for {} (to {})", preset.label(), draft.to),
-            None => format!("Sent to {}", draft.to),
+        let sender_email = self.account_email_for(&draft.account_id);
+        let to_label = draft.to.clone();
+        let send_later = draft.send_later;
+        if let Some((thread_id, message_uid)) = optimistic_target {
+            if self.in_flight_sends.len() >= 16 {
+                self.in_flight_sends.remove(0);
+            }
+            self.in_flight_sends.push(InFlightSend {
+                request_id: req_id,
+                account_id: acc_id,
+                draft,
+                thread_id,
+                message_uid,
+                sender_email,
+                state: InFlightSendState::Sending,
+            });
+        }
+        let msg = match send_later {
+            Some(preset) => format!("Scheduling for {} (to {to_label})…", preset.label()),
+            None => format!("Sending to {to_label}…"),
         };
+        self.status_line = msg.clone();
+        self.set_delivery_notice(DeliveryNoticeKind::Sending, msg, None, None);
     }
 
     // --- Public API Contract ---
@@ -3123,6 +3542,40 @@ impl MailStore {
         }
         self.sort_mode = mode;
         self.recompute_visible_only();
+    }
+
+    pub fn group_mode(&self) -> GroupMode {
+        self.group_mode
+    }
+
+    pub fn set_group_mode(&mut self, mode: GroupMode) {
+        if self.group_mode == mode {
+            return;
+        }
+        self.group_mode = mode;
+        self.prefs.group_mode = mode;
+        self.commit_prefs();
+        self.list_version = self.list_version.wrapping_add(1);
+    }
+
+    pub fn time_range(&self) -> &TimeRange {
+        &self.time_range
+    }
+
+    pub fn set_time_range(&mut self, range: TimeRange) {
+        if self.time_range == range {
+            return;
+        }
+        self.time_range = range;
+        self.recompute_visible_only();
+        if self
+            .selected_thread_id
+            .as_deref()
+            .is_some_and(|id| !self.visible_threads.iter().any(|t| t.id == id))
+        {
+            let next = self.visible_threads.first().map(|t| t.id.clone());
+            self.select_thread(next);
+        }
     }
 
     pub fn active_split(&self) -> SplitKind {
@@ -3403,6 +3856,7 @@ impl MailStore {
     fn resolve_action_targets(&self, target: &ActionTarget) -> (Vec<String>, bool) {
         match target {
             ActionTarget::Thread(id) => (vec![id.clone()], false),
+            ActionTarget::Threads(ids) => (ids.clone(), false),
             ActionTarget::Selection => {
                 if !self.checked_threads.is_empty() {
                     let ids = self
@@ -4339,6 +4793,20 @@ impl MailStore {
         }
     }
 
+    pub fn select_threads_checked(&mut self, ids: &[String], label: &str) {
+        let mut added = 0usize;
+        for id in ids {
+            if self.checked_threads.insert(id.clone()) {
+                added += 1;
+            }
+        }
+        if added > 0 {
+            self.last_checked_thread = ids.last().cloned();
+            self.set_status(format!("Selected {added} thread(s) in {label}"));
+            self.bump_selection_version();
+        }
+    }
+
     pub fn clear_checked(&mut self) {
         if !self.checked_threads.is_empty() || self.last_checked_thread.is_some() {
             self.checked_threads.clear();
@@ -4827,7 +5295,7 @@ impl MailStore {
         let should_archive = draft.archive_after_send;
         if !draft.mass_recipients.is_empty() {
             self.flush_pending_send_if_any();
-            self.commit_send_now(draft);
+            self.commit_send_now(draft, None);
             return;
         }
         self.flush_pending_send_if_any();
@@ -4858,13 +5326,23 @@ impl MailStore {
             })
         });
 
+        let recipient_preview = draft.to.trim();
         let undo_label = match draft.send_later {
             Some(preset) => format!("Scheduled for {}…", preset.label()),
-            None => "Sending message…".into(),
+            None if !recipient_preview.is_empty() => format!("Sending to {recipient_preview}"),
+            None => "Sending message".into(),
         };
         let status_msg = match draft.send_later {
-            Some(preset) => format!("Scheduled for {} (10s to undo)…", preset.label()),
-            None => "Sending message (10s to undo)…".into(),
+            Some(preset) => format!(
+                "Scheduled for {} ({UNDO_SEND_SECS}s to undo)…",
+                preset.label()
+            ),
+            None => format!("Sending to {recipient_preview} ({UNDO_SEND_SECS}s to undo)…"),
+        };
+        let sender_email_resolved = self.account_email_for(&draft.account_id);
+        let initial_optimistic_date = match draft.send_later {
+            Some(preset) => format!("Scheduled for {}", preset.label()),
+            None => format!("Sending in {UNDO_SEND_SECS}s…"),
         };
 
         let undo_action = if let Some(tid) = target_thread_id {
@@ -4887,7 +5365,12 @@ impl MailStore {
             let previous_needs_reply = t.row.needs_reply;
             let previous_count = t.row.message_count;
 
-            let out_item = optimistic_message(&draft, msg_uid);
+            let out_item = optimistic_message(
+                &draft,
+                msg_uid,
+                &sender_email_resolved,
+                &initial_optimistic_date,
+            );
             let new_count = if let Some(detail) = t.detail.as_mut() {
                 for m in &mut detail.messages {
                     m.collapsed = true;
@@ -4937,7 +5420,12 @@ impl MailStore {
                 .find(|a| a.id == draft.account_id)
                 .map(|a| a.email.clone())
                 .unwrap_or_else(|| "me@localhost".into());
-            let out_item = optimistic_message(&draft, msg_uid);
+            let out_item = optimistic_message(
+                &draft,
+                msg_uid,
+                &sender_email_resolved,
+                &initial_optimistic_date,
+            );
             let row = ThreadRow {
                 id: new_tid.clone(),
                 account_id: draft.account_id.clone(),
@@ -4967,6 +5455,8 @@ impl MailStore {
                 avatar_path: None,
                 date_group: date_group_label(now, now),
                 timestamp_secs: now,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             };
             let detail = ThreadDetail {
                 thread_id: new_tid.clone(),
@@ -5183,12 +5673,16 @@ impl MailStore {
     }
 
     pub fn dismiss_undo(&mut self) {
+        let had_pending_send = matches!(&self.pending_undo, Some((_, PendingUndo::Send { .. })));
         self.flush_pending_send_if_any();
         if self.undo_banner.is_some() || self.pending_undo.is_some() {
             self.undo_banner = None;
             self.undo_deadline = None;
             self.pending_undo = None;
             self.status_version = self.status_version.wrapping_add(1);
+        }
+        if had_pending_send {
+            self.refresh_active_detail();
         }
     }
 
@@ -5197,12 +5691,23 @@ impl MailStore {
     }
 
     fn tick_undo_at(&mut self, now: Instant) -> bool {
+        let mut changed = false;
+
+        if let Some(notice_deadline) = self.delivery_notice_deadline
+            && now >= notice_deadline
+        {
+            self.delivery_notice = None;
+            self.delivery_notice_deadline = None;
+            self.status_version = self.status_version.wrapping_add(1);
+            changed = true;
+        }
+
         let Some(deadline) = self.undo_deadline else {
-            return false;
+            return changed;
         };
         if self.undo_banner.is_none() {
             self.undo_deadline = None;
-            return false;
+            return changed;
         }
         if now >= deadline {
             // Timer expired: commit pending send if any, then clear banner.
@@ -5210,9 +5715,15 @@ impl MailStore {
             self.undo_deadline = None;
             self.status_version = self.status_version.wrapping_add(1);
             if let Some((_, pending)) = self.pending_undo.take()
-                && let PendingUndo::Send { draft, .. } = pending
+                && let PendingUndo::Send {
+                    draft,
+                    thread_id,
+                    message_uid,
+                    ..
+                } = pending
             {
-                self.commit_send_now(draft);
+                self.commit_send_now(draft, Some((thread_id, message_uid)));
+                self.refresh_active_detail();
             }
             return true;
         }
@@ -5226,9 +5737,12 @@ impl MailStore {
         {
             banner.seconds_left = secs_left;
             self.status_version = self.status_version.wrapping_add(1);
+            if banner.is_send {
+                self.refresh_active_detail();
+            }
             return true;
         }
-        false
+        changed
     }
 
     pub fn undo_banner(&self) -> Option<&UndoBanner> {
@@ -5385,6 +5899,13 @@ impl MailStore {
     pub fn set_layout(&mut self, m: LayoutMode) {
         if self.prefs.layout != m {
             self.prefs.layout = m;
+            self.commit_prefs();
+        }
+    }
+
+    pub fn set_composer_dock_mode(&mut self, m: ComposerDockMode) {
+        if self.prefs.composer_dock_mode != m {
+            self.prefs.composer_dock_mode = m;
             self.commit_prefs();
         }
     }
@@ -5925,20 +6446,21 @@ fn thread_uids_in_folder(workers: &HashMap<u32, WorkerHandle>, t: &StoredThread)
     uids
 }
 
-fn optimistic_message(draft: &ComposeDraft, uid: u32) -> MessageItem {
-    let date = match draft.send_later {
-        Some(preset) => format!("Scheduled for {}", preset.label()),
-        None => "Sending…".into(),
-    };
+fn optimistic_message(
+    draft: &ComposeDraft,
+    uid: u32,
+    sender_email: &str,
+    status_date: &str,
+) -> MessageItem {
     MessageItem {
         uid,
         message_id: format!("local-{uid}@megamail"),
         sender_name: "Me".into(),
-        sender_email: "me@local".into(),
+        sender_email: sender_email.to_owned(),
         to: split_addrs(&draft.to),
         cc: split_addrs(&draft.cc),
         subject: draft.subject.clone(),
-        date,
+        date: status_date.to_owned(),
         html: (!draft.html_body.trim().is_empty()).then(|| draft.html_body.clone()),
         text: draft.body.clone(),
         clean_markdown: draft.body.clone(),
@@ -6006,16 +6528,19 @@ mod tests {
             store.active_detail().unwrap().messages.len(),
             before_count + 1
         );
-        assert_eq!(store.undo_banner().unwrap().seconds_left, 10);
+        assert_eq!(store.undo_banner().unwrap().seconds_left, UNDO_SEND_SECS);
         assert!(store.triage.reminders.contains_key("demo-1"));
 
-        let start = store.undo_deadline.unwrap() - Duration::from_secs(10);
+        let start = store.undo_deadline.unwrap() - Duration::from_secs(u64::from(UNDO_SEND_SECS));
         // At +150ms the wall-clock timer has not crossed a whole-second boundary.
         assert!(!store.tick_undo_at(start + Duration::from_millis(150)));
-        assert_eq!(store.undo_banner().unwrap().seconds_left, 10);
+        assert_eq!(store.undo_banner().unwrap().seconds_left, UNDO_SEND_SECS);
         // At +1s it decrements cleanly by 1.
         assert!(store.tick_undo_at(start + Duration::from_secs(1)));
-        assert_eq!(store.undo_banner().unwrap().seconds_left, 9);
+        assert_eq!(
+            store.undo_banner().unwrap().seconds_left,
+            UNDO_SEND_SECS - 1
+        );
 
         // Undo cancels the send, removes the optimistic card, and clears the reminder.
         store.undo_last();
@@ -7069,5 +7594,118 @@ mod tests {
             w1_after.row.starred,
             "clean worker thread must be retained in-place with optimistic edits preserved"
         );
+    }
+
+    #[test]
+    fn time_range_filter_and_batch_bundle_actions_work() {
+        let mut store = MailStore::new(true);
+        let all_count = store.visible_threads().len();
+        assert!(all_count >= 6);
+
+        store.set_time_range(TimeRange::Today);
+        let today_count = store.visible_threads().len();
+        assert!(today_count > 0 && today_count < all_count);
+
+        store.set_time_range(TimeRange::AllTime);
+        assert_eq!(store.visible_threads().len(), all_count);
+
+        // Batch ActionTarget::Threads archives multiple threads at once and supports Undo
+        let batch: Vec<String> = store
+            .visible_threads()
+            .iter()
+            .take(2)
+            .map(|t| t.id.clone())
+            .collect();
+        assert!(store.execute_action(MailAction::Archive, ActionTarget::Threads(batch.clone())));
+        assert_eq!(store.visible_threads().len(), all_count - 2);
+        store.undo_last();
+        assert_eq!(store.visible_threads().len(), all_count);
+    }
+
+    #[test]
+    fn send_pending_now_flushes_undo_and_emits_sent_delivery_notice() {
+        let mut store = MailStore::new(true);
+        let mut draft = store.start_compose(None, false, false);
+        draft.to = "david@example.com".into();
+        draft.subject = "Thanks David".into();
+        draft.body = "Really appreciate the note!".into();
+
+        store.send_draft(draft);
+        let banner = store.undo_banner().expect("undo send banner active");
+        assert!(banner.is_send, "send countdown banner must expose Send now");
+        assert!(banner.seconds_left <= UNDO_SEND_SECS);
+
+        // Clicking "Send now" skips the countdown immediately and surfaces Sent delivery notice
+        store.send_pending_now();
+        assert!(store.undo_banner().is_none());
+        let notice = store.delivery_notice().expect("delivery notice present");
+        assert_eq!(notice.kind, DeliveryNoticeKind::Sent);
+        assert!(notice.message.contains("david@example.com"));
+    }
+
+    #[test]
+    fn send_finished_worker_event_updates_in_flight_status_and_triggers_change() {
+        let mut store = MailStore::new(false);
+        let (tx, _rx_req) = tokio::sync::mpsc::unbounded_channel();
+        let (ev_tx, ev_rx) = std::sync::mpsc::channel();
+        store.workers.insert(
+            1,
+            WorkerHandle {
+                account_id: 1,
+                account_key: "1".into(),
+                tx,
+                rx: ev_rx,
+                folders: Vec::new(),
+                messages: HashMap::new(),
+                bodies: HashMap::new(),
+                checks: HashMap::new(),
+                attachments: HashMap::new(),
+                syncing: false,
+                connected: true,
+            },
+        );
+        store.accounts.push(AccountSummary {
+            id: "1".into(),
+            label: "Support".into(),
+            email: "support@matari-audio.com".into(),
+            unread: 0,
+            connected: true,
+            syncing: false,
+        });
+
+        let mut draft = store.start_compose(None, false, false);
+        draft.account_id = "1".into();
+        draft.to = "dmoz@bigpond.com".into();
+        draft.subject = "Re: thank you Matari Audio".into();
+        draft.body = "Hey David!".into();
+
+        store.commit_send_now(draft, Some(("thread-1".into(), 900_001)));
+        let req_id = store
+            .in_flight_sends
+            .last()
+            .expect("tracked in-flight")
+            .request_id;
+        assert_eq!(
+            store.delivery_notice().map(|n| n.kind),
+            Some(DeliveryNoticeKind::Sending)
+        );
+
+        ev_tx
+            .send(WorkerEvent::SendFinished {
+                request_id: req_id,
+                outcome: SendOutcome::Sent,
+            })
+            .unwrap();
+        assert!(
+            store.poll_events(),
+            "SendFinished must return changed = true so UI repaints immediately"
+        );
+        let notice = store.delivery_notice().expect("sent notice");
+        assert_eq!(notice.kind, DeliveryNoticeKind::Sent);
+        assert!(notice.message.contains("dmoz@bigpond.com"));
+        assert!(matches!(
+            store.in_flight_sends.last().unwrap().state,
+            InFlightSendState::Sent
+        ));
     }
 }

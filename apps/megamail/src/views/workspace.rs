@@ -9,17 +9,17 @@ use gpui_kit::component::resizable::{ResizableState, h_resizable, resizable_pane
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     AnyElement, AppContext as _, Context, Entity, FocusHandle, Focusable, InteractiveElement as _,
-    IntoElement, KeyDownEvent, ParentElement as _, Render, Stateful, Styled as _, Subscription,
-    Task, Window, deferred, div, px,
+    IntoElement, KeyDownEvent, MouseButton, ParentElement as _, Render, Stateful, Styled as _,
+    Subscription, Task, Window, deferred, div, px,
 };
 
 use crate::store::{
-    ActionTarget, ComposeDraft, LayoutMode, MailAction, MailStore, MessageItem, SplitKind,
-    UserPrefs,
+    ActionTarget, ComposeDraft, ComposerDockMode, DeliveryNoticeKind, LayoutMode, MailAction,
+    MailStore, MessageItem, SplitKind, UserPrefs,
 };
 use crate::ui::atoms::{
-    DialogAlign, DialogBodyMode, DialogConfig, DialogHeight, dialog_shell, kbd_hint, kit_btn,
-    surface, undo_toast,
+    DialogAlign, DialogBodyMode, DialogConfig, DialogHeight, ToastActionCallback,
+    delivery_notice_toast, dialog_bounds, dialog_shell, kbd_hint, kit_btn, surface, undo_toast,
 };
 use crate::ui::icons;
 use crate::ui::motion;
@@ -51,7 +51,6 @@ pub(crate) const FULL_LAYOUT_BREAKPOINT_PX: f32 = 680.0;
 
 enum ActiveOverlay {
     Palette(Entity<CommandPaletteView>),
-    Composer(Entity<ComposerView>),
     Settings(Entity<SettingsModal>),
     Setup(Entity<SetupModal>),
     Shortcuts,
@@ -101,6 +100,9 @@ const LIST_PANE_MAX_WIDTH_PX: f32 = 540.0;
 const LIST_PANE_HEIGHT_BELOW_PX: f32 = 280.0;
 const LIST_PANE_MIN_HEIGHT_BELOW_PX: f32 = 140.0;
 const LIST_PANE_MAX_HEIGHT_BELOW_PX: f32 = 540.0;
+const COMPOSER_DOCK_DEFAULT_PX: f32 = 340.0;
+const COMPOSER_DOCK_MIN_PX: f32 = 200.0;
+const COMPOSER_DOCK_MAX_PX: f32 = 640.0;
 
 pub struct WorkspaceView {
     focus_handle: FocusHandle,
@@ -112,8 +114,16 @@ pub struct WorkspaceView {
     nav_split_state: Entity<ResizableState>,
     right_split_state: Entity<ResizableState>,
     below_split_state: Entity<ResizableState>,
+    composer_below_split_state: Entity<ResizableState>,
+    composer_above_split_state: Entity<ResizableState>,
     subscriptions_view: Option<Entity<SubscriptionsView>>,
     files_view: Option<Entity<FilesView>>,
+    active_composer: Option<Entity<ComposerView>>,
+    composer_dock_mode: ComposerDockMode,
+    composer_float_offset: (f32, f32),
+    composer_dragging: bool,
+    composer_drag_origin: (f32, f32),
+    composer_drag_start_offset: (f32, f32),
     overlay: Option<ActiveOverlay>,
     full_showing_reader: bool,
     _poll_task: Task<()>,
@@ -249,6 +259,7 @@ impl WorkspaceView {
             }
         });
 
+        let initial_dock = store.read(cx).prefs().composer_dock_mode;
         Self {
             focus_handle,
             shortcuts_focus,
@@ -259,8 +270,16 @@ impl WorkspaceView {
             nav_split_state: cx.new(|_| ResizableState::default()),
             right_split_state: cx.new(|_| ResizableState::default()),
             below_split_state: cx.new(|_| ResizableState::default()),
+            composer_below_split_state: cx.new(|_| ResizableState::default()),
+            composer_above_split_state: cx.new(|_| ResizableState::default()),
             subscriptions_view: None,
             files_view: None,
+            active_composer: None,
+            composer_dock_mode: initial_dock,
+            composer_float_offset: (0.0, 0.0),
+            composer_dragging: false,
+            composer_drag_origin: (0.0, 0.0),
+            composer_drag_start_offset: (0.0, 0.0),
             overlay: None,
             full_showing_reader: false,
             _poll_task: poll_task,
@@ -288,9 +307,21 @@ impl WorkspaceView {
         });
     }
 
+    fn shortcuts_allowed(&self) -> bool {
+        self.overlay.is_none() && self.active_composer.is_none()
+    }
+
     fn dispatch_if_no_overlay(&self, action: MailAction, cx: &mut Context<Self>) {
-        if self.overlay.is_none() {
+        if self.shortcuts_allowed() {
             self.dispatch_action(action, cx);
+        }
+    }
+
+    fn close_composer(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.composer_dragging = false;
+        if self.active_composer.take().is_some() {
+            window.focus(&self.focus_handle, cx);
+            cx.notify();
         }
     }
 
@@ -347,7 +378,25 @@ impl WorkspaceView {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        let composer = cx.new(|cx| ComposerView::new(draft, self.store.clone(), window, cx));
+        // Replies & forwards default to the user's preferred dock mode (DockedBelow by default)
+        // so the original message remains readable right beside/above the reply box.
+        // Brand-new emails open as a draggable non-blocking floating card (dockable in 1 click).
+        let is_reply_or_fwd = draft.in_reply_to.is_some()
+            || draft.subject.to_ascii_lowercase().starts_with("re:")
+            || draft.subject.to_ascii_lowercase().starts_with("fwd:");
+        let dock_mode = if is_reply_or_fwd {
+            self.store.read(cx).prefs().composer_dock_mode
+        } else {
+            ComposerDockMode::Floating
+        };
+        if dock_mode != ComposerDockMode::Floating {
+            self.ensure_reader_visible_for_dock(window, cx);
+        }
+        self.composer_dock_mode = dock_mode;
+        self.composer_float_offset = (0.0, 0.0);
+        self.composer_dragging = false;
+        let composer =
+            cx.new(|cx| ComposerView::new(draft, dock_mode, self.store.clone(), window, cx));
         cx.subscribe_in(
             &composer,
             window,
@@ -355,14 +404,55 @@ impl WorkspaceView {
                 ComposerEvent::Send(draft) => {
                     let draft = draft.clone();
                     this.update_store(cx, |s| s.send_draft(draft));
-                    this.close_overlay(window, cx);
+                    this.close_composer(window, cx);
                 }
-                ComposerEvent::Discard => this.close_overlay(window, cx),
+                ComposerEvent::Discard => this.close_composer(window, cx),
+                ComposerEvent::SetDockMode(mode) => {
+                    this.composer_dock_mode = *mode;
+                    this.composer_float_offset = (0.0, 0.0);
+                    this.composer_dragging = false;
+                    if *mode != ComposerDockMode::Floating {
+                        this.ensure_reader_visible_for_dock(window, cx);
+                    }
+                    this.update_store(cx, |s| s.set_composer_dock_mode(*mode));
+                    cx.notify();
+                }
+                ComposerEvent::StartDrag(pos) => {
+                    this.composer_dragging = true;
+                    this.composer_drag_origin = (f32::from(pos.x), f32::from(pos.y));
+                    this.composer_drag_start_offset = this.composer_float_offset;
+                    cx.notify();
+                }
             },
         )
         .detach();
-        self.overlay = Some(ActiveOverlay::Composer(composer));
+        self.active_composer = Some(composer);
         cx.notify();
+    }
+
+    fn ensure_reader_visible_for_dock(&mut self, window: &Window, cx: &mut Context<Self>) {
+        if self.subscriptions_view.take().is_some() {
+            self.nav_rail
+                .update(cx, |rail, cx| rail.set_subscriptions_active(false, cx));
+        }
+        if self.files_view.take().is_some() {
+            self.nav_rail
+                .update(cx, |rail, cx| rail.set_files_active(false, cx));
+        }
+        if self.effective_layout(window, cx).layout == LayoutMode::Full {
+            self.full_showing_reader = true;
+        }
+    }
+
+    fn float_active_composer_if_docked(&mut self, cx: &mut Context<Self>) {
+        if let Some(composer) = self.active_composer.clone()
+            && self.composer_dock_mode != ComposerDockMode::Floating
+        {
+            self.composer_dock_mode = ComposerDockMode::Floating;
+            self.composer_float_offset = (0.0, 0.0);
+            self.composer_dragging = false;
+            composer.update(cx, |c, cx| c.set_dock_mode(ComposerDockMode::Floating, cx));
+        }
     }
 
     fn open_settings(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -400,6 +490,7 @@ impl WorkspaceView {
     }
 
     fn open_subscriptions(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.float_active_composer_if_docked(cx);
         self.files_view = None;
         let subs_view = cx.new(|cx| SubscriptionsView::new(self.store.clone(), cx));
         cx.subscribe_in(
@@ -422,6 +513,7 @@ impl WorkspaceView {
     }
 
     fn open_files(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.float_active_composer_if_docked(cx);
         self.subscriptions_view = None;
         let fv = cx.new(|cx| FilesView::new(self.store.clone(), window, cx));
         cx.subscribe_in(
@@ -566,12 +658,17 @@ impl WorkspaceView {
     }
 
     fn move_thread_selection(&mut self, delta: isize, cx: &mut Context<Self>) {
-        if self.overlay.is_some() {
+        if !self.shortcuts_allowed() {
             return;
         }
-        self.update_store(cx, |s| s.move_selection(delta));
-        self.thread_list
-            .update(cx, |list, cx| list.scroll_selected_into_view(cx));
+        let handled = self
+            .thread_list
+            .update(cx, |list, cx| list.move_visual_selection(delta, cx));
+        if !handled {
+            self.update_store(cx, |s| s.move_selection(delta));
+            self.thread_list
+                .update(cx, |list, cx| list.scroll_selected_into_view(cx));
+        }
     }
 
     fn can_screen_selected(&self, cx: &Context<Self>) -> bool {
@@ -588,7 +685,7 @@ impl WorkspaceView {
     }
 
     fn run_screener_decision(&mut self, allow: bool, cx: &mut Context<Self>) {
-        if self.overlay.is_none()
+        if self.shortcuts_allowed()
             && self.subscriptions_view.is_none()
             && self.can_screen_selected(cx)
         {
@@ -602,7 +699,7 @@ impl WorkspaceView {
     }
 
     fn on_open_thread(&mut self, _: &OpenThread, window: &mut Window, cx: &mut Context<Self>) {
-        if self.overlay.is_none()
+        if self.shortcuts_allowed()
             && self.effective_layout(window, cx).layout == LayoutMode::Full
             && self.store.read(cx).selected_thread_id().is_some()
         {
@@ -614,6 +711,8 @@ impl WorkspaceView {
     fn on_escape(&mut self, _: &Escape, window: &mut Window, cx: &mut Context<Self>) {
         if self.overlay.is_some() {
             self.close_overlay(window, cx);
+        } else if self.active_composer.is_some() {
+            self.close_composer(window, cx);
         } else if self.store.read(cx).checked_count() > 0 {
             self.update_store(cx, MailStore::clear_checked);
         } else if self.subscriptions_view.is_some() || self.files_view.is_some() {
@@ -741,7 +840,8 @@ impl Focusable for WorkspaceView {
 impl Render for WorkspaceView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let viewport_w = f32::from(window.viewport_size().width);
-        let (tokens, reduced, responsive, undo_banner) = {
+        let viewport_h = f32::from(window.viewport_size().height);
+        let (tokens, reduced, responsive, undo_banner, delivery_notice) = {
             let store = self.store.read(cx);
             let prefs = store.prefs();
             (
@@ -749,9 +849,42 @@ impl Render for WorkspaceView {
                 motion::prefers_reduced(prefs.reduced_motion, cx),
                 compute_responsive_layout(viewport_w, prefs),
                 store.undo_banner().cloned(),
+                store.delivery_notice().cloned(),
             )
         };
         tokens.sync_gpui_theme(window, cx);
+
+        let reader_area: AnyElement = match (&self.active_composer, self.composer_dock_mode) {
+            (Some(composer), ComposerDockMode::DockedBelow) => {
+                v_resizable("workspace-reader-composer-below")
+                    .with_state(&self.composer_below_split_state)
+                    .child(resizable_panel().child(self.thread_reader.clone()))
+                    .child(
+                        resizable_panel()
+                            .size(px(COMPOSER_DOCK_DEFAULT_PX))
+                            .size_range(px(COMPOSER_DOCK_MIN_PX)..px(COMPOSER_DOCK_MAX_PX))
+                            .fixed()
+                            .flex_none()
+                            .child(composer.clone()),
+                    )
+                    .into_any_element()
+            }
+            (Some(composer), ComposerDockMode::DockedAbove) => {
+                v_resizable("workspace-reader-composer-above")
+                    .with_state(&self.composer_above_split_state)
+                    .child(
+                        resizable_panel()
+                            .size(px(COMPOSER_DOCK_DEFAULT_PX))
+                            .size_range(px(COMPOSER_DOCK_MIN_PX)..px(COMPOSER_DOCK_MAX_PX))
+                            .fixed()
+                            .flex_none()
+                            .child(composer.clone()),
+                    )
+                    .child(resizable_panel().child(self.thread_reader.clone()))
+                    .into_any_element()
+            }
+            _ => self.thread_reader.clone().into_any_element(),
+        };
 
         let content_pane: AnyElement = if let Some(subs) = &self.subscriptions_view {
             div().size_full().child(subs.clone()).into_any_element()
@@ -761,7 +894,7 @@ impl Render for WorkspaceView {
             match responsive.layout {
                 LayoutMode::Full => {
                     let active: AnyElement = if self.full_showing_reader {
-                        self.thread_reader.clone().into_any_element()
+                        reader_area
                     } else {
                         self.thread_list.clone().into_any_element()
                     };
@@ -777,7 +910,7 @@ impl Render for WorkspaceView {
                             .flex_none()
                             .child(self.thread_list.clone()),
                     )
-                    .child(resizable_panel().child(self.thread_reader.clone()))
+                    .child(resizable_panel().child(reader_area))
                     .into_any_element(),
                 LayoutMode::Below => v_resizable("workspace-below-split")
                     .with_state(&self.below_split_state)
@@ -792,7 +925,7 @@ impl Render for WorkspaceView {
                             .flex_none()
                             .child(self.thread_list.clone()),
                     )
-                    .child(resizable_panel().child(self.thread_reader.clone()))
+                    .child(resizable_panel().child(reader_area))
                     .into_any_element(),
             }
         };
@@ -837,9 +970,31 @@ impl Render for WorkspaceView {
                 .into_any_element()
         };
 
+        let (float_w, float_h) = dialog_bounds(window, 720.0, 600.0);
+        let max_right_px = (viewport_w - float_w - 12.0).max(12.0);
+        let max_bottom_px = (viewport_h - float_h - 12.0).max(12.0);
+        let floating_composer_el: Option<AnyElement> = if self.composer_dock_mode
+            == ComposerDockMode::Floating
+        {
+            self.active_composer.as_ref().map(|c| {
+                let right_px = (20.0 - self.composer_float_offset.0).clamp(12.0, max_right_px);
+                let bottom_px = (20.0 - self.composer_float_offset.1).clamp(12.0, max_bottom_px);
+                deferred(
+                    div()
+                        .absolute()
+                        .right(px(right_px))
+                        .bottom(px(bottom_px))
+                        .child(c.clone()),
+                )
+                .with_priority(1)
+                .into_any_element()
+            })
+        } else {
+            None
+        };
+
         let overlay_el: Option<AnyElement> = match &self.overlay {
             Some(ActiveOverlay::Palette(p)) => Some(p.clone().into_any_element()),
-            Some(ActiveOverlay::Composer(c)) => Some(c.clone().into_any_element()),
             Some(ActiveOverlay::Settings(s)) => Some(s.clone().into_any_element()),
             Some(ActiveOverlay::Setup(s)) => Some(s.clone().into_any_element()),
             Some(ActiveOverlay::Shortcuts) => Some(
@@ -850,7 +1005,10 @@ impl Render for WorkspaceView {
         };
 
         let store_undo = self.store.clone();
+        let store_send_now = self.store.clone();
         let store_dismiss = self.store.clone();
+        let store_notice_dismiss = self.store.clone();
+        let ws_recover = cx.entity();
 
         surface(&tokens, SurfaceLayer::Base)
             .id("megamail-workspace")
@@ -860,6 +1018,37 @@ impl Render for WorkspaceView {
             .flex()
             .flex_row()
             .track_focus(&self.focus_handle)
+            .on_mouse_move(
+                cx.listener(|this, ev: &gpui_kit::MouseMoveEvent, window, cx| {
+                    if this.composer_dragging {
+                        if ev.pressed_button != Some(MouseButton::Left) {
+                            this.composer_dragging = false;
+                            cx.notify();
+                            return;
+                        }
+                        let vp = window.viewport_size();
+                        let (fw, fh) = dialog_bounds(window, 720.0, 600.0);
+                        let min_dx = 20.0 - (f32::from(vp.width) - fw - 12.0).max(12.0);
+                        let min_dy = 20.0 - (f32::from(vp.height) - fh - 12.0).max(12.0);
+                        let dx = f32::from(ev.position.x) - this.composer_drag_origin.0;
+                        let dy = f32::from(ev.position.y) - this.composer_drag_origin.1;
+                        this.composer_float_offset = (
+                            (this.composer_drag_start_offset.0 + dx).clamp(min_dx, 8.0),
+                            (this.composer_drag_start_offset.1 + dy).clamp(min_dy, 8.0),
+                        );
+                        cx.notify();
+                    }
+                }),
+            )
+            .on_mouse_up(
+                MouseButton::Left,
+                cx.listener(|this, _, _, cx| {
+                    if this.composer_dragging {
+                        this.composer_dragging = false;
+                        cx.notify();
+                    }
+                }),
+            )
             .on_action(cx.listener(|this, _: &NextThread, _, cx| this.move_thread_selection(1, cx)))
             .on_action(
                 cx.listener(|this, _: &PrevThread, _, cx| this.move_thread_selection(-1, cx)),
@@ -867,6 +1056,7 @@ impl Render for WorkspaceView {
             .on_action(cx.listener(Self::on_open_thread))
             .on_action(cx.listener(|this, _: &BackToList, _, cx| {
                 if this.full_showing_reader {
+                    this.float_active_composer_if_docked(cx);
                     this.full_showing_reader = false;
                     cx.notify();
                 }
@@ -891,29 +1081,29 @@ impl Render for WorkspaceView {
                 this.dispatch_if_no_overlay(MailAction::Unsubscribe, cx)
             }))
             .on_action(cx.listener(|this, _: &SelectAll, _, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     this.update_store(cx, MailStore::select_all_visible);
                 }
             }))
             .on_action(cx.listener(|this, _: &Compose, window, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     this.open_composer(None, false, false, window, cx);
                 }
             }))
             .on_action(cx.listener(|this, _: &Reply, window, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     let m = this.latest_message(cx);
                     this.open_composer(m.as_ref(), false, false, window, cx);
                 }
             }))
             .on_action(cx.listener(|this, _: &ReplyAll, window, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     let m = this.latest_message(cx);
                     this.open_composer(m.as_ref(), true, false, window, cx);
                 }
             }))
             .on_action(cx.listener(|this, _: &Forward, window, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     let m = this.latest_message(cx);
                     this.open_composer(m.as_ref(), false, true, window, cx);
                 }
@@ -928,7 +1118,7 @@ impl Render for WorkspaceView {
                 this.update_store(cx, MailStore::cycle_layout)
             }))
             .on_action(cx.listener(|this, _: &CycleReaderMode, _, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     this.update_store(cx, MailStore::cycle_reader_mode);
                 }
             }))
@@ -946,13 +1136,13 @@ impl Render for WorkspaceView {
                 cx.listener(|this, _: &OpenSettings, window, cx| this.open_settings(window, cx)),
             )
             .on_action(cx.listener(|this, _: &FocusSearch, window, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     this.thread_list
                         .update(cx, |list, cx| list.focus_search(window, cx));
                 }
             }))
             .on_action(cx.listener(|this, _: &Undo, _, cx| {
-                if this.overlay.is_none() {
+                if this.shortcuts_allowed() {
                     this.update_store(cx, MailStore::undo_last);
                 }
             }))
@@ -967,9 +1157,22 @@ impl Render for WorkspaceView {
                 cx.listener(|this, _: &SyncNow, _, cx| this.update_store(cx, MailStore::sync_now)),
             )
             .child(main_shell)
-            .when_some(undo_banner, |el, banner| {
+            .when_some(floating_composer_el, |el, comp| el.child(comp))
+            .when_some(undo_banner.clone(), |el, banner| {
                 let label = format!("{} ({}s)", banner.label, banner.seconds_left);
                 let toast_id = ("undo-toast", banner.id);
+                let primary: Option<(&str, ToastActionCallback)> = banner.is_send.then(|| {
+                    let sh = store_send_now.clone();
+                    (
+                        "Send now",
+                        Box::new(move |_: &mut Window, cx: &mut gpui_kit::App| {
+                            sh.update(cx, |s, cx| {
+                                s.send_pending_now();
+                                cx.notify();
+                            });
+                        }) as ToastActionCallback,
+                    )
+                });
                 el.child(
                     deferred(
                         div()
@@ -980,6 +1183,7 @@ impl Render for WorkspaceView {
                                 undo_toast(
                                     &tokens,
                                     &label,
+                                    primary,
                                     move |_, cx| {
                                         store_undo.update(cx, |s, cx| {
                                             s.undo_last();
@@ -997,8 +1201,62 @@ impl Render for WorkspaceView {
                                 reduced,
                             )),
                     )
-                    .with_priority(1),
+                    .with_priority(2),
                 )
+            })
+            .when(undo_banner.is_none(), |el| {
+                el.when_some(delivery_notice, |el, notice| {
+                    let toast_id = ("delivery-toast", notice.id);
+                    let (icon, tone_color) = match notice.kind {
+                        DeliveryNoticeKind::Sending => (icons::send(), tokens.accent),
+                        DeliveryNoticeKind::Sent => (icons::shield_check(), tokens.positive),
+                        DeliveryNoticeKind::Queued => (icons::clock(), tokens.notice),
+                        DeliveryNoticeKind::Failed => (icons::error(), tokens.negative),
+                        DeliveryNoticeKind::Unconfirmed => (icons::warning(), tokens.notice),
+                    };
+                    let has_recovery = notice.recoverable_draft.is_some();
+                    let action_label = has_recovery.then_some("Reopen draft");
+                    let action_cb: Option<ToastActionCallback> = has_recovery.then(|| {
+                        let ws = ws_recover.clone();
+                        Box::new(move |window: &mut Window, cx: &mut gpui_kit::App| {
+                            ws.update(cx, |this, cx| {
+                                let draft =
+                                    this.store.update(cx, |s, _| s.take_recoverable_draft());
+                                if let Some(d) = draft {
+                                    this.open_compose_draft(d, window, cx);
+                                }
+                                cx.notify();
+                            });
+                        }) as ToastActionCallback
+                    });
+                    el.child(
+                        deferred(
+                            div()
+                                .absolute()
+                                .left(px(tokens.gap_section()))
+                                .bottom(px(tokens.gap_section()))
+                                .child(motion::reveal_toast(
+                                    delivery_notice_toast(
+                                        &tokens,
+                                        icon,
+                                        tone_color,
+                                        &notice.message,
+                                        action_label,
+                                        action_cb,
+                                        move |_, cx| {
+                                            store_notice_dismiss.update(cx, |s, cx| {
+                                                s.dismiss_delivery_notice();
+                                                cx.notify();
+                                            });
+                                        },
+                                    ),
+                                    toast_id,
+                                    reduced,
+                                )),
+                        )
+                        .with_priority(2),
+                    )
+                })
             })
             .when_some(overlay_el, |el, ov| el.child(ov))
     }

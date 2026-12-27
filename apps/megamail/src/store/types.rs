@@ -135,6 +135,153 @@ impl SortMode {
     }
 }
 
+/// Semantic email-type bundling mode for the thread list.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub enum GroupMode {
+    #[default]
+    None,
+    ByTypeNewest,
+    ByTypeCount,
+}
+
+impl GroupMode {
+    pub const ALL: [GroupMode; 3] = [
+        GroupMode::None,
+        GroupMode::ByTypeNewest,
+        GroupMode::ByTypeCount,
+    ];
+
+    pub fn label(&self) -> &'static str {
+        match self {
+            GroupMode::None => "No grouping",
+            GroupMode::ByTypeNewest => "Group by type (Newest)",
+            GroupMode::ByTypeCount => "Group by type (Count)",
+        }
+    }
+
+    pub fn short_label(&self) -> &'static str {
+        match self {
+            GroupMode::None => "Group",
+            GroupMode::ByTypeNewest => "By type",
+            GroupMode::ByTypeCount => "By count",
+        }
+    }
+
+    pub fn is_bundled(self) -> bool {
+        !matches!(self, GroupMode::None)
+    }
+}
+
+/// Time-range filter for visible threads and bundle totals.
+#[derive(Clone, Debug, PartialEq, Eq, Default)]
+pub enum TimeRange {
+    #[default]
+    AllTime,
+    Today,
+    Last24Hours,
+    Last7Days,
+    Last30Days,
+    ThisMonth,
+    Custom {
+        start_ts: i64,
+        end_ts: i64,
+        label: String,
+    },
+}
+
+impl TimeRange {
+    pub const PRESETS: [TimeRangePreset; 6] = [
+        TimeRangePreset::AllTime,
+        TimeRangePreset::Today,
+        TimeRangePreset::Last24Hours,
+        TimeRangePreset::Last7Days,
+        TimeRangePreset::Last30Days,
+        TimeRangePreset::ThisMonth,
+    ];
+
+    pub fn is_active(&self) -> bool {
+        !matches!(self, TimeRange::AllTime)
+    }
+
+    pub fn label(&self) -> String {
+        match self {
+            TimeRange::AllTime => "All time".to_owned(),
+            TimeRange::Today => "Today".to_owned(),
+            TimeRange::Last24Hours => "Last 24h".to_owned(),
+            TimeRange::Last7Days => "Last 7d".to_owned(),
+            TimeRange::Last30Days => "Last 30d".to_owned(),
+            TimeRange::ThisMonth => "This month".to_owned(),
+            TimeRange::Custom { label, .. } => label.clone(),
+        }
+    }
+}
+
+/// Fixed preset options for [`TimeRange`].
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum TimeRangePreset {
+    AllTime,
+    Today,
+    Last24Hours,
+    Last7Days,
+    Last30Days,
+    ThisMonth,
+}
+
+impl TimeRangePreset {
+    pub fn label(self) -> &'static str {
+        match self {
+            TimeRangePreset::AllTime => "All time",
+            TimeRangePreset::Today => "Today",
+            TimeRangePreset::Last24Hours => "Last 24 hours",
+            TimeRangePreset::Last7Days => "Last 7 days",
+            TimeRangePreset::Last30Days => "Last 30 days",
+            TimeRangePreset::ThisMonth => "This month",
+        }
+    }
+
+    pub fn to_range(self) -> TimeRange {
+        match self {
+            TimeRangePreset::AllTime => TimeRange::AllTime,
+            TimeRangePreset::Today => TimeRange::Today,
+            TimeRangePreset::Last24Hours => TimeRange::Last24Hours,
+            TimeRangePreset::Last7Days => TimeRange::Last7Days,
+            TimeRangePreset::Last30Days => TimeRange::Last30Days,
+            TimeRangePreset::ThisMonth => TimeRange::ThisMonth,
+        }
+    }
+
+    pub fn matches_range(self, range: &TimeRange) -> bool {
+        matches!(
+            (self, range),
+            (TimeRangePreset::AllTime, TimeRange::AllTime)
+                | (TimeRangePreset::Today, TimeRange::Today)
+                | (TimeRangePreset::Last24Hours, TimeRange::Last24Hours)
+                | (TimeRangePreset::Last7Days, TimeRange::Last7Days)
+                | (TimeRangePreset::Last30Days, TimeRange::Last30Days)
+                | (TimeRangePreset::ThisMonth, TimeRange::ThisMonth)
+        )
+    }
+}
+
+/// Placement mode for the email composer relative to the reading pane.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum ComposerDockMode {
+    #[default]
+    DockedBelow,
+    DockedAbove,
+    Floating,
+}
+
+impl ComposerDockMode {
+    pub fn label(self) -> &'static str {
+        match self {
+            ComposerDockMode::DockedBelow => "Below email",
+            ComposerDockMode::DockedAbove => "Above email",
+            ComposerDockMode::Floating => "Floating",
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum ThemePreset {
     #[default]
@@ -310,12 +457,13 @@ pub enum SnoozePreset {
     ThreeDays,
 }
 
-/// Target of a [`MailAction`]: either an explicit thread ID (never mutating
-/// the active selection or hydrating the reader) or the current selection.
+/// Target of a [`MailAction`]: an explicit thread ID, an explicit batch of thread IDs
+/// (such as a collapsed semantic bundle), or the current selection.
 #[allow(dead_code)]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum ActionTarget {
     Thread(String),
+    Threads(Vec<String>),
     Selection,
 }
 
@@ -434,6 +582,8 @@ pub struct ThreadRow {
     pub avatar_path: Option<std::path::PathBuf>,
     pub date_group: String,
     pub timestamp_secs: i64,
+    pub email_type_key: String,
+    pub email_type_label: String,
 }
 
 #[allow(dead_code)]
@@ -625,6 +775,26 @@ pub struct UndoBanner {
     pub id: u64,
     pub label: String,
     pub seconds_left: u8,
+    pub is_send: bool,
+}
+
+/// Visual tone for an explicit outgoing-send delivery confirmation or error notice.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum DeliveryNoticeKind {
+    Sending,
+    Sent,
+    Queued,
+    Failed,
+    Unconfirmed,
+}
+
+/// Persistent status toast for real SMTP delivery confirmation / failure recovery.
+#[derive(Clone, Debug)]
+pub struct DeliveryNotice {
+    pub id: u64,
+    pub kind: DeliveryNoticeKind,
+    pub message: String,
+    pub recoverable_draft: Option<ComposeDraft>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -632,6 +802,8 @@ pub struct UndoBanner {
 pub struct UserPrefs {
     pub layout: LayoutMode,
     pub reader_mode: ReaderMode,
+    pub composer_dock_mode: ComposerDockMode,
+    pub group_mode: GroupMode,
     pub dark_mode: Option<bool>,
     pub theme_preset: ThemePreset,
     pub custom_theme: CustomThemeColors,
@@ -652,6 +824,8 @@ impl Default for UserPrefs {
         Self {
             layout: LayoutMode::Right,
             reader_mode: ReaderMode::Original,
+            composer_dock_mode: ComposerDockMode::DockedBelow,
+            group_mode: GroupMode::None,
             dark_mode: None,
             theme_preset: ThemePreset::Spectrum,
             custom_theme: CustomThemeColors::default(),

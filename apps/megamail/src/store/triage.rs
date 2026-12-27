@@ -11,7 +11,7 @@ use megamail_core::models::Unsubscribe;
 use serde::{Deserialize, Serialize};
 
 use crate::store::types::{
-    DmarcStatus, SendLaterPreset, SnoozePreset, SplitKind, SubscriptionItem,
+    DmarcStatus, SendLaterPreset, SnoozePreset, SplitKind, SubscriptionItem, TimeRange,
 };
 
 const FILE: &str = "triage.json";
@@ -917,6 +917,349 @@ pub fn date_group_label(ts: i64, now: i64) -> String {
     }
 }
 
+/// Resolve an inclusive `[start_ts, end_ts]` Unix timestamp window for [`TimeRange`].
+/// Returns `None` for [`TimeRange::AllTime`].
+pub fn time_range_bounds(range: &TimeRange, now: i64) -> Option<(i64, i64)> {
+    let midnight_days_ago = |days_ago: i64| -> i64 {
+        Local
+            .timestamp_opt(now, 0)
+            .single()
+            .and_then(|dt| {
+                let d = dt.date_naive() - Duration::days(days_ago);
+                d.and_hms_opt(0, 0, 0)
+                    .and_then(|t| Local.from_local_datetime(&t).earliest())
+                    .map(|t| t.timestamp())
+            })
+            .unwrap_or(now - days_ago * 86_400)
+    };
+    match range {
+        TimeRange::AllTime => None,
+        TimeRange::Today => Some((midnight_days_ago(0), i64::MAX)),
+        TimeRange::Last24Hours => Some((now - 86_400, i64::MAX)),
+        TimeRange::Last7Days => Some((now - 7 * 86_400, i64::MAX)),
+        TimeRange::Last30Days => Some((now - 30 * 86_400, i64::MAX)),
+        TimeRange::ThisMonth => {
+            let start = Local
+                .timestamp_opt(now, 0)
+                .single()
+                .and_then(|dt| {
+                    dt.date_naive()
+                        .with_day(1)
+                        .and_then(|d| d.and_hms_opt(0, 0, 0))
+                        .and_then(|t| Local.from_local_datetime(&t).earliest())
+                        .map(|t| t.timestamp())
+                })
+                .unwrap_or(now - 30 * 86_400);
+            Some((start, i64::MAX))
+        }
+        TimeRange::Custom {
+            start_ts, end_ts, ..
+        } => Some((*start_ts, *end_ts)),
+    }
+}
+
+/// Parse a user-entered date boundary (`YYYY-MM-DD`, `today`, `yesterday`, `7d`, `3 days ago`,
+/// `Dec 20`, etc.) into a local Unix timestamp at start (`00:00:00`) or end (`23:59:59`) of day.
+pub fn parse_date_range_bound(input: &str, now_ts: i64, end_of_day: bool) -> Option<i64> {
+    let raw = input.trim();
+    if raw.is_empty() {
+        return None;
+    }
+    let now_dt = Local.timestamp_opt(now_ts, 0).single()?;
+    let to_bound = |date: chrono::NaiveDate| -> Option<i64> {
+        let (h, m, s) = if end_of_day { (23, 59, 59) } else { (0, 0, 0) };
+        let naive = date.and_hms_opt(h, m, s)?;
+        Local
+            .from_local_datetime(&naive)
+            .earliest()
+            .map(|dt| dt.timestamp())
+    };
+
+    if let Ok(date) = chrono::NaiveDate::parse_from_str(raw, "%Y-%m-%d") {
+        return to_bound(date);
+    }
+
+    let lower = raw.to_ascii_lowercase();
+    if lower == "today" || lower == "now" {
+        return to_bound(now_dt.date_naive());
+    }
+    if lower == "yesterday" {
+        return to_bound(now_dt.date_naive() - Duration::days(1));
+    }
+    if lower == "this month" {
+        return to_bound(now_dt.date_naive().with_day(1)?);
+    }
+
+    // Relative past shorthand: "7d", "2w", "3 days ago", "2 weeks ago", "1 month ago"
+    let stripped = lower.strip_suffix(" ago").unwrap_or(&lower).trim();
+    if let Some(num) = stripped
+        .strip_suffix('d')
+        .or_else(|| stripped.strip_suffix(" days"))
+        .or_else(|| stripped.strip_suffix(" day"))
+        .and_then(|s| s.trim().parse::<i64>().ok())
+        && (0..=3650).contains(&num)
+    {
+        return to_bound(now_dt.date_naive() - Duration::days(num));
+    }
+    if let Some(num) = stripped
+        .strip_suffix('w')
+        .or_else(|| stripped.strip_suffix(" weeks"))
+        .or_else(|| stripped.strip_suffix(" week"))
+        .and_then(|s| s.trim().parse::<i64>().ok())
+        && (0..=520).contains(&num)
+    {
+        return to_bound(now_dt.date_naive() - Duration::days(num * 7));
+    }
+    if let Some(num) = stripped
+        .strip_suffix(" months")
+        .or_else(|| stripped.strip_suffix(" month"))
+        .and_then(|s| s.trim().parse::<i64>().ok())
+        && (0..=120).contains(&num)
+    {
+        return to_bound(now_dt.date_naive() - Duration::days(num * 30));
+    }
+
+    // Month + day ("Dec 20", "December 20", "Dec 20 2026")
+    let parts: Vec<&str> = lower.split_whitespace().collect();
+    if (parts.len() == 2 || parts.len() == 3)
+        && let Some(month) = parse_month_name(parts[0])
+        && let Ok(day) = parts[1].trim_end_matches(',').parse::<u32>()
+    {
+        let year = parts
+            .get(2)
+            .and_then(|y| y.parse::<i32>().ok())
+            .unwrap_or_else(|| now_dt.year());
+        if let Some(date) = chrono::NaiveDate::from_ymd_opt(year, month, day) {
+            return to_bound(date);
+        }
+    }
+
+    parse_natural_datetime(raw, now_ts).and_then(|(ts, _)| {
+        Local
+            .timestamp_opt(ts, 0)
+            .single()
+            .and_then(|dt| to_bound(dt.date_naive()))
+    })
+}
+
+fn parse_month_name(tok: &str) -> Option<u32> {
+    match tok {
+        "jan" | "january" => Some(1),
+        "feb" | "february" => Some(2),
+        "mar" | "march" => Some(3),
+        "apr" | "april" => Some(4),
+        "may" => Some(5),
+        "jun" | "june" => Some(6),
+        "jul" | "july" => Some(7),
+        "aug" | "august" => Some(8),
+        "sep" | "sept" | "september" => Some(9),
+        "oct" | "october" => Some(10),
+        "nov" | "november" => Some(11),
+        "dec" | "december" => Some(12),
+        _ => None,
+    }
+}
+
+fn is_month_word(tok: &str) -> bool {
+    parse_month_name(&tok.to_ascii_lowercase()).is_some()
+}
+
+fn is_currency_symbol(ch: char) -> bool {
+    matches!(ch, '$' | '€' | '£' | '¥' | '₪')
+}
+
+fn normalize_currency_token(core: &str) -> Option<String> {
+    let mut chars = core.chars();
+    let sym = chars.next()?;
+    if !is_currency_symbol(sym) {
+        return None;
+    }
+    let rest = chars.as_str();
+    if rest.is_empty()
+        || !rest.chars().any(|c| c.is_ascii_digit())
+        || !rest
+            .chars()
+            .all(|c| c.is_ascii_digit() || matches!(c, '.' | ','))
+    {
+        return None;
+    }
+    // Preserve zero-dollar / free amounts (e.g. "$0.00") distinctly from paid amounts ("$…")
+    // so free downloads never bury real paid sales in the same bundle.
+    let is_zero = rest
+        .chars()
+        .filter(|c| c.is_ascii_digit())
+        .all(|c| c == '0');
+    if is_zero {
+        Some(core.to_owned())
+    } else {
+        Some(format!("{sym}…"))
+    }
+}
+
+fn is_numeric_date_token(core: &str) -> bool {
+    let sep = if core.contains('-') {
+        '-'
+    } else if core.contains('/') {
+        '/'
+    } else {
+        return false;
+    };
+    let parts: Vec<&str> = core.split(sep).collect();
+    if parts.len() != 2 && parts.len() != 3 {
+        return false;
+    }
+    parts
+        .iter()
+        .all(|p| !p.is_empty() && p.len() <= 4 && p.chars().all(|c| c.is_ascii_digit()))
+}
+
+fn is_variable_code_token(core: &str) -> bool {
+    if core.contains('@') {
+        return false;
+    }
+    if let Some(rest) = core.strip_prefix('#') {
+        return !rest.is_empty() && rest.chars().any(|c| c.is_ascii_digit());
+    }
+    let digits = core.chars().filter(|c| c.is_ascii_digit()).count();
+    if digits == 0 {
+        return false;
+    }
+    // Long numeric IDs (order numbers, verification codes, ticket IDs)
+    if core.chars().all(|c| c.is_ascii_digit()) && digits >= 4 {
+        return true;
+    }
+    // Alphanumeric tracking/reference codes (e.g. "RS1363032946Y", "ORD-982341", UUIDs)
+    let letters = core.chars().filter(|c| c.is_ascii_alphabetic()).count();
+    let allowed = core
+        .chars()
+        .all(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | ':'));
+    allowed && core.len() >= 5 && digits >= 3 && (letters >= 1 || core.contains('-'))
+}
+
+fn split_token_affixes(token: &str) -> (&str, &str, &str) {
+    let lead_trim = |c: char| matches!(c, '(' | '[' | '{' | '"' | '\'' | '«' | '“');
+    let trail_trim = |c: char| {
+        matches!(
+            c,
+            ')' | ']' | '}' | '"' | '\'' | '»' | '”' | '!' | '?' | '.' | ',' | ':' | ';'
+        )
+    };
+    let start = token
+        .char_indices()
+        .find(|&(_, c)| !lead_trim(c))
+        .map(|(i, _)| i)
+        .unwrap_or(token.len());
+    let rest = &token[start..];
+    let end = rest
+        .char_indices()
+        .rev()
+        .find(|&(_, c)| !trail_trim(c))
+        .map(|(i, c)| i + c.len_utf8())
+        .unwrap_or(0);
+    (&token[..start], &rest[..end], &rest[end..])
+}
+
+/// Normalize an email subject into a reusable semantic template by replacing variable
+/// tokens (non-zero currency amounts, tracking/order IDs, dates) while preserving
+/// `$0.00` free amounts and human-readable wording.
+pub fn normalize_subject_template(subject: &str) -> String {
+    let mut s = subject.trim();
+    loop {
+        let lower = s.to_ascii_lowercase();
+        let next =
+            if lower.starts_with("re:") || lower.starts_with("fw:") || lower.starts_with("aw:") {
+                Some(&s[3..])
+            } else if lower.starts_with("fwd:") {
+                Some(&s[4..])
+            } else {
+                None
+            };
+        match next {
+            Some(rest) => s = rest.trim_start(),
+            None => break,
+        }
+    }
+    if s.is_empty() {
+        return "(no subject)".to_owned();
+    }
+
+    let tokens: Vec<&str> = s.split_whitespace().collect();
+    let mut out: Vec<String> = Vec::with_capacity(tokens.len());
+    let mut i = 0;
+    while i < tokens.len() {
+        let (pre, core, post) = split_token_affixes(tokens[i]);
+        if core.is_empty() {
+            out.push(tokens[i].to_owned());
+            i += 1;
+            continue;
+        }
+
+        // Collapse "Dec 18-24", "January 8", "Dec 20, 2026" -> "…"
+        if is_month_word(core) && i + 1 < tokens.len() && {
+            let (_, next_core, _) = split_token_affixes(tokens[i + 1]);
+            !next_core.is_empty()
+                && next_core
+                    .chars()
+                    .all(|c| c.is_ascii_digit() || matches!(c, '-' | '–'))
+                && next_core.chars().any(|c| c.is_ascii_digit())
+        } {
+            let (_, _, next_post) = split_token_affixes(tokens[i + 1]);
+            let mut consumed = 2;
+            let mut tail = next_post;
+            if i + 2 < tokens.len() {
+                let (_, yr_core, yr_post) = split_token_affixes(tokens[i + 2]);
+                if yr_core.len() == 4 && yr_core.chars().all(|c| c.is_ascii_digit()) {
+                    consumed = 3;
+                    tail = yr_post;
+                }
+            }
+            if out.last().map(String::as_str) != Some("…") {
+                out.push(format!("{pre}…{tail}"));
+            }
+            i += consumed;
+            continue;
+        }
+
+        if let Some(norm_cur) = normalize_currency_token(core) {
+            out.push(format!("{pre}{norm_cur}{post}"));
+        } else if is_numeric_date_token(core) {
+            out.push(format!("{pre}…{post}"));
+        } else if is_variable_code_token(core) {
+            out.push(format!("{pre}#…{post}"));
+        } else {
+            out.push(tokens[i].to_owned());
+        }
+        i += 1;
+    }
+
+    let result = out.join(" ");
+    if result.trim().is_empty() {
+        "(no subject)".to_owned()
+    } else {
+        result
+    }
+}
+
+/// Derive a stable `(group_key, display_template)` pair representing an email's semantic type
+/// from its sender and normalized subject template.
+pub fn classify_email_type(
+    sender_email: &str,
+    sender_name: &str,
+    subject: &str,
+) -> (String, String) {
+    let sender_key = {
+        let norm = normalize_email(sender_email);
+        if norm.is_empty() {
+            sender_name.trim().to_ascii_lowercase()
+        } else {
+            norm
+        }
+    };
+    let template = normalize_subject_template(subject);
+    let key = format!("{sender_key}::{}", template.to_ascii_lowercase());
+    (key, template)
+}
+
 /// Convert HTML mail to readable plain text with link URLs (used by MCP).
 pub fn readable_text(html: &str) -> String {
     if !html.contains('<') {
@@ -1472,5 +1815,100 @@ mod tests {
         assert!(!md.contains("color:red"), "style leaked: {md}");
         assert!(!md.contains("alert(1)"), "script leaked: {md}");
         assert!(md.contains("- First item"), "md was: {md}");
+    }
+
+    #[test]
+    fn semantic_email_type_groups_templates_and_separates_free_vs_paid_sales() {
+        let (k_free_1, lbl_free_1) = classify_email_type(
+            "mail@notifications.polar.sh",
+            "Polar",
+            "You've made a new sale ($0.00)!",
+        );
+        let (k_free_2, _) = classify_email_type(
+            "mail@notifications.polar.sh",
+            "Polar",
+            "You've made a new sale ($0.00)!",
+        );
+        let (k_paid_1, lbl_paid_1) = classify_email_type(
+            "mail@notifications.polar.sh",
+            "Polar",
+            "You've made a new sale ($69.00)!",
+        );
+        let (k_paid_2, lbl_paid_2) = classify_email_type(
+            "mail@notifications.polar.sh",
+            "Polar",
+            "You've made a new sale ($24.90)!",
+        );
+        let (k_webhook, _) = classify_email_type(
+            "mail@notifications.polar.sh",
+            "Polar",
+            "Webhook endpoint disabled for Matari Audio",
+        );
+
+        assert_eq!(k_free_1, k_free_2);
+        assert_eq!(lbl_free_1, "You've made a new sale ($0.00)!");
+        assert_eq!(k_paid_1, k_paid_2);
+        assert_eq!(lbl_paid_1, "You've made a new sale ($…)!");
+        assert_eq!(lbl_paid_1, lbl_paid_2);
+        assert_ne!(
+            k_free_1, k_paid_1,
+            "free $0.00 sales stay separate from paid sales"
+        );
+        assert_ne!(
+            k_paid_1, k_webhook,
+            "critical webhook alerts stay separate from sales"
+        );
+
+        // Tracking numbers (including Hebrew subjects) collapse cleanly
+        let (k_post_1, lbl_post_1) = classify_email_type(
+            "noreply@postil.co.il",
+            "Israel Post",
+            "הודעה על משלוח שמספרו RS1363032946Y",
+        );
+        let (k_post_2, lbl_post_2) = classify_email_type(
+            "noreply@postil.co.il",
+            "Israel Post",
+            "הודעה על משלוח שמספרו RS1363032906Y",
+        );
+        assert_eq!(k_post_1, k_post_2);
+        assert_eq!(lbl_post_1, "הודעה על משלוח שמספרו #…");
+        assert_eq!(lbl_post_1, lbl_post_2);
+
+        // Date ranges in weekly recaps collapse cleanly
+        let (k_recap_1, lbl_recap_1) = classify_email_type(
+            "artists@apple.com",
+            "Apple Music for Artists",
+            "Derpcat: Weekly Recap Dec 18-24",
+        );
+        let (k_recap_2, _) = classify_email_type(
+            "artists@apple.com",
+            "Apple Music for Artists",
+            "Derpcat: Weekly Recap Dec 11-17",
+        );
+        assert_eq!(k_recap_1, k_recap_2);
+        assert_eq!(lbl_recap_1, "Derpcat: Weekly Recap …");
+    }
+
+    #[test]
+    fn time_range_bounds_and_custom_date_parser_work() {
+        let now = Local
+            .with_ymd_and_hms(2026, 12, 27, 17, 30, 0)
+            .single()
+            .unwrap()
+            .timestamp();
+        assert!(time_range_bounds(&TimeRange::AllTime, now).is_none());
+        let (t_start, _) = time_range_bounds(&TimeRange::Today, now).unwrap();
+        let (w_start, _) = time_range_bounds(&TimeRange::Last7Days, now).unwrap();
+        let (m_start, _) = time_range_bounds(&TimeRange::ThisMonth, now).unwrap();
+        assert!(t_start <= now && now - t_start < 86_400);
+        assert_eq!(now - w_start, 7 * 86_400);
+        assert!(m_start <= t_start);
+
+        let from = parse_date_range_bound("2026-12-20", now, false).unwrap();
+        let to = parse_date_range_bound("2026-12-27", now, true).unwrap();
+        assert!(from < to);
+        assert!(to >= now);
+        assert!(parse_date_range_bound("7d", now, false).is_some());
+        assert!(parse_date_range_bound("Dec 20", now, false).is_some());
     }
 }

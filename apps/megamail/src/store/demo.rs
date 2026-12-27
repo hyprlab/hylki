@@ -122,6 +122,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 600),
                 timestamp_secs: base - 600,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-1".into(),
@@ -265,6 +267,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 1_800),
                 timestamp_secs: base - 1_800,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-2".into(),
@@ -326,6 +330,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 5_400),
                 timestamp_secs: base - 5_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-3".into(),
@@ -407,6 +413,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 86_400),
                 timestamp_secs: base - 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-4".into(),
@@ -465,6 +473,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 90_000),
                 timestamp_secs: base - 90_000,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-5".into(),
@@ -523,6 +533,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 2 * 86_400),
                 timestamp_secs: base - 2 * 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-6".into(),
@@ -584,6 +596,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 3 * 86_400),
                 timestamp_secs: base - 3 * 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-7".into(),
@@ -642,6 +656,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 4 * 86_400),
                 timestamp_secs: base - 4 * 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-8".into(),
@@ -700,6 +716,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 8 * 86_400),
                 timestamp_secs: base - 8 * 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-9".into(),
@@ -758,6 +776,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 10 * 86_400),
                 timestamp_secs: base - 10 * 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-10".into(),
@@ -816,6 +836,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 12 * 86_400),
                 timestamp_secs: base - 12 * 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-sent-1".into(),
@@ -874,6 +896,8 @@ pub fn demo_threads() -> Vec<DemoThread> {
                 avatar_path: None,
                 date_group: group(base - 14 * 86_400),
                 timestamp_secs: base - 14 * 86_400,
+                email_type_key: String::new(),
+                email_type_label: String::new(),
             },
             detail: ThreadDetail {
                 thread_id: "demo-draft-1".into(),
