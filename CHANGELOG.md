@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+## 2.3.2 — 2026-12-26
+
+A security fix for IMAP accounts. Please update.
+
+- **Security: a `mid:` link could send commands to your mail server.** A
+  crafted link to a message, once clicked, could change or delete mail in an
+  IMAP account. Such links are now refused, and no command with a line break in
+  it is sent. Undo and snoozed mail coming back also match the exact message,
+  not another one with a similar ID. Reported privately by Dandiccf.
+
 ## 2.3.1 — 2026-12-26
 
 Fixes for the rows of two and three preview lines, mail read with a font of
