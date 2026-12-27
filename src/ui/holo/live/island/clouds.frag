@@ -7,7 +7,7 @@ uniform highp sampler3D uBlock;       // red billows, green frayed edges
 uniform float uSecs;
 uniform float uTurn;
 
-const float THICK = 0.0105, COVER = 0.40;
+const float THICK = 0.0105, COVER = 0.475;
 
 float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -23,6 +23,8 @@ float past(float x, float from) {
 float dense(vec3 p, int fine) {
     float high = (p.z - BASE) / (TOP - BASE);
     if (high <= 0.0 || high >= 1.0) return 0.0;
+    // Wisps finer than a point of the map are left out: they would be specks.
+    vec2 seen = smoothstep(vec2(9500.0, 17000.0), vec2(3800.0, 8000.0), vec2(length(p)));
     p.xy -= WIND * uSecs;
     vec4 wide = textureLod(uBlock, vec3(p.xy / 31000.0 + 0.13, 0.37), 0.0), mid = textureLod(uBlock, vec3(p.xy / 9300.0 + 0.41, 0.11), 0.0);
     float cover = smoothstep(COVER, COVER + 0.36, 0.56 * wide.b + 0.30 * mid.a + 0.14 * mid.b);
@@ -33,10 +35,13 @@ float dense(vec3 p, int fine) {
     float top = 0.30 + 0.70 * cover * cover;
     float body = smoothstep(0.0, 0.13, high) * (1.0 - smoothstep(0.35 * top, top, high));
     vec4 heaps = textureLod(uBlock, p / vec3(3900.0, 3300.0, 2500.0), 0.0);
-    float d = past(heaps.r * 0.80 + 0.20 * heaps.b, 1.0 - body * (0.34 + 0.62 * cover));
-    if (d <= 0.0 || fine == 0) return d;
+    float room = body * (0.34 + 0.62 * cover);
+    // Where there is next to none of it even the highest heap is thin, or it
+    // would end as if cut off.
+    float d = past(heaps.r * 0.80 + 0.20 * heaps.b, 1.0 - room) * smoothstep(0.04, 0.34, room) * smoothstep(0.0, 0.16, cover);
+    if (d <= 0.012 || fine == 0) return max(d - 0.012, 0.0);
     float torn = 0.62 * textureLod(uBlock, p / 1130.0 + 0.3, 0.0).g;
-    if (fine > 1) torn = 0.56 * torn / 0.62 + 0.31 * textureLod(uBlock, p / 410.0, 0.0).g + 0.13 * textureLod(uBlock, p / 137.0 + 0.7, 0.0).g;
+    if (fine > 1) torn = 0.56 * torn / 0.62 + 0.31 * mix(0.5, textureLod(uBlock, p / 410.0, 0.0).g, seen.y) + 0.13 * mix(0.5, textureLod(uBlock, p / 137.0 + 0.7, 0.0).g, seen.x);
     d = past(d, (1.0 - torn) * mix(0.62, 0.40, high) * mix(0.55, 1.0, cover));
     return clamp(d * (0.7 + 1.9 * d), 0.0, 1.0);
 }
@@ -59,7 +64,7 @@ vec2 cirrus(vec3 dir) {
     }
     float where_ = smoothstep(0.42, 0.68, textureLod(uBlock, vec3(p / 52000.0, 0.55), 0.0).b);
     float d = smoothstep(0.50, 0.86, sum / 0.98 + 0.10) * where_;
-    return vec2(d * 0.62, d);
+    return vec2(d * 0.52, d);
 }
 
 void main() {
@@ -69,14 +74,16 @@ void main() {
     vec3 above = dome(vec3(0.0, -0.5, 0.86));
 
     float from = BASE / dir.z, to = min(TOP / dir.z, BASE / dir.z + 14000.0);
-    const int STEPS = 74;
+    const int STEPS = 170;
     float stride = (to - from) / float(STEPS), at = from + stride * hash(gl_FragCoord.xy * 0.731 + 5.588 * uTurn);
     float close = min(stride, 24.0 + 0.0011 * from);
     // Light that is thrown on ahead, and what of it comes back.
     float ahead_ = 0.55 * lobe(toward, 0.78) * 0.30 + 0.45 * lobe(toward, 0.18), wide_ = 0.5 * lobe(toward, 0.40) + 0.5;
-    float left = 1.0, inside = 0.0, middle = 0.0, all = 0.0;
+    // Gold by the sun, and the farther from it the more of a rose.
+    vec3 glow = SUNBEAM * mix(vec3(1.0, 0.36, 0.62), vec3(1.05, 0.53, 0.25), smoothstep(0.84, 0.992, toward));
+    float left = 1.0, inside = 0.0, middle = 0.0, all = 0.0, done = from;
     vec3 sum = vec3(0.0);
-    for (int i = 0; i < 4 * STEPS && left > 0.015 && at < to; i++) {
+    for (int i = 0; i < 5 * STEPS && left > 0.015 && at < to; i++) {
         vec3 p = dir * at;
         if (inside <= 0.0) {
             if (dense(p, 0) <= 0.0) {
@@ -84,7 +91,8 @@ void main() {
                 continue;
             }
             inside = 7.0;
-            at -= stride - close * hash(gl_FragCoord.xy + uTurn);
+            // Back to before it, but not over what was looked through already.
+            at = max(at - stride, done) + close * hash(gl_FragCoord.xy + uTurn);
             continue;
         }
         float d = dense(p, 2);
@@ -104,8 +112,8 @@ void main() {
             // At its very edge there is not enough of it to glow.
             lit *= 1.0 - 0.62 * exp(-d * 9.0);
             // From below comes what the sea and the haze give back.
-            vec3 around_ = mix(vec3(0.400, 0.245, 0.285), above * 1.15 + vec3(0.050, 0.045, 0.065), smoothstep(0.0, 0.75, high)) * (0.62 + 0.38 * exp(-3.0 * d));
-            vec3 light = SUNBEAM * vec3(1.0, 0.86, 0.80) * lit * 0.36 + around_;
+            vec3 around_ = mix(vec3(0.270, 0.075, 0.215), above * 1.15 + vec3(0.050, 0.025, 0.065), smoothstep(0.0, 0.75, high)) * (0.62 + 0.38 * exp(-3.0 * d));
+            vec3 light = glow * lit * 0.235 + around_;
             float through = exp(-d * THICK * close * 1.25);
             sum += left * (1.0 - through) * light;
             middle += left * (1.0 - through) * at;
@@ -115,6 +123,7 @@ void main() {
         }
         inside -= 1.0;
         at += close;
+        done = at;
     }
     // Low over the horizon the air has them.
     float far = all > 0.0 ? middle / all : from, clear = exp(-far / 30000.0) * smoothstep(0.004, 0.030, dir.z);
@@ -123,6 +132,6 @@ void main() {
     covers *= mix(0.55, 1.0, clear) * smoothstep(0.006, 0.040, dir.z);
     sum *= mix(0.55, 1.0, clear) * smoothstep(0.006, 0.040, dir.z);
     vec2 ice = cirrus(dir) * smoothstep(0.045, 0.16, dir.z);
-    vec3 iced = SUNBEAM * vec3(1.0, 0.83, 0.85) * (0.055 * lobe(toward, 0.55) + 0.052) + 0.35 * above;
-    oColor = vec4(sum + iced * ice.x * (1.0 - covers), covers + (1.0 - covers) * ice.x * 0.85);
+    vec3 iced = glow * (0.055 * lobe(toward, 0.55) + 0.052) + 0.35 * above;
+    oColor = vec4(sum + iced * ice.x * (1.0 - covers), covers + (1.0 - covers) * ice.x * 0.70);
 }
