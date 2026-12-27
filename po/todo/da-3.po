@@ -16,6 +16,121 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
+msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
+msgstr ""
+
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Edit Task"
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid "Answer for only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr ""
+
+msgid "Calendar color"
+msgstr ""
+
+msgid "Not supported by {provider}"
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
+msgstr ""
+
+msgid "Open Settings"
+msgstr ""
+
 msgid "No events in the next {n} day."
 msgid_plural "No events in the next {n} days."
 msgstr[0] ""
@@ -211,117 +326,4 @@ msgid "Switch to the message read before, and back"
 msgstr ""
 
 msgid "Reply in a window"
-msgstr ""
-
-msgid "Reply to all in a window"
-msgstr ""
-
-msgid "Mark as unread"
-msgstr ""
-
-msgid "Mark as unread from this message on"
-msgstr ""
-
-msgid "Load remote content"
-msgstr ""
-
-msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Show the keyboard shortcuts"
-msgstr ""
-
-msgid "Turn conversation grouping on or off"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
-msgstr ""
-
-msgid "Show or hide the task panel"
-msgstr ""
-
-msgid "Zoom the message in"
-msgstr ""
-
-msgid "Zoom the message out"
-msgstr ""
-
-msgid "The number keys add and remove tags."
-msgstr ""
-
-msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr ""
-
-msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
-
-msgid "This key is not editable."
-msgstr ""
-
-msgid "Text fields and the composer need this key."
-msgstr ""
-
-msgid "Keep Folders"
-msgstr ""
-
-msgid "Folders the account does not have are created."
-msgstr ""
-
-msgid "it could not be read"
-msgstr ""
-
-msgid "Add Mail Files"
-msgstr ""
-
-msgid "Add Mail Folders"
-msgstr ""
-
-msgid "No messages"
-msgstr ""
-
-msgid "{n} folder"
-msgid_plural "{n} folders"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Import Mail"
-msgstr ""
-
-msgid "Add Files…"
-msgstr ""
-
-msgid ".eml, .msg and mbox files"
-msgstr ""
-
-msgid "Add Folders…"
-msgstr ""
-
-msgid "Maildir folders, or folders of mail files"
-msgstr ""
-
-msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr ""
-
-msgid "Fold replies"
-msgstr ""
-
-msgid "Show replies"
-msgstr ""
-
-msgid "Not sent:"
-msgstr ""
-
-msgid "Message zoom. Click to go back to the default."
-msgstr ""
-
-msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
-msgstr ""
-
-msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
 msgstr ""

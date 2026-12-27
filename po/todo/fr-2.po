@@ -16,6 +16,121 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.10\n"
 
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Import All…"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
+msgid "Go forward again"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Show or hide the New Message button"
+msgstr ""
+
+msgid "Turn the classic layout on or off"
+msgstr ""
+
+msgid "Show or hide the day panel"
+msgstr ""
+
+msgid "Show or hide the task panel"
+msgstr ""
+
+msgid "Zoom the message in"
+msgstr ""
+
+msgid "Zoom the message out"
+msgstr ""
+
+msgid "This key is not editable."
+msgstr ""
+
+msgid "Text fields and the composer need this key."
+msgstr ""
+
+msgid "Keep Folders"
+msgstr ""
+
+msgid "Folders the account does not have are created."
+msgstr ""
+
+msgid "it could not be read"
+msgstr ""
+
+msgid "Add Mail Files"
+msgstr ""
+
+msgid "Add Mail Folders"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import Mail"
+msgstr ""
+
+msgid "Add Files…"
+msgstr ""
+
+msgid ".eml, .msg and mbox files"
+msgstr ""
+
+msgid "Add Folders…"
+msgstr ""
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
 msgid "Wrong passphrase. Try again."
 msgstr ""
 

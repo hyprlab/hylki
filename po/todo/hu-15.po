@@ -16,6 +16,122 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Limit sending rate"
+msgstr ""
+
+msgid "Messages"
+msgstr ""
+
+msgid "per minute"
+msgstr ""
+
+msgid "per hour"
+msgstr ""
+
+msgid "{n} of {total}"
+msgstr ""
+
+msgid "Not in {source}"
+msgstr ""
+
+msgid "{n} row has no address and is left out."
+msgid_plural "{n} rows have no address and are left out."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send {n} Message"
+msgid_plural "Send {n} Messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Choose a CSV File"
+msgstr ""
+
+msgid "CSV files"
+msgstr ""
+
+msgid "The file could not be read: {error}"
+msgstr ""
+
+msgid "No Matching Messages"
+msgstr ""
+
+msgid "No message here passes the filters."
+msgstr ""
+
+#. The scope button beside it says where it looks.
+msgid "Search…"
+msgstr ""
+
+msgid "Searching the server…"
+msgstr ""
+
+msgid "Has Attachments"
+msgstr ""
+
+msgid "Addressed to Me"
+msgstr ""
+
+msgid "From Contacts"
+msgstr ""
+
+msgid "High Importance"
+msgstr ""
+
+msgid "Untagged"
+msgstr ""
+
+msgid "Customize Columns…"
+msgstr ""
+
+msgid "This account (except Trash and Junk)"
+msgstr ""
+
+msgid "All folders (except Trash and Junk)"
+msgstr ""
+
+msgid "Everywhere"
+msgstr ""
+
+msgid "This account"
+msgstr ""
+
+msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, Trash and Junk included."
+msgstr ""
+
+msgid "Only the folder or view the list is showing."
+msgstr ""
+
+msgid "Every folder of this account, Trash and Junk included."
+msgstr ""
+
+msgid "me"
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
+msgid "Drag to resize, double-click for the usual width"
+msgstr ""
+
+msgid "High importance"
+msgstr ""
+
+msgid "Low importance"
+msgstr ""
+
+msgid "Forwarded"
+msgstr ""
+
+msgid "Snoozed until {when}"
+msgstr ""
+
 msgid "Fold replies"
 msgstr ""
 
@@ -217,117 +333,4 @@ msgid "Could not unsubscribe: {why}"
 msgstr ""
 
 msgid "Open Messages"
-msgstr ""
-
-msgid "Close Others"
-msgstr ""
-
-msgid "Clear All"
-msgstr ""
-
-msgid "Offline: there is no network connection, so mail is not being checked or sent. Messages you send wait in the Outbox. Everything syncs again once the network is back."
-msgstr ""
-
-msgid "Wrong passphrase. Try again."
-msgstr ""
-
-msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
-
-msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "issued by {issuer}"
-msgstr ""
-
-msgid "Paste the fingerprint they gave you"
-msgstr ""
-
-msgid "The fingerprints match."
-msgstr ""
-
-msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
-
-msgid "Primary key"
-msgstr ""
-
-msgid "Subkey"
-msgstr ""
-
-msgid "created {date}"
-msgstr ""
-
-msgid "Not valid"
-msgstr ""
-
-msgid "secret key available"
-msgstr ""
-
-msgid "Fingerprint"
-msgstr ""
-
-msgid "Copy Fingerprint"
-msgstr ""
-
-msgid "Version"
-msgstr ""
-
-msgid "Sequoia’s key store"
-msgstr ""
-
-msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
-msgstr ""
-
-msgid "User IDs"
-msgstr ""
-
-msgid "Keys"
-msgstr ""
-
-msgid "Key Details"
-msgstr ""
-
-msgid "Forget Passphrase"
-msgstr ""
-
-msgid "gpgsm {version} found."
-msgstr ""
-
-msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
-msgstr ""
-
-msgid "No certificate of your own"
-msgstr ""
-
-msgid "Import one with gpgsm --import."
-msgstr ""
-
-msgid "Other People’s Certificates"
-msgstr ""
-
-msgid "{n} certificate, from signed mail or a directory"
-msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "This will be kept in the GnuPG keyring. The passphrase is asked for when the key is used."
-msgstr ""
-
-msgid "Ask Again"
 msgstr ""

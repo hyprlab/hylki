@@ -17,6 +17,121 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "The dock and the app’s own windows keep the old icon until it restarts."
+msgstr ""
+
+msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to the list. A list can take a few days to update."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to {addr} from {from}. A list can take a few days to update."
+msgstr ""
+
+msgid "This message has no unsubscribe header, so the link in it is used instead."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+msgid "The connection to {account} stopped after an internal error and was restarted. Mail that was being sent is in the Outbox."
+msgstr ""
+
+msgid "The connection to {account} stopped after an internal error and was restarted."
+msgstr ""
+
+msgid "The connection to {account} keeps stopping after an internal error. Mail that was being sent is in the Outbox. Restart Hylki to connect again."
+msgstr ""
+
+msgid "The connection to {account} keeps stopping after an internal error. Restart Hylki to connect again."
+msgstr ""
+
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr ""
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
 msgid "Issued by {name}."
 msgstr ""
 
@@ -206,121 +321,4 @@ msgid "Your Stalwart server’s address. No SMTP settings needed."
 msgstr ""
 
 msgid "Enter a client ID and sign in before saving."
-msgstr ""
-
-msgid "Remove {name}? Its folders and the mail in them stay on this computer, in {dir}, and come back if it is added again."
-msgstr ""
-
-msgid "Remove {name}? It can be added again under Shared Mailboxes. Mail on the server is not affected."
-msgstr ""
-
-msgid "Edit the signature’s HTML source"
-msgstr ""
-
-msgid "Opened with {email}, which needs access to it in Exchange."
-msgstr ""
-
-msgid "Add Shared Mailbox"
-msgstr ""
-
-msgid "Open with"
-msgstr ""
-
-msgid "Could Not Add Mailbox"
-msgstr ""
-
-msgid "{address} is already in Mail Accounts."
-msgstr ""
-
-msgid "“All accounts” means those in All Inboxes."
-msgstr ""
-
-msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
-msgstr ""
-
-msgid "Sort A to Z"
-msgstr ""
-
-msgid "Sort Z to A"
-msgstr ""
-
-#. Deliberately counts messages, not attachments: until a message has
-#. been described there is no telling how many files it holds.
-msgid "Indexing {n} message…"
-msgid_plural "Indexing {n} messages…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} version"
-msgid_plural "{n} versions"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Version {n}"
-msgstr ""
-
-msgid "Group file versions"
-msgstr ""
-
-msgid "Sort and filter attachments"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
-msgstr ""
-
-msgid "Mail that exists only on this computer is lost: a POP3 account’s mail, and unsent mail in the Outbox."
-msgstr ""
-
-msgid "Set Alias"
-msgstr ""
-
-msgid "Shown here instead of “{name}”. Leave it empty to use that name."
-msgstr ""
-
-msgid "No calendar here takes new events."
-msgstr ""
-
-msgid "Added “{title}”"
-msgstr ""
-
-msgid "Event saved"
-msgstr ""
-
-msgid "Moved to {calendar}"
-msgstr ""
-
-msgid "This calendar is read-only."
-msgstr ""
-
-msgid "Untitled"
-msgstr ""
-
-msgid "Deleted “{title}”"
-msgstr ""
-
-msgid "Answered up to {date}. Later dates keep your old answer."
-msgstr ""
-
-msgid "Change a Repeating Event?"
-msgstr ""
-
-msgid "Change only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Delete a Repeating Event?"
-msgstr ""
-
-msgid "Delete only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Answer a Repeating Event?"
-msgstr ""
-
-msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Only This Event"
-msgstr ""
-
-msgid "This and Following"
 msgstr ""

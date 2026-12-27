@@ -14,6 +14,118 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
+msgid "Issued by {name}."
+msgstr ""
+
+msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
+msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
+msgstr ""
+
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
 msgid "Encrypted, and signed by {signer} with a revoked certificate"
 msgstr ""
 
@@ -210,122 +322,4 @@ msgid "Zoom the message out"
 msgstr ""
 
 msgid "This key is not editable."
-msgstr ""
-
-msgid "Text fields and the composer need this key."
-msgstr ""
-
-msgid "Keep Folders"
-msgstr ""
-
-msgid "Folders the account does not have are created."
-msgstr ""
-
-msgid "it could not be read"
-msgstr ""
-
-msgid "Add Mail Files"
-msgstr ""
-
-msgid "Add Mail Folders"
-msgstr ""
-
-msgid "No messages"
-msgstr ""
-
-msgid "{n} folder"
-msgid_plural "{n} folders"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Import Mail"
-msgstr ""
-
-msgid "Add Files…"
-msgstr ""
-
-msgid ".eml, .msg and mbox files"
-msgstr ""
-
-msgid "Add Folders…"
-msgstr ""
-
-msgid "Maildir folders, or folders of mail files"
-msgstr ""
-
-msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr ""
-
-msgid "Fold replies"
-msgstr ""
-
-msgid "Show replies"
-msgstr ""
-
-msgid "Message zoom. Click to go back to the default."
-msgstr ""
-
-msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
-msgstr ""
-
-msgid "Open Messages"
-msgstr ""
-
-msgid "Close Others"
-msgstr ""
-
-msgid "Wrong passphrase. Try again."
-msgstr ""
-
-msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
-
-msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "Forget Passphrase"
-msgstr ""
-
-msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
-msgstr ""
-
-msgid "Other People’s Certificates"
-msgstr ""
-
-msgid "{n} certificate, from signed mail or a directory"
-msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Off leaves only the unified section."
-msgstr ""
-
-msgid "Under the text"
-msgstr ""
-
-#. Above every group, as it is about them all.
-msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
-msgstr ""
-
-msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-
-msgid "Press a key for “{action}”."
-msgstr ""
-
-msgid "Agents can also save copies, which are kept for a day."
 msgstr ""

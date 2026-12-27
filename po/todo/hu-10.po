@@ -16,6 +16,129 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "New Calendar"
+msgstr ""
+
+msgid "Kept on this computer."
+msgstr ""
+
+msgid "Could not add the calendar: {e}"
+msgstr ""
+
+msgid "Subscribe to a Calendar"
+msgstr ""
+
+msgid "The address of a published calendar, such as a webcal:// or .ics link. It is checked for changes every hour."
+msgstr ""
+
+msgid "Subscribe"
+msgstr ""
+
+msgid "Could not subscribe: {e}"
+msgstr ""
+
+msgid "Unsubscribe from {name}?"
+msgstr ""
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+msgid "Delete {name}?"
+msgstr ""
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
+msgstr ""
+
+msgid "Open Settings"
+msgstr ""
+
+msgid "Previous Day"
+msgstr ""
+
+msgid "Next Day"
+msgstr ""
+
+msgid "Coming Up"
+msgstr ""
+
+msgid "Yesterday"
+msgstr ""
+
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing Coming Up"
+msgstr ""
+
+msgid "More Details…"
+msgstr ""
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+msgid "New Event…"
+msgstr ""
+
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{when}, at {time}"
+msgstr ""
+
+msgid "Now, until {time}"
+msgstr ""
+
+msgid "Every Day"
+msgstr ""
+
+msgid "Every Weekday"
+msgstr ""
+
+msgid "Every Week"
+msgstr ""
+
+msgid "Every 2 Weeks"
+msgstr ""
+
+msgid "Every Month"
+msgstr ""
+
+msgid "Every Year"
+msgstr ""
+
+msgid "Custom…"
+msgstr ""
+
+msgid "last"
+msgstr ""
+
+msgid "second to last"
+msgstr ""
+
+msgid "{list} and {last}"
+msgstr ""
+
 msgid "Every day"
 msgid_plural "Every {n} days"
 msgstr[0] ""
@@ -224,128 +347,3 @@ msgid "{n} day"
 msgid_plural "{n} days"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Coming Up shows"
-msgstr ""
-
-msgid "First day of the week"
-msgstr ""
-
-msgid "As the system has it"
-msgstr ""
-
-msgid "Sunday"
-msgstr ""
-
-msgid "Monday"
-msgstr ""
-
-msgid "Saturday"
-msgstr ""
-
-msgid "Week view shows"
-msgstr ""
-
-msgid "All seven days"
-msgstr ""
-
-msgid "Monday to Friday"
-msgstr ""
-
-msgid "Show week numbers"
-msgstr ""
-
-msgid "Working Hours"
-msgstr ""
-
-msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
-
-msgid "New Events"
-msgstr ""
-
-msgid "Length"
-msgstr ""
-
-msgid "Meetings and Reminders"
-msgstr ""
-
-msgid "Show declined meetings"
-msgstr ""
-
-msgid "Show reminders"
-msgstr ""
-
-msgid "Always"
-msgstr ""
-
-msgid "Automatic leaves them to the desktop where it shows them."
-msgstr ""
-
-msgid "Evolution"
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "Two-step verification code (if used)"
-msgstr ""
-
-msgid "Your Seafile password, and the current code if two-step verification is on. They are swapped once for an API token, which is kept instead. A token can also be pasted as the password."
-msgstr ""
-
-msgid "Files over 100 MB are uploaded in 90 MB pieces."
-msgstr ""
-
-msgid "Days. 0 keeps links forever."
-msgstr ""
-
-msgid "Each file gets its own password, shown to you to pass on."
-msgstr ""
-
-msgid "The upload dialog can change them for one message."
-msgstr ""
-
-msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
-msgstr ""
-
-msgid "OneDrive signs in through the online account above. No password needed."
-msgstr ""
-
-msgid "Link expiry and passwords need Microsoft 365 or OneDrive for Business. A free personal OneDrive refuses links with either set."
-msgstr ""
-
-msgid "Days. 0 keeps links forever. Needs Microsoft 365 or OneDrive for Business."
-msgstr ""
-
-msgid "Each file gets its own password, shown to you to pass on. Needs Microsoft 365 or OneDrive for Business."
-msgstr ""
-
-msgid "Each file gets its own password, shown to you to pass on. Paid Dropbox plans only."
-msgstr ""
-
-msgid ""
-"Dropbox needs an app registered to you:\n"
-"1. At dropbox.com/developers/apps, press Create app.\n"
-"2. Choose Scoped access, then App folder or Full Dropbox.\n"
-"3. Give it a name no one else has used and press Create app.\n"
-"4. On Permissions, tick account_info.read, files.content.write and sharing.write, then press Submit.\n"
-"5. On Settings, under OAuth 2, add the redirect URI {uri} and press Add.\n"
-"6. Copy the App key into the field above.\n"
-"Development status is enough. Leave the field empty to use this build’s own key, if it has one."
-msgstr ""
-
-msgid "Fill in the server URL, email and password first."
-msgstr ""

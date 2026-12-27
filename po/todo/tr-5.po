@@ -14,6 +14,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "all-day"
+msgstr ""
+
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Calendar files"
+msgstr ""
+
+msgid "Import Events"
+msgstr ""
+
+msgid "Could not read the file: {e}"
+msgstr ""
+
+msgid "The file holds no events."
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "and {n} more"
+msgstr ""
+
+msgid "Join Meeting"
+msgstr ""
+
+msgid "{n} invited, {yes} going"
+msgstr ""
+
+msgid "Going"
+msgstr ""
+
+msgid "Not going"
+msgstr ""
+
+msgid "No answer yet"
+msgstr ""
+
+msgid "{name} (you)"
+msgstr ""
+
+msgid "Name and Color"
+msgstr ""
+
+msgid "New Calendar"
+msgstr ""
+
+msgid "Kept on this computer."
+msgstr ""
+
+msgid "Could not add the calendar: {e}"
+msgstr ""
+
+msgid "Subscribe to a Calendar"
+msgstr ""
+
+msgid "The address of a published calendar, such as a webcal:// or .ics link. It is checked for changes every hour."
+msgstr ""
+
+msgid "Subscribe"
+msgstr ""
+
+msgid "Could not subscribe: {e}"
+msgstr ""
+
+msgid "Unsubscribe from {name}?"
+msgstr ""
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+msgid "Delete {name}?"
+msgstr ""
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
+msgstr ""
+
+msgid "Open Settings"
+msgstr ""
+
+msgid "Previous Day"
+msgstr ""
+
+msgid "Next Day"
+msgstr ""
+
+msgid "Coming Up"
+msgstr ""
+
+msgid "No events in the week ahead."
+msgstr ""
+
+msgid "No events in the next {n} day."
+msgid_plural "No events in the next {n} days."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Nothing Coming Up"
+msgstr ""
+
+msgid "More Details…"
+msgstr ""
+
 msgid "Lunch with Sam tomorrow at 12:30"
 msgstr ""
 
@@ -226,120 +345,3 @@ msgid "{n} hour"
 msgid_plural "{n} hours"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "{n} hours"
-msgstr ""
-
-msgid "{n} minute"
-msgid_plural "{n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Tasks"
-msgstr ""
-
-msgid "Show tasks in the calendar"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
-msgstr ""
-
-msgid "Show completed tasks"
-msgstr ""
-
-msgid "Show overdue tasks on today"
-msgstr ""
-
-msgid "Disabled when tasks are not shown in the calendar"
-msgstr ""
-
-msgid "Off removes it from the sidebar and stops its reminders."
-msgstr ""
-
-msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
-msgstr ""
-
-msgid "{n} week"
-msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day"
-msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Coming Up shows"
-msgstr ""
-
-msgid "First day of the week"
-msgstr ""
-
-msgid "As the system has it"
-msgstr ""
-
-msgid "Sunday"
-msgstr ""
-
-msgid "Monday"
-msgstr ""
-
-msgid "Saturday"
-msgstr ""
-
-msgid "Week view shows"
-msgstr ""
-
-msgid "All seven days"
-msgstr ""
-
-msgid "Monday to Friday"
-msgstr ""
-
-msgid "Show week numbers"
-msgstr ""
-
-msgid "Working Hours"
-msgstr ""
-
-msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
-
-msgid "New Events"
-msgstr ""
-
-msgid "Length"
-msgstr ""
-
-msgid "Meetings and Reminders"
-msgstr ""
-
-msgid "Show declined meetings"
-msgstr ""
-
-msgid "Show reminders"
-msgstr ""
-
-msgid "Automatic leaves them to the desktop where it shows them."
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "Files over 100 MB are uploaded in 90 MB pieces."
-msgstr ""

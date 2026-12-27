@@ -13,6 +13,123 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "No One New"
+msgstr ""
+
+msgid "Everyone in this mail is in Contacts already."
+msgstr ""
+
+msgid "No Results Found"
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Use this address book"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Kept in the app’s own data folder. Works without GNOME."
+msgstr ""
+
+msgid "Importing a file again updates its contacts."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "CalDAV and CardDAV Server"
+msgstr ""
+
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
+msgid "Off removes it from the sidebar."
+msgstr ""
+
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
+msgstr ""
+
+msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
+msgstr ""
+
+msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
+msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Its members are listed by contact, which cannot be edited here."
+msgstr ""
+
+msgid "From Files…"
+msgstr ""
+
+msgid "From Thunderbird…"
+msgstr ""
+
+msgid "From Mail…"
+msgstr ""
+
+msgid "Contact files"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Place pictures where the cursor is and attach the other files"
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Import All…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "In place of the folder icon."
+msgstr ""
+
 msgid "Emoji…"
 msgstr ""
 
@@ -203,127 +320,4 @@ msgid "Reader View shows the text alone, without the sender’s layout, colors a
 msgstr ""
 
 msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-
-msgid "Message zoom. Click to go back to the default."
-msgstr ""
-
-msgid "Repeats every {n} day"
-msgid_plural "Repeats every {n} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Repeats every {n} week"
-msgid_plural "Repeats every {n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Repeats every {n} month"
-msgid_plural "Repeats every {n} months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Repeats every {n} year"
-msgid_plural "Repeats every {n} years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Canceled"
-msgstr ""
-
-msgid "Organized by {name}"
-msgstr ""
-
-msgid "Tells the organizer you will be there"
-msgstr ""
-
-msgid "Tells the organizer you might be there"
-msgstr ""
-
-msgid "Tells the organizer you will not be there"
-msgstr ""
-
-msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
-msgstr ""
-
-msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
-msgstr ""
-
-msgid "Fetch Sender’s Key"
-msgstr ""
-
-msgid "Trust This Key…"
-msgstr ""
-
-msgid "A pass proves the address was not forged, not that the message is safe."
-msgstr ""
-
-msgid "Could not unsubscribe: {why}"
-msgstr ""
-
-msgid "Open Messages"
-msgstr ""
-
-msgid "Close Others"
-msgstr ""
-
-msgid "Clear All"
-msgstr ""
-
-msgid "Wrong passphrase. Try again."
-msgstr ""
-
-msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
-
-msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "issued by {issuer}"
-msgstr ""
-
-msgid "Paste the fingerprint they gave you"
-msgstr ""
-
-msgid "The fingerprints match."
-msgstr ""
-
-msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
-
-msgid "Primary key"
-msgstr ""
-
-msgid "Subkey"
-msgstr ""
-
-msgid "created {date}"
-msgstr ""
-
-msgid "Not valid"
-msgstr ""
-
-msgid "secret key available"
-msgstr ""
-
-msgid "Fingerprint"
-msgstr ""
-
-msgid "Copy Fingerprint"
 msgstr ""

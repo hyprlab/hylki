@@ -14,6 +14,119 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
+msgid "Primary key"
+msgstr ""
+
+msgid "Subkey"
+msgstr ""
+
+msgid "created {date}"
+msgstr ""
+
+msgid "Not valid"
+msgstr ""
+
+msgid "secret key available"
+msgstr ""
+
+msgid "Fingerprint"
+msgstr ""
+
+msgid "Copy Fingerprint"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Sequoia’s key store"
+msgstr ""
+
+msgid "Sequoia’s certificate store"
+msgstr ""
+
+msgid "Kept by"
+msgstr ""
+
+msgid "User IDs"
+msgstr ""
+
+msgid "Keys"
+msgstr ""
+
+msgid "Key Details"
+msgstr ""
+
+msgid "Forget Passphrase"
+msgstr ""
+
+msgid "gpgsm {version} found."
+msgstr ""
+
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr ""
+
+msgid "No certificate of your own"
+msgstr ""
+
+msgid "Import one with gpgsm --import."
+msgstr ""
+
+msgid "Other People’s Certificates"
+msgstr ""
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
+msgstr ""
+
+msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
+msgstr ""
+
+msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
+msgstr ""
+
+msgid "Drop actions on the row · up to {n}"
+msgstr ""
+
+msgid "Drop actions here"
+msgstr ""
+
+msgid "Drop an action here to hide it"
+msgstr ""
+
+msgid "Lunch on Friday?"
+msgstr ""
+
 msgid "Are you free at noon? There is a new place by the station."
 msgstr ""
 
@@ -202,121 +315,4 @@ msgid "Unread dots instead of counts on rail"
 msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
-msgstr ""
-
-msgid "Show message totals"
-msgstr ""
-
-msgid "Beside each folder's unread count."
-msgstr ""
-
-msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Show unified section"
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Every account’s attachments in one place."
-msgstr ""
-
-msgid "Only used when Classic Layout is enabled."
-msgstr ""
-
-msgid "Disabled when classic layout is enabled"
-msgstr ""
-
-msgid "Disabled when standard layout is enabled"
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
-msgstr ""
-
-msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-#. Translators: words the settings search finds the Accounts page by,
-#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
-msgstr ""
-
-msgid "calendar calendars week working hours events alert reminders declined"
-msgstr ""
-
-msgid "address book vCard"
-msgstr ""
-
-msgid "System language ({language})"
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
-msgid "Could Not Print"
-msgstr ""
-
-msgid "Remove Link"
-msgstr ""
-
-msgid "Could not read the task lists: {e}"
-msgstr ""
-
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
-msgid "All Tasks"
-msgstr ""
-
-msgid "Next due {date}"
-msgstr ""
-
-msgid "Task completed"
-msgstr ""
-
-msgid "Task moved"
-msgstr ""
-
-msgid "Task deleted"
-msgstr ""
-
-msgid "Task Lists"
-msgstr ""
-
-msgid "Show Only This List"
-msgstr ""
-
-msgid "Task Lists: {n} hidden"
-msgid_plural "Task Lists: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "This Week"
-msgstr ""
-
-msgid "Completed ({n})"
-msgstr ""
-
-msgid "Add to {list}"
-msgstr ""
-
-msgid "A day in the text sets the due date: “Pay rent on Friday”."
-msgstr ""
-
-msgid "No Task Lists"
-msgstr ""
-
-msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
-msgstr ""
-
-msgid "Every Task List Hidden"
 msgstr ""

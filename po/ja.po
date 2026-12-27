@@ -1520,8 +1520,8 @@ msgstr "太字・斜体・下線"
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "直前の操作を元に戻す（メッセージ作成中は直前の編集を元に戻す）"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "やり直す（Ctrl+Yでも可）"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "開いている設定ウィンドウ内を検索"
@@ -1692,6 +1692,120 @@ msgstr "ステータスバーを表示"
 
 msgid "Console"
 msgstr "コンソール"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "すべて選択"
+
+msgid "Select None"
+msgstr "選択をすべて解除"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
 
 msgid "Back"
 msgstr "戻る"
@@ -5943,12 +6057,6 @@ msgstr "インポート先"
 msgid "Search names and addresses"
 msgstr "名前やアドレスを検索"
 
-msgid "Select All"
-msgstr "すべて選択"
-
-msgid "Select None"
-msgstr "選択をすべて解除"
-
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] "{n}件選択中"
@@ -7657,6 +7765,9 @@ msgstr ""
 msgid "issued by {issuer}"
 msgstr "発行者：{issuer}"
 
+msgid "Page {page} of {pages}"
+msgstr "{page} / {pages} ページ"
+
 msgid "Paste the fingerprint they gave you"
 msgstr "相手から受け取ったフィンガープリントを貼り付けてください"
 
@@ -9182,9 +9293,6 @@ msgstr "メッセージを印刷"
 
 msgid "No PDF writer is available on this system"
 msgstr "このシステムでは PDF を作成できません"
-
-msgid "Page {page} of {pages}"
-msgstr "{page} / {pages} ページ"
 
 msgid "Save as PDF…"
 msgstr "PDF として保存…"

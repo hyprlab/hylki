@@ -16,6 +16,131 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Alarm"
+msgstr ""
+
+msgid "Second alarm"
+msgstr ""
+
+msgid "At the start"
+msgstr ""
+
+msgid "{n} week before"
+msgid_plural "{n} weeks before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day before"
+msgid_plural "{n} days before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hour before"
+msgid_plural "{n} hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} minute before"
+msgid_plural "{n} minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Due"
+msgstr ""
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+msgid "Moved to {calendar}"
+msgstr ""
+
+msgid "This calendar is read-only."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Deleted “{title}”"
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Change a Repeating Event?"
+msgstr ""
+
+msgid "Change only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Delete a Repeating Event?"
+msgstr ""
+
+msgid "Delete only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Answer a Repeating Event?"
+msgstr ""
+
+msgid "Answer for only this event, this and the ones after it, or every event in the series."
+msgstr ""
+
+msgid "Only This Event"
+msgstr ""
+
+msgid "This and Following"
+msgstr ""
+
+msgid "All Events"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Details…"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Email Attendees"
+msgstr ""
+
+msgid "New Event Here"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "No Events Found"
+msgstr ""
+
+msgid "Try other words."
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Loading the calendar list"
+msgstr ""
+
 msgid "Could not read the calendars: {e}"
 msgstr ""
 
@@ -206,127 +331,4 @@ msgid "{name} (you)"
 msgstr ""
 
 msgid "Name and Color"
-msgstr ""
-
-msgid "New Calendar"
-msgstr ""
-
-msgid "Kept on this computer."
-msgstr ""
-
-msgid "Could not add the calendar: {e}"
-msgstr ""
-
-msgid "Subscribe to a Calendar"
-msgstr ""
-
-msgid "The address of a published calendar, such as a webcal:// or .ics link. It is checked for changes every hour."
-msgstr ""
-
-msgid "Subscribe"
-msgstr ""
-
-msgid "Could not subscribe: {e}"
-msgstr ""
-
-msgid "Unsubscribe from {name}?"
-msgstr ""
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-msgid "Delete {name}?"
-msgstr ""
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
-
-msgid "{name} Cannot Be Deleted"
-msgstr ""
-
-msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
-msgstr ""
-
-msgid "Open Settings"
-msgstr ""
-
-msgid "Previous Day"
-msgstr ""
-
-msgid "Next Day"
-msgstr ""
-
-msgid "Coming Up"
-msgstr ""
-
-msgid "Yesterday"
-msgstr ""
-
-msgid "No events in the week ahead."
-msgstr ""
-
-msgid "No events in the next {n} day."
-msgid_plural "No events in the next {n} days."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Nothing Coming Up"
-msgstr ""
-
-msgid "More Details…"
-msgstr ""
-
-msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-msgid "New Event…"
-msgstr ""
-
-msgid "In {n} hour"
-msgid_plural "In {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "In {n} minute"
-msgid_plural "In {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{when}, at {time}"
-msgstr ""
-
-msgid "Now, until {time}"
-msgstr ""
-
-msgid "Every Day"
-msgstr ""
-
-msgid "Every Weekday"
-msgstr ""
-
-msgid "Every Week"
-msgstr ""
-
-msgid "Every 2 Weeks"
-msgstr ""
-
-msgid "Every Month"
-msgstr ""
-
-msgid "Every Year"
-msgstr ""
-
-msgid "Custom…"
-msgstr ""
-
-msgid "last"
-msgstr ""
-
-msgid "second to last"
-msgstr ""
-
-msgid "{list} and {last}"
 msgstr ""

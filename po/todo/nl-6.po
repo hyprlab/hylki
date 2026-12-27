@@ -14,6 +14,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "New Task Here"
+msgstr ""
+
+msgid "Go to today (T)"
+msgstr ""
+
+msgid "New Event (Ctrl+N)"
+msgstr ""
+
+msgid "Search Events (Ctrl+F)"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Search events"
+msgstr ""
+
+msgid "No Calendars"
+msgstr ""
+
+msgid "Calendars set up on this computer show here."
+msgstr ""
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hours"
+msgstr ""
+
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Tasks"
+msgstr ""
+
+msgid "Show tasks in the calendar"
+msgstr ""
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+msgid "Show completed tasks"
+msgstr ""
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "Dim past events"
+msgstr ""
+
+msgid "Show the day's hours"
+msgstr ""
+
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Coming Up shows"
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+msgid "As the system has it"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+msgid "All seven days"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Show week numbers"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
 msgid "Shaded outside them. Day and Week open scrolled to their start."
 msgstr ""
 
@@ -205,119 +324,4 @@ msgid "The name is used here only."
 msgstr ""
 
 msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
-msgstr ""
-
-msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
-msgstr ""
-
-msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
-msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Its members are listed by contact, which cannot be edited here."
-msgstr ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "Place pictures where the cursor is and attach the other files"
-msgstr ""
-
-msgid "One Color"
-msgstr ""
-
-msgid "One message"
-msgid_plural "{n} messages"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Import All…"
-msgstr ""
-
-msgid "Search senders and subjects"
-msgstr ""
-
-msgid "{sender}, {subject}, {date}"
-msgstr ""
-
-msgid "Icon"
-msgstr ""
-
-msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
-msgstr ""
-
-msgid "Move down the list without opening"
-msgstr ""
-
-msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Expand every message of the conversation"
-msgstr ""
-
-msgid "Collapse every message of the conversation"
-msgstr ""
-
-msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
-msgstr ""
-
-msgid "Go forward again"
-msgstr ""
-
-msgid "Switch to the message read before, and back"
-msgstr ""
-
-msgid "Reply in a window"
-msgstr ""
-
-msgid "Reply to all in a window"
-msgstr ""
-
-msgid "Star or remove star"
-msgstr ""
-
-msgid "Mark as unread"
-msgstr ""
-
-msgid "Mark as unread from this message on"
-msgstr ""
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-msgid "Load remote content"
-msgstr ""
-
-msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "Show the keyboard shortcuts"
-msgstr ""
-
-msgid "Open a message or mbox file"
-msgstr ""
-
-msgid "Turn conversation grouping on or off"
-msgstr ""
-
-msgid "Collapse or expand the sidebar"
 msgstr ""

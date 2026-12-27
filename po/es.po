@@ -1566,8 +1566,8 @@ msgstr "Negrita, cursiva y subrayado"
 msgid "Undo the last action, or the last edit while you are writing"
 msgstr "Deshacer la última acción o la última edición mientras escribe"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "Rehacer (Ctrl+Y hace lo mismo)"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "Buscar en la ventana de Ajustes cuando esté abierta"
@@ -1739,6 +1739,120 @@ msgstr "Mostrar la barra de estado"
 
 msgid "Console"
 msgstr "Consola"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "Seleccionar todo"
+
+msgid "Select None"
+msgstr "No seleccionar ninguno"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
 
 msgid "Back"
 msgstr "Atrás"
@@ -6095,12 +6209,6 @@ msgstr "Importar en"
 msgid "Search names and addresses"
 msgstr "Buscar nombres y direcciones"
 
-msgid "Select All"
-msgstr "Seleccionar todo"
-
-msgid "Select None"
-msgstr "No seleccionar ninguno"
-
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] "{n} seleccionado"
@@ -7885,6 +7993,9 @@ msgstr ""
 msgid "issued by {issuer}"
 msgstr "emitido por {issuer}"
 
+msgid "Page {page} of {pages}"
+msgstr "Página {page} de {pages}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr "Pegue la huella digital que le han dado"
 
@@ -9415,9 +9526,6 @@ msgstr "Imprimir mensaje"
 
 msgid "No PDF writer is available on this system"
 msgstr "No hay ningún generador de PDF disponible en este sistema"
-
-msgid "Page {page} of {pages}"
-msgstr "Página {page} de {pages}"
 
 msgid "Save as PDF…"
 msgstr "Guardar como PDF…"

@@ -61,6 +61,9 @@ msgstr ""
 msgid "Insert an emoji at the cursor"
 msgstr ""
 
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
+
 msgid "Open the highlighted attachment"
 msgstr ""
 
@@ -98,6 +101,120 @@ msgid "Customize Shortcuts"
 msgstr ""
 
 msgid "Show Status Bar"
+msgstr ""
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr ""
+
+msgid "Select None"
+msgstr ""
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
 msgstr ""
 
 msgid "Back"
@@ -226,128 +343,3 @@ msgid "One message could not be moved on the server."
 msgid_plural "{n} messages could not be moved on the server."
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "One message could not be erased on the server."
-msgid_plural "{n} messages could not be erased on the server."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not add the event: {e}"
-msgstr ""
-
-msgid "Could not add the task: {e}"
-msgstr ""
-
-msgid "One message could not be copied to {account}: {error}"
-msgid_plural "{n} messages could not be copied to {account}: {error}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Copying one message to {account}…"
-msgid_plural "Copying {n} messages to {account}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "One message was not moved: this account cannot take mail from another"
-msgstr ""
-
-msgid "{foreign} messages were not moved: this account cannot take mail from another"
-msgstr ""
-
-msgid "Could not decrypt the draft: {e}"
-msgstr ""
-
-msgid "View All {n} Unread in Inboxes"
-msgid_plural "View All {n} Unread in Inboxes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "The dock and the app’s own windows keep the old icon until it restarts."
-msgstr ""
-
-msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
-msgstr ""
-
-msgid "An unsubscribe request will be sent to the list. A list can take a few days to update."
-msgstr ""
-
-msgid "An unsubscribe request will be sent to {addr} from {from}. A list can take a few days to update."
-msgstr ""
-
-msgid "This message has no unsubscribe header, so the link in it is used instead."
-msgstr ""
-
-msgid "Hylki {version} is available"
-msgstr ""
-
-msgid "You have {old}."
-msgstr ""
-
-msgid "Update Available"
-msgstr ""
-
-msgid "A newer version of Hylki is available."
-msgstr ""
-
-msgid "Install it with Software, or in a terminal:"
-msgstr ""
-
-msgid "Skip This Version"
-msgstr ""
-
-msgid "Copy Command"
-msgstr ""
-
-msgid "Updating to {version}"
-msgstr ""
-
-msgid "Updating Hylki"
-msgstr ""
-
-msgid "Hide"
-msgstr ""
-
-msgid "Updated to {version}"
-msgstr ""
-
-msgid "Restart to use it."
-msgstr ""
-
-msgid "Restart to Update"
-msgstr ""
-
-msgid "A newer version of Hylki is installed. Restart to use it."
-msgstr ""
-
-msgid "Close the messages you are writing first."
-msgstr ""
-
-msgid "Hylki Is Up to Date"
-msgstr ""
-
-msgid "Version {version} is the newest."
-msgstr ""
-
-msgid "Could not restart automatically. Quit and open Hylki again to use the new version."
-msgstr ""
-
-msgid "Update Available…"
-msgstr ""
-
-msgid "Updating…"
-msgstr ""
-
-msgid "Restart to Update…"
-msgstr ""
-
-msgid "Check for Updates…"
-msgstr ""
-
-msgid "Could Not Check for Updates"
-msgstr ""
-
-msgid "Software, or flatpak update in a terminal, can install it instead."
-msgstr ""
-
-msgid "Could Not Update"
-msgstr ""

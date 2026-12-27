@@ -13,6 +13,129 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Repeats every {n} day"
+msgid_plural "Repeats every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Repeats every {n} week"
+msgid_plural "Repeats every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Repeats every {n} month"
+msgid_plural "Repeats every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Repeats every {n} year"
+msgid_plural "Repeats every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Canceled"
+msgstr ""
+
+msgid "Organized by {name}"
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
+msgid "Tells the organizer you might be there"
+msgstr ""
+
+msgid "Tells the organizer you will not be there"
+msgstr ""
+
+msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
+msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
+msgstr ""
+
+msgid "Fetch Sender’s Key"
+msgstr ""
+
+msgid "Trust This Key…"
+msgstr ""
+
+msgid "A pass proves the address was not forged, not that the message is safe."
+msgstr ""
+
+msgid "Could not unsubscribe: {why}"
+msgstr ""
+
+msgid "Open Messages"
+msgstr ""
+
+msgid "Close Others"
+msgstr ""
+
+msgid "Clear All"
+msgstr ""
+
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
+msgid "Primary key"
+msgstr ""
+
+msgid "Subkey"
+msgstr ""
+
+msgid "created {date}"
+msgstr ""
+
+msgid "Not valid"
+msgstr ""
+
+msgid "secret key available"
+msgstr ""
+
+msgid "Fingerprint"
+msgstr ""
+
+msgid "Copy Fingerprint"
+msgstr ""
+
 msgid "Version"
 msgstr ""
 
@@ -204,115 +327,4 @@ msgid "Recognize verification codes"
 msgstr ""
 
 msgid "Mail is read on this computer. Nothing is sent anywhere."
-msgstr ""
-
-msgid "Always notify about codes"
-msgstr ""
-
-msgid "Even with desktop notifications off."
-msgstr ""
-
-msgid "After copying from a notification"
-msgstr ""
-
-msgid "Leave as is"
-msgstr ""
-
-msgid "Ignore senders (addresses or domains)"
-msgstr ""
-
-msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Avatars and Tags"
-msgstr ""
-
-msgid "Search and Selection"
-msgstr ""
-
-msgid "Search starts in"
-msgstr ""
-
-msgid "Swipe Actions"
-msgstr ""
-
-msgid "Show actions in the message list"
-msgstr ""
-
-msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "No telemetry is collected and no analytics are sent."
-msgstr ""
-
-msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
-msgstr ""
-
-msgid "Classic layout"
-msgstr ""
-
-msgid "Show accounts"
-msgstr ""
-
-msgid "Show New Message button"
-msgstr ""
-
-msgid "Refresh button position"
-msgstr ""
-
-msgid "Show folders on long press in rail"
-msgstr ""
-
-msgid "Disabled when sidebar is expanded"
-msgstr ""
-
-msgid "Show the sidebar when hovering its button"
-msgstr ""
-
-msgid "Unread dots instead of counts on rail"
-msgstr ""
-
-msgid "Off, only the chevron or a double click folds an account."
-msgstr ""
-
-msgid "Show message totals"
-msgstr ""
-
-msgid "Beside each folder's unread count."
-msgstr ""
-
-msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Show unified section"
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Every account’s attachments in one place."
-msgstr ""
-
-msgid "Only used when Classic Layout is enabled."
-msgstr ""
-
-msgid "Disabled when classic layout is enabled"
-msgstr ""
-
-msgid "Disabled when standard layout is enabled"
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
-msgstr ""
-
-msgid "Installed. Needs nautilus-python and a restart of Files."
 msgstr ""

@@ -14,6 +14,120 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
 msgid "Lock"
 msgstr ""
 
@@ -216,134 +330,4 @@ msgid "That is not a folder name"
 msgstr ""
 
 msgid "Could not store the message: {e}"
-msgstr ""
-
-msgid "Message sent, but saving it to On This Computer failed: {e}"
-msgstr ""
-
-msgid "Could not open the folders on this computer: {e}"
-msgstr ""
-
-msgid "Reading {n} message…"
-msgid_plural "Reading {n} messages…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-#. A merge's message the server would not take: retrying will
-#. not help unless it is edited, or the server's limit resets.
-msgid "Send failed: {e}. The message is in the Outbox."
-msgstr ""
-
-msgid "No network connection. The message is in the Outbox and will be sent when the connection is back."
-msgstr ""
-
-msgid "Could not schedule the message."
-msgstr ""
-
-msgid "The connection stopped after an internal error."
-msgstr ""
-
-msgid "POP3 accounts do not keep drafts"
-msgstr ""
-
-#. What a crash leaves in the Outbox says why it is there; a failure
-#. that is reported replaces it.
-msgid "The app closed before the message was sent."
-msgstr ""
-
-msgid "no network connection"
-msgstr ""
-
-msgid "Cancelled: {subject}"
-msgstr ""
-
-msgid "Invitation: {subject}"
-msgstr ""
-
-msgid "The cancellation has been sent to {n} person."
-msgid_plural "The cancellation has been sent to {n} people."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "The invitation has been sent to {n} person."
-msgid_plural "The invitation has been sent to {n} people."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Added to {calendar}"
-msgstr ""
-
-msgid "Could not add it to the calendar: {e}"
-msgstr ""
-
-msgid "No contacts were found in the selected files"
-msgstr ""
-
-msgid "Contacts imported: {added} new, {updated} updated, {skipped} skipped, {errors} damaged"
-msgstr ""
-
-msgid "Contacts imported: {added} new, {updated} updated"
-msgstr ""
-
-msgid "Could not rename the address book: {e}"
-msgstr ""
-
-msgid "{n} contact was not copied: {e}"
-msgid_plural "{n} contacts were not copied: {e}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{n} contact was not moved: {e}"
-msgid_plural "{n} contacts were not moved: {e}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Choose Thunderbird’s Profile Folder"
-msgstr ""
-
-msgid "Could not import contacts: {e}"
-msgstr ""
-
-msgid "Could not read: {files}"
-msgstr ""
-
-msgid "{folder} in {account}"
-msgstr ""
-
-msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
-msgstr ""
-
-msgid "Run every filter over the mail already in your inboxes"
-msgstr ""
-
-msgid "Keys are managed under Encryption in the sidebar."
-msgstr ""
-
-msgid "Encrypt when every recipient has a key"
-msgstr ""
-
-msgid "Hide the subject of encrypted mail"
-msgstr ""
-
-msgid "Only the recipients see the subject. Others see “…”."
-msgstr ""
-
-msgid "Send your key with your mail"
-msgstr ""
-
-msgid "Autocrypt. Keys others send this way are kept too."
-msgstr ""
-
-msgid "Encrypt by default"
-msgstr ""
-
-msgid "Mail to people who ask for the same is encrypted."
-msgstr ""
-
-msgid "Certificates are listed under Encryption in the sidebar."
 msgstr ""

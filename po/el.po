@@ -1583,8 +1583,8 @@ msgstr ""
 "Αναίρεση της τελευταίας ενέργειας ή της τελευταίας επεξεργασίας κατά τη "
 "σύνταξη"
 
-msgid "Redo it (Ctrl+Y does the same)"
-msgstr "Επανάληψη (το Ctrl+Y κάνει το ίδιο)"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
 
 msgid "Search the Settings window, when it is open"
 msgstr "Αναζήτηση στο παράθυρο Ρυθμίσεων, όταν είναι ανοιχτό"
@@ -1755,6 +1755,120 @@ msgstr "Εμφάνιση γραμμής κατάστασης"
 
 msgid "Console"
 msgstr "Κονσόλα"
+
+msgid "Next Message"
+msgstr ""
+
+msgid "Previous Message"
+msgstr ""
+
+msgid "Open the Selected Message"
+msgstr ""
+
+msgid "Back to the Message List"
+msgstr ""
+
+msgid "Next Message in the Conversation"
+msgstr ""
+
+msgid "Previous Message in the Conversation"
+msgstr ""
+
+msgid "Expand Every Message of the Conversation"
+msgstr ""
+
+msgid "Collapse Every Message of the Conversation"
+msgstr ""
+
+msgid "Open Every Conversation in the List"
+msgstr ""
+
+msgid "Fold Every Conversation in the List"
+msgstr ""
+
+msgid "Switch to the Message Read Before"
+msgstr ""
+
+msgid "New Message in a Window"
+msgstr ""
+
+msgid "Reply in a Window"
+msgstr ""
+
+msgid "Reply to All in a Window"
+msgstr ""
+
+msgid "Forward in a Window"
+msgstr ""
+
+msgid "Archive and Open the Older Conversation"
+msgstr ""
+
+msgid "Archive and Open the Newer Conversation"
+msgstr ""
+
+msgid "Mark as Unread from This Message On"
+msgstr ""
+
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select All"
+msgstr "Επιλογή όλων"
+
+msgid "Select None"
+msgstr "Καμία επιλογή"
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
 
 msgid "Back"
 msgstr "Πίσω"
@@ -6227,12 +6341,6 @@ msgstr "Εισαγωγή σε"
 msgid "Search names and addresses"
 msgstr "Αναζήτηση ονομάτων και διευθύνσεων"
 
-msgid "Select All"
-msgstr "Επιλογή όλων"
-
-msgid "Select None"
-msgstr "Καμία επιλογή"
-
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] "Επιλέχθηκε {n}"
@@ -8031,6 +8139,9 @@ msgstr ""
 msgid "issued by {issuer}"
 msgstr "εκδόθηκε από {issuer}"
 
+msgid "Page {page} of {pages}"
+msgstr "Σελίδα {page} από {pages}"
+
 msgid "Paste the fingerprint they gave you"
 msgstr "Επικολλήστε το αποτύπωμα που σας έδωσαν"
 
@@ -9604,9 +9715,6 @@ msgstr "Εκτύπωση μηνύματος"
 
 msgid "No PDF writer is available on this system"
 msgstr "Δεν υπάρχει διαθέσιμος δημιουργός PDF σε αυτό το σύστημα"
-
-msgid "Page {page} of {pages}"
-msgstr "Σελίδα {page} από {pages}"
 
 msgid "Save as PDF…"
 msgstr "Αποθήκευση ως PDF…"

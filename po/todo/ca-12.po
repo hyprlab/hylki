@@ -14,6 +14,117 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Look up recipients’ keys"
+msgstr ""
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
+msgid "keys.openpgp.org learns who you write to."
+msgstr ""
+
+msgid "Search by name, address or key ID"
+msgstr ""
+
+msgid "Unchecked keys you encrypt to"
+msgstr ""
+
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+
+msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
+msgstr ""
+
+msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
+msgstr ""
+
+msgid "Folds into ⋯ when narrow"
+msgstr ""
+
+msgid "Downloading: {done} of {total}"
+msgstr ""
+
+msgid "Not available for this computer."
+msgstr ""
+
+msgid "Version {version}, on this computer."
+msgstr ""
+
+msgid "Not downloaded yet. The download is {size}."
+msgstr ""
+
+msgid "The files could not be removed."
+msgstr ""
+
+msgid "The download stopped unexpectedly."
+msgstr ""
+
+msgid "Grammar"
+msgstr ""
+
+msgid "Check grammar and style"
+msgstr ""
+
+msgid "Right-click a marked phrase for suggestions."
+msgstr ""
+
+msgid "Checker"
+msgstr ""
+
+msgid "Harper"
+msgstr ""
+
+msgid "LanguageTool"
+msgstr ""
+
+msgid "LanguageTool server"
+msgstr ""
+
+msgid "English only. Nothing leaves this computer."
+msgstr ""
+
+msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
+msgstr ""
+
+msgid "What you write is sent to the server as you type."
+msgstr ""
+
+msgid "Username (LanguageTool Premium)"
+msgstr ""
+
+msgid "API key (LanguageTool Premium)"
+msgstr ""
+
+msgid "Sends a test sentence to the server."
+msgstr ""
+
+msgid "The check stopped unexpectedly."
+msgstr ""
+
+msgid "It works: {server} answered."
+msgstr ""
+
+msgid "Drop actions on the row · up to {n}"
+msgstr ""
+
+msgid "Drop actions here"
+msgstr ""
+
+msgid "Drop an action here to hide it"
+msgstr ""
+
+msgid "Lunch on Friday?"
+msgstr ""
+
+msgid "Are you free at noon? There is a new place by the station."
+msgstr ""
+
+msgid "Top of the message"
+msgstr ""
+
 msgid "Bottom of the message"
 msgstr ""
 
@@ -202,116 +313,4 @@ msgid "While it is on, the message list and the reader follow this page in place
 msgstr ""
 
 msgid "While it is on, the message list and the reader follow this page in place of their own settings."
-msgstr ""
-
-msgid "Fold the sidebar"
-msgstr ""
-
-msgid "Everything else follows Settings → Sidebar."
-msgstr ""
-
-msgid "Hide stars"
-msgstr ""
-
-msgid "Hide attachment icons"
-msgstr ""
-
-msgid "Read receipts"
-msgstr ""
-
-msgid "When someone opens mail you asked a receipt for."
-msgstr ""
-
-msgid "Also play while the window is in front"
-msgstr ""
-
-msgid "Verification Codes"
-msgstr ""
-
-msgid "Recognize verification codes"
-msgstr ""
-
-msgid "Mail is read on this computer. Nothing is sent anywhere."
-msgstr ""
-
-msgid "Always notify about codes"
-msgstr ""
-
-msgid "Even with desktop notifications off."
-msgstr ""
-
-msgid "After copying from a notification"
-msgstr ""
-
-msgid "Leave as is"
-msgstr ""
-
-msgid "Ignore senders (addresses or domains)"
-msgstr ""
-
-msgid "Resize the list with the window"
-msgstr ""
-
-msgid "Off, it keeps its width and the reader resizes."
-msgstr ""
-
-msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Avatars and Tags"
-msgstr ""
-
-msgid "Search and Selection"
-msgstr ""
-
-msgid "Search starts in"
-msgstr ""
-
-msgid "Swipe Actions"
-msgstr ""
-
-msgid "Show actions in the message list"
-msgstr ""
-
-msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "No telemetry is collected and no analytics are sent."
-msgstr ""
-
-msgid "Pre-load remote content for the next messages"
-msgstr ""
-
-msgid "Remove trackers from links"
-msgstr ""
-
-msgid "Send read receipts"
-msgstr ""
-
-#. Not "On This Computer": that names an account kind.
-msgid "Stored Mail"
-msgstr ""
-
-msgid "Encrypt stored mail"
-msgstr ""
-
-msgid "Encrypt Stored Mail?"
-msgstr ""
-
-msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
-msgstr ""
-
-msgid "Encrypt"
-msgstr ""
-
-msgid "Classic layout"
-msgstr ""
-
-msgid "Show accounts"
-msgstr ""
-
-msgid "Show New Message button"
 msgstr ""

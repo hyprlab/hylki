@@ -16,6 +16,121 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "This will remove {n} contact from your address book."
+msgid_plural "This will remove {n} contacts from your address books."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "New contact or group"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Search contacts (Ctrl+F)"
+msgstr ""
+
+msgid "Place pictures where the cursor is and attach the other files"
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import All…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "In place of the folder icon."
+msgstr ""
+
+msgid "Emoji…"
+msgstr ""
+
+msgid "Symbol…"
+msgstr ""
+
+msgid "Writing"
+msgstr ""
+
+msgid "Move down the list without opening"
+msgstr ""
+
+msgid "Move up the list without opening"
+msgstr ""
+
+msgid "Open the message the cursor is on"
+msgstr ""
+
+msgid "Close the conversation, back to the list"
+msgstr ""
+
+msgid "Expand every message of the conversation"
+msgstr ""
+
+msgid "Collapse every message of the conversation"
+msgstr ""
+
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
+msgid "Go forward again"
+msgstr ""
+
+msgid "Switch to the message read before, and back"
+msgstr ""
+
+msgid "Reply in a window"
+msgstr ""
+
+msgid "Reply to all in a window"
+msgstr ""
+
+msgid "Forward in a window"
+msgstr ""
+
+msgid "Archive the conversation"
+msgstr ""
+
+msgid "Archive the conversation and open the older one"
+msgstr ""
+
+msgid "Archive the conversation and open the newer one"
+msgstr ""
+
+msgid "Delete permanently, without going to Trash"
+msgstr ""
+
+msgid "Star or remove star"
+msgstr ""
+
+msgid "Mark the conversation as read"
+msgstr ""
+
+msgid "Mark the conversation as unread and close it"
+msgstr ""
+
+msgid "Mark as unread from this message on and close it"
+msgstr ""
+
 msgid "Mark as unread from this message on"
 msgstr ""
 
@@ -209,120 +324,4 @@ msgid "Fields"
 msgstr ""
 
 msgid "Leave these fields empty"
-msgstr ""
-
-msgid "Limit sending rate"
-msgstr ""
-
-msgid "Messages"
-msgstr ""
-
-msgid "per minute"
-msgstr ""
-
-msgid "per hour"
-msgstr ""
-
-msgid "{n} of {total}"
-msgstr ""
-
-msgid "Not in {source}"
-msgstr ""
-
-msgid "{n} row has no address and is left out."
-msgid_plural "{n} rows have no address and are left out."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Send {n} Message"
-msgid_plural "Send {n} Messages"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Choose a CSV File"
-msgstr ""
-
-msgid "CSV files"
-msgstr ""
-
-msgid "The file could not be read: {error}"
-msgstr ""
-
-msgid "No Matching Messages"
-msgstr ""
-
-msgid "No message here passes the filters."
-msgstr ""
-
-#. The scope button beside it says where it looks.
-msgid "Search…"
-msgstr ""
-
-msgid "Searching the server…"
-msgstr ""
-
-msgid "Has Attachments"
-msgstr ""
-
-msgid "Addressed to Me"
-msgstr ""
-
-msgid "From Contacts"
-msgstr ""
-
-msgid "High Importance"
-msgstr ""
-
-msgid "Untagged"
-msgstr ""
-
-msgid "Customize Columns…"
-msgstr ""
-
-msgid "This account (except Trash and Junk)"
-msgstr ""
-
-msgid "All folders (except Trash and Junk)"
-msgstr ""
-
-msgid "Everywhere"
-msgstr ""
-
-msgid "This account"
-msgstr ""
-
-msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
-msgstr ""
-
-msgid "Every folder of every account, except Trash and Junk. A search started in Trash or Junk looks there too."
-msgstr ""
-
-msgid "Every folder of every account, Trash and Junk included."
-msgstr ""
-
-msgid "Only the folder or view the list is showing."
-msgstr ""
-
-msgid "Every folder of this account, Trash and Junk included."
-msgstr ""
-
-msgid "me"
-msgstr ""
-
-msgid "Started by {name}"
-msgstr ""
-
-msgid "Drag to resize, double-click for the usual width"
-msgstr ""
-
-msgid "High importance"
-msgstr ""
-
-msgid "Low importance"
-msgstr ""
-
-msgid "Forwarded"
-msgstr ""
-
-msgid "Snoozed until {when}"
 msgstr ""

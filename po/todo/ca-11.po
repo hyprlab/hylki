@@ -14,6 +14,128 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Its first row names the fields."
+msgstr ""
+
+msgid "Fields"
+msgstr ""
+
+msgid "Leave these fields empty"
+msgstr ""
+
+msgid "Limit sending rate"
+msgstr ""
+
+msgid "per minute"
+msgstr ""
+
+msgid "per hour"
+msgstr ""
+
+msgid "{n} of {total}"
+msgstr ""
+
+msgid "Not in {source}"
+msgstr ""
+
+msgid "{n} row has no address and is left out."
+msgid_plural "{n} rows have no address and are left out."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send {n} Message"
+msgid_plural "Send {n} Messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Choose a CSV File"
+msgstr ""
+
+msgid "CSV files"
+msgstr ""
+
+msgid "The file could not be read: {error}"
+msgstr ""
+
+#. The scope button beside it says where it looks.
+msgid "Search…"
+msgstr ""
+
+msgid "Searching the server…"
+msgstr ""
+
+msgid "Untagged"
+msgstr ""
+
+msgid "This account (except Trash and Junk)"
+msgstr ""
+
+msgid "This account"
+msgstr ""
+
+msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of this account, Trash and Junk included."
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
+msgid "Snoozed until {when}"
+msgstr ""
+
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
+msgid "Verification code:"
+msgstr ""
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
+msgid "Not sent:"
+msgstr ""
+
+msgid "Show Message"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Always Allow Sender"
+msgstr ""
+
+msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Copy Address"
+msgstr ""
+
+msgid "Repeats every {n} day"
+msgid_plural "Repeats every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} week"
+msgid_plural "Repeats every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} month"
+msgid_plural "Repeats every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Repeats every {n} year"
 msgid_plural "Repeats every {n} years"
 msgstr[0] ""
@@ -207,115 +329,4 @@ msgid "Finding keys"
 msgstr ""
 
 msgid "Keys found here are kept apart from your keyring."
-msgstr ""
-
-msgid "Look up recipients’ keys"
-msgstr ""
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-
-msgid "Also ask a keyserver"
-msgstr ""
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr ""
-
-msgid "Search by name, address or key ID"
-msgstr ""
-
-msgid "Unchecked keys you encrypt to"
-msgstr ""
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
-msgstr ""
-
-msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
-msgstr ""
-
-msgid "Folds into ⋯ when narrow"
-msgstr ""
-
-msgid "Downloading: {done} of {total}"
-msgstr ""
-
-msgid "Not available for this computer."
-msgstr ""
-
-msgid "Version {version}, on this computer."
-msgstr ""
-
-msgid "Not downloaded yet. The download is {size}."
-msgstr ""
-
-msgid "The files could not be removed."
-msgstr ""
-
-msgid "The download stopped unexpectedly."
-msgstr ""
-
-msgid "Grammar"
-msgstr ""
-
-msgid "Check grammar and style"
-msgstr ""
-
-msgid "Right-click a marked phrase for suggestions."
-msgstr ""
-
-msgid "Checker"
-msgstr ""
-
-msgid "Harper"
-msgstr ""
-
-msgid "LanguageTool"
-msgstr ""
-
-msgid "LanguageTool server"
-msgstr ""
-
-msgid "English only. Nothing leaves this computer."
-msgstr ""
-
-msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
-msgstr ""
-
-msgid "What you write is sent to the server as you type."
-msgstr ""
-
-msgid "Username (LanguageTool Premium)"
-msgstr ""
-
-msgid "API key (LanguageTool Premium)"
-msgstr ""
-
-msgid "Sends a test sentence to the server."
-msgstr ""
-
-msgid "The check stopped unexpectedly."
-msgstr ""
-
-msgid "It works: {server} answered."
-msgstr ""
-
-msgid "Drop actions on the row · up to {n}"
-msgstr ""
-
-msgid "Drop actions here"
-msgstr ""
-
-msgid "Drop an action here to hide it"
-msgstr ""
-
-msgid "Lunch on Friday?"
-msgstr ""
-
-msgid "Are you free at noon? There is a new place by the station."
-msgstr ""
-
-msgid "Top of the message"
 msgstr ""

@@ -14,6 +14,123 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Its sign-in and its Calendars switch are on its page there."
+msgstr ""
+
+msgid "Back to Accounts"
+msgstr ""
+
+msgid "Set up in Evolution"
+msgstr ""
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Messages have their own setting under Reading."
+msgstr ""
+
+msgid "Adjusts the interface and message text size."
+msgstr ""
+
+msgid "Use your desktop environment’s icon set"
+msgstr ""
+
+msgid "Drag buttons between the groups."
+msgstr ""
+
+msgid "Always fold the right group into ⋯"
+msgstr ""
+
+msgid "Composer"
+msgstr ""
+
+msgid "Off opens new messages in their own window."
+msgstr ""
+
+msgid "Keep compose windows above the main window"
+msgstr ""
+
+msgid "Off folds them behind a button."
+msgstr ""
+
+msgid "Composer appearance"
+msgstr ""
+
+msgid "Formatting"
+msgstr ""
+
+msgid "Start new messages in"
+msgstr ""
+
 msgid "For rich text. Default leaves it to the recipient’s own font."
 msgstr ""
 
@@ -201,97 +318,4 @@ msgid "Page numbers"
 msgstr ""
 
 msgid "Date printed"
-msgstr ""
-
-msgid "Wider left margin"
-msgstr ""
-
-msgid "25 mm, so punched holes miss the text."
-msgstr ""
-
-msgid "Renderer"
-msgstr ""
-
-msgid "Try OpenGL or Software on older graphics. Applies after a restart."
-msgstr ""
-
-msgid "Closing the window hides it. Quit from Background Apps."
-msgstr ""
-
-msgid "Starts hidden."
-msgstr ""
-
-msgid "Start fullscreen"
-msgstr ""
-
-msgid "To use on GNOME, install an AppIndicator extension."
-msgstr ""
-
-msgid "To use on GNOME, install a dock extension such as Dash to Dock."
-msgstr ""
-
-msgid "Press Ctrl+? to list all shortcuts."
-msgstr ""
-
-msgid "Gmail keys"
-msgstr ""
-
-msgid "Swaps the single-key shortcuts for Gmail equivalents."
-msgstr ""
-
-msgid "Status bar"
-msgstr ""
-
-msgid "Shows a console in the status bar."
-msgstr ""
-
-msgid "Check for updates"
-msgstr ""
-
-msgid "Asks the server this copy was installed from, once a day."
-msgstr ""
-
-msgid "For bug reports. Addresses are cut to their domain for privacy."
-msgstr ""
-
-msgid "Downloaded mail"
-msgstr ""
-
-msgid "Remove…"
-msgstr ""
-
-msgid "Keep downloaded mail"
-msgstr ""
-
-msgid "Mail inside an account’s offline period is kept."
-msgstr ""
-
-msgid "Adds “Send with Hylki” to the right-click menu in Files. Needs the nautilus-python package and a restart of Files."
-msgstr ""
-
-msgid "Install nautilus-python first"
-msgstr ""
-
-msgid "Closes every Files window, like “nautilus -q”."
-msgstr ""
-
-msgid "Without a cloud storage account, files are attached."
-msgstr ""
-
-msgid "Cut"
-msgstr ""
-
-msgid "Insert Emoji"
-msgstr ""
-
-msgid "A GNOME-native email client built with Rust and libadwaita."
-msgstr ""
-
-msgid "Email;Mail;IMAP;Calendar;CalDAV;"
-msgstr ""
-
-msgid "Hylki is an email client for the Linux desktop made to fit in with GNOME. It sends no telemetry or analytics. It is free software built to be both feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 accounts as well as iCloud, Gmail and Proton Bridge."
-msgstr ""
-
-msgid "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a “Send with Hylki” entry in GNOME Files"
 msgstr ""

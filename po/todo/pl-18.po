@@ -14,6 +14,120 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "People in your mail"
+msgstr ""
+
+msgid "From every account, shared or not."
+msgstr ""
+
+msgid "Full access"
+msgstr ""
+
+msgid "Every folder but Trash and Junk."
+msgstr ""
+
+msgid "Trash and Junk are hidden until you allow them."
+msgstr ""
+
+msgid "Reset Permissions?"
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
+msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
+msgstr ""
+
+msgid "Replaces everything in place. Do not remove accounts first: that deletes their passwords."
+msgstr ""
+
+msgid "Off, a conversation’s messages show only in the reading pane."
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "In the reading pane."
+msgstr ""
+
+msgid "Fold earlier messages"
+msgstr ""
+
+msgid "The newest always opens."
+msgstr ""
+
+msgid "Reply editor position"
+msgstr ""
+
+msgid "Following the reading order puts it where the conversation ends."
+msgstr ""
+
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "Dates follow the system unless a format is chosen here."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Fold the sidebar"
+msgstr ""
+
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
+
+msgid "Show column headings"
+msgstr ""
+
+msgid "Everything but the sidebar toggle goes into ⋯."
+msgstr ""
+
+msgid "Tag chips hide with it."
+msgstr ""
+
+msgid "Tags and labels under the text"
+msgstr ""
+
+msgid "Hide stars"
+msgstr ""
+
+msgid "Hide attachment icons"
+msgstr ""
+
+msgid "Open messages in Reader View."
+msgstr ""
+
+msgid "Instant new mail (push)"
+msgstr ""
+
+msgid "Microsoft 365 accounts check at the interval above."
+msgstr ""
+
+msgid "Save data on metered connections"
+msgstr ""
+
 msgid "New mail still arrives. Nothing else is fetched ahead."
 msgstr ""
 
@@ -199,120 +313,4 @@ msgid "Fold accounts with one click"
 msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
-msgstr ""
-
-msgid "Show message totals"
-msgstr ""
-
-msgid "Beside each folder's unread count."
-msgstr ""
-
-msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "Highlight only new unread mail"
-msgstr ""
-
-msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Shown only with more than one account."
-msgstr ""
-
-msgid "Show unified section"
-msgstr ""
-
-msgid "Snoozed"
-msgstr ""
-
-msgid "Shown only while mail is snoozed."
-msgstr ""
-
-msgid "Favorites"
-msgstr ""
-
-msgid "Shown on the unified rows while they are folded up."
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Every account’s attachments in one place."
-msgstr ""
-
-msgid "Only used when Classic Layout is enabled."
-msgstr ""
-
-msgid "The items below start folded up in the rail. Long-press to open one."
-msgstr ""
-
-msgid "Disabled when classic layout is enabled"
-msgstr ""
-
-msgid "Disabled when standard layout is enabled"
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
-msgstr ""
-
-msgid "Installed, but nautilus-python is missing"
-msgstr ""
-
-msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr ""
-
-msgid "Installed, but from another version"
-msgstr ""
-
-msgid "Measuring…"
-msgstr ""
-
-msgid "Messages {bodies}, attachments {files}. {total} in all, with the message list."
-msgstr ""
-
-msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-msgid "Remove Downloaded Mail?"
-msgstr ""
-
-msgid "Other Font…"
-msgstr ""
-
-#. Translators: words the settings search finds the Accounts page by,
-#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
-msgstr ""
-
-msgid "calendar calendars week working hours events alert reminders declined"
-msgstr ""
-
-msgid "address book vCard"
-msgstr ""
-
-msgid "System language ({language})"
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
-msgid "Could Not Print"
-msgstr ""
-
-msgid "No PDF writer is available on this system"
-msgstr ""
-
-msgid "Page {page} of {pages}"
-msgstr ""
-
-msgid "No Preview"
-msgstr ""
-
-msgid "Saved {name}"
 msgstr ""

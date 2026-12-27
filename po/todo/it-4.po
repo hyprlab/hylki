@@ -17,6 +17,121 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
+msgid "Look in"
+msgstr ""
+
+msgid "Import from Mail"
+msgstr ""
+
+msgid "Search names and addresses"
+msgstr ""
+
+msgid "Reading your mail…"
+msgstr ""
+
+msgid "No One New"
+msgstr ""
+
+msgid "Everyone in this mail is in Contacts already."
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Kept in the app’s own data folder. Works without GNOME."
+msgstr ""
+
+msgid "Importing a file again updates its contacts."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
+msgid "Off removes it from the sidebar."
+msgstr ""
+
+msgid "Saved addresses show the contact’s name, not the mail’s."
+msgstr ""
+
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
+msgstr ""
+
+msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
+msgstr ""
+
+msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
+msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Its members are listed by contact, which cannot be edited here."
+msgstr ""
+
+msgid "Members do not see each other’s addresses."
+msgstr ""
+
+msgid "From Files…"
+msgstr ""
+
 msgid "From Thunderbird…"
 msgstr ""
 
@@ -206,118 +321,4 @@ msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
 
 msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "issued by {issuer}"
-msgstr ""
-
-msgid "Paste the fingerprint they gave you"
-msgstr ""
-
-msgid "Sequoia’s key store"
-msgstr ""
-
-msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
-msgstr ""
-
-msgid "User IDs"
-msgstr ""
-
-msgid "Forget Passphrase"
-msgstr ""
-
-msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
-msgstr ""
-
-msgid "Import one with gpgsm --import."
-msgstr ""
-
-msgid "Other People’s Certificates"
-msgstr ""
-
-msgid "{n} certificate, from signed mail or a directory"
-msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "in Sequoia’s key store"
-msgstr ""
-
-msgid "Each account chooses its key and whether it signs and encrypts by default."
-msgstr ""
-
-msgid "Look up recipients’ keys"
-msgstr ""
-
-msgid "Each recipient’s domain (WKD) learns that you write to them."
-msgstr ""
-
-msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
-msgstr ""
-
-msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
-msgstr ""
-
-msgid "Compare the fingerprint with the one {uid} gives you in person or another way. Trusting an unchecked key lets an impostor’s signature pass."
-msgstr ""
-
-msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
-msgstr ""
-
-msgid "Drop actions on the row · up to {n}"
-msgstr ""
-
-msgid "Drop actions here"
-msgstr ""
-
-msgid "Drop an action here to hide it"
-msgstr ""
-
-msgid "Off leaves only the unified section."
-msgstr ""
-
-msgid "Top of the sidebar"
-msgstr ""
-
-msgid "Under the text"
-msgstr ""
-
-#. Above every group, as it is about them all.
-msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
-msgstr ""
-
-msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-
-msgid "Press a key for “{action}”."
-msgstr ""
-
-msgid "Agents can also save copies, which are kept for a day."
-msgstr ""
-
-msgid "Drafts an agent prepared. You accept each edit."
-msgstr ""
-
-msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
-msgstr ""
-
-msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
-msgstr ""
-
-msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
 msgstr ""

@@ -16,6 +16,123 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "System language"
+msgstr ""
+
+#. A group's description is markup: "<code>" would be
+#. read as a tag and the whole line dropped.
+msgid "No dictionaries found. On Flatpak, add a language with: flatpak config --set extra-languages <code>"
+msgstr ""
+
+msgid "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main menu."
+msgstr ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
+msgid "Top of the sidebar"
+msgstr ""
+
+msgid "Bottom of the sidebar"
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Single line"
+msgstr ""
+
+msgid "Top of the list"
+msgstr ""
+
+msgid "Bottom of the list"
+msgstr ""
+
+msgid "Under the text"
+msgstr ""
+
+msgid "The launcher shows an icon set elsewhere. Picking one here replaces it."
+msgstr ""
+
+msgid "Software"
+msgstr ""
+
+msgid "F11 switches fullscreen on and off."
+msgstr ""
+
+msgid "A year"
+msgstr ""
+
+msgid "90 days"
+msgstr ""
+
+msgid "30 days"
+msgstr ""
+
+msgid "Bottom of the window"
+msgstr ""
+
+msgid "Top of the window"
+msgstr ""
+
+#. Above every group, as it is about them all.
+msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
+msgstr ""
+
+msgid "Restore Default"
+msgstr ""
+
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
+msgstr ""
+
+msgid "Set Shortcut"
+msgstr ""
+
+msgid "Remove Key"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
+msgstr ""
+
+msgid "Restore the Default Shortcuts?"
+msgstr ""
+
+msgid "Every key changed here goes back to its default."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "Translation"
+msgstr ""
+
+msgid "MCP"
+msgstr ""
+
+msgid "Your changes are lost if you discard them."
+msgstr ""
+
+msgid "Save the Smart Folder?"
+msgstr ""
+
+msgid "Save the Address Book?"
+msgstr ""
+
+msgid "Save the CalDAV Account?"
+msgstr ""
+
+msgid "See message lists"
+msgstr ""
+
+msgid "Senders, subjects, dates, previews and folders."
+msgstr ""
+
 msgid "Read message text"
 msgstr ""
 
@@ -200,118 +317,4 @@ msgid "New mail still arrives. Nothing else is fetched ahead."
 msgstr ""
 
 msgid "For new mail and errors, while the window is in the background."
-msgstr ""
-
-msgid "Read receipts"
-msgstr ""
-
-msgid "When someone opens mail you asked a receipt for."
-msgstr ""
-
-msgid "Also play while the window is in front"
-msgstr ""
-
-msgid "Verification Codes"
-msgstr ""
-
-msgid "Recognize verification codes"
-msgstr ""
-
-msgid "Mail is read on this computer. Nothing is sent anywhere."
-msgstr ""
-
-msgid "Always notify about codes"
-msgstr ""
-
-msgid "Even with desktop notifications off."
-msgstr ""
-
-msgid "After copying from a notification"
-msgstr ""
-
-msgid "Leave as is"
-msgstr ""
-
-msgid "Ignore senders (addresses or domains)"
-msgstr ""
-
-msgid "Automatic uses single lines in wide windows."
-msgstr ""
-
-msgid "Resize the list with the window"
-msgstr ""
-
-msgid "Off, it keeps its width and the reader resizes."
-msgstr ""
-
-msgid "Off also stops downloading previews."
-msgstr ""
-
-msgid "Group by date"
-msgstr ""
-
-msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Avatars and Tags"
-msgstr ""
-
-msgid "Show sender avatars"
-msgstr ""
-
-msgid "The account’s picture or emoji, as in the sidebar."
-msgstr ""
-
-msgid "Gives the subject its full width."
-msgstr ""
-
-msgid "Tint tagged messages"
-msgstr ""
-
-msgid "In the color of its first tag."
-msgstr ""
-
-msgid "Search and Selection"
-msgstr ""
-
-msgid "Search field position"
-msgstr ""
-
-msgid "Search starts in"
-msgstr ""
-
-msgid "Selection bar position"
-msgstr ""
-
-msgid "Swipe Actions"
-msgstr ""
-
-msgid "Left deletes, right archives. Drag with the mouse or swipe with two fingers."
-msgstr ""
-
-msgid "Raise it if swipes stop short. Mouse drags are unaffected."
-msgstr ""
-
-msgid "Show actions in the message list"
-msgstr ""
-
-msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "Columns"
-msgstr ""
-
-msgid "For the single-line layout. Drag columns to reorder them or out to remove them. Due Date shows only for Microsoft 365 mail."
-msgstr ""
-
-msgid "Fit columns to the list"
-msgstr ""
-
-msgid "Off, a narrow list scrolls sideways."
-msgstr ""
-
-msgid "No telemetry is collected and no analytics are sent."
 msgstr ""

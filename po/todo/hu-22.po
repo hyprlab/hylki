@@ -16,6 +16,117 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Always expanded"
+msgstr ""
+
+msgid "Ask before switching to plain text"
+msgstr ""
+
+msgid "Only when formatting, images or links would be removed."
+msgstr ""
+
+msgid "Right-clicking the editor offers both either way."
+msgstr ""
+
+msgid "Shift+Return does the other."
+msgstr ""
+
+msgid "Replies and Signatures"
+msgstr ""
+
+msgid "Reply in the original’s format"
+msgstr ""
+
+msgid "Fold quoted text"
+msgstr ""
+
+msgid "Replies and forwards open with the original behind •••."
+msgstr ""
+
+msgid "The standard “-- ” line, which other mail apps recognize."
+msgstr ""
+
+msgid "Reply Header"
+msgstr ""
+
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr ""
+
+msgid "Line above the quoted message"
+msgstr ""
+
+msgid "Replies answer from the address they were sent to."
+msgstr ""
+
+msgid "Undo Send"
+msgstr ""
+
+msgid "How long Undo is offered after sending."
+msgstr ""
+
+msgid "Undo after Discard"
+msgstr ""
+
+msgid "A notice offers the message back. Ctrl+Z works either way."
+msgstr ""
+
+msgid "Ask before sending without a subject"
+msgstr ""
+
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid "Send asks first when the message mentions one of these words and nothing is attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+msgid "Read Receipts"
+msgstr ""
+
+msgid "Request read receipts"
+msgstr ""
+
+msgid "Returned receipts"
+msgstr ""
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+
+msgid "Keep in Inbox"
+msgstr ""
+
+msgid "Right-click a word for corrections."
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
+msgid "Conversations mark each message as it comes into view."
+msgstr ""
+
+msgid "Mark as read when moved to Trash"
+msgstr ""
+
+msgid "Scale wide messages to fit the reading pane"
+msgstr ""
+
+msgid "Off fills the pane edge to edge."
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
+msgid "Find bar position"
+msgstr ""
+
 msgid "Space shows pictures and PDFs in Sushi"
 msgstr ""
 

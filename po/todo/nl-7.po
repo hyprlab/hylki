@@ -14,6 +14,121 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
+msgstr ""
+
+msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
+msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Its members are listed by contact, which cannot be edited here."
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Place pictures where the cursor is and attach the other files"
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import All…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "In place of the folder icon."
+msgstr ""
+
+msgid "Emoji…"
+msgstr ""
+
+msgid "Symbol…"
+msgstr ""
+
+msgid "Move down the list without opening"
+msgstr ""
+
+msgid "Move up the list without opening"
+msgstr ""
+
+msgid "Expand every message of the conversation"
+msgstr ""
+
+msgid "Collapse every message of the conversation"
+msgstr ""
+
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
+msgid "Go forward again"
+msgstr ""
+
+msgid "Switch to the message read before, and back"
+msgstr ""
+
+msgid "Reply in a window"
+msgstr ""
+
+msgid "Reply to all in a window"
+msgstr ""
+
+msgid "Star or remove star"
+msgstr ""
+
+msgid "Mark as unread"
+msgstr ""
+
+msgid "Mark as unread from this message on"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Preview before printing"
+msgstr ""
+
+msgid "Show the keyboard shortcuts"
+msgstr ""
+
+msgid "Open a message or mbox file"
+msgstr ""
+
+msgid "Turn conversation grouping on or off"
+msgstr ""
+
+msgid "Collapse or expand the sidebar"
+msgstr ""
+
 msgid "Show or hide the New Message button"
 msgstr ""
 
@@ -211,117 +326,4 @@ msgid "Enter the passphrase of your key to sign this message."
 msgstr ""
 
 msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "issued by {issuer}"
-msgstr ""
-
-msgid "Paste the fingerprint they gave you"
-msgstr ""
-
-msgid "The fingerprints match."
-msgstr ""
-
-msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
-
-msgid "Primary key"
-msgstr ""
-
-msgid "Subkey"
-msgstr ""
-
-msgid "created {date}"
-msgstr ""
-
-msgid "Not valid"
-msgstr ""
-
-msgid "secret key available"
-msgstr ""
-
-msgid "Fingerprint"
-msgstr ""
-
-msgid "Copy Fingerprint"
-msgstr ""
-
-msgid "Version"
-msgstr ""
-
-msgid "Sequoia’s key store"
-msgstr ""
-
-msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
-msgstr ""
-
-msgid "User IDs"
-msgstr ""
-
-msgid "Keys"
-msgstr ""
-
-msgid "Key Details"
-msgstr ""
-
-msgid "Forget Passphrase"
-msgstr ""
-
-msgid "gpgsm {version} found."
-msgstr ""
-
-msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
-msgstr ""
-
-msgid "No certificate of your own"
-msgstr ""
-
-msgid "Import one with gpgsm --import."
-msgstr ""
-
-msgid "Other People’s Certificates"
-msgstr ""
-
-msgid "{n} certificate, from signed mail or a directory"
-msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "in Sequoia’s key store"
-msgstr ""
-
-msgid "Each account chooses its key and whether it signs and encrypts by default."
-msgstr ""
-
-msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
-msgstr ""
-
-msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
-msgstr ""
-
-msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
-msgstr ""
-
-msgid "Drop actions on the row · up to {n}"
-msgstr ""
-
-msgid "Drop actions here"
-msgstr ""
-
-msgid "Drop an action here to hide it"
-msgstr ""
-
-msgid "Lunch on Friday?"
 msgstr ""

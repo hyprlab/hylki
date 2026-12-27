@@ -16,6 +16,143 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Show or Hide the Status Bar"
+msgstr ""
+
+msgid "Turn the Classic Layout On or Off"
+msgstr ""
+
+msgid "Turn Fullscreen On or Off"
+msgstr ""
+
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
+msgid "Close Window"
+msgstr ""
+
+msgid "Quote Selection"
+msgstr ""
+
+msgid "Fetching the message to save…"
+msgstr ""
+
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Hylki {version} is available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+msgid "Skip This Version"
+msgstr ""
+
+msgid "Copy Command"
+msgstr ""
+
+msgid "Updating to {version}"
+msgstr ""
+
+msgid "Updating Hylki"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Updated to {version}"
+msgstr ""
+
+msgid "Restart to use it."
+msgstr ""
+
+msgid "Restart to Update"
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+msgid "Close the messages you are writing first."
+msgstr ""
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+msgid "Version {version} is the newest."
+msgstr ""
+
 msgid "Could not restart automatically. Quit and open Hylki again to use the new version."
 msgstr ""
 
@@ -207,119 +344,4 @@ msgid "S/MIME certificate from {issuer}."
 msgstr ""
 
 msgid "The certificate directory could not be asked: {error}"
-msgstr ""
-
-msgid "gpgsm did not encrypt the message: {error}"
-msgstr ""
-
-msgid "Whether the certificate has been revoked could not be checked."
-msgstr ""
-
-msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "Encrypted with S/MIME"
-msgstr ""
-
-msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "The S/MIME signature does not match; the message may have been altered"
-msgstr ""
-
-msgid "Signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "S/MIME-signed; the signature could not be checked"
-msgstr ""
-
-msgid "Signed, certificate not trusted"
-msgstr ""
-
-msgid "Signed, certificate expired"
-msgstr ""
-
-msgid "Signed, certificate revoked"
-msgstr ""
-
-msgid "only when you apply filters"
-msgstr ""
-
-msgid "Run only when you apply filters"
-msgstr ""
-
-msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
-msgstr ""
-
-msgid "{n} version"
-msgid_plural "{n} versions"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Version {n}"
-msgstr ""
-
-msgid "Group file versions"
-msgstr ""
-
-msgid "Set Alias"
-msgstr ""
-
-msgid "Shown here instead of “{name}”. Leave it empty to use that name."
-msgstr ""
-
-msgid "Edit Task"
-msgstr ""
-
-msgid "Answered up to {date}. Later dates keep your old answer."
-msgstr ""
-
-msgid "Answer a Repeating Event?"
-msgstr ""
-
-msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Mark as Not Completed"
-msgstr ""
-
-msgid "Mark as Completed"
-msgstr ""
-
-msgid "Overdue"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "Calendar color"
-msgstr ""
-
-msgid "Not supported by {provider}"
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{name} Cannot Be Deleted"
-msgstr ""
-
-msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
-msgstr ""
-
-msgid "Open Settings"
 msgstr ""

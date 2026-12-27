@@ -14,6 +14,123 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "CalDAV and CardDAV Server"
+msgstr ""
+
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
+msgid "Off removes it from the sidebar."
+msgstr ""
+
+msgid "In Mail"
+msgstr ""
+
+msgid "Show names from Contacts"
+msgstr ""
+
+msgid "Saved addresses show the contact’s name, not the mail’s."
+msgstr ""
+
+msgid "Show the Reply-To sender"
+msgstr ""
+
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
+msgstr ""
+
+msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
+msgstr ""
+
+msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
+msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Its members are listed by contact, which cannot be edited here."
+msgstr ""
+
+msgid "Move to Address Book…"
+msgstr ""
+
+msgid "From Files…"
+msgstr ""
+
+msgid "From Thunderbird…"
+msgstr ""
+
+msgid "From Mail…"
+msgstr ""
+
+msgid "Contact files"
+msgstr ""
+
+msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
+msgstr ""
+
+msgid "{n} contact leaves its address book, locally and on the server, and any group there that holds it."
+msgid_plural "{n} contacts leave their address books, locally and on the server, and any group there that holds them."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Place pictures where the cursor is and attach the other files"
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import All…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "In place of the folder icon."
+msgstr ""
+
+msgid "Emoji…"
+msgstr ""
+
+msgid "Symbol…"
+msgstr ""
+
+msgid "Move down the list without opening"
+msgstr ""
+
+msgid "Move up the list without opening"
+msgstr ""
+
 msgid "Expand every message of the conversation"
 msgstr ""
 
@@ -208,125 +325,3 @@ msgstr ""
 
 msgid "CSV file"
 msgstr ""
-
-msgid "Its first row names the fields."
-msgstr ""
-
-msgid "Fields"
-msgstr ""
-
-msgid "Leave these fields empty"
-msgstr ""
-
-msgid "Limit sending rate"
-msgstr ""
-
-msgid "per minute"
-msgstr ""
-
-msgid "per hour"
-msgstr ""
-
-msgid "{n} of {total}"
-msgstr ""
-
-msgid "Not in {source}"
-msgstr ""
-
-msgid "{n} row has no address and is left out."
-msgid_plural "{n} rows have no address and are left out."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Send {n} Message"
-msgid_plural "Send {n} Messages"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Choose a CSV File"
-msgstr ""
-
-msgid "CSV files"
-msgstr ""
-
-msgid "The file could not be read: {error}"
-msgstr ""
-
-#. The scope button beside it says where it looks.
-msgid "Search…"
-msgstr ""
-
-msgid "Searching the server…"
-msgstr ""
-
-msgid "Untagged"
-msgstr ""
-
-msgid "This account (except Trash and Junk)"
-msgstr ""
-
-msgid "This account"
-msgstr ""
-
-msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
-msgstr ""
-
-msgid "Every folder of this account, Trash and Junk included."
-msgstr ""
-
-msgid "Started by {name}"
-msgstr ""
-
-msgid "Snoozed until {when}"
-msgstr ""
-
-msgid "Fold replies"
-msgstr ""
-
-msgid "Show replies"
-msgstr ""
-
-msgid "Verification code:"
-msgstr ""
-
-msgid "Puts the code on the clipboard"
-msgstr ""
-
-msgid "Not sent:"
-msgstr ""
-
-msgid "Show Message"
-msgstr ""
-
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Always Allow Sender"
-msgstr ""
-
-msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
-msgstr ""
-
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-
-msgid "Message zoom. Click to go back to the default."
-msgstr ""
-
-msgid "Copy Address"
-msgstr ""
-
-msgid "Repeats every {n} day"
-msgid_plural "Repeats every {n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Repeats every {n} week"
-msgid_plural "Repeats every {n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Repeats every {n} month"
-msgid_plural "Repeats every {n} months"
-msgstr[0] ""
-msgstr[1] ""

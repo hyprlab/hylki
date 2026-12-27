@@ -14,6 +14,126 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Incoming server"
+msgstr ""
+
+msgid "Import Mbox Files"
+msgstr ""
+
+msgid "Import Maildir Folders"
+msgstr ""
+
+msgid "Signed in as {address}, not {email}."
+msgstr ""
+
+msgid "Enter a client ID first, and the endpoints for a custom provider."
+msgstr ""
+
+msgid "Complete the sign-in in the window that opened."
+msgstr ""
+
+msgid "Opening browser… approve access to the directory there."
+msgstr ""
+
+msgid "Approve access to the directory in the window that opened."
+msgstr ""
+
+msgid "Opening browser… approve access to the sensitivity labels there."
+msgstr ""
+
+msgid "Approve access to the sensitivity labels in the window that opened."
+msgstr ""
+
+msgid "✓ Signed in. Save the account to finish."
+msgstr ""
+
+msgid "Access to the directory approved. Save the account to finish."
+msgstr ""
+
+msgid "Access to the directory was not approved: {e}"
+msgstr ""
+
+msgid "Access to the sensitivity labels approved. Save the account to finish."
+msgstr ""
+
+msgid "Access to the sensitivity labels was not approved: {e}"
+msgstr ""
+
+msgid "Drag to reorder them in the sidebar."
+msgstr ""
+
+msgid "Check GNOME Online Accounts for new accounts"
+msgstr ""
+
+msgid "Move or copy mail here from any account."
+msgstr ""
+
+msgid "Shared Mailboxes"
+msgstr ""
+
+msgid "Microsoft 365 mailboxes your organization shares with an account from GNOME Online Accounts."
+msgstr ""
+
+msgid "Add…"
+msgstr ""
+
+msgid "Mail accounts from GNOME Settings. Switch one on to use it."
+msgstr ""
+
+msgid "Smart Folders"
+msgstr ""
+
+msgid "Each lists the messages that match its conditions, in the sidebar under the unified rows."
+msgstr ""
+
+msgid "Add Smart Folder…"
+msgstr ""
+
+msgid "Every tag in your mailboxes is already set up here."
+msgstr ""
+
+msgid "{n} tag is in use in your mailboxes but not set up here."
+msgid_plural "{n} tags are in use in your mailboxes but not set up here."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Toggles the tag on a message (with single-key shortcuts on)"
+msgstr ""
+
+msgid "How the server stores the tag, without spaces. Thunderbird’s built-in tags are $label1 to $label5."
+msgstr ""
+
+msgid "Needs an app password, not your login password."
+msgstr ""
+
+msgid "Your JMAP server’s address or session URL. No SMTP settings needed."
+msgstr ""
+
+msgid "Signs in through your browser. No password needed."
+msgstr ""
+
+msgid "Signs in with an API token made in Fastmail under Privacy & Security, with access to mail and sending."
+msgstr ""
+
+msgid "Your Stalwart server’s address. No SMTP settings needed."
+msgstr ""
+
+msgid "Folders on this computer"
+msgstr ""
+
+msgid "Enter a client ID and sign in before saving."
+msgstr ""
+
+msgid "Remove {name}? Its folders and the mail in them stay on this computer, in {dir}, and come back if it is added again."
+msgstr ""
+
+msgid "Remove {name}? It can be added again under Shared Mailboxes. Mail on the server is not affected."
+msgstr ""
+
+msgid "Edit HTML"
+msgstr ""
+
 msgid "Edit the signature’s HTML source"
 msgstr ""
 
@@ -210,134 +330,4 @@ msgid "The mail kept on this computer could not be converted, and was left as it
 msgstr ""
 
 msgid "Mail Cache Unreadable"
-msgstr ""
-
-msgid "The mail kept on this computer could not be read. Try again, or reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail that exists only on this computer is lost: a POP3 account’s mail, and unsent mail in the Outbox."
-msgstr ""
-
-msgid "Mail kept on this computer is deleted and downloaded again from the server."
-msgstr ""
-
-msgid "Reset the Mail Cache?"
-msgstr ""
-
-msgid "Reset"
-msgstr ""
-
-msgid "Anyone who can read your files, or a backup of them, can then read the mail kept on this computer, including mail that is end-to-end encrypted on the server."
-msgstr ""
-
-msgid "Encryption can be turned back on in Settings → Privacy."
-msgstr ""
-
-msgid "The encrypted cache cannot be opened without the keyring, so it is deleted and your mail is downloaded again."
-msgstr ""
-
-msgid "Store Mail Unencrypted?"
-msgstr ""
-
-msgid "Store Unencrypted"
-msgstr ""
-
-msgid "Set Alias"
-msgstr ""
-
-msgid "Shown here instead of “{name}”. Leave it empty to use that name."
-msgstr ""
-
-msgid "Edit Task"
-msgstr ""
-
-msgid "New Event"
-msgstr ""
-
-msgid "New Task"
-msgstr ""
-
-msgid "Open in Calendar"
-msgstr ""
-
-msgid "Title"
-msgstr ""
-
-#. Time.
-msgid "Calendar"
-msgstr ""
-
-msgid "Task list"
-msgstr ""
-
-msgid "All day"
-msgstr ""
-
-msgid "Starts"
-msgstr ""
-
-msgid "Ends"
-msgstr ""
-
-msgid "Alarm"
-msgstr ""
-
-msgid "Second alarm"
-msgstr ""
-
-msgid "At the start"
-msgstr ""
-
-msgid "{n} week before"
-msgid_plural "{n} weeks before"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{n} day before"
-msgid_plural "{n} days before"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{n} hour before"
-msgid_plural "{n} hours before"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{n} minute before"
-msgid_plural "{n} minutes before"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Due"
-msgstr ""
-
-msgid "No calendar here takes new events."
-msgstr ""
-
-msgid "Added “{title}”"
-msgstr ""
-
-msgid "Event saved"
-msgstr ""
-
-msgid "Moved to {calendar}"
-msgstr ""
-
-msgid "This calendar is read-only."
-msgstr ""
-
-msgid "Untitled"
-msgstr ""
-
-msgid "Deleted “{title}”"
-msgstr ""
-
-msgid "Answered up to {date}. Later dates keep your old answer."
-msgstr ""
-
-msgid "Change a Repeating Event?"
 msgstr ""

@@ -14,6 +14,131 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not add the event: {e}"
+msgstr ""
+
+msgid "Could not add the task: {e}"
+msgstr ""
+
+msgid "One message could not be copied to {account}: {error}"
+msgid_plural "{n} messages could not be copied to {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Copying one message to {account}…"
+msgid_plural "Copying {n} messages to {account}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message was not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "{foreign} messages were not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "Could not decrypt the draft: {e}"
+msgstr ""
+
+msgid "View All {n} Unread in Inboxes"
+msgid_plural "View All {n} Unread in Inboxes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The dock and the app’s own windows keep the old icon until it restarts."
+msgstr ""
+
+msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to the list. A list can take a few days to update."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to {addr} from {from}. A list can take a few days to update."
+msgstr ""
+
+msgid "This message has no unsubscribe header, so the link in it is used instead."
+msgstr ""
+
+msgid "Hylki {version} is available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+msgid "Skip This Version"
+msgstr ""
+
+msgid "Copy Command"
+msgstr ""
+
+msgid "Updating to {version}"
+msgstr ""
+
+msgid "Updating Hylki"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Updated to {version}"
+msgstr ""
+
+msgid "Restart to use it."
+msgstr ""
+
+msgid "Restart to Update"
+msgstr ""
+
+msgid "A newer version of Hylki is installed. Restart to use it."
+msgstr ""
+
+msgid "Close the messages you are writing first."
+msgstr ""
+
+msgid "Hylki Is Up to Date"
+msgstr ""
+
+msgid "Version {version} is the newest."
+msgstr ""
+
+msgid "Could not restart automatically. Quit and open Hylki again to use the new version."
+msgstr ""
+
+msgid "Update Available…"
+msgstr ""
+
+msgid "Updating…"
+msgstr ""
+
+msgid "Restart to Update…"
+msgstr ""
+
+msgid "Check for Updates…"
+msgstr ""
+
+msgid "Could Not Check for Updates"
+msgstr ""
+
+msgid "Software, or flatpak update in a terminal, can install it instead."
+msgstr ""
+
+msgid "Could Not Update"
+msgstr ""
+
 msgid "The connection to {account} stopped after an internal error and was restarted. Mail that was being sent is in the Outbox."
 msgstr ""
 
@@ -201,127 +326,4 @@ msgid "gpgsm could not check the signature."
 msgstr ""
 
 msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr ""
-
-msgid "Issued by {name}."
-msgstr ""
-
-msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
-msgstr ""
-
-msgid "The certificate expired on {expired}."
-msgstr ""
-
-msgid "The authority that issued the certificate is not trusted on this computer."
-msgstr ""
-
-msgid "A certificate between the sender’s and a trusted authority is missing."
-msgstr ""
-
-msgid "not trusted on this computer"
-msgstr ""
-
-msgid "its issuer’s certificate is missing"
-msgstr ""
-
-msgid "revoked"
-msgstr ""
-
-msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
-msgstr ""
-
-msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is only for signing."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has expired."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has been revoked."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
-msgstr ""
-
-msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}."
-msgstr ""
-
-msgid "The certificate directory could not be asked: {error}"
-msgstr ""
-
-msgid "gpgsm did not encrypt the message: {error}"
-msgstr ""
-
-msgid "Whether the certificate has been revoked could not be checked."
-msgstr ""
-
-msgid "gpgsm did not sign the message."
-msgstr ""
-
-msgid "Nothing here proves this came from {from}, or that it did not."
-msgstr ""
-
-msgid "These checks are not known to come from your mail provider"
-msgstr ""
-
-msgid "The sender’s name says “{claimed}” but the address is {from}"
-msgstr ""
-
-msgid "A folder needs a name."
-msgstr ""
-
-msgid "A folder name cannot contain “{c}” on this account."
-msgstr ""
-
-msgid "{n} minute ago"
-msgid_plural "{n} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} hour ago"
-msgid_plural "{n} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day ago"
-msgid_plural "{n} days ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Queued {ago}"
-msgstr ""
-
-msgid "(no recipients)"
-msgstr ""
-
-msgid "No read receipt yet"
-msgstr ""
-
-msgid "{who}, {when}"
-msgstr ""
-
-msgid "Read by {count} of {total}"
-msgstr ""
-
-msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Encrypted, but the signature does not match: the message may have been altered"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with an expired certificate"
 msgstr ""

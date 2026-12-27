@@ -16,6 +16,126 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Revoked"
+msgstr ""
+
+msgid "Expired"
+msgstr ""
+
+msgid "Not trusted yet"
+msgstr ""
+
+msgid "Marked as not trusted"
+msgstr ""
+
+msgid "Marginally trusted"
+msgstr ""
+
+msgid "Your own key"
+msgstr ""
+
+msgid "OpenPGP v{version}"
+msgstr ""
+
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr ""
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+msgid "There is no home directory."
+msgstr ""
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
+msgid "Wrong password. Try again."
+msgstr ""
+
+msgid "The key could not be unlocked: the password was wrong."
+msgstr ""
+
+msgid "Password:"
+msgstr ""
+
+msgid "Cancelled."
+msgstr ""
+
+msgid "gpg-agent did not answer."
+msgstr ""
+
+msgid "That key is not in your keyring."
+msgstr ""
+
+msgid "Labeled"
+msgstr ""
+
+msgid "Private"
+msgstr ""
+
+msgid "Confidential"
+msgstr ""
+
+msgid "The sender marked this message “{label}”."
+msgstr ""
+
+msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
+msgid "Issued by {name}."
+msgstr ""
+
+msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
+msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
+msgstr ""
+
 msgid "The certificate expired on {expired}."
 msgstr ""
 
@@ -203,121 +323,4 @@ msgid "Harper’s answer could not be read."
 msgstr ""
 
 msgid "There is no folder to install to."
-msgstr ""
-
-msgid "There is not enough free space: {size} is needed."
-msgstr ""
-
-msgid "The download could not start: {e}"
-msgstr ""
-
-msgid "The download was canceled."
-msgstr ""
-
-msgid "The download stopped: {e}"
-msgstr ""
-
-msgid "The downloaded file is not the one expected, so it was not installed."
-msgstr ""
-
-msgid "The download could not be unpacked: {e}"
-msgstr ""
-
-msgid "The files could not be written: {e}"
-msgstr ""
-
-msgid "{n} MB"
-msgstr ""
-
-msgid "The server’s answer could not be read."
-msgstr ""
-
-msgid "Nothing answers at that address. Check that the server is running."
-msgstr ""
-
-msgid "The server’s name could not be found."
-msgstr ""
-
-msgid "The server’s address is not valid."
-msgstr ""
-
-msgid "The server could not be reached: {e}"
-msgstr ""
-
-msgid "The server did not accept the username and key."
-msgstr ""
-
-msgid "The message is too long for the server."
-msgstr ""
-
-msgid "Too many requests: try again in a moment."
-msgstr ""
-
-msgid "The server refused the request (error {code})."
-msgstr ""
-
-msgid "LanguageTool is not available for this computer."
-msgstr ""
-
-msgid "LanguageTool stopped unexpectedly."
-msgstr ""
-
-msgid "LanguageTool is not downloaded. Download it in Settings → Composing."
-msgstr ""
-
-msgid "LanguageTool could not be started: {e}"
-msgstr ""
-
-msgid "LanguageTool could not be started."
-msgstr ""
-
-msgid "LanguageTool took too long to start."
-msgstr ""
-
-msgid "Enter the LanguageTool server’s address in Settings → Composing."
-msgstr ""
-
-msgid "Enter the server’s address first."
-msgstr ""
-
-msgid "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again."
-msgstr ""
-
-msgid "Microsoft 365 has no mailbox at {address}."
-msgstr ""
-
-msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
-msgstr ""
-
-msgid "Microsoft 365 could not be reached. Try again later."
-msgstr ""
-
-msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
-msgstr ""
-
-msgid "The service’s answer could not be read."
-msgstr ""
-
-msgid "The service could not be reached: {e}"
-msgstr ""
-
-msgid "The service did not accept the key."
-msgstr ""
-
-msgid "This month’s allowance is used up."
-msgstr ""
-
-msgid "The service refused the request (error {code})."
-msgstr ""
-
-msgid "Enter the LibreTranslate server’s address in Settings → Translation."
-msgstr ""
-
-msgid "Choose a translation service in Settings → Translation first."
-msgstr ""
-
-msgid "No key for {service}: add one in Settings → Translation."
-msgstr ""
-
-msgid "There is no text to translate."
 msgstr ""

@@ -338,8 +338,8 @@ msgstr ""
 msgid "Bold, italic, underline"
 msgstr ""
 
-msgid "Search the Settings window, when it is open"
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
 msgstr ""
 
-msgid "Preview the highlighted attachment"
+msgid "Search the Settings window, when it is open"
 msgstr ""

@@ -322,6 +322,9 @@ msgstr ""
 msgid "Bold, italic, underline"
 msgstr ""
 
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
+
 msgid "Search the Settings window, when it is open"
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Open the highlighted attachment"
 msgstr ""
 
 msgid "Previous or next in the gallery’s preview"
-msgstr ""
-
-msgid "Close the gallery’s preview"
 msgstr ""

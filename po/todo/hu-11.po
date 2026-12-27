@@ -16,6 +16,131 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Coming Up shows"
+msgstr ""
+
+msgid "First day of the week"
+msgstr ""
+
+msgid "As the system has it"
+msgstr ""
+
+msgid "Sunday"
+msgstr ""
+
+msgid "Monday"
+msgstr ""
+
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+msgid "All seven days"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Show week numbers"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+msgid "New Events"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Meetings and Reminders"
+msgstr ""
+
+msgid "Show declined meetings"
+msgstr ""
+
+msgid "Show reminders"
+msgstr ""
+
+msgid "Always"
+msgstr ""
+
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr ""
+
+msgid "Evolution"
+msgstr ""
+
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "Two-step verification code (if used)"
+msgstr ""
+
+msgid "Your Seafile password, and the current code if two-step verification is on. They are swapped once for an API token, which is kept instead. A token can also be pasted as the password."
+msgstr ""
+
+msgid "Files over 100 MB are uploaded in 90 MB pieces."
+msgstr ""
+
+msgid "Days. 0 keeps links forever."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on."
+msgstr ""
+
+msgid "The upload dialog can change them for one message."
+msgstr ""
+
+msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
+msgstr ""
+
+msgid "OneDrive signs in through the online account above. No password needed."
+msgstr ""
+
+msgid "Link expiry and passwords need Microsoft 365 or OneDrive for Business. A free personal OneDrive refuses links with either set."
+msgstr ""
+
+msgid "Days. 0 keeps links forever. Needs Microsoft 365 or OneDrive for Business."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on. Needs Microsoft 365 or OneDrive for Business."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on. Paid Dropbox plans only."
+msgstr ""
+
+msgid ""
+"Dropbox needs an app registered to you:\n"
+"1. At dropbox.com/developers/apps, press Create app.\n"
+"2. Choose Scoped access, then App folder or Full Dropbox.\n"
+"3. Give it a name no one else has used and press Create app.\n"
+"4. On Permissions, tick account_info.read, files.content.write and sharing.write, then press Submit.\n"
+"5. On Settings, under OAuth 2, add the redirect URI {uri} and press Add.\n"
+"6. Copy the App key into the field above.\n"
+"Development status is enough. Leave the field empty to use this build’s own key, if it has one."
+msgstr ""
+
+msgid "Fill in the server URL, email and password first."
+msgstr ""
+
 msgid "Uploads and plain links work. Link expiry and passwords need a Microsoft 365 subscription, so both are off for this account."
 msgstr ""
 
@@ -202,123 +327,4 @@ msgid "Check the From Address"
 msgstr ""
 
 msgid "Insert merge field"
-msgstr ""
-
-msgid "Contact Groups"
-msgstr ""
-
-msgid "Choose a CSV File…"
-msgstr ""
-
-msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
-msgstr ""
-
-msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
-msgstr ""
-
-msgid "Encrypt to Keys You Have Not Checked?"
-msgstr ""
-
-msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
-msgstr ""
-
-msgid "OpenPGP Key"
-msgstr ""
-
-msgid "In Sequoia’s key store"
-msgstr ""
-
-msgid "The From has to be one address, such as Ann <ann@example.com>."
-msgstr ""
-
-msgid "“{address}” is not an email address."
-msgstr ""
-
-msgid "An Attachment Is Missing"
-msgstr ""
-
-msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
-msgstr ""
-
-msgid "Type a From address"
-msgstr ""
-
-msgid "Choose from your addresses"
-msgstr ""
-
-msgid "“{addr}” is a mail merge field. Send with Mail Merge…, in the menu beside Send."
-msgstr ""
-
-msgid "Check the Address"
-msgstr ""
-
-msgid "Mail Merge…"
-msgstr ""
-
-msgid "Request a read receipt"
-msgstr ""
-
-msgid "Not every mail app sends one."
-msgstr ""
-
-msgid "High"
-msgstr ""
-
-msgid "Normal"
-msgstr ""
-
-msgid "Low"
-msgstr ""
-
-msgid "Translate what you wrote"
-msgstr ""
-
-msgid "Insert signature"
-msgstr ""
-
-msgid "No Signature"
-msgstr ""
-
-msgid "Insert Before the Text"
-msgstr ""
-
-msgid "Insert After the Text"
-msgstr ""
-
-msgid "Sign with S/MIME"
-msgstr ""
-
-msgid "Encrypt with S/MIME"
-msgstr ""
-
-msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
-
-msgid "Mail sent with OpenPGP is not signed with S/MIME."
-msgstr ""
-
-msgid "This message is encrypted with OpenPGP."
-msgstr ""
-
-msgid "The subject is not encrypted."
-msgstr ""
-
-msgid "Cannot Encrypt With S/MIME"
-msgstr ""
-
-msgid "Remove Recipient"
-msgid_plural "Remove Recipients"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Send Unencrypted"
-msgstr ""
-
-msgid "Send Without a Subject?"
 msgstr ""

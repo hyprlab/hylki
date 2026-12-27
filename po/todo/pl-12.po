@@ -14,6 +14,123 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Zoom of the text on screen, not of the message sent. A click here, or Ctrl+0, puts it back to 100%."
+msgstr ""
+
+msgid "Show the editor in light or dark mode. The message sent is not affected."
+msgstr ""
+
+msgid "Light / Dark Mode"
+msgstr ""
+
+msgid "Switch to Plain Text?"
+msgstr ""
+
+msgid "Formatting, images and links are removed."
+msgstr ""
+
+msgid "Switch"
+msgstr ""
+
+msgid "Save the Template?"
+msgstr ""
+
+msgid "Its changes have not been saved. Save them to the template, or discard them."
+msgstr ""
+
+msgid "Save Template"
+msgstr ""
+
+msgid "They prefer encrypted mail."
+msgstr ""
+
+msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "OpenPGP key from older mail: their recent mail came without it, so they may no longer read encrypted mail."
+msgstr ""
+
+msgid "OpenPGP key in your keyring."
+msgstr ""
+
+msgid "OpenPGP key sent with their mail (Autocrypt)."
+msgstr ""
+
+msgid "OpenPGP key passed on in someone else’s encrypted mail."
+msgstr ""
+
+msgid "OpenPGP key published by their mail domain (WKD)."
+msgstr ""
+
+msgid "OpenPGP key from the keyserver keys.openpgp.org."
+msgstr ""
+
+msgid "Cannot Merge an Encrypted Message"
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "Check the From Address"
+msgstr ""
+
+msgid "Insert merge field"
+msgstr ""
+
+msgid "Contact Groups"
+msgstr ""
+
+msgid "Choose a CSV File…"
+msgstr ""
+
+msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
+msgstr ""
+
+msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
+msgstr ""
+
+msgid "Encrypt to Keys You Have Not Checked?"
+msgstr ""
+
+msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
+msgstr ""
+
+msgid "OpenPGP Key"
+msgstr ""
+
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "The From has to be one address, such as Ann <ann@example.com>."
+msgstr ""
+
+msgid "“{address}” is not an email address."
+msgstr ""
+
+msgid "An Attachment Is Missing"
+msgstr ""
+
+msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
+msgstr ""
+
+msgid "Type a From address"
+msgstr ""
+
+msgid "Choose from your addresses"
+msgstr ""
+
+msgid "“{addr}” is a mail merge field. Send with Mail Merge…, in the menu beside Send."
+msgstr ""
+
+msgid "Check the Address"
+msgstr ""
+
+msgid "Send Now"
+msgstr ""
+
 msgid "Mail Merge…"
 msgstr ""
 
@@ -149,12 +266,6 @@ msgstr ""
 msgid "Search names and addresses"
 msgstr ""
 
-msgid "Select All"
-msgstr ""
-
-msgid "Select None"
-msgstr ""
-
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] ""
@@ -207,115 +318,4 @@ msgid "Server"
 msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
-msgstr ""
-
-msgid "Its calendars show in Calendar."
-msgstr ""
-
-msgid "Sign-in"
-msgstr ""
-
-msgid "Enter the user name."
-msgstr ""
-
-msgid "Enter the password."
-msgstr ""
-
-msgid "Recipients are looked up here as you type, and Contacts searches it too."
-msgstr ""
-
-msgid "Encryption"
-msgstr ""
-
-msgid "StartTLS"
-msgstr ""
-
-msgid "TLS (LDAPS)"
-msgstr ""
-
-msgid "Search base, such as dc=example,dc=com"
-msgstr ""
-
-msgid "Whole tree"
-msgstr ""
-
-msgid "First level"
-msgstr ""
-
-msgid "Leave empty for a directory that needs no sign-in."
-msgstr ""
-
-msgid "Sign in as, such as cn=jane,ou=people,dc=example,dc=com"
-msgstr ""
-
-msgid "Enter the directory’s server."
-msgstr ""
-
-msgid "The server took too long to answer."
-msgstr ""
-
-msgid "Kept by Evolution Data Server"
-msgstr ""
-
-msgid "The address books GNOME Contacts and Evolution keep on this computer."
-msgstr ""
-
-msgid "Set up in GNOME Online Accounts"
-msgstr ""
-
-msgid "Its sign-in and its Contacts switch are in GNOME Settings."
-msgstr ""
-
-msgid "Open Online Accounts"
-msgstr ""
-
-msgid "Add Address Book"
-msgstr ""
-
-msgid "LDAP directories need the evolution-data-server package, which is not installed."
-msgstr ""
-
-msgid "Added in GNOME Online Accounts"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Contacts on, and it will be listed here."
-msgstr ""
-
-msgid "Kept in the app’s own data folder. Works without GNOME."
-msgstr ""
-
-msgid "Import vCard or CSV files"
-msgstr ""
-
-msgid "Importing a file again updates its contacts."
-msgstr ""
-
-msgid "Export as a vCard file"
-msgstr ""
-
-msgid "Delete all contacts"
-msgstr ""
-
-msgid "Other address books are not touched."
-msgstr ""
-
-msgid "Set up in Hylki"
-msgstr ""
-
-msgid "From GNOME Online Accounts"
-msgstr ""
-
-msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
-msgstr ""
-
-msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "Evolution and other apps stop seeing it too. Nothing on the server changes."
-msgstr ""
-
-msgid "Evolution and other apps stop seeing them too. Nothing on the server changes."
-msgstr ""
-
-msgid "{name}: {problem}"
 msgstr ""

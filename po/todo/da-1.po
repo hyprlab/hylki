@@ -211,6 +211,9 @@ msgstr ""
 msgid "Could not decrypt the message: {e}"
 msgstr ""
 
+msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgstr ""
+
 msgid "Go Back"
 msgstr ""
 
@@ -229,124 +232,95 @@ msgstr ""
 msgid "Customize Shortcuts"
 msgstr ""
 
-msgid "Quote Selection"
+msgid "Next Message"
 msgstr ""
 
-msgid "Fetching the message to save…"
+msgid "Previous Message"
 msgstr ""
 
-msgid "Fetching {n} message to save…"
-msgid_plural "Fetching {n} messages to save…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Fetched {n} of {total} message…"
-msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Marking one message as read…"
-msgid_plural "Marking messages as read: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Marking one message as unread…"
-msgid_plural "Marking messages as unread: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Starring one message…"
-msgid_plural "Starring messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Removing the star from one message…"
-msgid_plural "Removing the star from messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Moving one message to {folder}…"
-msgid_plural "Moving messages to {folder}: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Erasing one message…"
-msgid_plural "Erasing messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Adding the tag {tag} to one message…"
-msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Removing the tag {tag} from one message…"
-msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "One message could not be moved on the server."
-msgid_plural "{n} messages could not be moved on the server."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "One message could not be erased on the server."
-msgid_plural "{n} messages could not be erased on the server."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Hylki {version} is available"
+msgid "Open the Selected Message"
 msgstr ""
 
-msgid "You have {old}."
+msgid "Back to the Message List"
 msgstr ""
 
-msgid "Update Available"
+msgid "Next Message in the Conversation"
 msgstr ""
 
-msgid "A newer version of Hylki is available."
+msgid "Previous Message in the Conversation"
 msgstr ""
 
-msgid "Install it with Software, or in a terminal:"
+msgid "Expand Every Message of the Conversation"
 msgstr ""
 
-msgid "Skip This Version"
+msgid "Collapse Every Message of the Conversation"
 msgstr ""
 
-msgid "Copy Command"
+msgid "Open Every Conversation in the List"
 msgstr ""
 
-msgid "Updating to {version}"
+msgid "Fold Every Conversation in the List"
 msgstr ""
 
-msgid "Updating Hylki"
+msgid "Switch to the Message Read Before"
 msgstr ""
 
-msgid "Hide"
+msgid "New Message in a Window"
 msgstr ""
 
-msgid "Updated to {version}"
+msgid "Reply in a Window"
 msgstr ""
 
-msgid "Restart to use it."
+msgid "Reply to All in a Window"
 msgstr ""
 
-msgid "Restart to Update"
+msgid "Forward in a Window"
 msgstr ""
 
-msgid "A newer version of Hylki is installed. Restart to use it."
+msgid "Archive and Open the Older Conversation"
 msgstr ""
 
-msgid "Close the messages you are writing first."
+msgid "Archive and Open the Newer Conversation"
 msgstr ""
 
-msgid "Hylki Is Up to Date"
+msgid "Mark as Unread from This Message On"
 msgstr ""
 
-msgid "Version {version} is the newest."
+msgid "Remove Every Tag"
+msgstr ""
+
+msgid "Select This Row"
+msgstr ""
+
+msgid "Select Read Conversations"
+msgstr ""
+
+msgid "Select Unread Conversations"
+msgstr ""
+
+msgid "Select Starred Conversations"
+msgstr ""
+
+msgid "Select Unstarred Conversations"
+msgstr ""
+
+msgid "Show Plain or Formatted Text"
+msgstr ""
+
+msgid "Load Remote Content"
+msgstr ""
+
+msgid "Zoom In"
+msgstr ""
+
+msgid "Zoom Out"
+msgstr ""
+
+msgid "Reset Zoom"
+msgstr ""
+
+msgid "Show or Hide the Accounts"
+msgstr ""
+
+msgid "Show or Hide the New Message Button"
 msgstr ""

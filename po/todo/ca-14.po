@@ -14,6 +14,120 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Check mark"
+msgstr ""
+
 msgid "Information"
 msgstr ""
 
@@ -224,115 +338,4 @@ msgid "Keys are managed under Encryption in the sidebar."
 msgstr ""
 
 msgid "Encrypt when every recipient has a key"
-msgstr ""
-
-msgid "Only the recipients see the subject. Others see “…”."
-msgstr ""
-
-msgid "Send your key with your mail"
-msgstr ""
-
-msgid "Autocrypt. Keys others send this way are kept too."
-msgstr ""
-
-msgid "Encrypt by default"
-msgstr ""
-
-msgid "Mail to people who ask for the same is encrypted."
-msgstr ""
-
-msgid "Certificates are listed under Encryption in the sidebar."
-msgstr ""
-
-msgid "The Send menu turns it off for one message."
-msgstr ""
-
-msgid "Encrypt when possible"
-msgstr ""
-
-msgid "When every recipient has a certificate."
-msgstr ""
-
-msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
-msgstr ""
-
-msgid "Certificate directory"
-msgstr ""
-
-msgid "Display name"
-msgstr ""
-
-msgid "Incoming protocol"
-msgstr ""
-
-msgid "SMTP server (optional)"
-msgstr ""
-
-msgid "SMTP port (default 587)"
-msgstr ""
-
-msgid "Delete signature"
-msgstr ""
-
-msgid "Sender name"
-msgstr ""
-
-msgid "Replaces the account’s name in From. Aliases keep their own."
-msgstr ""
-
-msgid "Keep mail cached"
-msgstr ""
-
-msgid "Leaves out Trash, Junk and Drafts."
-msgstr ""
-
-msgid "Include attachments"
-msgstr ""
-
-msgid "Can consume a lot of hard drive space."
-msgstr ""
-
-msgid "Copy mail to On This Computer"
-msgstr ""
-
-msgid "Mail already here is not imported again."
-msgstr ""
-
-msgid "Maildir folders"
-msgstr ""
-
-msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
-msgstr ""
-
-msgid "Mbox files"
-msgstr ""
-
-msgid "Thunderbird’s folders and other mbox files."
-msgstr ""
-
-msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
-msgstr ""
-
-msgid "Older version"
-msgstr ""
-
-msgid "Newer version"
-msgstr ""
-
-msgid "Version {n} of {total}"
-msgstr ""
-
-msgid "Its sign-in and its Calendar switch are in GNOME Settings."
-msgstr ""
-
-msgid "Set up under Contacts"
-msgstr ""
-
-msgid "Its sign-in and its Calendars switch are on its page there."
-msgstr ""
-
-msgid "Back to Accounts"
-msgstr ""
-
-msgid "Set up in Evolution"
 msgstr ""

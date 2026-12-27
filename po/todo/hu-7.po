@@ -16,6 +16,123 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "There is not enough free space: {size} is needed."
+msgstr ""
+
+msgid "The download could not start: {e}"
+msgstr ""
+
+msgid "The download was canceled."
+msgstr ""
+
+msgid "The download stopped: {e}"
+msgstr ""
+
+msgid "The downloaded file is not the one expected, so it was not installed."
+msgstr ""
+
+msgid "The download could not be unpacked: {e}"
+msgstr ""
+
+msgid "The files could not be written: {e}"
+msgstr ""
+
+msgid "{n} MB"
+msgstr ""
+
+msgid "The server’s answer could not be read."
+msgstr ""
+
+msgid "Nothing answers at that address. Check that the server is running."
+msgstr ""
+
+msgid "The server’s name could not be found."
+msgstr ""
+
+msgid "The server’s address is not valid."
+msgstr ""
+
+msgid "The server could not be reached: {e}"
+msgstr ""
+
+msgid "The server did not accept the username and key."
+msgstr ""
+
+msgid "The message is too long for the server."
+msgstr ""
+
+msgid "Too many requests: try again in a moment."
+msgstr ""
+
+msgid "The server refused the request (error {code})."
+msgstr ""
+
+msgid "LanguageTool is not available for this computer."
+msgstr ""
+
+msgid "LanguageTool stopped unexpectedly."
+msgstr ""
+
+msgid "LanguageTool is not downloaded. Download it in Settings → Composing."
+msgstr ""
+
+msgid "LanguageTool could not be started: {e}"
+msgstr ""
+
+msgid "LanguageTool could not be started."
+msgstr ""
+
+msgid "LanguageTool took too long to start."
+msgstr ""
+
+msgid "Enter the LanguageTool server’s address in Settings → Composing."
+msgstr ""
+
+msgid "Enter the server’s address first."
+msgstr ""
+
+msgid "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again."
+msgstr ""
+
+msgid "Microsoft 365 has no mailbox at {address}."
+msgstr ""
+
+msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
+msgstr ""
+
+msgid "Microsoft 365 could not be reached. Try again later."
+msgstr ""
+
+msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
+msgstr ""
+
+msgid "The service’s answer could not be read."
+msgstr ""
+
+msgid "The service could not be reached: {e}"
+msgstr ""
+
+msgid "The service did not accept the key."
+msgstr ""
+
+msgid "This month’s allowance is used up."
+msgstr ""
+
+msgid "The service refused the request (error {code})."
+msgstr ""
+
+msgid "Enter the LibreTranslate server’s address in Settings → Translation."
+msgstr ""
+
+msgid "Choose a translation service in Settings → Translation first."
+msgstr ""
+
+msgid "No key for {service}: add one in Settings → Translation."
+msgstr ""
+
+msgid "There is no text to translate."
+msgstr ""
+
 msgid "This message is too long to send for translation."
 msgstr ""
 
@@ -197,123 +314,4 @@ msgid "Add…"
 msgstr ""
 
 msgid "Mail accounts from GNOME Settings. Switch one on to use it."
-msgstr ""
-
-msgid "Smart Folders"
-msgstr ""
-
-msgid "Each lists the messages that match its conditions, in the sidebar under the unified rows."
-msgstr ""
-
-msgid "Add Smart Folder…"
-msgstr ""
-
-msgid "Every tag in your mailboxes is already set up here."
-msgstr ""
-
-msgid "{n} tag is in use in your mailboxes but not set up here."
-msgid_plural "{n} tags are in use in your mailboxes but not set up here."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Toggles the tag on a message (with single-key shortcuts on)"
-msgstr ""
-
-msgid "How the server stores the tag, without spaces. Thunderbird’s built-in tags are $label1 to $label5."
-msgstr ""
-
-msgid "Needs an app password, not your login password."
-msgstr ""
-
-msgid "Your JMAP server’s address or session URL. No SMTP settings needed."
-msgstr ""
-
-msgid "Signs in through your browser. No password needed."
-msgstr ""
-
-msgid "Signs in with an API token made in Fastmail under Privacy & Security, with access to mail and sending."
-msgstr ""
-
-msgid "Your Stalwart server’s address. No SMTP settings needed."
-msgstr ""
-
-msgid "Folders on this computer"
-msgstr ""
-
-msgid "Enter a client ID and sign in before saving."
-msgstr ""
-
-msgid "Remove {name}? Its folders and the mail in them stay on this computer, in {dir}, and come back if it is added again."
-msgstr ""
-
-msgid "Remove {name}? It can be added again under Shared Mailboxes. Mail on the server is not affected."
-msgstr ""
-
-msgid "Edit HTML"
-msgstr ""
-
-msgid "Edit the signature’s HTML source"
-msgstr ""
-
-msgid "Opened with {email}, which needs access to it in Exchange."
-msgstr ""
-
-msgid "Add Shared Mailbox"
-msgstr ""
-
-msgid "Open with"
-msgstr ""
-
-msgid "Could Not Add Mailbox"
-msgstr ""
-
-msgid "{address} is already in Mail Accounts."
-msgstr ""
-
-msgid "Signature {n}"
-msgstr ""
-
-msgid "All but Trash and Junk"
-msgstr ""
-
-msgid "Remove smart folder"
-msgstr ""
-
-msgid "Not starred"
-msgstr ""
-
-msgid "Unread"
-msgstr ""
-
-msgid "Read"
-msgstr ""
-
-msgid "Has attachments"
-msgstr ""
-
-msgid "Tagged"
-msgstr ""
-
-msgid "Not tagged"
-msgstr ""
-
-msgid "Gmail label"
-msgstr ""
-
-msgid "Message preview"
-msgstr ""
-
-msgid "does not contain"
-msgstr ""
-
-msgid "is not"
-msgstr ""
-
-msgid "does not start with"
-msgstr ""
-
-msgid "does not end with"
-msgstr ""
-
-msgid "Edit Smart Folder"
 msgstr ""

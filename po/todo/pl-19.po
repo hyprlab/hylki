@@ -14,6 +14,119 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Show message totals"
+msgstr ""
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "Highlight only new unread mail"
+msgstr ""
+
+msgid "A count turns gray once you have looked at the folder."
+msgstr ""
+
+msgid "Shown only with more than one account."
+msgstr ""
+
+msgid "Show unified section"
+msgstr ""
+
+msgid "Snoozed"
+msgstr ""
+
+msgid "Shown only while mail is snoozed."
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Shown on the unified rows while they are folded up."
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr ""
+
+msgid "Only used when Classic Layout is enabled."
+msgstr ""
+
+msgid "The items below start folded up in the rail. Long-press to open one."
+msgstr ""
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
+msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
+msgstr ""
+
+msgid "With “Ask each time”, the desktop asks before each link."
+msgstr ""
+
+msgid "Installed, but nautilus-python is missing"
+msgstr ""
+
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Installed, but from another version"
+msgstr ""
+
+msgid "Measuring…"
+msgstr ""
+
+msgid "Messages {bodies}, attachments {files}. {total} in all, with the message list."
+msgstr ""
+
+msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
+msgstr ""
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr ""
+
+msgid "Other Font…"
+msgstr ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+msgid "address book vCard"
+msgstr ""
+
+msgid "System language ({language})"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "No PDF writer is available on this system"
+msgstr ""
+
+msgid "No Preview"
+msgstr ""
+
+msgid "Saved {name}"
+msgstr ""
+
 msgid "Filled in by Mail Merge"
 msgstr ""
 
@@ -209,118 +322,4 @@ msgid "Paper plane"
 msgstr ""
 
 msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
-msgstr ""
-
-msgid "Bookmark"
-msgstr ""
-
-msgid "Conversation"
-msgstr ""
-
-#. People and places.
-msgid "Person"
-msgstr ""
-
-msgid "People"
-msgstr ""
-
-msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
-msgstr ""
-
-msgid "Food"
-msgstr ""
-
-msgid "Nature"
-msgstr ""
-
-msgid "Activities"
-msgstr ""
-
-msgid "Games"
-msgstr ""
-
-msgid "Bell"
-msgstr ""
-
-#. Work and things.
-msgid "Document"
-msgstr ""
-
-msgid "Spreadsheet"
-msgstr ""
-
-msgid "Presentation"
-msgstr ""
-
-msgid "Pencil"
-msgstr ""
-
-msgid "Book"
-msgstr ""
-
-msgid "Certificate"
-msgstr ""
-
-msgid "Package"
-msgstr ""
-
-msgid "Printer"
-msgstr ""
-
-msgid "Code"
-msgstr ""
-
-msgid "Terminal"
-msgstr ""
-
-msgid "Engineering"
-msgstr ""
-
-msgid "Science"
-msgstr ""
-
-msgid "Puzzle"
-msgstr ""
-
-msgid "Light bulb"
-msgstr ""
-
-msgid "Computer"
-msgstr ""
-
-msgid "Camera"
-msgstr ""
-
-msgid "Music note"
-msgstr ""
-
-msgid "Cloud"
-msgstr ""
-
-msgid "Sun"
-msgstr ""
-
-msgid "Moon"
-msgstr ""
-
-#. Signs.
-msgid "Shield"
 msgstr ""

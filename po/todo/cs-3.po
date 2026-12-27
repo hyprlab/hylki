@@ -14,6 +14,124 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "Text fields and the composer need this key."
+msgstr ""
+
+msgid "Keep Folders"
+msgstr ""
+
+msgid "Folders the account does not have are created."
+msgstr ""
+
+msgid "it could not be read"
+msgstr ""
+
+msgid "Add Mail Files"
+msgstr ""
+
+msgid "Add Mail Folders"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Import Mail"
+msgstr ""
+
+msgid "Add Files…"
+msgstr ""
+
+msgid ".eml, .msg and mbox files"
+msgstr ""
+
+msgid "Add Folders…"
+msgstr ""
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
+msgstr ""
+
+msgid "Open Messages"
+msgstr ""
+
+msgid "Close Others"
+msgstr ""
+
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "Forget Passphrase"
+msgstr ""
+
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr ""
+
+msgid "Other People’s Certificates"
+msgstr ""
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
+msgid "Under the text"
+msgstr ""
+
+#. Above every group, as it is about them all.
+msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
+msgstr ""
+
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "Show replies as a tree"
 msgstr ""
 
@@ -204,49 +322,4 @@ msgid "Question"
 msgstr ""
 
 msgid "Symbols"
-msgstr ""
-
-msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr ""
-
-msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
-msgstr ""
-
-msgid "The draft is not an encrypted message."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "Encrypt when possible"
-msgstr ""
-
-msgid "When every recipient has a certificate."
-msgstr ""
-
-msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
-msgstr ""
-
-msgid "Certificate directory"
-msgstr ""
-
-msgid "Older version"
-msgstr ""
-
-msgid "Newer version"
-msgstr ""
-
-msgid "Version {n} of {total}"
-msgstr ""
-
-msgid "Shown from {place}"
-msgstr ""
-
-msgid "Mark as read when moved to Trash"
-msgstr ""
-
-msgid "Open messages in one window"
-msgstr ""
-
-msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""

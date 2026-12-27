@@ -16,6 +16,125 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Contact Groups"
+msgstr ""
+
+msgid "Choose a CSV File…"
+msgstr ""
+
+msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
+msgstr ""
+
+msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
+msgstr ""
+
+msgid "Encrypt to Keys You Have Not Checked?"
+msgstr ""
+
+msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
+msgstr ""
+
+msgid "OpenPGP Key"
+msgstr ""
+
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "The From has to be one address, such as Ann <ann@example.com>."
+msgstr ""
+
+msgid "“{address}” is not an email address."
+msgstr ""
+
+msgid "An Attachment Is Missing"
+msgstr ""
+
+msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
+msgstr ""
+
+msgid "Type a From address"
+msgstr ""
+
+msgid "Choose from your addresses"
+msgstr ""
+
+msgid "“{addr}” is a mail merge field. Send with Mail Merge…, in the menu beside Send."
+msgstr ""
+
+msgid "Check the Address"
+msgstr ""
+
+msgid "Mail Merge…"
+msgstr ""
+
+msgid "Request a read receipt"
+msgstr ""
+
+msgid "Not every mail app sends one."
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Translate what you wrote"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "No Signature"
+msgstr ""
+
+msgid "Insert Before the Text"
+msgstr ""
+
+msgid "Insert After the Text"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
 msgid "The message has no subject."
 msgstr ""
 
@@ -77,12 +196,6 @@ msgid "Import into"
 msgstr ""
 
 msgid "Search names and addresses"
-msgstr ""
-
-msgid "Select All"
-msgstr ""
-
-msgid "Select None"
 msgstr ""
 
 msgid "{n} selected"
@@ -206,118 +319,3 @@ msgstr ""
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""
-
-msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "Evolution and other apps stop seeing it too. Nothing on the server changes."
-msgstr ""
-
-msgid "Evolution and other apps stop seeing them too. Nothing on the server changes."
-msgstr ""
-
-msgid "{name}: {problem}"
-msgstr ""
-
-msgid "No address books were found on {name} yet."
-msgstr ""
-
-msgid "Found {n} address book on {name}"
-msgid_plural "Found {n} address books on {name}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "CalDAV and CardDAV Server"
-msgstr ""
-
-msgid "The server’s address is usually enough. Two-step verification needs an app password."
-msgstr ""
-
-msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
-msgstr ""
-
-msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
-msgstr ""
-
-msgid "Off removes it from the sidebar."
-msgstr ""
-
-msgid "Look again for address books"
-msgstr ""
-
-msgid "Add Address Book…"
-msgstr ""
-
-msgid "New Contacts"
-msgstr ""
-
-msgid "Save new contacts in"
-msgstr ""
-
-msgid "Unless another is picked when the contact is made."
-msgstr ""
-
-msgid "In Mail"
-msgstr ""
-
-msgid "Show names from Contacts"
-msgstr ""
-
-msgid "Saved addresses show the contact’s name, not the mail’s."
-msgstr ""
-
-msgid "Show the Reply-To sender"
-msgstr ""
-
-msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "Keep the search field open"
-msgstr ""
-
-msgid "Address Book"
-msgstr ""
-
-msgid "Looking for address books on {name}…"
-msgstr ""
-
-msgid "Edit Group"
-msgstr ""
-
-msgid "Delete Group…"
-msgstr ""
-
-msgid "New Group"
-msgstr ""
-
-msgid "Rename…"
-msgstr ""
-
-msgid "Show or hide"
-msgstr ""
-
-msgid "Add contacts in the Contacts view to see them here."
-msgstr ""
-
-msgid "The name is used here only."
-msgstr ""
-
-msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
-msgstr ""
-
-msgid "Rename Address Book"
-msgstr ""
-
-msgid "Use Its Own Name"
-msgstr ""
-
-msgid "Move Contact?"
-msgstr ""
-
-msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
-msgstr ""
-
-msgid "Move {n} Contact?"
-msgid_plural "Move {n} Contacts?"
-msgstr[0] ""
-msgstr[1] ""

@@ -14,6 +14,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
+msgstr ""
+
+msgid "Microsoft 365 could not be reached. Try again later."
+msgstr ""
+
+msgid "This text is too long to send for translation."
+msgstr ""
+
+msgid "Use this account"
+msgstr ""
+
+msgid "Shared mailbox, opened with a GNOME Online Account"
+msgstr ""
+
+msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Searched on the server; nothing is downloaded."
+msgstr ""
+
+msgid "Looks in the system address books and the Hylki Address Book."
+msgstr ""
+
+msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
+msgid "Incoming server"
+msgstr ""
+
+msgid "Enter a client ID first, and the endpoints for a custom provider."
+msgstr ""
+
+msgid "Move or copy mail here from any account."
+msgstr ""
+
+msgid "Shared Mailboxes"
+msgstr ""
+
+msgid "Microsoft 365 mailboxes your organization shares with an account from GNOME Online Accounts."
+msgstr ""
+
+msgid "Add…"
+msgstr ""
+
+msgid "Each lists the messages that match its conditions, in the sidebar under the unified rows."
+msgstr ""
+
+msgid "{n} tag is in use in your mailboxes but not set up here."
+msgid_plural "{n} tags are in use in your mailboxes but not set up here."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Enter a client ID and sign in before saving."
+msgstr ""
+
+msgid "Remove {name}? Its folders and the mail in them stay on this computer, in {dir}, and come back if it is added again."
+msgstr ""
+
+msgid "Remove {name}? It can be added again under Shared Mailboxes. Mail on the server is not affected."
+msgstr ""
+
+msgid "Opened with {email}, which needs access to it in Exchange."
+msgstr ""
+
+msgid "Add Shared Mailbox"
+msgstr ""
+
+msgid "Open with"
+msgstr ""
+
+msgid "Could Not Add Mailbox"
+msgstr ""
+
+msgid "{address} is already in Mail Accounts."
+msgstr ""
+
+msgid "“All accounts” means those in All Inboxes."
+msgstr ""
+
+msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
+msgstr ""
+
+msgid "Sort A to Z"
+msgstr ""
+
+msgid "Sort Z to A"
+msgstr ""
+
+#. Deliberately counts messages, not attachments: until a message has
+#. been described there is no telling how many files it holds.
+msgid "Indexing {n} message…"
+msgid_plural "Indexing {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "Sort and filter attachments"
+msgstr ""
+
 msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
 msgstr ""
 
@@ -204,121 +323,4 @@ msgid "Organizer"
 msgstr ""
 
 msgid "URL"
-msgstr ""
-
-msgid "Delete Event"
-msgstr ""
-
-msgid "Every"
-msgstr ""
-
-msgid "Unit"
-msgstr ""
-
-msgid "Day {n}"
-msgstr ""
-
-msgid "The {nth} {day}"
-msgstr ""
-
-msgid "The last {day}"
-msgstr ""
-
-msgid "first"
-msgstr ""
-
-msgid "second"
-msgstr ""
-
-msgid "third"
-msgstr ""
-
-msgid "fourth"
-msgstr ""
-
-msgid "fifth"
-msgstr ""
-
-msgid "Calendar color"
-msgstr ""
-
-msgid "Not supported by {provider}"
-msgstr ""
-
-msgid "all-day"
-msgstr ""
-
-msgid "{n} more"
-msgid_plural "{n} more"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Calendar files"
-msgstr ""
-
-msgid "Import Events"
-msgstr ""
-
-msgid "Could not read the file: {e}"
-msgstr ""
-
-msgid "The file holds no events."
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "and {n} more"
-msgstr ""
-
-msgid "Join Meeting"
-msgstr ""
-
-msgid "{n} invited, {yes} going"
-msgstr ""
-
-msgid "Going"
-msgstr ""
-
-msgid "Not going"
-msgstr ""
-
-msgid "No answer yet"
-msgstr ""
-
-msgid "{name} (you)"
-msgstr ""
-
-msgid "Name and Color"
-msgstr ""
-
-msgid "New Calendar"
-msgstr ""
-
-msgid "Kept on this computer."
-msgstr ""
-
-msgid "Could not add the calendar: {e}"
-msgstr ""
-
-msgid "Subscribe to a Calendar"
-msgstr ""
-
-msgid "The address of a published calendar, such as a webcal:// or .ics link. It is checked for changes every hour."
-msgstr ""
-
-msgid "Subscribe"
-msgstr ""
-
-msgid "Could not subscribe: {e}"
-msgstr ""
-
-msgid "Unsubscribe from {name}?"
 msgstr ""

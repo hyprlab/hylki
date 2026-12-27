@@ -14,6 +14,125 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "Files over 100 MB are uploaded in 90 MB pieces."
+msgstr ""
+
+msgid "The upload dialog can change them for one message."
+msgstr ""
+
+msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
+msgstr ""
+
+msgid "Fill in the server URL, email and password first."
+msgstr ""
+
+msgid "links expire after {n} day"
+msgid_plural "links expire after {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Verification Code"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied"
+msgstr ""
+
+msgid "An AI agent prepared this message. Check who it goes to before you send it."
+msgstr ""
+
+msgid "It has no recipients yet."
+msgstr ""
+
+msgid "Bcc, hidden from the others:"
+msgstr ""
+
+msgid "In Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Outside your own domains"
+msgstr ""
+
+msgid "Not now"
+msgstr ""
+
+msgid "Accept or reject the AI agent’s suggested changes first."
+msgstr ""
+
+msgid "Wait for the translation to come back, then accept the changes."
+msgstr ""
+
+msgid "Changes suggested by an AI agent"
+msgstr ""
+
+msgid "Nothing changes until you accept them."
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "Subject:"
+msgstr ""
+
+msgid "Accepting removes this text’s formatting, links and pictures."
+msgstr ""
+
+msgid "Taken out"
+msgstr ""
+
+msgid "Added in Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Added, outside your own domains"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Send Without an Attachment?"
+msgstr ""
+
+msgid "The message mentions “{word}”, but nothing is attached."
+msgstr ""
+
+msgid "Send Anyway"
+msgstr ""
+
+msgid "Download password (leave empty to generate one)"
+msgstr ""
+
+msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
+msgstr ""
+
+msgid "Zoom of the text on screen, not of the message sent. A click here, or Ctrl+0, puts it back to 100%."
+msgstr ""
+
+msgid "Show the editor in light or dark mode. The message sent is not affected."
+msgstr ""
+
+msgid "They prefer encrypted mail."
+msgstr ""
+
+msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "OpenPGP key from older mail: their recent mail came without it, so they may no longer read encrypted mail."
+msgstr ""
+
 msgid "OpenPGP key in your keyring."
 msgstr ""
 
@@ -148,12 +267,6 @@ msgstr ""
 msgid "Search names and addresses"
 msgstr ""
 
-msgid "Select All"
-msgstr ""
-
-msgid "Select None"
-msgstr ""
-
 msgid "{n} selected"
 msgid_plural "{n} selected"
 msgstr[0] ""
@@ -205,121 +318,4 @@ msgid "Import vCard or CSV files"
 msgstr ""
 
 msgid "Importing a file again updates its contacts."
-msgstr ""
-
-msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "CalDAV and CardDAV Server"
-msgstr ""
-
-msgid "The server’s address is usually enough. Two-step verification needs an app password."
-msgstr ""
-
-msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
-msgstr ""
-
-msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
-msgstr ""
-
-msgid "Off removes it from the sidebar."
-msgstr ""
-
-msgid "In Mail"
-msgstr ""
-
-msgid "Show names from Contacts"
-msgstr ""
-
-msgid "Saved addresses show the contact’s name, not the mail’s."
-msgstr ""
-
-msgid "Show the Reply-To sender"
-msgstr ""
-
-msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "The name is used here only."
-msgstr ""
-
-msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
-msgstr ""
-
-msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
-msgstr ""
-
-msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
-msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Its members are listed by contact, which cannot be edited here."
-msgstr ""
-
-msgid "Move to Address Book…"
-msgstr ""
-
-msgid "From Files…"
-msgstr ""
-
-msgid "From Thunderbird…"
-msgstr ""
-
-msgid "From Mail…"
-msgstr ""
-
-msgid "Contact files"
-msgstr ""
-
-msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
-msgstr ""
-
-msgid "{n} contact leaves its address book, locally and on the server, and any group there that holds it."
-msgid_plural "{n} contacts leave their address books, locally and on the server, and any group there that holds them."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "Place pictures where the cursor is and attach the other files"
-msgstr ""
-
-msgid "One Color"
-msgstr ""
-
-msgid "One message"
-msgid_plural "{n} messages"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Import All…"
-msgstr ""
-
-msgid "Search senders and subjects"
-msgstr ""
-
-msgid "{sender}, {subject}, {date}"
-msgstr ""
-
-msgid "Icon"
-msgstr ""
-
-msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
-msgstr ""
-
-msgid "Move down the list without opening"
-msgstr ""
-
-msgid "Move up the list without opening"
 msgstr ""

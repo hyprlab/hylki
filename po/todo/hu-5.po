@@ -16,6 +16,153 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Select a conversation first."
+msgstr ""
+
+msgid "Expand Sidebar"
+msgstr ""
+
+msgid "Collapse Sidebar"
+msgstr ""
+
+msgid "Delete “{name}”?"
+msgstr ""
+
+msgid "The smart folder is removed from the sidebar. The mail it shows stays where it is."
+msgstr ""
+
+msgid "Snooze until"
+msgstr ""
+
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be erased on the server."
+msgid_plural "{n} messages could not be erased on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not add the event: {e}"
+msgstr ""
+
+msgid "Could not add the task: {e}"
+msgstr ""
+
+msgid "One message could not be copied to {account}: {error}"
+msgid_plural "{n} messages could not be copied to {account}: {error}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Copying one message to {account}…"
+msgid_plural "Copying {n} messages to {account}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message was not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "{foreign} messages were not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "Could not decrypt the draft: {e}"
+msgstr ""
+
+msgid "View All {n} Unread in Inboxes"
+msgid_plural "View All {n} Unread in Inboxes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The dock and the app’s own windows keep the old icon until it restarts."
+msgstr ""
+
+msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to the list. A list can take a few days to update."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to {addr} from {from}. A list can take a few days to update."
+msgstr ""
+
+msgid "This message has no unsubscribe header, so the link in it is used instead."
+msgstr ""
+
+msgid "Also delete the message from {addr}"
+msgid_plural "Also delete the {n} messages from {addr}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Hylki {version} is available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+msgid "Skip This Version"
+msgstr ""
+
+msgid "Copy Command"
+msgstr ""
+
+msgid "Updating to {version}"
+msgstr ""
+
 msgid "Updating Hylki"
 msgstr ""
 
@@ -200,124 +347,4 @@ msgid "Wrong passphrase, so the message was not decrypted."
 msgstr ""
 
 msgid "Signing key {id} came with the sender’s mail or from their domain, not from your keyring; check its fingerprint with the sender before trusting it."
-msgstr ""
-
-msgid "Revoked"
-msgstr ""
-
-msgid "Expired"
-msgstr ""
-
-msgid "Not trusted yet"
-msgstr ""
-
-msgid "Marked as not trusted"
-msgstr ""
-
-msgid "Marginally trusted"
-msgstr ""
-
-msgid "Your own key"
-msgstr ""
-
-msgid "OpenPGP v{version}"
-msgstr ""
-
-msgid "{uid} ({id}, Sequoia)"
-msgstr ""
-
-msgid "No key of yours in Sequoia’s key store opened the message."
-msgstr ""
-
-msgid "Key {id} cannot encrypt."
-msgstr ""
-
-msgid "There is no home directory."
-msgstr ""
-
-msgid "Sequoia’s key store has no signing key for this key."
-msgstr ""
-
-msgid ""
-"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
-"{uid}\n"
-"{fingerprint}"
-msgstr ""
-
-msgid "Wrong password. Try again."
-msgstr ""
-
-msgid "The key could not be unlocked: the password was wrong."
-msgstr ""
-
-msgid "Password:"
-msgstr ""
-
-msgid "Cancelled."
-msgstr ""
-
-msgid "gpg-agent did not answer."
-msgstr ""
-
-msgid "That key is not in your keyring."
-msgstr ""
-
-msgid "Labeled"
-msgstr ""
-
-msgid "Private"
-msgstr ""
-
-msgid "Confidential"
-msgstr ""
-
-msgid "The sender marked this message “{label}”."
-msgstr ""
-
-msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
-msgstr ""
-
-msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
-msgstr ""
-
-msgid "The server did not answer."
-msgstr ""
-
-msgid "The server’s answer is not LDAP."
-msgstr ""
-
-msgid "Decrypted with your certificate."
-msgstr ""
-
-msgid "gpgsm is not installed, so this message cannot be read."
-msgstr ""
-
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-
-msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
-msgstr ""
-
-msgid "Encrypted to a certificate you do not have."
-msgstr ""
-
-msgid "The encrypted message is damaged."
-msgstr ""
-
-msgid "gpgsm could not check the signature."
-msgstr ""
-
-msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr ""
-
-msgid "Issued by {name}."
-msgstr ""
-
-msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
 msgstr ""

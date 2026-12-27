@@ -14,6 +14,117 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "Sign-in"
+msgstr ""
+
+msgid "Enter the user name."
+msgstr ""
+
+msgid "Enter the password."
+msgstr ""
+
+msgid "Recipients are looked up here as you type, and Contacts searches it too."
+msgstr ""
+
+msgid "Encryption"
+msgstr ""
+
+msgid "StartTLS"
+msgstr ""
+
+msgid "TLS (LDAPS)"
+msgstr ""
+
+msgid "Search base, such as dc=example,dc=com"
+msgstr ""
+
+msgid "Whole tree"
+msgstr ""
+
+msgid "First level"
+msgstr ""
+
+msgid "Leave empty for a directory that needs no sign-in."
+msgstr ""
+
+msgid "Sign in as, such as cn=jane,ou=people,dc=example,dc=com"
+msgstr ""
+
+msgid "Enter the directory’s server."
+msgstr ""
+
+msgid "The server took too long to answer."
+msgstr ""
+
+msgid "Kept by Evolution Data Server"
+msgstr ""
+
+msgid "The address books GNOME Contacts and Evolution keep on this computer."
+msgstr ""
+
+msgid "Set up in GNOME Online Accounts"
+msgstr ""
+
+msgid "Its sign-in and its Contacts switch are in GNOME Settings."
+msgstr ""
+
+msgid "Open Online Accounts"
+msgstr ""
+
+msgid "Add Address Book"
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Added in GNOME Online Accounts"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Contacts on, and it will be listed here."
+msgstr ""
+
+msgid "Kept in the app’s own data folder. Works without GNOME."
+msgstr ""
+
+msgid "Import vCard or CSV files"
+msgstr ""
+
+msgid "Importing a file again updates its contacts."
+msgstr ""
+
+msgid "Export as a vCard file"
+msgstr ""
+
+msgid "Delete all contacts"
+msgstr ""
+
+msgid "Other address books are not touched."
+msgstr ""
+
+msgid "Set up in Hylki"
+msgstr ""
+
+msgid "From GNOME Online Accounts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "Evolution and other apps stop seeing it too. Nothing on the server changes."
+msgstr ""
+
+msgid "Evolution and other apps stop seeing them too. Nothing on the server changes."
+msgstr ""
+
+msgid "{name}: {problem}"
+msgstr ""
+
 msgid "No address books were found on {name} yet."
 msgstr ""
 
@@ -213,142 +324,4 @@ msgid "Type three letters or more to search the directory."
 msgstr ""
 
 msgid "Nobody in the directory matches."
-msgstr ""
-
-msgid "Remove from Group"
-msgstr ""
-
-msgid "Add to Group"
-msgstr ""
-
-msgid "Move to Address Book…"
-msgstr ""
-
-msgid "{n} Group Selected"
-msgid_plural "{n} Groups Selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{n} Contact Selected"
-msgid_plural "{n} Contacts Selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Move to another address book"
-msgstr ""
-
-msgid "Selected"
-msgstr ""
-
-msgid "Add a person by name or address"
-msgstr ""
-
-msgid "No email address · {book}"
-msgstr ""
-
-msgid "Sort and filter contacts"
-msgstr ""
-
-msgid "From Files…"
-msgstr ""
-
-msgid "From Thunderbird…"
-msgstr ""
-
-msgid "From Mail…"
-msgstr ""
-
-msgid "Contact files"
-msgstr ""
-
-msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
-msgstr ""
-
-msgid "{n} contact leaves its address book, locally and on the server, and any group there that holds it."
-msgid_plural "{n} contacts leave their address books, locally and on the server, and any group there that holds them."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Move to Address Book"
-msgstr ""
-
-msgid "Directories"
-msgstr ""
-
-msgid "Has Photo"
-msgstr ""
-
-msgid "Has Email"
-msgstr ""
-
-msgid "Has Phone"
-msgstr ""
-
-msgid "Has Address"
-msgstr ""
-
-msgid "Has Birthday"
-msgstr ""
-
-msgid "Has Company"
-msgstr ""
-
-msgid "Not in a Group"
-msgstr ""
-
-msgid "This will remove the group {name} from your address book locally and on the server. The contacts are not removed."
-msgstr ""
-
-msgid "This will remove the group {name} from your address book. The contacts are not removed."
-msgstr ""
-
-msgid "Delete Group?"
-msgstr ""
-
-msgid "This will remove the contact {name} from your address book locally and on the server."
-msgstr ""
-
-msgid "This will remove the contact {name} from your address book."
-msgstr ""
-
-msgid "Delete {n} Group?"
-msgid_plural "Delete {n} Groups?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "This will remove {n} group from your address books locally and on the server. The contacts are not removed."
-msgid_plural "This will remove {n} groups from your address books locally and on the server. The contacts are not removed."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "This will remove {n} group from your address book. The contacts are not removed."
-msgid_plural "This will remove {n} groups from your address books. The contacts are not removed."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Delete {n} Contact?"
-msgid_plural "Delete {n} Contacts?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "This will remove {n} contact from your address books locally and on the server."
-msgid_plural "This will remove {n} contacts from your address books locally and on the server."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "This will remove {n} contact from your address book."
-msgid_plural "This will remove {n} contacts from your address books."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "New contact or group"
 msgstr ""
