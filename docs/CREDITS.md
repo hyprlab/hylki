@@ -107,10 +107,12 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   syncing; and background syncing that steps aside for a message being
   opened, with a probe that measures how long its body takes to arrive.
 - [**Yo'av Moshe**](https://github.com/bjesus) ([#389](https://github.com/hyprlab/hylki/pull/389),
-  [#751](https://github.com/hyprlab/hylki/pull/751), [#883](https://github.com/hyprlab/hylki/pull/883)):
+  [#751](https://github.com/hyprlab/hylki/pull/751), [#883](https://github.com/hyprlab/hylki/pull/883),
+  [#889](https://github.com/hyprlab/hylki/pull/889)):
   a test suite that no longer depends on the list-preview setting of the
-  person running it, calendar subscriptions behind a password, and the plain
-  reason for an S/MIME message whose key is missing on Arch Linux.
+  person running it, calendar subscriptions behind a password, the plain
+  reason for an S/MIME message whose key is missing on Arch Linux, and the
+  builds for Arch packagers.
 - [**Fabio Rotondo**](https://github.com/fsoft72) ([#379](https://github.com/hyprlab/hylki/pull/379),
   [#380](https://github.com/hyprlab/hylki/pull/380), [#383](https://github.com/hyprlab/hylki/pull/383),
   [#384](https://github.com/hyprlab/hylki/pull/384), [#386](https://github.com/hyprlab/hylki/pull/386),

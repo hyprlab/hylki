@@ -58,6 +58,10 @@
   **Color** row in the event editor was greyed out there. It now offers
   Google's eleven event colors, which show in Google Calendar on the web and
   on your phone too, and colors set there show in Hylki.
+- **Builds for Arch packagers** (#889 by bjesus). Each release on GitHub now has
+  a `hylki-<version>-arch-<arch>.tar.zst` for x86_64 and ARM, built against
+  Arch's own libraries, so that an Arch package can be made without compiling
+  Hylki.
 
 ## 2.3.2 — 2026-12-26
 
