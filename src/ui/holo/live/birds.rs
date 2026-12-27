@@ -1,6 +1,6 @@
 //! The birds of the winter wood, feather by feather: red cardinals and their
-//! brown hens, mourning doves, and a barred owl. Each is built of a few stiff
-//! parts that flock.rs moves. A bird faces along x, its left is along y.
+//! brown hens, a barred owl, and what the mourning doves of dove.rs have in
+//! common with them. Each is built of a few stiff parts that flock.rs moves. A bird faces along x, its left is along y.
 
 use super::conifers::what;
 use super::plants::ball;
@@ -83,16 +83,17 @@ pub(super) fn frame(kind: Kind) -> Frame {
             apart: 0.0115,
         },
         Kind::Dove => Frame {
-            neck: [0.074, 0.0, 0.026],
-            rump: [-0.080, 0.0, 0.006],
-            shoulder: [0.038, 0.032, 0.016],
+            // Its neck starts nowhere: that is where its head is at ease.
+            neck: [0.0960, 0.0, 0.0512],
+            rump: [-0.0506, 0.0, 0.0076],
+            shoulder: [0.040, 0.028, 0.017],
             wrist: 0.095,
-            high: 0.056,
-            stands: 0.074,
-            nape: [[0.062, 0.0, 0.013], [-0.004, 0.0, -0.005]],
-            hip: [-0.012, 0.017, -0.026],
-            thigh: 0.034,
-            shank: 0.027,
+            high: 0.054,
+            stands: 0.066,
+            nape: [[0.0; 3]; 2],
+            hip: [-0.010, 0.017, -0.024],
+            thigh: 0.031,
+            shank: 0.025,
             apart: 0.0140,
         },
         Kind::Owl => Frame {
@@ -112,9 +113,7 @@ pub(super) fn frame(kind: Kind) -> Frame {
 }
 
 /// How long a piece of the neck is, from its middle to the next one's.
-pub(super) fn neck_long(kind: Kind) -> f32 {
-    if kind == Kind::Dove { 0.0080 } else { 0.0062 }
-}
+pub(super) const NECK_LONG: f32 = 0.0062;
 
 /// The torso: along it from the breast, 0, to the rump, 1.
 pub(super) struct Trunk {
@@ -131,13 +130,6 @@ const SMALL: Trunk = Trunk {
     wide: &[(0.0, 0.010), (0.10, 0.0200), (0.30, 0.0315), (0.50, 0.0340), (0.72, 0.0270), (0.90, 0.0150), (1.0, 0.0080)],
     up: &[(0.0, 0.010), (0.10, 0.0190), (0.30, 0.0270), (0.50, 0.0270), (0.72, 0.0215), (0.90, 0.0130), (1.0, 0.0080)],
     down: &[(0.0, 0.012), (0.10, 0.0250), (0.30, 0.0370), (0.50, 0.0385), (0.72, 0.0300), (0.90, 0.0150), (1.0, 0.0070)],
-};
-const PLUMP: Trunk = Trunk {
-    front: 0.092,
-    back: -0.092,
-    wide: &[(0.0, 0.010), (0.12, 0.0175), (0.28, 0.0370), (0.48, 0.0480), (0.70, 0.0390), (0.90, 0.0190), (1.0, 0.0100)],
-    up: &[(0.0, 0.018), (0.12, 0.0250), (0.28, 0.0340), (0.48, 0.0360), (0.70, 0.0290), (0.90, 0.0160), (1.0, 0.0100)],
-    down: &[(0.0, 0.006), (0.12, 0.0190), (0.28, 0.0480), (0.48, 0.0560), (0.70, 0.0400), (0.90, 0.0180), (1.0, 0.0090)],
 };
 const LARGE: Trunk = Trunk {
     front: 0.160,
@@ -226,28 +218,11 @@ fn paint(kind: Kind, tract: Tract, p: V3, luck: f32) -> V3 {
             Tract::Cover => [0.240, 0.125, 0.085],
             Tract::Flight | Tract::Tail => [0.260, 0.070, 0.045],
         },
+        // Of its wings when they are spread, and of its legs.
         Kind::Dove => match tract {
-            Tract::Head | Tract::Crest => {
-                // Rosy below, gray on the crown, and a dark spot under the ear.
-                let crown = step(0.002, 0.012, p[2]);
-                let spot = step(0.0036, 0.0022, (p[0] + 0.0045).hypot((p[2] + 0.0075) * 1.2)) * step(0.004, 0.008, p[1].abs());
-                let c = [mix(0.500, 0.330, crown), mix(0.320, 0.225, crown), mix(0.215, 0.155, crown)];
-                c.map(|v| mix(v, 0.030, spot * 0.9))
-            }
-            Tract::Neck => {
-                let back = step(0.000, 0.012, p[2]);
-                [mix(0.545, 0.340, back), mix(0.330, 0.225, back), mix(0.222, 0.150, back)]
-            }
-            Tract::Body => {
-                let back = step(-0.004, 0.020, p[2]);
-                let breast = step(0.0, 0.060, p[0]);
-                [mix(mix(0.520, 0.560, breast), 0.300, back), mix(mix(0.375, 0.330, breast), 0.190, back), mix(mix(0.235, 0.220, breast), 0.115, back)]
-            }
-            // A few of them have a black spot each.
-            Tract::Cover if luck > 0.88 => return [0.020, 0.018, 0.018],
-            Tract::Cover => [0.320, 0.215, 0.140],
-            Tract::Flight => [0.150, 0.112, 0.088],
-            Tract::Tail => [0.260, 0.185, 0.130],
+            Tract::Flight => [0.112, 0.088, 0.076],
+            Tract::Body => [0.550, 0.415, 0.280],
+            _ => [0.225, 0.166, 0.126],
         },
         Kind::Owl => match tract {
             Tract::Head | Tract::Crest => {
@@ -395,9 +370,8 @@ fn heads(kind: Kind, dice: &mut Dice) -> (Shape, Shape) {
     let (mut head, mut eyes) = (Shape::default(), Shape::default());
     // Its middle, how long, wide and high half of it is.
     let (mid, half): (V3, V3) = match kind {
-        Kind::Cardinal | Kind::Hen => ([0.0; 3], [0.0190, 0.0150, 0.0155]),
-        Kind::Dove => ([0.0; 3], [0.0180, 0.0128, 0.0142]),
         Kind::Owl => ([0.0; 3], [0.0580, 0.0760, 0.0680]),
+        _ => ([0.0; 3], [0.0190, 0.0150, 0.0155]),
     };
     let at = move |t: f32, a: f32| {
         let (ring, along) = (std::f32::consts::PI * t.clamp(0.0, 1.0)).sin_cos();
@@ -412,32 +386,28 @@ fn heads(kind: Kind, dice: &mut Dice) -> (Shape, Shape) {
     };
     let (size, long) = match kind {
         Kind::Owl => (0.0150, 0.21),
-        Kind::Dove => (0.0046, 0.050),
         _ => (0.0060, 0.052),
     };
     crown(&mut head, dice, (kind, Tract::Head), &at, size, long);
     let (eye, r) = match kind {
-        Kind::Cardinal | Kind::Hen => ([0.0062, 0.0128, 0.0028], 0.0026),
-        Kind::Dove => ([0.0050, 0.0108, 0.0024], 0.0026),
         Kind::Owl => ([0.0335, 0.0280, 0.0040], 0.0105),
+        _ => ([0.0062, 0.0128, 0.0028], 0.0026),
     };
     for side in [1.0, -1.0] {
         let at = [eye[0], eye[1] * side, eye[2]];
         ball(&mut eyes, at, r, (12, 8), |_, _| 1.0, |_| [what(EYE, 0.9), 0.0, packed([0.012, 0.007, 0.005]), 0.0]);
-        // The lids about it: blue on a dove.
+        // The lids about it.
         let lid = match kind {
-            Kind::Dove => [0.300, 0.420, 0.480],
             Kind::Owl => [0.045, 0.034, 0.028],
             Kind::Cardinal => [0.110, 0.010, 0.008],
-            Kind::Hen => [0.120, 0.085, 0.060],
+            _ => [0.120, 0.085, 0.060],
         };
         let out = unit(at);
         ball(&mut head, sub(at, times(out, r * 0.42)), r * 1.16, (10, 7), |_, _| 1.0, |_| [what(HORN, 0.7), 0.0, packed(lid), 0.0]);
     }
     match kind {
         Kind::Cardinal => bill(&mut head, [0.0150, 0.0, -0.0022], 0.0150, (0.0062, 0.0056), 0.0028, [0.640, 0.130, 0.045]),
-        Kind::Hen => bill(&mut head, [0.0150, 0.0, -0.0022], 0.0148, (0.0060, 0.0054), 0.0028, [0.600, 0.170, 0.070]),
-        Kind::Dove => bill(&mut head, [0.0160, 0.0, -0.0010], 0.0150, (0.0019, 0.0019), 0.0020, [0.045, 0.038, 0.036]),
+        Kind::Hen | Kind::Dove => bill(&mut head, [0.0150, 0.0, -0.0022], 0.0148, (0.0060, 0.0054), 0.0028, [0.600, 0.170, 0.070]),
         Kind::Owl => {
             let mut beak = Shape::default();
             bill(&mut beak, [0.0; 3], 0.026, (0.0085, 0.0075), 0.012, [0.560, 0.390, 0.100]);
@@ -494,11 +464,7 @@ fn wing(kind: Kind) -> Wing {
 }
 
 fn trunk(kind: Kind) -> &'static Trunk {
-    match kind {
-        Kind::Cardinal | Kind::Hen => &SMALL,
-        Kind::Dove => &PLUMP,
-        Kind::Owl => &LARGE,
-    }
+    if kind == Kind::Owl { &LARGE } else { &SMALL }
 }
 
 /// Both wings laid along the body: the long feathers below, the shorter over
@@ -603,11 +569,7 @@ fn tail(kind: Kind, dice: &mut Dice) -> Shape {
         let f = 1.0 - (n / 2) as f32 / 5.0;
         let side = if n % 2 == 0 { 1.0 } else { -1.0 };
         let long = w.tail * (1.0 - w.points * f);
-        let mut color = paint(kind, Tract::Tail, [-0.1, 0.0, 0.02], 0.35 + 0.3 * dice.roll());
-        if kind == Kind::Dove && f > 0.35 {
-            // Its outer ones are edged with white.
-            color = color.map(|c| mix(c, 0.62, 0.55));
-        }
+        let color = paint(kind, Tract::Tail, [-0.1, 0.0, 0.02], 0.35 + 0.3 * dice.roll());
         let way = unit([-1.0, side * f * 0.075, 0.0]);
         quill(&mut shape, &Quill { root: [0.012, side * f * w.vane * 0.55, (1.0 - f) * w.vane * 0.12], way, out: [0.0, side * f * 0.25, 1.0], long: long + 0.012, wide: w.vane, lifts: -0.03, kind: VANE, open: 0.9, color });
     }
@@ -631,25 +593,30 @@ fn leg(kind: Kind, dice: &mut Dice) -> [Shape; 3] {
         Kind::Dove => (0.0105, 0.0017, 0.0140, [0.420, 0.110, 0.095]),
         Kind::Owl => (0.0250, 0.0095, 0.0360, [0.420, 0.350, 0.250]),
     };
+    let fine = kind == Kind::Dove;
     let c = packed(color);
     let tint = |_: f32| [what(HORN, 0.6), 0.5, c, 0.5];
     let mut thigh = Shape::default();
     let long = f.thigh;
     // From the joint below up into the belly, so that its feathers point down.
     let at = move |t: f32, a: f32| {
-        let ring = thick * on(&[(0.0, 0.10), (0.12, 0.72), (0.40, 1.0), (0.70, 0.62), (0.92, 0.26), (1.0, 0.06)], t);
+        // The dove's go over into its belly without a dent.
+        let ring = thick * on(if fine { &[(0.0, 0.70), (0.20, 1.02), (0.45, 0.94), (0.72, 0.58), (0.92, 0.27), (1.0, 0.13)] } else { &[(0.0, 0.10), (0.12, 0.72), (0.40, 1.0), (0.70, 0.62), (0.92, 0.26), (1.0, 0.06)] }, t);
         [mix(-0.10, 0.98, t) * long, ring * a.sin(), ring * a.cos()]
     };
     let under = [0.0, 0.0, -0.03];
-    let size = thick * 0.75;
-    thigh.loft((12, 12), |t, a| times(at(t, a), 0.96), |t, a| [what(DOWN, 0.4), 0.5, packed(times(paint(kind, Tract::Body, add(at(t, a), under), 0.4), 0.55)), 0.5]);
-    for i in 0..8 {
-        let t = 0.05 + 0.86 * i as f32 / 8.0;
-        for k in 0..9 {
-            let a = (k as f32 + 0.5 * (i % 2) as f32 + dice.about(0.2)) / 9.0 * std::f32::consts::TAU;
+    // How many feathers there are along it and around, how large and how close
+    // they lie, and how dark it is between them.
+    let ((down, round), size, (broad, lifts), between) = if fine { ((13, 15), thick * 0.62, (0.52, 0.015), 0.92) } else { ((8, 9), thick * 0.75, (0.40, 0.08), 0.55) };
+    thigh.loft((12, 12), |t, a| times(at(t, a), 0.96), |t, a| [what(DOWN, 0.4), 0.5, packed(times(paint(kind, Tract::Body, add(at(t, a), under), 0.4), between)), 0.5]);
+    for i in 0..down {
+        let t = 0.05 + 0.86 * i as f32 / down as f32;
+        for k in 0..round {
+            let a = (k as f32 + 0.5 * (i % 2) as f32 + dice.about(0.2)) / round as f32 * std::f32::consts::TAU;
             let (root, next) = (at(t, a), at((t + 0.10).min(1.0), a));
-            let color = paint(kind, Tract::Body, add([0.0, root[1], root[2] * 0.3], under), dice.roll());
-            quill(&mut thigh, &Quill { root, way: unit(sub(next, root)), out: [0.0, a.sin(), a.cos()], long: size * dice.between(0.9, 1.2), wide: size * 0.40, lifts: 0.08, kind: DOWN, open: 0.7, color });
+            let luck = if fine { dice.between(0.35, 0.60) } else { dice.roll() };
+            let color = paint(kind, Tract::Body, add([0.0, root[1], root[2] * 0.3], under), luck);
+            quill(&mut thigh, &Quill { root, way: unit(sub(next, root)), out: [0.0, a.sin(), a.cos()], long: size * dice.between(0.9, 1.2), wide: size * broad, lifts, kind: DOWN, open: 0.7, color });
         }
     }
     let mut shank = Shape::default();
@@ -670,11 +637,8 @@ fn leg(kind: Kind, dice: &mut Dice) -> [Shape; 3] {
 /// that lie over the one before.
 fn necks(kind: Kind, dice: &mut Dice, size: f32) -> [Shape; NECKS] {
     // How wide and high it is where it leaves the body, and at the head.
-    let ((wide, high), (thin, low)) = match kind {
-        Kind::Dove => ((0.0190, 0.0215), (0.0116, 0.0126)),
-        _ => ((0.0172, 0.0178), (0.0138, 0.0142)),
-    };
-    let half = neck_long(kind) * 1.75;
+    let ((wide, high), (thin, low)) = ((0.0172, 0.0178), (0.0138, 0.0142));
+    let half = NECK_LONG * 1.75;
     std::array::from_fn(|n| {
         let mut piece = Shape::default();
         let t = n as f32 / (NECKS - 1) as f32;
@@ -689,37 +653,44 @@ fn necks(kind: Kind, dice: &mut Dice, size: f32) -> [Shape; NECKS] {
     })
 }
 
-/// A kind's parts, each about the joint it moves in.
-pub(super) fn build(kind: Kind) -> Vec<Shape> {
+/// A bird as it is drawn.
+#[derive(Clone)]
+pub(super) struct Body {
+    /// Its parts, each about the joint it moves in.
+    pub(super) parts: Vec<Shape>,
+    /// What bends, in place of some of those.
+    pub(super) skin: Option<Shape>,
+}
+
+pub(super) fn build(kind: Kind) -> Body {
     let mut dice = Dice::new(kind as u32 * 77 + 5);
-    let size = match kind {
-        Kind::Owl => 0.026,
-        Kind::Dove => 0.0082,
-        _ => 0.0080,
-    };
-    let mut torso = Shape::default();
-    plumage(&mut torso, &mut dice, trunk(kind), kind, size);
+    let mut parts: [Shape; PARTS] = Default::default();
+    (parts[ARM], parts[HAND]) = spread(kind, &mut dice);
+    (parts[ARM_R], parts[HAND_R]) = (mirrored(&parts[ARM]), mirrored(&parts[HAND]));
+    for (n, one) in leg(kind, &mut dice).into_iter().enumerate() {
+        // Left and right are alike.
+        (parts[THIGH + 2 * n], parts[THIGH + 2 * n + 1]) = (one.clone(), one);
+    }
+    if kind == Kind::Dove {
+        let skin = super::dove::build(&mut parts);
+        return Body { parts: parts.into(), skin: Some(skin) };
+    }
+    let size = if kind == Kind::Owl { 0.026 } else { 0.0080 };
+    plumage(&mut parts[TORSO], &mut dice, trunk(kind), kind, size);
     // Where the neck starts, whichever way the head is turned.
-    let (mid, half): (V3, V3) = match kind {
-        Kind::Dove => ([0.068, 0.0, 0.010], [0.0225, 0.0190, 0.0245]),
-        Kind::Owl => ([0.120, 0.0, 0.002], [0.050, 0.066, 0.058]),
-        _ => ([0.037, 0.0, 0.005], [0.0165, 0.0172, 0.0185]),
-    };
+    let (mid, half): (V3, V3) = if kind == Kind::Owl { ([0.120, 0.0, 0.002], [0.050, 0.066, 0.058]) } else { ([0.037, 0.0, 0.005], [0.0165, 0.0172, 0.0185]) };
     let at = move |t: f32, a: f32| {
         let (ring, along) = (std::f32::consts::PI * t.clamp(0.0, 1.0)).sin_cos();
         [mid[0] + half[0] * along, mid[1] + half[1] * ring * a.sin(), mid[2] + half[2] * ring * a.cos()]
     };
-    crown(&mut torso, &mut dice, (kind, Tract::Body), &at, size * 0.8, half[0] * 2.8);
-    let (head, eyes) = heads(kind, &mut dice);
-    let (arm, hand) = spread(kind, &mut dice);
-    let (arm_r, hand_r) = (mirrored(&arm), mirrored(&hand));
-    let tail = tail(kind, &mut dice);
-    let folded = folded(kind, &mut dice);
-    let mut parts = vec![torso, head, tail, folded, eyes, arm, hand, arm_r, hand_r];
-    parts.extend(necks(kind, &mut dice, size * 0.8));
-    // Left and right of a leg are alike.
-    parts.extend(leg(kind, &mut dice).into_iter().flat_map(|one| [one.clone(), one]));
-    parts
+    crown(&mut parts[TORSO], &mut dice, (kind, Tract::Body), &at, size * 0.8, half[0] * 2.8);
+    (parts[HEAD], parts[EYES]) = heads(kind, &mut dice);
+    parts[TAIL] = tail(kind, &mut dice);
+    parts[FOLDED] = folded(kind, &mut dice);
+    for (n, piece) in necks(kind, &mut dice, size * 0.8).into_iter().enumerate() {
+        parts[NECK + n] = piece;
+    }
+    Body { parts: parts.into(), skin: None }
 }
 
 /// A number that is the same for the same two.
@@ -735,15 +706,18 @@ mod tests {
     #[test]
     fn a_bird_is_whole_and_as_large_as_its_kind() {
         for (kind, long) in [(Kind::Cardinal, 0.22), (Kind::Hen, 0.22), (Kind::Dove, 0.31), (Kind::Owl, 0.48)] {
-            let (parts, f) = (build(kind), frame(kind));
+            let (Body { parts, skin }, f) = (build(kind), frame(kind));
+            assert_eq!(skin.is_some(), kind == Kind::Dove);
             assert_eq!(parts.len(), PARTS);
             for p in parts.iter().flat_map(|s| s.points.as_chunks::<POINT>().0) {
                 assert!(p.iter().all(|v| v.is_finite()) && (20.0..24.0).contains(&p[6]), "{kind:?} {p:?}");
             }
             let reach = |part: usize, sign: f32| parts[part].points.as_chunks::<POINT>().0.iter().map(|p| p[0] * sign).fold(f32::MIN, f32::max);
-            let all = f.neck[0] + reach(HEAD, 1.0) - f.rump[0] + reach(TAIL, -1.0);
+            // The dove's head is built where it is on the body.
+            let head = reach(HEAD, 1.0) + if skin.is_some() { 0.0 } else { f.neck[0] };
+            let all = head - f.rump[0] + reach(TAIL, -1.0);
             assert!((all / long - 1.0).abs() < 0.22, "{kind:?} is {all} m long");
-            let faces: usize = parts.iter().map(|s| s.order.len() / 3).sum();
+            let faces: usize = parts.iter().map(|s| s.order.len() / 3).sum::<usize>();
             assert!(faces < 110_000, "{kind:?}: {faces}");
         }
     }

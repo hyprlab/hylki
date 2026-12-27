@@ -2,13 +2,14 @@
 //! to where each of its stiff parts is. Its legs bend to reach its feet, and
 //! its neck to reach its head.
 
-use super::birds::{frame, neck_long, Frame, Kind, ARM, ARM_R, EYES, FOLDED, HAND, HAND_R, HEAD, NECK, NECKS, PARTS, SHANK, TAIL, THIGH, TOES, TORSO};
+use super::birds::{frame, Frame, Kind, ARM, ARM_R, EYES, FOLDED, HAND, HAND_R, HEAD, NECK, NECKS, NECK_LONG, PARTS, SHANK, TAIL, THIGH, TOES, TORSO};
+use super::dove;
 use super::shape::{add, cross, dot, mix, step, sub, times, unit, V3};
 
 /// How something is turned, as the ways its three axes go, and where it is.
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Stance {
-    axes: [V3; 3],
+    pub(super) axes: [V3; 3],
     pub(super) at: V3,
 }
 
@@ -52,6 +53,12 @@ impl Stance {
         std::array::from_fn(|n| if n % 4 == 3 { self.at[n / 4] } else { self.axes[n % 4][n / 4] })
     }
 
+    /// The same for a shader.
+    pub(super) fn fours(&self) -> [[f32; 4]; 3] {
+        let rows = self.rows();
+        std::array::from_fn(|n| std::array::from_fn(|c| rows[4 * n + c]))
+    }
+
     /// Whether it is turned and not mirrored, which rays want.
     #[cfg(test)]
     pub(super) fn is_upright(&self) -> bool {
@@ -62,6 +69,8 @@ impl Stance {
 /// A bird at a moment.
 pub(super) struct Pose {
     pub(super) parts: [Option<Stance>; PARTS],
+    /// Where its skin is held, if it has one.
+    pub(super) skin: Option<[Stance; dove::HOLDS]>,
     /// Its middle, and how large it is about that.
     pub(super) mid: V3,
     pub(super) wide: f32,
@@ -150,8 +159,15 @@ pub(super) fn joined(kind: Kind, h: &Held) -> Pose {
     let head = Stance::turned(add(torso.place(f.neck), turned(h.reach, h.yaw)), h.yaw + h.looks[0], h.looks[1], h.looks[2]);
     parts[HEAD] = Some(head.scaled([1.0, 1.0 + 0.04 * h.fluff, 1.0 + 0.04 * h.fluff]));
     parts[EYES] = Some(head);
-    if kind != Kind::Owl {
-        for (n, one) in neck(kind, &f, &torso, &head).into_iter().enumerate() {
+    let mut skin = None;
+    if kind == Kind::Dove {
+        let held = dove::bent(&torso, &head, h.fluff);
+        for (part, at) in dove::pieces(&held) {
+            parts[part] = Some(at);
+        }
+        skin = Some(held);
+    } else if kind != Kind::Owl {
+        for (n, one) in neck(&f, &torso, &head).into_iter().enumerate() {
             parts[NECK + n] = Some(one);
         }
     }
@@ -188,7 +204,7 @@ pub(super) fn joined(kind: Kind, h: &Held) -> Pose {
         parts[SHANK + n] = Some(Stance::along(heel, unit(sub(foot, heel)), ahead));
         parts[TOES + n] = Some(Stance::turned(foot, h.yaw, -h.limp, 0.0));
     }
-    Pose { parts, mid: torso.at, wide: f.neck[0] - f.rump[0] }
+    Pose { parts, skin, mid: torso.at, wide: f.neck[0] - f.rump[0] }
 }
 
 /// Where a leg's joint is, and its foot, which it may not quite reach. A
@@ -206,7 +222,7 @@ pub(super) fn bent(hip: V3, foot: V3, (thigh, shank): (f32, f32), back: V3) -> (
 
 /// The neck from the body to the head: a bow that leaves the one and comes to
 /// the other as they are turned, with its pieces strung along it.
-fn neck(kind: Kind, f: &Frame, torso: &Stance, head: &Stance) -> [Stance; NECKS] {
+fn neck(f: &Frame, torso: &Stance, head: &Stance) -> [Stance; NECKS] {
     let (from, to) = (torso.place(f.nape[0]), head.place(f.nape[1]));
     let far = dot(sub(to, from), sub(to, from)).sqrt();
     let pull = 0.9 * far + 0.006;
@@ -216,10 +232,9 @@ fn neck(kind: Kind, f: &Frame, torso: &Stance, head: &Stance) -> [Stance; NECKS]
         let (h0, h1, h2, h3) = (2.0 * t3 - 3.0 * t2 + 1.0, t3 - 2.0 * t2 + t, 3.0 * t2 - 2.0 * t3, t3 - t2);
         std::array::from_fn(|c| h0 * from[c] + h1 * a[c] + h2 * to[c] + h3 * b[c])
     };
-    let piece = neck_long(kind);
     let long = (0..8).map(|i| sub(bow((i + 1) as f32 / 8.0), bow(i as f32 / 8.0))).map(|v: V3| dot(v, v).sqrt()).sum::<f32>();
     // Each reaches well into the next, and gets thinner as it is drawn out.
-    let drawn = (long / (NECKS as f32 * piece)).clamp(0.80, 1.7);
+    let drawn = (long / (NECKS as f32 * NECK_LONG)).clamp(0.80, 1.7);
     std::array::from_fn(|n| {
         let t = (n as f32 + 0.5) / NECKS as f32;
         let ahead = unit(sub(bow((t + 0.08).min(1.0)), bow((t - 0.08).max(0.0))));

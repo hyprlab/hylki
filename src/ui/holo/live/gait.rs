@@ -1,5 +1,5 @@
-//! How small animals go about on the snow. What they do is laid out once, as
-//! a list of steps and glances, and smoothed as muscles would: a foot stays
+//! How the small birds go about on the snow. What they do is laid out once, as
+//! a list of hops and glances, and smoothed as muscles would: a foot stays
 //! where it was set down until it is lifted, and the rest follows the feet.
 
 use super::birds::{frame, Kind};
@@ -12,14 +12,14 @@ const RATE: f32 = 30.0;
 
 /// Values that change at moments, each until the next one.
 #[derive(Default)]
-pub(super) struct Keys(Vec<(f32, f32)>);
+struct Keys(Vec<(f32, f32)>);
 
 impl Keys {
-    pub(super) fn from(v: f32) -> Self {
+    fn from(v: f32) -> Self {
         Self(vec![(f32::MIN, v)])
     }
 
-    pub(super) fn set(&mut self, at: f32, v: f32) {
+    fn set(&mut self, at: f32, v: f32) {
         // One that was laid for later is not meant any more.
         while self.0.last().is_some_and(|k| k.0 > at) {
             self.0.pop();
@@ -29,7 +29,7 @@ impl Keys {
 
     /// `many` moments of it, each change spread over about four times `soft`
     /// seconds.
-    pub(super) fn smooth(&self, many: usize, rate: f32, soft: f32) -> Vec<f32> {
+    fn smooth(&self, many: usize, rate: f32, soft: f32) -> Vec<f32> {
         let mut next = 0;
         let raw: Vec<f32> = (0..many)
             .map(|i| {
@@ -80,53 +80,41 @@ impl<const N: usize> Track<N> {
 
 /// Where a foot is set down, when it is lifted for that, and when it is there.
 #[derive(Clone, Copy)]
-pub(super) struct Print {
-    pub(super) lifts: f32,
-    pub(super) lands: f32,
-    pub(super) at: [f32; 2],
+struct Print {
+    lifts: f32,
+    lands: f32,
+    at: [f32; 2],
 }
 
 /// Where a foot is at a moment, and how far on its way to the next place.
-pub(super) fn foot(prints: &[Print], t: f32, even: bool) -> ([f32; 2], f32) {
+fn foot(prints: &[Print], t: f32) -> ([f32; 2], f32) {
     let k = prints.iter().rposition(|p| p.lifts <= t).unwrap_or(0);
     let p = &prints[k];
     if t >= p.lands || k == 0 {
         return (p.at, 1.0);
     }
     let u = (t - p.lifts) / (p.lands - p.lifts);
-    let go = if even { u } else { step(0.0, 1.0, u) };
     let from = prints[k - 1].at;
-    ([mix(from[0], p.at[0], go), mix(from[1], p.at[1], go)], u)
+    ([mix(from[0], p.at[0], u), mix(from[1], p.at[1], u)], u)
 }
 
-/// What a kind is like on its feet.
-struct Way {
-    /// Its head over the middle of its feet when it looks about: ahead and
-    /// up. As it goes, and when it looks for seeds.
-    alert: [f32; 2],
-    goes: [f32; 2],
-    seeks: [f32; 2],
-    /// How it holds its body then, and when it feeds.
-    pitch: f32,
-    feeds: f32,
-    /// How far from its feet it pecks, and how far its bill is from the
-    /// middle of its head.
-    pecks: f32,
-    bill: f32,
-}
-
-fn way(kind: Kind) -> Way {
-    match kind {
-        Kind::Dove => Way { alert: [0.070, 0.134], goes: [0.072, 0.128], seeks: [0.092, 0.060], pitch: 0.20, feeds: -0.36, pecks: 0.108, bill: 0.0300 },
-        _ => Way { alert: [0.034, 0.098], goes: [0.040, 0.092], seeks: [0.052, 0.062], pitch: 0.48, feeds: -0.20, pecks: 0.070, bill: 0.0285 },
-    }
-}
+/// Its head over the middle of its feet when it looks about, as it goes, and
+/// when it looks for seeds: ahead and up.
+const ALERT: [f32; 2] = [0.034, 0.098];
+const GOES: [f32; 2] = [0.040, 0.092];
+const SEEKS: [f32; 2] = [0.052, 0.062];
+/// How it holds its body then, and when it feeds.
+const PITCH: f32 = 0.48;
+const FEEDS: f32 = -0.20;
+/// How far from its feet it pecks, and how far its bill is from the middle of
+/// its head.
+const PECKS: f32 = 0.070;
+const BILL: f32 = 0.0285;
 
 /// It as it goes about, while all of it is laid out.
 struct Goer<'a> {
     kind: Kind,
     lawn: &'a Lawn,
-    way: Way,
     home: [f32; 2],
     dice: Dice,
     t: f32,
@@ -134,9 +122,8 @@ struct Goer<'a> {
     facing: f32,
     prints: [Vec<Print>; 2],
     hops: Vec<(f32, f32, f32)>,
-    /// Where the head's place over the feet is in the world, and where it is
-    /// from there: ahead, aside, up; and which way it looks.
-    base: [Keys; 2],
+    /// Where the head is over the feet: ahead, aside, up; and which way it
+    /// looks.
     head: [Keys; 3],
     looks: [Keys; 3],
     yaw: Keys,
@@ -144,7 +131,6 @@ struct Goer<'a> {
     roll: Keys,
     lift: Keys,
     tail: Keys,
-    side: usize,
 }
 
 impl Goer<'_> {
@@ -176,15 +162,15 @@ impl Goer<'_> {
     /// Head up, and a few looks this way and that, now with the one eye and
     /// now with the other.
     fn looks_about(&mut self, many: usize) {
-        self.holds_head(self.t, self.way.alert, 0.0);
-        self.pitch.set(self.t, self.way.pitch + self.dice.about(0.06));
+        self.holds_head(self.t, ALERT, 0.0);
+        self.pitch.set(self.t, PITCH + self.dice.about(0.06));
         self.lift.set(self.t, 0.0);
         for _ in 0..many {
             let turn = self.dice.about(1.25);
             let to = [turn, self.dice.about(0.22) - 0.03, self.dice.about(0.16)];
             self.looks_at(self.t, to);
             // The neck goes a little with it.
-            let to = [self.way.alert[0] * (1.0 - 0.05 * turn.abs()), self.way.alert[1] + self.dice.about(0.004)];
+            let to = [ALERT[0] * (1.0 - 0.05 * turn.abs()), ALERT[1] + self.dice.about(0.004)];
             self.holds_head(self.t, to, 0.006 * turn);
             self.t += if self.dice.roll() < 0.3 { self.dice.between(0.22, 0.45) } else { self.dice.between(0.6, 1.9) };
         }
@@ -192,62 +178,40 @@ impl Goer<'_> {
 
     /// Body down, and one seed after the other.
     fn feeds(&mut self, many: usize) {
-        let small = self.kind != Kind::Dove;
-        self.pitch.set(self.t, self.way.feeds);
-        self.lift.set(self.t, if small { -0.009 } else { -0.008 });
-        self.holds_head(self.t, self.way.seeks, 0.0);
+        self.pitch.set(self.t, FEEDS);
+        self.lift.set(self.t, -0.009);
+        self.holds_head(self.t, SEEKS, 0.0);
         self.looks_at(self.t, [0.0, -0.55, 0.0]);
         self.t += self.dice.between(0.22, 0.40);
         for n in 0..many {
             let aside = self.dice.about(0.020);
-            let far = self.way.pecks + self.dice.about(0.012);
+            let far = PECKS + self.dice.about(0.012);
             // Down until the tip of its bill is in the snow.
             let tilt = -1.12_f32;
             let to = [aside / far, tilt, self.dice.about(0.10)];
             self.looks_at(self.t, to);
-            self.holds_head(self.t, [far - self.way.bill * tilt.cos(), -self.way.bill * tilt.sin() - 0.004], aside);
-            self.pitch.set(self.t, self.way.feeds - 0.10);
+            self.holds_head(self.t, [far - BILL * tilt.cos(), -BILL * tilt.sin() - 0.004], aside);
+            self.pitch.set(self.t, FEEDS - 0.10);
             self.t += self.dice.between(0.10, 0.17);
             // Up a little, and it has it.
-            self.pitch.set(self.t, self.way.feeds + 0.02);
+            self.pitch.set(self.t, FEEDS + 0.02);
             let up = self.dice.between(0.0, 0.012);
-            self.holds_head(self.t, [self.way.seeks[0], self.way.seeks[1] + up], aside * 0.6);
+            self.holds_head(self.t, [SEEKS[0], SEEKS[1] + up], aside * 0.6);
             let to = [self.dice.about(0.35), -0.50, self.dice.about(0.12)];
             self.looks_at(self.t, to);
             self.t += self.dice.between(0.16, 0.50);
-            if small && self.dice.roll() < 0.55 {
+            if self.dice.roll() < 0.55 {
                 // Upright, while it works on the husk.
                 self.looks_about(1);
                 if n + 1 < many {
-                    self.pitch.set(self.t, self.way.feeds);
+                    self.pitch.set(self.t, FEEDS);
                     self.lift.set(self.t, -0.009);
-                    self.holds_head(self.t, self.way.seeks, 0.0);
+                    self.holds_head(self.t, SEEKS, 0.0);
                     self.looks_at(self.t, [0.0, -0.55, 0.0]);
                     self.t += 0.18;
                 }
-            } else if !small && self.dice.roll() < 0.35 {
-                // A step on, with its head still down.
-                self.steps(1, 0.028);
             }
         }
-    }
-
-    /// So many steps ahead, one foot after the other. Its head stays where it
-    /// is while the body goes on, and then is thrown ahead of it.
-    fn steps(&mut self, many: usize, long: f32) {
-        let beat = self.dice.between(0.27, 0.33);
-        for _ in 0..many {
-            let next = self.ahead(long, 0.0);
-            self.at = next;
-            self.sets(self.side, self.t, self.t + 0.74 * beat);
-            self.base[0].set(self.t + 0.10 * beat, next[0]);
-            self.base[1].set(self.t + 0.10 * beat, next[1]);
-            self.yaw.set(self.t, self.facing);
-            self.roll.set(self.t, if self.side == 0 { 0.055 } else { -0.055 });
-            self.side = 1 - self.side;
-            self.t += beat;
-        }
-        self.roll.set(self.t, 0.0);
     }
 
     /// Somewhere near by where nothing is in its way.
@@ -266,29 +230,6 @@ impl Goer<'_> {
         ((to[1] - self.at[1]).atan2(to[0] - self.at[0]) - self.facing + 3.0 * PI).rem_euclid(TAU) - PI
     }
 
-    fn walks(&mut self, to: [f32; 2]) {
-        self.holds_head(self.t, self.way.goes, 0.0);
-        self.looks_at(self.t, [0.0, 0.0, 0.0]);
-        self.pitch.set(self.t, self.way.pitch - 0.08);
-        self.lift.set(self.t, 0.0);
-        let before = self.t;
-        for _ in 0..16 {
-            let turn = self.bears(to);
-            let left = (to[0] - self.at[0]).hypot(to[1] - self.at[1]);
-            if left < 0.05 {
-                break;
-            }
-            self.facing += turn.clamp(-0.42, 0.42);
-            self.steps(1, 0.058_f32.min(left) * (1.0 - 0.75 * step(0.3, 1.2, turn.abs())));
-        }
-        if self.t > before {
-            // The other foot beside it.
-            self.sets(self.side, self.t, self.t + 0.22);
-            self.side = 1 - self.side;
-            self.t += 0.25;
-        }
-    }
-
     /// Both feet at once, low and quick.
     fn hops(&mut self, to: [f32; 2]) {
         for _ in 0..5 {
@@ -298,17 +239,17 @@ impl Goer<'_> {
             }
             let turn = self.bears(to).clamp(-0.9, 0.9);
             // It crouches, and is off.
-            self.holds_head(self.t, self.way.goes, 0.0);
+            self.holds_head(self.t, GOES, 0.0);
             self.looks_at(self.t, [0.5 * turn, 0.05, 0.0]);
             self.lift.set(self.t, -0.013);
-            self.pitch.set(self.t, self.way.pitch - 0.16);
+            self.pitch.set(self.t, PITCH - 0.16);
             self.t += self.dice.between(0.07, 0.10);
             self.facing += turn;
             let long = self.dice.between(0.075, 0.150).min(left) * (1.0 - 0.6 * step(0.3, 0.9, turn.abs()));
             self.at = self.ahead(long, 0.0);
             let air = 0.115 + 0.55 * long;
             self.lift.set(self.t, 0.002);
-            self.pitch.set(self.t, self.way.pitch + 0.10);
+            self.pitch.set(self.t, PITCH + 0.10);
             self.yaw.set(self.t + 0.35 * air, self.facing);
             for side in 0..2 {
                 self.sets(side, self.t, self.t + air + 0.012 * side as f32);
@@ -317,12 +258,12 @@ impl Goer<'_> {
             self.t += air;
             // It comes down on its legs and is low for a moment.
             self.lift.set(self.t, -0.016);
-            self.pitch.set(self.t, self.way.pitch - 0.10);
+            self.pitch.set(self.t, PITCH - 0.10);
             self.tail.set(self.t - 0.03, 0.10);
             self.tail.set(self.t + 0.09, -0.10);
             self.t += self.dice.between(0.08, 0.13);
             self.lift.set(self.t, 0.0);
-            self.pitch.set(self.t, self.way.pitch);
+            self.pitch.set(self.t, PITCH);
             self.t += if self.dice.roll() < 0.6 { self.dice.between(0.02, 0.10) } else { self.dice.between(0.25, 0.70) };
         }
     }
@@ -331,8 +272,7 @@ impl Goer<'_> {
 /// All it does on the snow from when it has come down until it leaves, about
 /// `secs` later, and where it is then.
 pub(super) fn about(kind: Kind, spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) -> (Track<HOLDS>, Spot) {
-    let small = kind != Kind::Dove;
-    let (f, way_) = (frame(kind), way(kind));
+    let f = frame(kind);
     let at = [spot.at[0], spot.at[1]];
     let none = || Keys::from(0.0);
     let mut me = Goer {
@@ -345,16 +285,13 @@ pub(super) fn about(kind: Kind, spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) 
         facing: spot.yaw,
         prints: [Vec::new(), Vec::new()],
         hops: Vec::new(),
-        base: at.map(Keys::from),
-        head: [way_.alert[0], 0.0, way_.alert[1]].map(Keys::from),
+        head: [ALERT[0], 0.0, ALERT[1]].map(Keys::from),
         looks: [none(), none(), none()],
         yaw: Keys::from(spot.yaw),
-        pitch: Keys::from(way_.pitch),
+        pitch: Keys::from(PITCH),
         roll: none(),
         lift: none(),
         tail: Keys::from(-0.10),
-        side: 0,
-        way: way_,
     };
     me.sets(0, -2.0, -1.0);
     me.sets(1, -2.0, -1.0);
@@ -364,14 +301,12 @@ pub(super) fn about(kind: Kind, spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) 
     while me.t < ends {
         let luck = me.dice.roll();
         if luck < 0.42 {
-            let (near, far) = if small { (0.08, 0.50) } else { (0.14, 0.62) };
-            match me.somewhere(near, far) {
-                Some(to) if small => me.hops(to),
-                Some(to) => me.walks(to),
+            match me.somewhere(0.08, 0.50) {
+                Some(to) => me.hops(to),
                 None => me.looks_about(1),
             }
         } else if luck < 0.80 {
-            let many = if small { 1 + (me.dice.roll() * 2.5) as usize } else { 3 + (me.dice.roll() * 6.0) as usize };
+            let many = 1 + (me.dice.roll() * 2.5) as usize;
             me.feeds(many);
         } else {
             let many = 1 + (me.dice.roll() * 3.0) as usize;
@@ -381,14 +316,13 @@ pub(super) fn about(kind: Kind, spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) 
     me.looks_about(1);
     let many = (secs.max(me.t) * RATE).ceil() as usize + 2;
     let soft = |k: &Keys, s: f32| k.smooth(many, RATE, s);
-    let feet: Vec<[([f32; 2], f32); 2]> = (0..many).map(|i| [0, 1].map(|s| foot(&me.prints[s], i as f32 / RATE, small))).collect();
+    let feet: Vec<[([f32; 2], f32); 2]> = (0..many).map(|i| [0, 1].map(|s| foot(&me.prints[s], i as f32 / RATE))).collect();
     // The body goes with the middle of its feet, but more evenly.
-    let body: [Vec<f32>; 2] = [0, 1].map(|c| blurred(feet.iter().map(|f| 0.5 * (f[0].0[c] + f[1].0[c])).collect(), if small { 0.028 } else { 0.13 } * RATE));
-    let base = if small { body.clone() } else { [soft(&me.base[0], 0.036), soft(&me.base[1], 0.036)] };
-    let head = [0, 1, 2].map(|c| soft(&me.head[c], if small { 0.040 } else { 0.048 }));
-    let looks = [0, 1, 2].map(|c| soft(&me.looks[c], if small { 0.030 } else { 0.042 }));
-    let (yaw, pitch, roll) = (soft(&me.yaw, if small { 0.035 } else { 0.11 }), soft(&me.pitch, if small { 0.040 } else { 0.085 }), soft(&me.roll, 0.08));
-    let (lift, tail) = (soft(&me.lift, if small { 0.026 } else { 0.08 }), soft(&me.tail, 0.030));
+    let body: [Vec<f32>; 2] = [0, 1].map(|c| blurred(feet.iter().map(|f| 0.5 * (f[0].0[c] + f[1].0[c])).collect(), 0.028 * RATE));
+    let head = [0, 1, 2].map(|c| soft(&me.head[c], 0.040));
+    let looks = [0, 1, 2].map(|c| soft(&me.looks[c], 0.030));
+    let (yaw, pitch, roll) = (soft(&me.yaw, 0.035), soft(&me.pitch, 0.040), soft(&me.roll, 0.08));
+    let (lift, tail) = (soft(&me.lift, 0.026), soft(&me.tail, 0.030));
     let all = (0..many)
         .map(|i| {
             let t = i as f32 / RATE;
@@ -399,12 +333,11 @@ pub(super) fn about(kind: Kind, spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) 
             let [x, y] = [body[0][i], body[1][i]];
             let ground = lawn.high(x, y);
             let mut h = Held { at: [x, y, ground + f.stands + lift[i] + arc], yaw: yaw[i], pitch: pitch[i], roll: roll[i], limp: if arc > 0.0 { 0.7 * step(0.0, 0.012, arc) } else { 0.0 }, tail: [tail[i], 1.0], wings: [0.0, 0.0, 0.0, 1.0], ..Held::default() };
-            let to = add([base[0][i], base[1][i], ground + arc], turned([head[0][i], head[1][i], head[2][i]], yaw[i]));
+            let to = add([x, y, ground + arc], turned([head[0][i], head[1][i], head[2][i]], yaw[i]));
             h.reach = turned(sub(to, h.body().place(f.neck)), -yaw[i]);
             h.looks = [looks[0][i], looks[1][i], looks[2][i]];
             for (to, (at, u)) in h.feet.iter_mut().zip(&feet[i]) {
-                let up = if small { 0.75 * arc } else { 0.017 * (std::f32::consts::PI * u).sin().max(0.0) };
-                *to = [at[0], at[1], lawn.high(at[0], at[1]) + 0.001 + if *u < 1.0 { up } else { 0.0 }];
+                *to = [at[0], at[1], lawn.high(at[0], at[1]) + 0.001 + if *u < 1.0 { 0.75 * arc } else { 0.0 }];
             }
             h.all()
         })

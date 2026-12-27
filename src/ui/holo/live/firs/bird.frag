@@ -3,7 +3,7 @@
 in vec3 vAt;
 in vec3 vFaces;
 in vec4 vTint;
-flat in vec3 vColor;
+in vec3 vColor;
 in vec4 vNow;
 in vec4 vThen;
 uniform vec3 uEye;

@@ -13,7 +13,8 @@ use std::sync::Arc;
 use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms};
-use super::birds::{self, Kind};
+use super::birds::{self, Body, Kind};
+use super::dove::is_piece;
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
 use super::flock::{self, Bird};
@@ -73,7 +74,7 @@ pub(super) struct Built {
     laden: Vec<V3>,
     birds: Vec<Bird>,
     /// The parts of each kind of them.
-    parts: Vec<Vec<Shape>>,
+    bodies: Vec<Body>,
     block: Vec<u8>,
     skins: Vec<u8>,
     twigs: Vec<u8>,
@@ -105,7 +106,7 @@ impl Built {
             let block = s.spawn(clouds::block);
             let skins = s.spawn(skins::sheets);
             let twigs = s.spawn(twigs::sheets);
-            let parts = s.spawn(|| Kind::ALL.map(birds::build).to_vec());
+            let bodies = s.spawn(|| Kind::ALL.map(birds::build).to_vec());
             let ice = s.spawn(land::ice);
             let planted = plan::plant();
             let snow = land::sheet(&planted.crowns, (900, 1060), true);
@@ -120,7 +121,7 @@ impl Built {
                 laden,
                 drawn: planted.drawn,
                 met: planted.met,
-                parts: parts.join().expect(done),
+                bodies: bodies.join().expect(done),
                 block: block.join().expect(done),
                 skins: skins.join().expect(done),
                 twigs: twigs.join().expect(done),
@@ -143,7 +144,7 @@ impl Built {
         // wood.
         let first = birds::PARTS * Kind::ALL.len();
         let things: Vec<Thing> = things.into_iter().map(|t| Thing { shape: t.shape + first, ..t }).collect();
-        let shapes: Vec<(&Shape, u32)> = self.parts.iter().flatten().chain(&all).map(|s| (s, LIVES)).collect();
+        let shapes: Vec<(&Shape, u32)> = self.bodies.iter().flat_map(|b| &b.parts).chain(&all).map(|s| (s, LIVES)).collect();
         let how = Follows {
             code: include_bytes!("firs/rays.spv"),
             told: size_of::<Scene>(),
@@ -246,8 +247,8 @@ pub(super) struct Firs {
     sparks: Table,
     stand: Stand,
     land: [Mesh; 2],
-    /// The parts of each kind of bird.
-    birds: Vec<Vec<Mesh>>,
+    /// The parts of each kind of bird, and the skin of one that has it.
+    birds: Vec<(Vec<Mesh>, Option<Mesh>)>,
     square: Mesh,
     programs: Programs,
     shades: [Shade; 2],
@@ -278,7 +279,7 @@ impl Firs {
             sparks: gl.table(1024, (SPARKS / 1024) as i32, &built.sparks, Kept::Fours)?,
             stand: Stand::new(gl, &built.drawn)?,
             land: [mesh(&built.land[0])?, mesh(&built.land[1])?],
-            birds: built.parts.iter().map(|parts| parts.iter().map(mesh).collect()).collect::<Result<_, _>>()?,
+            birds: built.bodies.iter().map(|b| Ok((b.parts.iter().map(mesh).collect::<Result<_, String>>()?, b.skin.as_ref().map(mesh).transpose()?))).collect::<Result<_, String>>()?,
             square: gl.grid(1)?,
             programs: Programs::new(gl)?,
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
@@ -336,10 +337,16 @@ impl Firs {
         let u = shot.with(&self.programs.bird);
         for (bird, pose) in self.built.birds.iter().zip(poses) {
             let before = bird.pose(shot.before);
-            for ((mesh, is), was) in self.birds[bird.kind as usize].iter().zip(&pose.parts).zip(&before.parts) {
-                let Some(is) = is else { continue };
-                let rows = |r: [f32; 12]| -> [[f32; 4]; 3] { std::array::from_fn(|n| std::array::from_fn(|c| r[4 * n + c])) };
-                u.v4s("uIs", &rows(is.rows())).v4s("uWas", &rows(was.as_ref().unwrap_or(is).rows()));
+            let (parts, skin) = &self.birds[bird.kind as usize];
+            u.i("uBends", 0);
+            for (n, ((mesh, is), was)) in parts.iter().zip(&pose.parts).zip(&before.parts).enumerate() {
+                let Some(is) = is.as_ref().filter(|_| skin.is_none() || !is_piece(n)) else { continue };
+                u.v4s("uIs", &is.fours()).v4s("uWas", &was.as_ref().unwrap_or(is).fours());
+                gl.draw(mesh);
+            }
+            if let (Some(mesh), Some(held)) = (skin, &pose.skin) {
+                let was = before.skin.as_ref().unwrap_or(held);
+                u.i("uBends", 1).v4s("uHeld", held.map(|h| h.fours()).as_flattened()).v4s("uHeldWas", was.map(|h| h.fours()).as_flattened());
                 gl.draw(mesh);
             }
         }
@@ -491,7 +498,7 @@ impl Set for Firs {
             shade.close(gl);
         }
         self.stand.close(gl);
-        for m in self.birds.into_iter().flatten().chain(self.land).chain([self.square]) {
+        for m in self.birds.into_iter().flat_map(|(parts, skin)| parts.into_iter().chain(skin)).chain(self.land).chain([self.square]) {
             gl.drop_mesh(m);
         }
         for t in [self.block, self.skins, self.twigs, self.sparks] {

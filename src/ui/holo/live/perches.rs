@@ -241,6 +241,9 @@ pub(super) struct Bend {
     pub(super) aside: f32,
     pub(super) up: f32,
     pub(super) below: f32,
+    /// The way it sets out and the way it arrives, besides that to the place.
+    pub(super) leaves: V3,
+    pub(super) comes: V3,
 }
 
 /// Where a flight is at `t` of its way, 0 to 1.
@@ -249,7 +252,8 @@ pub(super) fn flown(a: V3, b: V3, bend: Bend, t: f32) -> V3 {
     let side = unit([-way[1], way[0], 1e-5]);
     let arch = 4.0 * t * (1.0 - t);
     let low = 28.9 * t * t * t * (1.0 - t) * (1.0 - t);
-    add(add(a, times(way, t)), add(times(side, bend.aside * arch), [0.0, 0.0, bend.up * arch - bend.below * low]))
+    let bows = sub(times(bend.leaves, t * (1.0 - t).powi(3)), times(bend.comes, t * t * t * (1.0 - t)));
+    add(add(add(a, times(way, t)), bows), add(times(side, bend.aside * arch), [0.0, 0.0, bend.up * arch - bend.below * low]))
 }
 
 /// How long that way is, and how fast it goes by at its start and at its end

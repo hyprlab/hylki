@@ -2,7 +2,7 @@
 in vec3 vAt;
 in vec3 vFaces;
 in vec4 vTint;
-flat in vec3 vColor;
+in vec3 vColor;
 const int DOWN = 20, VANE = 21, HORN = 22;
 
 void main() {
