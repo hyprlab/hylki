@@ -140,6 +140,15 @@ const TREES: [(f32, f32, f32, usize); 3] = [(-3.9, 8.2, 0.0, 0), (4.9, 9.6, 1.0,
 /// How thick the trunks are, how many roots like walls, and how high.
 const TRUNKS: [(u32, (f32, f32, f32)); 3] = [(12, (0.42, 2.5, 12.0)), (13, (0.26, 2.0, 12.0)), (14, (0.62, 3.0, 15.0))];
 
+/// Those whose roots come down to the brook in sight of the eye: where, and
+/// how thick. Each is made for the ground it stands on.
+const GIANTS: [(f32, f32, f32); 3] = [(3.8, 15.0, 0.68), (-5.85, 12.5, 0.71), (-3.0, 21.0, 0.74)];
+
+fn giant(n: usize) -> Shape {
+    let (x, y, r) = GIANTS[n];
+    wood::giant(14 + 9 * n as u32, (r, 3.0, 16.0), (420, 300), |off, on| floor(x + off, y + on) - floor(x, y))
+}
+
 /// The shapes take the longest: each is made on its own.
 macro_rules! made {
     ($s:expr, $($name:ident = $shape:expr;)*) => {
@@ -189,6 +198,9 @@ pub(super) fn grow() -> Planted {
             trunk_a = wood::trunk(TRUNKS[0].0, TRUNKS[0].1, 0.050, (320, 420));
             trunk_b = wood::trunk(TRUNKS[1].0, TRUNKS[1].1, 0.036, (280, 420));
             trunk_c = wood::trunk(TRUNKS[2].0, TRUNKS[2].1, 0.060, (180, 200));
+            giant_a = giant(0);
+            giant_b = giant(1);
+            giant_c = giant(2);
             trunk_mid = known(woods::trunk(42, 0.42, 2.5, Fine(false)));
             trunk_mid_slim = known(woods::trunk(46, 0.26, 2.0, Fine(false)));
             trunk_slim = known(woods::trunk(43, 0.26, 2.0, Fine(false)));
@@ -244,9 +256,13 @@ pub(super) fn grow() -> Planted {
         let trunks = |n: usize| -> Vec<Spot> { TREES.iter().filter(|t| t.3 == n).map(|&(x, y, turn, _)| (x, y, turn, 1.0)).collect() };
         p.some(firm(trunk_a), &trunks(0), NONE);
         p.some(firm(trunk_b), &trunks(1), NONE);
-        let large = [(-5.85, 12.5, 0.5, 1.15), (3.8, 15.0, 0.0, 1.1), (-3.0, 21.0, 2.0, 1.2), (5.9, 23.0, 1.0, 1.3), (-8.5, 24.0, 3.0, 1.3), (1.9, 33.0, 0.6, 1.5), (10.5, 10.8, 1.0, 1.1), (-10.9, 11.2, 2.0, 1.1)];
+        let large = [(5.9, 23.0, 1.0, 1.3), (-8.5, 24.0, 3.0, 1.3), (1.9, 33.0, 0.6, 1.5), (10.5, 10.8, 1.0, 1.1), (-10.9, 11.2, 2.0, 1.1)];
         p.some(firm(trunk_c), &large, NONE);
-        p.some(plant(climber_c).small(), &large, NONE);
+        for (shape, (x, y, _)) in [giant_a, giant_b, giant_c].into_iter().zip(GIANTS) {
+            p.some(firm(shape), &[(x, y, 0.0, 1.0)], NONE);
+        }
+        let climbed: Vec<Spot> = GIANTS.iter().map(|&(x, y, r)| (x, y, 0.0, r / TRUNKS[2].1.0)).chain(large).collect();
+        p.some(plant(climber_c).small(), &climbed, NONE);
         // The sun comes over these: they leave it to those near by.
         p.some(firm(trunk_mid).small(), &[], Many(22, (12.0, 21.0), (2.6, 12.0), (0.7, 1.3)));
         p.some(firm(trunk_mid_slim).small(), &[(-2.7, 11.8, 2.0, 1.1)], Many(14, (12.0, 21.0), (1.9, 9.0), (0.6, 1.4)));
@@ -285,6 +301,11 @@ pub(super) fn grow() -> Planted {
     });
     let Planter { mut dice, mut planted } = p;
     scatter(&mut dice, &mut planted);
+    // Before the giant, on the bank its roots go into. They come last, for all
+    // else to stand where it stood.
+    let few: Vec<Spot> = vec![(1.22, 12.3, 0.5, 0.42), (1.62, 12.7, 2.6, 0.58), (1.10, 13.3, 4.1, 0.40), (2.05, 13.2, 1.2, 0.66), (1.42, 11.6, 5.2, 0.36)];
+    let place = |&(x, y, turn, size): &Spot| [[x, y, floor(x, y) - 0.02, turn], [size, x * 3.0, UP, 1.0]];
+    planted.push((plant(known(leaves::fern(39, 12, Fine(true)))), few.iter().map(place).collect()));
     settled(planted)
 }
 
@@ -343,7 +364,7 @@ fn scatter(dice: &mut Dice, planted: &mut Vec<(Kind, Vec<Place>)>) {
     for (kind, places) in planted.iter().filter(|(k, _)| k.soft == 0.0 && k.solid) {
         let points = kind.near.points.as_chunks::<POINT>().0;
         let across = points.iter().map(|p| p[0].hypot(p[1])).fold(0.0, f32::max);
-        for place in places.iter().filter(|p| p[0][1] < 13.0) {
+        for place in places.iter().filter(|p| p[0][1] <= GIANTS[0].1) {
             let m = stands(place);
             let turned = |v: V3| -> V3 { std::array::from_fn(|r| dot([m[4 * r], m[4 * r + 1], m[4 * r + 2]], v)) };
             let many = (900.0 * (across * place[1][0]).min(4.0)) as usize;

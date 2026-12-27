@@ -7,7 +7,7 @@ mod flora;
 mod leaf;
 mod plan;
 mod skins;
-mod wood;
+pub(super) mod wood;
 
 use std::sync::Arc;
 

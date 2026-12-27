@@ -8,8 +8,9 @@ use glow::HasContext;
 use super::super::gl::{Canvas, Gl, Mesh, Program, Table, Uniforms};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
-use super::leaves::{self, Fine};
-use super::shape::{faces, rough, step, Dice, Shape, PARTS};
+use super::jungle::wood;
+use super::leaves::{self, Fine, BARK};
+use super::shape::{faces, rough, step, Dice, Shape, PARTS, POINT};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
 use super::woods::{liana, log, rock, trunk, vine};
@@ -105,6 +106,17 @@ pub(super) fn in_log(along: f32) -> (f32, f32, f32) {
     (at(along).0, at(along).1, low(0.4) + (low(long) - low(0.4)) * along / long + thick * 0.72)
 }
 
+/// The large tree on the bank in sight of the eye, with roots that follow the
+/// ground there: cut off straight, they would end above the brook.
+fn giant(x: f32, y: f32) -> Shape {
+    let mut shape = wood::giant(14, (0.68, 3.0, 16.0), (150, 90), |off, on| ground(x + off, y + on) - ground(x, y));
+    // The bark is painted here by how far round and how high it is.
+    for p in shape.points.as_chunks_mut::<POINT>().0 {
+        [p[6], p[7], p[8]] = [BARK, p[8], 0.5];
+    }
+    shape
+}
+
 fn plant() -> Crowd {
     let mut p = Planter { dice: Dice::new(41), crowd: Crowd::default() };
     let (near, far) = (Fine(true), Fine(false));
@@ -143,7 +155,8 @@ fn plant() -> Crowd {
     p.some(trunk(42, 0.42, 2.5, far), &[], Many(8, (12.0, 27.0), (2.6, 11.0), (0.7, 1.2)));
     p.near(trunk(13, 0.26, 2.0, near), &[(2.9, 7.9, 0.0, 1.0)]);
     p.some(trunk(43, 0.26, 2.0, far), &[(-2.7, 11.8, 2.0, 1.1)], Many(14, (12.0, 28.0), (1.9, 11.0), (0.7, 1.4)));
-    p.some(trunk(14, 0.62, 3.0, far), &[(-6.4, 12.5, 0.5, 1.15), (3.8, 15.0, 0.0, 1.1)], Many(3, (17.0, 27.0), (4.0, 11.0), (0.9, 1.2)));
+    p.some(trunk(14, 0.62, 3.0, far), &[(-6.4, 12.5, 0.5, 1.15)], Many(3, (17.0, 27.0), (4.0, 11.0), (0.9, 1.2)));
+    p.near(giant(3.8, 15.0), &[(3.8, 15.0, 0.0, 1.0)]);
     p.high(vine(15, 5.5, 0.85), &[(-2.9, 5.4, 6.6, 0.0, 1.0), (3.5, 6.4, 7.0, 1.0, 1.0), (-1.5, 8.6, 7.6, 2.0, 1.0), (5.7, 8.7, 7.7, 3.0, 1.0), (0.6, 13.0, 9.6, 4.0, 1.0)], true);
     p.high(vine(16, 4.0, 0.45), &[(2.75, 4.9, 5.4, 0.0, 1.0), (-3.5, 6.3, 6.6, 1.0, 1.0), (1.2, 7.2, 7.2, 2.0, 1.0), (-0.7, 10.6, 8.2, 3.0, 1.0), (4.3, 7.6, 6.9, 4.0, 1.0)], true);
     p.high(vine(17, 4.6, 0.0), &[(-2.1, 7.0, 7.0, 0.0, 1.0), (2.2, 9.4, 8.0, 2.0, 1.0), (-4.4, 7.4, 6.6, 1.0, 1.0), (1.75, 6.0, 6.3, 0.5, 1.0)], true);

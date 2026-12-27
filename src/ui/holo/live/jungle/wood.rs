@@ -48,7 +48,12 @@ pub(super) fn trunk(seed: u32, (r, roots, long): (f32, f32, f32), bumps: f32, (a
         ([w * a.cos() + bend(z), w * a.sin(), z], [0.0, 0.0, 1.0], [named(BARK, 0.5), 0.22 + 0.78 * step(0.10, 0.62, high), s, (z / 15.0).clamp(0.0, 1.0)])
     });
     shape.smooth_from(0, 0);
-    // The seam is one line, not two.
+    closed(&mut shape, around, along);
+    shape
+}
+
+/// Where a sheet meets itself is one line, not two.
+fn closed(shape: &mut Shape, around: usize, along: usize) {
     let row = around + 1;
     for i in 0..=along {
         let (a, b) = ((i * row) * 10 + 3, (i * row + around) * 10 + 3);
@@ -56,6 +61,41 @@ pub(super) fn trunk(seed: u32, (r, roots, long): (f32, f32, f32), bumps: f32, (a
         shape.points[a..a + 3].copy_from_slice(&n);
         shape.points[b..b + 3].copy_from_slice(&n);
     }
+}
+
+/// A giant whose roots like walls run down over the ground `land`, which is 0
+/// at its foot: they wind, part into toes, and go under where they end.
+pub(in super::super) fn giant(seed: u32, (r, roots, long): (f32, f32, f32), (around, along): (usize, usize), land: impl Fn(f32, f32) -> f32) -> Shape {
+    let k = seed as f32;
+    let wide = |a: f32, z: f32| {
+        let low = z.max(0.0);
+        let turn = a * roots + k + 0.5 * (a * 2.0 + k).sin();
+        let wall = (0.5 + 0.5 * turn.cos()).powi(7);
+        // No two of them reach equally far or stand equally high.
+        let far = 1.0 + 0.32 * rough(a.cos() * 1.3 + k, a.sin() * 1.3, seed + 1, 2, 0.5);
+        let toes = 0.62 + 0.38 * (turn * 5.0 + 1.2).cos();
+        let crest = 1.0 + 0.16 * rough(z * 2.2, a.cos() * 0.8 + k, seed + 2, 3, 0.55);
+        let uneven = rough(a.cos() * 1.6 + k, a.sin() * 1.6 + z * 0.35, seed, 4, 0.55);
+        let out = 2.3 * wall * far * crest * (-low / (r * 3.4 * far)).exp() + 1.9 * wall * toes * (-low / (r * 0.42)).exp() + 0.34 * (-low / 0.6).exp();
+        r * (1.0 + out) * (1.0 - 0.016 * z) * (1.0 + 0.17 * uneven)
+    };
+    let bend = |z: f32| 0.10 * (z * 0.33 + k).sin() * (z * 0.25).min(1.0);
+    let mut shape = Shape::sheet(around + 1, along + 1, |s, t| {
+        let a = s * TAU;
+        let z = long * t.powf(1.9);
+        let at = |a: f32| furrowed(a * r * 1.25, z, seed);
+        let high = mix(at(a), at(a - TAU), step(0.90, 1.0, s));
+        let foot = wide(a, 0.0);
+        let w = wide(a, z) + 0.060 * (high - 0.45);
+        // Farther out it winds more; noise on a ring closes by itself.
+        let wind = |w: f32, z: f32| a + (0.20 * rough(w * 0.9 + a.cos(), z * 0.7 + a.sin(), seed + 6, 2, 0.5) + 0.07 * rough(w * 3.1 + a.cos(), z * 2.3 + a.sin(), seed + 7, 3, 0.55)) * step(r * 1.2, r * 2.6, w);
+        let (on, from) = (wind(w, z), wind(foot, 0.0));
+        // It stands on the ground all round, and a little within it.
+        let sinks = (land(foot * from.cos(), foot * from.sin()) - 0.20) * (-z / (r * 1.1)).exp();
+        ([w * on.cos() + bend(z), w * on.sin(), z + sinks], [0.0, 0.0, 1.0], [named(BARK, 0.5), 0.22 + 0.78 * step(0.10, 0.62, high), s, (z / 15.0).clamp(0.0, 1.0)])
+    });
+    shape.smooth_from(0, 0);
+    closed(&mut shape, around, along);
     shape
 }
 
