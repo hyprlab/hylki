@@ -467,6 +467,11 @@ impl AppModel {
 
             AppMsg::SetAccount(account) => {
                 if let Some(existing) = self.accounts.iter_mut().find(|a| a.id == account.id) {
+                    // A reconnect reports the account again before listing
+                    // its folders. An identical report changes no sidebar row.
+                    if *existing == account {
+                        return;
+                    }
                     *existing = account;
                 } else {
                     // Layout not remembered: an account starts folded up,
