@@ -16,6 +16,62 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Calendars set up on this computer show here."
+msgstr ""
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hours"
+msgstr ""
+
+msgid "{n} minute"
+msgid_plural "{n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Tasks"
+msgstr ""
+
+msgid "Show tasks in the calendar"
+msgstr ""
+
+msgid "Each task with a due date, on its day beside the events."
+msgstr ""
+
+msgid "Show completed tasks"
+msgstr ""
+
+msgid "Show overdue tasks on today"
+msgstr ""
+
+msgid "Disabled when tasks are not shown in the calendar"
+msgstr ""
+
+msgid "Off removes it from the sidebar and stops its reminders."
+msgstr ""
+
+msgid "Dim past events"
+msgstr ""
+
+msgid "Show the day's hours"
+msgstr ""
+
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Coming Up shows"
 msgstr ""
 
@@ -279,52 +335,4 @@ msgid "Formatting, images and links are removed."
 msgstr ""
 
 msgid "Switch"
-msgstr ""
-
-msgid "Save the Template?"
-msgstr ""
-
-msgid "Its changes have not been saved. Save them to the template, or discard them."
-msgstr ""
-
-msgid "Save Template"
-msgstr ""
-
-msgid "They prefer encrypted mail."
-msgstr ""
-
-msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
-msgstr ""
-
-msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr ""
-
-msgid "OpenPGP key from older mail: their recent mail came without it, so they may no longer read encrypted mail."
-msgstr ""
-
-msgid "OpenPGP key in your keyring."
-msgstr ""
-
-msgid "OpenPGP key sent with their mail (Autocrypt)."
-msgstr ""
-
-msgid "OpenPGP key passed on in someone else’s encrypted mail."
-msgstr ""
-
-msgid "OpenPGP key published by their mail domain (WKD)."
-msgstr ""
-
-msgid "OpenPGP key from the keyserver keys.openpgp.org."
-msgstr ""
-
-msgid "Cannot Merge an Encrypted Message"
-msgstr ""
-
-msgid "Each message would need its recipient’s key. Turn off encryption to merge."
-msgstr ""
-
-msgid "Check the From Address"
-msgstr ""
-
-msgid "Insert merge field"
 msgstr ""

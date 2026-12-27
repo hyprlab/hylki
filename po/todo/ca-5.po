@@ -14,6 +14,63 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Wrong password. Try again."
+msgstr ""
+
+msgid "The key could not be unlocked: the password was wrong."
+msgstr ""
+
+msgid "Password:"
+msgstr ""
+
+msgid "Cancelled."
+msgstr ""
+
+msgid "gpg-agent did not answer."
+msgstr ""
+
+msgid "That key is not in your keyring."
+msgstr ""
+
+msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
+msgstr ""
+
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
 msgid "Issued by {name}."
 msgstr ""
 
@@ -261,61 +318,4 @@ msgid "LanguageTool took too long to start."
 msgstr ""
 
 msgid "Enter the LanguageTool server’s address in Settings → Composing."
-msgstr ""
-
-msgid "Enter the server’s address first."
-msgstr ""
-
-msgid "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again."
-msgstr ""
-
-msgid "Microsoft 365 has no mailbox at {address}."
-msgstr ""
-
-msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
-msgstr ""
-
-msgid "Microsoft 365 could not be reached. Try again later."
-msgstr ""
-
-msgid "This text is too long to send for translation."
-msgstr ""
-
-msgid "Use this account"
-msgstr ""
-
-msgid "Shared mailbox, opened with a GNOME Online Account"
-msgstr ""
-
-msgid "Forward to"
-msgstr ""
-
-msgid "forwards to {to}"
-msgstr ""
-
-msgid "marked as read"
-msgstr ""
-
-msgid "deleted for good"
-msgstr ""
-
-msgid "Add Action"
-msgstr ""
-
-msgid "Remove action"
-msgstr ""
-
-msgid "Addresses, separated by commas"
-msgstr ""
-
-msgid "Permanently deletes the message."
-msgstr ""
-
-msgid "Default From address"
-msgstr ""
-
-msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
-msgstr ""
-
-msgid "Only when this server files sent mail in this account."
 msgstr ""

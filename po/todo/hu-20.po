@@ -16,6 +16,52 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
+msgid "Cloud"
+msgstr ""
+
+msgid "Sun"
+msgstr ""
+
+msgid "Moon"
+msgstr ""
+
+#. Signs.
+msgid "Shield"
+msgstr ""
+
+msgid "Lock"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Check mark"
+msgstr ""
+
 msgid "Information"
 msgstr ""
 
@@ -296,49 +342,4 @@ msgid "Could not read: {files}"
 msgstr ""
 
 msgid "{folder} in {account}"
-msgstr ""
-
-msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
-msgstr ""
-
-msgid "Run every filter over the mail already in your inboxes"
-msgstr ""
-
-msgid "Keys are managed under Encryption in the sidebar."
-msgstr ""
-
-msgid "Encrypt when every recipient has a key"
-msgstr ""
-
-msgid "Hide the subject of encrypted mail"
-msgstr ""
-
-msgid "Only the recipients see the subject. Others see “…”."
-msgstr ""
-
-msgid "Send your key with your mail"
-msgstr ""
-
-msgid "Autocrypt. Keys others send this way are kept too."
-msgstr ""
-
-msgid "Encrypt by default"
-msgstr ""
-
-msgid "Mail to people who ask for the same is encrypted."
-msgstr ""
-
-msgid "Certificates are listed under Encryption in the sidebar."
-msgstr ""
-
-msgid "The Send menu turns it off for one message."
-msgstr ""
-
-msgid "Encrypt when possible"
-msgstr ""
-
-msgid "When every recipient has a certificate."
-msgstr ""
-
-msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
 msgstr ""

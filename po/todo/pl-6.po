@@ -14,6 +14,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Copy Code"
+msgstr ""
+
+msgid "Message ready"
+msgstr ""
+
+msgid "An AI agent prepared a message. Check it, then send it."
+msgstr ""
+
+msgid "On {date} at {time}, {name} wrote:"
+msgstr ""
+
+msgid "First Name"
+msgstr ""
+
+msgid "Last Name"
+msgstr ""
+
+msgid "Column {n}"
+msgstr ""
+
+msgid "The file is empty."
+msgstr ""
+
+msgid "The file has no rows below its first."
+msgstr ""
+
+msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
+msgstr ""
+
+msgid "certifies"
+msgstr ""
+
+msgid "signs"
+msgstr ""
+
+msgid "encrypts"
+msgstr ""
+
+msgid "authenticates"
+msgstr ""
+
+msgid "No usage set"
+msgstr ""
+
 msgid "The signing key is not for {addr}, the address this message is from, so the signature does not show who sent it."
 msgstr ""
 
@@ -265,64 +325,4 @@ msgid "Read by {count} of {total}"
 msgstr ""
 
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Encrypted, but the signature does not match: the message may have been altered"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "Encrypted with S/MIME"
-msgstr ""
-
-msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "The S/MIME signature does not match; the message may have been altered"
-msgstr ""
-
-msgid "Signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "S/MIME-signed; the signature could not be checked"
-msgstr ""
-
-msgid "Signed, certificate not trusted"
-msgstr ""
-
-msgid "Signed, certificate expired"
-msgstr ""
-
-msgid "Signed, certificate revoked"
-msgstr ""
-
-msgid "Verified sender"
-msgstr ""
-
-msgid "Sender not verified"
-msgstr ""
-
-msgid "Check this sender"
-msgstr ""
-
-msgid "Possible forgery"
-msgstr ""
-
-msgid "S/MIME"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
 msgstr ""

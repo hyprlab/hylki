@@ -17,6 +17,49 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
+msgstr ""
+
+msgid "The passphrase prompt was canceled, so the message was not signed."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
 msgid "Set Alias"
 msgstr ""
 

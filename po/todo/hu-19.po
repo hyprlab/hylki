@@ -16,6 +16,53 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+msgid "Remove Downloaded Mail?"
+msgstr ""
+
+msgid "Other Font…"
+msgstr ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+msgid "address book vCard"
+msgstr ""
+
+msgid "System language ({language})"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "No PDF writer is available on this system"
+msgstr ""
+
+msgid "No Preview"
+msgstr ""
+
+msgid "Saved {name}"
+msgstr ""
+
+msgid "Filled in by Mail Merge"
+msgstr ""
+
+msgid "Sans Serif"
+msgstr ""
+
+msgid "Serif"
+msgstr ""
+
 msgid "Monospace"
 msgstr ""
 
@@ -277,50 +324,4 @@ msgid "Printer"
 msgstr ""
 
 msgid "Code"
-msgstr ""
-
-msgid "Terminal"
-msgstr ""
-
-msgid "Engineering"
-msgstr ""
-
-msgid "Science"
-msgstr ""
-
-msgid "Puzzle"
-msgstr ""
-
-msgid "Light bulb"
-msgstr ""
-
-msgid "Computer"
-msgstr ""
-
-msgid "Camera"
-msgstr ""
-
-msgid "Music note"
-msgstr ""
-
-msgid "Cloud"
-msgstr ""
-
-msgid "Sun"
-msgstr ""
-
-msgid "Moon"
-msgstr ""
-
-#. Signs.
-msgid "Shield"
-msgstr ""
-
-msgid "Lock"
-msgstr ""
-
-msgid "Verified"
-msgstr ""
-
-msgid "Check mark"
 msgstr ""

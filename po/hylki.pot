@@ -1750,6 +1750,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr ""
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr ""
+
+msgid "Italic"
+msgstr ""
+
+msgid "Underline"
+msgstr ""
+
+msgid "Insert Emoji"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr ""
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr ""
+
+msgid "Next"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr ""
+
+#. Time.
+msgid "Calendar"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -3974,13 +4059,7 @@ msgstr[1] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr ""
-
 msgid "No preview available"
-msgstr ""
-
-msgid "Next"
 msgstr ""
 
 msgid "{name} · {current} of {total}"
@@ -4201,9 +4280,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr ""
-
 msgid "New Task"
 msgstr ""
 
@@ -4211,10 +4287,6 @@ msgid "Open in Calendar"
 msgstr ""
 
 msgid "Title"
-msgstr ""
-
-#. Time.
-msgid "Calendar"
 msgstr ""
 
 msgid "Task list"
@@ -4342,9 +4414,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -4463,9 +4532,6 @@ msgid "URL"
 msgstr ""
 
 msgid "Notes"
-msgstr ""
-
-msgid "Delete Event"
 msgstr ""
 
 msgid "Every"
@@ -5317,9 +5383,6 @@ msgstr ""
 msgid "Uploading…"
 msgstr ""
 
-msgid "Attach Files"
-msgstr ""
-
 msgid "Attach {name}"
 msgstr ""
 
@@ -5698,9 +5761,6 @@ msgid "Move this draft to Trash"
 msgstr ""
 
 msgid "Delete Draft"
-msgstr ""
-
-msgid "Send"
 msgstr ""
 
 msgid "Send options"
@@ -6462,9 +6522,6 @@ msgid "Move around"
 msgstr ""
 
 msgid "Act on a message"
-msgstr ""
-
-msgid "Writing"
 msgstr ""
 
 msgid "Everything else"
@@ -8902,15 +8959,6 @@ msgstr ""
 msgid "Preformatted"
 msgstr ""
 
-msgid "Bold"
-msgstr ""
-
-msgid "Italic"
-msgstr ""
-
-msgid "Underline"
-msgstr ""
-
 msgid "Strikethrough"
 msgstr ""
 
@@ -10825,13 +10873,7 @@ msgstr ""
 msgid "Paste with Formatting"
 msgstr ""
 
-msgid "Paste as Plain Text"
-msgstr ""
-
 msgid "Cut"
-msgstr ""
-
-msgid "Insert Emoji"
 msgstr ""
 
 msgid "Email Client"

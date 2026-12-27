@@ -14,6 +14,65 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "All day"
+msgstr ""
+
+msgid "Starts"
+msgstr ""
+
+msgid "Ends"
+msgstr ""
+
+msgid "Alarm"
+msgstr ""
+
+msgid "Second alarm"
+msgstr ""
+
+msgid "At the start"
+msgstr ""
+
+msgid "{n} week before"
+msgid_plural "{n} weeks before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day before"
+msgid_plural "{n} days before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hour before"
+msgid_plural "{n} hours before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} minute before"
+msgid_plural "{n} minutes before"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "No calendar here takes new events."
+msgstr ""
+
+msgid "Added “{title}”"
+msgstr ""
+
+msgid "Event saved"
+msgstr ""
+
+msgid "Moved to {calendar}"
+msgstr ""
+
+msgid "This calendar is read-only."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Deleted “{title}”"
+msgstr ""
+
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
@@ -57,9 +116,6 @@ msgid "Email Attendees"
 msgstr ""
 
 msgid "New Event Here"
-msgstr ""
-
-msgid "Go to Today"
 msgstr ""
 
 msgid "No Events Found"
@@ -176,9 +232,6 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-msgid "Delete Event"
-msgstr ""
-
 msgid "Every"
 msgstr ""
 
@@ -276,49 +329,4 @@ msgid "New Calendar"
 msgstr ""
 
 msgid "Kept on this computer."
-msgstr ""
-
-msgid "Could not add the calendar: {e}"
-msgstr ""
-
-msgid "Subscribe to a Calendar"
-msgstr ""
-
-msgid "The address of a published calendar, such as a webcal:// or .ics link. It is checked for changes every hour."
-msgstr ""
-
-msgid "Subscribe"
-msgstr ""
-
-msgid "Could not subscribe: {e}"
-msgstr ""
-
-msgid "Unsubscribe from {name}?"
-msgstr ""
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-msgid "Delete {name}?"
-msgstr ""
-
-msgid "The calendar and every event in it are deleted from this computer."
-msgstr ""
-
-msgid "{name} Cannot Be Deleted"
-msgstr ""
-
-msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
-msgstr ""
-
-msgid "Open Settings"
-msgstr ""
-
-msgid "Previous Day"
-msgstr ""
-
-msgid "Next Day"
-msgstr ""
-
-msgid "Coming Up"
 msgstr ""

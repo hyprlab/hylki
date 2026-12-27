@@ -17,6 +17,53 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
+msgid "Run only when you apply filters"
+msgstr ""
+
+msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
+msgstr ""
+
+msgid "Incoming server"
+msgstr ""
+
+msgid "Enter a client ID first, and the endpoints for a custom provider."
+msgstr ""
+
+msgid "Move or copy mail here from any account."
+msgstr ""
+
+msgid "Shared Mailboxes"
+msgstr ""
+
+msgid "Microsoft 365 mailboxes your organization shares with an account from GNOME Online Accounts."
+msgstr ""
+
+msgid "Add…"
+msgstr ""
+
+msgid "Each lists the messages that match its conditions, in the sidebar under the unified rows."
+msgstr ""
+
+msgid "{n} tag is in use in your mailboxes but not set up here."
+msgid_plural "{n} tags are in use in your mailboxes but not set up here."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "How the server stores the tag, without spaces. Thunderbird’s built-in tags are $label1 to $label5."
+msgstr ""
+
+msgid "Your JMAP server’s address or session URL. No SMTP settings needed."
+msgstr ""
+
+msgid "Your Stalwart server’s address. No SMTP settings needed."
+msgstr ""
+
+msgid "Enter a client ID and sign in before saving."
+msgstr ""
+
 msgid "Remove {name}? Its folders and the mail in them stay on this computer, in {dir}, and come back if it is added again."
 msgstr ""
 
@@ -150,9 +197,6 @@ msgid "Email Attendees"
 msgstr ""
 
 msgid "New Event Here"
-msgstr ""
-
-msgid "Go to Today"
 msgstr ""
 
 msgid "No Events Found"
@@ -291,46 +335,4 @@ msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
 msgstr ""
 
 msgid "OpenPGP key passed on in someone else’s encrypted mail."
-msgstr ""
-
-msgid "Cannot Merge an Encrypted Message"
-msgstr ""
-
-msgid "Each message would need its recipient’s key. Turn off encryption to merge."
-msgstr ""
-
-msgid "Insert merge field"
-msgstr ""
-
-msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
-msgstr ""
-
-msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
-msgstr ""
-
-msgid "Encrypt to Keys You Have Not Checked?"
-msgstr ""
-
-msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
-msgstr ""
-
-msgid "OpenPGP Key"
-msgstr ""
-
-msgid "In Sequoia’s key store"
-msgstr ""
-
-msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
-msgstr ""
-
-msgid "Send Now"
-msgstr ""
-
-msgid "Encrypt with S/MIME"
-msgstr ""
-
-msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "Encrypted with S/MIME. The subject is not encrypted."
 msgstr ""

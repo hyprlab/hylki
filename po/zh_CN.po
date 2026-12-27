@@ -1758,6 +1758,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "附加文件"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "粗体"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下划线"
+
+msgid "Insert Emoji"
+msgstr "插入表情符号"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "以纯文本粘贴"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "发送"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "新建事件"
+
+msgid "Go to Today"
+msgstr "转到今天"
+
+msgid "Previous"
+msgstr "上一个"
+
+msgid "Next"
+msgstr "下一个"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "删除事件"
+
+msgid "Writing"
+msgstr "撰写"
+
+#. Time.
+msgid "Calendar"
+msgstr "日历"
+
 msgid "Back"
 msgstr "返回"
 
@@ -4002,14 +4087,8 @@ msgstr[0] "{n} 个版本"
 msgid "Version {n}"
 msgstr "版本 {n}"
 
-msgid "Previous"
-msgstr "上一个"
-
 msgid "No preview available"
 msgstr "无可用预览"
-
-msgid "Next"
-msgstr "下一个"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · 第 {current} 个，共 {total} 个"
@@ -4239,9 +4318,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr "编辑任务"
 
-msgid "New Event"
-msgstr "新建事件"
-
 msgid "New Task"
 msgstr "新建任务"
 
@@ -4250,10 +4326,6 @@ msgstr "在日历中打开"
 
 msgid "Title"
 msgstr "标题"
-
-#. Time.
-msgid "Calendar"
-msgstr "日历"
 
 msgid "Task list"
 msgstr "任务列表"
@@ -4376,9 +4448,6 @@ msgstr "给参加者发邮件"
 msgid "New Event Here"
 msgstr "在此新建事件"
 
-msgid "Go to Today"
-msgstr "转到今天"
-
 msgid "No Events Found"
 msgstr "未找到事件"
 
@@ -4497,9 +4566,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "备注"
-
-msgid "Delete Event"
-msgstr "删除事件"
 
 msgid "Every"
 msgstr "每"
@@ -5359,9 +5425,6 @@ msgstr "{name}（链接）"
 msgid "Uploading…"
 msgstr "正在上传…"
 
-msgid "Attach Files"
-msgstr "附加文件"
-
 msgid "Attach {name}"
 msgstr "附加 {name}"
 
@@ -5749,9 +5812,6 @@ msgstr "将此草稿移到垃圾箱"
 
 msgid "Delete Draft"
 msgstr "删除草稿"
-
-msgid "Send"
-msgstr "发送"
 
 msgid "Send options"
 msgstr "发送选项"
@@ -6511,9 +6571,6 @@ msgstr "移动浏览"
 
 msgid "Act on a message"
 msgstr "对邮件执行操作"
-
-msgid "Writing"
-msgstr "撰写"
 
 msgid "Everything else"
 msgstr "其他所有操作"
@@ -8973,15 +9030,6 @@ msgstr "标题 3"
 msgid "Preformatted"
 msgstr "预格式化文本"
 
-msgid "Bold"
-msgstr "粗体"
-
-msgid "Italic"
-msgstr "斜体"
-
-msgid "Underline"
-msgstr "下划线"
-
 msgid "Strikethrough"
 msgstr "删除线"
 
@@ -10923,14 +10971,8 @@ msgstr "发送时重新压缩至此大小"
 msgid "Paste with Formatting"
 msgstr "带格式粘贴"
 
-msgid "Paste as Plain Text"
-msgstr "以纯文本粘贴"
-
 msgid "Cut"
 msgstr "剪切"
-
-msgid "Insert Emoji"
-msgstr "插入表情符号"
 
 msgid "Email Client"
 msgstr "电子邮件客户端"

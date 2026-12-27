@@ -16,6 +16,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Set up in GNOME Online Accounts"
+msgstr ""
+
+msgid "Its sign-in and its Contacts switch are in GNOME Settings."
+msgstr ""
+
+msgid "Open Online Accounts"
+msgstr ""
+
+msgid "Add Address Book"
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Added in GNOME Online Accounts"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Contacts on, and it will be listed here."
+msgstr ""
+
+msgid "Kept in the app’s own data folder. Works without GNOME."
+msgstr ""
+
+msgid "Import vCard or CSV files"
+msgstr ""
+
+msgid "Importing a file again updates its contacts."
+msgstr ""
+
+msgid "Export as a vCard file"
+msgstr ""
+
+msgid "Delete all contacts"
+msgstr ""
+
+msgid "Other address books are not touched."
+msgstr ""
+
+msgid "Set up in Hylki"
+msgstr ""
+
+msgid "From GNOME Online Accounts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
+msgstr ""
+
 msgid "Nothing on the server changes."
 msgstr ""
 
@@ -282,61 +330,3 @@ msgstr ""
 
 msgid "Has Photo"
 msgstr ""
-
-msgid "Has Email"
-msgstr ""
-
-msgid "Has Phone"
-msgstr ""
-
-msgid "Has Address"
-msgstr ""
-
-msgid "Has Birthday"
-msgstr ""
-
-msgid "Has Company"
-msgstr ""
-
-msgid "Not in a Group"
-msgstr ""
-
-msgid "This will remove the group {name} from your address book locally and on the server. The contacts are not removed."
-msgstr ""
-
-msgid "This will remove the group {name} from your address book. The contacts are not removed."
-msgstr ""
-
-msgid "Delete Group?"
-msgstr ""
-
-msgid "This will remove the contact {name} from your address book locally and on the server."
-msgstr ""
-
-msgid "This will remove the contact {name} from your address book."
-msgstr ""
-
-msgid "Delete {n} Group?"
-msgid_plural "Delete {n} Groups?"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "This will remove {n} group from your address books locally and on the server. The contacts are not removed."
-msgid_plural "This will remove {n} groups from your address books locally and on the server. The contacts are not removed."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "This will remove {n} group from your address book. The contacts are not removed."
-msgid_plural "This will remove {n} groups from your address books. The contacts are not removed."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Delete {n} Contact?"
-msgid_plural "Delete {n} Contacts?"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "This will remove {n} contact from your address books locally and on the server."
-msgid_plural "This will remove {n} contacts from your address books locally and on the server."
-msgstr[0] ""
-msgstr[1] ""

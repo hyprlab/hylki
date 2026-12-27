@@ -16,6 +16,55 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "To needs the field that holds the address, such as {{Email}}."
+msgstr ""
+
+msgid "No row has an address to send to."
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "In {places}"
+msgstr ""
+
+msgid "Takes under a minute"
+msgstr ""
+
+msgid "Takes about a minute"
+msgstr ""
+
+msgid "Takes about {n} minute"
+msgid_plural "Takes about {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Takes about {n} hour"
+msgid_plural "Takes about {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Mail Merge"
+msgstr ""
+
+msgid "Send to"
+msgstr ""
+
+msgid "A CSV file"
+msgstr ""
+
+msgid "CSV file"
+msgstr ""
+
+msgid "Its first row names the fields."
+msgstr ""
+
+msgid "Fields"
+msgstr ""
+
+msgid "Leave these fields empty"
+msgstr ""
+
 msgid "Limit sending rate"
 msgstr ""
 
@@ -286,51 +335,4 @@ msgid "The sender’s key was taken from the message."
 msgstr ""
 
 msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
-msgstr ""
-
-msgid "Fetch Sender’s Key"
-msgstr ""
-
-msgid "Trust This Key…"
-msgstr ""
-
-msgid "A pass proves the address was not forged, not that the message is safe."
-msgstr ""
-
-msgid "This message is a template."
-msgstr ""
-
-msgid "Change the template itself"
-msgstr ""
-
-msgid "Start a new message from a copy of the template"
-msgstr ""
-
-#. The translation decides where the address sits; only the text around
-#. it is escaped, and the address goes in as a link of its own.
-msgid "via {sender}"
-msgstr ""
-
-msgid "Translating…"
-msgstr ""
-
-msgid "Could not translate: {why}"
-msgstr ""
-
-msgid "Translated from {language} by {service}."
-msgstr ""
-
-msgid "Translated by {service}."
-msgstr ""
-
-msgid "Showing the original."
-msgstr ""
-
-msgid "This message is in {language}."
-msgstr ""
-
-msgid "Could not unsubscribe: {why}"
-msgstr ""
-
-msgid "Open Messages"
 msgstr ""

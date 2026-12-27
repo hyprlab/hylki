@@ -14,6 +14,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, but the signature does not match: the message may have been altered"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "Verified sender"
+msgstr ""
+
+msgid "Sender not verified"
+msgstr ""
+
+msgid "Check this sender"
+msgstr ""
+
+msgid "Possible forgery"
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
 msgid "Not decrypted"
 msgstr ""
 
@@ -252,64 +312,4 @@ msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME
 msgstr ""
 
 msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
-msgstr ""
-
-msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
-msgstr ""
-
-msgid "From address"
-msgstr ""
-
-msgid "From name"
-msgstr ""
-
-msgid "To or Cc"
-msgstr ""
-
-msgid "Reply-To address"
-msgstr ""
-
-msgid "Message body"
-msgstr ""
-
-msgid "Sender is in Contacts"
-msgstr ""
-
-msgid "Sender is not in Contacts"
-msgstr ""
-
-msgid "contains"
-msgstr ""
-
-msgid "is exactly"
-msgstr ""
-
-msgid "starts with"
-msgstr ""
-
-msgid "ends with"
-msgstr ""
-
-msgid "only when you apply filters"
-msgstr ""
-
-msgid "Searched on the server; nothing is downloaded."
-msgstr ""
-
-msgid "Looks in the system address books and the Hylki Address Book."
-msgstr ""
-
-msgid "Adds the folder’s unread mail to the tray icon’s count."
-msgstr ""
-
-msgid "Run only when you apply filters"
-msgstr ""
-
-msgid "Any folder, the Inbox included. Applies only to mail sent from here, starting now."
-msgstr ""
-
-msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
-msgstr ""
-
-msgid "API Token"
 msgstr ""

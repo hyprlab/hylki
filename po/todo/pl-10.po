@@ -14,6 +14,55 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Tentative"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
+msgid "Organizer"
+msgstr ""
+
+msgid "URL"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Every"
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "Day {n}"
+msgstr ""
+
+msgid "The {nth} {day}"
+msgstr ""
+
+msgid "The last {day}"
+msgstr ""
+
+msgid "first"
+msgstr ""
+
+msgid "second"
+msgstr ""
+
+msgid "third"
+msgstr ""
+
 msgid "fourth"
 msgstr ""
 
@@ -309,52 +358,4 @@ msgid "Import Events…"
 msgstr ""
 
 msgid "Add CalDAV Account…"
-msgstr ""
-
-msgid "Show Only This Calendar"
-msgstr ""
-
-msgid "Name and Color…"
-msgstr ""
-
-msgid "Color…"
-msgstr ""
-
-msgid "Set Alias…"
-msgstr ""
-
-msgid "Delete Calendar…"
-msgstr ""
-
-msgid "Overdue since {date}"
-msgstr ""
-
-msgid "Due {date}"
-msgstr ""
-
-msgid "Due Today"
-msgstr ""
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
-
-msgid "No Due Date"
-msgstr ""
-
-msgid "New Task Here"
-msgstr ""
-
-msgid "Go to today (T)"
-msgstr ""
-
-msgid "New Event (Ctrl+N)"
-msgstr ""
-
-msgid "Search Events (Ctrl+F)"
-msgstr ""
-
-msgid "Day"
 msgstr ""

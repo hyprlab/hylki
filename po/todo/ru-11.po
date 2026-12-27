@@ -13,6 +13,51 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
 msgid "Their calendars are not added yet."
 msgstr ""
 

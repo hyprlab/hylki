@@ -16,6 +16,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Save the Template?"
+msgstr ""
+
+msgid "Its changes have not been saved. Save them to the template, or discard them."
+msgstr ""
+
+msgid "Save Template"
+msgstr ""
+
+msgid "They prefer encrypted mail."
+msgstr ""
+
+msgid "No OpenPGP key: mail to this recipient cannot be encrypted."
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "OpenPGP key from older mail: their recent mail came without it, so they may no longer read encrypted mail."
+msgstr ""
+
+msgid "OpenPGP key in your keyring."
+msgstr ""
+
+msgid "OpenPGP key sent with their mail (Autocrypt)."
+msgstr ""
+
+msgid "OpenPGP key passed on in someone else’s encrypted mail."
+msgstr ""
+
+msgid "OpenPGP key published by their mail domain (WKD)."
+msgstr ""
+
+msgid "OpenPGP key from the keyserver keys.openpgp.org."
+msgstr ""
+
+msgid "Cannot Merge an Encrypted Message"
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "Check the From Address"
+msgstr ""
+
+msgid "Insert merge field"
+msgstr ""
+
 msgid "Contact Groups"
 msgstr ""
 
@@ -270,52 +318,4 @@ msgid "Kept by Evolution Data Server"
 msgstr ""
 
 msgid "The address books GNOME Contacts and Evolution keep on this computer."
-msgstr ""
-
-msgid "Set up in GNOME Online Accounts"
-msgstr ""
-
-msgid "Its sign-in and its Contacts switch are in GNOME Settings."
-msgstr ""
-
-msgid "Open Online Accounts"
-msgstr ""
-
-msgid "Add Address Book"
-msgstr ""
-
-msgid "LDAP directories need the evolution-data-server package, which is not installed."
-msgstr ""
-
-msgid "Added in GNOME Online Accounts"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Contacts on, and it will be listed here."
-msgstr ""
-
-msgid "Kept in the app’s own data folder. Works without GNOME."
-msgstr ""
-
-msgid "Import vCard or CSV files"
-msgstr ""
-
-msgid "Importing a file again updates its contacts."
-msgstr ""
-
-msgid "Export as a vCard file"
-msgstr ""
-
-msgid "Delete all contacts"
-msgstr ""
-
-msgid "Other address books are not touched."
-msgstr ""
-
-msgid "Set up in Hylki"
-msgstr ""
-
-msgid "From GNOME Online Accounts"
-msgstr ""
-
-msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Contacts"
 msgstr ""

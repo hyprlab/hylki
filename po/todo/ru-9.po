@@ -13,6 +13,48 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "Show attached messages in full"
+msgstr ""
+
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Fold the sidebar"
+msgstr ""
+
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
+
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
 msgid "Always notify about codes"
 msgstr ""
 
@@ -280,47 +322,4 @@ msgid "Food"
 msgstr ""
 
 msgid "Nature"
-msgstr ""
-
-msgid "Activities"
-msgstr ""
-
-msgid "Games"
-msgstr ""
-
-msgid "Bell"
-msgstr ""
-
-#. Work and things.
-msgid "Document"
-msgstr ""
-
-msgid "Spreadsheet"
-msgstr ""
-
-msgid "Presentation"
-msgstr ""
-
-msgid "Pencil"
-msgstr ""
-
-msgid "Book"
-msgstr ""
-
-msgid "Certificate"
-msgstr ""
-
-msgid "Package"
-msgstr ""
-
-msgid "Printer"
-msgstr ""
-
-msgid "Code"
-msgstr ""
-
-msgid "Terminal"
-msgstr ""
-
-msgid "Engineering"
 msgstr ""

@@ -14,6 +14,59 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. A merge's message the server would not take: retrying will
+#. not help unless it is edited, or the server's limit resets.
+msgid "Send failed: {e}. The message is in the Outbox."
+msgstr ""
+
+msgid "The connection stopped after an internal error."
+msgstr ""
+
+msgid "POP3 accounts do not keep drafts"
+msgstr ""
+
+#. What a crash leaves in the Outbox says why it is there; a failure
+#. that is reported replaces it.
+msgid "The app closed before the message was sent."
+msgstr ""
+
+msgid "Cancelled: {subject}"
+msgstr ""
+
+msgid "Invitation: {subject}"
+msgstr ""
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Added to {calendar}"
+msgstr ""
+
+msgid "Could not add it to the calendar: {e}"
+msgstr ""
+
+msgid "Choose Thunderbird’s Profile Folder"
+msgstr ""
+
+msgid "{folder} in {account}"
+msgstr ""
+
+msgid "Run every filter over the mail already in your inboxes"
+msgstr ""
+
+msgid "Keys are managed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
 msgid "Only the recipients see the subject. Others see “…”."
 msgstr ""
 
@@ -271,49 +324,4 @@ msgid "Keep in Inbox"
 msgstr ""
 
 msgid "Applies after app restarts."
-msgstr ""
-
-msgid "Mark as read when moved to Trash"
-msgstr ""
-
-msgid "Scale wide messages to fit the reading pane"
-msgstr ""
-
-msgid "Open messages in one window"
-msgstr ""
-
-msgid "A sidebar switches between them. Off opens a window for each."
-msgstr ""
-
-msgid "Find bar position"
-msgstr ""
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr ""
-
-msgid "Message Header"
-msgstr ""
-
-msgid "Show account in message header"
-msgstr ""
-
-msgid "The account a message is in, above its subject."
-msgstr ""
-
-msgid "Show Light / Dark Mode switch"
-msgstr ""
-
-msgid "Shown in the message header and the composer."
-msgstr ""
-
-msgid "Fonts and Colors"
-msgstr ""
-
-msgid "Plain Text"
-msgstr ""
-
-msgid "Always display in plain text"
-msgstr ""
-
-msgid "Start fullscreen"
 msgstr ""

@@ -1812,6 +1812,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Bestanden bijvoegen"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Vet"
+
+msgid "Italic"
+msgstr "Cursief"
+
+msgid "Underline"
+msgstr "Onderstreep"
+
+msgid "Insert Emoji"
+msgstr "Emoji invoegen"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Plakken als platte tekst"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Versturen"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Nieuw evenement"
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr "Schrijven"
+
+#. Time.
+msgid "Calendar"
+msgstr "Kalender"
+
 msgid "Back"
 msgstr ""
 
@@ -4145,14 +4230,8 @@ msgstr[1] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Vorige"
-
 msgid "No preview available"
 msgstr "Geen voorbeeld beschikbaar"
-
-msgid "Next"
-msgstr "Volgende"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} van {total}"
@@ -4401,9 +4480,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr "Nieuw evenement"
-
 msgid "New Task"
 msgstr "Nieuwe taak"
 
@@ -4412,10 +4488,6 @@ msgstr "Openen in Agenda"
 
 msgid "Title"
 msgstr "Titel"
-
-#. Time.
-msgid "Calendar"
-msgstr "Kalender"
 
 msgid "Task list"
 msgstr "Takenlijst"
@@ -4542,9 +4614,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -4664,9 +4733,6 @@ msgstr ""
 
 msgid "Notes"
 msgstr "Opmerkingen"
-
-msgid "Delete Event"
-msgstr ""
 
 msgid "Every"
 msgstr ""
@@ -5568,9 +5634,6 @@ msgstr "{name} (link)"
 msgid "Uploading…"
 msgstr "Uploaden…"
 
-msgid "Attach Files"
-msgstr "Bestanden bijvoegen"
-
 msgid "Attach {name}"
 msgstr "{name} bijvoegen"
 
@@ -5965,9 +6028,6 @@ msgstr "Verplaats dit concept naar de prullenbak"
 
 msgid "Delete Draft"
 msgstr "Concept verwijderen"
-
-msgid "Send"
-msgstr "Versturen"
 
 msgid "Send options"
 msgstr "Opties verzenden"
@@ -6778,9 +6838,6 @@ msgstr "Beweeg rond"
 
 msgid "Act on a message"
 msgstr "Handel naar aanleiding van een bericht"
-
-msgid "Writing"
-msgstr "Schrijven"
 
 msgid "Everything else"
 msgstr "Al het andere"
@@ -9290,15 +9347,6 @@ msgstr "Kop 3"
 msgid "Preformatted"
 msgstr "Voorgeformatteerd"
 
-msgid "Bold"
-msgstr "Vet"
-
-msgid "Italic"
-msgstr "Cursief"
-
-msgid "Underline"
-msgstr "Onderstreep"
-
 msgid "Strikethrough"
 msgstr "Doorhalen"
 
@@ -11296,14 +11344,8 @@ msgstr "Opnieuw comprimeren naar dit formaat bij verzenden"
 msgid "Paste with Formatting"
 msgstr "Plakken met opmaak"
 
-msgid "Paste as Plain Text"
-msgstr "Plakken als platte tekst"
-
 msgid "Cut"
 msgstr "Knippen"
-
-msgid "Insert Emoji"
-msgstr "Emoji invoegen"
 
 msgid "Email Client"
 msgstr "E-mailclient"

@@ -16,6 +16,53 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Fetch Sender’s Key"
+msgstr ""
+
+msgid "Trust This Key…"
+msgstr ""
+
+msgid "A pass proves the address was not forged, not that the message is safe."
+msgstr ""
+
+msgid "This message is a template."
+msgstr ""
+
+msgid "Change the template itself"
+msgstr ""
+
+msgid "Start a new message from a copy of the template"
+msgstr ""
+
+#. The translation decides where the address sits; only the text around
+#. it is escaped, and the address goes in as a link of its own.
+msgid "via {sender}"
+msgstr ""
+
+msgid "Translating…"
+msgstr ""
+
+msgid "Could not translate: {why}"
+msgstr ""
+
+msgid "Translated from {language} by {service}."
+msgstr ""
+
+msgid "Translated by {service}."
+msgstr ""
+
+msgid "Showing the original."
+msgstr ""
+
+msgid "This message is in {language}."
+msgstr ""
+
+msgid "Could not unsubscribe: {why}"
+msgstr ""
+
+msgid "Open Messages"
+msgstr ""
+
 msgid "Close Others"
 msgstr ""
 
@@ -272,50 +319,3 @@ msgstr ""
 
 msgid "Checking…"
 msgstr ""
-
-msgid "The check stopped unexpectedly."
-msgstr ""
-
-msgid "It works: {server} answered."
-msgstr ""
-
-msgid "Drop actions on the row · up to {n}"
-msgstr ""
-
-msgid "Drop actions here"
-msgstr ""
-
-msgid "Drop an action here to hide it"
-msgstr ""
-
-msgid "Lunch on Friday?"
-msgstr ""
-
-msgid "Are you free at noon? There is a new place by the station."
-msgstr ""
-
-msgid "Messages already read"
-msgstr ""
-
-msgid "All but the newest"
-msgstr ""
-
-msgid "Top of the message"
-msgstr ""
-
-msgid "Bottom of the message"
-msgstr ""
-
-msgid "Ctrl+0 returns to the default."
-msgstr ""
-
-msgid "Needs Sushi, the GNOME file previewer."
-msgstr ""
-
-msgid "Same as reading pane zoom"
-msgstr ""
-
-msgid "{n} second"
-msgid_plural "{n} seconds"
-msgstr[0] ""
-msgstr[1] ""

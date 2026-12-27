@@ -14,6 +14,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "No One New"
+msgstr ""
+
+msgid "Everyone in this mail is in Contacts already."
+msgstr ""
+
+msgid "No Results Found"
+msgstr ""
+
+msgid "Match a column to a name, an email address or a phone number."
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
+msgid "Not imported"
+msgstr ""
+
+msgid "vCard files"
+msgstr ""
+
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Use this address book"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Kept in the app’s own data folder. Works without GNOME."
+msgstr ""
+
+msgid "Import vCard or CSV files"
+msgstr ""
+
+msgid "Importing a file again updates its contacts."
+msgstr ""
+
 msgid "Nothing on the server changes."
 msgstr ""
 
@@ -275,53 +320,4 @@ msgid "Add Files…"
 msgstr ""
 
 msgid ".eml, .msg and mbox files"
-msgstr ""
-
-msgid "Add Folders…"
-msgstr ""
-
-msgid "Maildir folders, or folders of mail files"
-msgstr ""
-
-msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr ""
-
-msgid "To needs the field that holds the address, such as {{Email}}."
-msgstr ""
-
-msgid "No row has an address to send to."
-msgstr ""
-
-msgid "Text"
-msgstr ""
-
-msgid "In {places}"
-msgstr ""
-
-msgid "Takes under a minute"
-msgstr ""
-
-msgid "Takes about a minute"
-msgstr ""
-
-msgid "Takes about {n} minute"
-msgid_plural "Takes about {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Takes about {n} hour"
-msgid_plural "Takes about {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Mail Merge"
-msgstr ""
-
-msgid "Send to"
-msgstr ""
-
-msgid "A CSV file"
-msgstr ""
-
-msgid "CSV file"
 msgstr ""

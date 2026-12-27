@@ -14,6 +14,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Off shows the icons alone."
+msgstr ""
+
+msgid "Show Light / Dark Mode switch"
+msgstr ""
+
+msgid "Shown in the message header and the composer."
+msgstr ""
+
+msgid "Fonts and Colors"
+msgstr ""
+
+msgid "The font below replaces the sender’s."
+msgstr ""
+
+msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
+msgid "Plain Text"
+msgstr ""
+
+msgid "Always display in plain text"
+msgstr ""
+
+msgid "Formatted messages are not affected."
+msgstr ""
+
+msgid "A message’s text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
+msgid "Show Reader View switch in message header"
+msgstr ""
+
+msgid "The header’s switch still changes the open message."
+msgstr ""
+
+msgid "Printing"
+msgstr ""
+
+msgid "Page numbers"
+msgstr ""
+
+msgid "Date printed"
+msgstr ""
+
 msgid "Wider left margin"
 msgstr ""
 
@@ -90,9 +135,6 @@ msgid "Without a cloud storage account, files are attached."
 msgstr ""
 
 msgid "Cut"
-msgstr ""
-
-msgid "Insert Emoji"
 msgstr ""
 
 msgid "A GNOME-native email client built with Rust and libadwaita."

@@ -1807,6 +1807,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "ファイルを添付"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Underline"
+msgstr "下線"
+
+msgid "Insert Emoji"
+msgstr "絵文字を挿入"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "プレーンテキストとして貼り付け"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "送信"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "新しい予定"
+
+msgid "Go to Today"
+msgstr "今日に移動"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "予定を削除"
+
+msgid "Writing"
+msgstr "メッセージの作成"
+
+#. Time.
+msgid "Calendar"
+msgstr "カレンダー"
+
 msgid "Back"
 msgstr "戻る"
 
@@ -4187,14 +4272,8 @@ msgstr[0] "全{n}バージョン"
 msgid "Version {n}"
 msgstr "バージョン {n}"
 
-msgid "Previous"
-msgstr "前へ"
-
 msgid "No preview available"
 msgstr "プレビューできません"
-
-msgid "Next"
-msgstr "次へ"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} / {total}"
@@ -4444,9 +4523,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr "タスクを編集"
 
-msgid "New Event"
-msgstr "新しい予定"
-
 msgid "New Task"
 msgstr "新しいタスク"
 
@@ -4455,10 +4531,6 @@ msgstr "カレンダーで開く"
 
 msgid "Title"
 msgstr "タイトル"
-
-#. Time.
-msgid "Calendar"
-msgstr "カレンダー"
 
 msgid "Task list"
 msgstr "タスクリスト"
@@ -4587,9 +4659,6 @@ msgstr "参加者にメール"
 msgid "New Event Here"
 msgstr "ここに予定を作成"
 
-msgid "Go to Today"
-msgstr "今日に移動"
-
 msgid "No Events Found"
 msgstr "予定が見つかりません"
 
@@ -4710,9 +4779,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "メモ"
-
-msgid "Delete Event"
-msgstr "予定を削除"
 
 msgid "Every"
 msgstr "繰り返す間隔"
@@ -5611,9 +5677,6 @@ msgstr "{name}（リンク）"
 msgid "Uploading…"
 msgstr "アップロード中…"
 
-msgid "Attach Files"
-msgstr "ファイルを添付"
-
 msgid "Attach {name}"
 msgstr "{name}を添付"
 
@@ -6023,9 +6086,6 @@ msgstr "この下書きをごみ箱に移動"
 
 msgid "Delete Draft"
 msgstr "下書きを削除"
-
-msgid "Send"
-msgstr "送信"
 
 msgid "Send options"
 msgstr "送信オプション"
@@ -6805,9 +6865,6 @@ msgstr "移動"
 
 msgid "Act on a message"
 msgstr "メッセージの操作"
-
-msgid "Writing"
-msgstr "メッセージの作成"
 
 msgid "Everything else"
 msgstr "その他の操作"
@@ -9345,15 +9402,6 @@ msgstr "見出し3"
 msgid "Preformatted"
 msgstr "整形済み"
 
-msgid "Bold"
-msgstr "太字"
-
-msgid "Italic"
-msgstr "斜体"
-
-msgid "Underline"
-msgstr "下線"
-
 msgid "Strikethrough"
 msgstr "取り消し線"
 
@@ -11391,14 +11439,8 @@ msgstr "送信時にこのサイズに再圧縮する"
 msgid "Paste with Formatting"
 msgstr "書式を保持して貼り付け"
 
-msgid "Paste as Plain Text"
-msgstr "プレーンテキストとして貼り付け"
-
 msgid "Cut"
 msgstr "切り取り"
-
-msgid "Insert Emoji"
-msgstr "絵文字を挿入"
 
 msgid "Email Client"
 msgstr "メールクライアント"

@@ -14,6 +14,48 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
 
@@ -280,46 +322,4 @@ msgid "Emoji…"
 msgstr ""
 
 msgid "Symbol…"
-msgstr ""
-
-msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
-msgstr ""
-
-msgid "Go forward again"
-msgstr ""
-
-msgid "Switch to the message read before, and back"
-msgstr ""
-
-msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Turn conversation grouping on or off"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
-msgstr ""
-
-msgid "Show or hide the task panel"
-msgstr ""
-
-msgid "Zoom the message in"
-msgstr ""
-
-msgid "Zoom the message out"
-msgstr ""
-
-msgid "This key is not editable."
 msgstr ""

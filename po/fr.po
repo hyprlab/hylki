@@ -1853,6 +1853,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Joindre des fichiers"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Gras"
+
+msgid "Italic"
+msgstr "Italique"
+
+msgid "Underline"
+msgstr "Souligné"
+
+msgid "Insert Emoji"
+msgstr "Insérer un émoji"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Coller comme texte brut"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Envoyer"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Nouvel événement"
+
+msgid "Go to Today"
+msgstr "Aller à aujourd’hui"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "Supprimer l’événement"
+
+msgid "Writing"
+msgstr "Rédaction"
+
+#. Time.
+msgid "Calendar"
+msgstr "Agenda"
+
 msgid "Back"
 msgstr "Retour"
 
@@ -4316,14 +4401,8 @@ msgstr[1] "{n} versions"
 msgid "Version {n}"
 msgstr "Version {n}"
 
-msgid "Previous"
-msgstr "Précédent"
-
 msgid "No preview available"
 msgstr "Aucun aperçu disponible"
-
-msgid "Next"
-msgstr "Suivant"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} sur {total}"
@@ -4573,9 +4652,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr "Modifier la tâche"
 
-msgid "New Event"
-msgstr "Nouvel événement"
-
 msgid "New Task"
 msgstr "Nouvelle tâche"
 
@@ -4584,10 +4660,6 @@ msgstr "Ouvrir dans Agenda"
 
 msgid "Title"
 msgstr "Titre"
-
-#. Time.
-msgid "Calendar"
-msgstr "Agenda"
 
 msgid "Task list"
 msgstr "Liste de tâches"
@@ -4720,9 +4792,6 @@ msgstr "Envoyer un e-mail aux participants"
 msgid "New Event Here"
 msgstr "Nouvel événement ici"
 
-msgid "Go to Today"
-msgstr "Aller à aujourd’hui"
-
 msgid "No Events Found"
 msgstr "Aucun événement trouvé"
 
@@ -4844,9 +4913,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "Notes"
-
-msgid "Delete Event"
-msgstr "Supprimer l’événement"
 
 msgid "Every"
 msgstr "Tous les"
@@ -5769,9 +5835,6 @@ msgstr "{name} (lien)"
 msgid "Uploading…"
 msgstr "Téléversement…"
 
-msgid "Attach Files"
-msgstr "Joindre des fichiers"
-
 msgid "Attach {name}"
 msgstr "Joindre {name}"
 
@@ -6189,9 +6252,6 @@ msgstr "Déplacer ce brouillon vers la Corbeille"
 
 msgid "Delete Draft"
 msgstr "Supprimer le brouillon"
-
-msgid "Send"
-msgstr "Envoyer"
 
 msgid "Send options"
 msgstr "Options d’envoi"
@@ -7026,9 +7086,6 @@ msgstr "Se déplacer"
 
 msgid "Act on a message"
 msgstr "Agir sur un message"
-
-msgid "Writing"
-msgstr "Rédaction"
 
 msgid "Everything else"
 msgstr "Tout le reste"
@@ -9591,15 +9648,6 @@ msgstr "Titre 3"
 msgid "Preformatted"
 msgstr "Préformaté"
 
-msgid "Bold"
-msgstr "Gras"
-
-msgid "Italic"
-msgstr "Italique"
-
-msgid "Underline"
-msgstr "Souligné"
-
 msgid "Strikethrough"
 msgstr "Barré"
 
@@ -11680,14 +11728,8 @@ msgstr "Recompresser à cette taille lors de l’envoi"
 msgid "Paste with Formatting"
 msgstr "Coller avec la mise en forme"
 
-msgid "Paste as Plain Text"
-msgstr "Coller comme texte brut"
-
 msgid "Cut"
 msgstr "Couper"
-
-msgid "Insert Emoji"
-msgstr "Insérer un émoji"
 
 msgid "Email Client"
 msgstr "Client e-mail"

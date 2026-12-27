@@ -14,6 +14,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Saturday"
+msgstr ""
+
+msgid "Week view shows"
+msgstr ""
+
+msgid "All seven days"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Show week numbers"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+msgid "New Events"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Meetings and Reminders"
+msgstr ""
+
+msgid "Show declined meetings"
+msgstr ""
+
+msgid "Show reminders"
+msgstr ""
+
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr ""
+
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
 msgid "Calendars Show Twice"
 msgstr ""
 
@@ -273,49 +318,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Reading your mail…"
-msgstr ""
-
-msgid "No One New"
-msgstr ""
-
-msgid "Everyone in this mail is in Contacts already."
-msgstr ""
-
-msgid "No Results Found"
-msgstr ""
-
-msgid "Match a column to a name, an email address or a phone number."
-msgstr ""
-
-msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
-msgid "Not imported"
-msgstr ""
-
-msgid "vCard files"
-msgstr ""
-
-msgid "Rename a book here, or switch it off to leave it out."
-msgstr ""
-
-msgid "Use this address book"
-msgstr ""
-
-msgid "Online calendars need Evolution Data Server."
-msgstr ""
-
-msgid "Its calendars show in Calendar."
-msgstr ""
-
-msgid "LDAP directories need the evolution-data-server package, which is not installed."
-msgstr ""
-
-msgid "Kept in the app’s own data folder. Works without GNOME."
-msgstr ""
-
-msgid "Import vCard or CSV files"
-msgstr ""
-
-msgid "Importing a file again updates its contacts."
 msgstr ""

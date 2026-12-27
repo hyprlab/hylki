@@ -1808,6 +1808,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Dosya Ekle"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Kalın"
+
+msgid "Italic"
+msgstr "İtalik"
+
+msgid "Underline"
+msgstr "Altı çizili"
+
+msgid "Insert Emoji"
+msgstr "Emoji Ekle"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Düz Metin Olarak Yapıştır"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Gönder"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Yeni Etkinlik"
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr "Yazma"
+
+#. Time.
+msgid "Calendar"
+msgstr "Takvim"
+
 msgid "Back"
 msgstr ""
 
@@ -4147,14 +4232,8 @@ msgstr[1] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Önceki"
-
 msgid "No preview available"
 msgstr "Önizleme kullanılamıyor"
-
-msgid "Next"
-msgstr "Sonraki"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} / {total}"
@@ -4402,9 +4481,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr "Yeni Etkinlik"
-
 msgid "New Task"
 msgstr "Yeni Görev"
 
@@ -4413,10 +4489,6 @@ msgstr "Takvimde Aç"
 
 msgid "Title"
 msgstr "Başlık"
-
-#. Time.
-msgid "Calendar"
-msgstr "Takvim"
 
 msgid "Task list"
 msgstr "Görev listesi"
@@ -4543,9 +4615,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -4665,9 +4734,6 @@ msgstr ""
 
 msgid "Notes"
 msgstr "Notlar"
-
-msgid "Delete Event"
-msgstr ""
 
 msgid "Every"
 msgstr ""
@@ -5572,9 +5638,6 @@ msgstr "{name} (bağlantı)"
 msgid "Uploading…"
 msgstr "Yükleniyor…"
 
-msgid "Attach Files"
-msgstr "Dosya Ekle"
-
 msgid "Attach {name}"
 msgstr "{name} dosyasını ekle"
 
@@ -5970,9 +6033,6 @@ msgstr "Bu taslağı Çöp Kutusu'na taşı"
 
 msgid "Delete Draft"
 msgstr "Taslağı Sil"
-
-msgid "Send"
-msgstr "Gönder"
 
 msgid "Send options"
 msgstr "Gönderme seçenekleri"
@@ -6780,9 +6840,6 @@ msgstr "Gezinme"
 
 msgid "Act on a message"
 msgstr "İleti üzerinde işlem yap"
-
-msgid "Writing"
-msgstr "Yazma"
 
 msgid "Everything else"
 msgstr "Diğer İşlemler"
@@ -9275,15 +9332,6 @@ msgstr "Başlık 3"
 msgid "Preformatted"
 msgstr "Önceden biçimlendirilmiş"
 
-msgid "Bold"
-msgstr "Kalın"
-
-msgid "Italic"
-msgstr "İtalik"
-
-msgid "Underline"
-msgstr "Altı çizili"
-
 msgid "Strikethrough"
 msgstr "Üstü çizili"
 
@@ -11258,14 +11306,8 @@ msgstr "Gönderirken Bu Boyuta Yeniden Sıkıştır"
 msgid "Paste with Formatting"
 msgstr "Biçimlendirmeyle Yapıştır"
 
-msgid "Paste as Plain Text"
-msgstr "Düz Metin Olarak Yapıştır"
-
 msgid "Cut"
 msgstr "Kes"
-
-msgid "Insert Emoji"
-msgstr "Emoji Ekle"
 
 msgid "Email Client"
 msgstr "E-posta İstemcisi"

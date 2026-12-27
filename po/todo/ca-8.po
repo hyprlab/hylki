@@ -14,6 +14,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Could not add the calendar: {e}"
+msgstr ""
+
+msgid "Subscribe to a Calendar"
+msgstr ""
+
+msgid "The address of a published calendar, such as a webcal:// or .ics link. It is checked for changes every hour."
+msgstr ""
+
+msgid "Subscribe"
+msgstr ""
+
+msgid "Could not subscribe: {e}"
+msgstr ""
+
+msgid "Unsubscribe from {name}?"
+msgstr ""
+
+msgid "Its events go from here. The published calendar is not changed."
+msgstr ""
+
+msgid "Delete {name}?"
+msgstr ""
+
+msgid "The calendar and every event in it are deleted from this computer."
+msgstr ""
+
+msgid "{name} Cannot Be Deleted"
+msgstr ""
+
+msgid "Evolution Data Server will not allow this to be deleted. You can instead switch it off in Settings."
+msgstr ""
+
+msgid "Open Settings"
+msgstr ""
+
+msgid "Previous Day"
+msgstr ""
+
+msgid "Next Day"
+msgstr ""
+
+msgid "Coming Up"
+msgstr ""
+
 msgid "No events in the week ahead."
 msgstr ""
 
@@ -299,49 +344,4 @@ msgid "Sunday"
 msgstr ""
 
 msgid "Monday"
-msgstr ""
-
-msgid "Saturday"
-msgstr ""
-
-msgid "Week view shows"
-msgstr ""
-
-msgid "All seven days"
-msgstr ""
-
-msgid "Monday to Friday"
-msgstr ""
-
-msgid "Show week numbers"
-msgstr ""
-
-msgid "Working Hours"
-msgstr ""
-
-msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
-
-msgid "New Events"
-msgstr ""
-
-msgid "Length"
-msgstr ""
-
-msgid "Meetings and Reminders"
-msgstr ""
-
-msgid "Show declined meetings"
-msgstr ""
-
-msgid "Show reminders"
-msgstr ""
-
-msgid "Automatic leaves them to the desktop where it shows them."
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
 msgstr ""

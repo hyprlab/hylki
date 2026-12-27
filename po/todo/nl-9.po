@@ -14,6 +14,48 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "No telemetry is collected and no analytics are sent."
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Classic layout"
+msgstr ""
+
+msgid "Show accounts"
+msgstr ""
+
+msgid "Show New Message button"
+msgstr ""
+
+msgid "Refresh button position"
+msgstr ""
+
+msgid "Show folders on long press in rail"
+msgstr ""
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Show the sidebar when hovering its button"
+msgstr ""
+
+msgid "Unread dots instead of counts on rail"
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
 msgid "Show message totals"
 msgstr ""
 
@@ -281,48 +323,4 @@ msgstr ""
 
 #. Signs.
 msgid "Shield"
-msgstr ""
-
-msgid "Lock"
-msgstr ""
-
-msgid "Verified"
-msgstr ""
-
-msgid "Check mark"
-msgstr ""
-
-msgid "Information"
-msgstr ""
-
-msgid "Warning"
-msgstr ""
-
-msgid "Question"
-msgstr ""
-
-msgid "Symbols"
-msgstr ""
-
-msgid "App language ({language})"
-msgstr ""
-
-msgid "✓ {email} added"
-msgstr ""
-
-msgid "✓ {email} connected and added"
-msgstr ""
-
-msgid "{email} (incoming server): {e}"
-msgstr ""
-
-msgid "{email} (outgoing server): {e}"
-msgstr ""
-
-msgid "✓ {email} signed in and added"
-msgstr ""
-
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
 msgstr ""

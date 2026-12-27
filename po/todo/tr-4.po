@@ -14,6 +14,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, but the signature does not match: the message may have been altered"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "The download was canceled."
+msgstr ""
+
+msgid "This text is too long to send for translation."
+msgstr ""
+
 msgid "Use this account"
 msgstr ""
 
@@ -172,9 +220,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -278,49 +323,4 @@ msgid "Invitees"
 msgstr ""
 
 msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
-msgstr ""
-
-msgid "URL"
-msgstr ""
-
-msgid "Delete Event"
-msgstr ""
-
-msgid "Every"
-msgstr ""
-
-msgid "Unit"
-msgstr ""
-
-msgid "Day {n}"
-msgstr ""
-
-msgid "The {nth} {day}"
-msgstr ""
-
-msgid "The last {day}"
-msgstr ""
-
-msgid "first"
-msgstr ""
-
-msgid "second"
-msgstr ""
-
-msgid "third"
-msgstr ""
-
-msgid "fourth"
-msgstr ""
-
-msgid "fifth"
-msgstr ""
-
-msgid "Calendar color"
-msgstr ""
-
-msgid "Not supported by {provider}"
 msgstr ""

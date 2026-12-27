@@ -1832,6 +1832,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Прикрепить файлы"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Полужирный"
+
+msgid "Italic"
+msgstr "Курсив"
+
+msgid "Underline"
+msgstr "Подчёркнутый"
+
+msgid "Insert Emoji"
+msgstr "Вставить эмодзи"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Вставить как обычный текст"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Отправить"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Новое событие"
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr "Назад"
+
+msgid "Next"
+msgstr "Вперёд"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr "Составление писем"
+
+#. Time.
+msgid "Calendar"
+msgstr "Календарь"
+
 msgid "Back"
 msgstr ""
 
@@ -4184,14 +4269,8 @@ msgstr[2] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Назад"
-
 msgid "No preview available"
 msgstr "Предварительный просмотр недоступен"
-
-msgid "Next"
-msgstr "Вперёд"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} из {total}"
@@ -4441,9 +4520,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr "Новое событие"
-
 msgid "New Task"
 msgstr "Новая задача"
 
@@ -4452,10 +4528,6 @@ msgstr "Открыть в календаре"
 
 msgid "Title"
 msgstr "Название"
-
-#. Time.
-msgid "Calendar"
-msgstr "Календарь"
 
 msgid "Task list"
 msgstr "Список задач"
@@ -4586,9 +4658,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -4709,9 +4778,6 @@ msgstr ""
 
 msgid "Notes"
 msgstr "Заметки"
-
-msgid "Delete Event"
-msgstr ""
 
 msgid "Every"
 msgstr ""
@@ -5632,9 +5698,6 @@ msgstr "{name} (ссылка)"
 msgid "Uploading…"
 msgstr "Загрузка…"
 
-msgid "Attach Files"
-msgstr "Прикрепить файлы"
-
 msgid "Attach {name}"
 msgstr "Прикрепить {name}"
 
@@ -6028,9 +6091,6 @@ msgstr "Переместить этот черновик в «Корзину»"
 
 msgid "Delete Draft"
 msgstr "Удалить черновик"
-
-msgid "Send"
-msgstr "Отправить"
 
 msgid "Send options"
 msgstr "Варианты отправки"
@@ -6854,9 +6914,6 @@ msgstr "Перемещаться"
 
 msgid "Act on a message"
 msgstr "Выполнить действие над сообщением"
-
-msgid "Writing"
-msgstr "Составление писем"
 
 msgid "Everything else"
 msgstr "Всё остальное"
@@ -9375,15 +9432,6 @@ msgstr "Заголовок 3"
 msgid "Preformatted"
 msgstr "Отформатированный"
 
-msgid "Bold"
-msgstr "Полужирный"
-
-msgid "Italic"
-msgstr "Курсив"
-
-msgid "Underline"
-msgstr "Подчёркнутый"
-
 msgid "Strikethrough"
 msgstr "Зачёркнутый"
 
@@ -11383,14 +11431,8 @@ msgstr "Сжать до этого размера при отправке"
 msgid "Paste with Formatting"
 msgstr "Вставить с форматированием"
 
-msgid "Paste as Plain Text"
-msgstr "Вставить как обычный текст"
-
 msgid "Cut"
 msgstr "Вырезать"
-
-msgid "Insert Emoji"
-msgstr "Вставить эмодзи"
 
 msgid "Email Client"
 msgstr "Почтовый клиент"

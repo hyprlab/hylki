@@ -176,6 +176,54 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -294,52 +342,4 @@ msgid "The dock and the app’s own windows keep the old icon until it restarts.
 msgstr ""
 
 msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
-msgstr ""
-
-msgid "An unsubscribe request will be sent to the list. A list can take a few days to update."
-msgstr ""
-
-msgid "An unsubscribe request will be sent to {addr} from {from}. A list can take a few days to update."
-msgstr ""
-
-msgid "This message has no unsubscribe header, so the link in it is used instead."
-msgstr ""
-
-msgid "Hylki {version} is available"
-msgstr ""
-
-msgid "You have {old}."
-msgstr ""
-
-msgid "Update Available"
-msgstr ""
-
-msgid "A newer version of Hylki is available."
-msgstr ""
-
-msgid "Install it with Software, or in a terminal:"
-msgstr ""
-
-msgid "Skip This Version"
-msgstr ""
-
-msgid "Copy Command"
-msgstr ""
-
-msgid "Updating to {version}"
-msgstr ""
-
-msgid "Updating Hylki"
-msgstr ""
-
-msgid "Hide"
-msgstr ""
-
-msgid "Updated to {version}"
-msgstr ""
-
-msgid "Restart to use it."
-msgstr ""
-
-msgid "Restart to Update"
 msgstr ""

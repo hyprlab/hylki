@@ -16,6 +16,58 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Calendar files"
+msgstr ""
+
+msgid "Import Events"
+msgstr ""
+
+msgid "Could not read the file: {e}"
+msgstr ""
+
+msgid "The file holds no events."
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import"
+msgstr ""
+
+msgid "Imported {n} event into {calendar}"
+msgid_plural "Imported {n} events into {calendar}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "and {n} more"
+msgstr ""
+
+msgid "Join Meeting"
+msgstr ""
+
+msgid "Details"
+msgstr ""
+
+msgid "{n} invited, {yes} going"
+msgstr ""
+
+msgid "Going"
+msgstr ""
+
+msgid "Not going"
+msgstr ""
+
+msgid "No answer yet"
+msgstr ""
+
+msgid "{name} (you)"
+msgstr ""
+
+msgid "Name and Color"
+msgstr ""
+
 msgid "New Calendar"
 msgstr ""
 
@@ -291,59 +343,3 @@ msgstr ""
 
 msgid "No Calendars"
 msgstr ""
-
-msgid "Calendars set up on this computer show here."
-msgstr ""
-
-msgid "No events in the next 60 days."
-msgstr ""
-
-msgid "{n} hour"
-msgid_plural "{n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} hours"
-msgstr ""
-
-msgid "{n} minute"
-msgid_plural "{n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Tasks"
-msgstr ""
-
-msgid "Show tasks in the calendar"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
-msgstr ""
-
-msgid "Show completed tasks"
-msgstr ""
-
-msgid "Show overdue tasks on today"
-msgstr ""
-
-msgid "Disabled when tasks are not shown in the calendar"
-msgstr ""
-
-msgid "Off removes it from the sidebar and stops its reminders."
-msgstr ""
-
-msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
-msgstr ""
-
-msgid "{n} week"
-msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day"
-msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""

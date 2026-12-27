@@ -14,6 +14,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Labels"
+msgstr ""
+
+msgid "Remove from Favorites"
+msgstr ""
+
+msgid "Add to Favorites"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Show each smart folder"
+msgstr ""
+
+msgid "Show each address book"
+msgstr ""
+
+msgid "Edit Smart Folder…"
+msgstr ""
+
+msgid "Delete Smart Folder…"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
 msgid "Important"
 msgstr ""
 
@@ -282,52 +327,4 @@ msgid "could not reach the server"
 msgstr ""
 
 msgid "This message was moved or deleted on the server."
-msgstr ""
-
-msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
-msgstr ""
-
-msgid "This server does not store tags, so they are kept on this computer only."
-msgstr ""
-
-msgid "Could not tag messages: {e}"
-msgstr ""
-
-msgid "Could not update messages: {e}"
-msgstr ""
-
-msgid "Could not change the star: {e}"
-msgstr ""
-
-msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
-msgstr ""
-
-msgid "Could not move {len} message: {e}"
-msgid_plural "Could not move {len} messages: {e}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "IMAP connection stopped making progress"
-msgstr ""
-
-msgid "On This Computer does not keep drafts: choose another From address"
-msgstr ""
-
-msgid "Mail is not sent from On This Computer: choose another From address"
-msgstr ""
-
-msgid "Could not import {path}: {e}"
-msgstr ""
-
-msgid "A folder by that name already exists"
-msgstr ""
-
-msgid "The folder still holds mail"
-msgstr ""
-
-msgid "That is not a folder name"
-msgstr ""
-
-msgid "Could not store the message: {e}"
 msgstr ""

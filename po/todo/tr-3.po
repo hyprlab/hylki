@@ -14,6 +14,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "An unsubscribe request will be sent to the list. A list can take a few days to update."
+msgstr ""
+
+msgid "An unsubscribe request will be sent to {addr} from {from}. A list can take a few days to update."
+msgstr ""
+
+msgid "This message has no unsubscribe header, so the link in it is used instead."
+msgstr ""
+
+msgid "Hylki {version} is available"
+msgstr ""
+
+msgid "You have {old}."
+msgstr ""
+
+msgid "Update Available"
+msgstr ""
+
+msgid "A newer version of Hylki is available."
+msgstr ""
+
+msgid "Install it with Software, or in a terminal:"
+msgstr ""
+
+msgid "Skip This Version"
+msgstr ""
+
+msgid "Copy Command"
+msgstr ""
+
+msgid "Updating to {version}"
+msgstr ""
+
+msgid "Updating Hylki"
+msgstr ""
+
+msgid "Hide"
+msgstr ""
+
+msgid "Updated to {version}"
+msgstr ""
+
+msgid "Restart to use it."
+msgstr ""
+
+msgid "Restart to Update"
+msgstr ""
+
 msgid "A newer version of Hylki is installed. Restart to use it."
 msgstr ""
 
@@ -276,52 +324,4 @@ msgid "(no recipients)"
 msgstr ""
 
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Encrypted, but the signature does not match: the message may have been altered"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "Encrypted with S/MIME"
-msgstr ""
-
-msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "The S/MIME signature does not match; the message may have been altered"
-msgstr ""
-
-msgid "Signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "S/MIME-signed; the signature could not be checked"
-msgstr ""
-
-msgid "Signed, certificate not trusted"
-msgstr ""
-
-msgid "Signed, certificate expired"
-msgstr ""
-
-msgid "Signed, certificate revoked"
-msgstr ""
-
-msgid "S/MIME"
-msgstr ""
-
-msgid "The download was canceled."
-msgstr ""
-
-msgid "This text is too long to send for translation."
 msgstr ""

@@ -14,6 +14,63 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter the server’s address first."
+msgstr ""
+
+msgid "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again."
+msgstr ""
+
+msgid "Microsoft 365 has no mailbox at {address}."
+msgstr ""
+
+msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
+msgstr ""
+
+msgid "Microsoft 365 could not be reached. Try again later."
+msgstr ""
+
+msgid "This text is too long to send for translation."
+msgstr ""
+
+msgid "Use this account"
+msgstr ""
+
+msgid "Shared mailbox, opened with a GNOME Online Account"
+msgstr ""
+
+msgid "Forward to"
+msgstr ""
+
+msgid "forwards to {to}"
+msgstr ""
+
+msgid "marked as read"
+msgstr ""
+
+msgid "deleted for good"
+msgstr ""
+
+msgid "Add Action"
+msgstr ""
+
+msgid "Remove action"
+msgstr ""
+
+msgid "Addresses, separated by commas"
+msgstr ""
+
+msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Default From address"
+msgstr ""
+
+msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
+msgstr ""
+
+msgid "Only when this server files sent mail in this account."
+msgstr ""
+
 msgid "Names that share an address send through this account’s server."
 msgstr ""
 
@@ -263,77 +320,11 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr ""
-
 msgid "New Task"
 msgstr ""
 
 msgid "Open in Calendar"
 msgstr ""
 
-#. Time.
-msgid "Calendar"
-msgstr ""
-
 msgid "Task list"
-msgstr ""
-
-msgid "All day"
-msgstr ""
-
-msgid "Starts"
-msgstr ""
-
-msgid "Ends"
-msgstr ""
-
-msgid "Alarm"
-msgstr ""
-
-msgid "Second alarm"
-msgstr ""
-
-msgid "At the start"
-msgstr ""
-
-msgid "{n} week before"
-msgid_plural "{n} weeks before"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day before"
-msgid_plural "{n} days before"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} hour before"
-msgid_plural "{n} hours before"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} minute before"
-msgid_plural "{n} minutes before"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "No calendar here takes new events."
-msgstr ""
-
-msgid "Added “{title}”"
-msgstr ""
-
-msgid "Event saved"
-msgstr ""
-
-msgid "Moved to {calendar}"
-msgstr ""
-
-msgid "This calendar is read-only."
-msgstr ""
-
-msgid "Untitled"
-msgstr ""
-
-msgid "Deleted “{title}”"
 msgstr ""

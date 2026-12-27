@@ -17,6 +17,48 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Tells the organizer you might be there"
+msgstr ""
+
+msgid "Tells the organizer you will not be there"
+msgstr ""
+
+msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
+msgid "The sender’s key was taken from the message."
+msgstr ""
+
+msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
+msgstr ""
+
+msgid "Fetch Sender’s Key"
+msgstr ""
+
+msgid "Trust This Key…"
+msgstr ""
+
+msgid "A pass proves the address was not forged, not that the message is safe."
+msgstr ""
+
+msgid "Open Messages"
+msgstr ""
+
+msgid "Close Others"
+msgstr ""
+
+msgid "Clear All"
+msgstr ""
+
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
 msgid "Passphrase Needed"
 msgstr ""
 
@@ -287,50 +329,4 @@ msgid "This account has no IMAP server. Exchange accounts from Online Accounts c
 msgstr ""
 
 msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
-msgstr ""
-
-msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
-msgstr ""
-
-msgid "On This Computer does not keep drafts: choose another From address"
-msgstr ""
-
-msgid "Message sent, but saving it to On This Computer failed: {e}"
-msgstr ""
-
-msgid "The cancellation has been sent to {n} person."
-msgid_plural "The cancellation has been sent to {n} people."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "The invitation has been sent to {n} person."
-msgid_plural "The invitation has been sent to {n} people."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Choose Thunderbird’s Profile Folder"
-msgstr ""
-
-msgid "{folder} in {account}"
-msgstr ""
-
-msgid "Run every filter over the mail already in your inboxes"
-msgstr ""
-
-msgid "Keys are managed under Encryption in the sidebar."
-msgstr ""
-
-msgid "Encrypt when every recipient has a key"
-msgstr ""
-
-msgid "Certificates are listed under Encryption in the sidebar."
-msgstr ""
-
-msgid "The Send menu turns it off for one message."
-msgstr ""
-
-msgid "Encrypt when possible"
-msgstr ""
-
-msgid "When every recipient has a certificate."
 msgstr ""

@@ -314,18 +314,14 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
-msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
-msgid_plural "{n} mail accounts, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "One message was not moved: this account cannot take mail from another"
+msgid "Go to To"
 msgstr ""
 
-msgid "{foreign} messages were not moved: this account cannot take mail from another"
+msgid "Go to Cc"
 msgstr ""
 
-msgid "View All {n} Unread in Inboxes"
-msgid_plural "View All {n} Unread in Inboxes"
-msgstr[0] ""
-msgstr[1] ""
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""

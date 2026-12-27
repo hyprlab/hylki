@@ -16,6 +16,48 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "The certificate expired on {expired}."
+msgstr ""
+
+msgid "The authority that issued the certificate is not trusted on this computer."
+msgstr ""
+
+msgid "A certificate between the sender’s and a trusted authority is missing."
+msgstr ""
+
+msgid "not trusted on this computer"
+msgstr ""
+
+msgid "its issuer’s certificate is missing"
+msgstr ""
+
+msgid "revoked"
+msgstr ""
+
+msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
+msgstr ""
+
+msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is only for signing."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
 msgid "gpgsm did not encrypt the message: {error}"
 msgstr ""
 
@@ -284,46 +326,4 @@ msgid "One Color"
 msgstr ""
 
 msgid "Import All…"
-msgstr ""
-
-msgid "Icon"
-msgstr ""
-
-msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
-msgstr ""
-
-msgid "Move down the list without opening"
-msgstr ""
-
-msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Expand every message of the conversation"
-msgstr ""
-
-msgid "Collapse every message of the conversation"
-msgstr ""
-
-msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
-msgstr ""
-
-msgid "Go forward again"
-msgstr ""
-
-msgid "Switch to the message read before, and back"
-msgstr ""
-
-msgid "Reply in a window"
 msgstr ""

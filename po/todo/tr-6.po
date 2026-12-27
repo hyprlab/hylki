@@ -14,6 +14,50 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "No Due Date"
+msgstr ""
+
+msgid "New Task Here"
+msgstr ""
+
+msgid "Go to today (T)"
+msgstr ""
+
+msgid "New Event (Ctrl+N)"
+msgstr ""
+
+msgid "Search Events (Ctrl+F)"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Search events"
+msgstr ""
+
+msgid "No Calendars"
+msgstr ""
+
+msgid "Calendars set up on this computer show here."
+msgstr ""
+
+msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "{n} hour"
+msgid_plural "{n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{n} hours"
 msgstr ""
 
@@ -280,50 +324,4 @@ msgid "Show the address behind a Duck Address"
 msgstr ""
 
 msgid "The name is used here only."
-msgstr ""
-
-msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
-msgstr ""
-
-msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
-msgstr ""
-
-msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
-msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Its members are listed by contact, which cannot be edited here."
-msgstr ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "Place pictures where the cursor is and attach the other files"
-msgstr ""
-
-msgid "One Color"
-msgstr ""
-
-msgid "One message"
-msgid_plural "{n} messages"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Import All…"
-msgstr ""
-
-msgid "Search senders and subjects"
-msgstr ""
-
-msgid "{sender}, {subject}, {date}"
-msgstr ""
-
-msgid "Icon"
-msgstr ""
-
-msgid "In place of the folder icon."
 msgstr ""

@@ -14,6 +14,48 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
+msgid "Primary key"
+msgstr ""
+
+msgid "Subkey"
+msgstr ""
+
+msgid "created {date}"
+msgstr ""
+
+msgid "Not valid"
+msgstr ""
+
+msgid "secret key available"
+msgstr ""
+
+msgid "Fingerprint"
+msgstr ""
+
 msgid "Copy Fingerprint"
 msgstr ""
 
@@ -273,48 +315,4 @@ msgid "Show unread counts on Trash and Junk"
 msgstr ""
 
 msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Show unified section"
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Every account’s attachments in one place."
-msgstr ""
-
-msgid "Only used when Classic Layout is enabled."
-msgstr ""
-
-msgid "Disabled when classic layout is enabled"
-msgstr ""
-
-msgid "Disabled when standard layout is enabled"
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
-msgstr ""
-
-msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-#. Translators: words the settings search finds the Accounts page by,
-#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
-msgstr ""
-
-msgid "calendar calendars week working hours events alert reminders declined"
-msgstr ""
-
-msgid "address book vCard"
-msgstr ""
-
-msgid "System language ({language})"
 msgstr ""

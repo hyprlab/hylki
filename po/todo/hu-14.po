@@ -16,6 +16,64 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Has Email"
+msgstr ""
+
+msgid "Has Phone"
+msgstr ""
+
+msgid "Has Address"
+msgstr ""
+
+msgid "Has Birthday"
+msgstr ""
+
+msgid "Has Company"
+msgstr ""
+
+msgid "Not in a Group"
+msgstr ""
+
+msgid "This will remove the group {name} from your address book locally and on the server. The contacts are not removed."
+msgstr ""
+
+msgid "This will remove the group {name} from your address book. The contacts are not removed."
+msgstr ""
+
+msgid "Delete Group?"
+msgstr ""
+
+msgid "This will remove the contact {name} from your address book locally and on the server."
+msgstr ""
+
+msgid "This will remove the contact {name} from your address book."
+msgstr ""
+
+msgid "Delete {n} Group?"
+msgid_plural "Delete {n} Groups?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This will remove {n} group from your address books locally and on the server. The contacts are not removed."
+msgid_plural "This will remove {n} groups from your address books locally and on the server. The contacts are not removed."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This will remove {n} group from your address book. The contacts are not removed."
+msgid_plural "This will remove {n} groups from your address books. The contacts are not removed."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Delete {n} Contact?"
+msgid_plural "Delete {n} Contacts?"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This will remove {n} contact from your address books locally and on the server."
+msgid_plural "This will remove {n} contacts from your address books locally and on the server."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "This will remove {n} contact from your address book."
 msgid_plural "This will remove {n} contacts from your address books."
 msgstr[0] ""
@@ -60,9 +118,6 @@ msgid "Emoji…"
 msgstr ""
 
 msgid "Symbol…"
-msgstr ""
-
-msgid "Writing"
 msgstr ""
 
 msgid "Move down the list without opening"
@@ -275,53 +330,4 @@ msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr ""
-
-msgid "To needs the field that holds the address, such as {{Email}}."
-msgstr ""
-
-msgid "No row has an address to send to."
-msgstr ""
-
-msgid "Text"
-msgstr ""
-
-msgid "In {places}"
-msgstr ""
-
-msgid "Takes under a minute"
-msgstr ""
-
-msgid "Takes about a minute"
-msgstr ""
-
-msgid "Takes about {n} minute"
-msgid_plural "Takes about {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Takes about {n} hour"
-msgid_plural "Takes about {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Mail Merge"
-msgstr ""
-
-msgid "Send to"
-msgstr ""
-
-msgid "A CSV file"
-msgstr ""
-
-msgid "CSV file"
-msgstr ""
-
-msgid "Its first row names the fields."
-msgstr ""
-
-msgid "Fields"
-msgstr ""
-
-msgid "Leave these fields empty"
 msgstr ""

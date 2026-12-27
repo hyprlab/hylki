@@ -304,24 +304,23 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
-msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
+msgid "Go to To"
 msgstr ""
 
-msgid "The passphrase prompt was canceled, so the message was not signed."
+msgid "Go to Cc"
 msgstr ""
 
-#. gpg counts it as a missing key too.
-msgid "Wrong passphrase, so the message was not decrypted."
+msgid "Go to Bcc"
 msgstr ""
 
-msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgid "Insert Merge Field"
 msgstr ""
 
-msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgid "Find in the Text"
 msgstr ""
 
-msgid "only when you apply filters"
+msgid "Cancel This Message"
 msgstr ""
 
-msgid "Run only when you apply filters"
+msgid "Day View"
 msgstr ""

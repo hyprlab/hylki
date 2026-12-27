@@ -16,6 +16,51 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
+msgstr ""
+
+msgid "Run every filter over the mail already in your inboxes"
+msgstr ""
+
+msgid "Keys are managed under Encryption in the sidebar."
+msgstr ""
+
+msgid "Encrypt when every recipient has a key"
+msgstr ""
+
+msgid "Hide the subject of encrypted mail"
+msgstr ""
+
+msgid "Only the recipients see the subject. Others see “…”."
+msgstr ""
+
+msgid "Send your key with your mail"
+msgstr ""
+
+msgid "Autocrypt. Keys others send this way are kept too."
+msgstr ""
+
+msgid "Encrypt by default"
+msgstr ""
+
+msgid "Mail to people who ask for the same is encrypted."
+msgstr ""
+
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "The Send menu turns it off for one message."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
 msgid "Certificate directory"
 msgstr ""
 
@@ -276,49 +321,4 @@ msgid "Messages have their own setting under Reading."
 msgstr ""
 
 msgid "Adjusts the interface and message text size."
-msgstr ""
-
-msgid "Use your desktop environment’s icon set"
-msgstr ""
-
-msgid "Drag buttons between the groups."
-msgstr ""
-
-msgid "Always fold the right group into ⋯"
-msgstr ""
-
-msgid "Composer"
-msgstr ""
-
-msgid "Off opens new messages in their own window."
-msgstr ""
-
-msgid "Keep compose windows above the main window"
-msgstr ""
-
-msgid "Off folds them behind a button."
-msgstr ""
-
-msgid "Composer appearance"
-msgstr ""
-
-msgid "Formatting"
-msgstr ""
-
-msgid "Start new messages in"
-msgstr ""
-
-msgid "For rich text. Default leaves it to the recipient’s own font."
-msgstr ""
-
-msgid "For rich text, in points."
-msgstr ""
-
-msgid "Formatting toolbar"
-msgstr ""
-
-msgid "For new messages. The toolbar’s chevron toggles it."
-msgstr ""
-
-msgid "Always collapsed"
 msgstr ""

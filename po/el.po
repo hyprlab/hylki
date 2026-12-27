@@ -1870,6 +1870,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Επισύναψη αρχείων"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Έντονα"
+
+msgid "Italic"
+msgstr "Πλάγια"
+
+msgid "Underline"
+msgstr "Υπογράμμιση"
+
+msgid "Insert Emoji"
+msgstr "Εισαγωγή emoji"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Επικόλληση ως απλό κείμενο"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Αποστολή"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Νέο συμβάν"
+
+msgid "Go to Today"
+msgstr "Μετάβαση στη σημερινή ημέρα"
+
+msgid "Previous"
+msgstr "Προηγούμενο"
+
+msgid "Next"
+msgstr "Επόμενο"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "Διαγραφή συμβάντος"
+
+msgid "Writing"
+msgstr "Σύνταξη"
+
+#. Time.
+msgid "Calendar"
+msgstr "Ημερολόγιο"
+
 msgid "Back"
 msgstr "Πίσω"
 
@@ -4385,14 +4470,8 @@ msgstr[1] "{n} εκδόσεις"
 msgid "Version {n}"
 msgstr "Έκδοση {n}"
 
-msgid "Previous"
-msgstr "Προηγούμενο"
-
 msgid "No preview available"
 msgstr "Δεν υπάρχει διαθέσιμη προεπισκόπηση"
-
-msgid "Next"
-msgstr "Επόμενο"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} από {total}"
@@ -4652,9 +4731,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr "Επεξεργασία εργασίας"
 
-msgid "New Event"
-msgstr "Νέο συμβάν"
-
 msgid "New Task"
 msgstr "Νέα εργασία"
 
@@ -4663,10 +4739,6 @@ msgstr "Άνοιγμα στο Ημερολόγιο"
 
 msgid "Title"
 msgstr "Τίτλος"
-
-#. Time.
-msgid "Calendar"
-msgstr "Ημερολόγιο"
 
 msgid "Task list"
 msgstr "Λίστα εργασιών"
@@ -4799,9 +4871,6 @@ msgstr "Αποστολή email στους συμμετέχοντες"
 msgid "New Event Here"
 msgstr "Νέο συμβάν εδώ"
 
-msgid "Go to Today"
-msgstr "Μετάβαση στη σημερινή ημέρα"
-
 msgid "No Events Found"
 msgstr "Δεν βρέθηκαν συμβάντα"
 
@@ -4926,9 +4995,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "Σημειώσεις"
-
-msgid "Delete Event"
-msgstr "Διαγραφή συμβάντος"
 
 msgid "Every"
 msgstr "Κάθε"
@@ -5876,9 +5942,6 @@ msgstr "{name} (σύνδεσμος)"
 msgid "Uploading…"
 msgstr "Μεταφόρτωση…"
 
-msgid "Attach Files"
-msgstr "Επισύναψη αρχείων"
-
 msgid "Attach {name}"
 msgstr "Επισύναψη του {name}"
 
@@ -6307,9 +6370,6 @@ msgstr "Μετακίνηση αυτού του προχείρου στον Κά�
 
 msgid "Delete Draft"
 msgstr "Διαγραφή προχείρου"
-
-msgid "Send"
-msgstr "Αποστολή"
 
 msgid "Send options"
 msgstr "Επιλογές αποστολής"
@@ -7145,9 +7205,6 @@ msgstr "Μετακίνηση"
 
 msgid "Act on a message"
 msgstr "Ενέργεια σε μήνυμα"
-
-msgid "Writing"
-msgstr "Σύνταξη"
 
 msgid "Everything else"
 msgstr "Όλα τα υπόλοιπα"
@@ -9767,15 +9824,6 @@ msgstr "Επικεφαλίδα 3"
 msgid "Preformatted"
 msgstr "Προδιαμορφωμένο"
 
-msgid "Bold"
-msgstr "Έντονα"
-
-msgid "Italic"
-msgstr "Πλάγια"
-
-msgid "Underline"
-msgstr "Υπογράμμιση"
-
 msgid "Strikethrough"
 msgstr "Διαγράμμιση"
 
@@ -11889,14 +11937,8 @@ msgstr "Επανασυμπίεση σε αυτό το μέγεθος κατά τ
 msgid "Paste with Formatting"
 msgstr "Επικόλληση με μορφοποίηση"
 
-msgid "Paste as Plain Text"
-msgstr "Επικόλληση ως απλό κείμενο"
-
 msgid "Cut"
 msgstr "Αποκοπή"
-
-msgid "Insert Emoji"
-msgstr "Εισαγωγή emoji"
 
 msgid "Email Client"
 msgstr "Πρόγραμμα-πελάτης email"

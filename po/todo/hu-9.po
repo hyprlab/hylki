@@ -16,6 +16,60 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Mail kept on this computer is deleted and downloaded again from the server."
+msgstr ""
+
+msgid "Reset the Mail Cache?"
+msgstr ""
+
+msgid "Reset"
+msgstr ""
+
+msgid "Anyone who can read your files, or a backup of them, can then read the mail kept on this computer, including mail that is end-to-end encrypted on the server."
+msgstr ""
+
+msgid "Encryption can be turned back on in Settings → Privacy."
+msgstr ""
+
+msgid "The encrypted cache cannot be opened without the keyring, so it is deleted and your mail is downloaded again."
+msgstr ""
+
+msgid "Store Mail Unencrypted?"
+msgstr ""
+
+msgid "Store Unencrypted"
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Edit Task"
+msgstr ""
+
+msgid "New Task"
+msgstr ""
+
+msgid "Open in Calendar"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Task list"
+msgstr ""
+
+msgid "All day"
+msgstr ""
+
+msgid "Starts"
+msgstr ""
+
+msgid "Ends"
+msgstr ""
+
 msgid "Alarm"
 msgstr ""
 
@@ -112,9 +166,6 @@ msgid "Email Attendees"
 msgstr ""
 
 msgid "New Event Here"
-msgstr ""
-
-msgid "Go to Today"
 msgstr ""
 
 msgid "No Events Found"
@@ -234,9 +285,6 @@ msgstr ""
 msgid "Notes"
 msgstr ""
 
-msgid "Delete Event"
-msgstr ""
-
 msgid "Every"
 msgstr ""
 
@@ -280,55 +328,3 @@ msgid "{n} more"
 msgid_plural "{n} more"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Calendar files"
-msgstr ""
-
-msgid "Import Events"
-msgstr ""
-
-msgid "Could not read the file: {e}"
-msgstr ""
-
-msgid "The file holds no events."
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Import"
-msgstr ""
-
-msgid "Imported {n} event into {calendar}"
-msgid_plural "Imported {n} events into {calendar}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "and {n} more"
-msgstr ""
-
-msgid "Join Meeting"
-msgstr ""
-
-msgid "Details"
-msgstr ""
-
-msgid "{n} invited, {yes} going"
-msgstr ""
-
-msgid "Going"
-msgstr ""
-
-msgid "Not going"
-msgstr ""
-
-msgid "No answer yet"
-msgstr ""
-
-msgid "{name} (you)"
-msgstr ""
-
-msgid "Name and Color"
-msgstr ""

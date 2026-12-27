@@ -217,6 +217,64 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Insert Emoji"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+#. Time.
+msgid "Calendar"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -260,86 +318,3 @@ msgstr ""
 
 msgid "It means the message was shown on the recipient’s screen, not that it was read or understood."
 msgstr ""
-
-msgid "Read by {reader}"
-msgstr ""
-
-msgid "The message in this conversation will be deleted. You can turn this warning off in Settings."
-msgid_plural "All {n} messages in this conversation will be deleted. You can turn this warning off in Settings."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Fetching the message to save…"
-msgstr ""
-
-msgid "Fetching {n} message to save…"
-msgid_plural "Fetching {n} messages to save…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Fetched {n} of {total} message…"
-msgid_plural "Fetched {n} of {total} messages…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Expand Sidebar"
-msgstr ""
-
-msgid "Collapse Sidebar"
-msgstr ""
-
-msgid "The smart folder is removed from the sidebar. The mail it shows stays where it is."
-msgstr ""
-
-msgid "Snooze until"
-msgstr ""
-
-msgid "Marking one message as read…"
-msgid_plural "Marking messages as read: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Marking one message as unread…"
-msgid_plural "Marking messages as unread: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Starring one message…"
-msgid_plural "Starring messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Removing the star from one message…"
-msgid_plural "Removing the star from messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Moving one message to {folder}…"
-msgid_plural "Moving messages to {folder}: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Erasing one message…"
-msgid_plural "Erasing messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Adding the tag {tag} to one message…"
-msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Removing the tag {tag} from one message…"
-msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "One message could not be changed on the server."
-msgid_plural "{n} messages could not be changed on the server."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "One message could not be moved on the server."
-msgid_plural "{n} messages could not be moved on the server."
-msgstr[0] ""
-msgstr[1] ""

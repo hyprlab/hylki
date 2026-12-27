@@ -16,6 +16,78 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "{n} contact exported to {path}"
+msgid_plural "{n} contacts exported to {path}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not export contacts: {e}"
+msgstr ""
+
+msgid "Delete All Contacts?"
+msgstr ""
+
+msgid "The {n} contact in the Hylki address book is deleted. This cannot be undone; export the book first to keep a copy."
+msgid_plural "The {n} contacts in the Hylki address book are deleted. This cannot be undone; export the book first to keep a copy."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Delete All"
+msgstr ""
+
+msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgid_plural "{n} mail accounts, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The new renderer applies after app restarts."
+msgstr ""
+
+msgid "The new language applies after app restarts."
+msgstr ""
+
+msgid "Quote Selection"
+msgstr ""
+
+msgid "Read receipt"
+msgstr ""
+
+msgid "Read: {subject}"
+msgstr ""
+
+msgid "This is a read receipt for the message sent to {to} on {date} with the subject “{subject}”."
+msgstr ""
+
+msgid "It means the message was shown on the recipient’s screen, not that it was read or understood."
+msgstr ""
+
+msgid "Read by {reader}"
+msgstr ""
+
+msgid "The message in this conversation will be deleted. You can turn this warning off in Settings."
+msgid_plural "All {n} messages in this conversation will be deleted. You can turn this warning off in Settings."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "It will be erased from the server instead of going to Trash. This cannot be undone."
+msgstr ""
+
+msgid "They will be erased from the server instead of going to Trash. This cannot be undone."
+msgstr ""
+
+msgid "Fetching the message to save…"
+msgstr ""
+
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Select a conversation first."
 msgstr ""
 
@@ -286,65 +358,4 @@ msgid "An AI agent prepared a message. Check it, then send it."
 msgstr ""
 
 msgid "On {date} at {time}, {name} wrote:"
-msgstr ""
-
-msgid "First Name"
-msgstr ""
-
-msgid "Last Name"
-msgstr ""
-
-msgid "Column {n}"
-msgstr ""
-
-msgid "The file is empty."
-msgstr ""
-
-msgid "The file has no rows below its first."
-msgstr ""
-
-msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
-msgstr ""
-
-msgid "The passphrase prompt was canceled, so the message was not signed."
-msgstr ""
-
-msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
-msgstr ""
-
-msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot start its agent and your secret keys cannot be used. To allow it, run this in a terminal and restart Hylki:"
-msgstr ""
-
-msgid "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
-msgstr ""
-
-msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key. To allow it, run this in a terminal and restart Hylki:"
-msgstr ""
-
-msgid "certifies"
-msgstr ""
-
-msgid "signs"
-msgstr ""
-
-msgid "encrypts"
-msgstr ""
-
-msgid "authenticates"
-msgstr ""
-
-msgid "No usage set"
-msgstr ""
-
-msgid "The signing key is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The passphrase prompt was cancelled. Open the message again to decrypt it."
-msgstr ""
-
-#. gpg counts it as a missing key too.
-msgid "Wrong passphrase, so the message was not decrypted."
-msgstr ""
-
-msgid "Signing key {id} came with the sender’s mail or from their domain, not from your keyring; check its fingerprint with the sender before trusting it."
 msgstr ""

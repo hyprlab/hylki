@@ -16,6 +16,51 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Fold the sidebar"
+msgstr ""
+
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
+
+msgid "Show column headings"
+msgstr ""
+
+msgid "Everything but the sidebar toggle goes into ⋯."
+msgstr ""
+
+msgid "Tag chips hide with it."
+msgstr ""
+
+msgid "Tags and labels under the text"
+msgstr ""
+
+msgid "Hide stars"
+msgstr ""
+
+msgid "Hide attachment icons"
+msgstr ""
+
+msgid "Open messages in Reader View."
+msgstr ""
+
+msgid "Instant new mail (push)"
+msgstr ""
+
+msgid "Microsoft 365 accounts check at the interval above."
+msgstr ""
+
+msgid "Save data on metered connections"
+msgstr ""
+
+msgid "New mail still arrives. Nothing else is fetched ahead."
+msgstr ""
+
+msgid "For new mail and errors, while the window is in the background."
+msgstr ""
+
 msgid "Read receipts"
 msgstr ""
 
@@ -270,51 +315,4 @@ msgid "Messages {bodies}, attachments {files}. {total} in all, with the message 
 msgstr ""
 
 msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-msgid "Remove Downloaded Mail?"
-msgstr ""
-
-msgid "Other Font…"
-msgstr ""
-
-#. Translators: words the settings search finds the Accounts page by,
-#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
-msgstr ""
-
-msgid "calendar calendars week working hours events alert reminders declined"
-msgstr ""
-
-msgid "address book vCard"
-msgstr ""
-
-msgid "System language ({language})"
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
-msgid "Could Not Print"
-msgstr ""
-
-msgid "No PDF writer is available on this system"
-msgstr ""
-
-msgid "No Preview"
-msgstr ""
-
-msgid "Saved {name}"
-msgstr ""
-
-msgid "Filled in by Mail Merge"
-msgstr ""
-
-msgid "Sans Serif"
-msgstr ""
-
-msgid "Serif"
 msgstr ""

@@ -14,6 +14,89 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Read by {reader}"
+msgstr ""
+
+msgid "The message in this conversation will be deleted. You can turn this warning off in Settings."
+msgid_plural "All {n} messages in this conversation will be deleted. You can turn this warning off in Settings."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Fetching the message to save…"
+msgstr ""
+
+msgid "Fetching {n} message to save…"
+msgid_plural "Fetching {n} messages to save…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Fetched {n} of {total} message…"
+msgid_plural "Fetched {n} of {total} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Expand Sidebar"
+msgstr ""
+
+msgid "Collapse Sidebar"
+msgstr ""
+
+msgid "The smart folder is removed from the sidebar. The mail it shows stays where it is."
+msgstr ""
+
+msgid "Snooze until"
+msgstr ""
+
+msgid "Marking one message as read…"
+msgid_plural "Marking messages as read: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Marking one message as unread…"
+msgid_plural "Marking messages as unread: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Starring one message…"
+msgid_plural "Starring messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the star from one message…"
+msgid_plural "Removing the star from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Moving one message to {folder}…"
+msgid_plural "Moving messages to {folder}: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Erasing one message…"
+msgid_plural "Erasing messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Adding the tag {tag} to one message…"
+msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Removing the tag {tag} from one message…"
+msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be changed on the server."
+msgid_plural "{n} messages could not be changed on the server."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message could not be moved on the server."
+msgid_plural "{n} messages could not be moved on the server."
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "One message could not be erased on the server."
 msgid_plural "{n} messages could not be erased on the server."
 msgstr[0] ""
@@ -269,61 +352,4 @@ msgid ""
 "Enter the password of your OpenPGP key in Sequoia’s key store:\n"
 "{uid}\n"
 "{fingerprint}"
-msgstr ""
-
-msgid "Wrong password. Try again."
-msgstr ""
-
-msgid "The key could not be unlocked: the password was wrong."
-msgstr ""
-
-msgid "Password:"
-msgstr ""
-
-msgid "Cancelled."
-msgstr ""
-
-msgid "gpg-agent did not answer."
-msgstr ""
-
-msgid "That key is not in your keyring."
-msgstr ""
-
-msgid "The sender’s organization labeled this message without naming the label. For a Microsoft 365 account, turn on “Show sensitivity label names” in its settings to see the name. The label’s rules are not applied here."
-msgstr ""
-
-msgid "The sender’s organization labeled this message “{label}”. The label’s rules are not applied here."
-msgstr ""
-
-msgid "The server did not answer."
-msgstr ""
-
-msgid "The server’s answer is not LDAP."
-msgstr ""
-
-msgid "Decrypted with your certificate."
-msgstr ""
-
-msgid "gpgsm is not installed, so this message cannot be read."
-msgstr ""
-
-msgid "gpg-agent is not running, so the message cannot be decrypted."
-msgstr ""
-
-msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
-msgstr ""
-
-msgid "Encrypted to a certificate you do not have."
-msgstr ""
-
-msgid "The encrypted message is damaged."
-msgstr ""
-
-msgid "gpgsm could not check the signature."
-msgstr ""
-
-msgid "gpgsm is not installed, so the signature cannot be checked."
 msgstr ""

@@ -1776,6 +1776,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Fájlok csatolása"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Félkövér"
+
+msgid "Italic"
+msgstr "Dőlt"
+
+msgid "Underline"
+msgstr "Aláhúzott"
+
+msgid "Insert Emoji"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Beillesztés egyszerű szövegként"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Küldés"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr "Előző"
+
+msgid "Next"
+msgstr "Következő"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr ""
+
+#. Time.
+msgid "Calendar"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -4025,14 +4110,8 @@ msgstr[1] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Előző"
-
 msgid "No preview available"
 msgstr ""
-
-msgid "Next"
-msgstr "Következő"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} / {total}"
@@ -4254,9 +4333,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr ""
-
 msgid "New Task"
 msgstr ""
 
@@ -4264,10 +4340,6 @@ msgid "Open in Calendar"
 msgstr ""
 
 msgid "Title"
-msgstr ""
-
-#. Time.
-msgid "Calendar"
 msgstr ""
 
 msgid "Task list"
@@ -4395,9 +4467,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -4516,9 +4585,6 @@ msgid "URL"
 msgstr ""
 
 msgid "Notes"
-msgstr ""
-
-msgid "Delete Event"
 msgstr ""
 
 msgid "Every"
@@ -5380,9 +5446,6 @@ msgstr "{name} (hivatkozás)"
 msgid "Uploading…"
 msgstr "Feltöltés…"
 
-msgid "Attach Files"
-msgstr "Fájlok csatolása"
-
 msgid "Attach {name}"
 msgstr "{name} csatolása"
 
@@ -5766,9 +5829,6 @@ msgstr "Piszkozat áthelyezése a Kukába"
 
 msgid "Delete Draft"
 msgstr "Piszkozat törlése"
-
-msgid "Send"
-msgstr "Küldés"
 
 msgid "Send options"
 msgstr ""
@@ -6534,9 +6594,6 @@ msgstr "Navigáció"
 
 msgid "Act on a message"
 msgstr "Művelet az üzeneten"
-
-msgid "Writing"
-msgstr ""
 
 msgid "Everything else"
 msgstr "Minden egyéb"
@@ -8992,15 +9049,6 @@ msgstr ""
 msgid "Preformatted"
 msgstr ""
 
-msgid "Bold"
-msgstr "Félkövér"
-
-msgid "Italic"
-msgstr "Dőlt"
-
-msgid "Underline"
-msgstr "Aláhúzott"
-
 msgid "Strikethrough"
 msgstr "Áthúzott"
 
@@ -10937,13 +10985,7 @@ msgstr "Újratömörítés erre a méretre küldéskor"
 msgid "Paste with Formatting"
 msgstr "Beillesztés formázással"
 
-msgid "Paste as Plain Text"
-msgstr "Beillesztés egyszerű szövegként"
-
 msgid "Cut"
-msgstr ""
-
-msgid "Insert Emoji"
 msgstr ""
 
 msgid "Email Client"

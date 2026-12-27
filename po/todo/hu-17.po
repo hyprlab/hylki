@@ -16,6 +16,53 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The check stopped unexpectedly."
+msgstr ""
+
+msgid "It works: {server} answered."
+msgstr ""
+
+msgid "Drop actions on the row · up to {n}"
+msgstr ""
+
+msgid "Drop actions here"
+msgstr ""
+
+msgid "Drop an action here to hide it"
+msgstr ""
+
+msgid "Lunch on Friday?"
+msgstr ""
+
+msgid "Are you free at noon? There is a new place by the station."
+msgstr ""
+
+msgid "Messages already read"
+msgstr ""
+
+msgid "All but the newest"
+msgstr ""
+
+msgid "Top of the message"
+msgstr ""
+
+msgid "Bottom of the message"
+msgstr ""
+
+msgid "Ctrl+0 returns to the default."
+msgstr ""
+
+msgid "Needs Sushi, the GNOME file previewer."
+msgstr ""
+
+msgid "Same as reading pane zoom"
+msgstr ""
+
+msgid "{n} second"
+msgid_plural "{n} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "System language"
 msgstr ""
 
@@ -272,49 +319,4 @@ msgid "Dates follow the system unless a format is chosen here."
 msgstr ""
 
 msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
-msgstr ""
-
-msgid "While it is on, the message list and the reader follow this page in place of their own settings."
-msgstr ""
-
-msgid "Fold the sidebar"
-msgstr ""
-
-msgid "Everything else follows Settings → Sidebar."
-msgstr ""
-
-msgid "Show column headings"
-msgstr ""
-
-msgid "Everything but the sidebar toggle goes into ⋯."
-msgstr ""
-
-msgid "Tag chips hide with it."
-msgstr ""
-
-msgid "Tags and labels under the text"
-msgstr ""
-
-msgid "Hide stars"
-msgstr ""
-
-msgid "Hide attachment icons"
-msgstr ""
-
-msgid "Open messages in Reader View."
-msgstr ""
-
-msgid "Instant new mail (push)"
-msgstr ""
-
-msgid "Microsoft 365 accounts check at the interval above."
-msgstr ""
-
-msgid "Save data on metered connections"
-msgstr ""
-
-msgid "New mail still arrives. Nothing else is fetched ahead."
-msgstr ""
-
-msgid "For new mail and errors, while the window is in the background."
 msgstr ""

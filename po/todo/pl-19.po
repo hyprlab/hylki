@@ -14,6 +14,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Encrypt Stored Mail?"
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Encrypt"
+msgstr ""
+
+msgid "Classic layout"
+msgstr ""
+
+msgid "Show accounts"
+msgstr ""
+
+msgid "Show New Message button"
+msgstr ""
+
+msgid "Refresh button position"
+msgstr ""
+
+msgid "Show folders on long press in rail"
+msgstr ""
+
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Off starts every launch folded up."
+msgstr ""
+
+msgid "Show the sidebar when hovering its button"
+msgstr ""
+
+msgid "Unread dots instead of counts on rail"
+msgstr ""
+
+msgid "Dragging a folder switches to Custom Order."
+msgstr ""
+
+msgid "Fold accounts with one click"
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
 msgid "Show message totals"
 msgstr ""
 
@@ -277,49 +322,4 @@ msgid "Show or hide labels"
 msgstr ""
 
 msgid "Labels ({len})"
-msgstr ""
-
-msgid "Labels"
-msgstr ""
-
-msgid "Remove from Favorites"
-msgstr ""
-
-msgid "Add to Favorites"
-msgstr ""
-
-msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Show each smart folder"
-msgstr ""
-
-msgid "Show each address book"
-msgstr ""
-
-msgid "Edit Smart Folder…"
-msgstr ""
-
-msgid "Delete Smart Folder…"
-msgstr ""
-
-msgid "Downloads"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Videos"
-msgstr ""
-
-msgid "Projects"
-msgstr ""
-
-msgid "Envelope"
-msgstr ""
-
-msgid "Paper plane"
-msgstr ""
-
-msgid "Paperclip"
 msgstr ""

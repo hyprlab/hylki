@@ -14,6 +14,57 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Send as Bcc"
+msgstr ""
+
+msgid "Members do not see each other’s addresses."
+msgstr ""
+
+#. An Apple group (iCloud's) or a category (Nextcloud's) holds
+#. cards of its own book.
+msgid "Groups in this address book hold its own contacts: anyone added who is not in it yet is added to it."
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+
+msgid "No label"
+msgstr ""
+
+msgid "Label"
+msgstr ""
+
+msgid "Add address"
+msgstr ""
+
+msgid "No birthday"
+msgstr ""
+
+msgid "Change Photo…"
+msgstr ""
+
+msgid "Remove Photo"
+msgstr ""
+
+msgid "Choose a Photo"
+msgstr ""
+
+msgid "In Directories"
+msgstr ""
+
+msgid "Type three letters or more to search the directory."
+msgstr ""
+
+msgid "Nobody in the directory matches."
+msgstr ""
+
 msgid "Remove from Group"
 msgstr ""
 
@@ -191,9 +242,6 @@ msgstr ""
 msgid "Symbol…"
 msgstr ""
 
-msgid "Writing"
-msgstr ""
-
 msgid "Move down the list without opening"
 msgstr ""
 
@@ -297,49 +345,4 @@ msgid "Command palette: search actions, folders and tags"
 msgstr ""
 
 msgid "Command palette, actions only"
-msgstr ""
-
-msgid "Open a message or mbox file"
-msgstr ""
-
-msgid "Turn conversation grouping on or off"
-msgstr ""
-
-msgid "Collapse or expand the sidebar"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Turn Focus Mode on or off"
-msgstr ""
-
-msgid "Turn fullscreen on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
-msgstr ""
-
-msgid "Show or hide the task panel"
-msgstr ""
-
-msgid "Zoom the message in"
-msgstr ""
-
-msgid "Zoom the message out"
-msgstr ""
-
-msgid "Reset the message zoom"
-msgstr ""
-
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr ""
-
-msgid "The number keys add and remove tags."
 msgstr ""

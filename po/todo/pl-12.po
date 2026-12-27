@@ -14,6 +14,54 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Cc:"
+msgstr ""
+
+msgid "Subject:"
+msgstr ""
+
+msgid "Accepting removes this text’s formatting, links and pictures."
+msgstr ""
+
+msgid "Taken out"
+msgstr ""
+
+msgid "Added in Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Added, outside your own domains"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Send Without an Attachment?"
+msgstr ""
+
+msgid "The message mentions “{word}”, but nothing is attached."
+msgstr ""
+
+msgid "Send Anyway"
+msgstr ""
+
+msgid "The file was moved or deleted. Attach it again from where it is now."
+msgstr ""
+
+msgid "Not found"
+msgstr ""
+
+msgid "Download password (leave empty to generate one)"
+msgstr ""
+
+msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
+msgstr ""
+
+msgid "HTML source"
+msgstr ""
+
+msgid "Format as you type; it is sent as HTML"
+msgstr ""
+
 msgid "Zoom of the text on screen, not of the message sent. A click here, or Ctrl+0, puts it back to 100%."
 msgstr ""
 
@@ -271,51 +319,3 @@ msgid_plural "{n} selected"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "Reading your mail…"
-msgstr ""
-
-msgid "No One New"
-msgstr ""
-
-msgid "Everyone in this mail is in Contacts already."
-msgstr ""
-
-msgid "No Results Found"
-msgstr ""
-
-msgid "Match a column to a name, an email address or a phone number."
-msgstr ""
-
-msgid "Import Contacts"
-msgstr ""
-
-msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
-msgid "Not imported"
-msgstr ""
-
-msgid "vCard files"
-msgstr ""
-
-msgid "The name used here and in Contacts. Left blank, it is {own}."
-msgstr ""
-
-msgid "The name used here and in Contacts; GNOME Contacts keeps its own. Left blank, it is {own}."
-msgstr ""
-
-msgid "Address books"
-msgstr ""
-
-msgid "Rename a book here, or switch it off to leave it out."
-msgstr ""
-
-msgid "Use this address book"
-msgstr ""
-
-msgid "Server"
-msgstr ""
-
-msgid "Online calendars need Evolution Data Server."
-msgstr ""

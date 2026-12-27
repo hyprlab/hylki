@@ -31,6 +31,48 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
 msgid "Quote Selection"
 msgstr ""
 
@@ -302,46 +344,4 @@ msgid "The certificate is not for {addr}, the address this message is from, so t
 msgstr ""
 
 msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
-msgstr ""
-
-msgid "The certificate expired on {expired}."
-msgstr ""
-
-msgid "The authority that issued the certificate is not trusted on this computer."
-msgstr ""
-
-msgid "A certificate between the sender’s and a trusted authority is missing."
-msgstr ""
-
-msgid "not trusted on this computer"
-msgstr ""
-
-msgid "its issuer’s certificate is missing"
-msgstr ""
-
-msgid "revoked"
-msgstr ""
-
-msgid "There is no S/MIME certificate of your own for {address}, so you could not read the message in Sent."
-msgstr ""
-
-msgid "There is no S/MIME certificate for {address}. It comes with any signed message from them."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is only for signing."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
-msgstr ""
-
-msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}."
-msgstr ""
-
-msgid "The certificate directory could not be asked: {error}"
 msgstr ""

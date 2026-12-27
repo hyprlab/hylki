@@ -245,6 +245,67 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Insert Emoji"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr ""
+
+#. Time.
+msgid "Calendar"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -252,76 +313,4 @@ msgid "Could not load the formatted message."
 msgstr ""
 
 msgid "Forwarded message"
-msgstr ""
-
-msgid "Subject: {subject}"
-msgstr ""
-
-msgid "Date: {date}"
-msgstr ""
-
-msgid "Export Contacts"
-msgstr ""
-
-msgid "{n} contact exported to {path}"
-msgid_plural "{n} contacts exported to {path}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Could not export contacts: {e}"
-msgstr ""
-
-msgid "Delete All Contacts?"
-msgstr ""
-
-msgid "The {n} contact in the Hylki address book is deleted. This cannot be undone; export the book first to keep a copy."
-msgid_plural "The {n} contacts in the Hylki address book are deleted. This cannot be undone; export the book first to keep a copy."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Delete All"
-msgstr ""
-
-msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
-msgid_plural "{n} mail accounts, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "The new renderer applies after app restarts."
-msgstr ""
-
-msgid "The new language applies after app restarts."
-msgstr ""
-
-msgid "Quote Selection"
-msgstr ""
-
-msgid "Send All"
-msgstr ""
-
-msgid "Read receipt"
-msgstr ""
-
-msgid "Read: {subject}"
-msgstr ""
-
-msgid "This is a read receipt for the message sent to {to} on {date} with the subject “{subject}”."
-msgstr ""
-
-msgid "It means the message was shown on the recipient’s screen, not that it was read or understood."
-msgstr ""
-
-msgid "Read by {reader}"
-msgstr ""
-
-msgid "The message in this conversation will be deleted. You can turn this warning off in Settings."
-msgid_plural "All {n} messages in this conversation will be deleted. You can turn this warning off in Settings."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "It will be erased from the server instead of going to Trash. This cannot be undone."
 msgstr ""

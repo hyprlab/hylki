@@ -17,6 +17,55 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgid_plural "{n} mail accounts, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "One message was not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "{foreign} messages were not moved: this account cannot take mail from another"
+msgstr ""
+
+msgid "View All {n} Unread in Inboxes"
+msgid_plural "View All {n} Unread in Inboxes"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "The dock and the app’s own windows keep the old icon until it restarts."
 msgstr ""
 
@@ -274,51 +323,4 @@ msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
 msgid "Looks in the system address books and the Hylki Address Book."
-msgstr ""
-
-msgid "Adds the folder’s unread mail to the tray icon’s count."
-msgstr ""
-
-msgid "Run only when you apply filters"
-msgstr ""
-
-msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
-msgstr ""
-
-msgid "Incoming server"
-msgstr ""
-
-msgid "Enter a client ID first, and the endpoints for a custom provider."
-msgstr ""
-
-msgid "Move or copy mail here from any account."
-msgstr ""
-
-msgid "Shared Mailboxes"
-msgstr ""
-
-msgid "Microsoft 365 mailboxes your organization shares with an account from GNOME Online Accounts."
-msgstr ""
-
-msgid "Add…"
-msgstr ""
-
-msgid "Each lists the messages that match its conditions, in the sidebar under the unified rows."
-msgstr ""
-
-msgid "{n} tag is in use in your mailboxes but not set up here."
-msgid_plural "{n} tags are in use in your mailboxes but not set up here."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "How the server stores the tag, without spaces. Thunderbird’s built-in tags are $label1 to $label5."
-msgstr ""
-
-msgid "Your JMAP server’s address or session URL. No SMTP settings needed."
-msgstr ""
-
-msgid "Your Stalwart server’s address. No SMTP settings needed."
-msgstr ""
-
-msgid "Enter a client ID and sign in before saving."
 msgstr ""

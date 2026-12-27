@@ -1790,6 +1790,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Adjunta fitxers"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Negreta"
+
+msgid "Italic"
+msgstr "Cursiva"
+
+msgid "Underline"
+msgstr "Subratllat"
+
+msgid "Insert Emoji"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Enganxa com a text pla"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Envia"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Next"
+msgstr "Següent"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr "Escriptura"
+
+#. Time.
+msgid "Calendar"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -4077,14 +4162,8 @@ msgstr[1] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Anterior"
-
 msgid "No preview available"
 msgstr ""
-
-msgid "Next"
-msgstr "Següent"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} de {total}"
@@ -4306,9 +4385,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr ""
-
 msgid "New Task"
 msgstr ""
 
@@ -4317,10 +4393,6 @@ msgstr ""
 
 msgid "Title"
 msgstr "Càrrec"
-
-#. Time.
-msgid "Calendar"
-msgstr ""
 
 msgid "Task list"
 msgstr ""
@@ -4447,9 +4519,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -4568,9 +4637,6 @@ msgid "URL"
 msgstr ""
 
 msgid "Notes"
-msgstr ""
-
-msgid "Delete Event"
 msgstr ""
 
 msgid "Every"
@@ -5470,9 +5536,6 @@ msgstr "{name} (enllaç)"
 msgid "Uploading…"
 msgstr "S'està pujant…"
 
-msgid "Attach Files"
-msgstr "Adjunta fitxers"
-
 msgid "Attach {name}"
 msgstr "Adjunta {name}"
 
@@ -5855,9 +5918,6 @@ msgstr "Mou aquest esborrany a la paperera"
 
 msgid "Delete Draft"
 msgstr "Suprimeix l'esborrany"
-
-msgid "Send"
-msgstr "Envia"
 
 msgid "Send options"
 msgstr ""
@@ -6660,9 +6720,6 @@ msgstr "Mou-te"
 
 msgid "Act on a message"
 msgstr "Actua sobre un missatge"
-
-msgid "Writing"
-msgstr "Escriptura"
 
 msgid "Everything else"
 msgstr "Tota la resta"
@@ -9154,15 +9211,6 @@ msgstr "Encapçalament 3"
 msgid "Preformatted"
 msgstr "Preformatat"
 
-msgid "Bold"
-msgstr "Negreta"
-
-msgid "Italic"
-msgstr "Cursiva"
-
-msgid "Underline"
-msgstr "Subratllat"
-
 msgid "Strikethrough"
 msgstr "Ratllat"
 
@@ -11140,13 +11188,7 @@ msgstr "Recomprimeix a aquesta mida en enviar"
 msgid "Paste with Formatting"
 msgstr "Enganxa amb format"
 
-msgid "Paste as Plain Text"
-msgstr "Enganxa com a text pla"
-
 msgid "Cut"
-msgstr ""
-
-msgid "Insert Emoji"
 msgstr ""
 
 msgid "Email Client"

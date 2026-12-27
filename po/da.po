@@ -1828,6 +1828,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Vedhæft filer"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Fed"
+
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Underline"
+msgstr "Understreget"
+
+msgid "Insert Emoji"
+msgstr "Indsæt emoji"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Indsæt som ren tekst"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Send"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Ny begivenhed"
+
+msgid "Go to Today"
+msgstr "Gå til i dag"
+
+msgid "Previous"
+msgstr "Forrige"
+
+msgid "Next"
+msgstr "Næste"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "Slet begivenhed"
+
+msgid "Writing"
+msgstr "Skrivning"
+
+#. Time.
+msgid "Calendar"
+msgstr "Kalender"
+
 msgid "Back"
 msgstr "Tilbage"
 
@@ -4182,14 +4267,8 @@ msgstr[1] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Forrige"
-
 msgid "No preview available"
 msgstr "Ingen forhåndsvisning tilgængelig"
-
-msgid "Next"
-msgstr "Næste"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} af {total}"
@@ -4434,9 +4513,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr "Ny begivenhed"
-
 msgid "New Task"
 msgstr "Ny opgave"
 
@@ -4445,10 +4521,6 @@ msgstr "Åbn i kalender"
 
 msgid "Title"
 msgstr "Titel"
-
-#. Time.
-msgid "Calendar"
-msgstr "Kalender"
 
 msgid "Task list"
 msgstr "Opgaveliste"
@@ -4579,9 +4651,6 @@ msgstr "Send mail til deltagere"
 msgid "New Event Here"
 msgstr "Ny begivenhed her"
 
-msgid "Go to Today"
-msgstr "Gå til i dag"
-
 msgid "No Events Found"
 msgstr "Ingen begivenheder fundet"
 
@@ -4701,9 +4770,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "Noter"
-
-msgid "Delete Event"
-msgstr "Slet begivenhed"
 
 msgid "Every"
 msgstr "Hver"
@@ -5609,9 +5675,6 @@ msgstr "{name} (link)"
 msgid "Uploading…"
 msgstr "Uploader…"
 
-msgid "Attach Files"
-msgstr "Vedhæft filer"
-
 msgid "Attach {name}"
 msgstr "Vedhæft {name}"
 
@@ -6007,9 +6070,6 @@ msgstr "Flyt denne kladde til papirkurven"
 
 msgid "Delete Draft"
 msgstr "Slet kladde"
-
-msgid "Send"
-msgstr "Send"
 
 msgid "Send options"
 msgstr "Afsendelsesindstillinger"
@@ -6820,9 +6880,6 @@ msgstr "Naviger"
 
 msgid "Act on a message"
 msgstr "Handlinger på meddelelser"
-
-msgid "Writing"
-msgstr "Skrivning"
 
 msgid "Everything else"
 msgstr "Øvrige handlinger"
@@ -9344,15 +9401,6 @@ msgstr "Overskrift 3"
 msgid "Preformatted"
 msgstr "Forformateret"
 
-msgid "Bold"
-msgstr "Fed"
-
-msgid "Italic"
-msgstr "Kursiv"
-
-msgid "Underline"
-msgstr "Understreget"
-
 msgid "Strikethrough"
 msgstr "Gennemstreget"
 
@@ -11361,14 +11409,8 @@ msgstr "Komprimér igen til denne størrelse ved afsendelse"
 msgid "Paste with Formatting"
 msgstr "Indsæt med formatering"
 
-msgid "Paste as Plain Text"
-msgstr "Indsæt som ren tekst"
-
 msgid "Cut"
 msgstr "Klip"
-
-msgid "Insert Emoji"
-msgstr "Indsæt emoji"
 
 msgid "Email Client"
 msgstr "Mailklient"

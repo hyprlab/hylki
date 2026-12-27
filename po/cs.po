@@ -1862,6 +1862,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Připojit soubory"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Tučné"
+
+msgid "Italic"
+msgstr "Kurzíva"
+
+msgid "Underline"
+msgstr "Podtržené"
+
+msgid "Insert Emoji"
+msgstr "Vložit emodži"
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Vložit jako prostý text"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Odeslat"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr "Nová událost"
+
+msgid "Go to Today"
+msgstr "Přejít na dnešek"
+
+msgid "Previous"
+msgstr "Předchozí"
+
+msgid "Next"
+msgstr "Další"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr "Smazat událost"
+
+msgid "Writing"
+msgstr "Psaní"
+
+#. Time.
+msgid "Calendar"
+msgstr "Kalendář"
+
 msgid "Back"
 msgstr "Zpět"
 
@@ -4281,14 +4366,8 @@ msgstr[2] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Předchozí"
-
 msgid "No preview available"
 msgstr "Náhled není k dispozici"
-
-msgid "Next"
-msgstr "Další"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} z {total}"
@@ -4535,9 +4614,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr "Upravit úkol"
 
-msgid "New Event"
-msgstr "Nová událost"
-
 msgid "New Task"
 msgstr "Nový úkol"
 
@@ -4546,10 +4622,6 @@ msgstr "Otevřít v kalendáři"
 
 msgid "Title"
 msgstr "Název"
-
-#. Time.
-msgid "Calendar"
-msgstr "Kalendář"
 
 msgid "Task list"
 msgstr "Seznam úkolů"
@@ -4686,9 +4758,6 @@ msgstr "Poslat e-mail účastníkům"
 msgid "New Event Here"
 msgstr "Nová událost zde"
 
-msgid "Go to Today"
-msgstr "Přejít na dnešek"
-
 msgid "No Events Found"
 msgstr "Nebyly nalezeny žádné události"
 
@@ -4809,9 +4878,6 @@ msgstr "URL"
 
 msgid "Notes"
 msgstr "Poznámky"
-
-msgid "Delete Event"
-msgstr "Smazat událost"
 
 msgid "Every"
 msgstr "Každých"
@@ -5737,9 +5803,6 @@ msgstr "{name} (odkaz)"
 msgid "Uploading…"
 msgstr "Nahrávání…"
 
-msgid "Attach Files"
-msgstr "Připojit soubory"
-
 msgid "Attach {name}"
 msgstr "Připojit {name}"
 
@@ -6147,9 +6210,6 @@ msgstr "Přesunout tento koncept do koše"
 
 msgid "Delete Draft"
 msgstr "Smazat koncept"
-
-msgid "Send"
-msgstr "Odeslat"
 
 msgid "Send options"
 msgstr "Možnosti odeslání"
@@ -6986,9 +7046,6 @@ msgstr "Pohyb"
 
 msgid "Act on a message"
 msgstr "Akce se zprávou"
-
-msgid "Writing"
-msgstr "Psaní"
 
 msgid "Everything else"
 msgstr "Vše ostatní"
@@ -9531,15 +9588,6 @@ msgstr "Nadpis 3"
 msgid "Preformatted"
 msgstr "Předformátovaný text"
 
-msgid "Bold"
-msgstr "Tučné"
-
-msgid "Italic"
-msgstr "Kurzíva"
-
-msgid "Underline"
-msgstr "Podtržené"
-
 msgid "Strikethrough"
 msgstr "Přeškrtnuté"
 
@@ -11570,14 +11618,8 @@ msgstr "Při odeslání zkomprimovat na tuto velikost"
 msgid "Paste with Formatting"
 msgstr "Vložit s formátováním"
 
-msgid "Paste as Plain Text"
-msgstr "Vložit jako prostý text"
-
 msgid "Cut"
 msgstr "Vyjmout"
-
-msgid "Insert Emoji"
-msgstr "Vložit emodži"
 
 msgid "Email Client"
 msgstr "E-mailový klient"

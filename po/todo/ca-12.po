@@ -14,6 +14,53 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Forget Passphrase"
+msgstr ""
+
+msgid "gpgsm {version} found."
+msgstr ""
+
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr ""
+
+msgid "No certificate of your own"
+msgstr ""
+
+msgid "Import one with gpgsm --import."
+msgstr ""
+
+msgid "Other People’s Certificates"
+msgstr ""
+
+msgid "{n} certificate, from signed mail or a directory"
+msgid_plural "{n} certificates, from signed mail or a directory"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Ask Again"
+msgstr ""
+
+msgid "All keys"
+msgstr ""
+
+msgid "Not trusted"
+msgstr ""
+
+msgid "Expired or revoked"
+msgstr ""
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr ""
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
 msgid "Look up recipients’ keys"
 msgstr ""
 
@@ -268,49 +315,4 @@ msgid "From every account, shared or not."
 msgstr ""
 
 msgid "Full access"
-msgstr ""
-
-msgid "Every folder but Trash and Junk."
-msgstr ""
-
-msgid "Trash and Junk are hidden until you allow them."
-msgstr ""
-
-msgid "Reset Permissions?"
-msgstr ""
-
-msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
-msgstr ""
-
-msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
-msgstr ""
-
-msgid "Show replies as a tree"
-msgstr ""
-
-msgid "In the one-line list, under the message each one answers."
-msgstr ""
-
-msgid "Move conversations up when you reply"
-msgstr ""
-
-msgid "Only when sorted newest first."
-msgstr ""
-
-msgid "Show all senders"
-msgstr ""
-
-msgid "Off shows only who wrote last."
-msgstr ""
-
-msgid "Show attached messages in full"
-msgstr ""
-
-msgid "Below the message they came with."
-msgstr ""
-
-msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
-msgstr ""
-
-msgid "While it is on, the message list and the reader follow this page in place of their own settings."
 msgstr ""

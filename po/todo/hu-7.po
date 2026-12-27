@@ -16,6 +16,66 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The S/MIME signature does not match; the message may have been altered"
+msgstr ""
+
+msgid "Signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "S/MIME-signed; the signature could not be checked"
+msgstr ""
+
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "Verified sender"
+msgstr ""
+
+msgid "Sender not verified"
+msgstr ""
+
+msgid "Check this sender"
+msgstr ""
+
+msgid "Possible forgery"
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by another address"
+msgstr ""
+
+msgid "Harper is not available for this computer."
+msgstr ""
+
+msgid "Harper is not downloaded. Download it in Settings → Composing."
+msgstr ""
+
+msgid "Harper could not be started: {e}"
+msgstr ""
+
+msgid "Harper’s answer could not be read."
+msgstr ""
+
+msgid "There is no folder to install to."
+msgstr ""
+
 msgid "There is not enough free space: {size} is needed."
 msgstr ""
 
@@ -254,64 +314,4 @@ msgid "Incoming server"
 msgstr ""
 
 msgid "Import Mbox Files"
-msgstr ""
-
-msgid "Import Maildir Folders"
-msgstr ""
-
-msgid "Signed in as {address}, not {email}."
-msgstr ""
-
-msgid "Enter a client ID first, and the endpoints for a custom provider."
-msgstr ""
-
-msgid "Complete the sign-in in the window that opened."
-msgstr ""
-
-msgid "Opening browser… approve access to the directory there."
-msgstr ""
-
-msgid "Approve access to the directory in the window that opened."
-msgstr ""
-
-msgid "Opening browser… approve access to the sensitivity labels there."
-msgstr ""
-
-msgid "Approve access to the sensitivity labels in the window that opened."
-msgstr ""
-
-msgid "✓ Signed in. Save the account to finish."
-msgstr ""
-
-msgid "Access to the directory approved. Save the account to finish."
-msgstr ""
-
-msgid "Access to the directory was not approved: {e}"
-msgstr ""
-
-msgid "Access to the sensitivity labels approved. Save the account to finish."
-msgstr ""
-
-msgid "Access to the sensitivity labels was not approved: {e}"
-msgstr ""
-
-msgid "Drag to reorder them in the sidebar."
-msgstr ""
-
-msgid "Check GNOME Online Accounts for new accounts"
-msgstr ""
-
-msgid "Move or copy mail here from any account."
-msgstr ""
-
-msgid "Shared Mailboxes"
-msgstr ""
-
-msgid "Microsoft 365 mailboxes your organization shares with an account from GNOME Online Accounts."
-msgstr ""
-
-msgid "Add…"
-msgstr ""
-
-msgid "Mail accounts from GNOME Settings. Switch one on to use it."
 msgstr ""

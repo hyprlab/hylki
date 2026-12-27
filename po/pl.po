@@ -1808,6 +1808,91 @@ msgstr ""
 msgid "Close Window"
 msgstr ""
 
+msgid "Attach Files"
+msgstr "Załącz pliki"
+
+msgid "Go to To"
+msgstr ""
+
+msgid "Go to Cc"
+msgstr ""
+
+msgid "Go to Bcc"
+msgstr ""
+
+msgid "Bold"
+msgstr "Pogrubienie"
+
+msgid "Italic"
+msgstr "Kursywa"
+
+msgid "Underline"
+msgstr "Podkreślenie"
+
+msgid "Insert Emoji"
+msgstr ""
+
+msgid "Insert Merge Field"
+msgstr ""
+
+msgid "Paste as Plain Text"
+msgstr "Wklej jako zwykły tekst"
+
+msgid "Find in the Text"
+msgstr ""
+
+msgid "Send"
+msgstr "Wyślij"
+
+msgid "Cancel This Message"
+msgstr ""
+
+msgid "New Event"
+msgstr ""
+
+msgid "Go to Today"
+msgstr ""
+
+msgid "Previous"
+msgstr "Poprzedni"
+
+msgid "Next"
+msgstr "Następny"
+
+msgid "Day View"
+msgstr ""
+
+msgid "Week View"
+msgstr ""
+
+msgid "Month View"
+msgstr ""
+
+msgid "Year View"
+msgstr ""
+
+msgid "List View"
+msgstr ""
+
+msgid "Search Events"
+msgstr ""
+
+msgid "Refresh Calendars"
+msgstr ""
+
+msgid "Open the Selected Event"
+msgstr ""
+
+msgid "Delete Event"
+msgstr ""
+
+msgid "Writing"
+msgstr ""
+
+#. Time.
+msgid "Calendar"
+msgstr ""
+
 msgid "Back"
 msgstr ""
 
@@ -4097,14 +4182,8 @@ msgstr[2] ""
 msgid "Version {n}"
 msgstr ""
 
-msgid "Previous"
-msgstr "Poprzedni"
-
 msgid "No preview available"
 msgstr ""
-
-msgid "Next"
-msgstr "Następny"
 
 msgid "{name} · {current} of {total}"
 msgstr "{name} · {current} z {total}"
@@ -4326,9 +4405,6 @@ msgstr ""
 msgid "Edit Task"
 msgstr ""
 
-msgid "New Event"
-msgstr ""
-
 msgid "New Task"
 msgstr ""
 
@@ -4336,10 +4412,6 @@ msgid "Open in Calendar"
 msgstr ""
 
 msgid "Title"
-msgstr ""
-
-#. Time.
-msgid "Calendar"
 msgstr ""
 
 msgid "Task list"
@@ -4471,9 +4543,6 @@ msgstr ""
 msgid "New Event Here"
 msgstr ""
 
-msgid "Go to Today"
-msgstr ""
-
 msgid "No Events Found"
 msgstr ""
 
@@ -4593,9 +4662,6 @@ msgid "URL"
 msgstr ""
 
 msgid "Notes"
-msgstr ""
-
-msgid "Delete Event"
 msgstr ""
 
 msgid "Every"
@@ -5475,9 +5541,6 @@ msgstr "{name} (odnośnik)"
 msgid "Uploading…"
 msgstr "Przesyłanie…"
 
-msgid "Attach Files"
-msgstr "Załącz pliki"
-
 msgid "Attach {name}"
 msgstr "Załącz {name}"
 
@@ -5863,9 +5926,6 @@ msgstr "Przenieś ten szkic do kosza"
 
 msgid "Delete Draft"
 msgstr "Usuń szkic"
-
-msgid "Send"
-msgstr "Wyślij"
 
 msgid "Send options"
 msgstr ""
@@ -6650,9 +6710,6 @@ msgstr "Nawigacja"
 
 msgid "Act on a message"
 msgstr "Działania na wiadomości"
-
-msgid "Writing"
-msgstr ""
 
 msgid "Everything else"
 msgstr "Pozostałe"
@@ -9124,15 +9181,6 @@ msgstr ""
 msgid "Preformatted"
 msgstr ""
 
-msgid "Bold"
-msgstr "Pogrubienie"
-
-msgid "Italic"
-msgstr "Kursywa"
-
-msgid "Underline"
-msgstr "Podkreślenie"
-
 msgid "Strikethrough"
 msgstr "Przekreślenie"
 
@@ -11079,13 +11127,7 @@ msgstr "Skompresuj do tego rozmiaru przy wysyłaniu"
 msgid "Paste with Formatting"
 msgstr "Wklej z formatowaniem"
 
-msgid "Paste as Plain Text"
-msgstr "Wklej jako zwykły tekst"
-
 msgid "Cut"
-msgstr ""
-
-msgid "Insert Emoji"
 msgstr ""
 
 msgid "Email Client"
