@@ -170,20 +170,31 @@ impl Sidebar {
                     prev.skip();
                 }
                 let pending = self.freeze_timer.borrow_mut().take();
+                let repeated = pending.is_some();
                 if let Some(prev) = pending {
-                    // Keep the last visible frame through a burst of rebuilds.
-                    // The live rows are transparent until the timer fires.
                     prev.remove();
-                } else {
+                }
+                if !repeated || (rail_toggle && !freeze.is_visible()) {
                     if !area.is_mapped() || area.width() <= 0 || area.height() <= 0 {
                         return (scroller, saved_scroll);
                     }
                     let live = gtk::WidgetPaintable::new(Some(&area));
-                    freeze.set_paintable(Some(&live.current_image()));
+                    // The previous frame may have lifted before GTK painted
+                    // the live rows again. Never cover them with a blank frame.
+                    let image = live.current_image();
+                    let snapshot = gtk::Snapshot::new();
+                    image.snapshot(&snapshot, area.width() as f64, area.height() as f64);
+                    if snapshot.to_node().is_none() {
+                        return (scroller, saved_scroll);
+                    }
+                    freeze.set_paintable(Some(&image));
                     freeze.set_size_request(area.width(), -1);
                 }
                 freeze.set_opacity(1.0);
-                freeze.set_visible(true);
+                // A folder may have moved under the stationary snapshot.
+                // Don't let a click land on a different, invisible row.
+                freeze.set_can_target(!rail_toggle);
+                freeze.set_visible(rail_toggle || !repeated);
                 if rail_toggle {
                     area.set_opacity(1.0);
                     let target = adw::CallbackAnimationTarget::new({
@@ -206,7 +217,9 @@ impl Sidebar {
                 } else {
                     // The snapshot has a transparent background. Painting the
                     // same glyphs under it doubles their antialiased edges.
-                    area.set_opacity(0.0);
+                    // A second refresh ends the freeze early. Keep the rows
+                    // live until updates have been quiet for one interval.
+                    area.set_opacity(if repeated { 1.0 } else { 0.0 });
                     let timer =
                         gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(80), {
                             let freeze = freeze.clone();
