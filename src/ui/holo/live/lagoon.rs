@@ -16,7 +16,7 @@ use super::stand::{Place, Places};
 use super::{clouds, Frame, Ready, Set, POOR};
 
 const DUSK: &str = include_str!("dusk.glsl");
-const LAGOON: &str = include_str!("lagoon.glsl");
+const LAGOON: &str = concat!(include_str!("shore.glsl"), include_str!("lagoon.glsl"));
 const KINDS: &str = include_str!("forest.kinds.glsl");
 
 /// How far up the sun is, and to the right of the way it looks.
@@ -54,14 +54,14 @@ pub(super) fn bed(x: f32, y: f32) -> f32 {
 /// The eye stands still over the beach: only the water and the leaves move.
 /// In a window higher than wide it looks more to the left, or the beach would
 /// be out of it.
-fn eye(room: f32) -> Eye {
+pub(super) fn eye(room: f32) -> Eye {
     let aside = 0.23 * ((1.3 - room) / 0.6).clamp(0.0, 1.0);
     Eye::new([0.5, 0.0, 5.2], -aside, -0.082, 37.4_f32.to_radians(), room)
 }
 
 /// The part of the bed the table tells of: from here, this far.
-const FROM: (f32, f32) = (-130.0, -20.0);
-const FIELD: f32 = 360.0;
+pub(super) const FROM: (f32, f32) = (-130.0, -20.0);
+pub(super) const FIELD: f32 = 360.0;
 const CELLS: usize = 640;
 
 /// The part of the beach that shadows are kept for: corner and size.

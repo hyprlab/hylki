@@ -42,9 +42,10 @@
   the whole mode off, with its button and shortcut.
   A computer that is too slow for a scene shows a picture of it.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
-  cards, and for **Coral Reef** and **Rainforest** so far: corals with every polyp,
-  fish with scales, leaves with their veins and drops of rain on them, tufts of
-  moss, sunlight gathered by the waves or falling through the trees in beams, and
+  cards, and for **Coral Reef**, **Rainforest** and **Tropical Island** so far:
+  corals with every polyp, fish with scales, leaves with their veins and drops of
+  rain on them, tufts of moss, waves that break into foam and run up a trodden
+  beach, sunlight gathered by the waves or falling through the trees in beams, and
   soft shadows. On a card that can, shadows, bounced light and reflections are ray
   traced. Pick **Ultra** under **Quality** in **Settings → Holo Mode**, which also
   makes the **Ray tracing** switch available. **High** has the same corals,

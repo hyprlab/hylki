@@ -3180,10 +3180,10 @@ All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars
 rush past.
 
-**Rainforest** and **Coral Reef** are far more work for the graphics card than the
-others when **Quality** is **High** or **Ultra**, or when **Automatic** has chosen
-**High**. Their pictures then have a graphics card icon in the corner,
-which says **Ultra mode compatible**.
+**Tropical Island**, **Rainforest** and **Coral Reef** are far more work for the
+graphics card than the others when **Quality** is **High** or **Ultra**, or when
+**Automatic** has chosen **High**. Their pictures then have a graphics card icon
+in the corner, which says **Ultra mode compatible**.
 
 The background stands still with power saver on.
 
@@ -3211,10 +3211,12 @@ screen.
 - **Quality:** how much there is in the scene, such as stars, grass and leaves.
   **Automatic** is **High**, except on a graphics card that is very slow, where it
   is **Medium**. **High** draws **Coral Reef** with finer corals and animals, and
-  sunlight that the waves gather into a moving net, and **Rainforest** with the
-  veins of the leaves, moss, wet stones and a clear brook. **Medium** has less of
-  everything, and a simpler reef and forest. **Ultra** has the reef and the forest
-  of **High** with smoother shadows, and ray tracing. It is for a strong graphics card and never picked by
+  sunlight that the waves gather into a moving net; **Rainforest** with the
+  veins of the leaves, moss, wet stones and a clear brook; and **Tropical Island**
+  with real waves and foam, footprints in the sand, a small island in the lagoon
+  and clouds the sun shines into. **Medium** has less of everything, and a simpler
+  reef, forest and island. **Ultra** has those three as on **High** with smoother
+  shadows and finer waves, and ray tracing. It is for a strong graphics card and never picked by
   **Automatic**. The other themes look the same on **Ultra** as on **High**. With
   **Resolution** on automatic the scene gets fewer lines when the card cannot keep
   up.

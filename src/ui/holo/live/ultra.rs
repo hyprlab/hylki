@@ -3,6 +3,7 @@
 //! light is traced or guessed for each point of that, gathered over the
 //! pictures that follow each other, and only then made into one.
 
+pub(super) mod bake;
 pub(super) mod card;
 mod growth;
 pub(super) mod rays;

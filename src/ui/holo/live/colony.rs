@@ -753,6 +753,7 @@ pub(super) const CUSHION: usize = 6;
 pub(super) const ROSE: usize = 8;
 pub(super) const TREE: usize = 9;
 pub(super) const LEATHER: usize = 10;
+pub(super) const SOFT: usize = 11;
 pub(super) const PIPES: usize = 12;
 pub(super) const BARREL: usize = 13;
 pub(super) const ANEMONE: usize = 14;

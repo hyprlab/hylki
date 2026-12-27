@@ -23,16 +23,19 @@ pub(super) enum Place {
     Meadow,
     Bliss,
     Island,
+    /// The same island with real waves, for High and, on all but a slow card,
+    /// Automatic.
+    FineIsland,
+    /// And with the light followed on its way.
+    UltraIsland,
     Snowfall,
     Vaporwave,
     Rain,
     Forest,
-    /// The same forest with every vein there, for High and, on all but a slow
-    /// card, Automatic.
+    /// The forest, and what it is besides, in the same way.
     FineForest,
-    /// And with the light followed on its way.
     UltraForest,
-    /// The reef, and what it is besides, in the same way.
+    /// And the reef.
     Reef,
     FineReef,
     UltraReef,
@@ -44,7 +47,9 @@ impl Place {
             HoloTheme::Space => Place::Space,
             HoloTheme::Meadow => Place::Meadow,
             HoloTheme::Bliss => Place::Bliss,
-            HoloTheme::Island => Place::Island,
+            HoloTheme::Island if settings.quality == HoloQuality::Ultra => Place::UltraIsland,
+            HoloTheme::Island if settings.quality == HoloQuality::Medium => Place::Island,
+            HoloTheme::Island => Place::FineIsland,
             HoloTheme::Snowfall => Place::Snowfall,
             HoloTheme::Vaporwave => Place::Vaporwave,
             HoloTheme::Rain => Place::Rain,
@@ -60,6 +65,7 @@ impl Place {
     /// The same on a card too slow for High.
     pub(super) fn lighter(self) -> Self {
         match self {
+            Place::FineIsland => Place::Island,
             Place::FineForest => Place::Forest,
             Place::FineReef => Place::Reef,
             _ => self,
@@ -72,7 +78,7 @@ impl Place {
             Place::Plain => [0.030, 0.034, 0.052],
             Place::Space => [0.034, 0.032, 0.070],
             Place::Meadow | Place::Bliss => [0.50, 0.68, 0.90],
-            Place::Island => [0.72, 0.40, 0.44],
+            Place::Island | Place::FineIsland | Place::UltraIsland => [0.72, 0.40, 0.44],
             Place::Snowfall => [0.66, 0.72, 0.82],
             Place::Vaporwave => [0.60, 0.26, 0.68],
             Place::Rain => [0.40, 0.54, 0.66],
@@ -95,6 +101,8 @@ impl Place {
             Place::Meadow => Some(Site::Meadow),
             Place::Bliss => Some(Site::Bliss),
             Place::Island => Some(Site::Lagoon),
+            Place::FineIsland => Some(Site::FineIsland),
+            Place::UltraIsland => Some(Site::UltraIsland),
             Place::Snowfall => Some(Site::Snowfall),
             Place::Vaporwave => Some(Site::Vaporwave),
             Place::Rain => Some(Site::Rain),

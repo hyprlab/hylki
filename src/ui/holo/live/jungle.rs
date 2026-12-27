@@ -2,7 +2,6 @@
 //! moss there, the sun through the roof of the leaves, and light that is
 //! followed on its way. It is drawn step by step as the fine reef is.
 
-mod bake;
 mod flora;
 mod leaf;
 mod plan;
@@ -20,6 +19,7 @@ use super::forest::{brook, rain};
 use super::shape::{cross, dot, faces, unit, Shape, PARTS, V3};
 use super::sky::program;
 use super::stand::Stand;
+use super::ultra::bake::{self, Slabs};
 use super::ultra::card::{Ids, Shares};
 use super::ultra::rays::{Follows, Rays, Thing, LIVES};
 use super::ultra::settle::{Film, Settle, Shade, Sheets, Shot};
@@ -39,6 +39,9 @@ const FRAME: &str = include_str!("jungle/frame.glsl");
 const SUN: V3 = [-0.2604, 0.5809, 0.7712];
 /// The points of the picture from the sun, a side.
 const SHADE: i32 = 3072;
+
+/// The forest as rays meet it.
+const SLABS: Slabs = Slabs { fine: 0.0022, coarse: 0.0050, least: 1.5, cuts: &[3.4, 4.6, 6.0, 7.6, 9.6, 12.5, 18.0], sun: SUN, mid: [0.0, 9.5, 2.0], dense: 84.0 };
 
 /// What rays.comp is told of each picture.
 #[repr(C)]
@@ -83,7 +86,7 @@ impl Built {
 
     /// The forest as rays meet it: nothing in it moves.
     fn rays(&self, on: (Shares, Ids)) -> Result<Rays, String> {
-        let all = bake::baked(&self.planted.crowd, &self.planted.solid, &self.soil);
+        let all = bake::baked(&SLABS, &self.planted.crowd, &self.planted.solid, &self.soil);
         let shapes: Vec<(&Shape, u32)> = all.iter().map(|s| (s, LIVES)).collect();
         let still = [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0];
         let things: Vec<Thing> = (0..all.len()).map(|shape| Thing { shape, hue: 0, stands: still }).collect();

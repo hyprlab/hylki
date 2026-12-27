@@ -18,6 +18,7 @@ mod forest;
 mod garden;
 mod ground;
 mod guests;
+mod island;
 mod jungle;
 mod lagoon;
 mod leaves;
@@ -66,6 +67,8 @@ enum Parts {
     Meadow(meadow::Built),
     Bliss(bliss::Built),
     Lagoon(lagoon::Built),
+    FineIsland(Arc<island::Built>),
+    UltraIsland(Arc<island::Built>),
     Vapor(vapor::Built),
     Rain(rain::Built),
     Forest(forest::Built),
@@ -83,6 +86,8 @@ pub(super) enum Site {
     Meadow,
     Bliss,
     Lagoon,
+    FineIsland,
+    UltraIsland,
     Snowfall,
     Vaporwave,
     Rain,
@@ -102,6 +107,8 @@ impl Site {
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
             Site::Bliss => Parts::Bliss(bliss::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
+            Site::FineIsland => Parts::FineIsland(Arc::new(island::Built::new())),
+            Site::UltraIsland => Parts::UltraIsland(Arc::new(island::Built::new())),
             Site::Snowfall => Parts::Winter(winter::Built::new()),
             Site::Vaporwave => Parts::Vapor(vapor::Built::new()),
             Site::Rain => Parts::Rain(rain::Built::new()),
@@ -285,6 +292,13 @@ fn on_the_card(gl: &Gl, built: &Built) -> Result<Box<dyn Set>, String> {
         Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
         Parts::Bliss(b) => Box::new(bliss::Bliss::new(gl, b)?),
         Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
+        Parts::FineIsland(b) | Parts::UltraIsland(b) => match island::Island::new(gl, b, matches!(built.0, Parts::FineIsland(_))) {
+            Ok(island) => Box::new(island),
+            Err(e) => {
+                tracing::warn!(target: "hylki::holo", "the island as Medium has it: {e}");
+                Box::new(lagoon::Lagoon::new(gl, &lagoon::Built::new())?)
+            }
+        },
         Parts::Rain(b) => Box::new(rain::Rain::new(gl, b)?),
         Parts::Forest(b) => Box::new(forest::Forest::new(gl, b)?),
         Parts::FineForest(b) | Parts::UltraForest(b) => match jungle::Jungle::new(gl, b, matches!(built.0, Parts::FineForest(_))) {
