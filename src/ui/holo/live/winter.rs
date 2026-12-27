@@ -12,8 +12,9 @@ use super::bare::{beech, birch, boulder, bush, fallen, straw, stump};
 use super::clouds::{self, SIDE};
 use super::conifers::{pine, spruce, Habit, Seen};
 use super::eye::Eye;
-use super::flock::{Bird, Pose};
-use super::limbs::{limb, lands_on};
+use super::flock::{any, Bird};
+use super::joints::Pose;
+use super::limbs::limb;
 use super::shape::{faces, rough, step, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
@@ -298,7 +299,7 @@ impl Built {
             let block = s.spawn(clouds::block);
             let grove = plant();
             let land = snow(&grove.crowns);
-            let birds = haunts::Built::new(&|at| lands_on(&grove.crowd, stands, ground, at));
+            let birds = haunts::Built::new(&grove.crowd, any());
             Self { crowd: grove.crowd, ground: land, birds, block: block.join().expect("the block") }
         })
     }
@@ -487,10 +488,10 @@ impl Set for Winter {
     }
 }
 
-/// The birds here and the boles they keep clear of.
+/// The birds here.
 #[cfg(test)]
-pub(super) fn flock() -> (Vec<Bird>, Vec<([f32; 3], f32)>) {
-    (haunts::Built::new(&|p| p[2] - 0.05).flock, haunts::BOLES.to_vec())
+pub(super) fn flock(seed: u32) -> Vec<Bird> {
+    haunts::Built::new(&plant().crowd, seed).flock
 }
 
 #[cfg(test)]

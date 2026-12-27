@@ -1,10 +1,8 @@
-//! Bare limbs with snow on them, which birds know their places on, and how
-//! high something comes to rest that sits down in a wood.
+//! Bare limbs with snow on them, which the birds come to.
 
 use super::bare::TWIG;
 use super::conifers::{what, SNOW};
-use super::shape::{add, cross, mix, noise, step, times, unit, Dice, Shape, POINT, V3};
-use super::stand::{Crowd, Place};
+use super::shape::{add, cross, mix, noise, step, times, unit, Dice, Shape, V3};
 
 /// A thing as it is drawn, and as rays meet it.
 #[derive(Default)]
@@ -126,13 +124,16 @@ fn through(way: &[V3], t: f32) -> V3 {
     })
 }
 
+/// The same with the bends that make the `n`th of them its own.
+fn crooked(n: usize, way: &[V3], t: f32) -> V3 {
+    let k = n as f32 * 7.0;
+    add(through(way, t), [0.0, 0.03 * (noise(t * 6.0, k, 5) - 0.5), 0.05 * (noise(t * 7.0, k + 3.0, 6) - 0.5)])
+}
+
 /// The `n`th limb of a wood, with its twigs and what snow is left on it.
 pub(super) fn limb(n: usize, Limb { way, r, bare }: &Limb) -> Both {
     let (mut into, mut dice) = (Both::default(), Dice::new(400 + n as u32));
-    let crooked = |t: f32| {
-        let k = n as f32 * 7.0;
-        add(through(way, t), [0.0, 0.03 * (noise(t * 6.0, k, 5) - 0.5), 0.05 * (noise(t * 7.0, k + 3.0, 6) - 0.5)])
-    };
+    let crooked = |t: f32| crooked(n, way, t);
     let path: Vec<V3> = (0..=40).map(|i| crooked(i as f32 / 40.0)).collect();
     let thick = |t: f32| r * (1.0 - 0.72 * t) * (0.92 + 0.22 * noise(t * 23.0, n as f32, 7));
     let radii: Vec<f32> = (0..=40).map(|i| thick(i as f32 / 40.0)).collect();
@@ -163,44 +164,8 @@ pub(super) fn limb(n: usize, Limb { way, r, bare }: &Limb) -> Both {
     into
 }
 
-/// How high something would come to rest that is let go of at a place: on
-/// what stands there, each `turned` as its shaders have it, or on the `land`.
-pub(super) fn lands_on(crowd: &Crowd, turned: fn(&Place) -> [f32; 12], land: impl Fn(f32, f32) -> f32, [x, y, from]: V3) -> f32 {
-    let mut best = land(x, y);
-    for (kind, (first, count)) in crowd.kinds.iter().zip(&crowd.places.runs) {
-        for place in &crowd.places.all[*first as usize..(first + count) as usize] {
-            if (place[0][0] - x).hypot(place[0][1] - y) > 6.0 && place[0][0] != 0.0 {
-                continue;
-            }
-            let m = turned(place);
-            let at = |i: u32| -> V3 {
-                let p = &kind.points[i as usize * POINT..];
-                std::array::from_fn(|r| m[4 * r] * p[0] + m[4 * r + 1] * p[1] + m[4 * r + 2] * p[2] + m[4 * r + 3])
-            };
-            for t in kind.order.as_chunks::<3>().0 {
-                let a = at(t[0]);
-                if (a[0] - x).abs() > 0.6 || (a[1] - y).abs() > 0.6 || a[2] > from + 0.6 {
-                    continue;
-                }
-                let (b, c) = (at(t[1]), at(t[2]));
-                let all = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-                let v = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / all;
-                let w = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / all;
-                if v >= 0.0 && w >= 0.0 && v + w <= 1.0 {
-                    let z = a[2] + (b[2] - a[2]) * v + (c[2] - a[2]) * w;
-                    if z < from && z > best {
-                        best = z;
-                    }
-                }
-            }
-        }
-    }
-    best
-}
-
-/// Where a bird's feet are on a limb, and which way that goes there.
-pub(super) fn on_limb(limb: &Limb, which: usize) -> (V3, V3) {
-    let t = limb.bare[which];
-    let (at, next) = (through(limb.way, t), through(limb.way, (t + 0.05).min(1.0)));
+/// Where the `n`th limb is at `t` of its way, and which way it goes there.
+pub(super) fn limb_at(n: usize, limb: &Limb, t: f32) -> (V3, V3) {
+    let (at, next) = (crooked(n, limb.way, t), crooked(n, limb.way, (t + 0.05).min(1.0)));
     (at, unit(std::array::from_fn(|c| next[c] - at[c])))
 }

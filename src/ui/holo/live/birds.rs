@@ -9,8 +9,8 @@ use super::shape::{add, cross, mix, noise, on, step, sub, times, unit, Curve, Di
 /// What a bird has: soft feathers, those it flies with, horn, and eyes.
 pub(super) const DOWN: f32 = 20.0;
 const VANE: f32 = 21.0;
-const HORN: f32 = 22.0;
-const EYE: f32 = 23.0;
+pub(super) const HORN: f32 = 22.0;
+pub(super) const EYE: f32 = 23.0;
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub(super) enum Kind {
@@ -30,14 +30,20 @@ pub(super) const TORSO: usize = 0;
 pub(super) const HEAD: usize = 1;
 pub(super) const TAIL: usize = 2;
 pub(super) const FOLDED: usize = 3;
-pub(super) const LEGS: usize = 4;
-pub(super) const EYES: usize = 5;
-pub(super) const ARM: usize = 6;
-pub(super) const HAND: usize = 7;
+pub(super) const EYES: usize = 4;
+pub(super) const ARM: usize = 5;
+pub(super) const HAND: usize = 6;
 /// Those of the other side.
-pub(super) const ARM_R: usize = 8;
-pub(super) const HAND_R: usize = 9;
-pub(super) const PARTS: usize = 10;
+pub(super) const ARM_R: usize = 7;
+pub(super) const HAND_R: usize = 8;
+/// The neck's pieces, from the body up. An owl has no neck to speak of.
+pub(super) const NECK: usize = 9;
+pub(super) const NECKS: usize = 4;
+/// The legs', each left and right.
+pub(super) const THIGH: usize = NECK + NECKS;
+pub(super) const SHANK: usize = THIGH + 2;
+pub(super) const TOES: usize = SHANK + 2;
+pub(super) const PARTS: usize = TOES + 2;
 
 /// How large a bird is and where its parts are joined, in meters.
 pub(super) struct Frame {
@@ -47,25 +53,76 @@ pub(super) struct Frame {
     pub(super) shoulder: V3,
     /// How far out along the arm the hand is joined.
     pub(super) wrist: f32,
-    /// How high it sits over what it holds on to.
+    /// How high its middle is over what it holds on to, and over the ground
+    /// it walks on.
     pub(super) high: f32,
+    pub(super) stands: f32,
+    /// Where the neck leaves the body, and where it comes to the head.
+    pub(super) nape: [V3; 2],
+    /// Where a leg is joined, and how long its two bones are.
+    pub(super) hip: V3,
+    pub(super) thigh: f32,
+    pub(super) shank: f32,
+    /// How far off the middle its feet are.
+    pub(super) apart: f32,
 }
 
 pub(super) fn frame(kind: Kind) -> Frame {
     match kind {
-        Kind::Cardinal | Kind::Hen => Frame { neck: [0.043, 0.0, 0.010], rump: [-0.056, 0.0, 0.004], shoulder: [0.024, 0.024, 0.012], wrist: 0.060, high: 0.040 },
-        Kind::Dove => Frame { neck: [0.074, 0.0, 0.026], rump: [-0.080, 0.0, 0.006], shoulder: [0.038, 0.032, 0.016], wrist: 0.095, high: 0.050 },
-        Kind::Owl => Frame { neck: [0.125, 0.0, 0.004], rump: [-0.120, 0.0, -0.010], shoulder: [0.075, 0.070, 0.020], wrist: 0.210, high: 0.135 },
+        Kind::Cardinal | Kind::Hen => Frame {
+            neck: [0.043, 0.0, 0.010],
+            rump: [-0.056, 0.0, 0.004],
+            shoulder: [0.024, 0.024, 0.012],
+            wrist: 0.060,
+            high: 0.046,
+            stands: 0.060,
+            nape: [[0.034, 0.0, 0.006], [-0.004, 0.0, -0.006]],
+            hip: [-0.016, 0.012, -0.018],
+            thigh: 0.030,
+            shank: 0.026,
+            apart: 0.0115,
+        },
+        Kind::Dove => Frame {
+            neck: [0.074, 0.0, 0.026],
+            rump: [-0.080, 0.0, 0.006],
+            shoulder: [0.038, 0.032, 0.016],
+            wrist: 0.095,
+            high: 0.056,
+            stands: 0.074,
+            nape: [[0.062, 0.0, 0.013], [-0.004, 0.0, -0.005]],
+            hip: [-0.012, 0.017, -0.026],
+            thigh: 0.034,
+            shank: 0.027,
+            apart: 0.0140,
+        },
+        Kind::Owl => Frame {
+            neck: [0.125, 0.0, 0.004],
+            rump: [-0.120, 0.0, -0.010],
+            shoulder: [0.075, 0.070, 0.020],
+            wrist: 0.210,
+            high: 0.140,
+            stands: 0.140,
+            nape: [[0.0; 3]; 2],
+            hip: [-0.055, 0.036, -0.030],
+            thigh: 0.068,
+            shank: 0.052,
+            apart: 0.0360,
+        },
     }
 }
 
+/// How long a piece of the neck is, from its middle to the next one's.
+pub(super) fn neck_long(kind: Kind) -> f32 {
+    if kind == Kind::Dove { 0.0080 } else { 0.0062 }
+}
+
 /// The torso: along it from the breast, 0, to the rump, 1.
-struct Trunk {
-    front: f32,
-    back: f32,
-    wide: &'static Curve,
-    up: &'static Curve,
-    down: &'static Curve,
+pub(super) struct Trunk {
+    pub(super) front: f32,
+    pub(super) back: f32,
+    pub(super) wide: &'static Curve,
+    pub(super) up: &'static Curve,
+    pub(super) down: &'static Curve,
 }
 
 const SMALL: Trunk = Trunk {
@@ -92,14 +149,14 @@ const LARGE: Trunk = Trunk {
 
 impl Trunk {
     /// The skin at `t` along it and an angle from its back, to the left.
-    fn at(&self, t: f32, a: f32) -> V3 {
+    pub(super) fn at(&self, t: f32, a: f32) -> V3 {
         let (s, c) = a.sin_cos();
         let high = if c > 0.0 { on(self.up, t) } else { on(self.down, t) };
         [mix(self.front, self.back, t), on(self.wide, t) * s, high * c]
     }
 
     /// The way out of it there.
-    fn out(&self, t: f32, a: f32) -> V3 {
+    pub(super) fn out(&self, t: f32, a: f32) -> V3 {
         let (t, d) = (t.clamp(0.02, 0.98), 0.015);
         let along = sub(self.at(t + d, a), self.at(t - d, a));
         let round = sub(self.at(t, a + 0.05), self.at(t, a - 0.05));
@@ -115,7 +172,7 @@ impl Trunk {
 }
 
 /// A color in one number: seven bits each of their square roots.
-fn packed(c: V3) -> f32 {
+pub(super) fn packed(c: V3) -> f32 {
     let bits = |v: f32| (v.clamp(0.0, 1.0).sqrt() * 127.0).round();
     bits(c[0]) * 16384.0 + bits(c[1]) * 128.0 + bits(c[2])
 }
@@ -130,6 +187,7 @@ pub(super) fn unpacked(v: f32) -> V3 {
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Tract {
     Body,
+    Neck,
     Head,
     Crest,
     Cover,
@@ -150,6 +208,7 @@ fn paint(kind: Kind, tract: Tract, p: V3, luck: f32) -> V3 {
                 [mix(0.008, red[0], mask), mix(0.007, red[1], mask), mix(0.007, red[2], mask)]
             }
             Tract::Crest => [0.500, 0.018, 0.012],
+            Tract::Neck => [0.585, 0.025, 0.015],
             Tract::Body if p[2] > 0.010 => [mix(0.420, 0.250, step(0.010, 0.022, p[2])), 0.030, 0.024],
             Tract::Body => [0.610, 0.028, 0.016],
             Tract::Cover => [0.330, 0.028, 0.022],
@@ -161,6 +220,7 @@ fn paint(kind: Kind, tract: Tract, p: V3, luck: f32) -> V3 {
                 [mix(0.050, 0.330, mask), mix(0.042, 0.215, mask), mix(0.038, 0.130, mask)]
             }
             Tract::Crest => [0.330, 0.085, 0.050],
+            Tract::Neck => [mix(0.400, 0.270, step(-0.004, 0.010, p[2])), mix(0.255, 0.180, step(-0.004, 0.010, p[2])), 0.125],
             Tract::Body if p[2] > 0.008 => [0.235, 0.165, 0.112],
             Tract::Body => [0.420, 0.270, 0.155],
             Tract::Cover => [0.240, 0.125, 0.085],
@@ -173,6 +233,10 @@ fn paint(kind: Kind, tract: Tract, p: V3, luck: f32) -> V3 {
                 let spot = step(0.0036, 0.0022, (p[0] + 0.0045).hypot((p[2] + 0.0075) * 1.2)) * step(0.004, 0.008, p[1].abs());
                 let c = [mix(0.500, 0.330, crown), mix(0.320, 0.225, crown), mix(0.215, 0.155, crown)];
                 c.map(|v| mix(v, 0.030, spot * 0.9))
+            }
+            Tract::Neck => {
+                let back = step(0.000, 0.012, p[2]);
+                [mix(0.545, 0.340, back), mix(0.330, 0.225, back), mix(0.222, 0.150, back)]
             }
             Tract::Body => {
                 let back = step(-0.004, 0.020, p[2]);
@@ -199,6 +263,7 @@ fn paint(kind: Kind, tract: Tract, p: V3, luck: f32) -> V3 {
                     bars(p[0] * 0.9 + p[2] * 0.5, 0.017, luck)
                 }
             }
+            Tract::Neck => bars(p[0], 0.018, luck),
             Tract::Body if p[2] < 0.012 => {
                 // Bars across the breast, and streaks down the belly.
                 if p[0] > 0.055 {
@@ -226,20 +291,20 @@ fn bars(at: f32, apart: f32, luck: f32) -> V3 {
 }
 
 /// One feather that grows at `root` along `way` on what faces `out`.
-struct Quill {
-    root: V3,
-    way: V3,
-    out: V3,
-    long: f32,
-    wide: f32,
+pub(super) struct Quill {
+    pub(super) root: V3,
+    pub(super) way: V3,
+    pub(super) out: V3,
+    pub(super) long: f32,
+    pub(super) wide: f32,
     /// How far its tip stands off.
-    lifts: f32,
-    kind: f32,
-    open: f32,
-    color: V3,
+    pub(super) lifts: f32,
+    pub(super) kind: f32,
+    pub(super) open: f32,
+    pub(super) color: V3,
 }
 
-fn quill(shape: &mut Shape, q: &Quill) {
+pub(super) fn quill(shape: &mut Shape, q: &Quill) {
     let side = unit(cross(q.out, q.way));
     let out = cross(q.way, side);
     let first = shape.len() as u32;
@@ -556,29 +621,72 @@ fn tail(kind: Kind, dice: &mut Dice) -> Shape {
     shape
 }
 
-/// From the belly to what it holds on to, which is at the middle of it all.
-fn legs(kind: Kind) -> Shape {
-    let high = frame(kind).high;
-    let (apart, r, toe, color) = match kind {
-        Kind::Cardinal | Kind::Hen => (0.0110, 0.0014, 0.0125, [0.120, 0.050, 0.040]),
-        Kind::Dove => (0.0140, 0.0017, 0.0140, [0.420, 0.110, 0.095]),
-        Kind::Owl => (0.0360, 0.0095, 0.0360, [0.420, 0.350, 0.250]),
+/// A leg's upper half in its feathers, its lower half, and its toes. The
+/// first two go along x from the joint they hang on.
+fn leg(kind: Kind, dice: &mut Dice) -> [Shape; 3] {
+    let f = frame(kind);
+    // How thick the feathers are, the bone, and how long a toe is.
+    let (thick, r, toe, color) = match kind {
+        Kind::Cardinal | Kind::Hen => (0.0085, 0.0014, 0.0125, [0.120, 0.050, 0.040]),
+        Kind::Dove => (0.0105, 0.0017, 0.0140, [0.420, 0.110, 0.095]),
+        Kind::Owl => (0.0250, 0.0095, 0.0360, [0.420, 0.350, 0.250]),
     };
-    let mut shape = Shape::default();
     let c = packed(color);
     let tint = |_: f32| [what(HORN, 0.6), 0.5, c, 0.5];
-    for side in [1.0_f32, -1.0] {
-        let y = side * apart;
-        shape.tube(&[[-0.35 * high, y * 0.9, high * 0.85], [-0.22 * high, y, high * 0.42], [0.0, y, r * 1.2]], &[r * 1.9, r * 1.2, r], 7, tint);
-        for a in [-0.45_f32, 0.0, 0.45, std::f32::consts::PI] {
-            let (s, co) = (a + 0.10 * side).sin_cos();
-            let l = if a > 2.0 { toe * 0.75 } else { toe };
-            // Bent over what they hold.
-            let at = |t: f32, z: f32| [l * t * co, y + l * t * s, z];
-            shape.tube(&[at(0.0, r), at(0.45, r * 1.5), at(0.85, r * 0.5), at(1.0, -r * 1.3)], &[r * 0.85, r * 0.80, r * 0.65, r * 0.25], 6, tint);
+    let mut thigh = Shape::default();
+    let long = f.thigh;
+    // From the joint below up into the belly, so that its feathers point down.
+    let at = move |t: f32, a: f32| {
+        let ring = thick * on(&[(0.0, 0.10), (0.12, 0.72), (0.40, 1.0), (0.70, 0.62), (0.92, 0.26), (1.0, 0.06)], t);
+        [mix(-0.10, 0.98, t) * long, ring * a.sin(), ring * a.cos()]
+    };
+    let under = [0.0, 0.0, -0.03];
+    let size = thick * 0.75;
+    thigh.loft((12, 12), |t, a| times(at(t, a), 0.96), |t, a| [what(DOWN, 0.4), 0.5, packed(times(paint(kind, Tract::Body, add(at(t, a), under), 0.4), 0.55)), 0.5]);
+    for i in 0..8 {
+        let t = 0.05 + 0.86 * i as f32 / 8.0;
+        for k in 0..9 {
+            let a = (k as f32 + 0.5 * (i % 2) as f32 + dice.about(0.2)) / 9.0 * std::f32::consts::TAU;
+            let (root, next) = (at(t, a), at((t + 0.10).min(1.0), a));
+            let color = paint(kind, Tract::Body, add([0.0, root[1], root[2] * 0.3], under), dice.roll());
+            quill(&mut thigh, &Quill { root, way: unit(sub(next, root)), out: [0.0, a.sin(), a.cos()], long: size * dice.between(0.9, 1.2), wide: size * 0.40, lifts: 0.08, kind: DOWN, open: 0.7, color });
         }
     }
-    shape
+    let mut shank = Shape::default();
+    shank.tube(&[[-0.06 * f.shank, 0.0, 0.0], [0.5 * f.shank, 0.0, 0.0], [f.shank, 0.0, 0.0]], &[r * 1.45, r * 1.05, r * 1.15], 8, tint);
+    let mut toes = Shape::default();
+    ball(&mut toes, [0.0; 3], r * 1.25, (8, 6), |_, _| 1.0, tint);
+    for a in [-0.45_f32, 0.0, 0.45, std::f32::consts::PI] {
+        let (s, co) = a.sin_cos();
+        let l = if a > 2.0 { toe * 0.75 } else { toe };
+        // Bent over what they hold.
+        let at = |t: f32, z: f32| [l * t * co, l * t * s, z];
+        toes.tube(&[at(0.0, 0.0), at(0.45, r * 0.5), at(0.85, -r * 0.5), at(1.0, -r * 2.3)], &[r * 0.85, r * 0.80, r * 0.65, r * 0.25], 6, tint);
+    }
+    [thigh, shank, toes]
+}
+
+/// The neck's pieces, along x from the body to the head, each with feathers
+/// that lie over the one before.
+fn necks(kind: Kind, dice: &mut Dice, size: f32) -> [Shape; NECKS] {
+    // How wide and high it is where it leaves the body, and at the head.
+    let ((wide, high), (thin, low)) = match kind {
+        Kind::Dove => ((0.0190, 0.0215), (0.0116, 0.0126)),
+        _ => ((0.0172, 0.0178), (0.0138, 0.0142)),
+    };
+    let half = neck_long(kind) * 1.75;
+    std::array::from_fn(|n| {
+        let mut piece = Shape::default();
+        let t = n as f32 / (NECKS - 1) as f32;
+        let (w, h) = (mix(wide, thin, t), mix(high, low, t));
+        let at = move |t: f32, a: f32| {
+            let (ring, along) = (std::f32::consts::PI * t.clamp(0.0, 1.0)).sin_cos();
+            let ring = ring.max(0.0).powf(0.7);
+            [half * along, w * ring * a.sin(), h * ring * a.cos()]
+        };
+        crown(&mut piece, dice, (kind, Tract::Neck), &at, size, half * 2.6);
+        piece
+    })
 }
 
 /// A kind's parts, each about the joint it moves in.
@@ -591,11 +699,11 @@ pub(super) fn build(kind: Kind) -> Vec<Shape> {
     };
     let mut torso = Shape::default();
     plumage(&mut torso, &mut dice, trunk(kind), kind, size);
-    // The neck, which is there whichever way the head is turned.
+    // Where the neck starts, whichever way the head is turned.
     let (mid, half): (V3, V3) = match kind {
-        Kind::Dove => ([0.076, 0.0, 0.012], [0.0225, 0.0185, 0.0245]),
+        Kind::Dove => ([0.068, 0.0, 0.010], [0.0225, 0.0190, 0.0245]),
         Kind::Owl => ([0.120, 0.0, 0.002], [0.050, 0.066, 0.058]),
-        _ => ([0.042, 0.0, 0.007], [0.0160, 0.0165, 0.0175]),
+        _ => ([0.037, 0.0, 0.005], [0.0165, 0.0172, 0.0185]),
     };
     let at = move |t: f32, a: f32| {
         let (ring, along) = (std::f32::consts::PI * t.clamp(0.0, 1.0)).sin_cos();
@@ -607,7 +715,11 @@ pub(super) fn build(kind: Kind) -> Vec<Shape> {
     let (arm_r, hand_r) = (mirrored(&arm), mirrored(&hand));
     let tail = tail(kind, &mut dice);
     let folded = folded(kind, &mut dice);
-    vec![torso, head, tail, folded, legs(kind), eyes, arm, hand, arm_r, hand_r]
+    let mut parts = vec![torso, head, tail, folded, eyes, arm, hand, arm_r, hand_r];
+    parts.extend(necks(kind, &mut dice, size * 0.8));
+    // Left and right of a leg are alike.
+    parts.extend(leg(kind, &mut dice).into_iter().flat_map(|one| [one.clone(), one]));
+    parts
 }
 
 /// A number that is the same for the same two.
@@ -632,7 +744,7 @@ mod tests {
             let all = f.neck[0] + reach(HEAD, 1.0) - f.rump[0] + reach(TAIL, -1.0);
             assert!((all / long - 1.0).abs() < 0.22, "{kind:?} is {all} m long");
             let faces: usize = parts.iter().map(|s| s.order.len() / 3).sum();
-            assert!(faces < 90_000, "{kind:?}: {faces}");
+            assert!(faces < 110_000, "{kind:?}: {faces}");
         }
     }
 

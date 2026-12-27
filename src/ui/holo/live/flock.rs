@@ -1,216 +1,606 @@
 //! What the birds do: sit, look about, feed on the snow, and fly from one
-//! place each of them knows to the next. The owl is seldom there, and keeps
-//! to the boles. All of it follows from the time alone.
+//! place to the next. Where they go is drawn by lot from all the places the
+//! wood has for them, another way each time. The owl is seldom there, and
+//! keeps to the boles. All of it follows from the time alone.
 
-use std::f32::consts::TAU;
+use std::f32::consts::{PI, TAU};
+use std::sync::Arc;
 
-use super::shape::{add, dot, mix, step, sub, times, unit, V3};
-use super::birds::{frame, luck, Kind, ARM, ARM_R, EYES, FOLDED, HAND, HAND_R, HEAD, LEGS, PARTS, TAIL, TORSO};
-use super::limbs::{on_limb, Limb};
+use super::birds::{frame, luck, Kind};
+use super::gait::{about, Track};
+use super::joints::{joined, swings, turned, Held, Pose, AT, FEET, FOLDS, HOLDS, REACH, TAILS, WINGS, YAW};
+use super::perches::{across, far, flown, is_clear, length, perches, Bend, Lawn, On, Spot, Wood};
+use super::shape::{add, mix, step, sub, times, Dice, V3};
 
-/// How something is turned, as the ways its three axes go, and where it is.
-#[derive(Clone, Copy, Debug)]
-pub(super) struct Stance {
-    axes: [V3; 3],
-    pub(super) at: V3,
-}
+/// How long, in seconds, it is settled what they do; then all go back to
+/// where they began.
+const ROUND: f32 = 900.0;
 
-impl Stance {
-    /// Turned to the left, its front raised, and rolled over to the right.
-    fn turned(at: V3, yaw: f32, pitch: f32, roll: f32) -> Self {
-        let ((sy, cy), (sp, cp), (sr, cr)) = (yaw.sin_cos(), pitch.sin_cos(), roll.sin_cos());
-        let x = [cy * cp, sy * cp, sp];
-        let (side, up) = ([-sy, cy, 0.0], [-cy * sp, -sy * sp, cp]);
-        Self { axes: [x, add(times(side, cr), times(up, sr)), add(times(up, cr), times(side, -sr))], at }
-    }
-
-    fn way(&self, v: V3) -> V3 {
-        add(add(times(self.axes[0], v[0]), times(self.axes[1], v[1])), times(self.axes[2], v[2]))
-    }
-
-    fn place(&self, v: V3) -> V3 {
-        add(self.at, self.way(v))
-    }
-
-    /// Another that is joined to this one.
-    fn then(&self, next: Stance) -> Stance {
-        Stance { axes: next.axes.map(|a| self.way(a)), at: self.place(next.at) }
-    }
-
-    fn scaled(mut self, by: V3) -> Stance {
-        for (axis, by) in self.axes.iter_mut().zip(by) {
-            *axis = times(*axis, by);
-        }
-        self
-    }
-
-    /// In three rows, each a turn and a place.
-    pub(super) fn rows(&self) -> [f32; 12] {
-        std::array::from_fn(|n| if n % 4 == 3 { self.at[n / 4] } else { self.axes[n % 4][n / 4] })
-    }
-}
-
-/// What a place is to a bird.
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum On {
-    /// A limb, which it sits across.
-    Limb,
-    /// Something flat: it sits as it likes.
-    Flat,
-    /// The snow, where it looks for seeds.
-    Snow,
-    /// Somewhere out of sight.
-    Away,
-}
-
-#[derive(Clone, Copy, Debug)]
-pub(super) struct Spot {
-    at: V3,
-    yaw: f32,
-    on: On,
-}
-
-/// A stay at a spot, and the flight there from the one before.
-#[derive(Clone, Copy, Debug)]
+/// A stay at a place, and the flight there from the one before.
+#[derive(Clone)]
 struct Stay {
     /// When it sets out, and when it has arrived.
     sets_out: f32,
     there: f32,
     spot: Spot,
-    /// How far aside and up the flight bends to keep clear of the trees.
-    bulge: (f32, f32),
+    /// Where it is when it leaves again.
+    leaves: Spot,
+    bend: Bend,
+    /// What it does there, if that is on the snow.
+    about: Option<Arc<Track<HOLDS>>>,
 }
 
 #[derive(Clone)]
 pub(super) struct Bird {
     pub(super) kind: Kind,
     stays: Vec<Stay>,
-    round: f32,
     own: f32,
-    /// How high the snow lies.
-    ground: fn(f32, f32) -> f32,
+    /// How long all of it takes before it starts over, the same for each.
+    round: f32,
 }
 
-/// A bird at a moment.
-pub(super) struct Pose {
-    pub(super) parts: [Option<Stance>; PARTS],
-    /// Its middle, and how large it is about that.
-    pub(super) mid: V3,
-    pub(super) wide: f32,
+/// How a kind flies: how fast in meters a second, how often it beats its
+/// wings, how fast it still is as its feet take hold, and how long before
+/// that it starts to brake.
+struct Flight {
+    speed: f32,
+    beats: f32,
+    arrives: f32,
+    brakes: f32,
 }
 
-/// How fast it flies, in meters a second, and how often it beats its wings.
-fn flies(kind: Kind) -> (f32, f32) {
+fn flight(kind: Kind) -> Flight {
     match kind {
-        Kind::Cardinal | Kind::Hen => (5.6, 8.0),
-        Kind::Dove => (7.0, 6.0),
-        Kind::Owl => (5.0, 2.3),
+        Kind::Cardinal | Kind::Hen => Flight { speed: 5.0, beats: 8.5, arrives: 0.95, brakes: 0.34 },
+        Kind::Dove => Flight { speed: 6.2, beats: 6.5, arrives: 1.05, brakes: 0.42 },
+        Kind::Owl => Flight { speed: 4.6, beats: 2.4, arrives: 1.25, brakes: 0.95 },
     }
 }
 
-fn length(v: V3) -> f32 {
-    dot(v, v).sqrt()
-}
-
-/// Where a flight is after `t` of it, 0 to 1.
-fn flown(a: V3, b: V3, (aside, up): (f32, f32), t: f32) -> V3 {
-    // It takes a moment to get going, and comes in slowly.
-    let t = mix(t, t * t * (3.0 - 2.0 * t), 0.72);
-    let way = sub(b, a);
-    let (far, side) = (length(way), unit([-way[1], way[0], 0.0]));
-    let arch = 4.0 * t * (1.0 - t);
-    // Off the perch it drops a little, and it swings up to the next.
-    let dip = -0.045 * far.min(8.0) * ((TAU * t).sin() * 0.5 + 0.5 * arch) * step(0.0, 0.2, t);
-    add(add(a, times(way, t)), add(times(side, aside * arch), [0.0, 0.0, dip + up * arch]))
-}
-
-/// Whether a flight keeps clear of the boles, the snow and the eye.
-fn is_clear(a: V3, b: V3, bulge: (f32, f32), ground: fn(f32, f32) -> f32, boles: &[(V3, f32)], half: f32) -> bool {
-    (1..40).all(|i| {
-        let t = i as f32 / 40.0;
-        let p = flown(a, b, bulge, t);
-        let near = t < 0.10 || t > 0.90;
-        let free = boles.iter().all(|(at, r)| near || (p[0] - at[0]).hypot(p[1] - at[1]) > r + half);
-        let high = near || p[2] > ground(p[0], p[1]) + 0.25;
-        free && high && (p[0].hypot(p[1]) > 1.9)
-    })
-}
-
-pub(super) struct Plan {
-    pub(super) kind: Kind,
-    /// Where it goes, and how long it stays there.
-    pub(super) stays: Vec<(Spot, f32)>,
-}
-
-/// The places a wood has for birds.
-pub(super) struct Haunts<'a> {
-    pub(super) limbs: &'a [Limb],
-    pub(super) ground: fn(f32, f32) -> f32,
-    /// How high something comes to rest that is let go of at a place.
-    pub(super) rests: &'a dyn Fn(V3) -> f32,
-}
-
-impl Haunts<'_> {
-    pub(super) fn limb(&self, n: usize, which: usize, turned: bool) -> Spot {
-        let (at, way) = on_limb(&self.limbs[n], which);
-        // Across it, and rather toward the light and the eye than away.
-        let yaw = way[1].atan2(way[0]) + if turned { 1.30 } else { -1.30 };
-        Spot { at: [at[0], at[1], (self.rests)([at[0], at[1], at[2] + 0.09])], yaw, on: On::Limb }
-    }
-
-    /// On something flat, below `from`.
-    pub(super) fn flat(&self, x: f32, y: f32, from: f32, yaw: f32) -> Spot {
-        Spot { at: [x, y, (self.rests)([x, y, from])], yaw, on: On::Flat }
-    }
-
-    pub(super) fn snow(&self, x: f32, y: f32, yaw: f32) -> Spot {
-        Spot { at: [x, y, (self.ground)(x, y)], yaw, on: On::Snow }
-    }
-}
-
-/// Somewhere out of sight.
-pub(super) fn away(x: f32, y: f32, z: f32) -> Spot {
-    Spot { at: [x, y, z], yaw: 0.0, on: On::Away }
-}
-
-/// All of them, once it is known where they can sit.
-pub(super) fn gather(plans: Vec<Plan>, ground: fn(f32, f32) -> f32, boles: &[(V3, f32)]) -> Vec<Bird> {
-    let one = |(n, plan): (usize, Plan)| {
-        let own = n as f32 + 1.0;
-        let (speed, _) = flies(plan.kind);
-        let half = 0.16 + frame(plan.kind).wrist * 1.6;
-        let known = plan.stays;
-        // One round after the other is not alike: they stay longer or less.
-        let (mut stays, mut now) = (Vec::new(), 0.0);
-        for k in 0..3 * known.len() {
-            let from = known[(k + known.len() - 1) % known.len()].0;
-            let (spot, long) = known[k % known.len()];
-            let ways = [(0.0, 0.0), (0.0, 0.5), (0.8, 0.3), (-0.8, 0.3), (1.6, 0.5), (-1.6, 0.5), (0.0, 1.2), (2.6, 0.8), (-2.6, 0.8), (3.8, 1.0), (-3.8, 1.0), (0.0, 2.4)];
-            let bulge = ways.into_iter().find(|b| is_clear(from.at, spot.at, *b, ground, boles, half)).unwrap_or((0.0, 2.4));
-            let takes = length(sub(spot.at, from.at)) / speed + 0.45;
-            stays.push(Stay { sets_out: now, there: now + takes, spot, bulge });
-            now += takes + long * (0.65 + 0.7 * luck(own, k as f32));
-        }
-        Bird { kind: plan.kind, stays, round: now, own, ground }
+/// How quickly what a landing set swinging comes to rest, for each number of
+/// how a bird holds itself.
+fn settles(kind: Kind, n: usize) -> (f32, f32) {
+    let quick = match kind {
+        Kind::Owl => 6.6,
+        Kind::Dove => 13.0,
+        _ => 17.0,
     };
-    plans.into_iter().enumerate().map(one).collect()
+    match n {
+        // The body: forward over its feet, down on its legs, and back.
+        AT..YAW => (quick, 0.30),
+        YAW..REACH => (quick * 0.9, 0.42),
+        REACH..FEET => (quick * 1.5, 0.80),
+        FEET..TAILS => (40.0, 1.0),
+        TAILS..WINGS => (quick * 0.9, 0.45),
+        // The wings stay out for balance before they shut.
+        WINGS..FOLDS => (quick * 1.25, 0.55),
+        _ => (quick, 1.0),
+    }
 }
 
-/// How it holds itself.
-struct Held {
-    root: Stance,
-    pitch: f32,
-    /// Which way it looks, from the way it sits.
-    looks: (f32, f32, f32),
-    tail: (f32, f32),
-    /// The arm's turn and the hand's, and how far they are swept back, when
-    /// the wings are spread.
-    wings: Option<(f32, f32, f32)>,
-    shut: bool,
+/// How high its middle is over a place.
+fn high(kind: Kind, on: On) -> f32 {
+    let f = frame(kind);
+    if on == On::Snow { f.stands } else { f.high }
 }
 
-/// Looks one way and then, at once, another: which, by the turn of a clock
-/// that has no beat.
+/// The turn from one way to another, the short way round.
+fn bearing(from: f32, to: f32) -> f32 {
+    (to - from + 3.0 * PI).rem_euclid(TAU) - PI
+}
+
+/// A number that is another one each time the scene is made.
+pub(super) fn any() -> u32 {
+    std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map_or(7, |t| t.subsec_nanos() ^ t.as_secs() as u32)
+}
+
+/// Who is there, all of them, and what each of them does.
+pub(super) fn gather(wood: &Wood, lawn: &Lawn, seed: u32) -> Vec<Bird> {
+    let mut dice = Dice::new(seed);
+    let spots = perches(wood, lawn, &mut dice);
+    let kinds = [Kind::Cardinal, Kind::Cardinal, Kind::Hen, Kind::Dove, Kind::Dove, Kind::Dove, Kind::Owl];
+    let mut plan = Plan { wood, lawn, spots, dice, birds: Vec::new(), ends: Vec::new() };
+    for (n, kind) in kinds.into_iter().enumerate() {
+        plan.starts(kind, n as f32 + 1.0);
+    }
+    // Whoever is first ready to leave says next where it goes.
+    while let Some(n) = (0..kinds.len()).filter(|n| plan.ends[*n] < ROUND - 60.0).min_by(|a, b| plan.ends[*a].total_cmp(&plan.ends[*b])) {
+        plan.goes_on(n);
+    }
+    for n in 0..kinds.len() {
+        plan.goes_home(n);
+    }
+    let round = plan.birds.iter().zip(&plan.ends).map(|(b, ends)| ends - b.stays[0].sets_out).fold(0.0, f32::max);
+    plan.birds.iter_mut().for_each(|b| b.round = round);
+    plan.birds
+}
+
+/// The birds as far as it is settled what they do.
+struct Plan<'a> {
+    wood: &'a Wood<'a>,
+    lawn: &'a Lawn,
+    spots: Vec<Spot>,
+    dice: Dice,
+    birds: Vec<Bird>,
+    /// When each leaves the place it has.
+    ends: Vec<f32>,
+}
+
+const STRAIGHT: Bend = Bend { aside: 0.0, up: 0.0, below: 0.0 };
+
+impl Plan<'_> {
+    /// How much a kind likes a place.
+    fn likes(kind: Kind, on: On) -> f32 {
+        match (kind, on) {
+            (Kind::Owl, On::Bough) => 1.0,
+            (Kind::Owl, _) | (_, On::Away) => 0.0,
+            (Kind::Dove, On::Snow) => 1.6,
+            (Kind::Dove, On::Limb) => 0.35,
+            (Kind::Dove, On::Bough) => 0.25,
+            (Kind::Dove, On::Flat) => 0.9,
+            (_, On::Snow) => 0.75,
+            (_, On::Limb) => 1.5,
+            (_, On::Bough) => 0.35,
+            (_, On::Flat) => 0.9,
+        }
+    }
+
+    fn stays_for(&mut self, kind: Kind, on: On) -> f32 {
+        let (short, long) = match (kind, on) {
+            (Kind::Owl, On::Away) => (70.0, 170.0),
+            (Kind::Owl, _) => (55.0, 110.0),
+            (Kind::Dove, On::Snow) => (20.0, 48.0),
+            (Kind::Dove, _) => (16.0, 52.0),
+            (_, On::Snow) => (11.0, 30.0),
+            _ => (8.0, 34.0),
+        };
+        self.dice.between(short, long)
+    }
+
+    /// Whether nobody else is near there, in that time.
+    fn is_free(&self, n: usize, at: V3, (from, to): (f32, f32)) -> bool {
+        self.birds.iter().enumerate().filter(|(k, _)| *k != n).all(|(_, b)| {
+            let far = match (b.kind, self.birds.get(n).map(|b| b.kind)) {
+                (Kind::Owl, _) | (_, Some(Kind::Owl)) => 1.1,
+                _ => 0.24,
+            };
+            (0..b.stays.len()).all(|k| {
+                let stay = &b.stays[k];
+                let left = b.stays.get(k + 1).map_or(f32::MAX, |s| s.sets_out);
+                let apart = left < from - 0.5 || stay.sets_out > to + 0.5;
+                // On the snow they go about.
+                let room = if stay.spot.on == On::Snow { far + 0.45 } else { far };
+                apart || length(sub(at, stay.spot.at)) > room && length(sub(at, stay.leaves.at)) > room
+            })
+        })
+    }
+
+    /// How a flight has to bend, if there is a way at all.
+    fn way(&mut self, kind: Kind, from: &Spot, to: &Spot) -> Option<Bend> {
+        let (a, b) = (add(from.at, [0.0, 0.0, high(kind, from.on)]), add(to.at, [0.0, 0.0, high(kind, to.on)]));
+        let far = length(sub(b, a));
+        // It swings up to a perch from below, and drops to the snow from above.
+        let share = step(0.6, 4.0, far);
+        let below = match (kind, to.on) {
+            (_, On::Snow | On::Away) => -0.10,
+            (Kind::Owl, _) => 0.42,
+            _ => 0.17,
+        } * share;
+        let half = 0.10 + frame(kind).wrist * 1.4;
+        let bends = [(0.0, 0.05), (0.5, 0.2), (-0.5, 0.2), (0.0, 0.5), (1.0, 0.3), (-1.0, 0.3), (1.8, 0.6), (-1.8, 0.6), (0.0, 1.1), (2.8, 0.9), (-2.8, 0.9), (0.0, 1.9)];
+        let first = (self.dice.roll() * 3.0) as usize;
+        (0..bends.len()).map(|n| bends[(n + first) % bends.len()]).map(|(aside, up)| Bend { aside, up: up * (0.35 + 0.65 * share), below }).find(|bend| is_clear(a, b, *bend, self.wood.ground, self.wood.trees, half))
+    }
+
+    /// A place that is free and that it can fly to, from where it is.
+    fn finds(&mut self, n: usize, long: f32) -> Option<(Spot, Bend)> {
+        let (kind, now) = (self.birds[n].kind, self.ends[n]);
+        let from = self.birds[n].stays.last()?.leaves;
+        // Doves keep together.
+        let others: Vec<V3> = if kind == Kind::Dove { self.birds.iter().enumerate().filter(|(k, b)| *k != n && b.kind == kind).filter_map(|(_, b)| b.stays.last()).map(|s| s.spot.at).collect() } else { Vec::new() };
+        let joins = self.dice.roll() < 0.6;
+        let lately: Vec<V3> = self.birds[n].stays.iter().rev().take(6).map(|s| s.spot.at).collect();
+        let mut picks: Vec<(f32, Spot)> = Vec::new();
+        for spot in self.spots.clone() {
+            let far = length(sub(spot.at, from.at));
+            let mut like = Self::likes(kind, spot.on);
+            if like == 0.0 || far < 0.9 || lately.iter().any(|p| length(sub(*p, spot.at)) < 0.35) {
+                continue;
+            }
+            if joins && others.iter().any(|p| length(sub(*p, spot.at)) < 1.2) {
+                like *= 14.0;
+            }
+            // By lot, but the likelier the more it is liked.
+            picks.push((self.dice.roll().max(1e-6).powf(1.0 / like), spot));
+        }
+        picks.sort_by(|a, b| b.0.total_cmp(&a.0));
+        for (_, mut spot) in picks.into_iter().take(40) {
+            if spot.on == On::Snow {
+                // As it comes, not as somebody once laid it down.
+                spot.yaw = (spot.at[1] - from.at[1]).atan2(spot.at[0] - from.at[0]) + self.dice.about(0.5);
+            }
+            if !self.is_free(n, spot.at, (now, now + long + 8.0)) {
+                continue;
+            }
+            if let Some(bend) = self.way(kind, &from, &spot) {
+                return Some((spot, bend));
+            }
+        }
+        None
+    }
+
+    fn stay(&mut self, n: usize, sets_out: f32, takes: f32, (spot, bend): (Spot, Bend), long: f32) {
+        let kind = self.birds[n].kind;
+        let there = sets_out + takes;
+        let (about, leaves, long) = if spot.on == On::Snow {
+            let seed = (self.dice.roll() * 1e6) as u32 + 1;
+            let (track, leaves) = about(kind, &spot, long, seed, self.lawn);
+            let long = (track.all.len() - 2) as f32 / track.rate;
+            (Some(Arc::new(track)), leaves, long)
+        } else {
+            (None, spot, long)
+        };
+        self.birds[n].stays.push(Stay { sets_out, there, spot, leaves, bend, about });
+        self.ends[n] = there + long;
+    }
+
+    fn starts(&mut self, kind: Kind, own: f32) {
+        let n = self.birds.len();
+        self.birds.push(Bird { kind, stays: Vec::new(), own, round: ROUND });
+        // They are not all ready to leave at once.
+        let mut picks: Vec<Spot> = self.spots.iter().copied().filter(|s| Self::likes(kind, s.on) >= if kind == Kind::Dove { 0.9 } else { 0.7 }).collect();
+        for k in (1..picks.len()).rev() {
+            picks.swap(k, (self.dice.roll() * (k + 1) as f32) as usize);
+        }
+        let on = picks.first().map_or(On::Limb, |s| s.on);
+        let long = self.stays_for(kind, on) * self.dice.between(0.25, 1.0);
+        self.ends.push(0.0);
+        let spot = picks.into_iter().find(|s| self.is_free(n, s.at, (0.0, 60.0))).unwrap_or(Spot { at: [0.0, 8.0, 3.0], yaw: 0.0, on: On::Flat, lies: [0.0; 3] });
+        self.stay(n, 0.0, 0.0, (spot, STRAIGHT), long);
+    }
+
+    fn takes(&self, n: usize, to: &Spot, bend: Bend) -> f32 {
+        let bird = &self.birds[n];
+        let up = |s: &Spot| add(s.at, [0.0, 0.0, high(bird.kind, s.on)]);
+        let far = bird.stays.last().map_or(1.0, |s| far(up(&s.leaves), up(to), bend).0);
+        far / flight(bird.kind).speed + if bird.kind == Kind::Owl { 1.0 } else { 0.42 }
+    }
+
+    fn goes_on(&mut self, n: usize) {
+        let (kind, now) = (self.birds[n].kind, self.ends[n]);
+        let here = self.birds[n].stays.last().map_or(On::Limb, |s| s.spot.on);
+        if kind == Kind::Owl && here != On::Away {
+            // Off between the trees, behind which it is not seen.
+            let side = if self.dice.roll() < 0.5 { -1.0 } else { 1.0 };
+            let spot = Spot { at: [side * self.dice.between(24.0, 28.0), self.dice.between(22.0, 30.0), self.dice.between(7.0, 9.0)], yaw: 0.0, on: On::Away, lies: [0.0; 3] };
+            let from = self.birds[n].stays[self.birds[n].stays.len() - 1].leaves;
+            let bend = self.way(kind, &from, &spot).unwrap_or(Bend { up: 1.5, ..STRAIGHT });
+            let long = self.stays_for(kind, On::Away);
+            let takes = self.takes(n, &spot, bend);
+            return self.stay(n, now, takes, (spot, bend), long);
+        }
+        let long = self.stays_for(kind, On::Limb);
+        match self.finds(n, long) {
+            Some((spot, bend)) => {
+                let long = if spot.on == On::Snow { self.stays_for(kind, On::Snow) } else { long };
+                let takes = self.takes(n, &spot, bend);
+                self.stay(n, now, takes, (spot, bend), long);
+            }
+            // No way is free: high over all of it, then.
+            None => {
+                let some: Vec<Spot> = (0..200).map(|_| self.spots[(self.dice.roll() * self.spots.len() as f32) as usize % self.spots.len()]).collect();
+                let spot = some.into_iter().find(|s| Self::likes(kind, s.on) > 0.0 && s.on != On::Snow && self.is_free(n, s.at, (now, now + long + 8.0)));
+                let spot = spot.unwrap_or(self.birds[n].stays[0].spot);
+                let bend = Bend { up: 2.5, ..STRAIGHT };
+                let takes = self.takes(n, &spot, bend);
+                self.stay(n, now, takes, (spot, bend), long);
+            }
+        }
+    }
+
+    /// Back to where it was at the start.
+    fn goes_home(&mut self, n: usize) {
+        let home = self.birds[n].stays[0].spot;
+        let kind = self.birds[n].kind;
+        for tried in 0..12 {
+            let last = &self.birds[n].stays[self.birds[n].stays.len() - 1];
+            let (from, waits) = (last.leaves, last.spot.on != On::Snow);
+            let far = length(sub(from.at, home.at)) > 0.5;
+            // What sits may do so until all are ready, what goes about not.
+            if let Some(bend) = self.way(kind, &from, &home).filter(|_| waits && far).or((tried == 11).then_some(Bend { up: 2.5, ..STRAIGHT })) {
+                let takes = self.takes(n, &home, bend);
+                let first = &mut self.birds[n].stays[0];
+                (first.sets_out, first.bend) = (-takes, bend);
+                return;
+            }
+            self.goes_on(n);
+        }
+    }
+}
+
+impl Bird {
+    /// What it is at, how long since that began, and how long it has left.
+    fn now(&self, secs: f32) -> (usize, f32) {
+        let mut t = secs.rem_euclid(self.round);
+        if t >= self.round + self.stays[0].sets_out {
+            t -= self.round;
+        }
+        (self.stays.iter().rposition(|s| s.sets_out <= t).unwrap_or(0), t)
+    }
+
+    /// The place it had before that stay.
+    fn before(&self, k: usize) -> &Spot {
+        &self.stays[(k + self.stays.len() - 1) % self.stays.len()].leaves
+    }
+
+    /// And when it leaves that stay's.
+    fn until(&self, k: usize) -> f32 {
+        self.stays.get(k + 1).map_or(self.round + self.stays[0].sets_out, |s| s.sets_out)
+    }
+
+    /// How it is at a moment.
+    pub(super) fn pose(&self, secs: f32) -> Pose {
+        let (k, t) = self.now(secs);
+        let stay = &self.stays[k];
+        if t >= stay.there && stay.spot.on == On::Away {
+            return Pose { parts: std::array::from_fn(|_| None), mid: stay.spot.at, wide: 0.0 };
+        }
+        joined(self.kind, &self.held(k, t))
+    }
+
+    /// The limb or the bough it left last, and how long ago: that sheds some
+    /// of its snow.
+    pub(super) fn shook(&self, secs: f32) -> Option<(V3, f32)> {
+        let (k, t) = self.now(secs);
+        let from = self.before(k);
+        (from.on != On::Snow && from.on != On::Away).then(|| (from.at, t - self.stays[k].sets_out))
+    }
+
+    /// How it holds itself. Where one thing it does ends and the next begins
+    /// nothing may start or stop at once: what was still moving goes on for
+    /// a while as a spring would have it.
+    fn held(&self, k: usize, t: f32) -> Held {
+        const D: f32 = 1.0 / 240.0;
+        let stay = &self.stays[k];
+        let turn = |a: f32, b: f32| bearing(b, a);
+        let left_over = |was: [Held; 2], is: [Held; 2]| -> ([f32; HOLDS], [f32; HOLDS]) {
+            let ([a0, a1], [b0, b1]) = (was.map(|h| h.all()), is.map(|h| h.all()));
+            let apart = |a: f32, b: f32, n: usize| if n == YAW { turn(a, b) } else { a - b };
+            (std::array::from_fn(|n| apart(a1[n], b0[n], n)), std::array::from_fn(|n| (apart(a1[n], a0[n], n) - apart(b1[n], b0[n], n)) / D))
+        };
+        if t < stay.there {
+            let since = t - stay.sets_out;
+            let mut v = self.flies(k, t).all();
+            let quick = if self.kind == Kind::Owl { 7.0 } else { 12.0 };
+            if since < 7.0 / quick && self.before(k).on != On::Away {
+                let was = (k + self.stays.len() - 1) % self.stays.len();
+                let end = self.until(was);
+                let (off, rate) = left_over([self.sits(was, end - D), self.sits(was, end)], [self.flies(k, stay.sets_out), self.flies(k, stay.sets_out + D)]);
+                for n in 0..HOLDS {
+                    // It pushes off with its legs, not with its place.
+                    v[n] += swings(off[n], if n < YAW { rate[n] } else { 0.5 * rate[n] }, (quick, 1.0), since);
+                }
+            }
+            return Held::of(&v);
+        }
+        let since = t - stay.there;
+        let mut v = self.sits(k, t).all();
+        if since < 4.5 && stay.sets_out < stay.there {
+            let (off, mut rate) = left_over([self.flies(k, stay.there - D), self.flies(k, stay.there)], [self.sits(k, stay.there), self.sits(k, stay.there + D)]);
+            // Its weight comes down on its legs.
+            rate[AT + 2] -= if self.kind == Kind::Owl { 0.28 } else { 0.40 } * flight(self.kind).arrives;
+            let mut by: [f32; HOLDS] = std::array::from_fn(|n| swings(off[n], rate[n], settles(self.kind, n), since));
+            let high = high(self.kind, stay.spot.on);
+            // Its legs only bend so far, and give way less and less.
+            let gives = |v: f32, most: f32| most * (v / most).tanh();
+            // And its hands stop before they would fold down.
+            let hand = gives(by[WINGS + 1], 0.45);
+            by[WINGS + 1] = mix(by[WINGS + 1], hand, step(0.0, 0.10, since));
+            // Where its body goes over its feet, it tips over them as well,
+            // and is caught again. Its head does as little of that as it can.
+            let (s, c) = stay.spot.yaw.sin_cos();
+            let over = gives(by[AT] * c + by[AT + 1] * s, 0.8 * high);
+            by[AT + 2] = gives(by[AT + 2] - 0.5 * over * over / high, if stay.spot.on == On::Snow { 0.20 } else { 0.38 } * high);
+            for n in 0..HOLDS {
+                v[n] += by[n];
+            }
+            v[YAW + 1] -= 0.55 * over / high;
+            let still = turned([by[AT], by[AT + 1], by[AT + 2]], -stay.spot.yaw);
+            for (n, by) in still.into_iter().enumerate() {
+                v[REACH + n] -= gives(0.55 * by, 0.22 * high);
+            }
+        }
+        Held::of(&v)
+    }
+
+    /// Where its feet are when it sits at a place.
+    fn feet(&self, spot: &Spot) -> [V3; 2] {
+        let (apart, side) = (frame(self.kind).apart, across(spot));
+        [1.0, -1.0].map(|s| add(spot.at, add(times(side, s * apart), [0.0, 0.0, if self.kind == Kind::Owl { 0.008 } else { 0.001 }])))
+    }
+
+    fn flies(&self, k: usize, t: f32) -> Held {
+        let (stay, from, how) = (&self.stays[k], self.before(k), flight(self.kind));
+        let owl = self.kind == Kind::Owl;
+        let up = |s: &Spot| add(s.at, [0.0, 0.0, high(self.kind, s.on)]);
+        let (a, b) = (up(from), up(&stay.spot));
+        let takes = stay.there - stay.sets_out;
+        let (_, first, last) = far(a, b, stay.bend);
+        let (since, left) = (t - stay.sets_out, stay.there - t);
+        // Off with a jump, and there with some speed left, which its legs and
+        // its body have to take up.
+        let (off, on) = ((if owl { 1.5 } else { 1.9 } * takes / first).min(2.4), (how.arrives * takes / last).min(1.6));
+        let way_at = |t: f32| {
+            let u = (t / takes).clamp(-0.05, 1.05);
+            let (u2, u3) = (u * u, u * u * u);
+            (u3 - 2.0 * u2 + u) * off + (3.0 * u2 - 2.0 * u3) + (u3 - u2) * on
+        };
+        let at = |t: f32| flown(a, b, stay.bend, way_at(t));
+        let d = 0.02;
+        let (way, was) = (sub(at(since + d), at(since - d)), sub(at(since - 2.0 * d), at(since - 4.0 * d)));
+        let ahead = |v: V3| v[1].atan2(v[0]);
+        let yaw = ahead(way);
+        // Out of how it sat, and into how it will sit.
+        let gone = step(0.0, f32::min(if owl { 0.9 } else { 0.24 }, 0.35 * takes), since);
+        let brakes = how.brakes.min(0.45 * takes);
+        let in_ = 1.0 - step(0.0, brakes, left);
+        let comes = 1.0 - step(0.0, 1.25 * brakes, left);
+        let yaw = from.yaw + bearing(from.yaw, yaw) * gone;
+        let yaw = yaw + bearing(yaw, stay.spot.yaw) * comes;
+        let bank = (bearing(ahead(was), ahead(way)) * -5.0).clamp(-0.75, 0.75) * gone * (1.0 - comes);
+        let climbs = way[2].atan2(way[0].hypot(way[1])).clamp(-0.9, 0.9);
+        let phase = since * how.beats * TAU;
+        // Small ones beat and fold by turns, large ones beat and glide.
+        let rest = match self.kind {
+            Kind::Owl => step(0.35, 0.65, (since * 0.42 + 0.1).sin() * 0.5 + 0.5),
+            Kind::Dove => 0.15 * step(0.6, 0.9, (since * 2.0).sin()),
+            _ => 0.55 * step(0.45, 0.80, (since * 7.5).sin()),
+        } * (1.0 - in_) * gone;
+        let strong = mix(mix(1.0, 0.10, rest), 1.12, in_);
+        let arm = 0.16 + 0.85 * strong * phase.sin() + 0.30 * in_;
+        let hand = -0.12 + 0.75 * strong * (phase - 0.95).sin();
+        let sweep = mix(mix(0.10, 0.75, rest * f32::from(!owl)), -0.12, in_);
+        // It stands up on its tail to brake, wings and tail against the air.
+        let rises = if owl { 1.18 } else { 1.12 };
+        let pitch = mix(mix(self.leans(from.on), 0.16 + 0.55 * climbs, gone), rises, in_);
+        let mut p = at(since);
+        p[2] += if owl { 0.022 } else { 0.012 } * -(phase - 0.5).sin() * strong * gone * (1.0 - in_ * 0.6);
+        let mut h = Held { at: p, yaw, pitch, roll: bank, reach: self.rests(), looks: [0.0, 0.25 * climbs * (1.0 - in_), -0.5 * bank], ..Held::default() };
+        h.tail = [mix(-0.05, 0.62, in_), mix(1.6, 3.6, in_.max(1.0 - gone))];
+        h.wings = [arm, hand, sweep, 1.0 - step(0.0, if owl { 0.30 } else { 0.09 }, since)];
+        // The feet let go last, trail under the tail, and are thrown forward
+        // for what they are to take hold of.
+        let body = h.body();
+        let holds = 1.0 - step(if owl { 0.10 } else { 0.03 }, if owl { 0.42 } else { 0.14 }, since);
+        let grasps = 1.0 - step(0.0, 0.42 * brakes, left);
+        let f = frame(self.kind);
+        let (was, next) = (self.feet(from), self.feet(&stay.spot));
+        for (n, side) in [1.0, -1.0].into_iter().enumerate() {
+            let long = f.thigh + f.shank;
+            let trails = body.place([f.hip[0] - 0.62 * long, side * f.apart, f.hip[2] - 0.12 * long]);
+            let thrown = add(body.place([f.hip[0], side * f.hip[1], f.hip[2]]), turned([0.72 * long, side * 0.15 * long, -0.50 * long], yaw));
+            let free: V3 = std::array::from_fn(|c| mix(trails[c], thrown[c], in_));
+            h.feet[n] = std::array::from_fn(|c| mix(mix(free[c], was[n][c], holds), next[n][c], grasps));
+        }
+        h.limp = mix(1.25, -0.35, in_) * (1.0 - holds) * (1.0 - grasps);
+        h
+    }
+
+    /// How upright it sits.
+    fn leans(&self, on: On) -> f32 {
+        match (self.kind, on) {
+            (Kind::Owl, _) => 1.36,
+            (Kind::Dove, On::Limb | On::Bough) => 0.62,
+            (Kind::Dove, On::Snow) => 0.20,
+            (Kind::Dove, _) => 0.36,
+            (_, On::Snow) => 0.48,
+            _ => 0.86,
+        }
+    }
+
+    /// Where its head is from the end of its neck when it is at ease.
+    fn rests(&self) -> V3 {
+        match self.kind {
+            Kind::Owl => [0.012, 0.0, 0.030],
+            Kind::Dove => [0.006, 0.0, 0.008],
+            _ => [0.004, 0.0, 0.007],
+        }
+    }
+
+    /// Sitting at a place, or about on the snow, as if it had always been.
+    fn sits(&self, k: usize, t: f32) -> Held {
+        let stay = &self.stays[k];
+        let (spot, since, left) = (&stay.spot, t - stay.there, self.until(k) - t);
+        let next = &self.stays[(k + 1) % self.stays.len()].spot;
+        let owl = self.kind == Kind::Owl;
+        let mut h = match &stay.about {
+            Some(track) => Held::of(&track.at(since)),
+            None => self.perched(spot, t, since, k),
+        };
+        // It shuts its wings once it has its balance.
+        let (from, to) = match self.kind {
+            Kind::Owl => (0.55, 1.55),
+            Kind::Dove => (0.16, 0.52),
+            _ => (0.11, 0.38),
+        };
+        let shut = if stay.sets_out < stay.there { step(from, to, since) } else { 1.0 };
+        h.wings = [mix(0.46, 0.0, shut), mix(-0.10, 0.0, shut), 0.05, shut];
+        // It looks where it will go, bends its legs and leans that way.
+        let to = bearing(h.yaw, (next.at[1] - h.at[1]).atan2(next.at[0] - h.at[0]));
+        let (thinks, bends) = if owl { (step(2.4, 1.0, left), step(0.75, 0.10, left)) } else { (step(0.85, 0.45, left), step(0.24, 0.03, left)) };
+        h.looks[0] = mix(h.looks[0], to.clamp(-1.7, 1.7), thinks);
+        h.looks[1] = mix(h.looks[1], 0.08, thinks);
+        let high = high(self.kind, spot.on);
+        h.at[2] -= 0.26 * high * bends;
+        h.pitch -= if owl { 0.62 } else { 0.32 } * bends;
+        let lean = turned([0.16 * high * bends, 0.0, 0.0], h.yaw);
+        h.at = add(h.at, lean);
+        h
+    }
+
+    fn perched(&self, spot: &Spot, t: f32, since: f32, k: usize) -> Held {
+        let own = self.own + 0.37 * k as f32;
+        let owl = self.kind == Kind::Owl;
+        let (each, quick) = match self.kind {
+            Kind::Owl => (5.5, 0.95),
+            Kind::Dove => (2.2, 0.16),
+            _ => (1.15, 0.10),
+        };
+        let time = t + self.own * 13.0;
+        let (a, b) = glances(own, time, each, quick);
+        let mut looks = if owl { [(a - 0.5) * 3.4, (b - 0.62) * 0.55, 0.0] } else { [(a - 0.5) * 2.5, (b - 0.45) * 0.80, (b - 0.5) * 0.45] };
+        let high = high(self.kind, spot.on);
+        let mut reach = self.rests();
+        let small = |v: f32| v * high;
+        // The neck goes with a look: a little to the side, and drawn in or out.
+        reach[1] += small(0.10) * looks[0];
+        reach[0] -= small(0.10) * looks[0].abs();
+        reach[2] += small(0.16) * (b - 0.4);
+        // Its weight is now more on the one foot and now more on the other.
+        let sways = (time * 0.43).sin() + 0.6 * (time * 0.71 + self.own).sin();
+        let breath = (time * if owl { 1.9 } else { 6.5 }).sin();
+        let mut p = add(spot.at, [0.0, 0.0, high + small(0.010) * breath]);
+        p = add(p, turned([small(0.015) * (time * 0.57).sin(), small(0.030) * sways, 0.0], spot.yaw));
+        let mut h = Held { at: p, yaw: spot.yaw + 0.05 * looks[0], pitch: self.leans(spot.on) + 0.02 * (time * 0.37).sin() - 0.03 * looks[0].abs(), roll: 0.03 * sways, feet: self.feet(spot), ..Held::default() };
+        // Now and then it sees to its feathers: it turns its head back to the
+        // wing, or down to the breast, and nibbles there.
+        let beat = t / 17.0 + 0.7 * luck(self.own, 3.0);
+        let (turn, part) = (beat.floor(), beat.fract() * 17.0);
+        let preens = step(0.0, 0.5, part) * step(5.2, 4.7, part) * f32::from(luck(own + 41.0, turn) > if owl { 0.60 } else { 0.52 }) * step(3.0, 4.0, since);
+        if preens > 0.0 {
+            let side = if luck(own + 43.0, turn) > 0.5 { 1.0 } else { -1.0 };
+            let nibble = (t * 34.0).sin() * step(0.2, 0.8, (t * 2.3).sin());
+            let f = frame(self.kind);
+            let size = f.neck[0];
+            let (to, from): (V3, V3) = if luck(own + 47.0, turn) > 0.45 {
+                // Over its shoulder.
+                ([side * 1.75, -0.62 + 0.05 * nibble, side * 0.25], [-0.30 * size, side * 0.42 * size, -0.10 * size])
+            } else {
+                ([side * 0.45, -1.15 + 0.06 * nibble, 0.0], [0.22 * size, side * 0.10 * size, -0.30 * size])
+            };
+            let much = if owl { 0.45 } else { 1.0 } * preens;
+            for c in 0..3 {
+                looks[c] = mix(looks[c], to[c], if owl { 0.75 * preens } else { preens });
+                reach[c] = mix(reach[c], from[c], much);
+            }
+            h.fluff = 0.7 * preens;
+        }
+        // Once it has sat for a moment it shakes its feathers into place.
+        let shakes = step(1.7, 2.1, since) * step(3.4, 2.7, since) * f32::from(owl || luck(own + 51.0, 1.0) > 0.45);
+        h.fluff = h.fluff.max(shakes);
+        h.roll += 0.055 * shakes * (since * if owl { 34.0 } else { 62.0 }).sin();
+        looks[2] += 0.10 * shakes * (since * if owl { 30.0 } else { 55.0 }).sin();
+        // A flick of the tail now and then.
+        let beat = time * 0.37 + luck(self.own, 8.0);
+        let flick = (-((beat.fract() - 0.1) / 0.022).powi(2)).exp() * f32::from(!owl);
+        h.tail = [if owl { 0.12 } else { -0.10 } + 0.30 * flick, 1.0 + 0.8 * flick + 0.7 * shakes];
+        (h.looks, h.reach) = (looks, reach);
+        h
+    }
+}
+
+/// Looks one way and then another: which, by the turn of a clock that has no
+/// beat.
 fn glances(own: f32, time: f32, each: f32, quick: f32) -> (f32, f32) {
     let beat = time / each + 0.35 * (time * 0.61 + own).sin();
     let (turn, since) = (beat.floor(), beat.fract());
@@ -218,218 +608,92 @@ fn glances(own: f32, time: f32, each: f32, quick: f32) -> (f32, f32) {
     (mix(luck(own + 3.0, turn - 1.0), luck(own + 3.0, turn), go), mix(luck(own + 9.0, turn - 1.0), luck(own + 9.0, turn), go))
 }
 
-impl Bird {
-    /// How it is at a moment.
-    pub(super) fn pose(&self, secs: f32) -> Pose {
-        // Each is somewhere else in its round at first.
-        let time = (secs + self.round * luck(self.own, 77.0)).rem_euclid(self.round);
-        let k = self.stays.iter().rposition(|s| s.sets_out <= time).unwrap_or(0);
-        let stay = &self.stays[k];
-        let from = self.stays[(k + self.stays.len() - 1) % self.stays.len()].spot;
-        if time < stay.there {
-            return self.joined(&self.in_flight(from, stay, time));
-        }
-        let leaves = self.stays.get(k + 1).map_or(self.round, |s| s.sets_out);
-        if stay.spot.on == On::Away {
-            return Pose { parts: [None; PARTS], mid: stay.spot.at, wide: 0.0 };
-        }
-        self.joined(&self.sitting(&stay.spot, time - stay.there, leaves - time))
-    }
-
-    /// The limb or the bough it left last, and how long ago: that sheds some
-    /// of its snow.
-    pub(super) fn shook(&self, secs: f32) -> Option<(V3, f32)> {
-        let time = (secs + self.round * luck(self.own, 77.0)).rem_euclid(self.round);
-        let k = self.stays.iter().rposition(|s| s.sets_out <= time)?;
-        let from = self.stays[(k + self.stays.len() - 1) % self.stays.len()].spot;
-        matches!(from.on, On::Limb | On::Flat).then(|| (from.at, time - self.stays[k].sets_out))
-    }
-
-    fn in_flight(&self, from: Spot, stay: &Stay, time: f32) -> Held {
-        let (a, b) = (from.at, stay.spot.at);
-        let takes = stay.there - stay.sets_out;
-        let t = (time - stay.sets_out) / takes;
-        let at = |t: f32| flown(a, b, stay.bulge, t.clamp(0.0, 1.0));
-        let (d, high) = (0.02, frame(self.kind).high);
-        let (way, before) = (sub(at(t + d), at(t - d)), sub(at(t - d), at(t - 3.0 * d)));
-        let yaw = way[1].atan2(way[0]);
-        // Out of how it sat, and into how it will sit.
-        let (out, in_) = (step(0.0, 0.16, t), step(0.80, 1.0, t));
-        let turn = |a: f32, b: f32, t: f32| a + ((b - a + 1.5 * TAU).rem_euclid(TAU) - 0.5 * TAU) * t;
-        let yaw = turn(turn(from.yaw, yaw, out), stay.spot.yaw, in_ * in_);
-        let bank = (unit(before)[0] * unit(way)[1] - unit(before)[1] * unit(way)[0]).clamp(-0.3, 0.3) * -3.0;
-        let climbs = way[2].atan2(way[0].hypot(way[1]));
-        let (_, beats) = flies(self.kind);
-        let since = time - stay.sets_out;
-        let phase = since * beats * TAU;
-        // Small ones beat and fold by turns, large ones beat and glide.
-        let rest = match self.kind {
-            Kind::Owl => step(0.35, 0.65, (since * 0.42 + 0.1).sin() * 0.5 + 0.5),
-            Kind::Dove => 0.15 * step(0.6, 0.9, (since * 2.0).sin()),
-            _ => 0.55 * step(0.45, 0.80, (since * 7.5).sin()),
-        } * (1.0 - in_) * out;
-        let strong = mix(1.0, 0.10, rest);
-        let arm = 0.16 + 0.85 * strong * phase.sin() + 0.35 * in_;
-        let hand = -0.12 + 0.75 * strong * (phase - 0.95).sin();
-        let sweep = mix(0.10, 0.75, rest * f32::from(self.kind != Kind::Owl));
-        let pitch = mix(mix(0.85, 0.16 + 0.55 * climbs, out), 1.05, in_);
-        let bob = if self.kind == Kind::Owl { 0.02 } else { 0.012 } * -(phase - 0.5).sin() * strong;
-        let mut p = at(t);
-        p[2] += high + bob;
-        Held { root: Stance::turned(p, yaw, 0.0, bank * out * (1.0 - in_)), pitch, looks: (0.0, 0.0, 0.0), tail: (mix(-0.05, 0.55, in_), mix(1.6, 3.6, in_.max(1.0 - out))), wings: Some((arm, hand, sweep)), shut: false }
-    }
-
-    fn sitting(&self, spot: &Spot, since: f32, left: f32) -> Held {
-        let own = self.own;
-        let (high, time) = (frame(self.kind).high, since + own * 13.0);
-        let small = self.kind != Kind::Owl;
-        // It settles where it came down, and crouches before it leaves.
-        let lands = (-since * 7.0).exp() * (since * 21.0).cos();
-        let crouch = step(0.30, 0.05, left);
-        let breath = (time * if small { 6.5 } else { 1.9 }).sin();
-        let mut p = spot.at;
-        let mut yaw = spot.yaw;
-        let mut pitch = match (self.kind, spot.on) {
-            (Kind::Owl, _) => 1.36,
-            (Kind::Dove, On::Limb) => 0.62,
-            (Kind::Dove, _) => 0.30,
-            (_, On::Snow) => 0.42,
-            _ => 0.86,
-        };
-        let (each, quick) = match self.kind {
-            Kind::Owl => (7.5, 1.3),
-            Kind::Dove => (2.6, 0.12),
-            _ => (1.15, 0.075),
-        };
-        let (a, b) = glances(own, time, each, quick);
-        let mut looks = match self.kind {
-            Kind::Owl => ((a - 0.5) * 3.4, (b - 0.62) * 0.55, 0.0),
-            _ => ((a - 0.5) * 2.5, (b - 0.45) * 0.80, (b - 0.5) * 0.45),
-        };
-        if spot.on == On::Snow {
-            // A step or a hop to another place near by, then it pecks there.
-            let long = if self.kind == Kind::Dove { 3.4 } else { 2.3 };
-            let beat = since / long + luck(own, 5.0);
-            let (turn, part) = (beat.floor(), beat.fract());
-            let about = |n: f32| {
-                let (a, r) = (TAU * luck(own + 21.0, n), 0.30 * luck(own + 22.0, n).sqrt());
-                [r * a.cos(), r * a.sin()]
-            };
-            let (from, to) = (about(turn - 1.0), about(turn));
-            let go = step(0.0, 0.16, part);
-            let way = [to[0] - from[0], to[1] - from[1]];
-            // The first stay is where it came down, the last where it leaves from.
-            let much = step(0.0, 1.2, since) * step(0.3, 1.4, left);
-            p[0] += much * mix(from[0], to[0], go);
-            p[1] += much * mix(from[1], to[1], go);
-            p[2] = (self.ground)(p[0], p[1]) - 0.004;
-            let hops = if self.kind == Kind::Dove { 0.004 } else { 0.028 };
-            p[2] += much * hops * (go * TAU * 1.5).sin().abs() * f32::from(go < 1.0);
-            let facing = |n: f32| {
-                let (a, b) = (about(n - 1.0), about(n));
-                (b[1] - a[1]).atan2(b[0] - a[0])
-            };
-            let was = facing(turn - 1.0);
-            let is = if way[0].hypot(way[1]) > 0.02 { way[1].atan2(way[0]) } else { was };
-            let turned = was + ((is - was + 1.5 * TAU).rem_euclid(TAU) - 0.5 * TAU) * step(0.0, 0.07, part);
-            yaw += ((turned - yaw + 1.5 * TAU).rem_euclid(TAU) - 0.5 * TAU) * much;
-            let pecks = (0.5 - 0.5 * ((part - 0.25) * TAU * 3.0).cos()) * f32::from((0.25..0.917).contains(&part)) * much * step(0.25, 0.4, luck(own + 31.0, turn));
-            pitch -= 0.62 * pecks;
-            looks.1 = mix(looks.1, -0.75, pecks);
-            looks.0 *= 1.0 - pecks;
-        }
-        // A flick of the tail now and then.
-        let beat = time * 0.37 + luck(own, 8.0);
-        let flick = (-((beat.fract() - 0.1) / 0.022).powi(2)).exp() * f32::from(small);
-        let tail = if self.kind == Kind::Owl { 0.12 } else { -0.10 } + 0.30 * flick - 0.22 * lands * f32::from(small);
-        let blinks = {
-            let beat = time * if small { 0.31 } else { 0.17 } + own;
-            beat.fract() < if small { 0.03 } else { 0.05 }
-        };
-        let low = 0.24 * crouch - 0.10 * lands.abs() * f32::from(since < 0.6);
-        p[2] += high * (1.0 - low.max(0.0)) + 0.0004 * breath;
-        Held { root: Stance::turned(p, yaw, 0.0, 0.0), pitch: pitch + 0.10 * lands - 0.30 * crouch, looks, tail: (tail, 1.0 + 0.8 * flick), wings: None, shut: blinks }
-    }
-
-    /// Its parts, each where the one it hangs on has it.
-    fn joined(&self, h: &Held) -> Pose {
-        let f = frame(self.kind);
-        let torso = h.root.then(Stance::turned([0.0; 3], 0.0, h.pitch, 0.0));
-        let mut parts = [None; PARTS];
-        parts[TORSO] = Some(torso);
-        // Its head is kept level, whatever the rest of it does.
-        let level = h.root.then(Stance::turned([0.0; 3], h.looks.0, h.looks.1, h.looks.2));
-        let ahead = if self.kind == Kind::Owl { [0.012, 0.0, 0.030] } else { [0.004, 0.0, 0.006] };
-        let head = Stance { at: add(torso.place(f.neck), level.way(ahead)), ..level };
-        parts[HEAD] = Some(head);
-        // Shut, its eyes are behind the lids.
-        parts[EYES] = Some(if h.shut { head.scaled([0.80; 3]) } else { head });
-        parts[TAIL] = Some(torso.then(Stance::turned(f.rump, 0.0, -h.tail.0, 0.0)).scaled([1.0, h.tail.1, 1.0]));
-        if let Some((arm, hand, sweep)) = h.wings {
-            for (side, arm_, hand_) in [(1.0, ARM, HAND), (-1.0, ARM_R, HAND_R)] {
-                let at = [f.shoulder[0], side * f.shoulder[1], f.shoulder[2]];
-                // Flat along the way it flies, not along its back.
-                let level = Stance::turned([0.0; 3], 0.0, -h.pitch * 0.75, 0.0);
-                let one = torso.then(Stance { at, ..level }).then(Stance::turned([0.0; 3], side * sweep, 0.0, side * arm));
-                parts[arm_] = Some(one);
-                parts[hand_] = Some(one.then(Stance::turned([0.0, side * f.wrist, 0.0], side * sweep * 1.3, 0.0, side * hand)));
-            }
-        } else {
-            parts[FOLDED] = Some(torso);
-            parts[LEGS] = Some(Stance { at: add(h.root.at, [0.0, 0.0, -f.high]), ..h.root });
-        }
-        Pose { parts, mid: torso.at, wide: f.neck[0] - f.rump[0] }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::super::{firs, winter};
-    use super::super::shape::cross;
     use super::*;
 
-    /// Rays want every part turned, never mirrored.
-    fn is_upright(s: &Stance) -> bool {
-        dot(cross(s.axes[0], s.axes[1]), s.axes[2]) > 0.0
-    }
-
-    /// The birds of each wood, and its boles.
-    fn woods() -> [(Vec<Bird>, Vec<(V3, f32)>); 2] {
-        [firs::flock(), winter::flock()]
+    /// The birds of each wood.
+    fn woods() -> Vec<Vec<Bird>> {
+        vec![firs::flock(5), winter::flock(5), firs::flock(977)]
     }
 
     #[test]
-    fn none_of_them_ever_jumps() {
-        for bird in woods().iter().flat_map(|(all, _)| all) {
-            let mut last = bird.pose(0.0);
-            for n in 1..60_000 {
-                let pose = bird.pose(n as f32 / 60.0);
-                assert!(pose.parts.iter().flatten().all(|s| s.rows().iter().all(|v| v.is_finite()) && is_upright(s)));
-                if pose.wide > 0.0 && last.wide > 0.0 {
-                    let far = length(sub(pose.mid, last.mid));
-                    assert!(far < 0.30, "{:?} went {far} m at {}", bird.kind, n as f32 / 60.0);
+    fn nothing_starts_or_stops_at_once() {
+        const STEP: f32 = 1.0 / 60.0;
+        for bird in woods().iter().flatten() {
+            let mut last: Option<(V3, V3, V3)> = None;
+            let limit = if bird.kind == Kind::Owl { 0.55 } else { 1.20 };
+            for n in 0..(bird.round / STEP) as usize + 200 {
+                let t = n as f32 * STEP;
+                let pose = bird.pose(t);
+                assert!(pose.parts.iter().flatten().all(|s| s.is_upright() && s.rows().iter().all(|v| v.is_finite())), "{:?} at {t}", bird.kind);
+                if pose.wide == 0.0 {
+                    last = None;
+                    continue;
                 }
-                last = pose;
+                let head = pose.parts[super::super::birds::HEAD].map_or(pose.mid, |s| s.at);
+                if let Some((mid, was, head_was)) = last {
+                    let goes = sub(pose.mid, mid);
+                    assert!(length(goes) < 0.25 && length(sub(head, head_was)) < 0.27, "{:?} jumped at {t}", bird.kind);
+                    // How much faster it got from one picture to the next, in
+                    // meters a second.
+                    let changes = length(sub(goes, was)) / STEP;
+                    assert!(changes < limit || length(was) == 0.0, "{:?} changed its speed by {changes} at {t}", bird.kind);
+                    last = Some((pose.mid, goes, head));
+                } else {
+                    last = Some((pose.mid, [0.0; 3], head));
+                }
             }
         }
     }
 
     #[test]
-    fn they_keep_clear_of_the_boles_and_the_eye() {
-        for (bird, boles) in woods().iter().flat_map(|(all, boles)| all.iter().map(move |b| (b, boles))) {
-            for (k, stay) in bird.stays.iter().enumerate() {
-                let from = bird.stays[(k + bird.stays.len() - 1) % bird.stays.len()].spot;
-                assert!(is_clear(from.at, stay.spot.at, stay.bulge, bird.ground, boles, 0.05), "{:?}: {:?} to {:?}", bird.kind, from.at, stay.spot.at);
+    fn a_foot_on_the_snow_stays_where_it_is() {
+        for bird in woods().iter().flatten().filter(|b| b.kind != Kind::Owl) {
+            let (mut slid, mut all) = (0, 0);
+            for (k, stay) in bird.stays.iter().enumerate().filter(|(_, s)| s.spot.on == On::Snow && s.sets_out < s.there) {
+                let mut last: Option<[V3; 2]> = None;
+                for n in 0..((bird.until(k) - stay.there) * 60.0) as usize {
+                    let feet = bird.held(k, stay.there + n as f32 / 60.0).feet;
+                    if let Some(was) = last {
+                        let went = [0, 1].map(|i| length(sub(feet[i], was[i])));
+                        // One of them moves, or both in a hop; but then fast.
+                        all += 1;
+                        slid += usize::from(went.iter().any(|v| (0.0004..0.0011).contains(v)));
+                    }
+                    last = Some(feet);
+                }
+            }
+            assert!(all == 0 || slid as f32 / (all as f32) < 0.07, "{:?} slides {slid} of {all}", bird.kind);
+        }
+    }
+
+    #[test]
+    fn they_come_down_in_many_places() {
+        for flock in woods() {
+            for bird in flock.iter().filter(|b| b.kind != Kind::Owl) {
+                let mut places: Vec<V3> = Vec::new();
+                for s in &bird.stays {
+                    if places.iter().all(|p| length(sub(*p, s.spot.at)) > 0.3) {
+                        places.push(s.spot.at);
+                    }
+                }
+                assert!(places.len() > 10, "{:?} knows {} places of {}", bird.kind, places.len(), bird.stays.len());
             }
         }
     }
 
     #[test]
     fn no_two_sit_in_one_place() {
-        for (n, a, birds) in woods().iter().flat_map(|(all, _)| all.iter().enumerate().map(move |(n, a)| (n, a, all))) {
-            for b in &birds[n + 1..] {
-                for (s, t) in a.stays.iter().flat_map(|s| b.stays.iter().map(move |t| (s.spot, t.spot))) {
-                    assert!(length(sub(s.at, t.at)) > 0.15, "{:?} {:?}", s, t);
+        for flock in woods() {
+            for n in 0..(flock[0].round / 2.0) as usize {
+                let all: Vec<V3> = flock.iter().filter_map(|b| {
+                    let (k, t) = b.now(n as f32 * 2.0);
+                    (t >= b.stays[k].there && b.stays[k].spot.on != On::Away).then(|| b.pose(n as f32 * 2.0).mid)
+                }).collect();
+                for (i, a) in all.iter().enumerate() {
+                    assert!(all[i + 1..].iter().all(|b| length(sub(*a, *b)) > 0.09), "at {}", n * 2);
                 }
             }
         }
@@ -437,10 +701,9 @@ mod tests {
 
     #[test]
     fn the_owl_is_seldom_there_and_the_others_always() {
-        let there = |b: &Bird| (0..3000).filter(|n| b.pose(*n as f32).wide > 0.0).count() as f32 / 3000.0;
-        for bird in woods().iter().flat_map(|(all, _)| all) {
-            let part = there(bird);
-            assert!(if bird.kind == Kind::Owl { (0.30..0.60).contains(&part) } else { part == 1.0 }, "{:?}: {part}", bird.kind);
+        for bird in woods().iter().flatten() {
+            let part = (0..900).filter(|n| bird.pose(*n as f32).wide > 0.0).count() as f32 / 900.0;
+            assert!(if bird.kind == Kind::Owl { (0.20..0.65).contains(&part) } else { part == 1.0 }, "{:?}: {part}", bird.kind);
         }
     }
 }

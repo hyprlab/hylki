@@ -3,11 +3,14 @@
 
 use super::super::super::gl::{Gl, Mesh, Program, Uniforms};
 use super::super::birds::{self, Kind, FOLDED};
-use super::super::flock::{away, gather, Bird, Haunts, Plan, Pose};
+use super::super::flock::{gather, Bird};
+use super::super::joints::Pose;
 use super::super::limbs::Limb;
-use super::super::shape::{Shape, PARTS, V3};
+use super::super::perches::{Lawn, Tree, Wood};
+use super::super::shape::{Shape, PARTS};
 use super::super::sky::program;
-use super::{ground, AIR, LIGHT, OVER};
+use super::super::stand::Crowd;
+use super::{ground, stands, AIR, LIGHT, OVER};
 
 pub(super) const LIMBS: [Limb; 5] = [
     // In from the left, close by.
@@ -21,24 +24,25 @@ pub(super) const LIMBS: [Limb; 5] = [
     Limb { way: &[[5.05, 7.65, 4.45], [4.45, 7.85, 4.66], [3.85, 8.00, 4.70], [3.30, 8.10, 4.58]], r: 0.046, bare: &[0.36] },
 ];
 
-/// What each of them does. `rests` tells how high a place lies.
-fn plans(rests: &dyn Fn(V3) -> f32) -> Vec<Plan> {
-    let h = Haunts { limbs: &LIMBS, ground, rests };
-    vec![
-        Plan { kind: Kind::Cardinal, stays: vec![(h.limb(0, 0, true), 38.0), (h.flat(2.75, 7.40, 3.0, 3.4), 24.0), (h.snow(0.55, 5.05, 2.6), 24.0), (h.limb(1, 1, false), 31.0), (h.limb(0, 0, false), 44.0)] },
-        Plan { kind: Kind::Cardinal, stays: vec![(h.limb(1, 0, false), 34.0), (h.limb(2, 0, true), 41.0), (h.snow(-0.35, 6.60, 0.4), 26.0), (h.limb(2, 0, false), 33.0)] },
-        Plan { kind: Kind::Hen, stays: vec![(h.limb(0, 1, true), 36.0), (h.snow(0.10, 7.20, 5.2), 23.0), (h.limb(2, 1, true), 31.0), (h.limb(0, 1, false), 28.0)] },
-        // A pair on the log, that now and then comes down to feed.
-        Plan { kind: Kind::Dove, stays: vec![(h.flat(3.74, 8.23, 3.0, 4.4), 95.0), (h.snow(0.40, 5.75, 3.4), 48.0), (h.flat(3.74, 8.23, 3.0, 3.6), 80.0), (h.snow(-0.55, 8.10, 5.6), 40.0)] },
-        Plan { kind: Kind::Dove, stays: vec![(h.flat(4.02, 8.32, 3.0, 4.9), 97.0), (h.snow(0.15, 6.20, 0.3), 45.0), (h.flat(4.02, 8.32, 3.0, 4.3), 79.0), (h.snow(0.05, 8.60, 4.4), 42.0)] },
-        Plan { kind: Kind::Dove, stays: vec![(h.snow(-0.45, 5.35, 0.8), 57.0), (h.flat(-3.60, 9.20, 3.0, 5.4), 71.0), (h.snow(0.35, 6.95, 2.2), 52.0), (h.flat(-3.60, 9.20, 3.0, 4.6), 64.0)] },
-        // The owl: a while by the one bole, long gone, a while by the other.
-        Plan { kind: Kind::Owl, stays: vec![(h.limb(3, 0, false), 105.0), (away(-26.0, 24.0, 7.5), 95.0), (h.limb(4, 0, false), 88.0), (away(27.0, 27.0, 8.0), 130.0)] },
-    ]
-}
+/// The trees they have to keep clear of, as the fine wood has them.
+const TREES: [Tree; 13] = [
+    Tree { at: [-6.9, 10.6], wide: 1.55, high: 9.5 },
+    Tree { at: [7.0, 9.6], wide: 1.68, high: 6.0 },
+    Tree { at: [-4.35, 7.0], wide: 0.97, high: 2.85 },
+    Tree { at: [5.7, 12.4], wide: 1.15, high: 3.4 },
+    Tree { at: [-3.05, 5.35], wide: 0.44, high: 1.06 },
+    Tree { at: [3.15, 6.1], wide: 0.42, high: 1.0 },
+    Tree { at: [4.3, 5.7], wide: 0.31, high: 0.75 },
+    Tree { at: [-5.6, 6.1], wide: 0.52, high: 1.25 },
+    Tree { at: [-5.0, 9.0], wide: 0.30, high: 0.0 },
+    Tree { at: [5.05, 7.6], wide: 0.28, high: 0.0 },
+    Tree { at: [-2.75, 9.6], wide: 0.12, high: 0.0 },
+    Tree { at: [-2.2, 10.1], wide: 0.10, high: 0.0 },
+    Tree { at: [3.6, 10.6], wide: 0.10, high: 0.0 },
+];
 
-/// The boles they have to keep clear of: x, y and how thick.
-pub(super) const BOLES: [(V3, f32); 5] = [([-5.0, 9.0, 0.0], 0.30), ([5.05, 7.6, 0.0], 0.28), ([-2.75, 9.6, 0.0], 0.12), ([-2.2, 10.1, 0.0], 0.10), ([3.6, 10.6, 0.0], 0.10)];
+/// Its log, its stumps and stones.
+const FLATS: [(f32, f32, f32, f32); 6] = [(3.95, 8.30, 1.4, 0.32), (2.75, 7.4, 0.10, 0.0), (-3.6, 9.2, 0.08, 0.0), (6.0, 10.4, 0.4, 0.0), (4.85, 8.6, 0.25, 0.0), (-4.9, 5.65, 0.25, 0.0)];
 
 pub(super) struct Built {
     pub(super) flock: Vec<Bird>,
@@ -46,8 +50,9 @@ pub(super) struct Built {
 }
 
 impl Built {
-    pub(super) fn new(rests: &dyn Fn(V3) -> f32) -> Self {
-        Self { flock: gather(plans(rests), ground, &BOLES), parts: Kind::ALL.map(birds::build).to_vec() }
+    pub(super) fn new(crowd: &Crowd, seed: u32) -> Self {
+        let wood = Wood { crowd, turned: stands, ground, dry: |_, _| true, limbs: &LIMBS, owls: &[3, 4], trees: &TREES, flats: &FLATS };
+        Self { flock: gather(&wood, &Lawn::new(&wood), seed), parts: Kind::ALL.map(birds::build).to_vec() }
     }
 }
 

@@ -18,11 +18,12 @@ use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms
 use super::birds::{self, Kind};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
-use super::flock::{self, Bird, Pose};
-use super::limbs::lands_on;
+use super::flock::{self, Bird};
+use super::joints::Pose;
+use super::perches::{self, Lawn};
 use super::shape::{cross, dot, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
-use super::stand::{stands, Crowd, Stand};
+use super::stand::{Crowd, Stand};
 use super::ultra::bake::{self, Slabs};
 use super::ultra::card::{Ids, Shares};
 use super::ultra::rays::{Follows, Rays, Thing, LIVES};
@@ -109,9 +110,10 @@ impl Built {
             let ice = s.spawn(land::ice);
             let planted = plan::plant();
             let snow = land::sheet(&planted.crowns);
-            let rests = |at: V3| lands_on(&planted.drawn, stands, land::ground, at);
-            let birds = flock::gather(plan::haunts(&rests), land::ground, &plan::boles());
-            let laden = [[-5.6, 9.6, 5.2], [6.3, 8.6, 4.8], [-4.2, 6.3, 3.2], [5.3, 11.5, 4.4], [-6.3, 9.4, 4.0]].map(|[x, y, from]| [x, y, rests([x, y, from])]).to_vec();
+            let wood = plan::wood(&planted.drawn);
+            let laden = [[-5.6, 9.6, 5.2], [6.3, 8.6, 4.8], [-4.2, 6.3, 3.2], [5.3, 11.5, 4.4], [-6.3, 9.4, 4.0]];
+            let laden = perches::rests(&wood, &laden).into_iter().zip(laden).map(|(z, [x, y, _])| [x, y, z]).collect();
+            let birds = flock::gather(&wood, &Lawn::new(&wood), flock::any());
             let done = "part of the wood";
             Self {
                 sparks: sparks(&snow),
@@ -501,10 +503,12 @@ impl Set for Firs {
     }
 }
 
-/// The birds here and the boles they keep clear of.
+/// The birds here.
 #[cfg(test)]
-pub(super) fn flock() -> (Vec<Bird>, Vec<(V3, f32)>) {
-    (flock::gather(plan::haunts(&|p| p[2] - 0.05), land::ground, &plan::boles()), plan::boles())
+pub(super) fn flock(seed: u32) -> Vec<Bird> {
+    let planted = plan::plant();
+    let wood = plan::wood(&planted.drawn);
+    flock::gather(&wood, &Lawn::new(&wood), seed)
 }
 
 #[cfg(test)]

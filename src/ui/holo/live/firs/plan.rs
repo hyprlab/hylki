@@ -4,16 +4,15 @@
 use std::f32::consts::TAU;
 
 use super::super::bare::{beech, birch, boulder, bush, fallen, straw, STONE};
-use super::super::birds::Kind;
 use super::super::conifers::Habit;
-use super::super::flock::{away, Haunts, Plan};
+use super::super::perches::{Tree, Wood};
 use super::super::limbs::{limb, Both, Limb};
 use super::super::plants::ball;
-use super::super::shape::{add, noise, rough, Dice, Shape, POINT, V3};
-use super::super::stand::{Crowd, Place};
+use super::super::shape::{add, noise, rough, Dice, Shape, POINT};
+use super::super::stand::{stands, Crowd, Place};
 use super::kinds::{what, BERRY, SNOW, SPRUCE};
 use super::land::{ashore, ground, trail, SUN};
-use super::spruce::{bole_of, pine, spruce, Seen};
+use super::spruce::{pine, spruce, Seen};
 
 /// Where something stands: x, y, how it is turned and how large it is.
 type Spot = (f32, f32, f32, f32);
@@ -289,36 +288,35 @@ fn in_the_creek(g: &mut Grove) {
     g.add(Both::same(one), pebbles);
 }
 
-/// What each of the birds does here. `rests` tells how high a place lies.
-pub(super) fn haunts(rests: &dyn Fn(V3) -> f32) -> Vec<Plan> {
-    let h = Haunts { limbs: &LIMBS, ground, rests };
-    vec![
-        Plan { kind: Kind::Cardinal, stays: vec![(h.limb(0, 0, true), 38.0), (h.limb(5, 0, false), 31.0), (h.snow(2.75, 5.00, 2.6), 24.0), (h.limb(1, 1, false), 27.0), (h.limb(0, 0, false), 44.0), (h.flat(2.95, 7.35, 3.0, 3.4), 22.0)] },
-        Plan { kind: Kind::Cardinal, stays: vec![(h.limb(1, 0, false), 34.0), (h.limb(2, 0, true), 41.0), (h.snow(-0.25, 6.60, 0.4), 26.0), (h.limb(5, 1, true), 29.0), (h.limb(2, 0, false), 33.0)] },
-        Plan { kind: Kind::Hen, stays: vec![(h.limb(5, 2, false), 29.0), (h.limb(0, 1, true), 36.0), (h.snow(0.10, 7.20, 5.2), 23.0), (h.limb(2, 1, true), 31.0), (h.limb(0, 1, false), 28.0)] },
-        // A pair on the log, that now and then comes down to feed.
-        Plan { kind: Kind::Dove, stays: vec![(h.flat(3.45, 8.66, 3.0, 4.4), 95.0), (h.snow(0.45, 5.75, 3.4), 48.0), (h.flat(3.45, 8.66, 3.0, 3.6), 80.0), (h.snow(-0.55, 8.10, 5.6), 40.0)] },
-        Plan { kind: Kind::Dove, stays: vec![(h.flat(3.66, 8.73, 3.0, 4.9), 97.0), (h.snow(0.72, 6.35, 0.3), 45.0), (h.flat(3.66, 8.73, 3.0, 4.3), 79.0), (h.snow(0.05, 8.60, 4.4), 42.0)] },
-        Plan { kind: Kind::Dove, stays: vec![(h.snow(-0.35, 5.35, 0.8), 57.0), (h.flat(-4.10, 8.75, 3.0, 5.4), 71.0), (h.snow(0.35, 6.95, 2.2), 52.0), (h.flat(-4.10, 8.75, 3.0, 4.6), 64.0)] },
-        // The owl: a while by the one bole, long gone, a while by the other.
-        Plan { kind: Kind::Owl, stays: vec![(h.limb(3, 0, false), 105.0), (away(-26.0, 24.0, 7.5), 95.0), (h.limb(4, 0, false), 88.0), (away(27.0, 27.0, 8.0), 130.0)] },
-    ]
+/// What the animals know of it.
+pub(super) fn wood(crowd: &Crowd) -> Wood<'_> {
+    Wood { crowd, turned: stands, ground, dry: |x, y| ashore(x, y) > 0.42, limbs: &LIMBS, owls: &[3, 4], trees: &TREES, flats: &FLATS }
 }
 
-/// The boles something in flight has to keep clear of: x, y and how thick,
-/// of those that stand near enough.
-pub(super) fn boles() -> Vec<(V3, f32)> {
-    let lean = |seed, x: f32, y: f32, turn: f32, size: f32| {
-        let off = bole_of(seed, 3.0) * size;
-        [x + off * turn.cos(), y + off * turn.sin(), 0.0]
-    };
-    vec![(lean(11, -5.0, 9.0, 2.6, 1.0), 0.30), (lean(11, 5.05, 7.6, 1.0, 0.92), 0.28), ([-3.42, 9.4, 0.0], 0.12), ([-3.05, 10.3, 0.0], 0.10), ([3.7, 10.9, 0.0], 0.10), (lean(11, 6.8, 16.5, 0.5, 0.95), 0.28)]
-}
+/// The trees something in flight has to keep clear of, of those that stand
+/// near enough: spruces, then the boles of the others.
+const TREES: [Tree; 14] = [
+    Tree { at: [-7.0, 10.6], wide: 1.6, high: 10.5 },
+    Tree { at: [7.2, 9.8], wide: 1.9, high: 7.0 },
+    Tree { at: [-4.75, 6.9], wide: 0.98, high: 2.95 },
+    Tree { at: [5.9, 12.4], wide: 1.18, high: 3.5 },
+    Tree { at: [-3.35, 5.25], wide: 0.46, high: 1.1 },
+    Tree { at: [3.40, 6.35], wide: 0.42, high: 1.0 },
+    Tree { at: [4.75, 5.0], wide: 0.33, high: 0.78 },
+    Tree { at: [-5.6, 5.7], wide: 0.54, high: 1.3 },
+    Tree { at: [-5.02, 9.02], wide: 0.32, high: 0.0 },
+    Tree { at: [5.06, 7.63], wide: 0.30, high: 0.0 },
+    Tree { at: [-3.42, 9.4], wide: 0.12, high: 0.0 },
+    Tree { at: [-3.05, 10.3], wide: 0.10, high: 0.0 },
+    Tree { at: [3.7, 10.9], wide: 0.10, high: 0.0 },
+    Tree { at: [6.8, 16.5], wide: 0.30, high: 0.0 },
+];
+
+/// The log and the stumps, and stones in the creek and beside it.
+const FLATS: [(f32, f32, f32, f32); 6] = [(3.5, 8.68, 1.5, 0.32), (2.95, 7.35, 0.10, 0.0), (-4.1, 8.75, 0.08, 0.0), (6.2, 10.6, 0.4, 0.0), (4.95, 8.9, 0.25, 0.0), (-5.3, 5.9, 0.25, 0.0)];
 
 #[cfg(test)]
 mod tests {
-    use super::super::super::limbs::{lands_on, on_limb};
-    use super::super::super::stand::stands;
     use super::*;
 
     #[test]
@@ -351,18 +349,6 @@ mod tests {
             for [at, _] in &p.drawn.places.all[*first as usize..(first + count) as usize] {
                 assert!((at[0] - trail(at[1])).abs() > 0.6, "on the trail: {at:?}");
                 assert!(ashore(at[0], at[1]) > 0.25, "in the creek: {at:?}");
-            }
-        }
-    }
-
-    #[test]
-    fn a_limb_bears_a_bird() {
-        let p = plant();
-        for n in 0..LIMBS.len() {
-            for which in 0..LIMBS[n].bare.len() {
-                let (at, way) = on_limb(&LIMBS[n], which);
-                let z = lands_on(&p.drawn, stands, ground, [at[0], at[1], at[2] + 0.15]);
-                assert!((z - at[2]).abs() < 0.12 && way[2].abs() < 0.6, "{n} {which}: {z} {at:?}");
             }
         }
     }
