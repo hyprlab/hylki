@@ -159,9 +159,10 @@ impl HoloPage {
         let resolution = combo(&i18n("Resolution"), HOLO_RESOLUTIONS, move |i| s.input(PrefInput::SetHoloResolution(i)));
         let s = sender.clone();
         let quality = combo(&i18n("Quality"), HOLO_QUALITIES, move |i| s.input(PrefInput::SetHoloQuality(i)));
-        quality.set_subtitle(&i18n("Ultra mode only available with compatible scenes"));
+        quality.set_subtitle(&i18n("Ultra mode is only available with compatible scenes"));
         let ray_tracing = adw::SwitchRow::new();
         ray_tracing.set_title(&i18n("Ray tracing"));
+        ray_tracing.set_subtitle(&i18n("Ultra mode only"));
         let s = sender.clone();
         ray_tracing.connect_active_notify(move |row| s.input(PrefInput::ToggleHoloRayTracing(row.is_active())));
         let drawing = adw::PreferencesGroup::new();

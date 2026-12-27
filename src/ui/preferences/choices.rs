@@ -460,7 +460,6 @@ pub(super) fn after_copy_index(after: crate::config::AfterCopy) -> u32 {
 mod tests {
     use super::super::system::link_group_description;
     use super::*;
-    use crate::config::SectionPlacement;
 
     #[test]
     fn one_account_leaves_everywhere_off_the_search_start_row() {
