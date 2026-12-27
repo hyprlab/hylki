@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.0-beta.2" date="2026-12-26" type="development">
+      <description>
+        <p>Read a whole PDF in the preview, run your filters with Ctrl+Y or keep them for when you ask, find every shortcut in the command palette, have the contacts of your online accounts without Evolution, and color events in Google calendars. A security fix for IMAP accounts: a crafted link to a message can no longer change or delete your mail.</p>
+      </description>
+    </release>
     <release version="2.4.0-beta.1" date="2026-12-26" type="development">
       <description>
         <p>The same fixes as 2.3.1. Two and three preview lines fit their rows again, mail read with a font of your own keeps its hidden text hidden and its columns in place, and the import window for .ics files is wide enough for an event. Escape closes Settings and the Move To list. Greek, Japanese and German are complete.</p>

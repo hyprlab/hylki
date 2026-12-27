@@ -1,5 +1,84 @@
 # Changelog
 
+## 2.4.0-beta.2 — 2026-12-26
+
+Everything in 2.3.2, its security fix for IMAP accounts included, and: whole
+PDFs in the preview, a key for the filters and filters that run only when you
+ask, every shortcut in the command palette, contacts of your online accounts
+without Evolution, and colors for events in Google calendars.
+
+- **Security: a `mid:` link could send commands to your mail server.** A
+  crafted link to a message, once clicked, could change or delete mail in an
+  IMAP account. Such links are now refused, and no command with a line break in
+  it is sent. Undo and snoozed mail coming back also match the exact message,
+  not another one with a similar ID. Reported privately by Dandiccf.
+- **Read a whole PDF in the preview** (#880, asked for by macthecadillac). The
+  preview of an attached PDF showed its first page only. It now shows every
+  page, one under another, wide enough to read, with the page number below.
+  Scroll, drag or use the arrow keys, Page Up, Page Down, Home and End. A click
+  on a page zooms it. The preview in Attachments does the same, except for the
+  zoom.
+- **A spinner turns while a preview loads** (#880). In Attachments, a PDF or
+  picture that was not downloaded yet showed only its icon until it arrived.
+- **Fixed: one failed download in Attachments stopped every later one** there,
+  until Hylki was started again. The preview now says "No preview available",
+  and the next file downloads as usual.
+- **Fixed: ← and → did not go to the next file in the preview in Attachments**
+  after a click on a thumbnail. They moved the highlight in the grid behind it.
+- **A key for the filters** (#888, asked for by tledford4). Ctrl+Y runs
+  them over the messages you have selected, or over the open folder when fewer
+  than two are. **Apply Filters** in the command palette does the same, and
+  the key can be changed in Settings → System → Customize Shortcuts.
+- **Ctrl+Y no longer redoes a move, a delete or a star** in the main window,
+  where it now applies the filters. Redo there is Ctrl+Shift+Z. In the
+  composer and in text fields both keys still redo your typing.
+- **Every shortcut of the main window is in the command palette**, with its
+  key: moving through a conversation, reply in a window, mark as read or
+  unread, select by kind, zoom, load remote content, plain text, fullscreen,
+  the classic layout, a tag to add or remove and more. Single keys and Gmail's
+  show beside their actions while they are on.
+- **The composer's and the calendar's shortcuts are in the palette too**, at
+  the top, while you are writing or the calendar is on show: send, attach
+  files, go to Cc, bold, insert an emoji, find in the text and more in the
+  composer; new event, today, the views and search in the calendar.
+- **Fixed: typing after Ctrl+Shift+K searched everything**, not actions only.
+  The `>` it opens with was selected, so the first letter replaced it.
+- **Fixed: Esc did not close the command palette.**
+- **Filters that never run by themselves** (#888). **Run only when you apply
+  filters**, in a filter's editor, keeps it away from arriving mail, for a
+  cleanup you start yourself.
+- **Fixed: Apply Now took a minute and a half to finish** on Microsoft 365,
+  JMAP and POP3 accounts, however soon the mail was done.
+- **Contacts of your online accounts, without Evolution or GNOME Contacts**
+  (#882, asked for by mfreeman72). Where Evolution Data Server is not
+  installed, Hylki now syncs the address books of GNOME Online Accounts itself:
+  Google, Nextcloud, iCloud, WebDAV and Microsoft 365. **Add Address Book…**
+  works there too, for any CardDAV server. Contacts are read, added, changed
+  and deleted, with their photos and groups. A change made offline is sent
+  later, and a contact changed in two places is never overwritten.
+- **The next messages stay in sight as you move through the list with the
+  keyboard** (PR #864, by Gabriele Monaco). The arrow keys, Page Up and Page
+  Down and the single keys keep two more rows in view past the one you reach,
+  also while you select several with Shift. A click never moves the list.
+- **Fixed: answering "This and Following" on a Google calendar answered every
+  date**. Declining a repeating meeting from one date on declined the earlier
+  dates too. On Google each date now gets the answer by itself, up to 100 dates
+  and two years ahead, and a notice says where it stopped.
+- **Colors for events in Google calendars** (#756, asked for by rsx-xp). The
+  **Color** row in the event editor was greyed out there. It now offers
+  Google's eleven event colors, which show in Google Calendar on the web and
+  on your phone too, and colors set there show in Hylki.
+
+## 2.3.2 — 2026-12-26
+
+A security fix for IMAP accounts. Please update.
+
+- **Security: a `mid:` link could send commands to your mail server.** A
+  crafted link to a message, once clicked, could change or delete mail in an
+  IMAP account. Such links are now refused, and no command with a line break in
+  it is sent. Undo and snoozed mail coming back also match the exact message,
+  not another one with a similar ID. Reported privately by Dandiccf.
+
 ## 2.4.0-beta.1 — 2026-12-26
 
 The first beta of 2.4.0 has the same changes as 2.3.1: fixes for the rows of

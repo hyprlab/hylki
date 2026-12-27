@@ -2,6 +2,36 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.4.0-beta.2
+
+### New features:
+
+- A whole PDF in the attachment preview - (#880)
+- Ctrl+Y and Apply Filters in the command palette run your filters - (#888)
+- Filters that run only when you apply them - (#888)
+- Every shortcut in the command palette
+- Contacts of your online accounts without Evolution or GNOME Contacts - (#882)
+- Colors for events in Google calendars - (#756)
+- The next messages stay in sight as you move by keyboard by @glemco - (#864)
+
+### Fixes:
+
+- a crafted link to a message could change or delete mail in an IMAP account
+- undo and snooze could move a message with a similar ID
+- one failed download in Attachments stopping every later one - (#880)
+- the arrow keys not going to the next file in the preview in Attachments - (#880)
+- Apply Now taking a minute and a half on some accounts - (#888)
+- typing after Ctrl+Shift+K searching everything
+- Esc not closing the command palette
+- This and Following on a Google calendar answering every date
+
+## What's new in 2.3.2
+
+### Fixes:
+
+- a crafted link to a message could change or delete mail in an IMAP account
+- undo and snooze could move a message with a similar ID
+
 ## What's new in 2.4.0-beta.1
 
 ### Fixes:
