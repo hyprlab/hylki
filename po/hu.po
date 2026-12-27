@@ -9681,6 +9681,9 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Frissített meghívó"
 
+msgid "Ultra mode only available with compatible scenes"
+msgstr ""
+
 msgid "Background Rendering"
 msgstr ""
 

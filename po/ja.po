@@ -8920,6 +8920,9 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Evolution"
 
+msgid "Ultra mode only available with compatible scenes"
+msgstr ""
+
 msgid "Background Rendering"
 msgstr ""
 

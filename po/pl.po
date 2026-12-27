@@ -9827,6 +9827,9 @@ msgstr ""
 msgid "Relaxation"
 msgstr "Zaktualizowane zaproszenie"
 
+msgid "Ultra mode only available with compatible scenes"
+msgstr ""
+
 msgid "Background Rendering"
 msgstr ""
 
