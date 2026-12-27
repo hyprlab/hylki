@@ -27,6 +27,8 @@
   unread, select by kind, zoom, load remote content, plain text, fullscreen,
   the classic layout, a tag to add or remove and more. Single keys and Gmail's
   show beside their actions while they are on.
+- **Fixed: typing after Ctrl+Shift+K searched everything**, not actions only.
+  The `>` it opens with was selected, so the first letter replaced it.
 - **Filters that never run by themselves** (#888). **Run only when you apply
   filters**, in a filter's editor, keeps it away from arriving mail, for a
   cleanup you start yourself.
