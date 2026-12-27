@@ -65,7 +65,8 @@ pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, 
     let snap = gtk::Snapshot::new();
     snap.scale(scale, scale);
     let size = (width, HIGH);
-    let ground = graphene::Rect::new(0.0, 0.0, size.0, size.1);
+    // Past its edges, or the last pixels would be half paper.
+    let ground = graphene::Rect::new(0.0, 0.0, size.0 + 2.0, size.1 + 2.0);
     snap.append_color(&open.map_or(inks.paper, |o| o.ground), &ground);
     let ink = open.map_or(inks.ink, |o| o.ink);
     // On the accent the small print must be stronger to be read as well.

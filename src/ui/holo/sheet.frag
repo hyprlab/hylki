@@ -50,7 +50,9 @@ float outline(vec2 at, vec2 size, float r) {
 // A picture as wide as the sheet that hangs from its top.
 vec3 hung(sampler2D picture, vec2 there, vec2 at, float has) {
     vec2 q = vec2(at.x / uRect.z, at.y * there.x / (uRect.z * there.y));
-    if (has < 0.5 || q.y > 1.0) return uPaper;
+    // It is a whole number of pixels high, which may be a little less than the
+    // sheet: its last row goes on to the edge, or the paper would show there.
+    if (has < 0.5 || q.y > 1.0 + 1.0 / there.y) return uPaper;
     vec4 t = texture(picture, q, uBlur);
     return t.rgb + uPaper * (1.0 - t.a);
 }
