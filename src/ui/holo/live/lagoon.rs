@@ -1,5 +1,6 @@
 //! The lagoon of the Tropical Island theme: a beach under palms, a reef
-//! beneath the water, headlands across it and the sun going down.
+//! beneath the water, a small island out in it, headlands across it and the
+//! sun going down.
 
 use std::f32::consts::TAU;
 
@@ -9,6 +10,7 @@ use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::beach::{litter, palm, screw, shrub, thicket, FAR, NEAR};
 use super::eye::Eye;
 use super::garden::{self, Garden};
+use super::islet::{self, land};
 use super::leaves;
 use super::shape::{faces, ridged, rough, step, Dice, Shape, PARTS, V3};
 use super::sky::{program, Air, Sky, COMMON};
@@ -69,6 +71,7 @@ const SHADED: [f32; 4] = [-85.0, -6.0, 105.0, 200.0];
 
 pub(super) struct Built {
     sand: Shape,
+    islet: Shape,
     water: Shape,
     heads: Shape,
     plants: Vec<Shape>,
@@ -86,12 +89,14 @@ fn plant() -> (Vec<Shape>, Places) {
         shapes.push(shape);
         places.add(run);
     };
-    let stand = |x: f32, y: f32, turn: f32, size: f32, time: f32| [[x, y, bed(x, y) - 0.03, turn], [size, time, 1.0, 0.0]];
+    let stand = |x: f32, y: f32, turn: f32, size: f32, time: f32| [[x, y, land(x, y) - 0.03, turn], [size, time, 1.0, 0.0]];
     set(palm(1, 7.6, 0.44, NEAR), vec![stand(-10.6, 17.5, 0.22, 1.0, 0.0), stand(-27.0, 47.0, 0.15, 1.05, 2.0)]);
     set(palm(2, 10.0, 0.20, NEAR), vec![stand(-14.6, 21.5, 0.55, 1.0, 1.1), stand(-25.5, 38.0, -0.3, 1.08, 4.0)]);
     set(palm(3, 9.2, 0.42, NEAR), vec![stand(-17.4, 29.5, 0.05, 1.0, 2.7), stand(-33.0, 58.0, 0.35, 1.1, 3.3)]);
+    // The small island has its own, or those on the beach would all move.
+    let mut out = Dice::new(5);
     for (n, seed) in [4, 5, 9].into_iter().enumerate() {
-        let run = (0..9)
+        let mut run: Vec<Place> = (0..9)
             .map(|i| {
                 let y = 60.0 + (i * 3 + n) as f32 * 5.6 + dice.about(4.0);
                 // They grow in groups, not in a row.
@@ -99,6 +104,7 @@ fn plant() -> (Vec<Shape>, Places) {
                 stand(shore(y) - dice.between(6.5, 23.0) + group, y, dice.about(1.3), dice.between(0.78, 1.28), dice.roll() * 6.0)
             })
             .collect();
+        run.extend(islet::palms(&mut out, n).into_iter().map(|(x, y, turn, size, time)| stand(x, y, turn, size, time)));
         set(palm(seed, 8.4 + 1.1 * n as f32, [0.36, 0.17, 0.27][n], FAR), run);
     }
     // Too low for the wind that bends a palm.
@@ -131,6 +137,7 @@ fn plant() -> (Vec<Shape>, Places) {
     // Farther off, low in front and trees behind.
     set(thicket(12, 330, (1.7, 1.5), 0.36), some(170, (58.0, 240.0), (8.5, 4.5), (0.8, 2.0)));
     set(thicket(13, 380, (2.8, 4.2), 0.62), some(120, (60.0, 240.0), (15.0, 9.0), (0.8, 1.8)));
+    set(thicket(14, 330, (1.6, 1.3), 0.34), islet::bushes().into_iter().map(|(x, y, turn, size, time)| low(x, y, turn, size, time)).collect());
     let all = litter(bed, shore);
     set(all, vec![[[0.0; 4], [1.0, 0.0, 0.35, 1.0]]]);
     (shapes, places)
@@ -166,10 +173,11 @@ impl Built {
             let plants = s.spawn(plant);
             let heights = s.spawn(|| {
                 let part = |c: usize| (c as f32 + 0.5) / CELLS as f32 * FIELD;
-                (0..CELLS * CELLS).map(|n| bed(FROM.0 + part(n % CELLS), FROM.1 + part(n / CELLS))).collect()
+                (0..CELLS * CELLS).map(|n| land(FROM.0 + part(n % CELLS), FROM.1 + part(n / CELLS))).collect()
             });
             let garden = s.spawn(Garden::new);
             // Closer meshed the nearer it is, and where the water ends.
+            let islet = s.spawn(|| islet::sand(|inland| [inland, 0.0, 0.0, 0.0]));
             let sand = Shape::sheet(340, 300, |s, t| {
                 let y = -8.0 + 330.0 * t * (0.12 + 0.88 * t);
                 let s = s * 2.0 - 1.0;
@@ -185,6 +193,7 @@ impl Built {
             let (plants, planted) = plants.join().expect("the palms");
             Self {
                 sand,
+                islet: islet.join().expect("the small island"),
                 water,
                 heads: heads.join().expect("the headlands"),
                 plants,
@@ -206,7 +215,7 @@ pub(super) struct Lagoon {
     head: Program,
     water: Program,
     beams: Program,
-    meshes: [Mesh; 4],
+    meshes: [Mesh; 5],
     plants: Vec<Mesh>,
     planted: (Table, Vec<(i32, i32)>),
     corals: Vec<Mesh>,
@@ -240,7 +249,7 @@ impl Lagoon {
             head: program(gl, "headland", &[solid], &[COMMON, DUSK, LAGOON, include_str!("headland.frag")])?,
             water: program(gl, "water", &[COMMON, DUSK, LAGOON, include_str!("water.vert")], &[COMMON, DUSK, LAGOON, include_str!("water.frag")])?,
             beams: program(gl, "beams", &[dome], &[COMMON, DUSK, include_str!("beams.frag")])?,
-            meshes: [mesh(&built.sand)?, mesh(&built.heads)?, mesh(&built.water)?, mesh(&built.garden.rock)?],
+            meshes: [mesh(&built.sand)?, mesh(&built.heads)?, mesh(&built.water)?, mesh(&built.garden.rock)?, mesh(&built.islet)?],
             plants: all(&built.plants)?,
             planted: (built.planted.table(gl)?, built.planted.runs.clone()),
             corals: all(&built.garden.shapes)?,
@@ -283,6 +292,7 @@ impl Lagoon {
         let u = self.with(frame, &self.sand, mirrored);
         u.picture("uShade", OWN + 1, Some(&self.shade.picture));
         frame.gl.draw(&self.meshes[0]);
+        frame.gl.draw(&self.meshes[4]);
         self.draw_plants(frame, mirrored, false);
     }
 
@@ -305,6 +315,7 @@ impl Lagoon {
         gl.onto(under);
         let u = self.with(frame, &self.bottom, false);
         u.table("uPlaces", OWN + 1, self.reef.0).table("uDark", OWN + 2, self.dark).v4("uWedge", garden::WEDGE).v3("uDown", garden::DOWN).i("uFirst", -1);
+        // Not the small island's foot: from so low the water shows none of it.
         gl.draw(&self.meshes[0]);
         gl.draw(&self.meshes[3]);
         for (mesh, (first, count)) in self.corals.iter().zip(&self.reef.1) {

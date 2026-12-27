@@ -96,6 +96,8 @@ void main() {
     float film = exp(-ago * 3.2) + 0.30 * soaked;
     float cosine = max(-dir.z, 0.02);
     float shine = (0.04 + 0.96 * pow(1.0 - cosine, 4.0)) * min(film, 1.0) * 0.92;
+    // From afar the wet edge is a hair wide, and would be one bright line.
+    shine *= 1.0 - 0.85 * crowns(far);
     vec3 r = reflect(dir, normalize(vec3(-slope * 0.22, 1.0)));
     r.z = max(r.z, 0.02);
     vec4 c = clouds(r);

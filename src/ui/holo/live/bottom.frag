@@ -69,7 +69,7 @@ void main() {
         // Sand, drawn into ripples.
         float lie = noise_(vec3(vAt.xy / 14.0, 0.3)).b;
         float ripple = sin(vAt.x * 5.0 + 1.6 * vAt.y + 9.0 * lie + 3.0 * noise_(vec3(vAt.xy / 5.0, 0.6)).a);
-        base = mix(vec3(0.66, 0.58, 0.43), vec3(0.88, 0.82, 0.67), clamp(0.5 + 0.28 * ripple + 0.6 * (fine - 0.5), 0.0, 1.0));
+        base = mix(vec3(0.66, 0.58, 0.43), vec3(0.88, 0.82, 0.67), clamp(0.5 + 0.28 * ripple * smoothstep(190.0, 90.0, far) + 0.6 * (fine - 0.5), 0.0, 1.0));
         base *= 0.86 + 0.28 * noise_(vec3(vAt.xy / 31.0, 0.8)).b;
     } else if (vHue < 0.0 || vHue >= 7.0) {
         float high;

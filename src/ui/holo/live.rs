@@ -19,6 +19,7 @@ mod garden;
 mod ground;
 mod guests;
 mod island;
+mod islet;
 mod jungle;
 mod lagoon;
 mod leaves;

@@ -93,5 +93,7 @@ void main() {
         // The last light runs round its edge.
         light += SUNLIGHT * base * 0.8 * pow(1.0 - clamp(-dot(n, dir), 0.0, 1.0), 3.0) * toward;
     }
+    if (leaf) light *= mix(vec3(1.0), vec3(0.20, 0.20, 0.22), crowns(far));
+    else light *= 1.0 - 0.5 * crowns(far);
     oColor = vec4(shown(airy(light, off, 5200.0)), 1.0);
 }

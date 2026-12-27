@@ -82,8 +82,15 @@ void main() {
         d = 8.0 * (1.0 - under.a) * (1.0 - under.a);
     }
     vec3 bottom = under.rgb * under.rgb * 2.0;
+    // Water bends a low look at it steeply down: far out one sees the sand
+    // right below, not the slope that lies in the line of sight.
+    float down = crowns(far);
+    d = mix(d, clamp(deep, 0.0, 8.0), down);
+    bottom = mix(bottom, vec3(0.50, 0.50, 0.40), down);
     // Under the last of the water the sand is as wet as beside it.
     bottom *= mix(vec3(0.50, 0.42, 0.38), vec3(1.0), smoothstep(0.0, 0.55, deep));
+    // So deep down nothing more is seen of it, and so not where it ends.
+    bottom *= smoothstep(7.9, 5.6, d);
     float steep = sqrt(1.0 - (1.0 - cosine * cosine) / 1.777);
     float way = d / steep + 1.1 * d;
     const vec3 TAKES = vec3(0.35, 0.060, 0.055);

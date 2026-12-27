@@ -1,11 +1,12 @@
 //! Where everything on the island is: the beach and what stands on it as
-//! Medium has them, a second, small island in the lagoon, and the hills
+//! Medium has them, the small island in the lagoon, and the hills
 //! across the water.
 
 use std::f32::consts::TAU;
 
 use super::super::beach::{litter, screw, shrub};
 use super::super::garden::{Garden, WEDGE};
+use super::super::islet::{self, land};
 use super::super::lagoon::{bed, shore, FIELD, FROM};
 use super::super::leaves;
 use super::super::shape::{faces, ridged, rough, step, Dice, Shape, POINT};
@@ -17,18 +18,6 @@ use super::palms::{self, palm};
 /// As kinds.glsl has them.
 const SAND: f32 = 23.02;
 const HILL: f32 = 24.02;
-
-/// The small island: where, and how far it reaches.
-const MOTU: ([f32; 2], [f32; 2]) = ([128.0, 262.0], [30.0, 15.0]);
-
-/// How high the land and the bed lie.
-pub(super) fn land(x: f32, y: f32) -> f32 {
-    let ([a, b], [wide, long]) = MOTU;
-    let (u, v) = ((x - a) / wide, (y - b) / long);
-    let off = (u * u + v * v).sqrt() + 0.16 * rough(x * 0.045, y * 0.045, 71, 3, 0.5);
-    let sea = bed(x, y);
-    sea + (1.7 - sea) * step(1.75, 0.35, off)
-}
 
 /// The land as the water looks it up, close enough that its edge shows no
 /// corners.
@@ -57,14 +46,7 @@ pub(super) fn sand() -> Shape {
         let x = shore(y) + s * (0.10 + 0.90 * s * s) * (190.0 + 0.4 * y);
         ([x, y, bed(x, y)], faces(bed, x, y, 0.25), [SAND, shore(y) - x, 0.0, 0.0])
     });
-    let ([a, b], [wide, long]) = MOTU;
-    let motu = Shape::sheet(130, 80, |s, t| {
-        let (x, y) = (a + (s * 2.0 - 1.0) * 1.9 * wide, b + (t * 2.0 - 1.0) * 1.9 * long);
-        // As far inland as it is high.
-        let z = land(x, y);
-        ([x, y, z], faces(land, x, y, 0.8), [SAND, 7.0 * z, 0.0, 0.0])
-    });
-    all.put(&motu, [0.0; 3], 0.0, 1.0);
+    all.put(&islet::sand(|inland| [SAND, inland, 0.0, 0.0]), [0.0; 3], 0.0, 1.0);
     all
 }
 
@@ -145,14 +127,8 @@ pub(super) fn plant() -> Crowd {
                 stand(shore(y) - dice.between(6.5, 24.0) + group, y, dice.about(1.3), dice.between(0.78, 1.28), dice.roll() * 6.0)
             })
             .collect();
-        // And on the small island, leaning out over the water all round.
-        run.extend((0..6).map(|i| {
-            let a = (i * 3 + n) as f32 * 2.4;
-            let r = dice.between(0.15, 0.85);
-            // Most of them stand together at one end of it.
-            let (x, y) = (MOTU.0[0] - 5.0 + 0.62 * MOTU.1[0] * r * a.cos() * (0.75 - 0.25 * a.cos()), MOTU.0[1] + 0.62 * MOTU.1[1] * r * a.sin());
-            stand(x, y, a + dice.about(0.9), dice.between(0.55, 1.35), dice.roll() * 6.0)
-        }));
+        // And on the small island.
+        run.extend(islet::palms(&mut dice, n).into_iter().map(|(x, y, turn, size, time)| stand(x, y, turn, size, time)));
         let (high, lean) = (8.4 + 1.1 * n as f32, [0.36, 0.17, 0.27][n]);
         jobs.push((Box::new(move || palm(seed, high, lean, palms::FAR)), run));
     }
@@ -203,15 +179,9 @@ pub(super) fn plant() -> Crowd {
     jobs.push((bush(14, dense), seen(some(24, (22.0, 72.0), (12.0, 3.5), (0.8, 1.4)))));
     jobs.push((bush(18, tree), some(18, (26.0, 84.0), (15.0, 6.0), (0.75, 1.3))));
     // Farther off, low in front and trees behind.
-    let motu: Vec<Place> = (0..34)
-        .map(|i| {
-            let (a, r) = (i as f32 * 2.399_96, (i as f32 / 34.0).sqrt());
-            low(MOTU.0[0] + 0.66 * MOTU.1[0] * r * a.cos(), MOTU.0[1] + 0.60 * MOTU.1[1] * r * a.sin(), a, 0.9 + 0.6 * (1.0 - r), a % 8.0)
-        })
-        .collect();
     let far = |g: Growth, tufts: usize, leaves: usize| Growth { tufts, leaves, long: g.long * 1.35, broad: g.broad * 1.15, bent: false, ..g };
     let cushions = some(96, (56.0, 240.0), (8.0, 1.6), (0.6, 1.5));
-    jobs.push((bush(12, far(cushion, 420, 10)), cushions.into_iter().chain(motu).collect()));
+    jobs.push((bush(12, far(cushion, 420, 10)), cushions.into_iter().chain(islet::bushes().into_iter().map(|(x, y, turn, size, time)| low(x, y, turn, size, time))).collect()));
     jobs.push((bush(19, far(grape, 360, 7)), some(70, (58.0, 240.0), (9.6, 2.4), (0.7, 1.5))));
     jobs.push((bush(13, far(dense, 620, 9)), some(90, (58.0, 240.0), (12.0, 4.5), (0.8, 1.6))));
     jobs.push((bush(20, far(tree, 760, 9)), some(74, (60.0, 240.0), (15.0, 8.0), (0.7, 1.5))));
@@ -326,17 +296,6 @@ mod tests {
         for [at, how] in places.all.iter().filter(|[_, how]| how[3] > 0.0) {
             assert!(at[2] > 0.2, "{at:?}");
             assert!((at[0] - x).hypot(at[1] - y) > 6.0 && (0.0..=9.0).contains(&how[1]), "{at:?} {how:?}");
-        }
-    }
-
-    #[test]
-    fn the_small_island_is_in_the_lagoon() {
-        let [x, y] = MOTU.0;
-        assert!(land(x, y) > 1.2 && land(x + 80.0, y) < -0.5);
-        assert!(x + 2.0 * MOTU.1[0] < FROM.0 + FIELD && y + 2.0 * MOTU.1[1] < FROM.1 + FIELD);
-        // The beach is as Medium has it.
-        for y in [12.0, 40.0, 90.0] {
-            assert_eq!(land(shore(y) - 3.0, y), bed(shore(y) - 3.0, y));
         }
     }
 

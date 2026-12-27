@@ -28,6 +28,12 @@ vec3 foam_light(float body, float open) {
     return mix(vec3(0.62, 0.53, 0.60), vec3(1.34, 1.16, 1.05), 0.25 + 0.75 * body) * (0.72 + 0.28 * open);
 }
 
+// How much a thing is out where the small island is. There one sees the shaded
+// side of whole crowns: what gets through one leaf, those behind it have kept.
+float crowns(float far) {
+    return smoothstep(170.0, 235.0, far);
+}
+
 vec3 airy(vec3 light, vec3 off, float clear) {
     float far = length(off);
     vec3 dir = off / far;
