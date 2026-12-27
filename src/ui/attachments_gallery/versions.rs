@@ -81,7 +81,7 @@ impl AttachmentsGallery {
         let Some(newest) = items.last() else {
             self.all_items.remove(at);
             self.total = self.total.saturating_sub(1);
-            self.preview = None;
+            self.close_preview();
             self.rebuild_view(sender);
             return;
         };
@@ -218,7 +218,7 @@ impl AttachmentsGallery {
     pub(super) fn goto_current(&mut self, sender: &ComponentSender<Self>) {
         if let Some(item) = self.current() {
             self.goto(item, sender);
-            self.preview = None;
+            self.close_preview();
         }
     }
 

@@ -283,8 +283,11 @@ not a picture or a PDF (pictures and PDFs too, if Settings says so), and
 The same two keys work on an attachment beneath a message in the reader,
 reached with <kbd>Tab</kbd>.
 In Hylki's preview of a picture or a PDF, <kbd>Ctrl+P</kbd> prints that
-file rather than the message. In the attachments gallery's preview, <kbd>←</kbd> and
-<kbd>→</kbd> step to the previous and next one, and <kbd>Esc</kbd> closes it.
+file rather than the message. <kbd>←</kbd> and <kbd>→</kbd> step to the
+previous and next file, and <kbd>Esc</kbd> closes the preview, in the
+attachments gallery's preview too. In a PDF, <kbd>↑</kbd>, <kbd>↓</kbd>,
+<kbd>Page Up</kbd>, <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd>
+move through its pages.
 In the attachments gallery itself, <kbd>Ctrl+F</kbd> puts the cursor in
 its search.
 

@@ -165,9 +165,9 @@ pub(crate) enum GalleryInput {
         x: f64,
         y: f64,
     },
-    /// A lightbox-size PDF render finished (keyed by content hash) — show it
-    /// if that PDF is still the one being previewed.
-    PreviewRendered(u64),
+    /// The PDF being previewed was opened, or could not be:
+    /// [`crate::ui::pdf_pages::PdfPages::open`]'s answer.
+    PreviewOpened(u32, bool),
     /// Showcase only (HYLKI_SHOWCASE_GALLERY_FOLDERS): drop the footer's
     /// folder popover open so a capture can see it.
     ShowcaseFolders,

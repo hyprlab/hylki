@@ -9,8 +9,8 @@ use crate::models::{GalleryItem, GallerySort};
 
 use super::cell::fade_out;
 use super::{
-    key_of, thumb_cache_key, AttachmentsGallery, AttachmentsGalleryWidgets, FileKey,
-    GalleryAccount, GalleryInput, GalleryOutput, SEARCH_DEBOUNCE_MS,
+    key_of, AttachmentsGallery, AttachmentsGalleryWidgets, FileKey, GalleryAccount, GalleryInput,
+    GalleryOutput, Shown, SEARCH_DEBOUNCE_MS,
 };
 
 impl AttachmentsGallery {
@@ -122,7 +122,7 @@ impl AttachmentsGallery {
         if self.all_items[at].versions > 1 {
             // The version before it takes its place, once the cache says
             // which that is.
-            self.preview = None;
+            self.close_preview();
             let of = self.all_items[at].version_key.clone();
             self.request_versions(&of, sender);
             return true;
@@ -280,15 +280,10 @@ impl AttachmentsGallery {
         }
     }
 
-    /// A lightbox-size PDF render landed: show it if that PDF is still the
-    /// one on show.
-    pub(super) fn on_preview_rendered(&mut self, key: u64, sender: &ComponentSender<Self>) {
-        let still_current = self
-            .current()
-            .and_then(|i| i.data.as_ref())
-            .is_some_and(|d| thumb_cache_key(d) == key);
-        if still_current {
-            self.refresh_preview(sender);
+    /// The lightbox's PDF was opened, or could not be.
+    pub(super) fn on_preview_opened(&mut self, serial: u32, opened: bool) {
+        if self.preview.is_some() && self.pages.is_current(serial) {
+            self.shown = if opened { Shown::Pages } else { Shown::Failed };
         }
     }
 

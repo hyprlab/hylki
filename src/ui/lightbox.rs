@@ -13,17 +13,60 @@ use relm4::prelude::*;
 
 use crate::i18n::{i18n, i18n_f};
 use crate::models::Attachment;
+use crate::ui::pdf_pages::{pan_on_drag, PdfPages, CLICK_SLACK};
 use crate::ui::thumbnails;
+
+/// What a preview has in its middle: the page of its stack.
+#[derive(Default)]
+pub(crate) enum Shown {
+    /// A file there is nothing to show of but its icon and name.
+    #[default]
+    File,
+    /// The same, for one that should have had more: a PDF poppler cannot
+    /// open, or an image that does not decode.
+    Failed,
+    /// A PDF still being opened.
+    Opening,
+    Image(gtk::gdk::Texture),
+    /// A PDF, in the preview's [`PdfPages`].
+    Pages,
+}
+
+impl Shown {
+    pub(crate) fn image(data: &[u8]) -> Shown {
+        thumbnails::texture_from(data).map_or(Shown::Failed, Shown::Image)
+    }
+
+    pub(crate) fn texture(&self) -> Option<&gtk::gdk::Texture> {
+        match self {
+            Shown::Image(texture) => Some(texture),
+            _ => None,
+        }
+    }
+
+    pub(crate) fn failed(&self) -> bool {
+        matches!(self, Shown::Failed)
+    }
+
+    /// The stack's page for it, by name.
+    pub(crate) fn page(&self) -> &'static str {
+        match self {
+            Shown::File | Shown::Failed => "file",
+            Shown::Opening => "opening",
+            Shown::Image(_) => "image",
+            Shown::Pages => "pages",
+        }
+    }
+}
 
 pub(crate) struct Lightbox {
     items: Vec<Attachment>,
     pos: usize,
-    texture: Option<gtk::gdk::Texture>,
-    /// The current item has nothing to show: a PDF poppler cannot open, or
-    /// an image that does not decode.
-    no_preview: bool,
-    /// Current zoom (1 or 3): a click on the document toggles it, Escape
-    /// unwinds it before closing.
+    shown: Shown,
+    /// Holds the PDF while one is shown.
+    pages: PdfPages,
+    /// Current zoom (1 or 3, whatever a PDF's own is): a click on the
+    /// document toggles it, Escape unwinds it before closing.
     zoom: i32,
     picture: gtk::Picture,
     scroller: gtk::ScrolledWindow,
@@ -61,9 +104,8 @@ pub(crate) enum LightboxInput {
     DownloadCurrent,
     /// Print the shown item: Ctrl+P while the lightbox is open (#632).
     PrintCurrent,
-    /// A full-size PDF render finished (content hash, and the page unless
-    /// it failed): show it if that item is still on screen.
-    Rendered(u64, Option<gtk::gdk::Texture>),
+    /// The PDF was opened, or could not be: [`PdfPages::open`]'s answer.
+    Opened(u32, bool),
 }
 
 #[relm4::component(pub(crate))]
@@ -139,11 +181,13 @@ impl Component for Lightbox {
                             set_can_shrink: true,
                             set_content_fit: gtk::ContentFit::Contain,
                             #[watch]
-                            set_paintable: model.texture.as_ref(),
+                            set_paintable: model.shown.texture(),
                         },
                     },
 
-                    add_named[Some("rendering")] = &gtk::Box {
+                    add_named[Some("pages")] = model.pages.widget(),
+
+                    add_named[Some("opening")] = &gtk::Box {
                         set_halign: gtk::Align::Center,
                         set_valign: gtk::Align::Center,
                         gtk::Spinner {
@@ -153,7 +197,7 @@ impl Component for Lightbox {
                         },
                     },
 
-                    add_named[Some("no-preview")] = &gtk::Box {
+                    add_named[Some("file")] = &gtk::Box {
                         add_css_class: "gallery-lightbox-file",
                         set_orientation: gtk::Orientation::Vertical,
                         set_halign: gtk::Align::Center,
@@ -176,13 +220,7 @@ impl Component for Lightbox {
                     },
 
                     #[watch]
-                    set_visible_child_name: if model.texture.is_some() {
-                        "image"
-                    } else if model.no_preview {
-                        "no-preview"
-                    } else {
-                        "rendering"
-                    },
+                    set_visible_child_name: model.shown.page(),
                 },
 
                 gtk::Button {
@@ -209,6 +247,7 @@ impl Component for Lightbox {
                     set_ellipsize: gtk::pango::EllipsizeMode::End,
                     add_css_class: "dim-label",
                 },
+                set_center_widget: Some(model.pages.label()),
                 #[wrap(Some)]
                 set_end_widget = &gtk::Box {
                     set_spacing: 6,
@@ -241,8 +280,8 @@ impl Component for Lightbox {
         let mut model = Lightbox {
             items: Vec::new(),
             pos: 0,
-            texture: None,
-            no_preview: false,
+            shown: Shown::default(),
+            pages: PdfPages::new(),
             zoom: 1,
             picture: gtk::Picture::new(),
             scroller: gtk::ScrolledWindow::new(),
@@ -254,57 +293,37 @@ impl Component for Lightbox {
         model.picture = widgets.picture.clone();
         model.scroller = widgets.scroller.clone();
 
-        // Pointer behaviour: dragging pans the zoomed document (the
-        // scroller's adjustments move opposite the pointer); a clean click,
-        // a release with no meaningful movement, cycles the zoom. The shared
-        // `moved` cell is what keeps a pan from also zooming.
+        // Dragging pans the zoomed picture; a clean click, a release with no
+        // meaningful movement, cycles the zoom. The pages do both themselves.
         {
-            let hadj = model.scroller.hadjustment();
-            let vadj = model.scroller.vadjustment();
-            let start = Rc::new(Cell::new((0.0_f64, 0.0_f64)));
-            let moved = Rc::new(Cell::new(0.0_f64));
-
-            let drag = gtk::GestureDrag::new();
-            drag.set_button(gtk::gdk::BUTTON_PRIMARY);
-            {
-                let start = start.clone();
-                let moved = moved.clone();
-                let (h, v) = (hadj.clone(), vadj.clone());
-                drag.connect_drag_begin(move |_, _, _| {
-                    start.set((h.value(), v.value()));
-                    moved.set(0.0);
-                });
-            }
-            {
-                let start = start.clone();
-                let moved = moved.clone();
-                drag.connect_drag_update(move |_, dx, dy| {
-                    moved.set(moved.get().max(dx.abs().max(dy.abs())));
-                    let (h0, v0) = start.get();
-                    hadj.set_value(h0 - dx);
-                    vadj.set_value(v0 - dy);
-                });
-            }
-            // On the SCROLLER, not the picture: the picture's own coordinate
-            // space moves with every pan, so offsets measured in it oscillate
-            // (scroll, shift, un-scroll) and the drag jitters. The scroller
-            // stays put, so its offsets are stable.
-            model.scroller.add_controller(drag);
-
+            let moved = pan_on_drag(&model.scroller);
             let click = gtk::GestureClick::new();
             click.set_button(gtk::gdk::BUTTON_PRIMARY);
             let s = sender.clone();
             click.connect_released(move |_, n, x, y| {
-                if n == 1 && moved.get() < 8.0 {
+                if n == 1 && moved.get() < CLICK_SLACK {
                     s.input_sender().emit(LightboxInput::ZoomCycle { x, y });
                 }
             });
             model.picture.add_controller(click);
+            let s = sender.input_sender().clone();
+            model.pages.connect_click(move |n, x, y| {
+                if n == 1 {
+                    s.emit(LightboxInput::ZoomCycle { x, y });
+                }
+            });
         }
         let s = sender.input_sender().clone();
-        close_on_ground(&root, &model.picture, move || {
-            let _ = s.send(LightboxInput::Close);
-        });
+        close_on_ground(
+            &root,
+            &[
+                model.picture.upcast_ref(),
+                model.pages.widget().upcast_ref(),
+            ],
+            move || {
+                let _ = s.send(LightboxInput::Close);
+            },
+        );
 
         ComponentParts { model, widgets }
     }
@@ -326,12 +345,20 @@ impl Component for Lightbox {
             LightboxInput::Next => self.step(1, &sender),
             LightboxInput::Close => {
                 self.items.clear();
-                self.show_page(None);
+                self.shown = Shown::default();
+                self.pages.clear();
                 self.open.set(false);
                 self.set_zoom(1);
             }
             LightboxInput::ZoomCycle { x, y } => {
-                if self.zoom != 1 {
+                if matches!(self.shown, Shown::Pages) {
+                    if self.zoom != 1 || self.pages.on_page(x, y) {
+                        self.pages.zoom(self.zoom == 1, Some((x, y)));
+                        self.set_zoom(if self.zoom == 1 { 3 } else { 1 });
+                    } else {
+                        sender.input_sender().emit(LightboxInput::Close);
+                    }
+                } else if self.zoom != 1 {
                     self.set_zoom(1);
                 } else if on_document(&self.picture, x, y) {
                     self.zoom_to_point(x, y);
@@ -372,13 +399,9 @@ impl Component for Lightbox {
                     crate::ui::print_preview::print_attachment(&att.name, &att.data, window);
                 }
             }
-            LightboxInput::Rendered(key, page) => {
-                let still_current = self
-                    .items
-                    .get(self.pos)
-                    .is_some_and(|a| thumbnails::content_key(&a.data) == key);
-                if still_current {
-                    self.show_page(page);
+            LightboxInput::Opened(serial, opened) => {
+                if self.pages.is_current(serial) {
+                    self.shown = if opened { Shown::Pages } else { Shown::Failed };
                 }
             }
         }
@@ -417,22 +440,24 @@ pub(crate) fn on_document(picture: &gtk::Picture, x: f64, y: f64) -> bool {
 }
 
 /// Call `close` for a click on the lightbox `root`'s dimmed ground: not on
-/// its bars or buttons, nor on `picture`, which answers its own clicks.
+/// its bars, buttons or scrollbars, nor on `documents`, which answer their own
+/// clicks.
 pub(crate) fn close_on_ground(
     root: &impl IsA<gtk::Widget>,
-    picture: &gtk::Picture,
+    documents: &[&gtk::Widget],
     close: impl Fn() + 'static,
 ) {
     let click = gtk::GestureClick::new();
     click.set_button(gtk::gdk::BUTTON_PRIMARY);
-    let picture = picture.clone().upcast::<gtk::Widget>();
+    let documents: Vec<gtk::Widget> = documents.iter().map(|&d| d.clone()).collect();
     click.connect_released(move |g, n, x, y| {
         let Some(root) = g.widget().filter(|_| n == 1) else {
             return;
         };
         let mut at = root.pick(x, y, gtk::PickFlags::DEFAULT);
         while let Some(w) = at.filter(|w| *w != root) {
-            if w == picture
+            if documents.contains(&w)
+                || w.is::<gtk::Scrollbar>()
                 || w.is::<gtk::Button>()
                 || w.has_css_class("gallery-lightbox-bar")
                 || w.has_css_class("gallery-lightbox-file")
@@ -458,7 +483,7 @@ impl Lightbox {
     fn printable(&self) -> bool {
         self.items
             .get(self.pos)
-            .is_some_and(|a| !(self.no_preview && crate::models::is_image_name(&a.name)))
+            .is_some_and(|a| !(self.shown.failed() && crate::models::is_image_name(&a.name)))
     }
 
     /// Escape and the arrow keys drive the lightbox from anywhere in its
@@ -475,10 +500,14 @@ impl Lightbox {
         let keys = gtk::EventControllerKey::new();
         keys.set_propagation_phase(gtk::PropagationPhase::Capture);
         let open = self.open.clone();
+        let pages = self.pages.clone();
         let s = sender.input_sender().clone();
-        keys.connect_key_pressed(move |_, key, _, _| {
+        keys.connect_key_pressed(move |_, key, _, mods| {
             if !open.get() {
                 return gtk::glib::Propagation::Proceed;
+            }
+            if pages.widget().is_mapped() && pages.scroll_key(key, mods) {
+                return gtk::glib::Propagation::Stop;
             }
             let msg = match key {
                 gtk::gdk::Key::Escape => LightboxInput::Escape,
@@ -527,8 +556,8 @@ impl Lightbox {
     /// content apparently shoved off-screen.
     fn zoom_to_point(&mut self, x: f64, y: f64) {
         let Some((tw, th)) = self
-            .texture
-            .as_ref()
+            .shown
+            .texture()
             .map(|t| (f64::from(t.width()), f64::from(t.height())))
         else {
             return;
@@ -572,6 +601,7 @@ impl Lightbox {
     /// overflow.
     fn set_zoom(&mut self, zoom: i32) {
         self.zoom = zoom;
+        self.pages.zoom(zoom != 1, None);
         if zoom <= 1 {
             self.picture.set_size_request(-1, -1);
         } else {
@@ -580,38 +610,25 @@ impl Lightbox {
         }
     }
 
-    /// The outcome for the current item; no page at all means it has none
-    /// to show, which is not the same as one still on its way.
-    fn show_page(&mut self, page: Option<gtk::gdk::Texture>) {
-        self.no_preview = page.is_none();
-        self.texture = page;
-    }
-
-    /// Work out the texture for the current item: images decode on the
-    /// spot; a PDF's page comes from the shared full-size cache or a worker
-    /// render that circles back via [`LightboxInput::Rendered`].
+    /// Work out what the current item shows: an image decodes on the spot; a
+    /// PDF is opened on a worker, whose [`LightboxInput::Opened`] shows it.
     fn refresh(&mut self, sender: &ComponentSender<Self>) {
-        self.texture = None;
-        self.no_preview = false;
+        self.shown = Shown::default();
         let Some(att) = self.items.get(self.pos) else {
             return;
         };
         if crate::models::is_image_name(&att.name) {
-            let image = thumbnails::texture_from(&att.data);
-            self.show_page(image);
+            self.shown = Shown::image(&att.data);
+            self.pages.clear();
             return;
         }
-        // The result travels in the message and does not come back through
-        // here: a render that answered this function again looped for ever on
-        // a PDF that fails, with the window frozen (#582).
-        if let Some(page) = thumbnails::cached_pdf_preview(&att.data) {
-            self.show_page(page);
-            return;
-        }
-        let key = thumbnails::content_key(&att.data);
+        // The answer travels in the message and does not come back through
+        // here: one that did looped for ever on a PDF that fails, with the
+        // window frozen (#582).
+        self.shown = Shown::Opening;
         let s = sender.input_sender().clone();
-        thumbnails::lightbox_pdf_texture(att.data.clone(), move |page| {
-            let _ = s.send(LightboxInput::Rendered(key, page));
+        self.pages.open(att.data.clone(), move |serial, opened| {
+            let _ = s.send(LightboxInput::Opened(serial, opened));
         });
     }
 }

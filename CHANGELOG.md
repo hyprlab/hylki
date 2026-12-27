@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Read a whole PDF in the preview** (#880, asked for by macthecadillac). The
+  preview of an attached PDF showed its first page only. It now shows every
+  page, one under another, wide enough to read, with the page number below.
+  Scroll, drag or use the arrow keys, Page Up, Page Down, Home and End. A click
+  on a page zooms it. The preview in Attachments does the same, except for the
+  zoom.
+- **Fixed: ← and → did not go to the next file in the preview in Attachments**
+  after a click on a thumbnail. They moved the highlight in the grid behind it.
 - **A key for the filters** (#888, asked for by tledford4). Ctrl+Shift+Y runs
   them over the messages you have selected, or over the open folder when fewer
   than two are. **Apply Filters** in the command palette does the same, and

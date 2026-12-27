@@ -629,10 +629,18 @@ instead, and pictures under 48 pixels, such as icons, are left alone.
 those to Sushi too, in the drawer and in the reader. Off, as it starts,
 **Space** shows them in Hylki's own preview.
 
+A PDF is shown with all its pages, one under another, and the number of the
+page in view is below them. Scroll, drag the page, or press **↑**, **↓**,
+**Page Up**, **Page Down**, **Home** or **End** to move through it; **←** and
+**→** go to the message's other files. An upright page fills the width up to a
+comfortable size for reading, and a page on its side, such as a slide, is
+shown whole. A PDF locked with a password has no preview.
+
 Hylki's preview prints the file it shows from its printer button or
 **Ctrl+P**: a PDF as it is, a picture centred on one page. A click on the
 picture or page zooms it, and a click on the dimmed area beside it closes the
-preview.
+preview. In the attachments gallery's preview, a double click opens the file
+instead.
 
 Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as

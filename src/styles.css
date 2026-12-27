@@ -2292,6 +2292,11 @@ headerbar box.list-tools.compact button {
 .gallery-lightbox-bar .dim-label {
   color: alpha(white, 0.7);
 }
+/* A PDF's pages are white in any theme, and so is what turns on one still
+   being drawn. */
+pdfpages {
+  color: alpha(black, 0.5);
+}
 /* The page for an item with no picture sits on the dark ground in any theme. */
 .gallery-lightbox-file {
   color: white;

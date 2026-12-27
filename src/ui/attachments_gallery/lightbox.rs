@@ -10,14 +10,16 @@ use relm4::ComponentSender;
 use crate::i18n::{i18n, i18n_f};
 use crate::models::GalleryItem;
 use crate::ui::lightbox::{close_on_ground, on_document};
+use crate::ui::pdf_pages::PdfPages;
 
 use super::labels::version_name;
 use super::{AttachmentsGallery, GalleryInput};
 
-/// Double-click opens the previewed file in its application; the arrow keys
-/// go through the files, and Escape closes the lightbox.
+/// Double-click opens the previewed file in its application; Left and
+/// Right go through the files, and Escape closes the lightbox.
 pub(super) fn wire(
     picture: &gtk::Picture,
+    pages: &PdfPages,
     ground: &gtk::Box,
     root: &impl IsA<gtk::Widget>,
     sender: &ComponentSender<AttachmentsGallery>,
@@ -44,11 +46,40 @@ pub(super) fn wire(
     });
     picture.add_controller(click);
     let s = sender.clone();
-    close_on_ground(ground, picture, move || s.input(GalleryInput::ClosePreview));
-
-    let key = gtk::EventControllerKey::new();
+    let p = pages.clone();
+    pages.connect_click(move |n, x, y| {
+        if n == 2 {
+            s.input(GalleryInput::OpenCurrent);
+        } else if n == 1 && !p.on_page(x, y) {
+            s.input(GalleryInput::ClosePreview);
+        }
+    });
     let s = sender.clone();
-    key.connect_key_pressed(move |_, keyval, _, _| {
+    close_on_ground(
+        ground,
+        &[picture.upcast_ref(), pages.widget().upcast_ref()],
+        move || s.input(GalleryInput::ClosePreview),
+    );
+
+    // Before the grid under the preview, which keeps the focus and would move
+    // its own highlight with these keys.
+    let key = gtk::EventControllerKey::new();
+    key.set_propagation_phase(gtk::PropagationPhase::Capture);
+    let s = sender.clone();
+    let p = pages.clone();
+    let shown = ground.clone();
+    key.connect_key_pressed(move |_, keyval, _, mods| {
+        // The list of versions is over the preview and has keys of its own.
+        let in_list = shown
+            .root()
+            .and_then(|r| r.focus())
+            .is_some_and(|w| w.ancestor(gtk::Popover::static_type()).is_some());
+        if !shown.is_visible() || in_list {
+            return glib::Propagation::Proceed;
+        }
+        if p.widget().is_mapped() && p.scroll_key(keyval, mods) {
+            return glib::Propagation::Stop;
+        }
         match keyval {
             gdk::Key::Left => s.input(GalleryInput::Prev),
             gdk::Key::Right => s.input(GalleryInput::Next),

@@ -183,19 +183,15 @@ impl AppModel {
             self.popouts.len()
         ));
         let (items, with_data, data_bytes) = self.gallery.model().memory_stats();
-        let ((thumbs, thumbs_rendered, thumb_bytes), (pdfs, pdfs_rendered, pdf_bytes)) =
-            crate::ui::thumbnails::cache_stats();
+        let (thumbs, thumbs_rendered, thumb_bytes) = crate::ui::thumbnails::cache_stats();
         out.push_str(&format!(
-            "  gallery: {} items listed, {} with file bytes ({}); thumbnails {} ({} rendered, {} of pixels), PDF pages {} ({} rendered, {} of pixels) (unbounded)\n",
+            "  gallery: {} items listed, {} with file bytes ({}); thumbnails {} ({} rendered, {} of pixels) (unbounded)\n",
             human_count(items),
             human_count(with_data),
             human_bytes(data_bytes),
             human_count(thumbs),
             human_count(thumbs_rendered),
-            human_bytes(thumb_bytes),
-            human_count(pdfs),
-            human_count(pdfs_rendered),
-            human_bytes(pdf_bytes)
+            human_bytes(thumb_bytes)
         ));
         let (logos, logo_bytes, logo_misses) = crate::services::logo::cache_stats();
         out.push_str(&format!(
