@@ -30,7 +30,7 @@
   thousands of stars and thin clouds of gas that slowly change shape and go
   through the colors of your accounts, which you fly further into with every
   message; **Meadow**, grass and wildflowers before snowy mountains;
-  **Tropical Island**, a beach at sunset; **Winter Woods**, snowy trees and a
+  **Lagoon**, a beach at sunset; **Winter Woods**, snowy trees and a
   low sun; **Rainy Window**, drops running down the glass in front of misty mountains;
   **Rainforest**; and **Coral Reef**, with fish and jellyfish that come and
   go, octopuses, squid, eels, sea horses and crabs. Pick one in
@@ -42,7 +42,7 @@
   the whole mode off, with its button and shortcut.
   A computer that is too slow for a scene shows a picture of it.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
-  cards, and for **Coral Reef**, **Rainforest** and **Tropical Island** so far:
+  cards, and for **Coral Reef**, **Rainforest** and **Lagoon** so far:
   corals with every polyp, fish with scales, leaves with their veins and drops of
   rain on them, tufts of moss, waves that break into foam and run up a trodden
   beach, sunlight gathered by the waves or falling through the trees in beams, and

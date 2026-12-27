@@ -1,4 +1,4 @@
-//! The beach of the Tropical Island theme for a card that has power to spare:
+//! The beach of the Lagoon theme for a card that has power to spare:
 //! a sea of real waves with the reef under it, sand that every foot has left
 //! its mark in, and light that is followed on its way. It is drawn step by
 //! step as the fine reef is.

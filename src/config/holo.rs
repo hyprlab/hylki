@@ -54,7 +54,7 @@ impl HoloTheme {
             HoloTheme::Space => i18n_noop("Space"),
             HoloTheme::Meadow => i18n_noop("Meadow"),
             HoloTheme::Bliss => "Bliss",
-            HoloTheme::Island => i18n_noop("Tropical Island"),
+            HoloTheme::Island => i18n_noop("Lagoon"),
             HoloTheme::Snowfall => i18n_noop("Winter Woods"),
             HoloTheme::Vaporwave => "Vaporwave",
             HoloTheme::Rain => i18n_noop("Rainy Window"),

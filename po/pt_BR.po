@@ -2274,7 +2274,7 @@ msgstr ""
 msgid "Meadow"
 msgstr ""
 
-msgid "Tropical Island"
+msgid "Lagoon"
 msgstr ""
 
 msgid "Winter Woods"

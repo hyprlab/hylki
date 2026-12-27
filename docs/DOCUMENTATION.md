@@ -3157,8 +3157,8 @@ computer yet are not downloaded for it while Hylki
 - **Meadow:** hills of grass and wildflowers before snowy mountains. The wind
   goes through the grass, clouds drift over and throw their shadows on the hills,
   and the sun comes through them in beams.
-- **Tropical Island:** a beach at sunset, with swaying palms, waves that run up
-  the sand and a coral reef under clear water.
+- **Lagoon:** a beach at sunset, with swaying palms, waves that run up the sand,
+  a coral reef under clear water and a small island farther out.
 - **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
   between them and a trail that leads away. Snow drifts down, and now and then a
   bough lets go of its load.
@@ -3180,10 +3180,10 @@ All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars
 rush past.
 
-**Tropical Island**, **Rainforest** and **Coral Reef** are far more work for the
+**Lagoon**, **Rainforest** and **Coral Reef** are far more work for the
 graphics card than the others when **Quality** is **High** or **Ultra**, or when
-**Automatic** has chosen **High**. Their pictures then have a graphics card icon
-in the corner, which says **Ultra mode compatible**.
+**Automatic** has chosen **High**. Their pictures always have a graphics card
+icon in the corner, which says **Ultra mode compatible**.
 
 The background stands still with power saver on.
 
@@ -3212,9 +3212,8 @@ screen.
   **Automatic** is **High**, except on a graphics card that is very slow, where it
   is **Medium**. **High** draws **Coral Reef** with finer corals and animals, and
   sunlight that the waves gather into a moving net; **Rainforest** with the
-  veins of the leaves, moss, wet stones and a clear brook; and **Tropical Island**
-  with real waves and foam, footprints in the sand, a small island in the lagoon
-  and clouds the sun shines into. **Medium** has less of everything, and a simpler
+  veins of the leaves, moss, wet stones and a clear brook; and **Lagoon**
+  with real waves and foam, footprints in the sand and clouds the sun shines into. **Medium** has less of everything, and a simpler
   reef, forest and island. **Ultra** has those three as on **High** with smoother
   shadows and finer waves, and ray tracing. It is for a strong graphics card and never picked by
   **Automatic**. The other themes look the same on **Ultra** as on **High**. With

@@ -1,4 +1,4 @@
-//! The reef under the water of the Tropical Island theme: heads of rock that
+//! The reef under the water of the Lagoon theme: heads of rock that
 //! rise from the sand, the corals on them, and the shadows they throw.
 
 use std::f32::consts::TAU;

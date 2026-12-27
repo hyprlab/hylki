@@ -1,4 +1,4 @@
-//! The lagoon of the Tropical Island theme: a beach under palms, a reef
+//! The Lagoon theme on Medium: a beach under palms, a reef
 //! beneath the water, a small island out in it, headlands across it and the
 //! sun going down.
 
