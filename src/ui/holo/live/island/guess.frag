@@ -107,7 +107,7 @@ void main() {
         vec3 way = reflect(dir, n);
         way.z = max(way.z, 0.012);
         // As in rays.comp, but fewer of them.
-        float rough = 0.045 * smoothstep(30.0, 220.0, far);
+        float rough = 0.022 * smoothstep(30.0, 220.0, far);
         int ways = far > 30.0 ? 2 : 1;
         vec4 sum = vec4(0.0);
         for (int i = 0; i < ways; i++) {

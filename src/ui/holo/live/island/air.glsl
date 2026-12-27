@@ -19,6 +19,12 @@ vec3 dome(vec3 dir) {
     return c;
 }
 
+// Out on the small island one sees the shaded side of whole crowns: what gets
+// through one leaf there, the leaves behind it have kept.
+float crowns(float far) {
+    return smoothstep(170.0, 235.0, far) * (1.0 - smoothstep(420.0, 600.0, far));
+}
+
 // What a thing so far off fades into.
 vec3 haze(vec3 dir) {
     float toward = max(dot(dir, SUN), 0.0);

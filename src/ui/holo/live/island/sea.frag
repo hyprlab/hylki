@@ -26,6 +26,9 @@ void main() {
     float gust = 0.55 * texture(uBlock, vec3(p / 340.0 + 0.004 * uSecs, 0.3)).b + 0.45 * texture(uBlock, vec3(p * vec2(1.0, 0.45) / 97.0 - 0.006 * uSecs, 0.7)).a;
     gust = mix(0.42, 1.38, smoothstep(0.30, 0.68, gust));
     float calm = 0.30 + 0.70 * smoothstep(0.02, 0.9, deep);
+    // Within the reef, out from the beach, it lies nearly smooth: a mirror for
+    // the hills.
+    calm *= 1.0 - 0.42 * smoothstep(45.0, 110.0, far);
     float lost = 0.00012;
     vec2 slope = waved(uWaves0, p / TILES.x, calm, lost) + waved(uWaves1, p / TILES.y, calm * mix(1.0, gust, 0.5), lost) + waved(uWaves2, p / TILES.z, calm * gust, lost);
     float heave = 0.0, front = 0.0, cover = 0.0, body = 0.0;

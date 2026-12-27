@@ -41,11 +41,9 @@ vec3 land(ivec2 at, vec4 place, vec3 dir, float far) {
     float gloss = faces.z, through = max(base.a, 0.0), to = dot(n, SUN), toward = max(dot(dir, SUN), 0.0);
     bool ground = base.a < 0.0;
     vec3 beam = SUNBEAM * sun.r * (ground ? -base.a : 1.0);
-    // Out on the small island one sees the shaded side of whole crowns: what
-    // gets through one leaf there, the leaves behind it have kept.
-    float crowns = ground || through <= 0.0 ? 0.0 : smoothstep(170.0, 235.0, far);
-    beam *= 1.0 - 0.84 * crowns;
-    light.rgb *= 1.0 - 0.45 * crowns;
+    float shut = ground || through <= 0.0 ? 0.0 : crowns(far);
+    beam *= 1.0 - 0.84 * shut;
+    light.rgb *= 1.0 - 0.45 * shut;
     // Light that goes through a leaf leaves its blue there, and is thrown on
     // ahead: seen against the sun they glow.
     vec3 thin = (base.rgb * vec3(1.90, 1.65, 0.42) + vec3(0.016, 0.014, 0.0)) * through;
@@ -180,26 +178,6 @@ vec3 birds(vec3 c, vec3 dir) {
     return c;
 }
 
-// Out where the lagoon ends the swell of the open sea breaks on the reef: a
-// white line, higher here and lower there, that comes and goes.
-vec3 breakers(vec3 c, vec3 dir, float far) {
-    if (dir.y < 0.2 || abs(dir.z) > 0.02) return c;
-    for (int i = 0; i < 2; i++) {
-        float off = (i < 1 ? 760.0 : 700.0) / dir.y;
-        if (off > far) continue;
-        vec2 at = uEye.xy + dir.xy * off;
-        float t = uSecs * 0.05 + float(i) * 0.37, x = at.x / 210.0;
-        // Each part of it has its own waves.
-        float swell = textureLod(uBlock, vec3(x * 0.31, 0.21 * float(i), t * 0.5), 0.0).b;
-        float ragged = textureLod(uBlock, vec3(x * 2.3, t, 0.4), 0.0).g + 0.5 * textureLod(uBlock, vec3(x * 7.1, t * 2.1, 0.8), 0.0).g;
-        float high = 2.1 * smoothstep(0.50, 0.74, swell) * smoothstep(0.25, 1.15, ragged), z = uEye.z + dir.z * off, soft = 0.5 * off * 2.0 * length(uUp) / uSize.y;
-        float some = smoothstep(-soft, soft, high - z) * smoothstep(-soft, soft, z) * smoothstep(0.0, 0.5, high);
-        vec3 foam = SKYFALL * vec3(0.72, 0.66, 0.60) + SUNBEAM * 0.040 * (0.5 + 0.8 * pow(max(dot(dir, SUN), 0.0), 4.0));
-        c = mix(c, through_air(foam, dir, off, 1.0), 0.66 * some * (0.20 + 0.80 * smoothstep(0.0, 0.8, z)));
-    }
-    return c;
-}
-
 void main() {
     ivec2 at = ivec2(gl_FragCoord.xy);
     vec4 place = texelFetch(uPlace, at, 0);
@@ -207,12 +185,12 @@ void main() {
     if (place.w < 0.5) {
         vec4 over = clouds(dir, 0.0);
         vec3 c = dome(dir) * (1.0 - over.a) + disc(dir, over.a) + over.rgb;
-        oColor = vec4(birds(breakers(c, dir, 1e6), dir), 1.0);
+        oColor = vec4(birds(c, dir), 1.0);
         return;
     }
     vec3 off = place.xyz - uEye;
     float far = length(off);
     dir = off / far;
     vec3 c = place.w > 2.95 ? water(at, place, dir, far) : land(at, place, dir, far);
-    oColor = vec4(breakers(through_air(c, dir, far, max(place.z, 0.0)), dir, far), 1.0);
+    oColor = vec4(through_air(c, dir, far, max(place.z, 0.0)), 1.0);
 }

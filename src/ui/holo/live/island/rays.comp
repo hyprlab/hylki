@@ -28,15 +28,15 @@ vec3 seen(vec3 from, vec3 way, float far, out float off, out bool any_) {
     bool leaf = kind >= 4 && kind <= 19 || kind == 22;
     if (leaf) base *= mix(vec3(0.84, 0.94, 1.18), vec3(1.26, 1.04, 0.74), hue);
     if (kind == SAND) base = mix(PALE[kind], DARK[kind], smoothstep(0.35, 0.05, at.z));
-    float to = dot(met.n, SUN);
+    float to = dot(met.n, SUN), shut = leaf ? crowns(length(at - eye.xyz)) : 0.0;
     vec3 light = vec3(0.0);
     if (leaf || to > 0.0) {
-        vec3 sun = SUNBEAM * met.tint.w / PI;
+        vec3 sun = SUNBEAM * met.tint.w * (1.0 - 0.84 * shut) / PI;
         light = to > 0.0 ? base * to * sun : -to * base * vec3(1.90, 1.65, 0.42) * sun * 0.8;
     }
     // Beyond the second bounce what comes from above has to do.
     vec3 up = normalize(met.n + vec3(0.0, 0.0, 0.8));
-    light += base * dome(vec3(up.xy, abs(up.z))) * (kind == SAND || kind == HILL ? 0.85 : 0.48);
+    light += base * dome(vec3(up.xy, abs(up.z))) * (kind == SAND || kind == HILL ? 0.85 : 0.48 * (1.0 - 0.45 * shut));
     return through_air(light, way, off, max(at.z, 0.0));
 }
 
@@ -65,7 +65,7 @@ void main() {
         if (water && far > 30.0) {
             // Far off a point of the picture has many small waves in it, and
             // each of them mirrors something else.
-            float wide = 0.045 * smoothstep(30.0, 220.0, far), some = 0.0;
+            float wide = 0.022 * smoothstep(30.0, 220.0, far), some = 0.0;
             vec3 sum = vec3(0.0);
             for (int i = 0; i < 4; i++) {
                 vec2 u = pick(3 + i) - 0.5;
