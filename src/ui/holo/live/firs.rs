@@ -51,7 +51,7 @@ const SLABS: Slabs = Slabs { fine: 0.0011, coarse: 0.0015, least: 7.0, cuts: &[5
 
 /// What falls.vert draws: flakes, dust, what the boughs let go of, and then
 /// as many crystals on the ground.
-const FALLS: i32 = 2600 + 500 + 3 * 330;
+const FALLS: i32 = 2860 + 500 + 3 * 330;
 const SPARKS: usize = 7 * 1024;
 
 /// What rays.comp is told of each picture.

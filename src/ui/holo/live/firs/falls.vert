@@ -14,7 +14,7 @@ uniform highp sampler2D uSparks;
 out vec2 vAcross;
 out vec4 vLight;         // its light, and how much of what is behind it hides
 out vec3 vSort;          // how blurred, its turn, and how far
-const int FLAKES = 2600, DUST = 500, SHED = 330;
+const int FLAKES = 2860, DUST = 500, SHED = 330;
 
 float mix_(float n, float k) {
     return fract(sin(n * 12.9898 + k * 78.233) * 43758.5453);

@@ -36,7 +36,7 @@ vec4 flakes(vec3 dir, float far) {
         float size = 0.16 + 0.058 * off;
         q = q / size + n * vec2(3.7, 9.1);
         vec2 cell = floor(q), h = hash2(cell + 13.0 * n);
-        if (hash(cell + 5.0 * n + 2.0) < 0.30) continue;
+        if (hash(cell + 5.0 * n + 2.0) < 0.23) continue;
         vec2 at = fract(q) - 0.26 - 0.48 * h;
         at += 0.10 * vec2(sin(uSecs * (0.6 + h.x) + 30.0 * h.y), cos(uSecs * (0.5 + h.y) + 20.0 * h.x));
         // Near ones are out of focus, far ones are but a point.
