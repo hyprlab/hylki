@@ -14,6 +14,7 @@ use crate::ui::keymap::{
 use crate::ui::sidebar::CtxAction;
 
 use super::filter_run::FilterScope;
+use super::palette_actions::{contacts_key, key_of, view_key};
 use super::read_history::HistoryStep;
 use super::types::UnifiedView;
 use super::{AppModel, AppMsg};
@@ -96,11 +97,6 @@ const KEYED_ITEMS: [&str; 7] = [
     "app.toggle-sidebar",
     "win.console",
 ];
-
-/// The key of `action` as the palette shows it, empty with none.
-fn key_of(action: Shortcut) -> String {
-    held_key(action).map(|k| k.label()).unwrap_or_default()
-}
 
 /// The rows of the reference window that no setting changes, by section:
 /// the others come first, from the keymap's table (#803).
@@ -384,13 +380,15 @@ impl AppModel {
             });
         }
 
+        out.extend(self.more_palette_entries(sender));
+
         let view = i18n("View");
-        let mut go = |title: String, detail: String, msg: Box<dyn Fn() -> AppMsg>| {
+        let mut go = |title: String, detail: String, key: &str, msg: Box<dyn Fn() -> AppMsg>| {
             let s = sender.input_sender().clone();
             out.push(Entry {
                 title,
                 detail,
-                key: String::new(),
+                key: key.to_string(),
                 action: false,
                 run: Box::new(move || {
                     let _ = s.send(msg());
@@ -418,6 +416,7 @@ impl AppModel {
                 go(
                     crate::ui::sidebar::kind_label(kind),
                     every.clone(),
+                    view_key(kind),
                     Box::new(move || AppMsg::UnifiedSelected(UnifiedView::Kind(kind))),
                 );
             }
@@ -425,33 +424,39 @@ impl AppModel {
         go(
             i18n("Contacts"),
             view.clone(),
+            contacts_key(),
             Box::new(|| AppMsg::OpenContacts),
         );
         if self.show_calendar {
             go(
                 i18n("Calendars"),
                 view.clone(),
+                "",
                 Box::new(|| AppMsg::ShowCalendar),
             );
             go(
                 i18n("Day Panel"),
                 view.clone(),
+                &key_of(Shortcut::Run(Command::DayPanel)),
                 Box::new(|| AppMsg::ToggleDayPanel),
             );
             go(
                 i18n("Task Panel"),
                 view.clone(),
+                &key_of(Shortcut::Run(Command::TaskPanel)),
                 Box::new(|| AppMsg::ToggleTaskPanel),
             );
         }
         go(
             i18n("Attachments"),
             view.clone(),
+            "",
             Box::new(|| AppMsg::ShowAttachments),
         );
         go(
             i18n("Outbox"),
             view.clone(),
+            "",
             Box::new(|| AppMsg::ShowOutbox),
         );
         for email in self.ordered_emails() {
@@ -464,6 +469,7 @@ impl AppModel {
                 go(
                     f.name.clone(),
                     format!("{} · {}", account.label, f.path),
+                    "",
                     Box::new(move || AppMsg::FolderSelected {
                         account_id,
                         folder_id,
@@ -479,6 +485,7 @@ impl AppModel {
             go(
                 t.name.clone(),
                 tag.clone(),
+                "",
                 Box::new(move || AppMsg::TagSelected {
                     keyword: Some(keyword.clone()),
                     account: None,
@@ -491,6 +498,7 @@ impl AppModel {
             go(
                 f.name.clone(),
                 smart.clone(),
+                "",
                 Box::new(move || AppMsg::SmartSelected(id.clone())),
             );
         }

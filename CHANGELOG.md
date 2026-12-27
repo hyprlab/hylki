@@ -17,6 +17,11 @@
 - **Ctrl+Y no longer redoes a move, a delete or a star** in the main window,
   where it now applies the filters. Redo there is Ctrl+Shift+Z. In the
   composer and in text fields both keys still redo your typing.
+- **Every shortcut of the main window is in the command palette**, with its
+  key: moving through a conversation, reply in a window, mark as read or
+  unread, select by kind, zoom, load remote content, plain text, fullscreen,
+  the classic layout, a tag to add or remove and more. Single keys and Gmail's
+  show beside their actions while they are on.
 - **Filters that never run by themselves** (#888). **Run only when you apply
   filters**, in a filter's editor, keeps it away from arriving mail, for a
   cleanup you start yourself.
