@@ -105,7 +105,7 @@ build_deb() {
             "$DEB_IMAGE" \
             sh -euc '
                 mkdir -p /build
-                tar -C /src --exclude=./target --exclude=./temp --exclude=./.git \
+                tar -C /src --exclude=./target --exclude="./target-*" --exclude=./temp --exclude=./.git --exclude=./.claude \
                             --exclude=./dist --exclude=./packaging/out \
                             --exclude=./.flatpak-builder -cf - . \
                     | tar -C /build -xf -

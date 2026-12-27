@@ -83,8 +83,9 @@ if [ ! -f /etc/arch-release ]; then
         "$IMAGE" \
         sh -euc '
             mkdir -p /build
-            tar -C /src --exclude=./target --exclude=./temp --exclude=./.git \
-                        --exclude=./dist --exclude=./packaging/out -cf - . \
+            tar -C /src --exclude=./target --exclude="./target-*" --exclude=./temp --exclude=./.git --exclude=./.claude \
+                        --exclude=./dist --exclude=./packaging/out \
+                        --exclude=./.flatpak-builder -cf - . \
                 | tar -C /build -xf -
             HYLKI_APPIMAGE_SRC=/build exec /here/tools/build-appimage.sh
         '
