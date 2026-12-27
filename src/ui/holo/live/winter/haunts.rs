@@ -1,15 +1,17 @@
-//! The birds of the plain winter wood: the same as in the fine one, on limbs
+//! The animals of the plain winter wood: the same as in the fine one, on limbs
 //! and stumps of its own, and lit as everything here is.
 
+use std::sync::Arc;
+
 use super::super::super::gl::{Gl, Mesh, Program, Uniforms};
-use super::super::birds::{self, Kind, FOLDED};
-use super::super::flock::{gather, Bird};
+use super::super::birds::FOLDED;
 use super::super::joints::Pose;
 use super::super::limbs::Limb;
-use super::super::perches::{Lawn, Tree, Wood};
-use super::super::shape::{Shape, PARTS};
+use super::super::perches::{length, Tree, Wood};
+use super::super::shape::{sub, Shape, PARTS, V3};
 use super::super::sky::program;
 use super::super::stand::Crowd;
+use super::super::wildlife::{gather, parts, Animal};
 use super::{ground, stands, AIR, LIGHT, OVER};
 
 pub(super) const LIMBS: [Limb; 5] = [
@@ -45,23 +47,25 @@ const TREES: [Tree; 13] = [
 const FLATS: [(f32, f32, f32, f32); 6] = [(3.95, 8.30, 1.4, 0.32), (2.75, 7.4, 0.10, 0.0), (-3.6, 9.2, 0.08, 0.0), (6.0, 10.4, 0.4, 0.0), (4.85, 8.6, 0.25, 0.0), (-4.9, 5.65, 0.25, 0.0)];
 
 pub(super) struct Built {
-    pub(super) flock: Vec<Bird>,
+    pub(super) animals: Arc<Vec<Animal>>,
     parts: Vec<Vec<Shape>>,
 }
 
 impl Built {
     pub(super) fn new(crowd: &Crowd, seed: u32) -> Self {
         let wood = Wood { crowd, turned: stands, ground, dry: |_, _| true, limbs: &LIMBS, owls: &[3, 4], trees: &TREES, flats: &FLATS };
-        Self { flock: gather(&wood, &Lawn::new(&wood), seed), parts: Kind::ALL.map(birds::build).to_vec() }
+        Self { animals: Arc::new(gather(&wood, seed)), parts: parts() }
     }
 }
 
-/// The parts of each kind of bird, on the card.
+/// The parts of each kind of animal, on the card.
 pub(super) struct Drawn {
     parts: Vec<Vec<Mesh>>,
     pub(super) seen: Program,
     /// How far off they are, from the sun.
     pub(super) far: Program,
+    /// Where they were when their shadows were last drawn.
+    pub(super) cast: Vec<V3>,
 }
 
 impl Drawn {
@@ -71,14 +75,20 @@ impl Drawn {
             parts: built.parts.iter().map(|parts| parts.iter().map(|s| gl.large_mesh(&s.points, &s.order, &PARTS)).collect()).collect::<Result<_, _>>()?,
             seen: program(gl, "winter birds", &[LIGHT, stands], &[OVER, AIR, include_str!("../winter.bird.frag")])?,
             far: program(gl, "winter bird shade", &[LIGHT, stands], &[OVER, LIGHT, "#define GROUND\n", include_str!("../winter.far.frag")])?,
+            cast: Vec::new(),
         })
+    }
+
+    /// Whether one on its feet has left its shadow behind.
+    pub(super) fn moved(&self, poses: &[Pose]) -> bool {
+        poses.iter().zip(&self.cast).any(|(p, was)| p.parts[FOLDED].is_some() && length(sub(p.mid, *was)) > 0.015)
     }
 
     /// Draw them with the program `u` is of. The shade is not renewed for
     /// every picture, so what flies is left out of it.
-    pub(super) fn draw(&self, gl: &Gl, u: &Uniforms, flock: &[Bird], poses: &[Pose], sitting: bool) {
-        for (bird, pose) in flock.iter().zip(poses).filter(|(_, p)| !sitting || p.parts[FOLDED].is_some()) {
-            for (mesh, part) in self.parts[bird.kind as usize].iter().zip(&pose.parts) {
+    pub(super) fn draw(&self, gl: &Gl, u: &Uniforms, animals: &[Animal], poses: &[Pose], sitting: bool) {
+        for (animal, pose) in animals.iter().zip(poses).filter(|(_, p)| !sitting || p.parts[FOLDED].is_some()) {
+            for (mesh, part) in self.parts[animal.kind()].iter().zip(&pose.parts) {
                 let Some(rows) = part.as_ref().map(|p| p.rows()) else { continue };
                 let rows: [[f32; 4]; 3] = std::array::from_fn(|n| std::array::from_fn(|c| rows[4 * n + c]));
                 u.v4s("uIs", &rows);

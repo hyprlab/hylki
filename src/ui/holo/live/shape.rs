@@ -263,6 +263,17 @@ impl Shape {
         }
     }
 
+    /// It drawn out along each of its axes.
+    pub(super) fn sized(mut self, by: V3) -> Self {
+        for p in self.points.as_chunks_mut::<POINT>().0 {
+            let n = unit([p[3] / by[0], p[4] / by[1], p[5] / by[2]]);
+            for c in 0..3 {
+                (p[c], p[3 + c]) = (p[c] * by[c], n[c]);
+            }
+        }
+        self
+    }
+
     /// Another shape, turned by `turn` about its foot, `size` as large and
     /// put down at `at`.
     pub(super) fn put(&mut self, other: &Shape, at: V3, turn: f32, size: f32) {

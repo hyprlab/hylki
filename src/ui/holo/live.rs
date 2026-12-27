@@ -37,6 +37,7 @@ mod octopus;
 mod perches;
 mod plants;
 mod plenty;
+mod rabbits;
 mod rain;
 mod reef;
 mod sea;
@@ -50,7 +51,9 @@ mod stand;
 mod swimmers;
 mod ultra;
 mod vapor;
+mod warren;
 mod wildflowers;
+mod wildlife;
 mod winter;
 mod woods;
 

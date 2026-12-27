@@ -3162,8 +3162,10 @@ computer yet are not downloaded for it while Hylki
 - **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
   between them and a trail that leads away. Snow drifts down, and now and then a
   bough lets go of its load. Red cardinals and brown mourning doves sit on limbs
-  and logs, feed on the snow and fly from one place to the next. An owl comes for
-  a minute or two, close to a trunk, and is gone again for longer.
+  and logs, walk and hop about on the snow for food, and fly on to somewhere else
+  each time. Brown rabbits feed, wash, sit up to listen and bound off over the
+  snow. An owl comes for a minute or two, close to a trunk, and is gone again for
+  longer.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes
   others with it, and leaves a clear track and a bead here and there.
