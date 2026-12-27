@@ -1,0 +1,111 @@
+// For each point of the picture: how much of the sun gets to it past all
+// that stands, the light that comes from everything around, and what is
+// mirrored in it, or in the water over it.
+layout(set = 0, binding = 8) uniform Scene {
+    vec4 eye;
+    ivec4 size;             // the picture's, its number, and rays for each point
+    vec4 air;               // how bright the sun is, and the time
+};
+
+// As pick(), but with no order between one point and the next: on snow, where
+// there is nothing else to see, that would show as a weave.
+vec2 deal(int which) {
+    uvec2 q = (gl_GlobalInvocationID.xy + uint(101 * which)) * uvec2(1597334673u, 3812015801u);
+    uint n = (q.x ^ q.y) * 1597334673u;
+    n = (n ^ (n >> 16u)) * 2246822519u;
+    uint m = (n ^ (n >> 13u)) * 3266489917u;
+    return fract(vec2(n >> 8u, m >> 8u) / 16777216.0 + float(gTurn % 1024 + 17 * which) * vec2(0.7548776662, 0.5698402910));
+}
+
+vec3 toward_sun(vec2 u) {
+    float r = 0.0075 * sqrt(u.x), a = 2.0 * PI * u.y;
+    return normalize(SUN + around(SUN) * vec3(r * cos(a), r * sin(a), 0.0));
+}
+
+// What there is one way, and how far off.
+vec3 seen(vec3 from, vec3 way, float far, out float off) {
+    Met met;
+    bool any_ = meets(from, way, far, met);
+    off = met.off;
+    if (!any_) return beyond(way, air.x);
+    int kind = int(met.tint.x * 32.0 + 0.5);
+    vec3 at = from + way * off, base;
+    bool snow = kind == SNOW || kind == GROUND, thin = kind == SPRAY || kind == LEAF || kind == STRAW;
+    if (kind >= DOWN) base = met.tint.yzw;
+    else {
+        base = mix(DARK[kind], PALE[kind], kind == SPRAY ? 0.45 : met.tint.y);
+        // Little of a trunk or a twig is without snow or rime.
+        if (kind == SPRAY || kind == TWIG || kind == STONE) base = mix(base, vec3(0.80, 0.84, 0.90), 0.30 + 0.40 * max(met.n.z, 0.0));
+        if (kind == GROUND && at.z < 0.0) base = vec3(0.060, 0.052, 0.042);
+    }
+    float to = dot(met.n, SUN);
+    vec3 light = vec3(0.0);
+    if (kind >= DOWN) light = base * max(to, 0.0) * SUNBEAM * air.x * 0.5 / PI;
+    else if (snow) light = base * max((to + 0.2) / 1.2, 0.0) * SUNBEAM * air.x * met.tint.w / PI;
+    else if (to > 0.0) light = base * to * SUNBEAM * air.x * met.tint.w / PI;
+    else if (thin) light = -to * base * vec3(1.55, 1.35, 0.75) * SUNBEAM * air.x * met.tint.w * 0.35 / PI;
+    // Beyond the second bounce what comes from above has to do; snow hands
+    // on most of what it gets.
+    vec3 up = normalize(met.n + vec3(0.0, 0.0, 0.6));
+    light += base * beyond(vec3(up.xy, abs(up.z)), air.x) * (snow ? 0.72 : 0.45);
+    return through_air(light, way, off, max(at.z, 0.0), air.x);
+}
+
+void main() {
+    ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(at, size.xy))) return;
+    vec4 place = imageLoad(place_, at);
+    if (place.w < 0.5) {
+        imageStore(sun_, at, vec4(1.0, 0.0, 0.0, 0.0));
+        imageStore(light_, at, vec4(0.0, 0.0, 0.0, 1.0));
+        return;
+    }
+    gTurn = size.z;
+    gSeed = uint(at.x) * 1973u + uint(at.y) * 9277u + uint(size.z) * 26699u;
+    vec3 n = unfold(imageLoad(faces_, at).zw), off = place.xyz - eye.xyz;
+    bool bird = place.w >= 2.0, snow = abs(place.w - 1.1) < 0.04, drowned = place.z < 0.0 && !bird;
+    float far = length(off), clear = bird ? 0.0022 : 0.0025 + 0.0011 * far, gone;
+    vec3 dir = off / far;
+    // The sun a hand away in the snow gets here too, inside it.
+    vec3 from = place.xyz + n * (dot(n, SUN) < 0.0 && !snow ? -clear : clear);
+    if (snow) {
+        // What rays meet is coarser than what is seen: so low a sun would
+        // draw every face of it.
+        from += n * (0.016 + 0.0022 * far);
+        vec2 u = deal(5);
+        float r = -0.022 * log(1.0 - 0.95 * u.x), a = 2.0 * PI * u.y;
+        from += around(n) * vec3(r * cos(a), r * sin(a), 0.004);
+    }
+    float sun = free_(from, toward_sun(deal(1)), 95.0) ? 1.0 : 0.0;
+    // One more ray for each point: by turns for the light from all around and
+    // for what is mirrored. Points side by side do not have the same turn.
+    int beat = at.x + at.y + size.z;
+    float wet = fract(place.w);
+    bool shines = wet > 0.25, around_ = drowned ? (at.x + 2 * at.y + size.z) % 4 == 0 : !shines || (beat & 1) == 0;
+    float reach = mix(22.0, 9.0, smoothstep(8.0, 40.0, far));
+    vec3 way;
+    from = place.xyz + n * clear;
+    if (around_) {
+        vec2 u = deal(2);
+        float r = sqrt(u.x), a = 2.0 * PI * u.y;
+        way = around(n) * vec3(r * cos(a), r * sin(a), sqrt(1.0 - u.x));
+    } else if (drowned) {
+        // It lies in the creek: what its skin mirrors before that.
+        from = eye.xyz - dir * (eye.z / dir.z);
+        vec3 up = normalize(vec3(rippled(from.xy, air.y, length(from - eye.xyz)), 1.0));
+        from.z += 0.004;
+        way = reflect(dir, up);
+        way.z = max(way.z, 0.02);
+        reach = 90.0;
+    } else {
+        vec2 u = deal(9);
+        float r = mix(0.40, 0.05, clamp((wet - 0.25) / 0.65, 0.0, 1.0)) * sqrt(u.x), a = 2.0 * PI * u.y;
+        way = reflect(dir, n);
+        way += around(way) * vec3(r * cos(a), r * sin(a), 0.0);
+        way += n * max(0.05 - dot(way, n), 0.0);
+        reach = 40.0;
+    }
+    vec3 c = seen(from, normalize(way), reach, gone);
+    imageStore(sun_, at, vec4(sun, around_ ? vec3(shines || drowned ? -1.0 : 0.0) : min(c, vec3(8.0))));
+    imageStore(light_, at, around_ ? vec4(min(c, vec3(4.0)), min(gone / 0.45, 1.0)) : vec4(0.0, 0.0, 0.0, -1.0));
+}

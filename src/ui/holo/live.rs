@@ -5,6 +5,7 @@
 mod arms;
 mod bare;
 mod beach;
+mod birds;
 mod bliss;
 mod chain;
 mod clouds;
@@ -14,6 +15,8 @@ mod crabs;
 mod drops;
 mod eels;
 mod eye;
+mod firs;
+mod flock;
 mod forest;
 mod garden;
 mod ground;
@@ -23,6 +26,7 @@ mod islet;
 mod jungle;
 mod lagoon;
 mod leaves;
+mod limbs;
 mod marble;
 mod meadow;
 mod morays;
@@ -79,6 +83,8 @@ enum Parts {
     FineReef(Arc<ultra::Built>),
     UltraReef(Arc<ultra::Built>),
     Winter(winter::Built),
+    FineWinter(Arc<firs::Built>),
+    UltraWinter(Arc<firs::Built>),
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -90,6 +96,8 @@ pub(super) enum Site {
     FineIsland,
     UltraIsland,
     Snowfall,
+    FineSnowfall,
+    UltraSnowfall,
     Vaporwave,
     Rain,
     Forest,
@@ -111,6 +119,8 @@ impl Site {
             Site::FineIsland => Parts::FineIsland(Arc::new(island::Built::new())),
             Site::UltraIsland => Parts::UltraIsland(Arc::new(island::Built::new())),
             Site::Snowfall => Parts::Winter(winter::Built::new()),
+            Site::FineSnowfall => Parts::FineWinter(Arc::new(firs::Built::new())),
+            Site::UltraSnowfall => Parts::UltraWinter(Arc::new(firs::Built::new())),
             Site::Vaporwave => Parts::Vapor(vapor::Built::new()),
             Site::Rain => Parts::Rain(rain::Built::new()),
             Site::Forest => Parts::Forest(forest::Built::new()),
@@ -318,6 +328,13 @@ fn on_the_card(gl: &Gl, built: &Built) -> Result<Box<dyn Set>, String> {
             }
         },
         Parts::Winter(b) => Box::new(winter::Winter::new(gl, b)?),
+        Parts::FineWinter(b) | Parts::UltraWinter(b) => match firs::Firs::new(gl, b, matches!(built.0, Parts::FineWinter(_))) {
+            Ok(firs) => Box::new(firs),
+            Err(e) => {
+                tracing::warn!(target: "hylki::holo", "the winter wood as Medium has it: {e}");
+                Box::new(winter::Winter::new(gl, &winter::Built::new())?)
+            }
+        },
         Parts::Vapor(b) => Box::new(vapor::Vapor::new(gl, b)?),
     })
 }

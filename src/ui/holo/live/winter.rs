@@ -1,6 +1,8 @@
 //! Woods in deep snow on a short bright day: laden spruces, tall pines and
 //! birches, a trail someone has walked, and snow still drifting down.
 
+mod haunts;
+
 use std::f32::consts::TAU;
 
 use glow::HasContext;
@@ -10,6 +12,8 @@ use super::bare::{beech, birch, boulder, bush, fallen, straw, stump};
 use super::clouds::{self, SIDE};
 use super::conifers::{pine, spruce, Habit, Seen};
 use super::eye::Eye;
+use super::flock::{Bird, Pose};
+use super::limbs::{limb, lands_on};
 use super::shape::{faces, rough, step, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
@@ -162,19 +166,24 @@ fn plant() -> Grove {
         &|| pine(11, 21.0, 0.27, Near),
         &|| pine(12, 20.0, 0.21, Mid),
         &|| pine(13, 19.0, 0.20, Far),
-        &|| birch(14, 11.0, 0.095, true),
-        &|| birch(15, 9.0, 0.070, true),
-        &|| birch(16, 10.0, 0.080, false),
-        &|| bush(17, 1.35, 13),
-        &|| bush(18, 0.8, 9),
-        &|| beech(19, 1.9),
-        &|| beech(20, 1.3),
+        &|| birch(14, 11.0, 0.095, (true, false)),
+        &|| birch(15, 9.0, 0.070, (true, false)),
+        &|| birch(16, 10.0, 0.080, (false, false)),
+        &|| bush(17, 1.35, 13, false),
+        &|| bush(18, 0.8, 9, false),
+        &|| beech(19, 1.9, false),
+        &|| beech(20, 1.3, false),
         &|| straw(21, 26),
         &|| straw(22, 14),
         &|| boulder(23),
         &|| boulder(24),
         &|| fallen(25, 4.6, 0.20),
         &|| stump(26),
+        &|| limb(0, &haunts::LIMBS[0]).drawn,
+        &|| limb(1, &haunts::LIMBS[1]).drawn,
+        &|| limb(2, &haunts::LIMBS[2]).drawn,
+        &|| limb(3, &haunts::LIMBS[3]).drawn,
+        &|| limb(4, &haunts::LIMBS[4]).drawn,
     ])
     .into_iter();
     let mut next = move || made.next().expect("one for each");
@@ -225,7 +234,17 @@ fn plant() -> Grove {
     low(next(), &[(-4.25, 5.35, 0.9, 0.5), (4.85, 8.6, 0.2, 1.0)], 5, (12.0, 30.0), 0.5, (0.7, 1.9));
     low(next(), &[(3.35, 8.1, 0.32, 1.0), (-7.4, 15.4, 0.10, 1.2)], 0, (16.0, 26.0), 0.5, (0.9, 1.2));
     low(next(), &[(2.75, 7.4, 0.0, 1.0), (-3.6, 9.2, 1.0, 0.9)], 4, (12.0, 26.0), 0.3, (0.9, 1.2));
+    // The limbs the birds come to are made where they are.
+    for _ in 0..haunts::LIMBS.len() {
+        g.crowd.add(next(), [[[0.0; 4], [1.0, 4.0, 0.5, 0.0]]]);
+    }
     g
+}
+
+/// Where winter.vert puts the thing at a place, in three rows.
+fn stands([at, how]: &Place) -> [f32; 12] {
+    let ((sin, cos), size) = (at[3].sin_cos(), how[0]);
+    [cos * size, -sin * size, 0.0, at[0], sin * size, cos * size, 0.0, at[1], 0.0, 0.0, size, at[2]]
 }
 
 /// The snow on the ground: closer points where the trail is and where the
@@ -269,6 +288,7 @@ fn snow(crowns: &[(f32, f32, f32)]) -> Shape {
 pub(super) struct Built {
     crowd: Crowd,
     ground: Shape,
+    birds: haunts::Built,
     block: Vec<u8>,
 }
 
@@ -277,8 +297,9 @@ impl Built {
         std::thread::scope(|s| {
             let block = s.spawn(clouds::block);
             let grove = plant();
-            let ground = snow(&grove.crowns);
-            Self { crowd: grove.crowd, ground, block: block.join().expect("the block") }
+            let land = snow(&grove.crowns);
+            let birds = haunts::Built::new(&|at| lands_on(&grove.crowd, stands, ground, at));
+            Self { crowd: grove.crowd, ground: land, birds, block: block.join().expect("the block") }
         })
     }
 }
@@ -296,6 +317,8 @@ pub(super) struct Winter {
     level: Program,
     cover: Program,
     air: Program,
+    flock: Vec<Bird>,
+    birds: haunts::Drawn,
     shade: Canvas,
     depth: Option<Canvas>,
     taken: u32,
@@ -332,6 +355,8 @@ impl Winter {
             level: program(gl, "winter ground", &[stands], &[OVER, LIGHT, "#define GROUND\n", far])?,
             cover: program(gl, "winter cover", &[LIGHT, include_str!("winter.vert")], &[OVER, KINDS, include_str!("winter.cover.frag")])?,
             air: program(gl, "winter air", &[sees], &[OVER, AIR, include_str!("winter.air.frag")])?,
+            flock: built.birds.flock.clone(),
+            birds: haunts::Drawn::new(gl, &built.birds)?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
             depth: None,
             taken: 0,
@@ -372,6 +397,7 @@ impl Set for Winter {
             gl.raw.enable(glow::DEPTH_TEST);
         }
         let detail = frame.plenty.detail;
+        let poses: Vec<Pose> = self.flock.iter().map(|b| b.pose(frame.secs)).collect();
         // Nothing but the boughs moves, and they hardly do.
         if self.taken.is_multiple_of(RENEWED) {
             gl.onto(&self.shade);
@@ -379,6 +405,9 @@ impl Set for Winter {
             u.f("uFlat", 1.0);
             self.stand.show(&u, 2);
             self.stand.draw(gl, &u, detail);
+            let u = self.with(frame, &self.birds.far, (SHADE_SIDE, SHADE_SIDE));
+            u.f("uFlat", 1.0);
+            self.birds.draw(gl, &u, &self.flock, &poses, true);
             gl.settle(&self.shade);
         }
         let half = ((frame.size.0 / 2).max(4), (frame.size.1 / 2).max(4));
@@ -427,6 +456,8 @@ impl Set for Winter {
         unsafe { gl.raw.depth_func(glow::LESS) };
         self.with(frame, &self.snow, frame.size);
         gl.draw(&self.ground);
+        let u = self.with(frame, &self.birds.seen, frame.size);
+        self.birds.draw(gl, &u, &self.flock, &poses, false);
         // SAFETY: as above.
         unsafe {
             gl.raw.disable(glow::DEPTH_TEST);
@@ -448,11 +479,18 @@ impl Set for Winter {
             gl.drop_mesh(m);
         }
         self.stand.close(gl);
+        self.birds.close(gl);
         gl.drop_table(self.block);
         for c in [Some(self.shade), self.depth].into_iter().flatten() {
             gl.drop_canvas(c);
         }
     }
+}
+
+/// The birds here and the boles they keep clear of.
+#[cfg(test)]
+pub(super) fn flock() -> (Vec<Bird>, Vec<([f32; 3], f32)>) {
+    (haunts::Built::new(&|p| p[2] - 0.05).flock, haunts::BOLES.to_vec())
 }
 
 #[cfg(test)]
@@ -481,7 +519,9 @@ mod tests {
     fn the_trail_and_the_eye_are_free() {
         let grove = plant();
         assert!(grove.crowd.places.all.len() > 400);
-        for (kind, (first, count)) in grove.crowd.kinds.iter().zip(&grove.crowd.places.runs) {
+        // But for the limbs, which reach over them.
+        let stands = grove.crowd.kinds.len() - haunts::LIMBS.len();
+        for (kind, (first, count)) in grove.crowd.kinds[..stands].iter().zip(&grove.crowd.places.runs) {
             for [at, how] in &grove.crowd.places.all[*first as usize..(first + count) as usize] {
                 assert!((at[0] - trail(at[1])).abs() > 0.6, "{at:?}");
                 if at[1] > 9.0 {

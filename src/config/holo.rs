@@ -65,7 +65,7 @@ impl HoloTheme {
 
     /// Whether it is far more work above Medium than the others are.
     pub(crate) fn is_heavy(self) -> bool {
-        matches!(self, HoloTheme::Island | HoloTheme::Forest | HoloTheme::Reef)
+        matches!(self, HoloTheme::Island | HoloTheme::Snowfall | HoloTheme::Forest | HoloTheme::Reef)
     }
 }
 

@@ -3161,7 +3161,9 @@ computer yet are not downloaded for it while Hylki
   a coral reef under clear water and a small island farther out.
 - **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
   between them and a trail that leads away. Snow drifts down, and now and then a
-  bough lets go of its load.
+  bough lets go of its load. Red cardinals and brown mourning doves sit on limbs
+  and logs, feed on the snow and fly from one place to the next. An owl comes for
+  a minute or two, close to a trunk, and is gone again for longer.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes
   others with it, and leaves a clear track and a bead here and there.
@@ -3180,7 +3182,7 @@ All but Space are 3D scenes drawn while you look at them, not pictures. You stay
 where you are in them as you go through your messages, while in Space the stars
 rush past.
 
-**Lagoon**, **Rainforest** and **Coral Reef** are far more work for the
+**Lagoon**, **Winter Woods**, **Rainforest** and **Coral Reef** are far more work for the
 graphics card than the others when **Quality** is **High** or **Ultra**, or when
 **Automatic** has chosen **High**. Their pictures always have a graphics card
 icon in the corner, which says **Ultra mode compatible**.
@@ -3212,9 +3214,11 @@ screen.
   **Automatic** is **High**, except on a graphics card that is very slow, where it
   is **Medium**. **High** draws **Coral Reef** with finer corals and animals, and
   sunlight that the waves gather into a moving net; **Rainforest** with the
-  veins of the leaves, moss, wet stones and a clear brook; and **Lagoon**
-  with real waves and foam, footprints in the sand and clouds the sun shines into. **Medium** has less of everything, and a simpler
-  reef, forest and island. **Ultra** has those three as on **High** with smoother
+  veins of the leaves, moss, wet stones and a clear brook; **Lagoon**
+  with real waves and foam, footprints in the sand and clouds the sun shines into;
+  and **Winter Woods** with every twig and its needles, a creek that is half
+  frozen, and beams of light through the trees. **Medium** has less of everything, and a simpler
+  reef, forest, island and wood. **Ultra** has those four as on **High** with smoother
   shadows and finer waves, and ray tracing. It is for a strong graphics card and never picked by
   **Automatic**. The other themes look the same on **Ultra** as on **High**. With
   **Resolution** on automatic the scene gets fewer lines when the card cannot keep

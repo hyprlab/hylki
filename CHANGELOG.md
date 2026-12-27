@@ -31,7 +31,8 @@
   through the colors of your accounts, which you fly further into with every
   message; **Meadow**, grass and wildflowers before snowy mountains;
   **Lagoon**, a beach at sunset; **Winter Woods**, snowy trees and a
-  low sun; **Rainy Window**, drops running down the glass in front of misty mountains;
+  low sun, with cardinals, doves and now and then an owl; **Rainy Window**,
+  drops running down the glass in front of misty mountains;
   **Rainforest**; and **Coral Reef**, with fish and jellyfish that come and
   go, octopuses, squid, eels, sea horses and crabs. Pick one in
   **Settings → Holo Mode** or from the handle on the top edge of the mode itself:
@@ -42,10 +43,12 @@
   the whole mode off, with its button and shortcut.
   A computer that is too slow for a scene shows a picture of it.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
-  cards, and for **Coral Reef**, **Rainforest** and **Lagoon** so far:
+  cards, and for **Coral Reef**, **Rainforest**, **Lagoon** and **Winter Woods**
+  so far:
   corals with every polyp, fish with scales, leaves with their veins and drops of
   rain on them, tufts of moss, waves that break into foam and run up a trodden
-  beach, sunlight gathered by the waves or falling through the trees in beams, and
+  beach, snow on every bough and birds with their feathers, sunlight gathered by
+  the waves or falling through the trees in beams, and
   soft shadows. On a card that can, shadows, bounced light and reflections are ray
   traced. Pick **Ultra** under **Quality** in **Settings → Holo Mode**, which also
   makes the **Ray tracing** switch available. **High** has the same corals,

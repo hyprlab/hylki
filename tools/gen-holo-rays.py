@@ -15,6 +15,7 @@ HERE = pathlib.Path(__file__).resolve().parent.parent / "src/ui/holo/live"
 SCENES = {
     "ultra": ["ultra/tracing.glsl", "ultra/water.glsl", "ultra/rays.comp"],
     "island": ["ultra/tracing.glsl", "island/air.glsl", "forest.kinds.glsl", "island/kinds.glsl", "island/colors.glsl", "island/rays.comp"],
+    "firs": ["ultra/tracing.glsl", "firs/kinds.glsl", "firs/air.glsl", "firs/rays.comp"],
     "jungle": ["ultra/tracing.glsl", "jungle/air.glsl", "jungle/colors.glsl", "jungle/rays.comp"],
 }
 HEAD = "#version 460\n#extension GL_EXT_ray_query : require\n"

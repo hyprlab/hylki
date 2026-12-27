@@ -5,7 +5,7 @@ use std::f32::consts::TAU;
 
 use super::conifers::{pillow, what, SNOW, SPRUCE};
 use super::plants::ball;
-use super::shape::{add, cross, mix, rough, step, times, unit, Dice, Shape, V3};
+use super::shape::{add, cross, mix, noise, rough, step, times, unit, Dice, Shape, V3};
 
 pub(super) const BIRCH: f32 = 5.0;
 pub(super) const TWIG: f32 = 6.0;
@@ -25,6 +25,9 @@ struct Grows {
     /// How likely a dry leaf is on the last ones.
     leaves: f32,
     snow: f32,
+    /// Whether the snow on them is seen from so near that it has to end in
+    /// something else than an edge.
+    soft: bool,
 }
 
 fn limb(shape: &mut Shape, dice: &mut Dice, at: V3, way: V3, (long, r): (f32, f32), left: u32, g: Grows) {
@@ -37,7 +40,11 @@ fn limb(shape: &mut Shape, dice: &mut Dice, at: V3, way: V3, (long, r): (f32, f3
     let radii: Vec<f32> = (0..=parts).map(|i| r * mix(1.0, if left > 0 { 0.45 } else { 0.2 }, i as f32 / parts as f32)).collect();
     shape.tube(&path, &radii, if r > 0.012 { 5 } else { 3 }, |_| [what(TWIG, 0.9), 0.0, own_of(r), 0.0]);
     if r > 0.0026 && way[2].abs() < 0.86 && dice.roll() < g.snow {
-        pillow(shape, dice, &path, |t| (r * (1.35 - 0.6 * t) + 0.0025, r * 0.9 + 0.007 * (1.2 - t)), 4, 0.95);
+        if g.soft {
+            settled(shape, dice, &path, r);
+        } else {
+            pillow(shape, dice, &path, |t| (r * (1.35 - 0.6 * t) + 0.0025, r * 0.9 + 0.007 * (1.2 - t)), 4, 0.95);
+        }
     }
     if left == 0 {
         while dice.roll() < g.leaves {
@@ -54,6 +61,22 @@ fn limb(shape: &mut Shape, dice: &mut Dice, at: V3, way: V3, (long, r): (f32, f3
         let next = (long * g.less * dice.between(0.7, 1.15), r * if n == 0 { 0.45 } else { 0.40 });
         limb(shape, dice, from, turn, next, left - 1, g);
     }
+}
+
+/// Snow along a twig `r` thick, in lumps that thin out to both ends.
+fn settled(shape: &mut Shape, dice: &mut Dice, path: &[V3], r: f32) {
+    let (last, own) = (path.len() - 1, dice.roll() * 60.0);
+    let fine: Vec<V3> = (0..=last * 4)
+        .map(|i| {
+            let (k, t) = ((i / 4).min(last - 1), i as f32 / 4.0 - (i / 4).min(last - 1) as f32);
+            std::array::from_fn(|c| mix(path[k][c], path[k + 1][c], t))
+        })
+        .collect();
+    pillow(shape, dice, &fine, |t| {
+        let end = (t * 5.0).min((1.0 - t) * 5.0).clamp(0.0, 1.0).sqrt();
+        let lump = 0.45 + 0.85 * noise(t * 7.0 + own, own, 77);
+        ((r * (1.20 - 0.6 * t) + 0.0015) * end, (r * 0.8 + 0.006 * (1.2 - t)) * end * lump)
+    }, 5, 0.95);
 }
 
 /// What its shader takes the color of wood this thick from.
@@ -83,7 +106,7 @@ fn leaf(shape: &mut Shape, dice: &mut Dice, at: V3) {
 }
 
 /// A birch: a slender white bole that leans, and twigs that hang.
-pub(super) fn birch(seed: u32, high: f32, r: f32, fine: bool) -> Shape {
+pub(super) fn birch(seed: u32, high: f32, r: f32, (fine, soft): (bool, bool)) -> Shape {
     let (mut dice, mut shape) = (Dice::new(seed), Shape::default());
     let k = seed as f32;
     let lean = dice.about(0.09);
@@ -98,7 +121,7 @@ pub(super) fn birch(seed: u32, high: f32, r: f32, fine: bool) -> Shape {
     });
     shape.put(&bole, [0.0; 3], 0.0, 1.0);
     shape.smooth_from(0, 0);
-    let grows = Grows { turns: 0.75, up: -0.75, less: 0.62, each: 3, leaves: 0.0, snow: 0.85 };
+    let grows = Grows { turns: 0.75, up: -0.75, less: 0.62, each: 3, leaves: 0.0, snow: 0.85, soft };
     let many = if fine { 26 } else { 16 };
     for n in 0..many {
         let t = 0.20 + 0.78 * (n as f32 + dice.roll()) / many as f32;
@@ -111,9 +134,9 @@ pub(super) fn birch(seed: u32, high: f32, r: f32, fine: bool) -> Shape {
 }
 
 /// A bush of bare rods.
-pub(super) fn bush(seed: u32, high: f32, rods: usize) -> Shape {
+pub(super) fn bush(seed: u32, high: f32, rods: usize, soft: bool) -> Shape {
     let (mut dice, mut shape) = (Dice::new(seed), Shape::default());
-    let grows = Grows { turns: 0.62, up: 0.35, less: 0.60, each: 3, leaves: 0.0, snow: 0.7 };
+    let grows = Grows { turns: 0.62, up: 0.35, less: 0.60, each: 3, leaves: 0.0, snow: 0.7, soft };
     for n in 0..rods {
         let (s, c) = (n as f32 * 2.4 + dice.roll()).sin_cos();
         let (out, long) = (dice.between(0.15, 0.75), high * dice.between(0.35, 0.60));
@@ -123,9 +146,9 @@ pub(super) fn bush(seed: u32, high: f32, rods: usize) -> Shape {
 }
 
 /// A young beech, which keeps its dead leaves until spring.
-pub(super) fn beech(seed: u32, high: f32) -> Shape {
+pub(super) fn beech(seed: u32, high: f32, soft: bool) -> Shape {
     let (mut dice, mut shape) = (Dice::new(seed), Shape::default());
-    let grows = Grows { turns: 0.80, up: 0.05, less: 0.62, each: 3, leaves: 0.66, snow: 0.75 };
+    let grows = Grows { turns: 0.80, up: 0.05, less: 0.62, each: 3, leaves: 0.66, snow: 0.75, soft };
     let bole: Vec<V3> = (0..=8).map(|i| [0.05 * (i as f32 * 0.8 + seed as f32).sin(), 0.04 * (i as f32 * 0.6).cos(), high * (i as f32 / 8.0 * 1.05 - 0.05)]).collect();
     shape.tube(&bole, &[0.020, 0.018, 0.016, 0.014, 0.012, 0.010, 0.008, 0.006, 0.004], 6, |_| [what(TWIG, 0.8), 0.0, 0.9, 0.0]);
     for n in 0..17 {

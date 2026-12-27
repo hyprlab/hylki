@@ -28,7 +28,10 @@ pub(super) enum Place {
     FineIsland,
     /// And with the light followed on its way.
     UltraIsland,
+    /// The winter wood in the same way.
     Snowfall,
+    FineSnowfall,
+    UltraSnowfall,
     Vaporwave,
     Rain,
     Forest,
@@ -50,7 +53,9 @@ impl Place {
             HoloTheme::Island if settings.quality == HoloQuality::Ultra => Place::UltraIsland,
             HoloTheme::Island if settings.quality == HoloQuality::Medium => Place::Island,
             HoloTheme::Island => Place::FineIsland,
-            HoloTheme::Snowfall => Place::Snowfall,
+            HoloTheme::Snowfall if settings.quality == HoloQuality::Ultra => Place::UltraSnowfall,
+            HoloTheme::Snowfall if settings.quality == HoloQuality::Medium => Place::Snowfall,
+            HoloTheme::Snowfall => Place::FineSnowfall,
             HoloTheme::Vaporwave => Place::Vaporwave,
             HoloTheme::Rain => Place::Rain,
             HoloTheme::Forest if settings.quality == HoloQuality::Ultra => Place::UltraForest,
@@ -66,6 +71,7 @@ impl Place {
     pub(super) fn lighter(self) -> Self {
         match self {
             Place::FineIsland => Place::Island,
+            Place::FineSnowfall => Place::Snowfall,
             Place::FineForest => Place::Forest,
             Place::FineReef => Place::Reef,
             _ => self,
@@ -79,7 +85,7 @@ impl Place {
             Place::Space => [0.034, 0.032, 0.070],
             Place::Meadow | Place::Bliss => [0.50, 0.68, 0.90],
             Place::Island | Place::FineIsland | Place::UltraIsland => [0.72, 0.40, 0.44],
-            Place::Snowfall => [0.66, 0.72, 0.82],
+            Place::Snowfall | Place::FineSnowfall | Place::UltraSnowfall => [0.66, 0.72, 0.82],
             Place::Vaporwave => [0.60, 0.26, 0.68],
             Place::Rain => [0.40, 0.54, 0.66],
             Place::Forest | Place::FineForest | Place::UltraForest => [0.45, 0.62, 0.48],
@@ -104,6 +110,8 @@ impl Place {
             Place::FineIsland => Some(Site::FineIsland),
             Place::UltraIsland => Some(Site::UltraIsland),
             Place::Snowfall => Some(Site::Snowfall),
+            Place::FineSnowfall => Some(Site::FineSnowfall),
+            Place::UltraSnowfall => Some(Site::UltraSnowfall),
             Place::Vaporwave => Some(Site::Vaporwave),
             Place::Rain => Some(Site::Rain),
             Place::Forest => Some(Site::Forest),
