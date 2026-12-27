@@ -329,7 +329,7 @@ pub(super) fn litter(bed: impl Fn(f32, f32) -> f32, shore: impl Fn(f32) -> f32) 
         }
     }
     // Wood the sea has bleached.
-    for (x, y, turn, long, r) in [(-6.6, 18.4, 1.05, 2.3, 0.080), (-15.2, 38.0, 0.4, 3.4, 0.13)] {
+    for (x, y, turn, long, r) in [(-6.6, 18.4, 1.05, 2.3, 0.080), (-17.6, 38.0, 0.4, 3.4, 0.13)] {
         let x = x + shore(y) - (1.2 - 0.40 * y + 3.4 * (y * 0.052 + 0.2_f32).sin());
         let (s, c): (f32, f32) = f32::sin_cos(turn);
         let path: Vec<V3> = (0..=14)

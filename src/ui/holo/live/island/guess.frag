@@ -6,8 +6,10 @@ in vec2 vUv;
 uniform highp sampler2D uPlace;
 uniform highp sampler2D uFaces;
 uniform highp sampler2D uShade;
+uniform highp sampler2D uShadeFar;
 uniform highp sampler2D uWas;
 uniform mat4 uFromSun;
+uniform mat4 uFromSunFar;
 uniform mat4 uSee;
 uniform vec3 uEye;
 uniform vec2 uSize;
@@ -30,8 +32,25 @@ vec2 pick(float which) {
     return fract(vec2(a, b) + (uTurn + 17.0 * which) * vec2(0.7548776662, 0.5698402910));
 }
 
-vec2 as_sun(vec3 p) {
-    return (uFromSun * vec4(p, 1.0)).xy * 0.5 + 0.5;
+// Where a place is in what the sun sees.
+vec2 as_sun(mat4 from, vec3 p) {
+    return (from * vec4(p, 1.0)).xy * 0.5 + 0.5;
+}
+
+bool within(vec2 q) {
+    return all(lessThan(abs(q - 0.5), vec2(0.495)));
+}
+
+// How much of the sun is free from there, looked for a few times.
+float free_(highp sampler2D shade, mat4 from, vec3 p, int looks, float far) {
+    float own = dot(p, SUN), sum = 0.0;
+    vec2 q = as_sun(from, p), wide = 0.5 * vec2(length(vec3(from[0].x, from[1].x, from[2].x)), length(vec3(from[0].y, from[1].y, from[2].y)));
+    for (int i = 0; i < looks; i++) {
+        vec2 u = pick(1.0 + float(i));
+        float gap = clamp(textureLod(shade, q + (u - 0.5) * 0.006, 0.0).r - own, 0.05, 25.0), r = 0.006 + gap * 0.0055 * sqrt(u.x), a = 6.2831853 * u.y;
+        sum += textureLod(shade, q + r * vec2(cos(a), sin(a)) * wide, 0.0).r > own + 0.10 + 0.004 * far ? 0.0 : 1.0;
+    }
+    return sum / float(looks);
 }
 
 // Where a place is in the picture, and whether.
@@ -78,18 +97,11 @@ void main() {
     vec3 dir = off / far, p = place.xyz + n * (dot(n, SUN) < 0.0 ? -clear : clear);
     bool water = place.w > 2.95;
     if (water) p = place.xyz + vec3(0.0, 0.0, 0.05);
-    float sun = 0.0, own = dot(p, SUN);
-    vec2 q = as_sun(p), wide = vec2(length(vec3(uFromSun[0].x, uFromSun[1].x, uFromSun[2].x)), length(vec3(uFromSun[0].y, uFromSun[1].y, uFromSun[2].y))) * 0.5;
-    if (any(greaterThan(abs(q - 0.5), vec2(0.495))) || far > 400.0) {
-        sun = 1.0;
-    } else {
-        int looks = water ? 1 : uMany;
-        for (int i = 0; i < looks; i++) {
-            vec2 u = pick(1.0 + float(i));
-            float gap = clamp(textureLod(uShade, q + (u - 0.5) * 0.006, 0.0).r - own, 0.05, 25.0), r = 0.006 + gap * 0.0055 * sqrt(u.x), a = 6.2831853 * u.y;
-            sun += textureLod(uShade, q + r * vec2(cos(a), sin(a)) * wide, 0.0).r > own + 0.10 + 0.004 * far ? 0.0 : 1.0;
-        }
-        sun /= float(looks);
+    float sun = 1.0;
+    int often = water ? 1 : uMany;
+    if (far < 400.0) {
+        if (within(as_sun(uFromSun, p))) sun = free_(uShade, uFromSun, p, often, far);
+        else if (within(as_sun(uFromSunFar, p))) sun = free_(uShadeFar, uFromSunFar, p, often, far);
     }
     if (water) {
         vec3 way = reflect(dir, n);

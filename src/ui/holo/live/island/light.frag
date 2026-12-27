@@ -31,16 +31,21 @@ vec3 disc(vec3 dir, float covers) {
     float off = dot(dir, SUN);
     return vec3(62.0, 43.0, 23.0) * smoothstep(0.999880, 0.999940, off) * pow(1.0 - 0.8 * covers, 2.0)
         // What of its light the air and the clouds around it throw on.
-        + vec3(1.0, 0.72, 0.42) * (5.5 * pow(max(off, 0.0), 9000.0) + 1.5 * pow(max(off, 0.0), 2600.0) + 0.55 * pow(max(off, 0.0), 420.0));
+        + vec3(1.0, 0.60, 0.27) * (5.5 * pow(max(off, 0.0), 9000.0) + 1.5 * pow(max(off, 0.0), 2600.0) + 0.42 * pow(max(off, 0.0), 420.0));
 }
 
-vec3 land(ivec2 at, vec4 place, vec3 dir) {
+vec3 land(ivec2 at, vec4 place, vec3 dir, float far) {
     vec4 base = texelFetch(uBase, at, 0), faces = texelFetch(uFaces, at, 0);
     vec4 sun = texelFetch(uSunNow, at, 0), light = texelFetch(uLightNow, at, 0);
     vec3 n = unfold(faces.xy);
     float gloss = faces.z, through = max(base.a, 0.0), to = dot(n, SUN), toward = max(dot(dir, SUN), 0.0);
     bool ground = base.a < 0.0;
     vec3 beam = SUNBEAM * sun.r * (ground ? -base.a : 1.0);
+    // Out on the small island one sees the shaded side of whole crowns: what
+    // gets through one leaf there, the leaves behind it have kept.
+    float crowns = ground || through <= 0.0 ? 0.0 : smoothstep(170.0, 235.0, far);
+    beam *= 1.0 - 0.84 * crowns;
+    light.rgb *= 1.0 - 0.45 * crowns;
     // Light that goes through a leaf leaves its blue there, and is thrown on
     // ahead: seen against the sun they glow.
     vec3 thin = (base.rgb * vec3(1.90, 1.65, 0.42) + vec3(0.016, 0.014, 0.0)) * through;
@@ -78,7 +83,10 @@ vec3 land(ivec2 at, vec4 place, vec3 dir) {
 float gFar;
 
 vec4 beneath(vec2 uv) {
-    vec4 c = textureLod(uUnder, clamp(uv, 0.002, 0.998), 0.0);
+    uv = clamp(uv, 0.002, 0.998);
+    vec4 c = textureLod(uUnder, uv, 0.0), one = texelFetch(uUnder, ivec2(uv * vec2(textureSize(uUnder, 0))), 0);
+    // At the end of the bed that is some of it mixed with none at all.
+    if (abs(c.a - one.a) > 1.5) c = one;
     if (c.a < 50.0) return c;
     // Farther off than it is drawn: sand all the way to the reef, and beyond
     // that no bed that one could see.
@@ -205,6 +213,6 @@ void main() {
     vec3 off = place.xyz - uEye;
     float far = length(off);
     dir = off / far;
-    vec3 c = place.w > 2.95 ? water(at, place, dir, far) : land(at, place, dir);
+    vec3 c = place.w > 2.95 ? water(at, place, dir, far) : land(at, place, dir, far);
     oColor = vec4(breakers(through_air(c, dir, far, max(place.z, 0.0)), dir, far), 1.0);
 }

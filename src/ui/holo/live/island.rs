@@ -3,6 +3,7 @@
 //! its mark in, and light that is followed on its way. It is drawn step by
 //! step as the fine reef is.
 
+mod bushes;
 mod heaven;
 mod palms;
 mod plan;
@@ -20,7 +21,7 @@ use super::lagoon::{self, FIELD, FROM};
 use super::garden::CAST;
 use super::shape::{cross, dot, unit, Shape, PARTS, V3};
 use super::sky::program;
-use super::stand::Stand;
+use super::stand::{Crowd, Stand};
 use super::ultra::bake::{self, Slabs};
 use super::ultra::card::{Ids, Shares};
 use super::ultra::rays::{Follows, Rays, Thing, LIVES};
@@ -30,7 +31,7 @@ use super::ultra::targets::{depths, sheet, Of, Target};
 use super::ultra::tracer::Tracer;
 use super::{Frame, Ready, Set, Site};
 use heaven::Heaven;
-use plan::{Planted, Reef};
+use plan::Reef;
 use waves::Waves;
 
 const AIR: &str = include_str!("island/air.glsl");
@@ -51,11 +52,12 @@ const SUN: V3 = [0.29066, 0.95071, 0.10800];
 const DOWN: V3 = [0.2181, 0.7132, 0.6662];
 /// The points of the picture from the sun, a side.
 const SHADE: i32 = 3072;
-/// The middle of what it shows, and how far that goes across and up.
-const LIT: (V3, f32, f32) = ([-14.0, 34.0, 4.0], 40.0, 10.5);
+/// The middle of what it shows, and how far that goes across and up: of the
+/// beach near by, and of the shore behind it.
+const LIT: [(V3, f32, f32); 2] = [([-14.0, 34.0, 4.0], 40.0, 10.5), ([-55.0, 128.0, 5.0], 45.0, 14.0)];
 
 /// The beach as rays meet it.
-const SLABS: Slabs = Slabs { fine: 0.0010, coarse: 0.0014, least: 12.0, cuts: &[18.0, 22.0, 26.0, 31.0, 38.0, 48.0, 62.0, 82.0, 115.0, 170.0, 240.0], sun: SUN, mid: LIT.0, dense: 32.0 };
+const SLABS: Slabs = Slabs { fine: 0.0010, coarse: 0.0014, least: 12.0, cuts: &[18.0, 22.0, 26.0, 31.0, 38.0, 48.0, 62.0, 82.0, 115.0, 170.0, 240.0], sun: SUN, mid: LIT[0].0, dense: 32.0 };
 
 /// What rays.comp is told of each picture.
 #[repr(C)]
@@ -66,7 +68,7 @@ struct Scene {
 }
 
 pub(super) struct Built {
-    planted: Planted,
+    plants: Crowd,
     reef: Reef,
     /// The sand, then the hills.
     land: [Shape; 2],
@@ -79,7 +81,7 @@ pub(super) struct Built {
 impl Built {
     pub(super) fn new() -> Self {
         std::thread::scope(|s| {
-            let planted = s.spawn(plan::plant);
+            let plants = s.spawn(plan::plant);
             let reef = s.spawn(plan::reef);
             let skins = s.spawn(skins::sheets);
             let block = s.spawn(clouds::block);
@@ -90,7 +92,7 @@ impl Built {
             Self {
                 land: [plan::sand(), hills.join().expect(done)],
                 water,
-                planted: planted.join().expect(done),
+                plants: plants.join().expect(done),
                 reef: reef.join().expect(done),
                 heights: heights.join().expect(done),
                 block: block.join().expect(done),
@@ -101,7 +103,7 @@ impl Built {
 
     /// The beach as rays meet it, and the hills for the water to mirror.
     fn rays(&self, on: (Shares, Ids)) -> Result<Rays, String> {
-        let mut all = bake::baked(&SLABS, &self.planted.crowd, &vec![true; self.planted.solid.len()], &self.land[0]);
+        let mut all = bake::baked(&SLABS, &self.plants, &vec![true; self.plants.kinds.len()], &self.land[0]);
         all.push(self.land[1].clone());
         for p in all.last_mut().into_iter().flat_map(|s| s.points.as_chunks_mut::<{ super::shape::POINT }>().0) {
             // Seen from here they lie in their own shade.
@@ -158,11 +160,10 @@ impl Programs {
     }
 }
 
-/// From the world to the picture the sun has of the beach.
-fn from_sun() -> [f32; 16] {
+/// From the world to a picture the sun has of the beach.
+fn from_sun((mid, wide, high): (V3, f32, f32)) -> [f32; 16] {
     let side = unit(cross(SUN, [0.0, 0.0, 1.0]));
     let other = cross(side, SUN);
-    let (mid, wide, high) = LIT;
     let deep = 160.0;
     let row = |v: V3, by: f32| [v[0] / by, v[1] / by, v[2] / by, -dot(v, mid) / by];
     // What is nearest to the sun is in front.
@@ -208,7 +209,7 @@ pub(super) struct Island {
     programs: Programs,
     heaven: Heaven,
     waves: Waves,
-    shade: Shade,
+    shades: [Shade; 2],
     under: Option<Under>,
     sheets: Option<Sheets>,
     settle: Settle,
@@ -235,14 +236,14 @@ impl Island {
             skins: gl.sheets(SKIN as i32, &built.skins)?,
             heights: gl.table(plan::CELLS as i32, plan::CELLS as i32, &built.heights, Kept::Smooth)?,
             dark: gl.table(CAST.0 as i32, CAST.1 as i32, &built.reef.dark, Kept::Smooth)?,
-            stand: Stand::new(gl, &built.planted.crowd)?,
+            stand: Stand::new(gl, &built.plants)?,
             corals: Stand::new(gl, &built.reef.crowd)?,
             meshes: [mesh(&built.land[0])?, mesh(&built.land[1])?, mesh(&built.reef.rock)?, mesh(&built.water[usize::from(lean)])?],
             square: gl.grid(1)?,
             programs: Programs::new(gl)?,
             heaven: Heaven::new(gl)?,
             waves: Waves::new(gl, lean)?,
-            shade: Shade::new(gl, SHADE)?,
+            shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
             under: None,
             sheets: None,
             settle: Settle::new(gl, &Film { vivid: 1.06, bright: 1.05, crisp: 0.70 })?,
@@ -325,7 +326,7 @@ impl Island {
     }
 
     /// What of the sun and of all that is around gets to each point.
-    fn find_light(&mut self, shot: &Shot, sun: &[f32; 16]) -> Result<(), String> {
+    fn find_light(&mut self, shot: &Shot, suns: &[[f32; 16]; 2]) -> Result<(), String> {
         let (frame, gl) = (shot.frame, shot.frame.gl);
         let (w, h) = frame.size;
         if let Some(rays) = &mut self.tracer.rays {
@@ -338,9 +339,11 @@ impl Island {
             let u = shot.flat(&self.programs.guess);
             u.picture("uPlace", 0, Some(&sheets.place))
                 .picture("uFaces", 1, Some(&sheets.glow))
-                .picture("uShade", 2, Some(&self.shade.picture))
+                .picture("uShade", 2, Some(&self.shades[0].picture))
+                .picture("uShadeFar", 4, Some(&self.shades[1].picture))
                 .picture("uWas", 3, Some(&sheets.held[1 - shot.now()]))
-                .matrix("uFromSun", sun)
+                .matrix("uFromSun", &suns[0])
+                .matrix("uFromSunFar", &suns[1])
                 .i("uMany", if self.lean { 2 } else { 4 });
             guess.fill(gl, &self.square);
         }
@@ -348,16 +351,15 @@ impl Island {
     }
 
     /// Only the leaves move, and little: the shadows are drawn once.
-    fn draw_shade(&self, shot: &Shot, sun: &[f32; 16]) {
+    fn draw_shade(&self, shot: &Shot, shade: &Shade, sun: &[f32; 16]) {
         let gl = shot.frame.gl;
         // SAFETY: plain state on the current context.
         unsafe { gl.raw.enable(glow::DEPTH_TEST) };
-        self.shade.target.onto(gl, -1000.0);
+        shade.target.onto(gl, -1000.0);
         let u = shot.flat(&self.programs.above);
         u.matrix("uSee", sun);
         self.stand.show(&u, 0);
-        let solid = &self.built.planted.solid;
-        self.stand.draw_some(gl, &u, 1.0, |n| solid[n]);
+        self.stand.draw(gl, &u, 1.0);
         u.i("uFirst", -1);
         gl.draw(&self.meshes[0]);
         // SAFETY: as above.
@@ -396,14 +398,16 @@ impl Set for Island {
             }
         }
         let shot = Shot::new(frame, self.secs, self.taken, self.since);
-        let sun = from_sun();
+        let suns = LIT.map(from_sun);
         // SAFETY: plain state on the current context.
         unsafe {
             gl.raw.disable(glow::BLEND);
             gl.raw.disable(glow::DEPTH_TEST);
         }
         if self.taken == 0 {
-            self.draw_shade(&shot, &sun);
+            for (shade, sun) in self.shades.iter().zip(&suns) {
+                self.draw_shade(&shot, shade, sun);
+            }
         }
         self.heaven.go_on(gl, &self.square, self.block, frame.secs);
         self.waves.go_on(gl, &self.square, frame.secs);
@@ -411,7 +415,7 @@ impl Set for Island {
             self.draw_under(&shot, under);
             self.draw_first(&shot, sheets);
         }
-        self.find_light(&shot, &sun)?;
+        self.find_light(&shot, &suns)?;
         let (Some(s), Some(under)) = (&self.sheets, &self.under) else { return Ok(()) };
         let on = self.settle.gather(&shot, s, &self.square, self.lean);
         let u = shot.with(&self.programs.light);
@@ -450,7 +454,9 @@ impl Set for Island {
         self.programs.close(gl);
         self.heaven.close(gl);
         self.waves.close(gl);
-        self.shade.close(gl);
+        for shade in self.shades {
+            shade.close(gl);
+        }
         self.stand.close(gl);
         self.corals.close(gl);
         for m in self.meshes.into_iter().chain([self.square]) {

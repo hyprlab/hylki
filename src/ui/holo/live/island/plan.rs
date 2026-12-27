@@ -4,13 +4,14 @@
 
 use std::f32::consts::TAU;
 
-use super::super::beach::{litter, screw, shrub, thicket};
+use super::super::beach::{litter, screw, shrub};
 use super::super::garden::{Garden, WEDGE};
 use super::super::lagoon::{bed, shore, FIELD, FROM};
 use super::super::leaves;
 use super::super::shape::{faces, ridged, rough, step, Dice, Shape, POINT};
 use super::super::stand::{Crowd, Place, Places};
 use super::super::colony;
+use super::bushes::{grass, grown, runners, Growth};
 use super::palms::{self, palm};
 
 /// As kinds.glsl has them.
@@ -108,25 +109,33 @@ pub(super) fn hills() -> Shape {
     all
 }
 
-pub(super) struct Planted {
-    pub(super) crowd: Crowd,
-    /// Which kinds are near enough to throw a shadow, or be seen in the
-    /// water.
-    pub(super) solid: Vec<bool>,
-}
-
 /// Upright, as stand.glsl has it.
 const UPRIGHT: f32 = 500.5;
 
+/// A plant whose long leaves are not yet straw but at their very tips.
+fn fresh(mut shape: Shape) -> Shape {
+    for p in shape.points.as_chunks_mut::<POINT>().0 {
+        p[9] *= 0.45;
+    }
+    shape
+}
+
+/// Whether a shrub would hide the half of the driftwood that is to be seen:
+/// it lies among them, and one looks along their edge.
+fn hides(place: &Place) -> bool {
+    let [[x, y, ..], [size, ..]] = *place;
+    (24.0..38.6).contains(&y) && (x + 1.25 * size - 0.5) / y > -0.487
+}
+
 /// The palms, the thicket behind them and what lies before it.
-pub(super) fn plant() -> Planted {
+pub(super) fn plant() -> Crowd {
     let mut dice = Dice::new(77);
-    let mut jobs: Vec<(Box<dyn FnOnce() -> Shape + Send>, Vec<Place>, bool)> = Vec::new();
+    let mut jobs: Vec<(Box<dyn FnOnce() -> Shape + Send>, Vec<Place>)> = Vec::new();
     let stand = |x: f32, y: f32, turn: f32, size: f32, time: f32| [[x, y, land(x, y) - 0.03, turn], [size, time, UPRIGHT, 1.0]];
     let near = |seed, high, lean| Box::new(move || palm(seed, high, lean, palms::NEAR));
-    jobs.push((near(1, 7.6, 0.44), vec![stand(-10.6, 17.5, 0.22, 1.0, 0.0), stand(-27.0, 47.0, 0.15, 1.05, 2.0)], true));
-    jobs.push((near(2, 10.0, 0.20), vec![stand(-14.6, 21.5, 0.55, 1.0, 1.1), stand(-25.5, 38.0, -0.3, 1.08, 4.0)], true));
-    jobs.push((near(3, 9.2, 0.42), vec![stand(-17.4, 29.5, 0.05, 1.0, 2.7), stand(-33.0, 58.0, 0.35, 1.1, 3.3)], true));
+    jobs.push((near(1, 7.6, 0.44), vec![stand(-10.6, 17.5, 0.22, 1.0, 0.0), stand(-27.0, 47.0, 0.15, 1.05, 2.0)]));
+    jobs.push((near(2, 10.0, 0.20), vec![stand(-14.6, 21.5, 0.55, 1.0, 1.1), stand(-25.5, 38.0, -0.3, 1.08, 4.0)]));
+    jobs.push((near(3, 9.2, 0.42), vec![stand(-17.4, 29.5, 0.05, 1.0, 2.7), stand(-33.0, 58.0, 0.35, 1.1, 3.3)]));
     for (n, seed) in [4, 5, 9].into_iter().enumerate() {
         let mut run: Vec<Place> = (0..12)
             .map(|i| {
@@ -145,7 +154,7 @@ pub(super) fn plant() -> Planted {
             stand(x, y, a + dice.about(0.9), dice.between(0.55, 1.35), dice.roll() * 6.0)
         }));
         let (high, lean) = (8.4 + 1.1 * n as f32, [0.36, 0.17, 0.27][n]);
-        jobs.push((Box::new(move || palm(seed, high, lean, palms::FAR)), run, false));
+        jobs.push((Box::new(move || palm(seed, high, lean, palms::FAR)), run));
     }
     // Too low for the wind that bends a palm.
     let low = |x: f32, y: f32, turn: f32, size: f32, time: f32| {
@@ -158,24 +167,41 @@ pub(super) fn plant() -> Planted {
             .map(|_| {
                 let y = dice.between(from, to);
                 // Its edge winds in and out.
-                let back = front + 0.02 * y + 1.6 * (y * 0.31).sin() - deep * dice.roll().max(1e-3).ln();
-                low(shore(y) - back, y, dice.roll() * TAU, dice.between(small, large), 1.0 + dice.roll() * 8.0)
+                let behind = -dice.roll().max(1e-3).ln();
+                let back = front + 0.02 * y + 1.6 * (y * 0.31).sin() + 0.9 * (y * 0.83 + 1.0).sin() + deep * behind;
+                // What stands in front has the wind and the salt against it.
+                let size = small + (large - small) * (0.25 * dice.roll() + 0.75 * (0.6 * behind + 0.35 * dice.roll()).min(1.0));
+                low(shore(y) - back, y, dice.roll() * TAU, size, 1.0 + dice.roll() * 8.0)
             })
             .collect()
     };
     // Some stand in front, where a message leaves the most to see.
     let with = |spots: &[(f32, f32, f32, f32)], rest: Vec<Place>| -> Vec<Place> { spots.iter().map(|&(x, y, turn, size)| low(x, y, turn, size, 2.0 + x.abs() % 7.0)).chain(rest).collect() };
     let fine = leaves::Fine(true);
-    jobs.push((Box::new(|| shrub(6, 0)), with(&[(-8.0, 14.7, 0.0, 0.80), (-9.6, 19.0, 1.0, 0.95), (-11.6, 23.6, 2.0, 1.1), (-14.4, 29.5, 0.6, 1.2), (-7.4, 13.0, 3.0, 0.7)], some(26, (21.0, 60.0), (7.8, 1.8), (0.65, 1.15))), true));
-    jobs.push((Box::new(|| shrub(7, 26)), with(&[(-8.9, 16.7, 0.5, 0.80), (-10.7, 21.4, 2.2, 0.95), (-13.1, 26.6, 0.0, 1.1)], some(16, (22.0, 60.0), (8.0, 1.5), (0.75, 1.15))), true));
-    jobs.push((Box::new(|| shrub(15, 0)), some(22, (17.0, 58.0), (8.6, 1.4), (0.6, 1.25)), true));
-    jobs.push((Box::new(|| screw(8)), some(7, (25.0, 56.0), (9.0, 2.0), (0.85, 1.3)), true));
-    jobs.push((Box::new(|| leaves::fan(27, 11)), with(&[(-9.9, 18.0, 0.3, 0.95), (-12.3, 24.6, 1.0, 1.2)], some(9, (22.0, 50.0), (8.8, 2.5), (0.8, 1.3))), true));
-    jobs.push((Box::new(move || leaves::banana(4, 9, fine)), some(5, (27.0, 50.0), (12.0, 3.0), (1.0, 1.5)), true));
-    jobs.push((Box::new(|| leaves::palm(23, 3)), some(10, (23.0, 52.0), (9.5, 3.5), (0.9, 1.4)), true));
-    jobs.push((Box::new(|| thicket(10, 6400, (1.5, 1.7), 0.115)), some(30, (20.0, 62.0), (10.0, 4.0), (0.8, 1.5)), true));
-    jobs.push((Box::new(|| thicket(11, 6800, (1.7, 2.6), 0.140)), some(26, (22.0, 66.0), (12.5, 5.0), (0.8, 1.5)), true));
-    jobs.push((Box::new(|| thicket(14, 9000, (2.6, 5.2), 0.170)), some(16, (30.0, 80.0), (18.0, 7.0), (0.8, 1.4)), true));
+    jobs.push((Box::new(|| shrub(6, 0)), with(&[(-8.0, 14.7, 0.0, 0.80), (-9.6, 19.0, 1.0, 0.95), (-11.6, 23.6, 2.0, 1.1), (-14.4, 29.5, 0.6, 1.2), (-7.4, 13.0, 3.0, 0.7)], some(26, (21.0, 60.0), (7.8, 1.8), (0.65, 1.15)))));
+    jobs.push((Box::new(|| shrub(7, 26)), with(&[(-8.9, 16.7, 0.5, 0.80), (-10.7, 21.4, 2.2, 0.95), (-13.1, 26.6, 0.0, 1.1)], some(16, (22.0, 60.0), (8.0, 1.5), (0.75, 1.15)))));
+    jobs.push((Box::new(|| shrub(15, 0)), some(22, (17.0, 58.0), (8.6, 1.4), (0.6, 1.25))));
+    jobs.push((Box::new(|| fresh(screw(8))), some(7, (25.0, 56.0), (9.0, 2.0), (0.85, 1.3))));
+    jobs.push((Box::new(|| leaves::fan(27, 11)), with(&[(-9.9, 18.0, 0.3, 0.95), (-12.3, 24.6, 1.0, 1.2)], some(9, (22.0, 50.0), (8.8, 2.5), (0.8, 1.3)))));
+    jobs.push((Box::new(move || leaves::banana(4, 9, fine)), some(5, (27.0, 50.0), (12.0, 3.0), (1.0, 1.5))));
+    jobs.push((Box::new(|| leaves::palm(23, 3)), some(10, (23.0, 52.0), (9.5, 3.5), (0.9, 1.4))));
+    // The low ones to the front, and what is higher the farther back.
+    let bush = |seed: u32, g: Growth| -> Box<dyn FnOnce() -> Shape + Send> { Box::new(move || grown(seed, &g)) };
+    // Half-flower: tufts of narrow, light leaves in round cushions.
+    let cushion = Growth { wide: 1.35, high: 1.15, clear: 0.0, mounds: 9, tufts: 620, leaves: 15, long: 0.105, broad: 0.21, bent: true };
+    // Sea grape: fewer leaves, as large as a hand and as round as a plate.
+    let grape = Growth { wide: 1.6, high: 2.1, clear: 0.0, mounds: 10, tufts: 520, leaves: 9, long: 0.165, broad: 0.46, bent: true };
+    // Something dark and dense behind, and trees over all of it.
+    let dense = Growth { wide: 1.9, high: 2.9, clear: 0.0, mounds: 12, tufts: 900, leaves: 12, long: 0.120, broad: 0.27, bent: true };
+    let tree = Growth { wide: 2.7, high: 6.2, clear: 2.3, mounds: 15, tufts: 1100, leaves: 12, long: 0.150, broad: 0.27, bent: true };
+    let seen = |mut run: Vec<Place>| {
+        run.retain(|place| !hides(place));
+        run
+    };
+    jobs.push((bush(10, cushion), seen(some(34, (17.0, 64.0), (8.2, 1.3), (0.55, 1.25)))));
+    jobs.push((bush(11, grape), seen(some(22, (20.0, 66.0), (9.8, 2.2), (0.6, 1.25)))));
+    jobs.push((bush(14, dense), seen(some(24, (22.0, 72.0), (12.0, 3.5), (0.8, 1.4)))));
+    jobs.push((bush(18, tree), some(18, (26.0, 84.0), (15.0, 6.0), (0.75, 1.3))));
     // Farther off, low in front and trees behind.
     let motu: Vec<Place> = (0..34)
         .map(|i| {
@@ -183,13 +209,29 @@ pub(super) fn plant() -> Planted {
             low(MOTU.0[0] + 0.66 * MOTU.1[0] * r * a.cos(), MOTU.0[1] + 0.60 * MOTU.1[1] * r * a.sin(), a, 0.9 + 0.6 * (1.0 - r), a % 8.0)
         })
         .collect();
-    jobs.push((Box::new(|| thicket(12, 1500, (1.7, 1.5), 0.21)), with(&[], some(190, (58.0, 240.0), (8.5, 4.5), (0.8, 2.0))).into_iter().chain(motu).collect(), false));
-    jobs.push((Box::new(|| thicket(13, 1900, (2.8, 4.2), 0.34)), some(150, (60.0, 240.0), (15.0, 9.0), (0.8, 1.8)), false));
+    let far = |g: Growth, tufts: usize, leaves: usize| Growth { tufts, leaves, long: g.long * 1.35, broad: g.broad * 1.15, bent: false, ..g };
+    let cushions = some(96, (56.0, 240.0), (8.0, 1.6), (0.6, 1.5));
+    jobs.push((bush(12, far(cushion, 420, 10)), cushions.into_iter().chain(motu).collect()));
+    jobs.push((bush(19, far(grape, 360, 7)), some(70, (58.0, 240.0), (9.6, 2.4), (0.7, 1.5))));
+    jobs.push((bush(13, far(dense, 620, 9)), some(90, (58.0, 240.0), (12.0, 4.5), (0.8, 1.6))));
+    jobs.push((bush(20, far(tree, 760, 9)), some(74, (60.0, 240.0), (15.0, 8.0), (0.7, 1.5))));
     // What is not of a kind with the rest breaks up its edge.
-    jobs.push((Box::new(|| leaves::fan(29, 9)), some(26, (56.0, 150.0), (8.3, 3.0), (0.9, 1.9)), false));
-    jobs.push((Box::new(|| shrub(16, 0)), some(34, (52.0, 130.0), (7.4, 1.2), (0.7, 1.5)), false));
-    jobs.push((Box::new(|| screw(17)), some(9, (56.0, 130.0), (8.8, 2.0), (1.0, 1.6)), false));
-    let still = |shape: Box<dyn FnOnce() -> Shape + Send>| (shape, vec![[[0.0; 4], [1.0, 0.0, UPRIGHT, 0.0]]], true);
+    jobs.push((Box::new(|| leaves::fan(29, 9)), some(16, (56.0, 150.0), (9.6, 3.0), (0.9, 1.7))));
+    jobs.push((Box::new(|| shrub(16, 0)), some(34, (52.0, 130.0), (7.4, 1.2), (0.7, 1.5))));
+    jobs.push((Box::new(|| fresh(screw(17))), some(5, (62.0, 130.0), (10.5, 2.5), (1.0, 1.5))));
+    // Out on the sand before them: vines that creep to the water, and grass.
+    let mut out = |count: usize, (from, to): (f32, f32), (small, large): (f32, f32)| -> Vec<Place> {
+        (0..count)
+            .map(|_| {
+                let y = from + (to - from) * dice.roll().powf(1.3);
+                let x = shore(y) - 7.1 - 0.02 * y - 1.6 * (y * 0.31).sin() - 1.4 * dice.roll();
+                low(x, y, dice.about(0.8), dice.between(small, large), 1.0 + 7.0 * dice.roll())
+            })
+            .collect()
+    };
+    jobs.push((Box::new(|| runners(21, 16)), out(44, (15.0, 130.0), (0.7, 1.35))));
+    jobs.push((Box::new(|| grass(22, 70)), out(90, (15.0, 140.0), (0.6, 1.25))));
+    let still = |shape: Box<dyn FnOnce() -> Shape + Send>| (shape, vec![[[0.0; 4], [1.0, 0.0, UPRIGHT, 0.0]]]);
     jobs.push(still(Box::new(|| litter(bed, shore))));
     jobs.push(still(Box::new(|| {
         let mut all = palms::fallen(41, (-8.7, 22.3), -0.60, 3.1, bed);
@@ -197,13 +239,12 @@ pub(super) fn plant() -> Planted {
         all
     })));
 
-    let (mut shapes, mut runs, mut solid) = (Vec::new(), Vec::new(), Vec::new());
+    let (mut shapes, mut runs) = (Vec::new(), Vec::new());
     std::thread::scope(|s| {
         let made: Vec<_> = jobs
             .into_iter()
-            .map(|(shape, run, near)| {
+            .map(|(shape, run)| {
                 runs.push(run);
-                solid.push(near);
                 s.spawn(shape)
             })
             .collect();
@@ -213,7 +254,7 @@ pub(super) fn plant() -> Planted {
     for (shape, run) in shapes.into_iter().zip(runs) {
         crowd.add(shape, run);
     }
-    Planted { crowd, solid }
+    crowd
 }
 
 /// Where the corals nearest the eye end, which are built finer.
@@ -276,9 +317,11 @@ mod tests {
 
     #[test]
     fn what_stands_there_stands_on_land() {
-        let planted = plant();
-        let places = &planted.crowd.places;
-        assert_eq!(planted.solid.len(), places.runs.len());
+        let crowd = plant();
+        let places = &crowd.places;
+        assert_eq!(crowd.kinds.len(), places.runs.len());
+        let all: usize = crowd.kinds.iter().zip(&places.runs).map(|(s, (_, n))| s.order.len() / 3 * *n as usize).sum();
+        assert!(all < 24_000_000, "{all}");
         let [x, y, _] = eye(1.6).at;
         for [at, how] in places.all.iter().filter(|[_, how]| how[3] > 0.0) {
             assert!(at[2] > 0.2, "{at:?}");
