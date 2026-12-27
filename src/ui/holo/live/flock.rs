@@ -36,7 +36,7 @@ pub(super) struct Bird {
     stays: Vec<Stay>,
     own: f32,
     /// How long all of it takes before it starts over, the same for each.
-    pub(super) round: f32,
+    round: f32,
 }
 
 /// How a kind flies: how fast in meters a second, how often it beats its
@@ -610,14 +610,12 @@ fn glances(own: f32, time: f32, each: f32, quick: f32) -> (f32, f32) {
 
 #[cfg(test)]
 mod tests {
-    use super::super::wildlife::Animal;
     use super::super::{firs, winter};
     use super::*;
 
     /// The birds of each wood.
     fn woods() -> Vec<Vec<Bird>> {
-        let birds = |all: &[Animal]| all.iter().filter_map(|a| if let Animal::Bird(b) = a { Some(b.clone()) } else { None }).collect();
-        vec![birds(&firs::animals(5)), birds(&winter::animals(5)), birds(&firs::animals(977))]
+        vec![firs::flock(5), winter::flock(5), firs::flock(977)]
     }
 
     #[test]

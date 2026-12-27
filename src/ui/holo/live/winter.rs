@@ -4,7 +4,6 @@
 mod haunts;
 
 use std::f32::consts::TAU;
-use std::sync::Arc;
 
 use glow::HasContext;
 
@@ -13,13 +12,12 @@ use super::bare::{beech, birch, boulder, bush, fallen, straw, stump};
 use super::clouds::{self, SIDE};
 use super::conifers::{pine, spruce, Habit, Seen};
 use super::eye::Eye;
-use super::flock::any;
+use super::flock::{any, Bird};
 use super::joints::Pose;
 use super::limbs::limb;
 use super::shape::{faces, rough, step, Dice, Shape, PARTS};
 use super::sky::program;
 use super::stand::{Crowd, Place, Stand};
-use super::wildlife::Animal;
 use super::{Frame, Ready, Set};
 
 const OVER: &str = include_str!("over.glsl");
@@ -291,7 +289,7 @@ fn snow(crowns: &[(f32, f32, f32)]) -> Shape {
 pub(super) struct Built {
     crowd: Crowd,
     ground: Shape,
-    wildlife: haunts::Built,
+    birds: haunts::Built,
     block: Vec<u8>,
 }
 
@@ -301,8 +299,8 @@ impl Built {
             let block = s.spawn(clouds::block);
             let grove = plant();
             let land = snow(&grove.crowns);
-            let wildlife = haunts::Built::new(&grove.crowd, any());
-            Self { crowd: grove.crowd, ground: land, wildlife, block: block.join().expect("the block") }
+            let birds = haunts::Built::new(&grove.crowd, any());
+            Self { crowd: grove.crowd, ground: land, birds, block: block.join().expect("the block") }
         })
     }
 }
@@ -320,8 +318,8 @@ pub(super) struct Winter {
     level: Program,
     cover: Program,
     air: Program,
-    animals: Arc<Vec<Animal>>,
-    drawn: haunts::Drawn,
+    flock: Vec<Bird>,
+    birds: haunts::Drawn,
     shade: Canvas,
     depth: Option<Canvas>,
     taken: u32,
@@ -358,8 +356,8 @@ impl Winter {
             level: program(gl, "winter ground", &[stands], &[OVER, LIGHT, "#define GROUND\n", far])?,
             cover: program(gl, "winter cover", &[LIGHT, include_str!("winter.vert")], &[OVER, KINDS, include_str!("winter.cover.frag")])?,
             air: program(gl, "winter air", &[sees], &[OVER, AIR, include_str!("winter.air.frag")])?,
-            animals: built.wildlife.animals.clone(),
-            drawn: haunts::Drawn::new(gl, &built.wildlife)?,
+            flock: built.birds.flock.clone(),
+            birds: haunts::Drawn::new(gl, &built.birds)?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
             depth: None,
             taken: 0,
@@ -400,20 +398,17 @@ impl Set for Winter {
             gl.raw.enable(glow::DEPTH_TEST);
         }
         let detail = frame.plenty.detail;
-        let poses: Vec<Pose> = self.animals.iter().map(|a| a.pose(frame.secs)).collect();
-        // The boughs hardly move. What runs over the snow takes its shadow
-        // along.
-        let runs = self.taken.is_multiple_of(2) && self.drawn.moved(&poses);
-        if runs || self.taken.is_multiple_of(RENEWED) {
-            self.drawn.cast = poses.iter().map(|p| p.mid).collect();
+        let poses: Vec<Pose> = self.flock.iter().map(|b| b.pose(frame.secs)).collect();
+        // Nothing but the boughs moves, and they hardly do.
+        if self.taken.is_multiple_of(RENEWED) {
             gl.onto(&self.shade);
             let u = self.with(frame, &self.far, (SHADE_SIDE, SHADE_SIDE));
             u.f("uFlat", 1.0);
             self.stand.show(&u, 2);
             self.stand.draw(gl, &u, detail);
-            let u = self.with(frame, &self.drawn.far, (SHADE_SIDE, SHADE_SIDE));
+            let u = self.with(frame, &self.birds.far, (SHADE_SIDE, SHADE_SIDE));
             u.f("uFlat", 1.0);
-            self.drawn.draw(gl, &u, &self.animals, &poses, true);
+            self.birds.draw(gl, &u, &self.flock, &poses, true);
             gl.settle(&self.shade);
         }
         let half = ((frame.size.0 / 2).max(4), (frame.size.1 / 2).max(4));
@@ -462,8 +457,8 @@ impl Set for Winter {
         unsafe { gl.raw.depth_func(glow::LESS) };
         self.with(frame, &self.snow, frame.size);
         gl.draw(&self.ground);
-        let u = self.with(frame, &self.drawn.seen, frame.size);
-        self.drawn.draw(gl, &u, &self.animals, &poses, false);
+        let u = self.with(frame, &self.birds.seen, frame.size);
+        self.birds.draw(gl, &u, &self.flock, &poses, false);
         // SAFETY: as above.
         unsafe {
             gl.raw.disable(glow::DEPTH_TEST);
@@ -485,7 +480,7 @@ impl Set for Winter {
             gl.drop_mesh(m);
         }
         self.stand.close(gl);
-        self.drawn.close(gl);
+        self.birds.close(gl);
         gl.drop_table(self.block);
         for c in [Some(self.shade), self.depth].into_iter().flatten() {
             gl.drop_canvas(c);
@@ -493,10 +488,10 @@ impl Set for Winter {
     }
 }
 
-/// The animals here.
+/// The birds here.
 #[cfg(test)]
-pub(super) fn animals(seed: u32) -> Arc<Vec<Animal>> {
-    haunts::Built::new(&plant().crowd, seed).animals
+pub(super) fn flock(seed: u32) -> Vec<Bird> {
+    haunts::Built::new(&plant().crowd, seed).flock
 }
 
 #[cfg(test)]

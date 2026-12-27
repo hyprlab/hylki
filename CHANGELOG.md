@@ -31,7 +31,7 @@
   through the colors of your accounts, which you fly further into with every
   message; **Meadow**, grass and wildflowers before snowy mountains;
   **Lagoon**, a beach at sunset; **Winter Woods**, snowy trees and a
-  low sun, with cardinals, doves, brown rabbits and now and then an owl; **Rainy Window**,
+  low sun, with cardinals, doves and now and then an owl; **Rainy Window**,
   drops running down the glass in front of misty mountains;
   **Rainforest**; and **Coral Reef**, with fish and jellyfish that come and
   go, octopuses, squid, eels, sea horses and crabs. Pick one in

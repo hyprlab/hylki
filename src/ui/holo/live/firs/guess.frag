@@ -14,7 +14,7 @@ uniform float uTurn;
 uniform float uBright;
 uniform float uFresh;
 uniform int uMany;       // how often it looks, each picture
-uniform vec4 uBirds[10];  // the middle of each, and how large it is
+uniform vec4 uBirds[8];  // the middle of each, and how large it is
 ON(0) out vec4 oBase;
 ON(1) out vec4 oFaces;
 
@@ -89,11 +89,11 @@ void main() {
     if (snow) p += n * 0.020;
     if (within(as_sun(uFromSun, p))) sun = free_(uShade, uFromSun, p, least, 0.05 + 0.003 * far);
     else if (within(as_sun(uFromSunFar, p))) sun = free_(uShadeFar, uFromSunFar, p, least, 0.14 + 0.004 * far);
-    // An animal's own body is in the way of what faces away from the sun.
+    // A bird's own body is in the way of what faces away from the sun.
     if (bird) sun *= smoothstep(-0.25, 0.15, dot(n, SUN)) * 0.9 + 0.1;
-    // The animals are not in the sun's pictures: each is a ball in its way.
+    // The birds are not in the sun's pictures: each is a ball in its way.
     float shut = 1.0;
-    for (int i = 0; i < 10; i++) {
+    for (int i = 0; i < 8; i++) {
         vec4 b = uBirds[i];
         vec3 to = b.xyz - place.xyz;
         float d = dot(to, SUN), r = 0.42 * b.w, l = length(to);

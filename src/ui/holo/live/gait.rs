@@ -49,7 +49,7 @@ impl Keys {
 }
 
 /// Each value as a bell of its neighbors makes it, `soft` of them wide.
-pub(super) fn blurred(raw: Vec<f32>, soft: f32) -> Vec<f32> {
+fn blurred(raw: Vec<f32>, soft: f32) -> Vec<f32> {
     let reach = (soft * 3.0).ceil() as i32;
     if soft < 0.2 {
         return raw;

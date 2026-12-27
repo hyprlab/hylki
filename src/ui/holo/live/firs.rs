@@ -15,12 +15,12 @@ use std::sync::Arc;
 use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms};
-use super::birds;
+use super::birds::{self, Kind};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
-use super::flock;
+use super::flock::{self, Bird};
 use super::joints::Pose;
-use super::perches;
+use super::perches::{self, Lawn};
 use super::shape::{cross, dot, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
 use super::stand::{Crowd, Stand};
@@ -30,7 +30,6 @@ use super::ultra::rays::{Follows, Rays, Thing, LIVES};
 use super::ultra::settle::{Film, Settle, Shade, Sheets, Shot};
 use super::ultra::skins::SIDE as SKIN;
 use super::ultra::tracer::Tracer;
-use super::wildlife::{self, Animal};
 use super::{Frame, Ready, Set, Site};
 use land::SUN;
 
@@ -73,7 +72,7 @@ pub(super) struct Built {
     sparks: Vec<f32>,
     /// Boughs that now and then let go of their snow.
     laden: Vec<V3>,
-    animals: Vec<Animal>,
+    birds: Vec<Bird>,
     /// The parts of each kind of them.
     parts: Vec<Vec<Shape>>,
     block: Vec<u8>,
@@ -107,19 +106,19 @@ impl Built {
             let block = s.spawn(clouds::block);
             let skins = s.spawn(skins::sheets);
             let twigs = s.spawn(twigs::sheets);
-            let parts = s.spawn(wildlife::parts);
+            let parts = s.spawn(|| Kind::ALL.map(birds::build).to_vec());
             let ice = s.spawn(land::ice);
             let planted = plan::plant();
             let snow = land::sheet(&planted.crowns);
             let wood = plan::wood(&planted.drawn);
             let laden = [[-5.6, 9.6, 5.2], [6.3, 8.6, 4.8], [-4.2, 6.3, 3.2], [5.3, 11.5, 4.4], [-6.3, 9.4, 4.0]];
             let laden = perches::rests(&wood, &laden).into_iter().zip(laden).map(|(z, [x, y, _])| [x, y, z]).collect();
-            let animals = wildlife::gather(&wood, flock::any());
+            let birds = flock::gather(&wood, &Lawn::new(&wood), flock::any());
             let done = "part of the wood";
             Self {
                 sparks: sparks(&snow),
                 land: [snow, ice.join().expect(done)],
-                animals,
+                birds,
                 laden,
                 drawn: planted.drawn,
                 met: planted.met,
@@ -131,8 +130,8 @@ impl Built {
         })
     }
 
-    /// How many shapes the wood is as rays meet it: those of the animals
-    /// come after them.
+    /// How many shapes the wood is as rays meet it: those of the birds come
+    /// after them.
     fn rays(&self, on: (Shares, Ids)) -> Result<Rays, String> {
         let mut all = bake::baked(&SLABS, &self.met, &vec![true; self.met.kinds.len()], &self.land[0]);
         let mut ice = self.land[1].clone();
@@ -142,9 +141,9 @@ impl Built {
         all.push(ice);
         let still = [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0];
         let things: Vec<Thing> = (0..all.len()).map(|shape| Thing { shape, hue: 0, stands: still }).collect();
-        // The animals first, so that where each part is does not depend on the
+        // The birds first, so that where each part is does not depend on the
         // wood.
-        let first = birds::PARTS * wildlife::KINDS;
+        let first = birds::PARTS * Kind::ALL.len();
         let things: Vec<Thing> = things.into_iter().map(|t| Thing { shape: t.shape + first, ..t }).collect();
         let shapes: Vec<(&Shape, u32)> = self.parts.iter().flatten().chain(&all).map(|s| (s, LIVES)).collect();
         let how = Follows {
@@ -160,7 +159,7 @@ impl Built {
             },
             list: vec![0],
         };
-        Rays::new(on, &shapes, &things, birds::PARTS * self.animals.len(), &how)
+        Rays::new(on, &shapes, &things, birds::PARTS * self.birds.len(), &how)
     }
 }
 
@@ -230,10 +229,10 @@ fn sheds(built: &Built, secs: f32) -> ([[f32; 4]; 3], V3) {
     let mut all = [[x, y, z, (secs - turn * EVERY - 9.0 * dice.roll()).rem_euclid(EVERY)], [0.0, 0.0, 0.0, 99.0], [0.0, 0.0, 0.0, 99.0]];
     let mut loads = [1.0, 0.0, 0.0];
     // In places that stay theirs, or one would jump to the other's.
-    for (n, animal) in built.animals.iter().enumerate() {
-        if let Some((at, since, load)) = animal.shook(secs).filter(|s| s.1 < all[1 + n % 2][3]) {
+    for (n, bird) in built.birds.iter().enumerate() {
+        if let Some((at, since)) = bird.shook(secs).filter(|(_, since)| *since < all[1 + n % 2][3]) {
             all[1 + n % 2] = [at[0], at[1], at[2] - 0.01, since];
-            loads[1 + n % 2] = load;
+            loads[1 + n % 2] = if bird.kind == Kind::Owl { 0.45 } else { 0.18 };
         }
     }
     (all, loads)
@@ -249,8 +248,8 @@ pub(super) struct Firs {
     sparks: Table,
     stand: Stand,
     land: [Mesh; 2],
-    /// The parts of each kind of animal.
-    animals: Vec<Vec<Mesh>>,
+    /// The parts of each kind of bird.
+    birds: Vec<Vec<Mesh>>,
     square: Mesh,
     programs: Programs,
     shades: [Shade; 2],
@@ -281,7 +280,7 @@ impl Firs {
             sparks: gl.table(1024, (SPARKS / 1024) as i32, &built.sparks, Kept::Fours)?,
             stand: Stand::new(gl, &built.drawn)?,
             land: [mesh(&built.land[0])?, mesh(&built.land[1])?],
-            animals: built.parts.iter().map(|parts| parts.iter().map(mesh).collect()).collect::<Result<_, _>>()?,
+            birds: built.parts.iter().map(|parts| parts.iter().map(mesh).collect()).collect::<Result<_, _>>()?,
             square: gl.grid(1)?,
             programs: Programs::new(gl)?,
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
@@ -305,7 +304,7 @@ impl Firs {
         self.tracer.choose(gl, &mut self.sheets, wanted, build);
     }
 
-    /// Nothing but the animals and the tips of the boughs moves: the shadows are
+    /// Nothing but the birds and the tips of the boughs moves: the shadows are
     /// drawn once.
     fn draw_shade(&self, shot: &Shot, shade: &Shade, sun: &[f32; 16]) {
         let gl = shot.frame.gl;
@@ -337,9 +336,9 @@ impl Firs {
         self.land.iter().for_each(|m| gl.draw(m));
         self.stand.draw(gl, &u, 1.0);
         let u = shot.with(&self.programs.bird);
-        for (animal, pose) in self.built.animals.iter().zip(poses) {
-            let before = animal.pose(shot.before);
-            for ((mesh, is), was) in self.animals[animal.kind()].iter().zip(&pose.parts).zip(&before.parts) {
+        for (bird, pose) in self.built.birds.iter().zip(poses) {
+            let before = bird.pose(shot.before);
+            for ((mesh, is), was) in self.birds[bird.kind as usize].iter().zip(&pose.parts).zip(&before.parts) {
                 let Some(is) = is else { continue };
                 let rows = |r: [f32; 12]| -> [[f32; 4]; 3] { std::array::from_fn(|n| std::array::from_fn(|c| r[4 * n + c])) };
                 u.v4s("uIs", &rows(is.rows())).v4s("uWas", &rows(was.as_ref().unwrap_or(is).rows()));
@@ -369,8 +368,8 @@ impl Firs {
         if let Some(rays) = &mut self.tracer.rays {
             let [x, y, z] = frame.eye.at;
             let scene = Scene { eye: [x, y, z, 0.0], size: [w, h, (self.taken % 65_536) as i32, 1], air: [bright(frame.secs), frame.secs, 0.0, 0.0] };
-            let moving = self.built.animals.iter().zip(poses).flat_map(|(animal, pose)| {
-                let first = animal.kind() * birds::PARTS;
+            let moving = self.built.birds.iter().zip(poses).flat_map(|(bird, pose)| {
+                let first = bird.kind as usize * birds::PARTS;
                 pose.parts.iter().enumerate().filter_map(move |(n, part)| part.as_ref().map(|p| Thing { shape: first + n, hue: 0, stands: p.rows() }))
             });
             return rays.trace(gl, &scene, moving);
@@ -378,7 +377,7 @@ impl Firs {
         let Some(sheets) = &self.sheets else { return Ok(()) };
         if let Some(guess) = &sheets.guess {
             let u = shot.flat(&self.programs.guess);
-            let mut balls = [[0.0; 4]; 10];
+            let mut balls = [[0.0; 4]; 8];
             for (ball, pose) in balls.iter_mut().zip(poses) {
                 *ball = [pose.mid[0], pose.mid[1], pose.mid[2], pose.wide];
             }
@@ -437,7 +436,7 @@ impl Set for Firs {
         }
         let shot = Shot::new(frame, self.secs, self.taken, self.since);
         let suns = LIT.map(from_sun);
-        let poses: Vec<Pose> = self.built.animals.iter().map(|a| a.pose(frame.secs)).collect();
+        let poses: Vec<Pose> = self.built.birds.iter().map(|b| b.pose(frame.secs)).collect();
         // SAFETY: plain state on the current context.
         unsafe {
             gl.raw.disable(glow::BLEND);
@@ -495,7 +494,7 @@ impl Set for Firs {
             shade.close(gl);
         }
         self.stand.close(gl);
-        for m in self.animals.into_iter().flatten().chain(self.land).chain([self.square]) {
+        for m in self.birds.into_iter().flatten().chain(self.land).chain([self.square]) {
             gl.drop_mesh(m);
         }
         for t in [self.block, self.skins, self.twigs, self.sparks] {
@@ -504,11 +503,12 @@ impl Set for Firs {
     }
 }
 
-/// The animals here.
+/// The birds here.
 #[cfg(test)]
-pub(super) fn animals(seed: u32) -> Vec<Animal> {
+pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let planted = plan::plant();
-    wildlife::gather(&plan::wood(&planted.drawn), seed)
+    let wood = plan::wood(&planted.drawn);
+    flock::gather(&wood, &Lawn::new(&wood), seed)
 }
 
 #[cfg(test)]
