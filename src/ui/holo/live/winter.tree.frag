@@ -43,16 +43,16 @@ void main() {
     vec3 light, base;
     if (kind == SNOW) {
         if (dot(n, dir) > 0.15) n = -n;
-        n = bent(n, vHere * 1.45, 0.55);
-        n = bent(n, vHere * 6.1, 0.28 * near);
+        n = bent(n, vHere * 1.45, 0.36);
+        n = bent(n, vHere * 6.1, 0.14 * near);
         light = snowy(n, dir, open, sun, sunny.y) + crystals(vAt, dir, far, sun) * max(n.z, 0.0);
     } else {
-        float faces_ = 0.0, frost = 0.0, high = 0.0;
+        float faces_ = 0.0, frost = 0.0, high = 0.0, wet = 0.0;
         if (kind == NEEDLE || kind == SPRAY) {
             float old = hash(vec2(which * 91.0, vOwn.x));
-            base = mix(vec3(0.012, 0.036, 0.020), vec3(0.050, 0.108, 0.036), clamp(0.55 * old + 0.75 * abs(v) + 0.7 * (fine - 0.45), 0.0, 1.0));
+            base = mix(vec3(0.010, 0.026, 0.014), vec3(0.046, 0.086, 0.032), clamp(0.55 * old + 0.75 * abs(v) + 0.7 * (fine - 0.45), 0.0, 1.0));
             // Rime on the tips, and what is left of the last fall.
-            frost = 0.55 * smoothstep(0.42, 0.72, grain(vHere * 3.3).g + 0.26 * abs(v) + 0.22 * n.z - 0.12 + vOwn.y * 0.22);
+            frost = 0.26 * smoothstep(0.48, 0.82, grain(vHere * 3.3).g + 0.26 * abs(v) + 0.22 * n.z - 0.12 + vOwn.y * 0.22);
             base = mix(base, vec3(0.115, 0.055, 0.026), smoothstep(0.10, 0.04, abs(v)) * float(kind == NEEDLE));
             through = 0.35;
         } else if (kind == PINE) {
@@ -61,35 +61,42 @@ void main() {
             vec2 q = vec2(v * mix(11.0, 8.0, up) + 0.4 * sin(along * 1.7 + vOwn.x), along * mix(1.5, 2.6, up) + vOwn.x * 3.0);
             float seam = cells(q + 0.7 * (grain(vec3(v * 3.0, along * 0.35, 0.2)).ga - 0.45)), flakes_ = grain(vec3(v * 5.0, along * 0.9, vOwn.x)).g;
             high = 0.026 * smoothstep(0.0, 0.40, seam) + 0.012 * flakes_;
-            vec3 plate = mix(mix(vec3(0.105, 0.078, 0.064), vec3(0.260, 0.200, 0.165), flakes_), mix(vec3(0.200, 0.085, 0.036), vec3(0.420, 0.200, 0.085), flakes_), up);
+            vec3 plate = mix(mix(vec3(0.052, 0.036, 0.028), vec3(0.235, 0.160, 0.120), flakes_), mix(vec3(0.120, 0.045, 0.020), vec3(0.420, 0.190, 0.080), flakes_), up);
             base = mix(vec3(0.020, 0.013, 0.010), plate, smoothstep(0.02, 0.32, seam));
         } else if (kind == BIRCH) {
             // White paper with dark lines across, black and torn at its foot.
             float line = grain(vec3(v * 1.3, along * 5.5, vOwn.x)).g, scar = grain(vec3(v * 2.0 + 0.3, along * 0.85, vOwn.x + 0.5)).a;
-            base = mix(vec3(0.60, 0.555, 0.50), vec3(0.80, 0.77, 0.72), fine);
+            base = mix(vec3(0.42, 0.39, 0.36), vec3(0.70, 0.67, 0.62), fine);
             base = mix(base, vec3(0.50, 0.30, 0.19), 0.35 * smoothstep(0.50, 0.70, grain(vec3(v * 2.0, along * 0.4, 0.1)).b));
-            base = mix(base, vec3(0.040, 0.032, 0.028), smoothstep(0.60, 0.68, line) * 0.80);
-            base = mix(base, vec3(0.022, 0.018, 0.016), smoothstep(0.68, 0.74, scar + 0.30 * exp(-max(along, 0.0) * 2.4)));
+            base = mix(base, vec3(0.040, 0.032, 0.028), smoothstep(0.52, 0.62, line) * 0.86);
+            base = mix(base, vec3(0.022, 0.018, 0.016), smoothstep(0.62, 0.70, scar + 0.55 * exp(-max(along, 0.0) * 2.0)));
             high = 0.006 * line;
         } else if (kind == TWIG) {
-            base = mix(vec3(0.062, 0.034, 0.024), vec3(0.150, 0.092, 0.062), which);
+            base = mix(vec3(0.042, 0.028, 0.021), vec3(0.150, 0.104, 0.076), which);
             frost = 0.75 * smoothstep(-0.15, 0.55, n.z + 0.7 * (fine - 0.45));
         } else if (kind == STONE) {
             float coarse = grain(vHere * 1.3 + vOwn.x).g;
-            base = mix(vec3(0.050, 0.052, 0.058), vec3(0.215, 0.210, 0.205), 0.5 * coarse + 0.5 * grain(vHere * 6.0).g);
+            base = mix(vec3(0.036, 0.038, 0.042), vec3(0.200, 0.198, 0.192), 0.5 * coarse + 0.5 * grain(vHere * 6.0).g);
             base = mix(base, vec3(0.230, 0.235, 0.150), 0.6 * smoothstep(0.58, 0.66, grain(vHere * 2.1 + 0.4).a));
             high = 0.030 * coarse;
+            // Splashed as high as the creek reaches.
+            wet = smoothstep(0.13, 0.02, vAt.z + 0.06 * (coarse - 0.5));
+            base *= mix(1.0, 0.45, wet);
+            // The gravel lies where no snow stays.
+            wet = max(wet, step(0.5, v));
         } else if (kind == STRAW) {
-            base = mix(vec3(0.330, 0.210, 0.090), vec3(0.560, 0.410, 0.200), which) * (0.55 + 0.6 * along);
+            base = mix(vec3(0.230, 0.150, 0.068), vec3(0.460, 0.335, 0.165), which) * (0.55 + 0.6 * along);
             through = 0.55;
         } else if (kind == LEAF) {
             float vein = smoothstep(0.30, 0.48, abs(fract(along * 7.0 - 1.6 * abs(v)) - 0.5));
-            base = mix(vec3(0.220, 0.082, 0.026), vec3(0.480, 0.225, 0.075), which) * (1.0 - 0.35 * vein) * (0.75 + 0.5 * fine);
+            base = mix(vec3(0.150, 0.058, 0.020), vec3(0.400, 0.190, 0.066), which) * (1.0 - 0.35 * vein) * (0.75 + 0.5 * fine);
             through = 0.85;
+        } else if (kind == BERRY) {
+            base = mix(vec3(0.200, 0.008, 0.006), vec3(0.460, 0.020, 0.012), 0.3 + 0.7 * which);
         } else {
             // A spruce has thin scales and lichen.
             float scale_ = cells(vec2(atan(n.y, n.x) * 5.0, vHere.z * 13.0 + 4.0 * fine)), some = grain(vHere * 3.1).g;
-            base = mix(vec3(0.030, 0.021, 0.017), mix(vec3(0.120, 0.088, 0.070), vec3(0.200, 0.160, 0.135), some), smoothstep(0.02, 0.35, scale_));
+            base = mix(vec3(0.030, 0.021, 0.017), mix(vec3(0.070, 0.054, 0.044), vec3(0.150, 0.118, 0.096), some), smoothstep(0.02, 0.35, scale_));
             base = mix(base, vec3(0.200, 0.235, 0.185), 0.55 * smoothstep(0.56, 0.66, grain(vHere * 1.4 + 0.2).a));
             high = 0.010 * scale_;
             if (which == 0.0) base = vec3(0.012, 0.024, 0.017);
@@ -109,11 +116,11 @@ void main() {
             // bark has kept in its furrows.
             float blown = dot(normalize(vFaces), normalize(vec3(-0.93, -0.20, 0.28))) + 1.25 * (grain(vHere * vec3(2.4, 2.4, 0.8)).g - 0.52) + 0.22 * (grain(vHere * 5.3).g - 0.5) - 7.0 * high;
             frost = max(frost, smoothstep(0.62, 1.02, blown) * 0.90);
-            frost = max(frost, smoothstep(0.35, 0.70, whole.z + 0.5 * (fine - 0.5)));
+            frost = max(frost, smoothstep(0.35, 0.70, whole.z + 0.5 * (fine - 0.5))) * (1.0 - wet);
         }
         faces_ = dot(n, SUN);
-        light = base * (SUNLIGHT * uBright * sun * (max(faces_, 0.0) + through * vec3(1.0, 0.85, 0.45) * max(-faces_, 0.15)) + SKYLIGHT * open * (0.60 + 0.40 * n.z) + vec3(0.045, 0.070, 0.135) * (0.35 + 0.65 * open) * max(-n.z, 0.0));
+        light = base * (SUNLIGHT * uBright * sun * (max(faces_, 0.0) + through * vec3(1.55, 1.35, 0.75) * max(-faces_, 0.10)) + around(n) * open);
         light = mix(light, snowy(bent(n, vHere * 3.0, 0.3), dir, open, sun, sun * 0.4), frost);
     }
-    oColor = vec4(shown(airy(light, off)), 1.0);
+    oColor = vec4(filmed(airy(light, off)), 1.0);
 }

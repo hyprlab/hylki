@@ -26,13 +26,13 @@ void main() {
         gloss = kind == HORN ? 0.15 : 0.9;
     }
     float sun = sun_at(vAt, 0.022).x, faces_ = dot(n, SUN);
-    vec3 light = base * (SUNLIGHT * uBright * sun * (max(faces_, 0.0) + through * max(-faces_, 0.0)) + SKYLIGHT * open * (0.75 + 0.25 * n.z));
+    vec3 light = base * (SUNLIGHT * uBright * sun * (max(faces_, 0.0) + through * max(-faces_, 0.0)) + around(n) * open);
     // The snow below and around it throws much of the day back.
-    light += base * vec3(0.24, 0.27, 0.36) * (0.45 + 0.55 * open) * (1.0 - 0.35 * n.z);
+    light += base * vec3(0.10, 0.12, 0.17) * (0.45 + 0.55 * open) * (1.0 - 0.35 * n.z);
     vec3 back = reflect(dir, n);
-    light += gloss * (SUNLIGHT * uBright * sun * pow(max(dot(back, SUN), 0.0), 60.0) + 0.25 * SKYLIGHT * smoothstep(0.1, 0.9, back.z));
+    light += gloss * (SUNLIGHT * uBright * sun * pow(max(dot(back, SUN), 0.0), 60.0) + vec3(0.054, 0.093, 0.191) * smoothstep(0.1, 0.9, back.z));
     // Against the sun its rim lights up.
     float rim = pow(1.0 - clamp(-dot(n, dir), 0.0, 1.0), 3.0) * pow(max(dot(dir, SUN), 0.0), 2.0);
     light += (base + 0.03) * SUNLIGHT * uBright * sun * rim * 0.9;
-    oColor = vec4(shown(airy(light, off)), 1.0);
+    oColor = vec4(filmed(airy(light, off)), 1.0);
 }

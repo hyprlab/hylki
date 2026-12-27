@@ -4,14 +4,16 @@
 use std::f32::consts::TAU;
 
 use super::conifers::{pillow, what, SNOW, SPRUCE};
+use super::limbs::Both;
 use super::plants::ball;
-use super::shape::{add, cross, mix, noise, rough, step, times, unit, Dice, Shape, V3};
+use super::shape::{add, cross, mix, noise, rough, step, times, unit, Dice, Shape, POINT, V3};
 
 pub(super) const BIRCH: f32 = 5.0;
 pub(super) const TWIG: f32 = 6.0;
 pub(super) const STONE: f32 = 7.0;
 pub(super) const STRAW: f32 = 8.0;
 pub(super) const LEAF: f32 = 9.0;
+pub(super) const BERRY: f32 = 12.0;
 
 /// How bare wood branches.
 #[derive(Clone, Copy)]
@@ -254,24 +256,63 @@ pub(super) fn fallen(seed: u32, long: f32, r: f32) -> Shape {
     shape
 }
 
-/// What is left of a felled one, with a tall cap.
+/// What is left of a felled tree, under what the winter has piled on it.
 pub(super) fn stump(seed: u32) -> Shape {
     let mut shape = Shape::default();
     let k = seed as f32;
-    let round = move |a: f32, z: f32| 0.17 * (1.0 + 0.8 * (-z.max(0.0) / 0.10).exp() * (0.6 + 0.4 * (a * 5.0 + k).cos()) + 0.07 * rough(a.cos() * 2.0 + k, a.sin() * 2.0 + z, seed, 3, 0.5));
-    let bole = Shape::sheet(37, 14, |s, t| {
-        let (a, z) = (s * TAU, -0.15 + 0.55 * t);
-        ([round(a, z) * a.cos(), round(a, z) * a.sin(), z], [0.0, 0.0, 1.0], [what(SPRUCE, 0.7), s, 1.0, z])
+    let round = move |a: f32, z: f32| {
+        let roots = (0.5 + 0.5 * (a * 4.0 + k).cos()).powi(2);
+        0.185 * (1.0 + (-z.max(0.0) / 0.11).exp() * (0.15 + 0.85 * roots) + 0.10 * rough(a.cos() * 2.0 + k, a.sin() * 2.0 + z, seed, 4, 0.55))
+    };
+    let bole = Shape::sheet(97, 40, |s, t| {
+        let (a, z) = (s * TAU, -0.15 + 0.53 * t);
+        ([round(a, z) * a.cos(), round(a, z) * a.sin(), z], [0.0, 0.0, 1.0], [what(SPRUCE, 0.75), s, 1.0, z])
     });
     shape.put(&bole, [0.0; 3], 0.0, 1.0);
     shape.smooth_from(0, 0);
     let (first, from) = (shape.len(), shape.order.len());
-    let cap = Shape::sheet(37, 16, |s, t| {
-        let (a, u) = (s * TAU, t * 1.9);
-        let r = 0.205 * (1.0 + 0.06 * (a * 2.0 + k).sin());
-        ([r * u.sin() * a.cos(), r * u.sin() * a.sin(), 0.42 + 0.20 * u.cos() + 0.02 * (a + k).cos()], [0.0, 0.0, 1.0], [what(SNOW, 1.0), t, 0.5, 0.2])
+    let cap = Shape::sheet(65, 30, |s, t| {
+        // The other way around, so that it faces out.
+        let a = -s * TAU;
+        // Flat on top, round at its rim, and rolled in under that.
+        let turn = 2.05 * t;
+        let (out, up) = (turn.sin().powf(0.62), turn.cos());
+        let (x, y) = (out * a.cos(), out * a.sin());
+        let lumps = rough(x * 1.3 + k, y * 1.3, seed + 3, 3, 0.5);
+        let r = 0.215 * (1.0 + 0.10 * (a + k).sin() + 0.10 * lumps * out) * if turn > 1.57 { 1.0 - 0.25 * (turn - 1.57) } else { 1.0 };
+        let high = 0.385 + 0.125 * (1.0 + 0.30 * lumps * out + 0.20 * x) * up.signum() * up.abs().powf(0.75);
+        ([r * x, r * y, high.max(0.345)], [0.0, 0.0, 1.0], [what(SNOW, 1.0), t, 0.5, 0.2])
     });
     shape.put(&cap, [0.0; 3], 0.0, 1.0);
     shape.smooth_from(first, from);
     shape
+}
+
+/// A bush whose berries are still on it, each with a crumb of snow.
+pub(super) fn berried(seed: u32, high: f32, soft: bool) -> Both {
+    let bare = bush(seed, high, 12, soft);
+    let mut dice = Dice::new(seed + 60);
+    let mut into = Both::same(bare.clone());
+    let points = bare.points.as_chunks::<POINT>().0;
+    for _ in 0..190 {
+        let p = &points[(dice.roll() * (points.len() - 1) as f32) as usize];
+        if p[2] < 0.38 * high || p[6] < 1.0 {
+            continue;
+        }
+        let at = [p[0], p[1], p[2] - 0.008];
+        let (r, luck) = (dice.between(0.0040, 0.0062), dice.roll());
+        ball(&mut into.drawn, at, r, (9, 7), |_, _| 1.0, |t| [what(BERRY, 0.4 + 0.6 * t), t, luck, 0.0]);
+        ball(&mut into.met, at, r, (4, 3), |_, _| 1.0, |t| [what(BERRY, 0.9), t, luck, 0.0]);
+        if dice.roll() < 0.55 {
+            ball(&mut into.drawn, add(at, [0.0, 0.0, r * 0.75]), r * 0.95, (8, 5), |v, _| 1.0 - 0.3 * v[2].abs(), |_| [what(SNOW, 1.0), 0.0, luck, 0.01]);
+        }
+    }
+    into
+}
+
+/// A stone the creek has made round, of so many points around and up.
+pub(super) fn pebble(sides: (usize, usize)) -> Shape {
+    let mut one = Shape::default();
+    ball(&mut one, [0.0, 0.0, 0.25], 1.0, sides, |v, _| (1.0 + 0.30 * (noise(v[0] * 1.4 + 3.0, v[1] * 1.4 + v[2], 33) - 0.5)) * (1.0 - 0.38 * v[2].abs()), |t| [what(STONE, 0.4 + 0.6 * t), 1.0, 0.5, t]);
+    one
 }

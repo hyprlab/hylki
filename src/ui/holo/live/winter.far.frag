@@ -9,7 +9,10 @@ in vec3 vHere;
 
 void main() {
 #ifndef GROUND
-    if (needled(int(vTint.x), vTint.yzw, vHere) < 0.45) discard;
+    // Behind the one bough the sun meets there are others these trees do not
+    // have, so they hold back more of it than they cover.
+    int kind = int(vTint.x);
+    if (needled(kind, vTint.yzw, vHere) < 0.45 && (uFlat < 0.5 || kind == SNOW || abs(vTint.y) > 0.92)) discard;
 #endif
     float far = uFlat > 0.5 ? from_sun(vAt).z : length(vAt - uEye) / 150.0;
     float z = floor(clamp(far, 0.0, 1.0) * 65535.0), high = floor(z / 256.0);

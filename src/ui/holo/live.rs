@@ -20,6 +20,7 @@ mod flock;
 mod forest;
 mod gait;
 mod garden;
+mod glade;
 mod ground;
 mod guests;
 mod island;

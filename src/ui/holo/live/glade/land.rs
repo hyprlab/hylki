@@ -1,4 +1,4 @@
-//! How the snow lies in the fine winter wood: over the banks of a creek that
+//! How the snow lies in the winter wood: over the banks of a creek that
 //! is not quite frozen, in wells about the trees, trodden where someone
 //! walked, and pitted where it fell from the boughs.
 
@@ -6,31 +6,31 @@ use super::super::shape::{faces, on, rough, step, Dice, Shape};
 use super::kinds::{what, GROUND, ICE};
 
 /// Toward the sun, as in air.glsl.
-pub(super) const SUN: [f32; 3] = [0.4080, 0.8790, 0.2470];
+pub(in super::super) const SUN: [f32; 3] = [0.4080, 0.8790, 0.2470];
 
 /// Where the trail runs.
-pub(super) fn trail(y: f32) -> f32 {
+pub(in super::super) fn trail(y: f32) -> f32 {
     0.55 + 1.25 * (y * 0.115 + 0.2).sin() + 0.8 * (y * 0.053).sin()
 }
 
 /// Where the creek runs, whose water is at 0, and how wide half of it is.
-pub(super) fn creek(y: f32) -> f32 {
+pub(in super::super) fn creek(y: f32) -> f32 {
     -1.30 - 0.55 * (y * 0.42 + 0.5).sin() - 0.011 * y * y
 }
 
-pub(super) fn half(y: f32) -> f32 {
+pub(in super::super) fn half(y: f32) -> f32 {
     0.50 + 0.16 * (y * 0.83 + 1.0).sin() + 0.10 * (y * 1.9).sin() + 0.012 * y
 }
 
 /// How far a place is from the water's edge: less than nothing in it.
-pub(super) fn ashore(x: f32, y: f32) -> f32 {
+pub(in super::super) fn ashore(x: f32, y: f32) -> f32 {
     // It winds, so the way straight across is longer than the shortest.
     let lean = (creek(y + 0.1) - creek(y - 0.1)) / 0.2;
     ((x - creek(y)).abs() - half(y)) / (1.0 + lean * lean).sqrt() + 0.10 * rough(x * 1.7, y * 1.7, 41, 3, 0.5)
 }
 
 /// How high the snow lies, but for what trod on it.
-pub(super) fn ground(x: f32, y: f32) -> f32 {
+pub(in super::super) fn ground(x: f32, y: f32) -> f32 {
     let off = (x - trail(y)).abs();
     let wide = 0.62 + 0.62 * step(0.8, 8.5, off) + 0.012 * y + 0.44 * rough(x * 0.15, y * 0.15, 3, 3, 0.45) * step(0.0, 5.0, off + 1.5);
     // What the wind made of it: long low swells, and drifts across those.
@@ -47,7 +47,7 @@ pub(super) fn ground(x: f32, y: f32) -> f32 {
 
 /// What a walker left at a place: how far the snow is pressed in there, or
 /// thrown up beside it.
-pub(super) fn trod(x: f32, y: f32) -> f32 {
+pub(in super::super) fn trod(x: f32, y: f32) -> f32 {
     const STRIDE: f32 = 0.66;
     let near = (y / STRIDE).floor();
     let mut deep = 0.0_f32;
@@ -74,7 +74,7 @@ pub(super) fn trod(x: f32, y: f32) -> f32 {
 
 /// Where a hare went, from the trees on the right down to the creek: four
 /// feet at a time, the long ones ahead.
-fn hopped(x: f32, y: f32) -> f32 {
+pub(in super::super) fn hopped(x: f32, y: f32) -> f32 {
     const LEAP: f32 = 0.86;
     let (from, way) = ([5.4_f32, 7.1_f32], [-0.948_f32, -0.318_f32]);
     let (dx, dy) = (x - from[0], y - from[1]);
@@ -97,10 +97,10 @@ fn hopped(x: f32, y: f32) -> f32 {
 
 /// Pits where lumps came down from the boughs, each with what made it still
 /// lying there.
-pub(super) struct Pits(Vec<[f32; 4]>);
+pub(in super::super) struct Pits(Vec<[f32; 4]>);
 
 impl Pits {
-    pub(super) fn under(crowns: &[(f32, f32, f32)]) -> Self {
+    pub(in super::super) fn under(crowns: &[(f32, f32, f32)]) -> Self {
         let mut dice = Dice::new(5150);
         let mut all = Vec::new();
         for (x, y, r) in crowns.iter().filter(|c| c.1 < 24.0) {
@@ -151,11 +151,11 @@ fn well(crowns: &[(f32, f32, f32)], x: f32, y: f32) -> (f32, f32) {
 const FAR: f32 = 120.0;
 const FIRST: f32 = 1.5;
 
-/// All of it, with the bed of the creek. Its points are the closer together
-/// the nearer they are.
-pub(super) fn sheet(crowns: &[(f32, f32, f32)]) -> Shape {
-    let pits = Pits::under(crowns);
-    let (across, along) = (900, 1060);
+/// All of it, with the bed of the creek, of so many points across and along;
+/// `pitted`, if those are close enough together for the pits. They are the
+/// closer together the nearer they are.
+pub(in super::super) fn sheet(crowns: &[(f32, f32, f32)], (across, along): (usize, usize), pitted: bool) -> Shape {
+    let pits = Pits::under(if pitted { crowns } else { &[] });
     let rows: Vec<usize> = (0..along).collect();
     let row = |j: usize| -> Vec<([f32; 3], [f32; 3], [f32; 4])> {
         // More than half of the rows where the treads are close to the eye, or
@@ -196,7 +196,7 @@ pub(super) fn sheet(crowns: &[(f32, f32, f32)]) -> Shape {
 }
 
 /// Shelves of ice along both banks, thin and ragged toward the water.
-pub(super) fn ice() -> Shape {
+pub(in super::super) fn ice() -> Shape {
     let mut all = Shape::default();
     for side in [-1.0_f32, 1.0] {
         let shelf = Shape::sheet(14, 420, |s, t| {
@@ -250,7 +250,7 @@ mod tests {
 
     #[test]
     fn it_is_whole() {
-        let land = sheet(&[(3.0, 9.0, 1.5)]);
+        let land = sheet(&[(3.0, 9.0, 1.5)], (90, 106), true);
         assert!(land.points.iter().all(|v| v.is_finite()));
         assert!(ice().points.iter().all(|v| v.is_finite()));
     }

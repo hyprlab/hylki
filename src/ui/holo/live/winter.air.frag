@@ -24,7 +24,7 @@ float lit(vec3 p) {
 vec4 flakes(vec3 dir, float far) {
     vec4 sum = vec4(0.0);
     float toward = max(dot(dir, SUN), 0.0);
-    vec3 cold = mix(vec3(0.42, 0.55, 0.82), haze(dir), 0.35), warm = vec3(1.70, 1.10, 0.62) * uBright * (0.45 + 1.1 * pow(toward, 5.0));
+    vec3 cold = mix(vec3(0.475, 0.590, 0.815), haze(dir, uBright) * 1.25, 0.45), warm = SUNBEAM * uBright * (0.045 + 0.26 * pow(toward, 4.0));
     for (int i = 0; i < 17; i++) {
         float n = float(i), off = 1.15 * pow(1.225, n);
         if (off * 1.02 > far) break;
@@ -40,8 +40,8 @@ vec4 flakes(vec3 dir, float far) {
         vec2 at = fract(q) - 0.26 - 0.48 * h;
         at += 0.10 * vec2(sin(uSecs * (0.6 + h.x) + 30.0 * h.y), cos(uSecs * (0.5 + h.y) + 20.0 * h.x));
         // Near ones are out of focus, far ones are but a point.
-        float pixel = off * 2.0 * length(uUp) / uSize.y, blur = 0.0050 * abs(1.0 - off / 5.0) * min(1.0, 2.4 / off);
-        float own = 0.0030 + 0.0042 * h.x * h.x, r = own + blur + pixel * 0.55;
+        float pixel = off * 2.0 * length(uUp) / uSize.y, blur = 0.0030 * abs(1.0 - off / 5.0) * min(1.0, 2.4 / off);
+        float own = 0.0014 + 0.0024 * h.x * h.x, r = own + blur + pixel * 0.55;
         // They are flocks of crystals, and no two alike.
         float round_ = 1.0 + smoothstep(9.0, 2.0, r / pixel) * ( 0.12 * sin(3.0 * atan(at.y, at.x) + 30.0 * h.y) + 0.07 * sin(5.0 * atan(at.y, at.x) + 50.0 * h.x));
         float d = length(at) * size / round_, soft = clamp(0.35 + 0.45 * pixel / r, 0.35, 0.85);
@@ -76,23 +76,25 @@ float powder(vec3 dir, float far) {
 void main() {
     vec3 dir = normalize(vDir);
     float far = far_at(), toward = max(dot(dir, SUN), 0.0);
-    // How much of the way is in the sun, which fine snow in the air shows.
-    float way = min(far, 46.0), start = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), sum = 0.0;
+    // How much of the way is in the sun, which the frost in the air shows. It
+    // drifts, and lies thicker in the hollows.
+    float way = min(far, 60.0), start = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), sum = 0.0, was = 0.0;
+    if (dir.z < 0.0) way = min(way, -uEye.z / dir.z);
     for (int i = 0; i < 20; i++) {
-        float t = (float(i) + start) / 20.0;
-        vec3 p = uEye + dir * way * t;
-        sum += lit(p) * (0.65 + 0.7 * block(vec3(p.xy * 0.05 + vec2(0.012, 0.004) * uSecs, p.z * 0.09)).b);
+        float t = (float(i) + start) / 20.0, d = way * t * (0.40 + 0.60 * t), wide = max(d - was, 0.0);
+        was = d;
+        vec3 p = uEye + dir * d;
+        float wisp = 0.40 + 1.2 * smoothstep(0.30, 0.75, block(p * vec3(0.055, 0.055, 0.12) + vec3(0.007, -0.004, 0.002) * uSecs).b);
+        sum += lit(p) * wisp * exp(-max(p.z, 0.0) / 14.0) * exp(-pow(d / 44.0, 1.4)) * wide * smoothstep(0.5, 9.0, d);
     }
-    float shine = sum / 20.0 * (1.0 - exp(-way / 24.0)) * (0.10 + 0.55 * pow(toward, 5.0) + 0.55 * pow(toward, 24.0)) * uBright;
+    vec3 glow = SUNBEAM * uBright * sum * (0.0002 + 0.0011 * pow(toward, 3.0) + 0.0034 * pow(toward, 16.0));
     vec4 snow = flakes(dir, far);
     float dust = 0.95 * powder(dir, far) * (1.0 - snow.a);
     if (dust > 0.0) {
         vec3 p = uEye + dir / dir.y * (uSheds.y - uEye.y);
-        snow += dust * vec4(vec3(0.62, 0.78, 1.10) + SUNLIGHT * 0.50 * uBright * lit(p), 1.0);
+        snow += dust * vec4(vec3(0.475, 0.590, 0.815) + SUNBEAM * uBright * lit(p) * (0.045 + 0.26 * pow(toward, 4.0)), 1.0);
     }
     // Reckoned apart from what is behind it, so it is laid over that.
-    vec3 glow = vec3(1.0, 0.47, 0.27) * shine * 0.33;
-    vec3 over = mix(shown(glow) * 0.62, shown(snow.a > 0.0 ? snow.rgb / snow.a : vec3(0.0)), snow.a);
-    float hides = snow.a + (1.0 - snow.a) * dot(glow, vec3(0.30));
-    oColor = vec4(over, clamp(hides, 0.0, 1.0));
+    vec3 shine = filmed(glow) * 0.42, over = mix(shine, filmed(snow.a > 0.0 ? snow.rgb / snow.a : vec3(0.0)), snow.a);
+    oColor = vec4(over, clamp(snow.a + (1.0 - snow.a) * dot(shine, vec3(0.333)), 0.0, 1.0));
 }

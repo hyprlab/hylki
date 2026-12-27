@@ -1,6 +1,6 @@
 // What a thing in the winter woods is, as conifers.rs and bare.rs number
 // them, and how much of a point it covers there.
-const int SNOW = 0, NEEDLE = 1, SPRAY = 2, SPRUCE = 3, PINE = 4, BIRCH = 5, TWIG = 6, STONE = 7, STRAW = 8, LEAF = 9;
+const int SNOW = 0, NEEDLE = 1, SPRAY = 2, SPRUCE = 3, PINE = 4, BIRCH = 5, TWIG = 6, STONE = 7, STRAW = 8, LEAF = 9, BERRY = 12;
 
 float needled(int kind, vec3 tint, vec3 here) {
     float v = tint.x, side_ = abs(v), own = tint.y, along = tint.z;

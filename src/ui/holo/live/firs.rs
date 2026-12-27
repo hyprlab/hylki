@@ -3,8 +3,6 @@
 //! their day, and light that is followed on its way. It is drawn step by step
 //! as the fine reef is.
 
-mod kinds;
-mod land;
 mod plan;
 mod skins;
 mod spruce;
@@ -19,11 +17,12 @@ use super::birds::{self, Kind};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
 use super::flock::{self, Bird};
+use super::glade::{self, land};
 use super::joints::Pose;
-use super::perches::{self, Lawn};
+use super::perches::Lawn;
 use super::shape::{cross, dot, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
-use super::stand::{Crowd, Stand};
+use super::stand::{stands, Crowd, Stand};
 use super::ultra::bake::{self, Slabs};
 use super::ultra::card::{Ids, Shares};
 use super::ultra::rays::{Follows, Rays, Thing, LIVES};
@@ -109,10 +108,9 @@ impl Built {
             let parts = s.spawn(|| Kind::ALL.map(birds::build).to_vec());
             let ice = s.spawn(land::ice);
             let planted = plan::plant();
-            let snow = land::sheet(&planted.crowns);
-            let wood = plan::wood(&planted.drawn);
-            let laden = [[-5.6, 9.6, 5.2], [6.3, 8.6, 4.8], [-4.2, 6.3, 3.2], [5.3, 11.5, 4.4], [-6.3, 9.4, 4.0]];
-            let laden = perches::rests(&wood, &laden).into_iter().zip(laden).map(|(z, [x, y, _])| [x, y, z]).collect();
+            let snow = land::sheet(&planted.crowns, (900, 1060), true);
+            let wood = glade::wood(&planted.drawn, stands);
+            let laden = glade::laden(&wood);
             let birds = flock::gather(&wood, &Lawn::new(&wood), flock::any());
             let done = "part of the wood";
             Self {
@@ -214,7 +212,7 @@ fn from_sun((mid, wide, high): (V3, f32, f32)) -> [f32; 16] {
 }
 
 /// Thin clouds come and go before the sun.
-fn bright(secs: f32) -> f32 {
+pub(super) fn bright(secs: f32) -> f32 {
     0.90 + 0.16 * (secs * 0.045).sin() + 0.06 * (secs * 0.113 + 1.0).sin()
 }
 
@@ -413,8 +411,7 @@ impl Firs {
 
 impl Set for Firs {
     fn eye(&self, room: f32) -> Eye {
-        // As the plain wood is seen.
-        Eye::new([0.0, 0.0, 1.75 + land::ground(0.0, 0.0)], 0.0, 5.5_f32.to_radians(), 47.0_f32.to_radians(), room)
+        glade::eye(room)
     }
 
     fn ready(&mut self, frame: &Frame) -> Result<Ready, String> {
@@ -507,7 +504,7 @@ impl Set for Firs {
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let planted = plan::plant();
-    let wood = plan::wood(&planted.drawn);
+    let wood = glade::wood(&planted.drawn, stands);
     flock::gather(&wood, &Lawn::new(&wood), seed)
 }
 

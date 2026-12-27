@@ -3160,10 +3160,11 @@ computer yet are not downloaded for it while Hylki
 - **Lagoon:** a beach at sunset, with swaying palms, waves that run up the sand,
   a coral reef under clear water and a small island farther out.
 - **Winter Woods:** spruces, pines and birches deep in snow, with a low sun
-  between them and a trail that leads away. Snow drifts down, and now and then a
-  bough lets go of its load. Red cardinals and brown mourning doves sit on limbs
-  and logs, feed on the snow and fly from one place to the next. An owl comes for
-  a minute or two, close to a trunk, and is gone again for longer.
+  between them, a creek that is half frozen and a trail that leads away. Snow
+  drifts down, and now and then a bough lets go of its load. Red cardinals and
+  brown mourning doves sit on limbs and logs, feed on the snow and fly from one
+  place to the next. An owl comes for a minute or two, close to a trunk, and is
+  gone again for longer.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes
   others with it, and leaves a clear track and a bead here and there.
@@ -3216,8 +3217,8 @@ screen.
   sunlight that the waves gather into a moving net; **Rainforest** with the
   veins of the leaves, moss, wet stones and a clear brook; **Lagoon**
   with real waves and foam, footprints in the sand and clouds the sun shines into;
-  and **Winter Woods** with every twig and its needles, a creek that is half
-  frozen, and beams of light through the trees. **Medium** has less of everything, and a simpler
+  and **Winter Woods** with every twig and its needles, furrowed bark and softer
+  shadows. **Medium** has less of everything, and a simpler
   reef, forest, island and wood. **Ultra** has those four as on **High** with smoother
   shadows and finer waves, and ray tracing. It is for a strong graphics card and never picked by
   **Automatic**. The other themes look the same on **Ultra** as on **High**. With

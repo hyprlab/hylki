@@ -8,7 +8,7 @@ use std::f32::consts::TAU;
 use super::super::conifers::Habit;
 use super::super::limbs::{along, aside, path_long, ridge, Both};
 use super::super::shape::{add, cross, mix, noise, rough, step, times, unit, Dice, Shape, V3};
-use super::kinds::{what, PINE, SNOW, SPRAY, SPRUCE};
+use super::super::glade::kinds::{what, PINE, SNOW, SPRAY, SPRUCE};
 use super::twigs::{reaches, HALF, LONG, TUFT};
 
 /// How finely a tree is made, by how near it is to stand.
