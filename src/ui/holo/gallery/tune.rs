@@ -49,7 +49,6 @@ pub(super) struct Tune {
     resolution: gtk::DropDown,
     quality: gtk::DropDown,
     rays: gtk::ToggleButton,
-    says: gtk::Label,
     /// What they show: only what differs from it was changed here.
     shows: Rc<Cell<HoloSettings>>,
     can_trace: Rc<Cell<Option<bool>>>,
@@ -127,10 +126,13 @@ impl Tune {
         rays.set_focus_on_click(false);
         rays.update_property(&[gtk::accessible::Property::Label(&i18n("Ray tracing"))]);
         rays.bind_property("active", &switch, "active").sync_create().build();
+        let say = move |rays: &gtk::ToggleButton| says.set_text(&if rays.is_active() { i18n("On") } else { i18n("Off") });
+        say(&rays);
+        rays.connect_active_notify(say);
         all.append(&resolution);
         all.append(&quality);
         all.append(&rays);
-        Self { all, resolution, quality, rays, says, shows: Rc::default(), can_trace: Rc::default() }
+        Self { all, resolution, quality, rays, shows: Rc::default(), can_trace: Rc::default() }
     }
 
     pub(super) fn connect(&self, tuned: impl Fn(Tuned) + 'static) {
@@ -157,9 +159,10 @@ impl Tune {
         self.resolution.set_selected(index_of(HOLO_RESOLUTIONS, &settings.resolution));
         self.quality.set_selected(index_of(HOLO_QUALITIES, &settings.quality));
         let ultra = settings.quality == HoloQuality::Ultra;
-        self.rays.set_active(settings.ray_tracing);
-        self.rays.set_sensitive(ultra && self.can_trace.get() != Some(false));
-        self.says.set_text(&if settings.ray_tracing { i18n("On") } else { i18n("Off") });
+        let traces = ultra && self.can_trace.get() != Some(false);
+        self.rays.set_sensitive(traces);
+        // Off where it does nothing. What was chosen is kept for Ultra.
+        self.rays.set_active(traces && settings.ray_tracing);
         if ultra && self.can_trace.get().is_none() {
             self.can_trace.set(Some(true));
             let (can_trace, rays) = (self.can_trace.clone(), self.rays.downgrade());
@@ -167,6 +170,7 @@ impl Tune {
                 can_trace.set(Some(can));
                 if let Some(rays) = rays.upgrade().filter(|_| !can) {
                     say_no_rays(&rays);
+                    rays.set_active(false);
                 }
             });
         }

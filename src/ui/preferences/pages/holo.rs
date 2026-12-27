@@ -164,7 +164,12 @@ impl HoloPage {
         ray_tracing.set_title(&i18n("Ray tracing"));
         ray_tracing.set_subtitle(&i18n("Ultra mode only"));
         let s = sender.clone();
-        ray_tracing.connect_active_notify(move |row| s.input(PrefInput::ToggleHoloRayTracing(row.is_active())));
+        ray_tracing.connect_active_notify(move |row| {
+            // Grayed out it shows off, which nobody chose.
+            if row.get_sensitive() {
+                s.input(PrefInput::ToggleHoloRayTracing(row.is_active()));
+            }
+        });
         let drawing = adw::PreferencesGroup::new();
         drawing.set_title(&i18n("Background Rendering"));
         drawing.add(&resolution);
@@ -198,8 +203,10 @@ impl HoloPage {
             mark.set_visible(takes_power(model.holo.quality));
         }
         let ultra = on && model.holo.quality == HoloQuality::Ultra;
-        self.ray_tracing.set_active(model.holo.ray_tracing);
-        self.ray_tracing.set_sensitive(ultra && self.can_trace.get() != Some(false));
+        let traces = ultra && self.can_trace.get() != Some(false);
+        // In this order, or showing it off would be taken for a choice.
+        self.ray_tracing.set_sensitive(traces);
+        self.ray_tracing.set_active(traces && model.holo.ray_tracing);
         if ultra && self.can_trace.get().is_none() {
             self.ask_the_card();
         }
@@ -217,6 +224,7 @@ impl HoloPage {
             can_trace.set(Some(can));
             if let Some(row) = row.upgrade().filter(|_| !can) {
                 say_no_rays(&row);
+                row.set_active(false);
             }
         });
     }
