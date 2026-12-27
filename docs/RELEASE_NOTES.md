@@ -2,6 +2,13 @@
 
 Hylki (formerly Vireo) is a clean, fast, GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.3.2
+
+### Fixes:
+
+- a crafted link to a message could change or delete mail in an IMAP account
+- undo and snooze could move a message with a similar ID
+
 ## What's new in 2.3.1
 
 ### Fixes:

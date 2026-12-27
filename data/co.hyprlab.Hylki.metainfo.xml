@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.3.2" date="2026-12-26">
+      <description>
+        <p>A security fix for IMAP accounts: a crafted link to a message can no longer change or delete your mail. Undo and snoozed mail coming back match the exact message.</p>
+      </description>
+    </release>
     <release version="2.3.1" date="2026-12-26">
       <description>
         <p>Two and three preview lines fit their rows again, mail read with a font of your own keeps its hidden text hidden and its columns in place, and the import window for .ics files is wide enough for an event. Escape closes Settings and the Move To list. Greek, Japanese and German are complete.</p>
