@@ -156,7 +156,7 @@ const FIXED_HELP: [(Group, &[(&str, &str)]); 4] = [
                 "Ctrl+Z",
                 i18n_noop("Undo the last action, or the last edit while you are writing"),
             ),
-            ("Ctrl+Shift+Z", i18n_noop("Redo it (Ctrl+Y does the same)")),
+            ("Ctrl+Shift+Z", i18n_noop("Redo it (Ctrl+Y does the same while you are writing)")),
             (
                 "Ctrl+F",
                 i18n_noop("Search the Settings window, when it is open"),

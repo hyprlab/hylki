@@ -1041,7 +1041,7 @@ pub(crate) enum AppMsg {
     // ---- on_undo (undo.rs) ----
     /// Ctrl+Z: undo the most recent action.
     Undo,
-    /// Ctrl+Shift+Z / Ctrl+Y: put back what undo took away.
+    /// Ctrl+Shift+Z: put back what undo took away.
     Redo,
     /// An undone move landed and the folder has been reloaded: put the
     /// user on the restored messages (by Message-ID).

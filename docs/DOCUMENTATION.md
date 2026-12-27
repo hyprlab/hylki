@@ -1168,7 +1168,7 @@ there:
 
 - **Settings → Filters → Apply Now** covers every account's Inbox.
 - **Apply Filters** in a folder's right-click menu covers that folder.
-- <kbd>Ctrl+Shift+Y</kbd>, or **Apply Filters** in the command palette, covers
+- <kbd>Ctrl+Y</kbd>, or **Apply Filters** in the command palette, covers
   the selected messages when several are selected, a conversation's row
   bringing the whole conversation. Otherwise it covers the open folder, or
   every folder a unified view shows, also while a search is narrowing the

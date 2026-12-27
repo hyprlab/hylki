@@ -236,11 +236,11 @@ These work with or without single-key shortcuts too, and most can be
 | <kbd>Shift+Delete</kbd> | Delete the selected messages permanently, without going to Trash, after asking |
 | <kbd>Ctrl+F</kbd> | Search the message list, or find in the message when it has the focus; in the message source, find in the source |
 | <kbd>Ctrl+I</kbd> | Load the blocked remote content of the message you are reading, as the bar's **Load** does, in the main window or a message's own |
-| <kbd>Ctrl+Shift+Y</kbd> | Apply the filters to the selected messages, or to the open folder when fewer than two are selected |
+| <kbd>Ctrl+Y</kbd> | Apply the filters to the selected messages, or to the open folder when fewer than two are selected |
 | <kbd>Ctrl+P</kbd> | Print the message you are reading |
 | <kbd>Ctrl+Shift+P</kbd> | Preview before printing |
 | <kbd>Ctrl+Z</kbd> | Undo the last action (a move, a delete, a star) |
-| <kbd>Ctrl+Shift+Z</kbd> <kbd>Ctrl+Y</kbd> | Redo it |
+| <kbd>Ctrl+Shift+Z</kbd> | Redo it |
 | <kbd>F5</kbd> | Check for new mail, as Refresh does |
 | <kbd>Ctrl+Shift+S</kbd> | Reveal the status bar (also: long-press Refresh) |
 | <kbd>F9</kbd> | Collapse or expand the sidebar, as the sidebar button does (in Focus Mode, slide it out over the panes) |
@@ -269,7 +269,8 @@ and the one before, <kbd>Alt+1</kbd> to <kbd>Alt+9</kbd> to one by its place,
 [A message in its own window](DOCUMENTATION.md#a-message-in-its-own-window).
 
 In the composer, <kbd>Ctrl+Z</kbd> and <kbd>Ctrl+Shift+Z</kbd> undo and redo
-your typing instead, and <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd> and
+your typing instead, <kbd>Ctrl+Y</kbd> redoes it too, there and in any text
+field, and <kbd>Ctrl+B</kbd>, <kbd>Ctrl+I</kbd> and
 <kbd>Ctrl+U</kbd> set bold, italic and underline. <kbd>Ctrl+F</kbd> finds in
 the text you are writing: <kbd>Enter</kbd> or <kbd>Ctrl+G</kbd> goes to the
 next match, <kbd>Ctrl+Shift+G</kbd> to the one before, and <kbd>Esc</kbd> closes the find bar with the match selected, so

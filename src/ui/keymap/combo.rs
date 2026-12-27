@@ -101,6 +101,11 @@ impl Combo {
         self.key == Key::Tab
     }
 
+    /// Ctrl+Y, the other redo of text fields and the composer.
+    pub(crate) fn redoes_text(&self) -> bool {
+        self.key == Key::y && self.mods == M::CONTROL_MASK
+    }
+
     /// Whether a text field does something of its own with it: moves the
     /// focus, moves by words, deletes one.
     pub(crate) fn edits_text(&self) -> bool {
@@ -144,6 +149,8 @@ mod tests {
         assert_eq!(Combo::pressed(Key::r, M::empty()), None);
         assert_eq!(Combo::pressed(Key::Delete, shift), None);
         assert!(Combo::pressed(Key::F9, M::empty()).is_some());
+        assert!(combo("<Control>y").redoes_text());
+        assert!(!combo("<Control><Shift>y").redoes_text());
         assert_eq!(Combo::pressed(Key::r, M::SUPER_MASK | ctrl), None);
     }
 

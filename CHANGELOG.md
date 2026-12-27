@@ -10,10 +10,13 @@
   zoom.
 - **Fixed: ← and → did not go to the next file in the preview in Attachments**
   after a click on a thumbnail. They moved the highlight in the grid behind it.
-- **A key for the filters** (#888, asked for by tledford4). Ctrl+Shift+Y runs
+- **A key for the filters** (#888, asked for by tledford4). Ctrl+Y runs
   them over the messages you have selected, or over the open folder when fewer
   than two are. **Apply Filters** in the command palette does the same, and
   the key can be changed in Settings → System → Customize Shortcuts.
+- **Ctrl+Y no longer redoes a move, a delete or a star** in the main window,
+  where it now applies the filters. Redo there is Ctrl+Shift+Z. In the
+  composer and in text fields both keys still redo your typing.
 - **Filters that never run by themselves** (#888). **Run only when you apply
   filters**, in a filter's editor, keeps it away from arriving mail, for a
   cleanup you start yourself.

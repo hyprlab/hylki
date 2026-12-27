@@ -314,9 +314,9 @@ static BINDINGS: &[Binding] = &[
         held: &["<Control>i"],
         ..b("remote-content", Shortcut::Run(Command::RemoteContent), Group::Act, i18n_noop("Load remote content"))
     },
-    // Evolution's is Ctrl+Y (#888), which is redo here.
+    // Evolution's key (#888). Where text is written it is still redo.
     Binding {
-        held: &["<Control><Shift>y"],
+        held: &["<Control>y"],
         ..b("apply-filters", Shortcut::Run(Command::ApplyFilters), Group::Act, i18n_noop("Apply filters to the folder or the selected messages"))
     },
     Binding {
