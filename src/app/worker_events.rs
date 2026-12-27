@@ -306,6 +306,11 @@ pub(super) fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             message_id,
             items,
         },
+        WorkerEvent::AttachmentsFailed { path, message_id } => AppMsg::AttachmentsFailed {
+            account_id,
+            path,
+            message_id,
+        },
         WorkerEvent::AttachmentsPending { path, message_id } => AppMsg::AttachmentsPending {
             account_id,
             path,

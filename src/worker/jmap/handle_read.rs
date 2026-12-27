@@ -410,6 +410,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             return;
         }
         let Some(s) = jmap_session(account, state, emit).await else {
+            emit(WorkerEvent::AttachmentsFailed { path, message_id });
             return;
         };
         match jmap_fetch_raw(&s, state, &path, uid).await {
@@ -424,10 +425,13 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                     items,
                 });
             }
-            Err(e) => emit(WorkerEvent::net_error(i18n_f(
-                "Could not load attachments: {e}",
-                &[("e", &e)],
-            ))),
+            Err(e) => {
+                emit(WorkerEvent::net_error(i18n_f(
+                    "Could not load attachments: {e}",
+                    &[("e", &e)],
+                )));
+                emit(WorkerEvent::AttachmentsFailed { path, message_id });
+            }
         }
     }
 

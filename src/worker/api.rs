@@ -819,6 +819,12 @@ pub(crate) enum WorkerEvent {
         message_id: u32,
         items: Vec<crate::models::Attachment>,
     },
+    /// The files a `LoadAttachments` asked for could not be had (the error is
+    /// reported apart): whoever waits on them stops waiting.
+    AttachmentsFailed {
+        path: String,
+        message_id: u32,
+    },
     /// The message has attachments that aren't cached; the UI should offer to
     /// download them rather than fetching automatically.
     AttachmentsPending {

@@ -66,7 +66,7 @@ mod imp {
     const MAX_PIXELS: f64 = 12_000_000.0;
     /// Pages this far outside the view keep their pixels.
     const KEEP: usize = 2;
-    const SPINNER: f64 = 36.0;
+    const SPINNER: f64 = crate::ui::lightbox::SPINNER as f64;
 
     /// The file on show.
     struct Document {

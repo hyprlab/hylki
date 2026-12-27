@@ -80,9 +80,15 @@ pub(crate) enum GalleryInput {
     /// How many messages the scan still has to describe, across every folder in
     /// scope; 0 once the archive is fully indexed.
     ScanStatus(u32),
-    /// A file the gallery knew of but had not downloaded is being fetched, so
-    /// the lightbox can show a spinner instead of an empty frame.
+    /// A file the gallery knew of but had not downloaded is being fetched.
+    /// One at a time: the next is asked for once this one is answered.
     SetFetching(bool),
+    /// That file could not be had.
+    FetchFailed {
+        account_id: u32,
+        path: String,
+        uid: u32,
+    },
     /// A message's attachments arrived: fill in the bytes for every loaded row
     /// of that message, so its thumbnail and preview appear in place.
     Fetched {

@@ -35,7 +35,7 @@ use msg::key_of;
 pub(crate) use msg::{FileKey, GalleryInput, GalleryOutput, GalleryRequest};
 
 use crate::ui::attachment_io::open_bytes;
-use crate::ui::lightbox::Shown;
+use crate::ui::lightbox::{loading_spinner, Shown};
 use crate::ui::pdf_pages::PdfPages;
 use crate::ui::thumbnails::{
     icon_color_class, icon_for, is_pdf_name, spawn_thumbnail_render, thumbnail_spinner,
@@ -685,15 +685,7 @@ impl Component for AttachmentsGallery {
 
                         add_named[Some("pages")] = model.pages.widget(),
 
-                        add_named[Some("opening")] = &gtk::Box {
-                            set_halign: gtk::Align::Center,
-                            set_valign: gtk::Align::Center,
-                            gtk::Spinner {
-                                set_spinning: true,
-                                set_width_request: 36,
-                                set_height_request: 36,
-                            },
-                        },
+                        add_named[Some("loading")] = &loading_spinner(),
 
                         add_named[Some("file")] = &gtk::Box {
                             add_css_class: "gallery-lightbox-file",
@@ -883,6 +875,11 @@ impl Component for AttachmentsGallery {
                 uid,
                 items,
             } => self.on_fetched(account_id, path, uid, items, &sender),
+            GalleryInput::FetchFailed {
+                account_id,
+                path,
+                uid,
+            } => self.on_fetch_failed(account_id, &path, uid, &sender),
             GalleryInput::SetDeleting(key, on) => self.on_set_deleting(key, on, &sender),
             GalleryInput::Removed(key) => self.on_removed(key, &sender),
             GalleryInput::RemoveNow(key) => {

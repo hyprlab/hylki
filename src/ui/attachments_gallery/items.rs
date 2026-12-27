@@ -177,8 +177,12 @@ impl AttachmentsGallery {
         let Some(data) = item.data.clone() else {
             // Never downloaded (or too big to have ridden along with the page):
             // ask for it, and `Fetched` circles back.
+            let previewed = item.is_image() || is_pdf_name(&item.name);
             if !self.fetching {
                 self.fetch_item(item, sender);
+            }
+            if previewed {
+                self.shown = Shown::Loading;
             }
             self.pages.clear();
             return;
@@ -186,7 +190,7 @@ impl AttachmentsGallery {
         if item.is_image() {
             self.shown = Shown::image(&data);
         } else if is_pdf_name(&item.name) {
-            self.shown = Shown::Opening;
+            self.shown = Shown::Loading;
             let s = sender.clone();
             self.pages.open(data, move |serial, opened| {
                 s.input(GalleryInput::PreviewOpened(serial, opened));

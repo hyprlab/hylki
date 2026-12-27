@@ -72,9 +72,37 @@ impl AttachmentsGallery {
         }
         if touched {
             self.rebuild_view(sender);
-            if self.preview.is_some() {
-                self.refresh_preview(sender);
-            }
+        }
+        self.fetch_answered(account_id, &path, uid, sender);
+    }
+
+    /// The download of a file failed, or there was nobody to ask.
+    pub(super) fn on_fetch_failed(
+        &mut self,
+        account_id: u32,
+        path: &str,
+        uid: u32,
+        sender: &ComponentSender<Self>,
+    ) {
+        self.fetching = false;
+        self.fetch_answered(account_id, path, uid, sender);
+    }
+
+    /// The message `uid` was downloaded, or could not be: the lightbox shows
+    /// its file, says there is none, or asks for the one stepped to since.
+    fn fetch_answered(
+        &mut self,
+        account_id: u32,
+        path: &str,
+        uid: u32,
+        sender: &ComponentSender<Self>,
+    ) {
+        let Some(item) = self.current() else { return };
+        let answered = item.account_id == account_id && item.folder_path == path && item.uid == uid;
+        if answered && item.data.is_none() {
+            self.shown = Shown::Failed;
+        } else if answered || item.data.is_none() {
+            self.refresh_preview(sender);
         }
     }
 

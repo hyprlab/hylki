@@ -1735,6 +1735,12 @@ pub(crate) enum AppMsg {
         message_id: u32,
         items: Vec<Attachment>,
     },
+    /// The attachments of a message could not be downloaded.
+    AttachmentsFailed {
+        account_id: u32,
+        path: String,
+        message_id: u32,
+    },
     /// A message has attachments that are not on disk yet: fetch them.
     AttachmentsPending {
         account_id: u32,

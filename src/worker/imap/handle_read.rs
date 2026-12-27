@@ -385,6 +385,7 @@ impl<E: Emit> ImapWorker<E> {
                     "Could not load attachments: {e}",
                     &[("e", &(e).to_string())],
                 )));
+                emit(WorkerEvent::AttachmentsFailed { path, message_id });
             }
         }
         After::Done

@@ -105,6 +105,21 @@ impl AppModel {
                 items,
             } => self.on_attachments_arrived(account_id, path, message_id, items, sender),
 
+            AppMsg::AttachmentsFailed {
+                account_id,
+                path,
+                message_id,
+            } => {
+                let key = self.event_key(account_id, &path, message_id);
+                if self.showing_gallery {
+                    self.gallery.emit(GalleryInput::FetchFailed {
+                        account_id,
+                        path,
+                        uid: key.map_or(message_id, |k| k.2),
+                    });
+                }
+            }
+
             AppMsg::AttachmentsPending {
                 account_id,
                 path,

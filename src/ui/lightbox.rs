@@ -25,8 +25,8 @@ pub(crate) enum Shown {
     /// The same, for one that should have had more: a PDF poppler cannot
     /// open, or an image that does not decode.
     Failed,
-    /// A PDF still being opened.
-    Opening,
+    /// One still being downloaded, or a PDF being opened.
+    Loading,
     Image(gtk::gdk::Texture),
     /// A PDF, in the preview's [`PdfPages`].
     Pages,
@@ -52,7 +52,7 @@ impl Shown {
     pub(crate) fn page(&self) -> &'static str {
         match self {
             Shown::File | Shown::Failed => "file",
-            Shown::Opening => "opening",
+            Shown::Loading => "loading",
             Shown::Image(_) => "image",
             Shown::Pages => "pages",
         }
@@ -187,15 +187,7 @@ impl Component for Lightbox {
 
                     add_named[Some("pages")] = model.pages.widget(),
 
-                    add_named[Some("opening")] = &gtk::Box {
-                        set_halign: gtk::Align::Center,
-                        set_valign: gtk::Align::Center,
-                        gtk::Spinner {
-                            set_spinning: true,
-                            set_width_request: 36,
-                            set_height_request: 36,
-                        },
-                    },
+                    add_named[Some("loading")] = &loading_spinner(),
 
                     add_named[Some("file")] = &gtk::Box {
                         add_css_class: "gallery-lightbox-file",
@@ -407,6 +399,20 @@ impl Component for Lightbox {
         }
     }
 }
+
+/// What turns in the middle of a preview while its file is on its way.
+pub(crate) fn loading_spinner() -> adw::Spinner {
+    let spinner = adw::Spinner::new();
+    spinner.add_css_class("gallery-lightbox-spinner");
+    spinner.set_size_request(SPINNER, SPINNER);
+    spinner.set_halign(gtk::Align::Center);
+    spinner.set_valign(gtk::Align::Center);
+    spinner
+}
+
+/// Its size, and that of the one on a page still being drawn, which takes
+/// over in the same spot.
+pub(crate) const SPINNER: i32 = 48;
 
 /// Where a `doc` of some size lands in a `room` it is fitted to, centred:
 /// its scale and its top-left corner.
@@ -625,7 +631,7 @@ impl Lightbox {
         // The answer travels in the message and does not come back through
         // here: one that did looped for ever on a PDF that fails, with the
         // window frozen (#582).
-        self.shown = Shown::Opening;
+        self.shown = Shown::Loading;
         let s = sender.input_sender().clone();
         self.pages.open(att.data.clone(), move |serial, opened| {
             let _ = s.send(LightboxInput::Opened(serial, opened));

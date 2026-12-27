@@ -8,6 +8,11 @@
   Scroll, drag or use the arrow keys, Page Up, Page Down, Home and End. A click
   on a page zooms it. The preview in Attachments does the same, except for the
   zoom.
+- **A spinner turns while a preview loads** (#880). In Attachments, a PDF or
+  picture that was not downloaded yet showed only its icon until it arrived.
+- **Fixed: one failed download in Attachments stopped every later one** there,
+  until Hylki was started again. The preview now says "No preview available",
+  and the next file downloads as usual.
 - **Fixed: ← and → did not go to the next file in the preview in Attachments**
   after a click on a thumbnail. They moved the highlight in the grid behind it.
 - **A key for the filters** (#888, asked for by tledford4). Ctrl+Y runs

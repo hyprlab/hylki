@@ -482,6 +482,7 @@ impl AppModel {
             | AppMsg::Body { .. }
             | AppMsg::Source { .. }
             | AppMsg::Attachments { .. }
+            | AppMsg::AttachmentsFailed { .. }
             | AppMsg::AttachmentsPending { .. }
             | AppMsg::NoAttachments { .. }
             | AppMsg::HasAttachments { .. }) => self.on_events_bodies(msg, sender),
