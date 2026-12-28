@@ -12,22 +12,25 @@ fn signature_label(signatures: &[NamedSignature], i: usize) -> String {
     }
 }
 
-/// Whether the editor's HTML is effectively empty (no visible content).
+/// Whether the editor's HTML shows nothing: no text, and no picture or
+/// line, which are a signature of their own (#893).
 fn signature_is_empty(html: &str) -> bool {
-    let stripped: String = {
-        let mut out = String::new();
-        let mut in_tag = false;
-        for c in html.chars() {
-            match c {
-                '<' => in_tag = true,
-                '>' => in_tag = false,
-                _ if !in_tag => out.push(c),
-                _ => {}
-            }
+    let mut text = String::new();
+    let mut rest = html;
+    while let Some(open) = rest.find('<') {
+        text.push_str(&rest[..open]);
+        let tag = &rest[open + 1..];
+        let name: String = tag
+            .chars()
+            .take_while(char::is_ascii_alphanumeric)
+            .collect();
+        if ["img", "hr"].iter().any(|t| name.eq_ignore_ascii_case(t)) {
+            return false;
         }
-        out
-    };
-    stripped.replace("&nbsp;", " ").trim().is_empty()
+        rest = tag.find('>').map_or("", |close| &tag[close + 1..]);
+    }
+    text.push_str(rest);
+    text.replace("&nbsp;", " ").trim().is_empty()
 }
 
 impl AccountsWindow {
@@ -270,6 +273,9 @@ impl AccountsWindow {
                 let text = String::from_utf8_lossy(&bytes);
                 self.sig_editor(widgets)
                     .set_html(&rich_editor::signature_from_source(&text, path.parent()));
+                // A document just loaded counts as unedited, so leaving
+                // would drop the import without asking.
+                self.sig_touched = true;
                 self.sync_source_button(widgets);
             }
             Err(e) => {
@@ -404,12 +410,17 @@ mod tests {
     use super::*;
 
     #[test]
-    fn signature_emptiness_ignores_tags_and_spaces_but_also_images() {
+    fn a_signature_is_empty_without_text_a_picture_or_a_line() {
         assert!(signature_is_empty(""));
         assert!(signature_is_empty("<p></p>"));
         assert!(signature_is_empty("<p> &nbsp; </p><br>"));
-        // An image-only signature counts as empty (see Suspected bugs).
-        assert!(signature_is_empty("<img src=\"cid:logo\">"));
+        assert!(signature_is_empty("<image></image><p"));
+        // A picture alone is a signature (#893).
+        assert!(!signature_is_empty("<img src=\"cid:logo\">"));
+        assert!(!signature_is_empty(
+            "<div><IMG\nsrc=\"data:image/png;base64,AAA\"></div><br>"
+        ));
+        assert!(!signature_is_empty("<p></p><hr>"));
         assert!(!signature_is_empty("<b>Jo</b>"));
         assert!(!signature_is_empty("a < b"));
     }

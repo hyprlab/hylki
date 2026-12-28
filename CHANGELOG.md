@@ -80,6 +80,12 @@
   an account reconnected, most visibly while you were switching folders. The
   sidebar is no longer redrawn for that, and when it is redrawn, its text keeps
   its brightness.
+- **Fixed: a signature that is only a picture was not saved** (#893, reported by
+  henricoetzee). It was taken for an empty one and left out, so the editor was
+  blank the next time. A signature that is only a line is kept too.
+- **Fixed: a signature imported from a file could be lost without a question**
+  when you left the account without saving. Hylki now asks, as it does after
+  typing.
 - **Installing Hylki again starts it like a new install**. Settings left over
   from an earlier install without an account kept the older look, with every
   button out on the reader's toolbar. They now fold into its ⋯ menu.
