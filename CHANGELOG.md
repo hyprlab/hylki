@@ -89,7 +89,7 @@
 - **Installing Hylki again starts it like a new install**. Settings left over
   from an earlier install without an account kept the older look, with every
   button out on the reader's toolbar. They now fold into its ⋯ menu.
-- **Filters can move mail into another account** (#892, asked for by
+- **Filters can move mail into another account** (#895, asked for by
   tledford4). **Move to** in a filter's editor now has an **Account** row, so
   mail from one account's Inbox can go to a folder of another account or of On
   This Computer. The original goes to its own account's Trash. When the other
