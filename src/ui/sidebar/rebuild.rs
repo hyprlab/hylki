@@ -147,10 +147,15 @@ impl Sidebar {
         // Freeze the sidebar's last-rendered pixels over the swap: even with
         // the scroll pinned, tearing down and recreating every row can
         // shimmer for a frame. The snapshot covers the rebuild and lifts a
-        // few frames later, once the fresh tree has painted beneath it —
-        // identical pixels, so the crossover is invisible. The snapshot is of
-        // the overlay's whole child (pinned block + scroller + footer),
+        // few frames later, once the fresh tree has its layout. The snapshot
+        // is of the overlay's whole child (pinned block + scroller + footer),
         // matching the area the freeze-frame Picture stretches over.
+        //
+        // It has a transparent background, so the fresh rows stay
+        // see-through until it lifts: the same text painted twice has its
+        // smooth edges doubled, and every label flashed (#891). A second
+        // rebuild before then may have moved a folder, so it ends the freeze
+        // early, and the rows stay live until rebuilds pause.
         //
         // A toggle between the full sidebar and the icon rail is different:
         // the pane's width animates underneath the snapshot for 200ms (the
@@ -173,14 +178,36 @@ impl Sidebar {
                     prev.skip();
                 }
                 let pending = self.freeze_timer.borrow_mut().take();
+                let repeated = pending.is_some();
                 if let Some(prev) = pending {
                     prev.remove();
                 }
-                let live = gtk::WidgetPaintable::new(Some(&area));
-                freeze.set_paintable(Some(&live.current_image()));
-                freeze.set_size_request(area.width().max(1), -1);
+                // The timer just dropped was to bring the rows back, so they
+                // come back here: a way out below must not leave them hidden.
+                area.set_opacity(1.0);
+                if !repeated || (rail_toggle && !freeze.get_visible()) {
+                    if !area.is_mapped() || area.width() <= 0 || area.height() <= 0 {
+                        freeze.set_visible(false);
+                        return (scroller, saved_scroll);
+                    }
+                    let live = gtk::WidgetPaintable::new(Some(&area));
+                    // Blank when the last freeze lifted and GTK has not
+                    // painted the rows since: nothing to cover them with.
+                    let image = live.current_image();
+                    let snapshot = gtk::Snapshot::new();
+                    image.snapshot(&snapshot, area.width() as f64, area.height() as f64);
+                    if snapshot.to_node().is_none() {
+                        freeze.set_visible(false);
+                        return (scroller, saved_scroll);
+                    }
+                    freeze.set_paintable(Some(&image));
+                    freeze.set_size_request(area.width(), -1);
+                }
                 freeze.set_opacity(1.0);
-                freeze.set_visible(true);
+                // The row under the pointer may not be the one the snapshot
+                // shows: a click must not land on it.
+                freeze.set_can_target(!rail_toggle);
+                freeze.set_visible(rail_toggle || !repeated);
                 if rail_toggle {
                     let target = adw::CallbackAnimationTarget::new({
                         let freeze = freeze.clone();
@@ -200,12 +227,16 @@ impl Sidebar {
                     *self.freeze_fade.borrow_mut() = Some(anim.clone());
                     anim.play();
                 } else {
+                    if !repeated {
+                        area.set_opacity(0.0);
+                    }
                     let timer =
                         gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(80), {
                             let freeze = freeze.clone();
                             let slot = self.freeze_timer.clone();
                             move || {
                                 slot.borrow_mut().take();
+                                area.set_opacity(1.0);
                                 freeze.set_visible(false);
                             }
                         });

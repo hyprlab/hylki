@@ -75,6 +75,10 @@
   account was added, the account rail was missing, with Attachments, Calendars,
   Contacts and Settings, and the button to add an account ran across its place.
   The rail is now there from the start. The button looks like New Message.
+- **Fixed: the folder names in the sidebar flashed** (PR #891 by inryoku) when
+  an account reconnected, most visibly while you were switching folders. The
+  sidebar is no longer redrawn for that, and when it is redrawn, its text keeps
+  its brightness.
 - **Installing Hylki again starts it like a new install**. Settings left over
   from an earlier install without an account kept the older look, with every
   button out on the reader's toolbar. They now fold into its ⋯ menu.

@@ -225,15 +225,16 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   [#855](https://github.com/hyprlab/hylki/pull/855), [#856](https://github.com/hyprlab/hylki/pull/856),
   [#867](https://github.com/hyprlab/hylki/pull/867), [#868](https://github.com/hyprlab/hylki/pull/868),
   [#869](https://github.com/hyprlab/hylki/pull/869), [#866](https://github.com/hyprlab/hylki/pull/866),
-  [#881](https://github.com/hyprlab/hylki/pull/881)):
+  [#881](https://github.com/hyprlab/hylki/pull/881), [#891](https://github.com/hyprlab/hylki/pull/891)):
   previews that open with dashes kept at startup, task dates kept on the
   day picked in the panel's time zone, month view clicks kept to the date
   and the count, every cached inbox shown at once at launch, old downloads
   removed when a limit is set, big folders synced much faster, senders
   verified when a mailing service signed too, no forgery warning for a broken
   DMARC record, unrelated senders under one suffix told apart, the
-  guide to the sender badge, the "or" between shortcuts in every language, and
-  the Japanese translation.
+  guide to the sender badge, the "or" between shortcuts in every language, a
+  sidebar whose text no longer flashes when an account reconnects, and the
+  Japanese translation.
 - [**Gabriele Monaco**](https://github.com/glemco) ([#834](https://github.com/hyprlab/hylki/pull/834), [#837](https://github.com/hyprlab/hylki/pull/837),
   [#850](https://github.com/hyprlab/hylki/pull/850), [#857](https://github.com/hyprlab/hylki/pull/857),
   [#864](https://github.com/hyprlab/hylki/pull/864)):

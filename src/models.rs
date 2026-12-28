@@ -26,7 +26,7 @@ pub(crate) mod test_util;
 mod tests;
 
 /// A configured mail account (one IMAP/SMTP identity).
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Account {
     pub(crate) id: u32,
     pub(crate) name: String,
