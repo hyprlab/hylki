@@ -46,6 +46,9 @@
   works there too, for any CardDAV server. Contacts are read, added, changed
   and deleted, with their photos and groups. A change made offline is sent
   later, and a contact changed in two places is never overwritten.
+- **Fixed: no contacts after removing Evolution Data Server** (#882) until you
+  logged out. It keeps running until then, and Hylki left the address books to
+  it. Hylki now takes over as soon as the package is gone.
 - **The next messages stay in sight as you move through the list with the
   keyboard** (PR #864, by Gabriele Monaco). The arrow keys, Page Up and Page
   Down and the single keys keep two more rows in view past the one you reach,

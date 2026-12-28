@@ -11,6 +11,26 @@ use super::vcard::is_group_vcard;
 // Writing (EDS D-Bus)
 // ---------------------------------------------------------------------------
 
+/// The session bus's own list of names, `None` when it gives no answer.
+type BusList =
+    fn(&zbus::blocking::fdo::DBusProxy<'_>) -> zbus::fdo::Result<Vec<zbus::names::OwnedBusName>>;
+
+fn bus_names(list: BusList) -> Option<Vec<String>> {
+    let conn = zbus::blocking::Connection::session().ok()?;
+    let proxy = zbus::blocking::fdo::DBusProxy::new(&conn).ok()?;
+    let names = list(&proxy).ok()?;
+    Some(names.iter().map(|n| n.as_str().to_string()).collect())
+}
+
+/// The newest of `names` that is `prefix` and an interface version.
+fn newest(names: &[String], prefix: &str) -> Option<String> {
+    names
+        .iter()
+        .filter_map(|n| Some((n.strip_prefix(prefix)?.parse::<u32>().ok()?, n)))
+        .max_by_key(|(version, _)| *version)
+        .map(|(_, n)| n.clone())
+}
+
 /// Find a versioned EDS bus name (`<prefix><digits>`, e.g. `…AddressBook10`)
 /// by asking the session bus itself.
 ///
@@ -21,41 +41,30 @@ use super::vcard::is_group_vcard;
 /// so query it first and keep the file scan as a fallback. `None` when the
 /// bus could not be asked; a name it does not list is one it cannot start.
 fn bus_dest(prefix: &str) -> Option<Option<String>> {
-    let conn = zbus::blocking::Connection::session().ok()?;
-    let proxy = zbus::blocking::fdo::DBusProxy::new(&conn).ok()?;
-    let startable = proxy.list_activatable_names().ok()?;
-    let running = proxy.list_names().ok()?;
-    let names: Vec<String> = (startable.iter().chain(running.iter()))
-        .map(|n| n.as_str().to_string())
-        .collect();
-    // Highest interface version wins if several are present.
-    let newest = names
-        .into_iter()
-        .filter_map(|n| {
-            let ver: u32 = n.strip_prefix(prefix)?.parse().ok()?;
-            Some((ver, n))
-        })
-        .max_by_key(|(ver, _)| *ver)
-        .map(|(_, n)| n);
-    Some(newest)
+    let mut names = bus_names(|p| p.list_activatable_names())?;
+    names.extend(bus_names(|p| p.list_names())?);
+    Some(newest(&names, prefix))
 }
 
-/// Whether the bus was asked and has no such EDS name.
-pub(super) fn bus_lacks(prefix: &str) -> bool {
-    bus_dest(prefix) == Some(None)
+/// Whether the bus can start an EDS name; `None` when it gives no answer.
+/// One that only runs does not count: EDS goes on running after its package
+/// is removed, until the user logs out, and syncs nothing for Hylki (#882).
+pub(super) fn can_start(prefix: &str) -> Option<bool> {
+    let names = bus_names(|p| p.list_activatable_names())?;
+    Some(newest(&names, prefix).is_some())
 }
 
 /// The EDS name for `prefix`, from the bus or else the service files, looked
 /// up once per run: callers ask on every contact write and directory search,
 /// some of them on the UI thread, and the name does not change under a
 /// running session. Only a name found is kept, so EDS starting late is
-/// still picked up.
+/// still picked up. `None` once EDS is not installed (any more).
 pub(super) fn remembered(
     prefix: &'static str,
     from_files: fn() -> Option<String>,
 ) -> Option<String> {
     static FOUND: std::sync::Mutex<Vec<(&'static str, String)>> = std::sync::Mutex::new(Vec::new());
-    if left_out() {
+    if !super::registry::eds_present() {
         return None;
     }
     if let Some((_, name)) = FOUND.lock().ok()?.iter().find(|(p, _)| *p == prefix) {
@@ -362,4 +371,25 @@ pub(super) fn vcard_for(name: &str, email: &str) -> String {
         "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:{name}\r\nN:;{name};;;\r\n\
          EMAIL;TYPE=INTERNET:{email}\r\nEND:VCARD\r\n"
     )
+}
+
+#[cfg(test)]
+mod bus_name_tests {
+    use super::newest;
+
+    #[test]
+    fn the_newest_version_of_a_name_wins() {
+        let names = [
+            "org.example.Sources5",
+            "org.example.Sources12",
+            "org.example.SourcesOther",
+            "org.example.Calendar8",
+        ]
+        .map(String::from);
+        assert_eq!(
+            newest(&names, "org.example.Sources").as_deref(),
+            Some("org.example.Sources12")
+        );
+        assert_eq!(newest(&names, "org.example.AddressBook"), None);
+    }
 }
