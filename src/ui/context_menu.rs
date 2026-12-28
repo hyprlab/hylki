@@ -215,7 +215,7 @@ impl MenuEntry {
 /// click, and claimed there, the hold keeps the release from also counting
 /// as a tap on the row or button under it. Call it before `click` is handed
 /// to the widget.
-pub(crate) fn hold_for_menu(widget: &impl IsA<gtk::Widget>, click: &gtk::GestureClick) {
+pub(crate) fn hold_for_menu(widget: &impl IsA<gtk::Widget>, click: &gtk::GestureClick) -> gtk::GestureLongPress {
     let hold = gtk::GestureLongPress::new();
     hold.set_touch_only(true);
     hold.set_propagation_phase(gtk::PropagationPhase::Capture);
@@ -226,7 +226,8 @@ pub(crate) fn hold_for_menu(widget: &impl IsA<gtk::Widget>, click: &gtk::Gesture
             click.emit_by_name::<()>("pressed", &[&1i32, &x, &y]);
         }
     });
-    widget.add_controller(hold);
+    widget.add_controller(hold.clone());
+    hold
 }
 
 /// Build and pop up a HIG-style context menu anchored at `(x, y)` in

@@ -624,6 +624,7 @@ impl SimpleComponent for MessageList {
             MessageListInput::DebugSwipe { index, left } => self.on_debug_swipe(index, left),
             MessageListInput::DebugRowMenu => self.on_debug_row_menu(&sender),
             MessageListInput::SelectAndLoad(key) => self.on_select_and_load(key, &sender),
+            MessageListInput::CardMenu { key, at } => self.on_card_menu(key, at, &sender),
             MessageListInput::ContextMenu { x, y, key } => self.on_context_menu(x, y, key, &sender),
         }
         // Whatever just happened, restate the header count if it moved — every

@@ -15,7 +15,8 @@
   their folders, where a click on an account opens its Inbox, and the one on the
   right all the actions, which pushes the controls beside the paper out of its way.
   Reply, reply all, forward, star, archive and delete are
-  also buttons at the top of the message. A reply is
+  also buttons at the top of the message, and a right-click on any message in Holo
+  Mode opens the menu it has in the window. A reply is
   written on a sheet of its own beside the message, with the rest of the stack
   out of sight. **Exit** at the bottom left or <kbd>Esc</kbd> puts the window
   together again.

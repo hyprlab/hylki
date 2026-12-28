@@ -1,12 +1,13 @@
 //! What is done most with a message, as buttons on its account line. Only in
 //! Holo Mode, where the window's toolbar is out of sight.
 
-use std::cell::Cell;
+use std::cell::{Cell, OnceCell};
 use std::rc::Rc;
 
 use gtk::prelude::*;
 
 use crate::config::ToolbarItem;
+use crate::ui::context_menu::hold_for_menu;
 use crate::ui::message_actions::MessageAction as A;
 
 /// Between two buttons, and between the last and the switch beside it.
@@ -26,6 +27,9 @@ pub(super) struct SheetRow {
     answers: gtk::Box,
     star: gtk::Button,
     says: Rc<Cell<Option<SheetActs>>>,
+    /// The gestures that open the message's menu on its header. They wait
+    /// for the buttons to show: elsewhere a press there is the header's own.
+    menu: Rc<OnceCell<[gtk::Gesture; 2]>>,
 }
 
 impl SheetRow {
@@ -55,7 +59,7 @@ impl SheetRow {
         row.append(&star);
         row.append(&button(A::Archive, ToolbarItem::Archive));
         row.append(&button(A::Delete, ToolbarItem::Delete));
-        let this = Self { row, answers, star, says: Rc::default() };
+        let this = Self { row, answers, star, says: Rc::default(), menu: Rc::default() };
         this.set(None);
         this
     }
@@ -68,9 +72,39 @@ impl SheetRow {
         self.says.get().is_some()
     }
 
+    /// A right click on `header`, or a finger held on it, opens the menu of
+    /// the message at a point of the window. Selected words of the subject
+    /// keep theirs, which copies them.
+    pub(super) fn wire_menu(&self, header: &gtk::Box, open: impl Fn(f64, f64) + 'static) {
+        let click = gtk::GestureClick::new();
+        click.set_button(gtk::gdk::BUTTON_SECONDARY);
+        click.connect_pressed(move |click, _, x, y| {
+            let Some(header) = click.widget() else { return };
+            let label = header.pick(x, y, gtk::PickFlags::DEFAULT).and_downcast::<gtk::Label>();
+            if label.is_some_and(|l| l.selection_bounds().is_some()) {
+                return;
+            }
+            click.set_state(gtk::EventSequenceState::Claimed);
+            let point = gtk::graphene::Point::new(x as f32, y as f32);
+            if let Some(at) = header.root().and_then(|root| header.compute_point(&root, &point)) {
+                open(f64::from(at.x()), f64::from(at.y()));
+            }
+        });
+        let hold = hold_for_menu(header, &click);
+        header.add_controller(click.clone());
+        let _ = self.menu.set([click.upcast(), hold.upcast()]);
+        self.listen();
+    }
+
+    fn listen(&self) {
+        let phase = if self.shown() { gtk::PropagationPhase::Capture } else { gtk::PropagationPhase::None };
+        self.menu.get().into_iter().flatten().for_each(|g| g.set_propagation_phase(phase));
+    }
+
     pub(super) fn set(&self, acts: Option<SheetActs>) {
         self.says.set(acts);
         self.row.set_visible(acts.is_some());
+        self.listen();
         let Some(SheetActs { draft, starred }) = acts else { return };
         self.answers.set_visible(!draft);
         // The icon says how it is, as on the toolbar, and the words what a

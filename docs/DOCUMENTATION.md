@@ -3086,6 +3086,12 @@ keys as usual.
   too.
 - The buttons at the top right of a message reply, reply to all, forward, star,
   archive and delete. A draft has no buttons to answer it.
+- A right-click, or a finger held on it, opens the same menu a message has in the
+  window: on a message further back, on one in the list or the grid, on the
+  message in front and on its header. It is for the message under the pointer, or
+  its whole conversation, which stays where it is unless you answer it: then it
+  comes to the front first. On the message in front, links, pictures and selected
+  text add their own entries.
 - The handle on the right edge opens into a drawer with all that can be done with
   the message in front: the same, and tag, snooze, move and the rest
   of the toolbar's actions. Their keys work too. It pushes the arrows and icons

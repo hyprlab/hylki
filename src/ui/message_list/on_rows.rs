@@ -1,6 +1,7 @@
 //! Acting on rows: bulk actions, the row's own actions and menus, and
 //! patching a row's flags and tags in place.
 
+use super::menu_place::MenuPlace;
 use super::threading::thread_slot;
 use super::types::{BulkAction, MessageListInput, MessageListOutput};
 use super::{MessageList, RowAction};
@@ -191,7 +192,7 @@ impl MessageList {
 
     pub(super) fn on_debug_row_menu(&mut self, sender: &ComponentSender<Self>) {
         if let Some(m) = self.shown.first().map(|m| Message::clone(m)) {
-            self.show_context_menu(&m, 120.0, 40.0, sender);
+            self.show_context_menu(&m, &MenuPlace::row(&self.list_view, 120.0, 40.0), sender);
         }
     }
 
@@ -208,13 +209,25 @@ impl MessageList {
         let selected = self.selected_positions();
         if selected.len() > 1 && selected.contains(&pos) {
             // Right-clicked inside a multi-selection → bulk menu.
-            self.show_bulk_menu(x, y, sender);
+            self.show_bulk_menu(&MenuPlace::row(&self.list_view, x, y), sender);
         } else {
             // Single-row menu acting on the clicked message. Crucially,
             // don't select it — selecting would load it in the reader,
             // and the user may just intend to move/archive/delete it.
             let msg = Message::clone(&self.shown[pos]);
-            self.show_context_menu(&msg, x, y, sender);
+            self.show_context_menu(&msg, &MenuPlace::row(&self.list_view, x, y), sender);
+        }
+    }
+
+    /// Holo Mode shows no selection, so a card's menu is for its message
+    /// alone whatever is selected in the list.
+    pub(super) fn on_card_menu(&self, key: (u32, u32), at: (f64, f64), sender: &ComponentSender<Self>) {
+        let m = self.shown.iter().find(|m| (m.account_id, m.id) == key);
+        match m.zip(MenuPlace::card(&self.list_view, at)) {
+            Some((m, place)) => self.show_context_menu(m, &place, sender),
+            None => {
+                let _ = sender.output(MessageListOutput::CardMenuClosed);
+            }
         }
     }
 }

@@ -389,7 +389,7 @@ impl HoloStage {
         true
     }
 
-    fn slip_at(&self, x: f64, y: f64) -> Option<usize> {
+    pub(super) fn slip_at(&self, x: f64, y: f64) -> Option<usize> {
         let wall = self.0.wall.borrow();
         let reel = self.0.listing.reel.borrow();
         reel.pick(&self.layout(), &self.column(), |i| wall.key_at(i), x as f32, y as f32)
@@ -441,7 +441,7 @@ impl HoloStage {
         true
     }
 
-    fn pick_slip(&self, index: usize) {
+    pub(super) fn pick_slip(&self, index: usize) {
         let listing = &self.0.listing;
         let Some(key) = self.0.wall.borrow().key_at(index) else { return };
         let split = self.column().split;

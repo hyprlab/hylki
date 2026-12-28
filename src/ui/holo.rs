@@ -47,6 +47,7 @@ mod panel;
 mod photo;
 mod pieces;
 mod place;
+mod pointer;
 mod reel;
 mod relax;
 mod scene;
@@ -82,6 +83,8 @@ pub(crate) enum HoloEvent {
     Step(i32),
     /// A sheet further back was clicked.
     Open(Key),
+    /// The menu of a card was asked for, at this point of the window.
+    Menu(Key, (f64, f64)),
     /// Back to the window.
     Leave,
     /// Escape: out of whatever is innermost.
@@ -258,6 +261,8 @@ struct Inner {
     shove: RefCell<shove::Shove>,
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
+    /// A card's menu is open.
+    menu_up: Cell<bool>,
     wheel: wheel::Wheel,
     /// What is behind the sheets, and when it was last drawn.
     scenery: Scenery,
@@ -471,6 +476,7 @@ impl HoloStage {
             sways: Default::default(),
             shove: Default::default(),
             over: Cell::new(None),
+            menu_up: Cell::default(),
             wheel: Default::default(),
             scenery: Scenery::default(),
             drawn: Cell::new(0),
@@ -905,58 +911,6 @@ impl HoloStage {
     /// The pages of sheets not known yet, for when they are drawn.
     pub(crate) fn add_pages(&self, pages: Vec<(Key, Page)>) {
         self.0.pages.borrow_mut().extend(pages);
-    }
-
-    /// A gesture on the stage beside the sheet and its controls.
-    fn wire_area(&self, area: &impl IsA<gtk::Widget>) {
-        let motion = gtk::EventControllerMotion::new();
-        let weak = Rc::downgrade(&self.0);
-        let hover = move |at: Option<(f64, f64)>| {
-            let Some(inner) = weak.upgrade() else { return };
-            let this = HoloStage(inner);
-            if this.hover_wall(at) || this.hover_list(at) {
-                return;
-            }
-            let layout = this.layout();
-            let front = this.0.scene.borrow().front();
-            // Not while sheets pass under a pointer that stands still.
-            let still = this.0.scene.borrow().front_settled();
-            let key = at
-                .filter(|_| still)
-                .and_then(|(x, y)| this.0.scene.borrow().pick(&layout, x as f32, y as f32));
-            if key != this.0.over.get() {
-                this.0.over.set(key);
-                let key = key.filter(|k| Some(*k) != front && !this.writing());
-                this.point(key.is_some());
-                this.wake();
-            }
-        };
-        let moved = hover.clone();
-        motion.connect_motion(move |_, x, y| moved(Some((x, y))));
-        motion.connect_leave(move |_| hover(None));
-        area.add_controller(motion);
-
-        let click = gtk::GestureClick::new();
-        let weak = Rc::downgrade(&self.0);
-        click.connect_released(move |_, _, x, y| {
-            let Some(inner) = weak.upgrade() else { return };
-            let this = HoloStage(inner);
-            if this.0.drawer_open() {
-                this.close_drawers();
-                return;
-            }
-            if this.writing() || this.click_wall(x, y) || this.click_list(x, y) {
-                return;
-            }
-            let key = this.0.scene.borrow().pick(&this.layout(), x as f32, y as f32);
-            let front = this.0.scene.borrow().front();
-            if let Some(key) = key.filter(|k| Some(*k) != front) {
-                this.emit(HoloEvent::Open(key));
-            }
-        });
-        area.add_controller(click);
-        self.wire_wheel(area);
-        self.wire_drag(area);
     }
 }
 

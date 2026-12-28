@@ -314,17 +314,21 @@ impl MessageList {
             .map(|m| (m.account_id, m.id))
     }
 
+    /// The conversation `m` heads the row of, whether or not its replies are
+    /// listed under that. Empty when it heads none.
+    pub(super) fn card_conversation(&self, m: &Message) -> Vec<Message> {
+        if !heads_its_row((m.account_id, m.id), &self.msg_thread, &self.thread_members) {
+            return Vec::new();
+        }
+        self.thread_members(m)
+    }
+
     /// The conversation a row stands for, or empty when the row means only its
     /// own message. A row stands for its thread when it is the head of one and
     /// the thread is not currently opened out in the list — which, with
     /// expandable conversations off, it never is.
     pub(super) fn row_conversation(&self, m: &Message) -> Vec<Message> {
-        let members = self.thread_members(m);
-        if members.is_empty()
-            || !heads_its_row((m.account_id, m.id), &self.msg_thread, &self.thread_members)
-        {
-            return Vec::new();
-        }
+        let members = self.card_conversation(m);
         let expanded = self.thread_expansion
             && self
                 .msg_thread

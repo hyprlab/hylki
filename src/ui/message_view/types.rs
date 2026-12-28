@@ -532,6 +532,9 @@ pub(crate) enum MessageViewOutput {
     /// One of the buttons of a sheet in Holo Mode, for the message a button
     /// of the toolbar would be for.
     SheetAct(crate::config::ToolbarItem),
+    /// A right click on the header of such a sheet, at this point of the
+    /// window.
+    SheetMenu(f64, f64),
     /// An action chosen on one message's card in a conversation.
     CardAction {
         action: crate::ui::message_list::RowAction,

@@ -1,5 +1,6 @@
 //! The row's context menu and the bulk bar's menu.
 
+use super::menu_place::MenuPlace;
 use super::threading::{heads_its_row, thread_slot};
 use super::types::{BulkAction, MessageListInput, MessageListOutput};
 use super::{tag_menu_entries, MessageList, RowAction};
@@ -18,13 +19,16 @@ impl MessageList {
     pub(super) fn show_context_menu(
         &self,
         msg: &Message,
-        x: f64,
-        y: f64,
+        place: &MenuPlace,
         sender: &ComponentSender<Self>,
     ) {
         // Each entry carries the same icon as the reader-toolbar button for
         // that action, tying the two together.
-        let conversation = self.row_conversation(msg);
+        let conversation = if place.card {
+            self.card_conversation(msg)
+        } else {
+            self.row_conversation(msg)
+        };
         let item = |action: RowAction, label: &str, icon: &str| -> MenuEntry {
             let s = sender.clone();
             let m = msg.clone();
@@ -42,7 +46,7 @@ impl MessageList {
         let mut flag_section = vec![self.star_entry(msg, sender, &item)];
         flag_section.extend(self.read_entry(msg, sender, &item));
         flag_section.extend(self.tag_entry(msg, sender));
-        let mut move_section = self.move_section(self.move_entry(msg, x, y, sender), &item);
+        let mut move_section = self.move_section(self.move_entry(msg, place, sender), &item);
         if let Some(snoozed) = self.snooze_offer {
             let s = sender.clone();
             let m = msg.clone();
@@ -73,7 +77,7 @@ impl MessageList {
                 "document-edit-symbolic",
             ));
         }
-        more_first.push(self.copy_entry(msg, x, y, sender));
+        more_first.push(self.copy_entry(msg, place, sender));
         let more = vec![
             more_first,
             vec![
@@ -121,7 +125,7 @@ impl MessageList {
             ],
         ];
 
-        self.popup_menu(x, y, None, sections);
+        self.popup_menu(place, None, sections, sender);
     }
 
     /// Reply, Reply All and Forward; in Templates, the template's two uses
@@ -217,12 +221,11 @@ impl MessageList {
     fn move_entry(
         &self,
         msg: &Message,
-        x: f64,
-        y: f64,
+        place: &MenuPlace,
         sender: &ComponentSender<Self>,
     ) -> MenuEntry {
         let (messages, offer_whole) = self.move_to_messages(msg);
-        let (wx, wy) = self.window_point(x, y);
+        let (wx, wy) = place.in_window();
         let s = sender.clone();
         MenuEntry::new(i18n("Move To…"), move || {
             let _ = s.output(MessageListOutput::MoveTo {
@@ -240,12 +243,11 @@ impl MessageList {
     fn copy_entry(
         &self,
         msg: &Message,
-        x: f64,
-        y: f64,
+        place: &MenuPlace,
         sender: &ComponentSender<Self>,
     ) -> MenuEntry {
         let (messages, offer_whole) = self.move_to_messages(msg);
-        let (wx, wy) = self.window_point(x, y);
+        let (wx, wy) = place.in_window();
         let s = sender.clone();
         MenuEntry::new(i18n("Copy To…"), move || {
             let _ = s.output(MessageListOutput::CopyTo {
@@ -393,12 +395,25 @@ impl MessageList {
     /// popover hands focus back to the list view as it closes, and the list
     /// view then scrolls to the row its focus starts from, the first one:
     /// every right-click menu, tagging included, sent the list to the top.
-    fn popup_menu(&self, x: f64, y: f64, header: Option<&str>, sections: Vec<Vec<MenuEntry>>) {
+    fn popup_menu(
+        &self,
+        place: &MenuPlace,
+        header: Option<&str>,
+        sections: Vec<Vec<MenuEntry>>,
+        sender: &ComponentSender<Self>,
+    ) {
         let before = self
             .list_view
             .root()
             .and_then(|r| gtk::prelude::RootExt::focus(&r));
-        let popover = show_context_menu_popover(&self.list_view, x, y, header, sections);
+        let (x, y) = place.at;
+        let popover = show_context_menu_popover(&place.over, x, y, header, sections);
+        if place.card {
+            let s = sender.output_sender().clone();
+            popover.connect_closed(move || {
+                let _ = s.send(MessageListOutput::CardMenuClosed);
+            });
+        }
         let Some(scroller) = self.scroller.clone() else {
             return;
         };
@@ -515,7 +530,7 @@ impl MessageList {
     }
 
     /// Build and pop up the bulk-action menu for the current multi-selection.
-    pub(super) fn show_bulk_menu(&self, x: f64, y: f64, sender: &ComponentSender<Self>) {
+    pub(super) fn show_bulk_menu(&self, place: &MenuPlace, sender: &ComponentSender<Self>) {
         let item = |action: BulkAction, label: &str, icon: &str| -> MenuEntry {
             let s = sender.clone();
             let hint = match action {
@@ -561,7 +576,7 @@ impl MessageList {
                 {
                     // Move To… for the whole selection, conversations whole.
                     let messages = self.selected_conversations();
-                    let (wx, wy) = self.window_point(x, y);
+                    let (wx, wy) = place.in_window();
                     let s = sender.clone();
                     section.push(
                         MenuEntry::new(i18n("Move To…"), move || {
@@ -659,10 +674,10 @@ impl MessageList {
         ];
 
         self.popup_menu(
-            x,
-            y,
+            place,
             Some(&format!("{} selected", self.selection_count)),
             sections,
+            sender,
         );
     }
 

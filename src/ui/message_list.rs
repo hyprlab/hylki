@@ -22,6 +22,7 @@ mod day_fold;
 mod filters;
 mod init;
 mod layout;
+mod menu_place;
 mod menus;
 mod nav;
 mod on_flags;

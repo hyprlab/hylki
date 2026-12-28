@@ -319,6 +319,9 @@ impl AppModel {
             }
             return;
         }
+        if self.answer_in_holo(action, &m, &sender) {
+            return;
+        }
         match action {
             // A row that stands for a whole conversation answers the
             // conversation's newest message, exactly as the reader's

@@ -424,7 +424,7 @@ impl HoloStage {
         }
     }
 
-    fn pick_tile(&self, index: usize) {
+    pub(super) fn pick_tile(&self, index: usize) {
         let inner = &self.0;
         let key = inner.wall.borrow().tile(index).map(|t| t.key);
         let Some(key) = key.filter(|_| inner.browse.picked.get().is_none()) else { return };

@@ -60,6 +60,7 @@ fn message_list_output_msg(out: MessageListOutput) -> AppMsg {
         MessageListOutput::Activated { message, thread } => {
             AppMsg::OpenMessageWindow { message, thread }
         }
+        MessageListOutput::CardMenuClosed => AppMsg::Holo(super::holo::HoloMsg::MenuClosed),
         MessageListOutput::Action {
             action,
             message,
@@ -145,6 +146,7 @@ fn message_view_output_msg(out: MessageViewOutput) -> AppMsg {
             message: *m,
             thread: Vec::new(),
         },
+        MessageViewOutput::SheetMenu(x, y) => AppMsg::Holo(super::holo::HoloMsg::SheetMenu(x, y)),
         MessageViewOutput::SheetAct(item) => AppMsg::Holo(super::holo::HoloMsg::Act(item)),
         MessageViewOutput::CardAction { action, message } => AppMsg::CardAction { action, message },
         MessageViewOutput::AttachmentAction {

@@ -16,7 +16,7 @@ use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, Key, HoloEvent, HoloStage,
 use crate::ui::message_list::{MessageListInput, Stacked};
 use crate::ui::message_view::{MessageViewInput, SheetActs};
 use crate::ui::preferences::PrefInput;
-use crate::ui::sidebar::{holo_came, holo_comes, SidebarInput};
+use crate::ui::sidebar::{holo_came, holo_comes, OwnPage, SidebarInput};
 
 use super::conversation::body_key;
 use super::model::AppModel;
@@ -26,6 +26,7 @@ use super::AppModelWidgets;
 use crate::models::{FolderKind, Message};
 
 mod ahead;
+mod answers;
 mod mails;
 mod wall;
 
@@ -39,6 +40,11 @@ pub(crate) enum HoloMsg {
     EditDraft,
     /// One of the buttons on the front sheet.
     Act(ToolbarItem),
+    /// The menu of the front sheet, asked for on its header at this point of
+    /// the window.
+    SheetMenu(f64, f64),
+    /// That of a card has gone.
+    MenuClosed,
     /// See whether a message next in line is to be drawn.
     LookAhead,
     /// Tell the stage of the list as it is by now.
@@ -82,6 +88,8 @@ pub(crate) struct Holo {
     looks: bool,
     /// The composer that just sent its message, for the way its sheet goes.
     pub(super) sent: Option<u32>,
+    /// Asked for on a card's menu, for when its message is in front.
+    answer: Option<answers::Answer>,
     ahead: ahead::Ahead,
     wall: wall::WallRows,
     mails: mails::Mails,
@@ -175,7 +183,17 @@ impl AppModel {
             HoloMsg::LookMails => self.on_look_mails(),
             HoloMsg::MailDrawn(reader) => self.on_mail_drawn(reader),
             HoloMsg::Act(item) if self.holo.on => self.on_sheet_act(item, sender),
-            HoloMsg::Act(_) => {}
+            HoloMsg::SheetMenu(x, y) if self.holo.on => {
+                if let Some((key, _)) = self.holo.told.0.iter().find(|(_, place)| *place == 0) {
+                    self.open_card_menu(*key, (x, y));
+                }
+            }
+            HoloMsg::Act(_) | HoloMsg::SheetMenu(..) => {}
+            HoloMsg::MenuClosed => {
+                if let Some(stage) = &self.holo.stage {
+                    stage.menu_closed();
+                }
+            }
             HoloMsg::EditDraft => {
                 if let Some(m) = self.reply_target_owned() {
                     self.open_draft(m, true, Default::default(), sender);
@@ -227,6 +245,7 @@ impl AppModel {
                 }
             }
             HoloEvent::Browse(false) => self.on_browse(false),
+            HoloEvent::Menu(key, at) => self.open_card_menu(key, at),
             _ if !self.holo.on => {}
             HoloEvent::Step(delta) => {
                 self.holo.ahead.heading = delta.signum();
@@ -248,8 +267,7 @@ impl AppModel {
             }
             HoloEvent::Tune(tuned) => self.set_holo_settings(tuned.of(self.holo.settings)),
             HoloEvent::Settings => {
-                self.open_settings_window(sender, false, false);
-                sender.input(AppMsg::ShowSettingsPage("holo".into()));
+                sender.input(AppMsg::ShowSettingsPage(OwnPage::Holo.id().into()));
             }
             HoloEvent::List(list) => {
                 self.set_holo_settings(config::HoloSettings { list, ..self.holo.settings });
@@ -267,9 +285,15 @@ impl AppModel {
                 if !in_drawer && !self.holo_writes() && !crate::ui::keymap::focus_is_text(&self.window) {
                     self.message_view.emit(MessageViewInput::FocusBody);
                 }
+                self.answer_front(sender);
             }
             HoloEvent::TakenOver => {}
         }
+    }
+
+    /// The list makes it, as it does for its rows.
+    fn open_card_menu(&self, key: Key, at: (f64, f64)) {
+        self.message_list.emit(MessageListInput::CardMenu { key, at });
     }
 
     fn show_holo_sidebar(&mut self, by_keys: bool) {
@@ -343,6 +367,7 @@ impl AppModel {
         self.holo.on = on;
         holo_comes(on);
         self.holo.since = on.then(Instant::now);
+        self.holo.answer = None;
         self.holo.stepped = false;
         self.message_view.emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(!on)));
         self.sync_sheet_acts();

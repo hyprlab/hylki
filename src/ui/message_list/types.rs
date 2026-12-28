@@ -453,6 +453,9 @@ pub(crate) enum MessageListInput {
         y: f64,
         key: (u32, u32),
     },
+    /// The menu of the message `key`, for its card in Holo Mode, `at` a point
+    /// of the window.
+    CardMenu { key: (u32, u32), at: (f64, f64) },
     /// Rows have just started showing conversations nobody has asked the
     /// cache about yet (#222).
     AskThreads,
@@ -506,6 +509,8 @@ pub(crate) enum MessageListInput {
 
 #[derive(Debug)]
 pub(crate) enum MessageListOutput {
+    /// The menu asked for with `CardMenu` has gone, or there is none.
+    CardMenuClosed,
     /// The view the app asked to be shown as kept was not: send its
     /// messages.
     ViewMissed,

@@ -93,18 +93,6 @@ pub(super) struct BarSlots {
 }
 
 impl MessageList {
-    /// A point in the rows list, in the window's coordinates (the app
-    /// anchors popovers on the window; falls back to the point as given).
-    pub(super) fn window_point(&self, x: f64, y: f64) -> (f64, f64) {
-        let list = &self.list_view;
-        list.root()
-            .and_then(|root| {
-                let root: gtk::Widget = root.upcast();
-                list.compute_point(&root, &gtk::graphene::Point::new(x as f32, y as f32))
-            })
-            .map_or((x, y), |p| (p.x() as f64, p.y() as f64))
-    }
-
     /// Toolbar count: every message the filter lets through, all listed.
     pub(super) fn count_label(&self) -> String {
         format!("{}", self.total_matches)

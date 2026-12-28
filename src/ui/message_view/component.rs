@@ -232,6 +232,7 @@ impl Component for MessageView {
                     },
                 },
 
+                #[name = "header"]
                 gtk::Box {
                     add_css_class: "reader-header",
                     // The header's top padding is cut to the 4px that puts the
@@ -463,8 +464,12 @@ impl Component for MessageView {
             let _ = output.send(MessageViewOutput::SheetAct(item));
         });
         let sheet_acts = sheet_row.widget().clone();
-        model.sheet_row = Some(sheet_row);
         let widgets = view_output!();
+        let output = sender.output_sender().clone();
+        sheet_row.wire_menu(&widgets.header, move |x, y| {
+            let _ = output.send(MessageViewOutput::SheetMenu(x, y));
+        });
+        model.sheet_row = Some(sheet_row);
         follow(&widgets.zoom_chip, |chip| {
             let text = if held_is_default(Shortcut::Run(Command::Zoom(0))) {
                 i18n("Message zoom. Click or press Ctrl+0 to go back to the default.")
