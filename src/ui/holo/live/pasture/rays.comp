@@ -1,0 +1,63 @@
+// For each point of the picture: how much of the sun gets to it between the
+// blades, and the light that comes from everything around.
+layout(set = 0, binding = 8) uniform Scene {
+    vec4 eye;               // and the time
+    ivec4 size;             // the picture's, its number, and rays for each point
+};
+
+vec3 toward_sun(vec2 u) {
+    float r = 0.0052 * sqrt(u.x), a = 2.0 * PI * u.y;
+    return normalize(SUN + around(SUN) * vec3(r * cos(a), r * sin(a), 0.0));
+}
+
+// What there is one way.
+vec3 seen(vec3 from, vec3 way, float far) {
+    Met met;
+    if (!meets(from, way, far, met)) return way.z > 0.02 ? lofty(way) : vec3(0.060, 0.090, 0.022) + 0.10 * SKYFALL;
+    int kind = int(met.tint.x * 32.0 + 0.5);
+    float which = clamp((met.tint.y - 0.02) / 0.94, 0.0, 1.0), hue = met.tint.z;
+    vec3 base = kind == BLADE ? (which > 0.915 ? DEAD : grassy(which / 0.90, hue)) : mix(DARK[kind], PALE[kind], which), at = from + way * met.off;
+    float to = dot(met.n, SUN);
+    vec3 light = vec3(0.0);
+    if (kind != SOIL || to > 0.0) {
+        vec3 sun = SUNBEAM * met.tint.w * cloudless(at.xy, eye.w) / PI;
+        light = to > 0.0 ? base * to * sun : -to * through_leaf(base, kind <= STEM) * sun * 0.7;
+    }
+    // Beyond the second bounce what comes from above has to do.
+    vec3 up = normalize(met.n + vec3(0.0, 0.0, 0.8));
+    return light + base * lofty(vec3(up.xy, abs(up.z))) * (kind == SOIL ? 0.20 : 0.42);
+}
+
+void main() {
+    ivec2 at = ivec2(gl_GlobalInvocationID.xy);
+    if (any(greaterThanEqual(at, size.xy))) return;
+    vec4 place = imageLoad(place_, at);
+    if (place.w < 0.5) {
+        imageStore(sun_, at, vec4(1.0, 0.0, 0.0, 0.0));
+        imageStore(light_, at, vec4(0.0, 0.0, 0.0, 1.0));
+        return;
+    }
+    gTurn = size.z;
+    gSeed = uint(at.x) * 1973u + uint(at.y) * 9277u + uint(size.z) * 26699u;
+    vec3 n = unfold(imageLoad(faces_, at).zw), off = place.xyz - eye.xyz;
+    float far = length(off), clear = 0.0008 + 0.0005 * far;
+    vec3 dir = off / far, from = place.xyz + n * (dot(n, SUN) < 0.0 ? -clear : clear);
+    // Farther off its own picture of the sun does for the grass.
+    float sun = far > 64.0 || free_(from, toward_sun(pick(1)), 6.0) ? 1.0 : 0.0;
+    bool shines = place.w > 1.25, around_ = !shines || ((at.x + at.y + size.z) & 1) == 0;
+    vec2 u = pick(around_ ? 2 : 9);
+    float a = 2.0 * PI * u.y, r = sqrt(u.x);
+    vec3 way;
+    if (around_) {
+        way = around(n) * vec3(r * cos(a), r * sin(a), sqrt(1.0 - u.x));
+    } else {
+        way = reflect(dir, n);
+        way += around(way) * vec3(0.25 * r * cos(a), 0.25 * r * sin(a), 0.0);
+        way += n * max(0.05 - dot(way, n), 0.0);
+    }
+    vec3 c;
+    if (far > 64.0) c = way.z > 0.0 ? mix(vec3(0.115, 0.170, 0.036), lofty(way), smoothstep(0.0, 0.35, way.z)) : vec3(0.070, 0.100, 0.022);
+    else c = seen(place.xyz + n * clear, normalize(way), 1.6);
+    imageStore(sun_, at, vec4(sun, around_ ? vec3(shines ? -1.0 : 0.0) : min(c, vec3(8.0))));
+    imageStore(light_, at, around_ ? vec4(min(c, vec3(5.0)), 1.0) : vec4(0.0, 0.0, 0.0, -1.0));
+}

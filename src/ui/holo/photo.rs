@@ -14,7 +14,7 @@ use super::live::Site;
 fn file(site: Site) -> Option<&'static [u8]> {
     Some(match site {
         Site::Space => include_bytes!("../../../data/holo/space.jpg"),
-        Site::Meadow => include_bytes!("../../../data/holo/meadow.jpg"),
+        Site::Meadow | Site::FineMeadow | Site::UltraMeadow => include_bytes!("../../../data/holo/meadow.jpg"),
         Site::Bliss => return None,
         Site::Lagoon | Site::FineIsland | Site::UltraIsland => include_bytes!("../../../data/holo/island.jpg"),
         Site::Snowfall | Site::FineSnowfall | Site::UltraSnowfall => include_bytes!("../../../data/holo/snowfall.jpg"),

@@ -5,8 +5,9 @@ use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::eye::Eye;
+use super::flutter::{Drawn, Flutter, Made, Seat, WINGED};
 use super::mountains::{foothills, mountains};
-use super::shape::{faces, mix, step, Shape, PARTS, V3};
+use super::shape::{faces, mix, step, Dice, Shape, PARTS, POINT, V3};
 use super::sky::{program, Air, Sky, COMMON};
 use super::wildflowers::{flowers, KINDS};
 use super::{clouds, Frame, Ready, Set};
@@ -15,7 +16,7 @@ const DAY: &str = include_str!("day.glsl");
 const MEADOW: &str = include_str!("meadow.glsl");
 
 /// How far up the sun is, and to the right of the way it looks.
-const SUN: (f32, f32) = (22.0, 21.0);
+const SUN: (f32, f32) = (31.0, 46.0);
 
 pub(super) fn sun() -> V3 {
     let (up, around) = (SUN.0.to_radians(), SUN.1.to_radians());
@@ -31,11 +32,11 @@ pub(super) fn hill(x: f32, y: f32, at: (f32, f32), size: (f32, f32), high: f32, 
 }
 
 /// How high the ground lies.
-fn land(x: f32, y: f32) -> f32 {
+pub(super) fn land(x: f32, y: f32) -> f32 {
     // The long swell that climbs to the right, the one behind it to the
     // left, and the hollow between.
     let mut z = hill(x, y, (74.0, 112.0), (84.0, 50.0), 27.0, 0.30);
-    z += hill(x, y, (-128.0, 200.0), (104.0, 60.0), 34.0, -0.20);
+    z += hill(x, y, (-136.0, 200.0), (104.0, 60.0), 26.0, -0.20);
     z += hill(x, y, (-40.0, 58.0), (34.0, 20.0), 5.0, 0.35);
     z += hill(x, y, (40.0, 420.0), (260.0, 120.0), 32.0, 0.05);
     z -= hill(x, y, (-14.0, 128.0), (52.0, 60.0), 10.0, 0.0);
@@ -48,8 +49,8 @@ fn land(x: f32, y: f32) -> f32 {
 }
 
 /// The eye stands still on the near slope: only what is in the wind moves.
-fn eye(room: f32) -> Eye {
-    Eye::new([0.0, 0.0, land(0.0, 0.0) + 1.75], 0.0, 0.105, 37.4_f32.to_radians(), room)
+pub(super) fn eye(room: f32) -> Eye {
+    Eye::new([0.0, 0.0, land(0.0, 0.0) + 1.12], 0.0, 0.075, 37.4_f32.to_radians(), room)
 }
 
 /// The part of the land the tables tell of: from here, this far.
@@ -64,6 +65,7 @@ pub(super) struct Built {
     heights: Vec<f32>,
     lit: Vec<f32>,
     block: Vec<u8>,
+    flies: Made,
 }
 
 /// A table of the land, read in between its cells.
@@ -91,9 +93,8 @@ pub(super) fn spot(n: usize) -> (f32, f32) {
 
 /// How much of the sun gets past the hills to every cell: they throw long
 /// shadows, soft at their edges.
-pub(super) fn sunlit(heights: &[f32]) -> Vec<f32> {
+pub(super) fn sunlit(heights: &[f32], toward: V3) -> Vec<f32> {
     let grid = Grid(heights);
-    let toward = sun();
     (0..CELLS * CELLS)
         .map(|n| {
             let (x, y) = spot(n);
@@ -114,10 +115,11 @@ impl Built {
     pub(super) fn new() -> Self {
         std::thread::scope(|s| {
             let block = s.spawn(clouds::block);
+            let flies = s.spawn(Made::new);
             let (back, near) = (s.spawn(mountains), s.spawn(foothills));
             let ground = s.spawn(Self::ground);
             let heights: Vec<f32> = (0..CELLS * CELLS).map(spot).map(|(x, y)| land(x, y)).collect();
-            let lit = sunlit(&heights);
+            let lit = sunlit(&heights, sun());
             Self {
                 ground: ground.join().expect("the ground"),
                 far: [back.join().expect("the mountains"), near.join().expect("the foothills")],
@@ -125,6 +127,7 @@ impl Built {
                 heights,
                 lit,
                 block: block.join().expect("the clouds"),
+                flies: flies.join().expect("the butterflies"),
             }
         })
     }
@@ -171,9 +174,42 @@ struct Bed {
 
 /// Near by as they are, farther off only what one sees of them there.
 const BEDS: [Bed; 2] = [
-    Bed { side: 2.0, near: 0.0, far: 15.0, each: [80, 90, 24, 26, 30, 9, 30, 46, 30, 5] },
+    Bed { side: 2.0, near: 0.0, far: 15.0, each: [96, 90, 30, 30, 30, 11, 34, 24, 14, 5] },
     Bed { side: 6.0, near: 13.0, far: 78.0, each: [330, 360, 90, 70, 0, 34, 100, 110, 80, 0] },
 ];
+
+/// The flowers butterflies go to, by their kind in wildflowers.rs: daisies,
+/// cornflowers, clover and parsley.
+const LIKED: [usize; 4] = [0, 3, 4, 5];
+/// So many of each.
+const PLACED: usize = 14;
+/// How many butterflies there are.
+const FLIES: usize = 10;
+/// As large as bloom.vert makes these.
+const SIZE: f32 = 1.08;
+
+/// Where those stand, two of their own that they sway by, and where on them
+/// one can sit.
+fn placed(shapes: &[Shape; KINDS]) -> (Vec<[f32; 4]>, Vec<Seat>) {
+    let mut dice = Dice::new(515);
+    let (mut all, mut seats) = (Vec::new(), Vec::new());
+    for kind in LIKED {
+        let points = shapes[kind].points.as_chunks::<POINT>().0;
+        let high = |part: f32| points.iter().filter(move |p| p[6] == part).max_by(|a, b| a[2].total_cmp(&b[2]));
+        let top = high(2.0).or_else(|| high(1.0)).map_or([0.0; 3], |p| [p[0], p[1], p[2]]);
+        for _ in 0..PLACED {
+            let y = 2.0 + 8.0 * dice.roll().powf(1.5);
+            let x = dice.between(-0.68, 0.68) * y;
+            let (own, turn) = (dice.roll(), dice.roll());
+            all.push([x, y, own, turn]);
+            let (s, c) = (std::f32::consts::TAU * turn * 7.0).sin_cos();
+            let at = [x + SIZE * (top[0] * c - top[1] * s), y + SIZE * (top[0] * s + top[1] * c), land(x, y) + SIZE * top[2]];
+            // How far it sways goes by how high it was built.
+            seats.push(Seat { at, foot: [x, y, at[2] - top[2]], own, gives: turn });
+        }
+    }
+    (all, seats)
+}
 
 /// How many squares the shader takes at once.
 pub(super) const SQUARES: usize = 120;
@@ -191,6 +227,10 @@ pub(super) struct Meadow {
     flowers: [Vec<Mesh>; 2],
     heights: Table,
     lit: Table,
+    wings: Program,
+    flies: Drawn,
+    flutter: Flutter,
+    placed: Vec<[f32; 4]>,
 }
 
 /// The squares something grows in, two to a vector.
@@ -210,6 +250,7 @@ impl Meadow {
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
         let all = |shapes: &[Shape]| shapes.iter().map(mesh).collect::<Result<Vec<_>, _>>();
         let table = |values: &[f32]| gl.table(CELLS as i32, CELLS as i32, values, Kept::Smooth);
+        let (placed, seats) = placed(&built.flowers[0]);
         Ok(Self {
             sky: Sky::new(gl, air, &built.block)?,
             dome: program(gl, "sky", &[dome], &[COMMON, DAY, include_str!("sky.frag")])?,
@@ -223,6 +264,10 @@ impl Meadow {
             flowers: [all(&built.flowers[0])?, all(&built.flowers[1])?],
             heights: table(&built.heights)?,
             lit: table(&built.lit)?,
+            wings: program(gl, "butterflies", &[COMMON, DAY, MEADOW, WINGED, include_str!("flutter/plain.vert")], &[COMMON, DAY, MEADOW, include_str!("flutter/plain.frag")])?,
+            flies: Drawn::new(gl, &built.flies)?,
+            flutter: Flutter::new(FLIES, seats, land, eye(1.6).at),
+            placed,
         })
     }
 
@@ -233,6 +278,7 @@ impl Meadow {
         u.table("uHeights", 3, self.heights)
             .table("uLit", 4, self.lit)
             .v3("uField", [FROM.0, FROM.1, FAR])
+            .v4s("uFlies", &self.flutter.shadows())
             // How large a pixel is at a distance of 1.
             .f("uPixel", 2.0 * frame.eye.half.1 / frame.size.1 as f32);
         u
@@ -251,6 +297,7 @@ impl Set for Meadow {
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
         self.sky.go_on(frame);
+        self.flutter.go_on(frame.secs);
         gl.onto(picture);
         self.with(frame, &self.dome);
         gl.draw(&self.sky.square);
@@ -292,6 +339,17 @@ impl Set for Meadow {
                 }
             }
         }
+        u.i("uIsPlaced", 1).i("uEach", 1);
+        for (kind, places) in LIKED.into_iter().zip(self.placed.chunks(PLACED)) {
+            u.i("uKind", kind as i32).v4s("uPlaced", places);
+            gl.draw_many(&self.flowers[0][kind], places.len() as i32);
+        }
+        u.i("uIsPlaced", 0);
+        let u = self.with(frame, &self.wings);
+        u.table("uWings", 5, self.flies.sheets);
+        for (one, held) in self.flutter.all.iter().zip(&self.flutter.held) {
+            self.flies.put(gl, &u, one, held);
+        }
         // The light in the air lies over it all.
         // SAFETY: as above.
         unsafe {
@@ -306,12 +364,13 @@ impl Set for Meadow {
 
     fn close(self: Box<Self>, gl: &Gl) {
         self.sky.close(gl);
-        for p in [self.dome, self.soil, self.range, self.grass, self.bloom, self.beams] {
+        for p in [self.dome, self.soil, self.range, self.grass, self.bloom, self.beams, self.wings] {
             gl.drop_program(p);
         }
         for m in self.far.into_iter().chain([self.ground]).chain(self.flowers.into_iter().flatten()) {
             gl.drop_mesh(m);
         }
+        self.flies.close(gl);
         gl.drop_table(self.heights);
         gl.drop_table(self.lit);
     }
@@ -328,7 +387,8 @@ mod tests {
         for (x, y) in [(0.0, 0.0), (17.3, 34.1), (-61.0, 90.5), (120.0, 200.0)] {
             assert!((grid.at(x, y) - land(x, y)).abs() < 0.03, "{x} {y}");
         }
-        let lit = sunlit(&heights);
+        // A sun low enough for the hills to throw shadows.
+        let lit = sunlit(&heights, [0.33, 0.87, 0.37]);
         assert!(lit.iter().all(|l| (0.0..=1.0).contains(l)));
         // There is sun and there is shade.
         assert!(lit.iter().any(|l| *l < 0.1) && lit.iter().any(|l| *l > 0.9));

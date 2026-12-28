@@ -19,6 +19,7 @@ mod eels;
 mod eye;
 mod firs;
 mod flock;
+mod flutter;
 mod forest;
 mod gait;
 mod garden;
@@ -38,6 +39,7 @@ mod meadow;
 mod morays;
 mod mountains;
 mod octopus;
+mod pasture;
 mod perches;
 mod plants;
 mod plumed;
@@ -81,6 +83,8 @@ pub(super) struct Built(Parts);
 enum Parts {
     Space(space::Built),
     Meadow(meadow::Built),
+    FineMeadow(Arc<pasture::Built>),
+    UltraMeadow(Arc<pasture::Built>),
     Bliss(bliss::Built),
     Lagoon(lagoon::Built),
     FineIsland(Arc<island::Built>),
@@ -102,6 +106,8 @@ enum Parts {
 pub(super) enum Site {
     Space,
     Meadow,
+    FineMeadow,
+    UltraMeadow,
     Bliss,
     Lagoon,
     FineIsland,
@@ -125,6 +131,8 @@ impl Site {
         Built(match self {
             Site::Space => Parts::Space(space::Built::new()),
             Site::Meadow => Parts::Meadow(meadow::Built::new()),
+            Site::FineMeadow => Parts::FineMeadow(Arc::new(pasture::Built::new())),
+            Site::UltraMeadow => Parts::UltraMeadow(Arc::new(pasture::Built::new())),
             Site::Bliss => Parts::Bliss(bliss::Built::new()),
             Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
             Site::FineIsland => Parts::FineIsland(Arc::new(island::Built::new())),
@@ -312,6 +320,13 @@ fn on_the_card(gl: &Gl, built: &Built) -> Result<Box<dyn Set>, String> {
     Ok(match &built.0 {
         Parts::Space(b) => Box::new(space::Space::new(gl, b)?),
         Parts::Meadow(b) => Box::new(meadow::Meadow::new(gl, b)?),
+        Parts::FineMeadow(b) | Parts::UltraMeadow(b) => match pasture::Pasture::new(gl, b, matches!(built.0, Parts::FineMeadow(_))) {
+            Ok(meadow) => Box::new(meadow),
+            Err(e) => {
+                tracing::warn!(target: "hylki::holo", "the meadow as Medium has it: {e}");
+                Box::new(meadow::Meadow::new(gl, &meadow::Built::new())?)
+            }
+        },
         Parts::Bliss(b) => Box::new(bliss::Bliss::new(gl, b)?),
         Parts::Lagoon(b) => Box::new(lagoon::Lagoon::new(gl, b)?),
         Parts::FineIsland(b) | Parts::UltraIsland(b) => match island::Island::new(gl, b, matches!(built.0, Parts::FineIsland(_))) {

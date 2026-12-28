@@ -4,9 +4,6 @@ uniform highp sampler2D uSkyWas;
 uniform highp sampler2D uSkyNow;
 uniform float uSkyMix;
 uniform vec2 uSkyAge;    // how many seconds ago either was
-const vec2 SPAN = vec2(1.25, 0.95);
-const vec2 WIND = vec2(4.2, -1.6);
-const float BASE = 1900.0, TOP = 3000.0;
 
 vec2 on_map(vec3 dir) {
     float up = asin(clamp(dir.z, 0.0, 1.0));

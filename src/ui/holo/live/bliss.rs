@@ -6,13 +6,16 @@ use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::eye::Eye;
-use super::meadow::{grows_in, hill, spot, sun, sunlit, Band, Grid, CELLS, FAR, FROM, SQUARES};
-use super::shape::{faces, mix, noise, ridged, step, unit, Shape, PARTS};
+use super::meadow::{grows_in, hill, spot, sunlit, Band, Grid, CELLS, FAR, FROM, SQUARES};
+use super::shape::{faces, mix, noise, ridged, step, unit, Shape, PARTS, V3};
 use super::sky::{program, Air, Sky, COMMON};
 use super::{clouds, Frame, Ready, Set};
 
 const DAY: &str = include_str!("bliss/day.glsl");
 const MEADOW: &str = include_str!("bliss/meadow.glsl");
+
+/// Toward the sun.
+const SUN: V3 = [0.3323, 0.8656, 0.3746];
 
 /// How high the ground lies.
 fn land(x: f32, y: f32) -> f32 {
@@ -101,7 +104,7 @@ impl Built {
             let near = s.spawn(|| range(2600.0, 4300.0, 250.0, 620.0, 5));
             let back = s.spawn(|| range(5200.0, 8600.0, 1050.0, 1500.0, 11));
             let heights: Vec<f32> = (0..CELLS * CELLS).map(spot).map(|(x, y)| land(x, y)).collect();
-            let lit = sunlit(&heights);
+            let lit = sunlit(&heights, SUN);
             let ground = Self::ground(&lit);
             let mut far = near.join().expect("the near range");
             far.put(&back.join().expect("the far range"), [0.0; 3], 0.0, 1.0);
@@ -153,7 +156,7 @@ pub(super) struct Bliss {
 
 impl Bliss {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let air = Air { sun: sun(), span: (1.15, 0.62), size: (2304, 768), colors: DAY, exposure: 1.0 };
+        let air = Air { sun: SUN, span: (1.15, 0.62), size: (2304, 768), colors: DAY, exposure: 1.0 };
         let dome = include_str!("sky.vert");
         let solid = include_str!("solid.vert");
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);

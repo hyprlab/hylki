@@ -11,7 +11,7 @@ void main() {
     float far = length(off);
     vec3 dir = off / far;
     vec2 p = vAt.xy;
-    vec3 base = flowered(green(p), p, smoothstep(20.0, 70.0, far));
+    vec3 base = settled(flowered(green(p), p, smoothstep(20.0, 70.0, far)), far);
 
     // Tufts: noise as fine as the distance lets be seen.
     // Read sharper than the card would at so low an angle.
@@ -22,7 +22,7 @@ void main() {
     // They stand up against the light.
     n = normalize(n + vec3(0.55 * (a.ga - 0.48) + 0.45 * (c.ga - 0.48), 0.0));
 
-    float open = sunny(p) * cloudless(p);
+    float open = sunny(p) * cloudless(p) * (far < 16.0 ? past_flies(vAt) : 1.0);
     float toward = max(dot(dir, uSun), 0.0);
     float facing = clamp(dot(n, uSun) * 0.92 + 0.12, 0.0, 1.0);
     // Light that comes through the blades, seen against the sun.

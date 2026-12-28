@@ -4,7 +4,7 @@
 //! step as the fine reef is.
 
 mod bushes;
-mod heaven;
+pub(super) mod heaven;
 mod palms;
 mod plan;
 mod skins;
@@ -35,7 +35,8 @@ use plan::Reef;
 use waves::Waves;
 
 const AIR: &str = include_str!("island/air.glsl");
-const HEAVEN: &str = include_str!("island/heaven.glsl");
+const LIES: &str = include_str!("island/sky.glsl");
+pub(super) const HEAVEN: &str = include_str!("island/heaven.glsl");
 const NOISE: &str = include_str!("island/noise.glsl");
 const SHORE: &str = include_str!("shore.glsl");
 const SEA: &str = include_str!("island/sea.glsl");
@@ -148,7 +149,7 @@ impl Programs {
             coat: over("coats", &[AIR, KINDS, NOISE, "uniform float uSecs;\n", SHORE, skin, SAND, include_str!("island/coat.frag")])?,
             under: program(gl, "under water", &[include_str!("island/under.vert")], &[AIR, "const float RIPPLE = 2.0;\nconst vec3 TILES = vec3(33.0, 6.5, 1.3);\n", include_str!("island/under.frag")])?,
             guess: over("guessed light", &[AIR, include_str!("island/guess.frag")])?,
-            light: over("light", &[AIR, HEAVEN, include_str!("island/light.frag")])?,
+            light: over("light", &[AIR, LIES, HEAVEN, include_str!("island/light.frag")])?,
         })
     }
 
@@ -241,12 +242,12 @@ impl Island {
             meshes: [mesh(&built.land[0])?, mesh(&built.land[1])?, mesh(&built.reef.rock)?, mesh(&built.water[usize::from(lean)])?],
             square: gl.grid(1)?,
             programs: Programs::new(gl)?,
-            heaven: Heaven::new(gl)?,
+            heaven: Heaven::new(gl, &[AIR, LIES, HEAVEN, include_str!("island/clouds.frag")])?,
             waves: Waves::new(gl, lean)?,
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
             under: None,
             sheets: None,
-            settle: Settle::new(gl, &Film { vivid: 1.06, bright: 1.05, crisp: 0.70 })?,
+            settle: Settle::new(gl, &Film { vivid: 1.06, bright: 1.05, crisp: 0.70, quick: 0.0 })?,
             tracer: Tracer::default(),
             secs: None,
             taken: 0,

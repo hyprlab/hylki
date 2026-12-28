@@ -72,21 +72,22 @@ void main() {
                             ground(foot - vec2(0.0, e)) - ground(foot + vec2(0.0, e)), 2.0 * e));
     vec3 face = normalize(vec3(cos(turn), sin(turn), 0.35) + vec3(lean * bend, 0.0));
     vec3 dir = normalize(off);
-    float open = sunny(foot) * cloudless(foot);
+    float open = sunny(foot) * cloudless(foot) * (far < 9.0 ? past_flies(at) : 1.0);
     float toward = max(dot(dir, uSun), 0.0);
     vec3 base = green(foot) * (0.62 + 0.76 * b.y);
     // Some of another kind, blue-green or yellow, and some gone dry.
-    base = mix(base, vec3(0.045, 0.130, 0.050), 0.65 * step(0.80, a.z));
+    base = mix(base, vec3(0.040, 0.092, 0.016), 0.65 * step(0.80, a.z));
     base = mix(base, vec3(0.190, 0.235, 0.035), 0.55 * step(a.z, 0.16));
     base = mix(base, vec3(0.340, 0.290, 0.100), 0.52 * step(0.95 - 0.12 * tall, b.x) * (0.4 + 0.6 * t));
     if (far > 26.0) base = flowered(base, foot, smoothstep(26.0, 80.0, far) * smoothstep(0.2, 1.0, t));
+    base = settled(base, far);
     // Deep in the grass there is little light; the tips have it all.
     float deep = mix(0.14, 1.0, pow(t, 0.9)) * mix(0.62, 1.22, tuft);
     deep = mix(deep, 0.80 + 0.20 * t, smoothstep(12.0, 60.0, far));
     float slope = clamp(dot(n, uSun) * 0.92 + 0.12, 0.0, 1.0);
     vec3 light = SUNLIGHT * open * (slope * (0.72 + 0.50 * abs(dot(face, uSun)))
                + (0.16 + 0.62 * pow(toward, 3.0)) * t * vec3(0.92, 1.05, 0.30));
-    light += SKYLIGHT * (0.55 + 0.45 * n.z);
+    light += SKYLIGHT * vec3(1.25, 1.0, 0.6) * (0.55 + 0.45 * n.z);
     vec3 color = base * light * deep;
     // The gloss that shows where a gust lays them over.
     color += SUNLIGHT * open * 0.040 * blown * t * pow(max(dot(reflect(dir, face), uSun), 0.0), 3.0);

@@ -19,7 +19,7 @@ const float FRAY = 610.0, TORN = 0.52;
 
 vec3 sky(vec3 dir) {
     float up = max(dir.z, 0.0);
-    vec3 c = mix(vec3(0.20, 0.50, 1.05), vec3(0.004, 0.085, 0.62), 1.0 - exp(-up * 6.5));
+    vec3 c = mix(vec3(0.20, 0.47, 0.98), vec3(0.008, 0.086, 0.49), 1.0 - exp(-up * 6.0));
     float toward = max(dot(dir, uSun), 0.0);
     c += vec3(1.0, 0.92, 0.76) * (0.03 * pow(toward, 16.0) + 0.30 * pow(toward, 90.0) + 1.6 * pow(toward, 900.0));
     return c;

@@ -1,6 +1,6 @@
-//! The shadows of the birds, as they are at this very moment. The wood stands
-//! still and its shadows are kept from picture to picture; those of the birds
-//! are drawn anew for each, wing by wing, in every quality.
+//! The shadows of what flies, as they are at this very moment. Wood and field
+//! stand still and their shadows are kept from picture to picture; those of
+//! birds and butterflies are drawn anew for each, wing by wing.
 
 use glow::HasContext;
 
@@ -13,7 +13,7 @@ use super::sky::program;
 /// The parts of a kind of bird on the card, and its skin.
 pub(super) type Parts = (Vec<Mesh>, Mesh);
 
-/// How many birds there is room for, each on a square of this many points.
+/// How many there is room for, and how many points the square of a bird has.
 const MOST: usize = 8;
 const TILE: i32 = 512;
 /// How far a square goes from the middle of its bird, in lengths of its trunk:
@@ -52,13 +52,20 @@ pub(super) struct Casts {
     frame: glow::Framebuffer,
     program: Program,
     birds: [[f32; 4]; MOST],
+    /// The points of a square, a side.
+    tile: i32,
 }
 
 impl Casts {
     /// `air` has the SUN.
     pub(super) fn new(gl: &Gl, air: &str) -> Result<Self, String> {
-        let program = program(gl, "shadows of birds", &[air, CASTS, include_str!("casts.vert")], &["void main() {}\n"])?;
-        let (width, height) = (4 * TILE, MOST as i32 / 4 * TILE);
+        Self::of(gl, &[air, CASTS, include_str!("casts.vert")], TILE)
+    }
+
+    /// The same for what `vert` draws, on squares of `tile` points.
+    pub(super) fn of(gl: &Gl, vert: &[&str], tile: i32) -> Result<Self, String> {
+        let program = program(gl, "shadows of what flies", vert, &["void main() {}\n"])?;
+        let (width, height) = (4 * tile, MOST as i32 / 4 * tile);
         // SAFETY: plain calls on the current context.
         let (id, frame) = unsafe {
             let id = gl.raw.create_texture()?;
@@ -79,12 +86,19 @@ impl Casts {
             }
             (id, frame)
         };
-        Ok(Self { picture: Picture { id, width, height }, frame, program, birds: [[0.0; 4]; MOST] })
+        Ok(Self { picture: Picture { id, width, height }, frame, program, birds: [[0.0; 4]; MOST], tile })
     }
 
     /// Draw them as they are now. Goes on with whatever is drawn on next.
     pub(super) fn draw(&mut self, gl: &Gl, bodies: &[Parts], flock: &[Bird], poses: &[Pose]) {
-        self.birds = squares(poses);
+        self.draw_each(gl, squares(poses), |u, n| put(gl, u, &bodies[flock[n].kind as usize], &poses[n]));
+    }
+
+    /// The same for anything: where the squares are, and what draws the one
+    /// that belongs on each.
+    pub(super) fn draw_each(&mut self, gl: &Gl, squares: [[f32; 4]; MOST], put: impl Fn(&Uniforms, usize)) {
+        self.birds = squares;
+        let tile = self.tile;
         // SAFETY: plain state on the current context.
         unsafe {
             gl.raw.bind_framebuffer(glow::FRAMEBUFFER, Some(self.frame));
@@ -93,11 +107,11 @@ impl Casts {
         }
         let u = gl.use_program(&self.program);
         u.v4s("uBirds", &self.birds);
-        for (n, (bird, pose)) in flock.iter().zip(poses).enumerate().take(MOST).filter(|(_, (_, p))| p.wide > 0.0) {
+        for n in (0..MOST).filter(|n| self.birds[*n][3] > 0.0) {
             // SAFETY: as above.
-            unsafe { gl.raw.viewport(n as i32 % 4 * TILE, n as i32 / 4 * TILE, TILE, TILE) };
+            unsafe { gl.raw.viewport(n as i32 % 4 * tile, n as i32 / 4 * tile, tile, tile) };
             u.i("uWhich", n as i32);
-            put(gl, &u, &bodies[bird.kind as usize], pose);
+            put(&u, n);
         }
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
@@ -105,7 +119,7 @@ impl Casts {
 
     /// For a program that is in use and has CASTS; not `there`, it has none.
     pub(super) fn show(&self, u: &Uniforms, at: u32, there: bool) {
-        u.picture("uCasts", at, Some(&self.picture)).i("uTile", TILE).v4s("uBirds", if there { &self.birds } else { &[[0.0; 4]; MOST] });
+        u.picture("uCasts", at, Some(&self.picture)).i("uTile", self.tile).v4s("uBirds", if there { &self.birds } else { &[[0.0; 4]; MOST] });
     }
 
     pub(super) fn close(self, gl: &Gl) {

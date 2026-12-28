@@ -41,7 +41,7 @@ void main() {
     ivec2 at = ivec2(gl_FragCoord.xy), size = textureSize(uNow, 0);
     vec3 now = squeezed(texelFetch(uNow, at, 0).rgb), sum = vec3(0.0), squares = vec3(0.0);
     vec2 moves = vec2(0.0);
-    float near = 1e9;
+    float near = 1e9, flies = 0.0;
     for (int i = 0; i < 9; i++) {
         ivec2 q = clamp(at + ivec2(i % 3, i / 3) - 1, ivec2(0), size - 1);
         vec3 c = squeezed(texelFetch(uNow, q, 0).rgb);
@@ -53,6 +53,7 @@ void main() {
         if (far < near) {
             near = far;
             moves = g.xy;
+            flies = p.w > 2.4 && p.w < 2.9 ? 1.0 : 0.0;
         }
     }
     vec2 uv = vUv - moves;
@@ -62,6 +63,7 @@ void main() {
     }
     vec3 mean = sum / 9.0, wide = sqrt(max(squares / 9.0 - mean * mean, 0.0)) * 1.35 + 0.002;
     vec3 was = clamp(squeezed(before(uv, vec2(size))), mean - wide, mean + wide);
-    float quick = 0.075 + 0.10 * min(length(moves * vec2(size)), 1.0);
+    // Wings that beat this fast would smear.
+    float quick = max(0.075 + 0.10 * min(length(moves * vec2(size)), 1.0), QUICK * flies);
     oColor = vec4(loosened(mix(was, now, quick)), 1.0);
 }

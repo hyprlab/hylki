@@ -21,12 +21,15 @@ pub(super) enum Place {
     Plain,
     Space,
     Meadow,
-    Bliss,
-    Island,
-    /// The same island with real waves, for High and, on all but a slow card,
+    /// The same meadow blade by blade, for High and, on all but a slow card,
     /// Automatic.
-    FineIsland,
+    FineMeadow,
     /// And with the light followed on its way.
+    UltraMeadow,
+    Bliss,
+    /// The island, with real waves in the finer two.
+    Island,
+    FineIsland,
     UltraIsland,
     /// The winter wood in the same way.
     Snowfall,
@@ -48,7 +51,9 @@ impl Place {
     pub(super) fn of(settings: &HoloSettings) -> Self {
         match settings.theme {
             HoloTheme::Space => Place::Space,
-            HoloTheme::Meadow => Place::Meadow,
+            HoloTheme::Meadow if settings.quality == HoloQuality::Ultra => Place::UltraMeadow,
+            HoloTheme::Meadow if settings.quality == HoloQuality::Medium => Place::Meadow,
+            HoloTheme::Meadow => Place::FineMeadow,
             HoloTheme::Bliss => Place::Bliss,
             HoloTheme::Island if settings.quality == HoloQuality::Ultra => Place::UltraIsland,
             HoloTheme::Island if settings.quality == HoloQuality::Medium => Place::Island,
@@ -70,6 +75,7 @@ impl Place {
     /// The same on a card too slow for High.
     pub(super) fn lighter(self) -> Self {
         match self {
+            Place::FineMeadow => Place::Meadow,
             Place::FineIsland => Place::Island,
             Place::FineSnowfall => Place::Snowfall,
             Place::FineForest => Place::Forest,
@@ -83,7 +89,7 @@ impl Place {
         match self {
             Place::Plain => [0.030, 0.034, 0.052],
             Place::Space => [0.034, 0.032, 0.070],
-            Place::Meadow | Place::Bliss => [0.50, 0.68, 0.90],
+            Place::Meadow | Place::FineMeadow | Place::UltraMeadow | Place::Bliss => [0.50, 0.68, 0.90],
             Place::Island | Place::FineIsland | Place::UltraIsland => [0.72, 0.40, 0.44],
             Place::Snowfall | Place::FineSnowfall | Place::UltraSnowfall => [0.66, 0.72, 0.82],
             Place::Vaporwave => [0.60, 0.26, 0.68],
@@ -105,6 +111,8 @@ impl Place {
             Place::Plain => None,
             Place::Space => Some(Site::Space),
             Place::Meadow => Some(Site::Meadow),
+            Place::FineMeadow => Some(Site::FineMeadow),
+            Place::UltraMeadow => Some(Site::UltraMeadow),
             Place::Bliss => Some(Site::Bliss),
             Place::Island => Some(Site::Lagoon),
             Place::FineIsland => Some(Site::FineIsland),

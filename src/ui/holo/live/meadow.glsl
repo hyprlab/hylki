@@ -22,6 +22,21 @@ float cloudless(vec2 p) {
     return 1.0 - 0.62 * smoothstep(0.50, 0.74, lie);
 }
 
+// The butterflies near by: where they are, and how large a shadow each of
+// them throws just now, 0 for none.
+uniform vec4 uFlies[8];
+
+// How much of the sun they leave to a place.
+float past_flies(vec3 p) {
+    float sun = 1.0;
+    for (int i = 0; i < 8; i++) {
+        vec3 to = uFlies[i].xyz - p;
+        float up = dot(to, uSun), r = uFlies[i].w;
+        if (r > 0.0 && up > 0.0) sun *= 1.0 - 0.72 * smoothstep(1.25 * r + 0.01 * up, 0.35 * r, length(to - up * uSun));
+    }
+    return sun;
+}
+
 // Gusts that run over the grass, 0 to 1.
 float gust(vec2 p) {
     vec2 on = p - vec2(5.2, 1.9) * uSecs;
@@ -41,9 +56,9 @@ vec3 green(vec2 p) {
     float drift = 0.6 * textureLod(uBlock, vec3(p / 230.0, 0.21), 0.0).b + 0.4 * textureLod(uBlock, vec3(p / 57.0, 0.77), 0.0).a;
     vec4 spots = textureLod(uBlock, vec3(p / 17.0, 0.55), 0.0);
     float t = smoothstep(0.30, 0.72, drift);
-    vec3 c = mix(vec3(0.036, 0.112, 0.013), vec3(0.092, 0.198, 0.017), t);
+    vec3 c = mix(vec3(0.040, 0.100, 0.013), vec3(0.098, 0.178, 0.020), t);
     c = mix(c, vec3(0.148, 0.225, 0.030), 0.75 * smoothstep(0.50, 0.70, spots.b));
-    c = mix(c, vec3(0.026, 0.092, 0.022), 0.60 * smoothstep(0.52, 0.68, spots.a));
+    c = mix(c, vec3(0.028, 0.080, 0.016), 0.60 * smoothstep(0.52, 0.68, spots.a));
     return mix(c, vec3(0.138, 0.190, 0.030), 0.36 * rank(p));
 }
 
@@ -52,16 +67,29 @@ vec4 drifts(vec2 p) {
     vec4 a = textureLod(uBlock, vec3(p / 63.0, 0.15), 0.0), b = textureLod(uBlock, vec3(p / 49.0, 0.71), 0.0);
     vec4 fine = textureLod(uBlock, vec3(p / 9.0, 0.44), 0.0);
     vec4 d = vec4(a.b, a.a, b.b, b.a) + 0.16 * (fine.baba - 0.5);
-    return smoothstep(vec4(0.43, 0.42, 0.53, 0.48), vec4(0.63, 0.63, 0.70, 0.67), d);
+    d = smoothstep(vec4(0.43, 0.42, 0.53, 0.48), vec4(0.63, 0.63, 0.70, 0.67), d);
+    // Close by they stand where pasture/plan.rs has them.
+    #define BELL(x, y, r) exp(-dot(p - vec2(x, y), p - vec2(x, y)) / (r * r))
+    d.x += 0.9 * BELL(3.0, 5.6, 2.2) + 0.8 * BELL(-7.5, 13.0, 4.5);
+    d.y += 0.8 * BELL(-3.4, 7.0, 2.6) + 0.8 * BELL(9.5, 14.0, 5.0);
+    d.z += 1.0 * BELL(-2.3, 4.0, 1.5) + 0.9 * BELL(5.0, 9.5, 2.6) + 0.8 * BELL(-9.0, 20.0, 5.0);
+    d.w += 0.9 * BELL(2.5, 3.7, 1.1) + 0.9 * BELL(-5.2, 9.0, 2.3);
+    return min(d, 1.0);
 }
 
 // What they do to the color of a slope too far off to see any one of them.
 vec3 flowered(vec3 base, vec2 p, float much) {
     vec4 d = drifts(p) * much;
-    base = mix(base, vec3(0.50, 0.53, 0.38), 0.13 * d.x);
-    base = mix(base, vec3(0.62, 0.46, 0.02), 0.26 * d.y);
-    base = mix(base, vec3(0.55, 0.045, 0.02), 0.17 * d.z);
+    base = mix(base, vec3(0.50, 0.53, 0.38), 0.08 * d.x);
+    base = mix(base, vec3(0.62, 0.46, 0.02), 0.08 * d.y);
+    base = mix(base, vec3(0.55, 0.045, 0.02), 0.12 * d.z);
     return mix(base, vec3(0.20, 0.13, 0.42), 0.10 * d.w);
+}
+
+// From afar one looks between the blades of a slope as much as at them, and it
+// is a deeper green for it.
+vec3 settled(vec3 base, float far) {
+    return base * mix(vec3(1.0), vec3(0.30, 0.31, 0.15), smoothstep(1.0, 40.0, far));
 }
 
 vec3 airy(vec3 light, vec3 off) {

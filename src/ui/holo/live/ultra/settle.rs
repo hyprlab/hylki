@@ -197,22 +197,25 @@ pub(in super::super) struct Settle {
 }
 
 /// How a scene's picture is taken: how much color is put back, how bright it
-/// is, and how much is made of its edges.
+/// is, how much is made of its edges, and how soon the pictures before are
+/// forgotten on wings that beat.
 pub(in super::super) struct Film {
     pub(in super::super) vivid: f32,
     pub(in super::super) bright: f32,
     pub(in super::super) crisp: f32,
+    pub(in super::super) quick: f32,
 }
 
 impl Settle {
     pub(in super::super) fn new(gl: &Gl, film: &Film) -> Result<Self, String> {
+        let quick = format!("const float QUICK = {:.3};\n", film.quick);
         let film = format!("const float VIVID = {:.3}, BRIGHT = {:.3}, CRISP = {:.3};\n", film.vivid, film.bright, film.crisp);
         let over = |name, parts: &[&str]| program(gl, name, &[include_str!("page.vert")], parts);
         Ok(Self {
             gather: over("gathered light", &[include_str!("gather.frag")])?,
             smooth: over("smoothed light", &[include_str!("smooth.frag")])?,
             add: over("one on the other", &["in vec2 vUv;\nuniform highp sampler2D uNow;\nout vec4 oColor;\nvoid main() {\n    oColor = vec4(textureLod(uNow, vUv, 0.0).rgb, 0.0);\n}\n"])?,
-            resolve: over("edges", &[include_str!("resolve.frag")])?,
+            resolve: over("edges", &[&quick, include_str!("resolve.frag")])?,
             finish: over("the picture", &[&film, include_str!("finish.frag")])?,
         })
     }
