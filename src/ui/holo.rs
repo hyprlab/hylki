@@ -750,7 +750,7 @@ impl HoloStage {
             let weak = Rc::downgrade(&self.0);
             button.connect_clicked(move |_| {
                 if let Some(this) = weak.upgrade().map(HoloStage) {
-                    this.emit(HoloEvent::Step(this.ways()[i]));
+                    this.go(this.ways()[i]);
                 }
             });
         }

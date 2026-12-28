@@ -6612,6 +6612,12 @@ msgstr "切换到纯文本？"
 msgid "Switch to dark"
 msgstr "切换到纯文本？"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 #, fuzzy
 msgctxt "message layout"
 msgid "List"

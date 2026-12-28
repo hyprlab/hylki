@@ -236,18 +236,32 @@ impl HoloStage {
             }
         }
         self.tell_view();
-        for (button, way) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
-            button.update_property(&[gtk::accessible::Property::Label(&way_name(way))]);
-        }
         if on {
             self.paper_changed(front);
         }
     }
 
     /// Which way through the messages the two arrows lead. The upper one goes
-    /// into the stack, and up the list.
+    /// into the stack, and up the list or the wall.
     pub(super) fn ways(&self) -> [i32; 2] {
-        if self.list_up() { [-1, 1] } else { [1, -1] }
+        if self.list_up() || self.wall_up() { [-1, 1] } else { [1, -1] }
+    }
+
+    /// Whether there is anything where each of them leads.
+    pub(super) fn leads(&self) -> [bool; 2] {
+        let inner = &self.0;
+        let (wall, plan) = (inner.wall.borrow(), self.plan());
+        self.ways().map(|way| if wall.is_up() { wall.leads(way, &plan) } else { inner.scene.borrow().has_place(way) })
+    }
+
+    /// What an arrow does that leads so far.
+    pub(super) fn way_name(&self, way: i32) -> String {
+        match (self.wall_up(), way > 0) {
+            (false, true) => i18n("Next message"),
+            (false, false) => i18n("Previous message"),
+            (true, true) => i18n("Scroll down"),
+            (true, false) => i18n("Scroll up"),
+        }
     }
 
     /// The stack has another message in front.
@@ -579,9 +593,4 @@ impl HoloStage {
 /// What the three icons are called, from the left.
 pub(super) fn views() -> [String; 3] {
     [i18n_c("message layout", "List"), i18n_c("message layout", "Stack"), i18n_c("message layout", "Grid")]
-}
-
-/// What an arrow does that leads so far.
-pub(super) fn way_name(way: i32) -> String {
-    if way > 0 { i18n("Next message") } else { i18n("Previous message") }
 }

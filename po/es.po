@@ -7134,6 +7134,12 @@ msgstr "¿Cambiar a texto sin formato?"
 msgid "Switch to dark"
 msgstr "¿Cambiar a texto sin formato?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 #, fuzzy
 msgctxt "message layout"
 msgid "List"

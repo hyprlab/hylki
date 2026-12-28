@@ -7170,6 +7170,12 @@ msgstr "Passare al testo normale?"
 msgid "Switch to dark"
 msgstr "Passare al testo normale?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 #, fuzzy
 msgctxt "message layout"
 msgid "List"

@@ -7498,6 +7498,12 @@ msgstr "Переключиться на обычный текст?"
 msgid "Switch to dark"
 msgstr "Переключиться на обычный текст?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 msgctxt "message layout"
 msgid "List"
 msgstr ""

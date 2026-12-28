@@ -208,6 +208,19 @@ impl HoloStage {
             let on = if on { gtk::AccessibleTristate::True } else { gtk::AccessibleTristate::False };
             button.update_state(&[gtk::accessible::State::Pressed(on)]);
         }
+        for (button, way) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
+            button.update_property(&[gtk::accessible::Property::Label(&self.way_name(way))]);
+        }
+    }
+
+    /// An arrow was clicked that leads `way`.
+    pub(super) fn go(&self, way: i32) {
+        if !self.wall_up() {
+            return self.emit(HoloEvent::Step(way));
+        }
+        let plan = self.plan();
+        self.0.wall.borrow_mut().turn(way, &plan);
+        self.wake();
     }
 
     fn wall_changed(&self) {

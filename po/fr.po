@@ -7152,6 +7152,12 @@ msgstr "Passer en texte brut ?"
 msgid "Switch to dark"
 msgstr "Passer en texte brut ?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 #, fuzzy
 msgctxt "message layout"
 msgid "List"

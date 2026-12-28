@@ -7730,6 +7730,12 @@ msgstr "Wklejanie jako zwykły tekst"
 msgid "Switch to dark"
 msgstr "Wklejanie jako zwykły tekst"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 msgctxt "message layout"
 msgid "List"
 msgstr ""

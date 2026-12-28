@@ -9,7 +9,7 @@
   with the arrow keys, the two arrows beside the paper or the mouse wheel, or
   point at the top of a message further back, which comes up for its subject to
   be read, and click it. **Grid** beside the paper shows all the messages of
-  the list side by side to scroll through and pick from, and the switch below
+  the list side by side to scroll through, with the arrows too, and pick from, and the switch below
   them makes the messages dark or light in Holo Mode alone. The next messages are
   drawn before you reach them. The handle on the left opens into the accounts and
   their folders, where a click on an account opens its Inbox, and the one on the

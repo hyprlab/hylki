@@ -788,16 +788,17 @@ impl Painter {
         // The sun gives light of its own.
         let (lamp, sun) = (&view.lamp, 1.0 - view.lamp.dusk);
         let shine: Rgb = [0.62 + 0.38 * sun, 0.68 - 0.04 * sun, 1.0 - 0.72 * sun];
-        // In the layout's order, and which row of the canvas each is in.
-        for (i, (level, shown, y, hue)) in [
-            (view.deeper.stance.level, view.arrows, 6.0, hue),
-            (view.nearer.stance.level, view.arrows, 5.0, hue),
-            (view.slabs.level(), view.cubed, 3.0, hue),
-            (view.sheaf.level(), view.cubed, 2.0, hue),
-            (view.cubes.level(), view.cubed, 4.0, hue),
-            (lamp.stance.level.max(0.55 * sun), view.kept, 1.0, shine),
-            (view.waves.level(), view.kept, 0.0, hue),
-        ].into_iter().enumerate() {
+        // Their places in the layout, and which row of the canvas each is in.
+        // The lower arrow is the last: on its way it goes by before the others.
+        for (i, level, shown, y, hue) in [
+            (0, view.deeper.stance.level, view.arrows, 6.0, hue),
+            (2, view.slabs.level(), view.cubed, 3.0, hue),
+            (3, view.sheaf.level(), view.cubed, 2.0, hue),
+            (4, view.cubes.level(), view.cubed, 4.0, hue),
+            (5, lamp.stance.level.max(0.55 * sun), view.kept, 1.0, shine),
+            (6, view.waves.level(), view.kept, 0.0, hue),
+            (1, view.nearer.stance.level, view.arrows, 5.0, hue),
+        ] {
             if shown <= 0.0 {
                 continue;
             }

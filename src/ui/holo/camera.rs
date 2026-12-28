@@ -243,16 +243,17 @@ impl Layout {
         [self.deeper, self.nearer, self.slabs, self.sheaf, self.cubes, self.lamp, self.waves]
     }
 
-    /// With the wall of all messages `t` of the way up: all but the arrows,
-    /// which are of no use there, make way for it, and it is looked at from
-    /// its middle.
+    /// With the wall of all messages `t` of the way up: the controls make way
+    /// for it, one arrow at either end of them, and it is looked at from its
+    /// middle.
     pub(super) fn before_wall(mut self, t: f32) -> Self {
         if t > 0.0 {
             let wide = self.width >= WIDE;
-            let side = if wide { self.deeper.w } else { self.cubes.w };
             let (width, height, low) = (self.width, self.height, self.cubes.y);
+            // All seven one above the other, smaller in a low window.
+            let side = if wide { self.deeper.w.min((height - 24.0 - 6.0 * CLOSE) / 7.0) } else { self.cubes.w };
             let to = |i: f32| {
-                let off = (i - 2.0) * (side + CLOSE) - side / 2.0;
+                let off = (i - 3.0) * (side + CLOSE) - side / 2.0;
                 if wide {
                     Rect::new(width - side - 20.0, height / 2.0 + off, side, side)
                 } else {
@@ -260,8 +261,20 @@ impl Layout {
                     Rect::new(width / 2.0 + off, low, side, side)
                 }
             };
-            for (i, own) in [&mut self.slabs, &mut self.sheaf, &mut self.cubes, &mut self.lamp, &mut self.waves].into_iter().enumerate() {
+            let ends = [&mut self.deeper, &mut self.slabs, &mut self.sheaf, &mut self.cubes, &mut self.lamp, &mut self.waves, &mut self.nearer];
+            for (i, own) in ends.into_iter().enumerate() {
                 *own = own.lerp(&to(i as f32), t);
+            }
+            // The lower arrow has all the others to pass on its way to the
+            // end: it goes round them, and nearer than they are.
+            let out = (std::f32::consts::PI * t.clamp(0.0, 1.0)).sin();
+            let r = &mut self.nearer;
+            let grown = 0.3 * out * r.w;
+            *r = Rect::new(r.x - grown / 2.0, r.y - grown / 2.0, r.w + grown, r.h + grown);
+            if wide {
+                r.x -= 0.9 * side * out;
+            } else {
+                r.y -= 0.9 * side * out;
             }
             self.vanish.1 += (self.height / 2.0 - self.vanish.1) * t;
         }
@@ -429,11 +442,28 @@ mod tests {
                         assert!(all[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}x{h}: {a:?}");
                     }
                 }
-                let kept = &wall.controls()[2..];
-                for (i, a) in kept.iter().enumerate() {
-                    assert!(kept[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}x{h}: {a:?}");
+                let all = wall.controls();
+                for (i, a) in all.iter().enumerate() {
+                    assert!(all[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}x{h}: {a:?}");
                 }
             }
+        }
+    }
+
+    /// The upper arrow is over all the others there and the lower one under
+    /// them, or they are at the two ends of the row.
+    #[test]
+    fn the_wall_has_an_arrow_at_either_end() {
+        for (w, h) in [(420.0, 800.0), (859.0, 600.0), (860.0, 600.0), (1400.0, 900.0), (3440.0, 1400.0)] {
+            let l = Layout::new(w, h).before_wall(1.0);
+            for r in [l.slabs, l.sheaf, l.cubes, l.lamp, l.waves] {
+                if l.beside() {
+                    assert!(l.deeper.y + l.deeper.h < r.y && r.y + r.h < l.nearer.y, "{w}: {r:?}");
+                } else {
+                    assert!(l.deeper.x + l.deeper.w < r.x && r.x + r.w < l.nearer.x, "{w}: {r:?}");
+                }
+            }
+            assert!((l.nearer.w - l.waves.w).abs() < 0.01);
         }
     }
 

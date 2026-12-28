@@ -7199,6 +7199,12 @@ msgstr "Zu reinem Text wechseln?"
 msgid "Switch to dark"
 msgstr "Zu reinem Text wechseln?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 # Kontext prüfen
 #, fuzzy
 msgctxt "message layout"

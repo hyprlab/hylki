@@ -10,7 +10,7 @@ use crate::i18n::i18n;
 
 use super::arrows::{after, on_face, seen, turn_x, turn_y, Matrix};
 use super::camera::smooth;
-use super::listing::{views, way_name};
+use super::listing::views;
 use super::scene::toward;
 use super::{HoloStage, State};
 
@@ -74,6 +74,8 @@ pub(super) struct Sway {
     /// How much of the pointer, and of a push, is there.
     level: f32,
     pressed: f32,
+    /// How far it has gone out, with nothing where it leads.
+    out: f32,
     up: Swing,
     lean: [Swing; 2],
     /// The place on the arrow's face the pointer pulls at, and how far that
@@ -135,6 +137,15 @@ impl Sway {
             return changed;
         }
         changed || level > 0.0 || self.ripple > 0.0
+    }
+
+    /// Light up if it leads anywhere, or go out.
+    fn lead(&mut self, somewhere: bool, ms: f32, still: bool) -> bool {
+        toward(&mut self.out, f32::from(u8::from(!somewhere)), if still { 1.0 } else { ms / 220.0 })
+    }
+
+    pub(super) fn usable(&self) -> f32 {
+        1.0 - smooth(0.0, 1.0, self.out)
     }
 
     pub(super) fn point(&mut self, at: Option<(f32, f32)>) {
@@ -213,19 +224,19 @@ impl HoloStage {
     pub(super) fn tick_hint(&self) {
         let inner = &self.0;
         let on = inner.state.get() == State::On;
-        // Not while the cubes go from where they were to where they will be.
-        let flying = inner.wall.borrow().flying() || self.list_flying();
+        // Not while they go from where they were to where they will be.
+        let (flying, listing) = (inner.wall.borrow().flying(), self.list_flying());
         let buttons = inner.controls_there();
         let over = buttons.iter().position(|b| {
             on && b.is_sensitive() && b.can_target() && b.state_flags().contains(gtk::StateFlags::PRELIGHT)
         });
         let hint = &inner.browse.hint;
-        let Some(over) = over.filter(|i| !(flying && *i >= 2)) else {
+        let Some(over) = over.filter(|i| !flying && !(listing && *i >= 2)) else {
             hint.remove_css_class("shown");
             return;
         };
         let says = match over {
-            0 | 1 => way_name(self.ways()[over]),
+            0 | 1 => self.way_name(self.ways()[over]),
             2..=4 => views()[over - 2].clone(),
             5 => inner.lamp.name(),
             _ => i18n("Show only the scene"),
@@ -243,11 +254,13 @@ impl HoloStage {
         let still = self.still_life();
         let on = inner.state.get() == State::On;
         let mut draw = false;
+        let leads = self.leads();
         for (i, (button, rest)) in [(&inner.deeper, DEEPER), (&inner.nearer, NEARER)].into_iter().enumerate() {
             let flags = button.state_flags();
             let usable = on && button.is_sensitive() && flags.contains(gtk::StateFlags::PRELIGHT);
             let pressed = flags.contains(gtk::StateFlags::ACTIVE);
-            draw |= inner.sways.borrow_mut()[i].step(ms, &rest, usable, pressed, still);
+            let sway = &mut inner.sways.borrow_mut()[i];
+            draw |= sway.lead(leads[i], ms, still) | sway.step(ms, &rest, usable, pressed, still);
         }
         draw
     }

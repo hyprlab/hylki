@@ -3065,12 +3065,15 @@ keys as usual.
 - **Grid** brings up all the messages of the list side by
   side, each with its account and date at the top and the message itself below,
   as the reader shows it. In a conversation that is the newest one. The wheel, the scrollbar at the
-  right or a finger scrolls them. A click on one brings it to the front of the
+  right or a finger scrolls them, and the two arrows go up and down by as many
+  rows as the window shows. A click on one brings it to the front of the
   stack. The arrow keys, <kbd>Page Up</kbd>,
   <kbd>Page Down</kbd>, <kbd>Home</kbd> and <kbd>End</kbd> go from one to the
   next, and <kbd>Enter</kbd> opens it. <kbd>Esc</kbd> or another click on
-  **Grid** goes back to the message you were on. The three icons, the switch and
-  the waves stand at the right meanwhile.
+  **Grid** goes back to the message you were on. The icons, the switch and
+  the waves stand at the right meanwhile, with one arrow above them and the other
+  below. In a narrow window they are in a row at the bottom, with an arrow at
+  either end.
 - The switch under those makes the messages dark, or light again. The
   mode always comes on as the window is, and the switch leaves **Settings →
   Appearance** alone: the window has its own look back when the mode ends. Other Hylki windows that are open

@@ -209,10 +209,10 @@ impl HoloStage {
         let Some((look, _)) = look.as_ref() else { return Ok(()) };
         let scene = inner.scene.borrow();
         let (wall, plan, to) = (inner.wall.borrow(), self.plan(), inner.laid(inner.stage.width(), inner.stage.height()));
-        let (reel, column, ways) = (inner.listing.reel.borrow(), self.column(), self.ways());
+        let (reel, column) = (inner.listing.reel.borrow(), self.column());
         let arrow = |i: usize| Arrow {
             stance: inner.sways.borrow()[i].stance(if i == 1 { &NEARER } else { &DEEPER }),
-            usable: if scene.has_place(ways[i]) { 1.0 } else { 0.0 },
+            usable: inner.sways.borrow()[i].usable(),
         };
         let view = View {
             layout: &self.layout(),
@@ -222,7 +222,7 @@ impl HoloStage {
             wants: inner.scenery.wants.get(),
             deeper: arrow(0),
             nearer: arrow(1),
-            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&to, &[to.deeper, to.nearer]),
+            arrows: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&to, &[to.deeper, to.nearer]),
             cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&to, &[to.slabs, to.sheaf, to.cubes]),
             kept: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&to, &[to.lamp, to.waves]),
             bends: inner.shove.borrow().bends(),
@@ -560,14 +560,12 @@ impl HoloStage {
         inner.actions.set_can_target(reading > 0.5);
         inner.gallery.drawer().widget().set_rest(shown);
         inner.scenes.set_can_target(shown > 0.5);
-        for (button, place) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
-            let on = scene.has_place(place);
+        for (button, on) in [&inner.deeper, &inner.nearer].into_iter().zip(self.leads()) {
             if button.is_sensitive() != on {
                 button.set_sensitive(on);
             }
-            button.set_can_target(reading > 0.5);
         }
-        for button in [&inner.slabs.button, &inner.sheaf.button, &inner.cubes, &inner.lamp.button, &inner.waves.button] {
+        for button in inner.controls_there() {
             button.set_can_target(shown * f64::from(1.0 - scene.aside()) > 0.5);
         }
     }

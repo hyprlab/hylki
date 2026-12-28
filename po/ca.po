@@ -7478,6 +7478,12 @@ msgstr "Vols canviar a text pla?"
 msgid "Switch to dark"
 msgstr "Vols canviar a text pla?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 msgctxt "message layout"
 msgid "List"
 msgstr ""

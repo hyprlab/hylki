@@ -7198,6 +7198,12 @@ msgstr "Přepnout na prostý text?"
 msgid "Switch to dark"
 msgstr "Přepnout na prostý text?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 #, fuzzy
 msgctxt "message layout"
 msgid "List"

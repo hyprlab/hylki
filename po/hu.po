@@ -7602,6 +7602,12 @@ msgstr "Beillesztés egyszerű szövegként"
 msgid "Switch to dark"
 msgstr "Beillesztés egyszerű szövegként"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 msgctxt "message layout"
 msgid "List"
 msgstr ""

@@ -7491,6 +7491,12 @@ msgstr "Μετάβαση σε απλό κείμενο;"
 msgid "Switch to dark"
 msgstr "Μετάβαση σε απλό κείμενο;"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 msgctxt "message layout"
 msgid "List"
 msgstr ""

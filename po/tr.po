@@ -7388,6 +7388,12 @@ msgstr "Düz metne geçilsin mi?"
 msgid "Switch to dark"
 msgstr "Düz metne geçilsin mi?"
 
+msgid "Scroll down"
+msgstr ""
+
+msgid "Scroll up"
+msgstr ""
+
 msgctxt "message layout"
 msgid "List"
 msgstr ""

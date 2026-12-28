@@ -79,6 +79,12 @@ impl Plan {
         (all - f64::from(self.height)).max(0.0)
     }
 
+    /// How far an arrow scrolls: as many whole rows as the window shows.
+    fn windowful(&self) -> f64 {
+        let clear = self.height - self.top - self.bottom + self.gap;
+        f64::from((clear / self.row()).floor().max(1.0) * self.row())
+    }
+
     /// Where `index` hangs with the wall scrolled by `scroll`, before it is
     /// bent.
     fn rect(&self, index: usize, scroll: f64) -> Rect {
@@ -264,6 +270,17 @@ impl Wall {
         // Of a long way only the end is gone, through tiles that are known.
         let far = f64::from(FARTHEST * plan.height);
         self.scroll = self.scroll.clamp(self.target - far, self.target + far);
+    }
+
+    /// Whether there is more of it up, for -1, or down the wall, for 1.
+    pub(super) fn leads(&self, way: i32, plan: &Plan) -> bool {
+        // Less than a pixel is not worth a click.
+        if way < 0 { self.target > 1.0 } else { self.target < plan.most(self.total) - 1.0 }
+    }
+
+    /// Go on by a windowful, up or down.
+    pub(super) fn turn(&mut self, way: i32, plan: &Plan) {
+        self.scroll_to(self.target + f64::from(way) * plan.windowful(), plan);
     }
 
     /// Have `index` in the middle at once.
@@ -551,6 +568,36 @@ mod tests {
         assert_eq!(wall.step_from(0, 90, &plan), Some(22));
         wall.over = Some(0);
         assert_eq!(wall.step_from(0, -1, &plan), Some(0));
+    }
+
+    /// The arrows go from one end to the other without passing a row by, and
+    /// lead nowhere at the ends.
+    #[test]
+    fn the_arrows_turn_over_the_whole_wall() {
+        for (w, h) in SIZES {
+            let plan = Plan::new(w, h);
+            let mut wall = wall(500, 0, &plan);
+            // In a very low window it comes up with the first one centered.
+            wall.scroll_to(0.0, &plan);
+            assert!(!wall.leads(-1, &plan) && wall.leads(1, &plan), "{w}x{h}");
+            let mut turns = 0;
+            while wall.leads(1, &plan) {
+                let was = wall.target();
+                wall.turn(1, &plan);
+                let on = wall.target() - was;
+                assert!(on > 0.0 && on <= f64::from(plan.row().max(h - plan.top)), "{w}x{h}: {on}");
+                turns += 1;
+            }
+            assert_eq!(wall.target(), plan.most(500), "{w}x{h}");
+            for _ in 0..turns {
+                wall.turn(-1, &plan);
+            }
+            assert!(wall.target() == 0.0 && !wall.leads(-1, &plan), "{w}x{h}");
+        }
+        // With all of them in view there is nowhere to go.
+        let plan = Plan::new(1400.0, 900.0);
+        let wall = wall(3, 0, &plan);
+        assert!(!wall.leads(-1, &plan) && !wall.leads(1, &plan));
     }
 
     /// What was at a place of the list and is not any more is let go.
