@@ -47,13 +47,6 @@ impl Default for Bend {
     }
 }
 
-impl Bend {
-    /// Bent by both.
-    pub(super) fn and(self, other: Self) -> Self {
-        Self { roll: self.roll + other.roll, wide: self.wide * other.wide, high: self.high * other.high }
-    }
-}
-
 /// One of the controls.
 #[derive(Clone, Copy, Debug, Default)]
 struct Pushed {
@@ -217,7 +210,7 @@ impl Inner {
         let clear = self.wall.borrow().is_up() || self.scene.borrow().writing || !layout.beside();
         let (_, wide, _, _) = self.panel.drawer().widget().measure(gtk::Orientation::Horizontal, -1);
         let edge = layout.width - wide as f32;
-        (!clear && layout.lamp.x + layout.lamp.w.max(3.0 * layout.sheaf.w) > edge - TIGHT).then_some(edge)
+        (!clear && layout.deeper.x + layout.deeper.w.max(3.0 * layout.sheaf.w) > edge - TIGHT).then_some(edge)
     }
 }
 

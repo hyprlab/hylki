@@ -24,8 +24,7 @@
   arrows switch between a list, the stack and all messages at once. The list hangs
   at the left, each message with its sender, date, subject and first line, and the
   open one stands large in the middle. Click one, or go up and down with the arrow
-  keys, and it unfolds from the list. The two arrows make way for it, and the other
-  controls move to the middle. What you scroll past collects in a pile
+  keys, and it unfolds from the list. What you scroll past collects in a pile
   at the top or the bottom. Holo Mode comes on the way
   you left it, with the list or with the stack.
 - **New: seven themes for Holo Mode.** They are 3D scenes drawn live: **Space**,

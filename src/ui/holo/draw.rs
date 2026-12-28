@@ -118,13 +118,11 @@ fn weights(colors: &[Rgb]) -> Vec<Rgb> {
         .collect()
 }
 
-/// An arrow as it is held, whether there is anywhere to go, and how much of it
-/// there is to see.
+/// An arrow as it is held, and whether there is anywhere to go.
 #[derive(Clone, Copy, Debug)]
 pub(super) struct Arrow {
     pub(super) stance: Stance,
     pub(super) usable: f32,
-    pub(super) shown: f32,
 }
 
 /// The controls, one above the other on their canvas.
@@ -139,8 +137,9 @@ pub(super) struct View<'a> {
     pub(super) wants: Wants,
     pub(super) deeper: Arrow,
     pub(super) nearer: Arrow,
-    /// How far the three under them have come up that say how the
+    /// How far the arrows have come up, the three under them that say how the
     /// messages stand, and the switch and the waves.
+    pub(super) arrows: f32,
     pub(super) cubed: f32,
     pub(super) kept: f32,
     pub(super) cubes: &'a Cubes,
@@ -483,7 +482,7 @@ impl Painter {
         fit(&self.gl, &mut self.canvas, w, h, 0)?;
         fit(&self.gl, &mut self.bare, w, h, 0)?;
         let scale = w as f32 / view.layout.width;
-        if view.deeper.shown.max(view.cubed).max(view.kept) > 0.0 {
+        if view.arrows.max(view.cubed).max(view.kept) > 0.0 {
             self.draw_arrows(view, scale)?;
         }
         // SAFETY: plain state on the current context.
@@ -570,7 +569,7 @@ impl Painter {
             };
             self.draw_whole(view, &placed, &dress);
         }
-        if view.deeper.shown.max(view.cubed).max(view.kept) > 0.0 {
+        if view.arrows.max(view.cubed).max(view.kept) > 0.0 {
             self.lay_arrows(view);
         }
         // SAFETY: as above.
@@ -709,8 +708,7 @@ impl Painter {
     /// The arrows, the cubes, the slabs, the switch and the waves on a canvas
     /// of their own, one above the other, where their edges can be smoothed.
     fn draw_arrows(&mut self, view: &View, scale: f32) -> Result<(), String> {
-        // Not by an arrow, which may be on its way out.
-        let side = (view.layout.lamp.w * scale).round().max(8.0) as i32;
+        let side = (view.layout.deeper.w * scale).round().max(8.0) as i32;
         fit(&self.gl, &mut self.arrows, side, side * ROWS, 4)?;
         let Some(canvas) = &self.arrows else { return Ok(()) };
         self.gl.onto(canvas);
@@ -719,10 +717,7 @@ impl Painter {
             self.gl.raw.enable(glow::DEPTH_TEST);
             self.gl.raw.disable(glow::BLEND);
         }
-        for (shift, Arrow { stance, usable, shown }, y) in [(0.0, view.deeper, 6 * side), (3.0, view.nearer, 5 * side)] {
-            if shown <= 0.0 {
-                continue;
-            }
+        for (shift, Arrow { stance, usable }, y) in [(0.0, view.deeper, 6 * side), (3.0, view.nearer, 5 * side)] {
             // SAFETY: as above.
             unsafe { self.gl.raw.viewport(0, y, side, side) };
             let u = self.gl.use_program(&self.arrow);
@@ -795,8 +790,8 @@ impl Painter {
         let shine: Rgb = [0.62 + 0.38 * sun, 0.68 - 0.04 * sun, 1.0 - 0.72 * sun];
         // In the layout's order, and which row of the canvas each is in.
         for (i, (level, shown, y, hue)) in [
-            (view.deeper.stance.level, view.deeper.shown, 6.0, hue),
-            (view.nearer.stance.level, view.nearer.shown, 5.0, hue),
+            (view.deeper.stance.level, view.arrows, 6.0, hue),
+            (view.nearer.stance.level, view.arrows, 5.0, hue),
             (view.slabs.level(), view.cubed, 3.0, hue),
             (view.sheaf.level(), view.cubed, 2.0, hue),
             (view.cubes.level(), view.cubed, 4.0, hue),
