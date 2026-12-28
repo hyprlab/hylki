@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Hylki (beta)
 GenericName=Email Client
-Comment=A clean, fast GNOME-native email client — beta channel
+Comment=A GNOME-native email client
 # %U, not %u: a file manager hands every selected file to one launch, so
 # they all land in the same message ("Send with Hylki" from GNOME Files).
 Exec=hylki %U
