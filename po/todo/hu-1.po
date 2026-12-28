@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "This is a beta build for trying upcoming changes early. Expect bugs, and report anything broken on GitHub. It shares your accounts and mail with the stable install."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Birth month"
 msgstr ""
 
 msgid "Birth day"
-msgstr ""
-
-msgid "Groups"
 msgstr ""

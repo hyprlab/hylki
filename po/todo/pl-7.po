@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
 msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
 
@@ -309,7 +312,4 @@ msgid "Separate alternatives with commas."
 msgstr ""
 
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
-msgstr ""
-
-msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
 msgstr ""

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Could not import contacts: {e}"
+msgstr ""
+
 msgid "Could not read: {files}"
 msgstr ""
 
@@ -317,8 +320,3 @@ msgstr ""
 
 msgid "Looking for calendars…"
 msgstr ""
-
-msgid "{n} calendar"
-msgid_plural "{n} calendars"
-msgstr[0] ""
-msgstr[1] ""

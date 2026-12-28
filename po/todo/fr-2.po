@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.10\n"
 
+msgid "Day View"
+msgstr ""
+
 msgid "Week View"
 msgstr ""
 
@@ -236,4 +239,7 @@ msgid "Could Not Print"
 msgstr ""
 
 msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Setting up takes about a minute."
 msgstr ""

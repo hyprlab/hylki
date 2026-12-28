@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Mail Cache Unreadable"
+msgstr ""
+
 msgid "The mail kept on this computer could not be read. Try again, or reset the cache to download your mail again."
 msgstr ""
 
@@ -322,7 +325,4 @@ msgid "fifth"
 msgstr ""
 
 msgid "Calendar color"
-msgstr ""
-
-msgid "Not supported by {provider}"
 msgstr ""

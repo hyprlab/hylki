@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "List"
+msgstr ""
+
 msgid "Search events"
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
 
 msgid "Light / Dark Mode"
-msgstr ""
-
-msgid "Switch to Plain Text?"
 msgstr ""

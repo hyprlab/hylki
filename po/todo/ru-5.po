@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Could not read the calendars: {e}"
+msgstr ""
+
 msgid "Loading calendar: {names}"
 msgid_plural "Loading calendars: {names}"
 msgstr[0] ""
@@ -346,12 +349,6 @@ msgstr[2] ""
 
 msgid "Every minute"
 msgid_plural "Every {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every second"
-msgid_plural "Every {n} seconds"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""

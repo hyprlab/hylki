@@ -1,0 +1,18 @@
+# Turkish translation for Hylki.
+# This file is distributed under the same license as the Hylki package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"PO-Revision-Date: 2026-11-23 23:00+0300\n"
+"Last-Translator: f4646\n"
+"Language-Team: f4646\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a “Send with Hylki” entry in GNOME Files"
+msgstr ""

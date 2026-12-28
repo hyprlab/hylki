@@ -14,9 +14,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Un cliente de correo rápido y nativo de GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -9859,11 +9858,11 @@ msgstr "Editar etiqueta…"
 msgid "Add account"
 msgstr "Añadir cuenta"
 
-msgid "Add first account"
-msgstr "Añadir primera cuenta"
-
 msgid "No accounts yet"
 msgstr "Todavía no hay cuentas"
+
+msgid "Add first account"
+msgstr "Añadir primera cuenta"
 
 msgid "Show each inbox"
 msgstr "Mostrar cada bandeja de entrada"
@@ -10133,12 +10132,8 @@ msgstr "{email} (servidor de salida): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} con la sesión iniciada y añadida"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"Un lugar limpio y rápido para su correo.\n"
-"Configurarlo lleva alrededor de un minuto."
 
 msgid "Language"
 msgstr "Idioma"

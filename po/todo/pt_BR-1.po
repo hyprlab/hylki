@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "Google did not take the color ({e})"
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 
 msgid "Show Recently Read button"
-msgstr ""
-
-msgid "The picture could not be read."
 msgstr ""

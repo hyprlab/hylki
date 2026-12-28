@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Move to Address Book"
+msgstr ""
+
 msgid "Directories"
 msgstr ""
 
@@ -327,7 +330,4 @@ msgid "Add Files…"
 msgstr ""
 
 msgid ".eml, .msg and mbox files"
-msgstr ""
-
-msgid "Add Folders…"
 msgstr ""

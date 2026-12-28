@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "This is a beta build for trying upcoming changes early. Expect bugs, and report anything broken on GitHub. It shares your accounts and mail with the stable install."
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "It is not on the server any more."
 msgstr ""
 
 msgid "The server sent Hylki on to {address}, which is not secure."
-msgstr ""
-
-msgid "The server did not accept the sign-in of GNOME Online Accounts."
 msgstr ""

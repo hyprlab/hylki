@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The server did not accept the sign-in of GNOME Online Accounts."
+msgstr ""
+
 msgid "The server redirects without end."
 msgstr ""
 
@@ -346,7 +349,4 @@ msgid "Weeks"
 msgstr ""
 
 msgid "Months"
-msgstr ""
-
-msgid "Years"
 msgstr ""

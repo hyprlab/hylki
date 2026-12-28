@@ -16,9 +16,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "En hurtig mailklient til GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -9621,11 +9620,11 @@ msgstr "Rediger mærkat…"
 msgid "Add account"
 msgstr "Tilføj konto"
 
-msgid "Add first account"
-msgstr "Tilføj første konto"
-
 msgid "No accounts yet"
 msgstr "Ingen konti endnu"
+
+msgid "Add first account"
+msgstr "Tilføj første konto"
 
 msgid "Show each inbox"
 msgstr "Vis hver indbakke"
@@ -9893,12 +9892,8 @@ msgstr "{email} (server til udgående mail): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} logget ind og tilføjet"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"Et enkelt og hurtigt sted til din mail.\n"
-"Opsætningen tager omkring et minut."
 
 msgid "Language"
 msgstr "Sprog"

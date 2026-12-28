@@ -14,9 +14,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "GNOME向けの高速なメールクライアント"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -9622,11 +9621,11 @@ msgstr "タグを編集…"
 msgid "Add account"
 msgstr "アカウントを追加"
 
-msgid "Add first account"
-msgstr "最初のアカウントを追加"
-
 msgid "No accounts yet"
 msgstr "アカウントはまだありません"
+
+msgid "Add first account"
+msgstr "最初のアカウントを追加"
 
 msgid "Show each inbox"
 msgstr "各受信トレイを表示"
@@ -9895,12 +9894,8 @@ msgstr "{email}（送信サーバー）：{e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} にサインインし、追加しました"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"メールをすっきり整理し、すばやく読めます。\n"
-"設定は約1分で完了します。"
 
 msgid "Language"
 msgstr "言語"

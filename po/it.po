@@ -17,9 +17,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Un client email veloce, nativo di GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -9558,11 +9557,11 @@ msgstr "Modifica etichetta…"
 msgid "Add account"
 msgstr "Nuovo account"
 
-msgid "Add first account"
-msgstr "Aggiungi il primo account"
-
 msgid "No accounts yet"
 msgstr "Nessun account ancora"
+
+msgid "Add first account"
+msgstr "Aggiungi il primo account"
 
 msgid "Show each inbox"
 msgstr "Mostra ogni posta in arrivo"
@@ -9829,9 +9828,7 @@ msgstr "{email} (server posta in uscita): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} accesso effettuato e aggiunto"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Language"

@@ -14,5 +14,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "The picture could not be read."
+msgstr ""
+
 msgid "Could Not Print"
+msgstr ""
+
+msgid "Setting up takes about a minute."
 msgstr ""

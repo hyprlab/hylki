@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Looks in the system address books and the Hylki Address Book."
+msgstr ""
+
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Accepting removes this text’s formatting, links and pictures."
 msgstr ""
 
 msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
-msgstr ""
-
-msgid "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""

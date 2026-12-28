@@ -17,5 +17,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "The picture could not be read."
+msgstr ""
+
 msgid "Could Not Print"
+msgstr ""
+
+msgid "Setting up takes about a minute."
 msgstr ""

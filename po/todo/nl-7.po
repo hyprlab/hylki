@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
 msgid "Rename a book here, or switch it off to leave it out."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Canceled"
-msgstr ""
-
-msgid "Organized by {name}"
 msgstr ""

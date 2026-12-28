@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "User IDs"
+msgstr ""
+
 msgid "Keys"
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Command for the agent"
 msgstr ""
 
 msgid "Address books and directories"
-msgstr ""
-
-msgid "People in your mail"
 msgstr ""

@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "Google did not take the color ({e})"
 msgstr ""
 
@@ -292,4 +295,7 @@ msgid "Add a contact with the + button, or import vCard or CSV files. The addres
 msgstr ""
 
 msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Setting up takes about a minute."
 msgstr ""

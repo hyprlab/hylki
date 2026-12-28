@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Show the editor in light or dark mode. The message sent is not affected."
+msgstr ""
+
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
 msgstr ""
 
@@ -318,7 +321,4 @@ msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 
 msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
-msgstr ""
-
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
 msgstr ""

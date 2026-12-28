@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Subscriptions"
+msgstr ""
+
 msgid "Online"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Send Without a Subject?"
 msgstr ""
 
 msgid "The message has no subject."
-msgstr ""
-
-msgid "This book has no groups. Group names stay on each contact."
 msgstr ""

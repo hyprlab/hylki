@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid ""
+"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
+"{uid}\n"
+"{fingerprint}"
+msgstr ""
+
 msgid "Wrong password. Try again."
 msgstr ""
 
@@ -315,7 +321,4 @@ msgid "LanguageTool could not be started."
 msgstr ""
 
 msgid "LanguageTool took too long to start."
-msgstr ""
-
-msgid "Enter the LanguageTool server’s address in Settings → Composing."
 msgstr ""

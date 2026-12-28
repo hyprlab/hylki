@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "Saved an attachment"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Reset Zoom"
 msgstr ""
 
 msgid "Show or Hide the Accounts"
-msgstr ""
-
-msgid "Show or Hide the New Message Button"
 msgstr ""

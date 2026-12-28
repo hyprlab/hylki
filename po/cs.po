@@ -15,9 +15,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Rychlý e-mailový klient nativní pro GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -9812,11 +9811,11 @@ msgstr "Upravit štítek…"
 msgid "Add account"
 msgstr "Přidat účet"
 
-msgid "Add first account"
-msgstr "Přidat první účet"
-
 msgid "No accounts yet"
 msgstr "Zatím žádné účty"
+
+msgid "Add first account"
+msgstr "Přidat první účet"
 
 msgid "Show each inbox"
 msgstr "Zobrazit každou doručenou poštu"
@@ -10086,12 +10085,8 @@ msgstr "{email} (server odchozí pošty): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} přihlášen a přidán"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"Přehledný a rychlý domov pro vaši poštu.\n"
-"Nastavení zabere asi minutu."
 
 msgid "Language"
 msgstr "Jazyk"

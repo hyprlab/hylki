@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
+msgstr ""
+
 msgid "The certificate expired on {expired}."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "The name is used here only."
 msgstr ""
 
 msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
 msgstr ""

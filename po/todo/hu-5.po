@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Export Contacts"
+msgstr ""
+
 msgid "{n} contact exported to {path}"
 msgid_plural "{n} contacts exported to {path}"
 msgstr[0] ""
@@ -355,7 +358,4 @@ msgid "Message ready"
 msgstr ""
 
 msgid "An AI agent prepared a message. Check it, then send it."
-msgstr ""
-
-msgid "On {date} at {time}, {name} wrote:"
 msgstr ""

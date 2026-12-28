@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Due Today"
+msgstr ""
+
 msgid "Due Tomorrow"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Such as cloud.example.org. With two-step verification, make an app passwo
 msgstr ""
 
 msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
-msgstr ""
-
-msgid "Off removes it from the sidebar."
 msgstr ""

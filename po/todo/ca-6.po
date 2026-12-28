@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter the LanguageTool server’s address in Settings → Composing."
+msgstr ""
+
 msgid "Enter the server’s address first."
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
 msgid "Edit Task"
-msgstr ""
-
-msgid "New Task"
 msgstr ""

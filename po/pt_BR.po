@@ -17,9 +17,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Um cliente de email rápido e nativo do GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -9834,11 +9833,11 @@ msgstr "Editar etiqueta…"
 msgid "Add account"
 msgstr "Adicionar conta"
 
-msgid "Add first account"
-msgstr "Adicionar a primeira conta"
-
 msgid "No accounts yet"
 msgstr "Ainda não existem contas"
+
+msgid "Add first account"
+msgstr "Adicionar a primeira conta"
 
 msgid "Show each inbox"
 msgstr "Mostrar cada caixa de entrada"
@@ -10107,12 +10106,8 @@ msgstr "{email} (servidor de saída): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ Login feito em {email} e conta adicionada"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"Um espaço simples e rápido para seus emails.\n"
-"A configuração leva cerca de um minuto."
 
 msgid "Language"
 msgstr "Idioma"

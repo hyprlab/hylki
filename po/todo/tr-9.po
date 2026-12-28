@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Beside each folder's unread count."
+msgstr ""
+
 msgid "Show unread counts on Trash and Junk"
 msgstr ""
 
@@ -316,13 +319,8 @@ msgstr ""
 msgid "✓ {email} signed in and added"
 msgstr ""
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
-msgstr ""
-
-msgid "A few popular choices. Everything can be changed later in Settings."
 msgstr ""

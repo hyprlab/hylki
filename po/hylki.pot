@@ -10,8 +10,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
+msgid "A GNOME-native email client"
 msgstr ""
 
 msgid ""
@@ -9179,10 +9178,10 @@ msgstr ""
 msgid "Add account"
 msgstr ""
 
-msgid "Add first account"
+msgid "No accounts yet"
 msgstr ""
 
-msgid "No accounts yet"
+msgid "Add first account"
 msgstr ""
 
 msgid "Show each inbox"
@@ -9447,9 +9446,7 @@ msgstr ""
 msgid "✓ {email} signed in and added"
 msgstr ""
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Language"

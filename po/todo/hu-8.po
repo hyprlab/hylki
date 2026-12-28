@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Import Mbox Files"
+msgstr ""
+
 msgid "Import Maildir Folders"
 msgstr ""
 
@@ -326,7 +329,4 @@ msgid "Mail Cache Not Converted"
 msgstr ""
 
 msgid "The mail kept on this computer could not be converted, and was left as it was. Check that the disk has free space, then try again."
-msgstr ""
-
-msgid "Mail Cache Unreadable"
 msgstr ""

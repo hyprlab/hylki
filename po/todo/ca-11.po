@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Import Mail"
+msgstr ""
+
 msgid "Add Files…"
 msgstr ""
 
@@ -328,7 +331,4 @@ msgid "Sequoia’s certificate store"
 msgstr ""
 
 msgid "Kept by"
-msgstr ""
-
-msgid "User IDs"
 msgstr ""

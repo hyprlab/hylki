@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Suggest only from this account"
+msgstr ""
+
 msgid "Suggestions come from the directory and this account’s mail only."
 msgstr ""
 
@@ -318,7 +321,4 @@ msgid "Space shows pictures and PDFs in Sushi"
 msgstr ""
 
 msgid "Message Header"
-msgstr ""
-
-msgid "Show account in message header"
 msgstr ""

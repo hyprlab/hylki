@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Remove Key"
+msgstr ""
+
 msgid "Replace"
 msgstr ""
 
@@ -319,8 +322,5 @@ msgstr ""
 msgid "Symbols"
 msgstr ""
 
-msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr ""
-
-msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
+msgid "Setting up takes about a minute."
 msgstr ""

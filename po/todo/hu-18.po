@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Below the message they came with."
+msgstr ""
+
 msgid "Dates follow the system unless a format is chosen here."
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Installed. Needs nautilus-python and a restart of Files."
 msgstr ""
 
 msgid "Installed, but from another version"
-msgstr ""
-
-msgid "Measuring…"
 msgstr ""
