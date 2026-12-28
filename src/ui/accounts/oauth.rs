@@ -71,9 +71,14 @@ fn sign_in(
 /// Flatpak too (with `--talk-name=org.gnome.Settings`), else by its command,
 /// else the app Linux Mint and other desktops have for it (#882). No sandbox
 /// can start that one, so the user is told where to find it.
+///
+/// GNOME Settings may be installed on another desktop, where it quits as soon
+/// as it starts. D-Bus reports that; its command only counts as started, so
+/// it is left out there.
 pub(crate) fn open_online_accounts() {
     if activate_online_accounts_panel().is_ok()
-        || start_program("gnome-control-center online-accounts")
+        || (crate::desktop::platform::desktop_is(&["GNOME", "Unity"])
+            && start_program("gnome-control-center online-accounts"))
         || start_program("gnome-online-accounts-gtk")
     {
         return;

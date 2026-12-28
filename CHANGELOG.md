@@ -48,7 +48,8 @@
   later, and a contact changed in two places is never overwritten.
 - **Fixed: Open Online Accounts did nothing on Linux Mint** (#882) and other
   desktops without GNOME Settings. It now opens the desktop's own Online
-  Accounts app. When there is none to open, or the Flatpak cannot start it, a
+  Accounts app, also where GNOME Settings is installed but does not run on that
+  desktop. When there is none to open, or the Flatpak cannot start it, a
   message says where to find it.
 - **Fixed: no contacts after removing Evolution Data Server** (#882) until you
   logged out. It keeps running until then, and Hylki left the address books to
