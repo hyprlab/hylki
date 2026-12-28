@@ -24,23 +24,17 @@ impl Sidebar {
             return;
         }
         self.update = label;
-        if self.collapsed || self.rail_on() {
+        if self.collapsed || self.account_rail {
             self.rebuild(widgets, &sender);
         } else {
             self.sync_update_button(widgets);
         }
     }
 
-    /// Whether the account rail's strip is on screen (as
-    /// `build_account_rail` decides).
-    fn rail_on(&self) -> bool {
-        self.account_rail && !self.sections.is_empty()
-    }
-
     /// The round button beside the footer, in the full classic sidebar.
     pub(super) fn sync_update_button(&self, widgets: &SidebarWidgets) {
         let button = &widgets.update_button;
-        let label = self.update.as_deref().filter(|_| !self.collapsed && !self.rail_on());
+        let label = self.update.as_deref().filter(|_| !self.collapsed && !self.account_rail);
         button.set_visible(label.is_some());
         button.set_tooltip_text(label);
         if let Some(label) = label {
