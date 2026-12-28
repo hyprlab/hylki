@@ -8,6 +8,7 @@
 
 use std::cell::Cell;
 use std::rc::Rc;
+use std::time::Duration;
 
 use futures::StreamExt as _;
 use futures::channel::mpsc::{UnboundedSender, unbounded};
@@ -25,11 +26,15 @@ use crate::ui::tokens::{
     TYPE_BODY_S, TYPE_DETAIL, ThemeMode, WEIGHT_MEDIUM,
 };
 use crate::views::blitz_pane::{
-    BlitzEmailSurface, BlitzSnapshot, SanitizePolicy, blitz_cache_key, invalidate_cached_snapshot,
-    lookup_cached_snapshot, quantize_blitz_width, render_blitz_snapshot, sanitize_email_html,
-    strip_tracking_params,
+    BlitzEmailSurface, BlitzSnapshot, MIN_DOC_WIDTH_CSS, SanitizePolicy, blitz_cache_key,
+    invalidate_cached_snapshot, lookup_cached_snapshot, quantize_blitz_width,
+    render_blitz_snapshot, sanitize_email_html, strip_tracking_params,
 };
 use crate::views::open_external_url;
+
+/// Debounce window before re-laying out an active interactive Blitz DOM during continuous
+/// window or splitter resizing (cached tiles scale smoothly via GPU in the meantime).
+const INTERACTIVE_RESIZE_DEBOUNCE_MS: u64 = 75;
 
 /// Reusable retained email-body view with off-thread async Blitz rendering + byte-weighted
 /// LRU GPU tile cache so `J`/`K` navigation never blocks the UI thread (`< 0.05ms` on cache hit).
@@ -52,6 +57,10 @@ pub struct HtmlPane {
     render_gen: u64,
     /// Active off-thread Blitz render task (dropped automatically when superseded).
     _render_task: Option<Task<()>>,
+    /// Pending debounced `(width_bucket, scale)` update for interactive Blitz during resize.
+    pending_blitz_resize: Option<(f32, f32)>,
+    /// Active debounce timer task for interactive Blitz relayout+paint after resize settles.
+    _blitz_resize_task: Option<Task<()>>,
     /// Lazily hydrated interactive Blitz DOM (created only on drag-to-select).
     blitz: Option<BlitzEmailSurface>,
     /// Currently hovered `<a href>` URL (from snapshot hitboxes or interactive Blitz).
@@ -114,6 +123,8 @@ impl HtmlPane {
             force_rerender: false,
             render_gen: 0,
             _render_task: None,
+            pending_blitz_resize: None,
+            _blitz_resize_task: None,
             blitz: None,
             hovered_link: None,
             auto_dark_enabled: true,
@@ -173,6 +184,8 @@ impl HtmlPane {
             self.force_rerender = false;
             self.render_gen = self.render_gen.wrapping_add(1);
             self._render_task = None;
+            self.pending_blitz_resize = None;
+            self._blitz_resize_task = None;
             self.press_origin = None;
             self.last_drag_point = None;
             self.doc_revision = self.doc_revision.wrapping_add(1);
@@ -251,7 +264,7 @@ impl HtmlPane {
             .measured_width
             .get()
             .unwrap_or(720.0)
-            .clamp(280.0, 1600.0);
+            .clamp(MIN_DOC_WIDTH_CSS, 1600.0);
         let width_bucket = quantize_blitz_width(measured_w);
         let existing_tiles = self
             .active_snapshot(None)
@@ -359,7 +372,7 @@ impl Render for HtmlPane {
                     let measured_w_opt = self.measured_width.get();
                     let scale = window.scale_factor();
                     let desired_key = measured_w_opt.map(|measured_w| {
-                        let width = measured_w.clamp(280.0, 1600.0);
+                        let width = measured_w.clamp(MIN_DOC_WIDTH_CSS, 1600.0);
                         blitz_cache_key(
                             raw_html,
                             width,
@@ -374,16 +387,68 @@ impl Render for HtmlPane {
                     // Defer the initial Blitz raster until the container's real width has been
                     // measured on screen so frame 1 never wastes a throwaway 720px render.
                     if let (Some(measured_w), Some(key)) = (measured_w_opt, desired_key) {
-                        let width = measured_w.clamp(280.0, 1600.0);
+                        let width = measured_w.clamp(MIN_DOC_WIDTH_CSS, 1600.0);
                         let width_bucket = quantize_blitz_width(width);
                         if let Some(blitz) = self.blitz.as_mut() {
-                            blitz.update_presentation(
-                                width_bucket,
-                                scale,
-                                self.zoom,
-                                dark_adapt,
-                                theme,
-                            );
+                            if blitz.needs_appearance_update(self.zoom, dark_adapt, theme) {
+                                // Explicit zoom/theme/dark toggle applies immediately.
+                                self.pending_blitz_resize = None;
+                                self._blitz_resize_task = None;
+                                blitz.update_presentation(
+                                    width_bucket,
+                                    scale,
+                                    self.zoom,
+                                    dark_adapt,
+                                    theme,
+                                );
+                            } else if blitz.needs_resize_update(width_bucket, scale) {
+                                // Continuous window/splitter resize: paint smoothly scaled
+                                // cached tiles immediately and debounce synchronous relayout+paint.
+                                let target = (width_bucket, scale);
+                                let already_scheduled =
+                                    self.pending_blitz_resize.is_some_and(|(pw, ps)| {
+                                        (pw - width_bucket).abs() < 0.5
+                                            && (ps - scale).abs() < 0.005
+                                    });
+                                if !already_scheduled {
+                                    self.pending_blitz_resize = Some(target);
+                                    let req_doc_rev = self.doc_revision;
+                                    let zoom = self.zoom;
+                                    let bg = cx.background_executor().clone();
+                                    self._blitz_resize_task =
+                                        Some(cx.spawn(async move |this, cx| {
+                                            bg.timer(Duration::from_millis(
+                                                INTERACTIVE_RESIZE_DEBOUNCE_MS,
+                                            ))
+                                            .await;
+                                            let _ = this.update(cx, |pane, cx| {
+                                                if pane.doc_revision == req_doc_rev
+                                                    && pane.pending_blitz_resize.is_some_and(
+                                                        |(pw, ps)| {
+                                                            (pw - width_bucket).abs() < 0.5
+                                                                && (ps - scale).abs() < 0.005
+                                                        },
+                                                    )
+                                                {
+                                                    pane.pending_blitz_resize = None;
+                                                    if let Some(blitz) = pane.blitz.as_mut() {
+                                                        blitz.update_presentation(
+                                                            width_bucket,
+                                                            scale,
+                                                            zoom,
+                                                            dark_adapt,
+                                                            theme,
+                                                        );
+                                                    }
+                                                    cx.notify();
+                                                }
+                                            });
+                                        }));
+                                }
+                            } else {
+                                self.pending_blitz_resize = None;
+                                self._blitz_resize_task = None;
+                            }
                         } else if self.snapshot_key != key || self.force_rerender {
                             self.snapshot_key = key;
                             self.force_rerender = false;
@@ -1137,6 +1202,8 @@ mod tests {
             force_rerender: false,
             render_gen: 0,
             _render_task: None,
+            pending_blitz_resize: None,
+            _blitz_resize_task: None,
             blitz: None,
             hovered_link: None,
             auto_dark_enabled: true,
@@ -1312,5 +1379,51 @@ mod tests {
 
         // Idempotent when already cleared.
         assert!(!pane.clear_drag_if_unpressed(None));
+    }
+
+    #[test]
+    fn interactive_blitz_distinguishes_resize_from_appearance_changes() {
+        let theme = crate::ui::tokens::BlitzThemeColors {
+            dark_ui: false,
+            canvas: [255, 255, 255],
+            surface_elevated: [245, 245, 245],
+            fg: [20, 20, 20],
+            fg_muted: [100, 100, 100],
+            link: [20, 115, 230],
+            border: [220, 220, 220],
+        };
+        let surface = BlitzEmailSurface::load_unpainted(
+            "<p>Resizable body</p>",
+            640.0,
+            1.0,
+            1.0,
+            false,
+            false,
+            theme,
+            None,
+        );
+        assert!(!surface.needs_resize_update(640.0, 1.0));
+        assert!(!surface.needs_appearance_update(1.0, false, theme));
+
+        // Width change only -> resize path (debounced), not appearance path.
+        assert!(surface.needs_resize_update(480.0, 1.0));
+        assert!(!surface.needs_appearance_update(1.0, false, theme));
+
+        // Narrow 180px split width is also accepted without clamping back up to 280px.
+        let narrow = BlitzEmailSurface::load_unpainted(
+            "<p>Narrow split</p>",
+            180.0,
+            1.0,
+            1.0,
+            false,
+            false,
+            theme,
+            None,
+        );
+        assert_eq!(narrow.css_width, MIN_DOC_WIDTH_CSS);
+
+        // Zoom/dark change -> appearance path (immediate).
+        assert!(surface.needs_appearance_update(1.2, false, theme));
+        assert!(surface.needs_appearance_update(1.0, true, theme));
     }
 }

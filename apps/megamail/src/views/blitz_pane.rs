@@ -15,6 +15,7 @@
 use std::collections::{HashMap, VecDeque};
 use std::hash::{Hash as _, Hasher as _};
 use std::io::Read as _;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex, OnceLock};
 use std::time::Duration;
 
@@ -43,6 +44,8 @@ use crate::ui::tokens::{
 const TILE_HEIGHT_CSS: f32 = 1024.0;
 /// Cap rendered document height to protect RAM on pathological emails.
 const MAX_DOC_HEIGHT_CSS: f32 = 16_384.0;
+/// Minimum CSS layout width (unified with Composer's narrow split preview `180..=960` clamp).
+pub const MIN_DOC_WIDTH_CSS: f32 = 180.0;
 /// Cap rendered document width (including wide overflowing tables) to bound tile memory.
 const MAX_DOC_WIDTH_CSS: f32 = 2400.0;
 /// Maximum remote image bytes accepted per URL.
@@ -287,8 +290,8 @@ fn snapshot_lru() -> &'static Mutex<SnapshotLru> {
 /// Quantize a CSS width into 16px buckets so tiny resize jitter reuses cached rasters.
 #[must_use]
 pub fn quantize_blitz_width(css_width: f32) -> f32 {
-    ((css_width.clamp(280.0, MAX_DOC_WIDTH_CSS) / 16.0).round() * 16.0)
-        .clamp(280.0, MAX_DOC_WIDTH_CSS)
+    ((css_width.clamp(MIN_DOC_WIDTH_CSS, MAX_DOC_WIDTH_CSS) / 16.0).round() * 16.0)
+        .clamp(MIN_DOC_WIDTH_CSS, MAX_DOC_WIDTH_CSS)
 }
 
 /// Stable cache key for a Blitz render configuration (quantizes width to 16px buckets
@@ -354,7 +357,7 @@ pub fn render_blitz_snapshot(
     }
     let width_bucket = quantize_blitz_width(css_width);
     let rendered = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
-        let surface = BlitzEmailSurface::load(
+        let surface = BlitzEmailSurface::load_with_invalidate_key(
             raw_html,
             width_bucket,
             scale,
@@ -363,6 +366,7 @@ pub fn render_blitz_snapshot(
             dark_adapt,
             theme,
             wakeup_tx,
+            Some(key),
         );
         BlitzSnapshot {
             key,
@@ -395,13 +399,164 @@ pub fn render_blitz_snapshot(
     snapshot
 }
 
+/// Decode an inline RFC 2397 `data:` URI (base64 or percent-encoded) synchronously.
+/// Rejects active HTML/JS media types and oversized payloads (`> MAX_IMAGE_BYTES`).
+fn decode_data_uri(url: &str) -> Result<Vec<u8>, &'static str> {
+    let rest = url
+        .strip_prefix("data:")
+        .or_else(|| {
+            url.get(..5)
+                .filter(|p| p.eq_ignore_ascii_case("data:"))
+                .map(|_| &url[5..])
+        })
+        .ok_or("not a data URI")?;
+    let (meta, payload) = rest.split_once(',').ok_or("missing comma in data URI")?;
+
+    let mut is_base64 = false;
+    let mut parts = meta.split(';');
+    let media_type = parts
+        .next()
+        .map(str::trim)
+        .unwrap_or("")
+        .to_ascii_lowercase();
+    if matches!(
+        media_type.as_str(),
+        "text/html" | "application/xhtml+xml" | "text/javascript" | "application/javascript"
+    ) {
+        return Err("blocked active data URI media type");
+    }
+    for param in parts {
+        if param.trim().eq_ignore_ascii_case("base64") {
+            is_base64 = true;
+        }
+    }
+
+    if is_base64 {
+        let unescaped = if payload.contains('%') {
+            percent_decode_bytes(payload)?
+        } else {
+            payload.as_bytes().to_vec()
+        };
+        decode_base64(&unescaped)
+    } else {
+        percent_decode_bytes(payload)
+    }
+}
+
+fn hex_nibble(b: u8) -> Option<u8> {
+    match b {
+        b'0'..=b'9' => Some(b - b'0'),
+        b'a'..=b'f' => Some(b - b'a' + 10),
+        b'A'..=b'F' => Some(b - b'A' + 10),
+        _ => None,
+    }
+}
+
+fn percent_decode_bytes(s: &str) -> Result<Vec<u8>, &'static str> {
+    let bytes = s.as_bytes();
+    let mut out = Vec::with_capacity(bytes.len().min(MAX_IMAGE_BYTES));
+    let mut i = 0;
+    while i < bytes.len() {
+        if bytes[i] == b'%'
+            && i + 2 < bytes.len()
+            && let (Some(hi), Some(lo)) = (hex_nibble(bytes[i + 1]), hex_nibble(bytes[i + 2]))
+        {
+            out.push((hi << 4) | lo);
+            i += 3;
+        } else {
+            out.push(bytes[i]);
+            i += 1;
+        }
+        if out.len() > MAX_IMAGE_BYTES {
+            return Err("data URI exceeds size limit");
+        }
+    }
+    Ok(out)
+}
+
+fn decode_base64(input: &[u8]) -> Result<Vec<u8>, &'static str> {
+    let mut out = Vec::with_capacity(((input.len() / 4) * 3).min(MAX_IMAGE_BYTES));
+    let mut buf = [0u8; 4];
+    let mut count = 0usize;
+    let mut pad = 0usize;
+
+    for &b in input {
+        if b.is_ascii_whitespace() {
+            continue;
+        }
+        let val = match b {
+            b'A'..=b'Z' => b - b'A',
+            b'a'..=b'z' => b - b'a' + 26,
+            b'0'..=b'9' => b - b'0' + 52,
+            b'+' | b'-' => 62,
+            b'/' | b'_' => 63,
+            b'=' => {
+                pad += 1;
+                buf[count] = 0;
+                count += 1;
+                if count == 4 {
+                    flush_b64_quad(&buf, pad, &mut out)?;
+                    count = 0;
+                    pad = 0;
+                }
+                continue;
+            }
+            _ => return Err("invalid base64 byte"),
+        };
+        if pad > 0 {
+            return Err("unexpected data after base64 padding");
+        }
+        buf[count] = val;
+        count += 1;
+        if count == 4 {
+            flush_b64_quad(&buf, 0, &mut out)?;
+            count = 0;
+        }
+    }
+
+    if count > 0 {
+        if count == 1 {
+            return Err("truncated base64 payload");
+        }
+        while count < 4 {
+            buf[count] = 0;
+            count += 1;
+            pad += 1;
+        }
+        flush_b64_quad(&buf, pad, &mut out)?;
+    }
+
+    Ok(out)
+}
+
+fn flush_b64_quad(buf: &[u8; 4], pad: usize, out: &mut Vec<u8>) -> Result<(), &'static str> {
+    if pad > 2 {
+        return Err("invalid base64 padding");
+    }
+    out.push((buf[0] << 2) | (buf[1] >> 4));
+    if pad < 2 {
+        out.push((buf[1] << 4) | (buf[2] >> 2));
+    }
+    if pad == 0 {
+        out.push((buf[2] << 6) | buf[3]);
+    }
+    if out.len() > MAX_IMAGE_BYTES {
+        return Err("decoded data URI exceeds size limit");
+    }
+    Ok(())
+}
+
 /// Async network provider for Blitz email documents:
+/// - Decodes inline `data:` image URIs synchronously regardless of `images_allowed`
 /// - Serves cached remote images synchronously (0ms on revisit)
 /// - Rejects external stylesheets immediately so dead CDN `<link>` tags never block painting
-/// - Fetches allowed remote `http`/`https` images off-thread via `ureq` and signals `wakeup_tx`
+/// - Fetches allowed remote `http`/`https` images off-thread via `ureq`, invalidating any
+///   stale cached snapshot and signaling `wakeup_tx` on completion
 struct EmailNetProvider {
     images_allowed: bool,
     wakeup_tx: Option<UnboundedSender<()>>,
+    invalidate_key: Option<u64>,
+    sync_loaded: Arc<AtomicBool>,
 }
 
 impl NetProvider for EmailNetProvider {
@@ -409,13 +564,33 @@ impl NetProvider for EmailNetProvider {
         let url_str = request.url.to_string();
         let scheme = request.url.scheme();
 
-        // Never stall on remote CSS stylesheets or non-HTTP(S) schemes.
+        // Never stall on remote CSS stylesheets.
         let is_stylesheet = request
             .headers
             .get("accept")
             .and_then(|v| v.to_str().ok())
             .is_some_and(|v| v.starts_with("text/css"));
-        if is_stylesheet || (scheme != "http" && scheme != "https") {
+        if is_stylesheet {
+            handler.error(url_str, "blocked external email stylesheet".into());
+            return;
+        }
+
+        // Inline `data:` image URIs (e.g. embedded PNG/SVG signature logos) ALWAYS load
+        // instantly and synchronously even when remote HTTP(S) images are disabled.
+        if scheme == "data" {
+            match decode_data_uri(&url_str) {
+                Ok(bytes) => {
+                    self.sync_loaded.store(true, Ordering::Release);
+                    handler.bytes(url_str, Bytes::from(bytes));
+                }
+                Err(reason) => {
+                    handler.error(url_str, reason.into());
+                }
+            }
+            return;
+        }
+
+        if scheme != "http" && scheme != "https" {
             handler.error(url_str, "blocked non-image email resource".into());
             return;
         }
@@ -429,11 +604,13 @@ impl NetProvider for EmailNetProvider {
         if let Ok(cache) = remote_image_cache().lock()
             && let Some(bytes) = cache.get(&url_str)
         {
+            self.sync_loaded.store(true, Ordering::Release);
             handler.bytes(url_str, bytes.clone());
             return;
         }
 
         let wakeup_tx = self.wakeup_tx.clone();
+        let invalidate_key = self.invalidate_key;
         std::thread::spawn(move || match shared_http_agent().get(&url_str).call() {
             Ok(resp) => {
                 let mut buf = Vec::new();
@@ -453,6 +630,9 @@ impl NetProvider for EmailNetProvider {
                         cache.insert(url_str.clone(), bytes.clone());
                     }
                     handler.bytes(url_str, bytes);
+                    if let Some(key) = invalidate_key {
+                        invalidate_cached_snapshot(key);
+                    }
                     if let Some(tx) = wakeup_tx {
                         let _ = tx.unbounded_send(());
                     }
@@ -473,6 +653,7 @@ pub struct BlitzEmailSurface {
     dark_sheet: Option<UserAgentStylesheet>,
     base_canvas_sheet: Option<UserAgentStylesheet>,
     indexed_for_dark: bool,
+    sync_loaded: Arc<AtomicBool>,
     pub tiles: Vec<RenderedTile>,
     pub css_width: f32,
     pub render_css_w: f32,
@@ -491,6 +672,7 @@ pub struct BlitzEmailSurface {
 
 impl BlitzEmailSurface {
     /// Parse, sanitize, resolve, adapt appearance, and rasterize an HTML email into GPU tiles.
+    #[cfg(test)]
     #[allow(clippy::too_many_arguments)]
     pub fn load(
         raw_html: &str,
@@ -502,7 +684,7 @@ impl BlitzEmailSurface {
         theme: BlitzThemeColors,
         wakeup_tx: Option<UnboundedSender<()>>,
     ) -> Self {
-        let mut surface = Self::load_unpainted(
+        Self::load_with_invalidate_key(
             raw_html,
             css_width,
             scale,
@@ -511,6 +693,32 @@ impl BlitzEmailSurface {
             dark_adapt,
             theme,
             wakeup_tx,
+            None,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn load_with_invalidate_key(
+        raw_html: &str,
+        css_width: f32,
+        scale: f32,
+        zoom: f32,
+        images_allowed: bool,
+        dark_adapt: bool,
+        theme: BlitzThemeColors,
+        wakeup_tx: Option<UnboundedSender<()>>,
+        invalidate_key: Option<u64>,
+    ) -> Self {
+        let mut surface = Self::load_unpainted_inner(
+            raw_html,
+            css_width,
+            scale,
+            zoom,
+            images_allowed,
+            dark_adapt,
+            theme,
+            wakeup_tx,
+            invalidate_key,
         );
         surface.repaint_tiles();
         surface
@@ -561,8 +769,33 @@ impl BlitzEmailSurface {
         theme: BlitzThemeColors,
         wakeup_tx: Option<UnboundedSender<()>>,
     ) -> Self {
+        Self::load_unpainted_inner(
+            raw_html,
+            css_width,
+            scale,
+            zoom,
+            images_allowed,
+            dark_adapt,
+            theme,
+            wakeup_tx,
+            None,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn load_unpainted_inner(
+        raw_html: &str,
+        css_width: f32,
+        scale: f32,
+        zoom: f32,
+        images_allowed: bool,
+        dark_adapt: bool,
+        theme: BlitzThemeColors,
+        wakeup_tx: Option<UnboundedSender<()>>,
+        invalidate_key: Option<u64>,
+    ) -> Self {
         let clean = sanitize_email_html_for_blitz(raw_html);
-        let width_clamped = css_width.clamp(280.0, MAX_DOC_WIDTH_CSS);
+        let width_clamped = css_width.clamp(MIN_DOC_WIDTH_CSS, MAX_DOC_WIDTH_CSS);
         let eff_scale = (scale * zoom).clamp(0.5, 4.0);
         let color_scheme = if dark_adapt {
             ColorScheme::Dark
@@ -580,9 +813,12 @@ impl BlitzEmailSurface {
             zoom: 1.0,
         };
 
+        let sync_loaded = Arc::new(AtomicBool::new(false));
         let net_provider: Arc<dyn NetProvider> = Arc::new(EmailNetProvider {
             images_allowed,
             wakeup_tx,
+            invalidate_key,
+            sync_loaded: Arc::clone(&sync_loaded),
         });
 
         let ua_stylesheets = base_ua_stylesheets();
@@ -602,6 +838,7 @@ impl BlitzEmailSurface {
             dark_sheet: None,
             base_canvas_sheet: None,
             indexed_for_dark: false,
+            sync_loaded,
             tiles: Vec::new(),
             css_width: width_clamped,
             render_css_w: width_clamped,
@@ -621,6 +858,24 @@ impl BlitzEmailSurface {
         surface
     }
 
+    /// Whether viewport width or HiDPI scale changed enough to warrant a relayout+repaint.
+    #[must_use]
+    pub fn needs_resize_update(&self, css_width: f32, scale: f32) -> bool {
+        let width_clamped = css_width.clamp(MIN_DOC_WIDTH_CSS, MAX_DOC_WIDTH_CSS);
+        (self.css_width - width_clamped).abs() > 2.0 || (self.scale - scale).abs() > 0.01
+    }
+
+    /// Whether explicit appearance controls (zoom, auto-dark, or theme colors) changed.
+    #[must_use]
+    pub fn needs_appearance_update(
+        &self,
+        zoom: f32,
+        dark_adapt: bool,
+        theme: BlitzThemeColors,
+    ) -> bool {
+        (self.zoom - zoom).abs() > 0.01 || self.dark_adapt != dark_adapt || self.theme != theme
+    }
+
     /// Re-resolve layout and appearance when viewport width, zoom, scale, or dark adaptation changes.
     pub fn update_presentation(
         &mut self,
@@ -630,16 +885,12 @@ impl BlitzEmailSurface {
         dark_adapt: bool,
         theme: BlitzThemeColors,
     ) {
-        let width_clamped = css_width.clamp(280.0, MAX_DOC_WIDTH_CSS);
-        let changed = (self.css_width - width_clamped).abs() > 2.0
-            || (self.scale - scale).abs() > 0.01
-            || (self.zoom - zoom).abs() > 0.01
-            || self.dark_adapt != dark_adapt
-            || self.theme != theme;
-        if !changed {
+        if !self.needs_resize_update(css_width, scale)
+            && !self.needs_appearance_update(zoom, dark_adapt, theme)
+        {
             return;
         }
-        self.css_width = width_clamped;
+        self.css_width = css_width.clamp(MIN_DOC_WIDTH_CSS, MAX_DOC_WIDTH_CSS);
         self.scale = scale;
         self.zoom = zoom;
         self.dark_adapt = dark_adapt;
@@ -701,7 +952,14 @@ impl BlitzEmailSurface {
             self.base_canvas_sheet = Some(sheet);
         }
 
+        self.sync_loaded.store(false, Ordering::Release);
         self.doc.resolve_at_frame_time();
+        // If any synchronous CSS background `data:` URI or cached image resolved during
+        // damage propagation, run one extra frame resolve so its decoded pixels & intrinsic
+        // size are ingested before tile rasterization.
+        if self.sync_loaded.swap(false, Ordering::AcqRel) {
+            self.doc.resolve_at_frame_time();
+        }
 
         if self.dark_adapt {
             self.index_elements_once();
@@ -710,7 +968,14 @@ impl BlitzEmailSurface {
                 let sheet = UserAgentStylesheet::parse(&overrides_css);
                 self.doc.add_user_agent_stylesheet(sheet.clone());
                 self.dark_sheet = Some(sheet);
+                self.sync_loaded.store(false, Ordering::Release);
                 self.doc.resolve_at_frame_time();
+                // If any synchronous CSS background `data:` URI or cached image resolved during
+                // damage propagation, run one extra frame resolve so its decoded pixels & intrinsic
+                // size are ingested before tile rasterization.
+                if self.sync_loaded.swap(false, Ordering::AcqRel) {
+                    self.doc.resolve_at_frame_time();
+                }
             }
         }
 
@@ -1049,16 +1314,34 @@ impl BlitzEmailSurface {
     }
 }
 
-/// One-shot helper for rendering a static Blitz HTML preview (used by Composer's Live Preview).
-/// Uses the global 64-entry LRU cache so unchanged previews return in `< 0.05ms`.
-pub fn render_static_preview_tiles(
+/// Render a static Blitz HTML preview with explicit remote-image policy and optional
+/// async-image wakeup channel.
+///
+/// Inline `data:` image URIs (e.g. embedded PNG/SVG signature logos) always load instantly
+/// and synchronously even when `allow_remote_images` is `false`. Remote `http`/`https`
+/// fetches are blocked when `allow_remote_images` is `false`; when `true`, completed fetches
+/// invalidate the cached snapshot and signal `wakeup_tx` so callers repaint cleanly.
+#[allow(clippy::too_many_arguments)]
+pub fn render_static_html_with_policy(
     html: &str,
     css_width: f32,
     scale: f32,
     dark_adapt: bool,
     theme: BlitzThemeColors,
+    allow_remote_images: bool,
+    wakeup_tx: Option<UnboundedSender<()>>,
 ) -> Vec<RenderedTile> {
-    render_blitz_snapshot(html, css_width, scale, 1.0, true, dark_adapt, theme, None).tiles
+    render_blitz_snapshot(
+        html,
+        css_width,
+        scale,
+        1.0,
+        allow_remote_images,
+        dark_adapt,
+        theme,
+        wakeup_tx,
+    )
+    .tiles
 }
 
 /// Strip common email link tracking query parameters (`utm_*`, `fbclid`, `gclid`, `mc_*`, etc.)
@@ -2100,6 +2383,118 @@ mod tests {
             cta_fg,
             Some([0xff, 0xff, 0xff]),
             "white CTA button text must stay untouched"
+        );
+    }
+
+    #[test]
+    fn quantize_blitz_width_honors_narrow_180px_floor_and_16px_buckets() {
+        assert_eq!(quantize_blitz_width(120.0), MIN_DOC_WIDTH_CSS);
+        assert_eq!(quantize_blitz_width(180.0), 180.0);
+        assert_eq!(quantize_blitz_width(192.0), 192.0);
+        assert_eq!(quantize_blitz_width(201.0), 208.0);
+        assert_eq!(quantize_blitz_width(5000.0), MAX_DOC_WIDTH_CSS);
+    }
+
+    #[test]
+    fn decode_data_uri_handles_base64_and_svg_and_blocks_html() {
+        // 1x1 red PNG
+        const PNG_1X1_B64: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==";
+        let uri = format!("data:image/png;base64,{PNG_1X1_B64}");
+        let bytes = decode_data_uri(&uri).expect("valid base64 PNG data URI");
+        assert!(bytes.starts_with(&[0x89, b'P', b'N', b'G', 0x0D, 0x0A, 0x1A, 0x0A]));
+
+        let svg = decode_data_uri("data:image/svg+xml,%3Csvg%20width%3D%224%22/%3E")
+            .expect("valid percent-encoded SVG data URI");
+        assert_eq!(svg, b"<svg width=\"4\"/>");
+
+        assert!(
+            decode_data_uri("data:text/html;base64,PHNjcmlwdD48L3NjcmlwdD4=").is_err(),
+            "data:text/html must be blocked"
+        );
+    }
+
+    #[test]
+    fn static_html_policy_loads_data_uri_sync_even_when_remote_images_blocked() {
+        const PNG_1X1_B64: &str = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==";
+        let html = format!(
+            r#"<html><body style="margin:0;padding:8px;">
+                <img src="data:image/png;base64,{PNG_1X1_B64}" width="24" height="24" alt="logo">
+                <img src="https://blocked.invalid/tracker.png" width="1" height="1" alt="remote">
+            </body></html>"#
+        );
+        let theme = BlitzThemeColors {
+            dark_ui: false,
+            canvas: [255, 255, 255],
+            surface_elevated: [245, 245, 245],
+            fg: [20, 20, 20],
+            fg_muted: [100, 100, 100],
+            link: [20, 115, 230],
+            border: [220, 220, 220],
+        };
+
+        let tiles = render_static_html_with_policy(&html, 200.0, 1.0, false, theme, false, None);
+        assert!(!tiles.is_empty(), "static preview must produce tiles");
+        assert!(
+            (tiles[0].css_w - 208.0).abs() < 1.0,
+            "narrow width should respect 180px+ 16px buckets, got {}",
+            tiles[0].css_w
+        );
+
+        // Verify EmailNetProvider serves data: synchronously and blocks https: when disabled.
+        struct TestHandler {
+            got_bytes: Arc<Mutex<Option<usize>>>,
+            got_error: Arc<Mutex<Option<String>>>,
+        }
+        impl NetHandler for TestHandler {
+            fn bytes(self: Box<Self>, _url: String, data: Bytes) {
+                *self.got_bytes.lock().unwrap() = Some(data.len());
+            }
+            fn error(self: Box<Self>, _url: String, error: String) {
+                *self.got_error.lock().unwrap() = Some(error);
+            }
+        }
+
+        let provider = EmailNetProvider {
+            images_allowed: false,
+            wakeup_tx: None,
+            invalidate_key: None,
+            sync_loaded: Arc::new(AtomicBool::new(false)),
+        };
+
+        let data_bytes = Arc::new(Mutex::new(None));
+        let data_err = Arc::new(Mutex::new(None));
+        let data_url =
+            blitz_traits::net::Url::parse(&format!("data:image/png;base64,{PNG_1X1_B64}")).unwrap();
+        provider.fetch(
+            0,
+            Request::get(data_url),
+            Box::new(TestHandler {
+                got_bytes: Arc::clone(&data_bytes),
+                got_error: Arc::clone(&data_err),
+            }),
+        );
+        assert!(
+            data_bytes.lock().unwrap().is_some_and(|n| n > 0),
+            "data: image must load synchronously when remote images are disabled"
+        );
+        assert!(data_err.lock().unwrap().is_none());
+
+        let remote_bytes = Arc::new(Mutex::new(None));
+        let remote_err = Arc::new(Mutex::new(None));
+        let remote_url =
+            blitz_traits::net::Url::parse("https://blocked.invalid/tracker.png").unwrap();
+        provider.fetch(
+            0,
+            Request::get(remote_url),
+            Box::new(TestHandler {
+                got_bytes: Arc::clone(&remote_bytes),
+                got_error: Arc::clone(&remote_err),
+            }),
+        );
+        assert!(remote_bytes.lock().unwrap().is_none());
+        assert!(
+            remote_err.lock().unwrap().is_some(),
+            "remote https: image must be blocked when allow_remote_images == false"
         );
     }
 }

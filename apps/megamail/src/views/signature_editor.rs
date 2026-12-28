@@ -2,6 +2,10 @@
 //! across both [`ComposerView`](super::composer::ComposerView) and
 //! [`SettingsModal`](super::settings_modal::SettingsModal).
 
+use std::cell::RefCell;
+use std::collections::VecDeque;
+use std::collections::hash_map::DefaultHasher;
+use std::hash::{Hash as _, Hasher as _};
 use std::rc::Rc;
 
 use gpui_kit::component::Sizable as _;
@@ -16,10 +20,113 @@ use gpui_kit::{
 use crate::store::{ComposeFont, EmailSignature, QuickSnippet, SignatureStyle, TextAlign};
 use crate::ui::atoms::{action_btn, input_shell, row_bond, row_peer};
 use crate::ui::tokens::{
-    ButtonTone, RADIUS_MD, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12, SurfaceLayer,
-    TYPE_DETAIL, ThemeMode, WEIGHT_MEDIUM, parse_css_color,
+    BlitzThemeColors, ButtonTone, RADIUS_MD, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12,
+    SurfaceLayer, TYPE_DETAIL, ThemeMode, WEIGHT_MEDIUM, parse_css_color,
 };
-use crate::views::blitz_pane::render_static_preview_tiles;
+use crate::views::blitz_pane::{
+    MIN_DOC_WIDTH_CSS, RenderedTile, quantize_blitz_width, render_static_html_with_policy,
+};
+
+const SIG_PREVIEW_CACHE_CAP: usize = 8;
+const SIG_PREVIEW_MIN_HEIGHT_PX: f32 = 88.0;
+const SIG_PREVIEW_MIN_SCROLL_CAP_PX: f32 = 240.0;
+const SIG_PREVIEW_MAX_SCROLL_CAP_PX: f32 = 480.0;
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+struct SignaturePreviewKey {
+    sig_hash: u64,
+    width_bucket: u32,
+    scale_centi: u32,
+    dark_preview: bool,
+    canvas: [u8; 3],
+    fg: [u8; 3],
+    link: [u8; 3],
+}
+
+fn signature_content_hash(sig: &EmailSignature) -> u64 {
+    let mut h = DefaultHasher::new();
+    (sig.style as u8).hash(&mut h);
+    sig.full_name.hash(&mut h);
+    sig.role.hash(&mut h);
+    sig.company.hash(&mut h);
+    sig.website.hash(&mut h);
+    sig.tagline.hash(&mut h);
+    sig.accent_hex.hash(&mut h);
+    sig.raw_html.hash(&mut h);
+    h.finish()
+}
+
+thread_local! {
+    static SIG_PREVIEW_CACHE: RefCell<VecDeque<(SignaturePreviewKey, Vec<RenderedTile>)>> =
+        RefCell::new(VecDeque::with_capacity(SIG_PREVIEW_CACHE_CAP));
+}
+
+fn cached_signature_preview_tiles(
+    sig: &EmailSignature,
+    css_width: f32,
+    scale: f32,
+    dark_preview: bool,
+    theme: BlitzThemeColors,
+) -> (u64, Vec<RenderedTile>) {
+    let width_bucket = quantize_blitz_width(css_width.clamp(MIN_DOC_WIDTH_CSS, 760.0));
+    let clamped_scale = scale.clamp(1.0, 2.5);
+    let sig_hash = signature_content_hash(sig);
+    let key = SignaturePreviewKey {
+        sig_hash,
+        width_bucket: width_bucket as u32,
+        scale_centi: (clamped_scale * 100.0).round() as u32,
+        dark_preview,
+        canvas: theme.canvas,
+        fg: theme.fg,
+        link: theme.link,
+    };
+
+    if let Some(hit) = SIG_PREVIEW_CACHE.with(|cache| {
+        let mut guard = cache.borrow_mut();
+        if let Some(pos) = guard.iter().position(|(k, _)| *k == key) {
+            let entry = guard.remove(pos)?;
+            let tiles = entry.1.clone();
+            guard.push_back(entry);
+            Some(tiles)
+        } else {
+            None
+        }
+    }) {
+        return (sig_hash, hit);
+    }
+
+    let raw_html = sig.to_html();
+    let wrapped = format!(
+        "<!doctype html><html><head><meta charset=\"utf-8\"><style>\
+         html, body {{ margin: 0; padding: 10px 14px; background: #FFFFFF; color: #18181B; \
+           font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif; \
+           font-size: 13.5px; line-height: 1.45; }}\
+         body > div:first-child {{ margin-top: 0 !important; }}\
+         img {{ max-width: 100%; height: auto; }}\
+         </style></head><body>{raw_html}</body></html>"
+    );
+    // Inline `data:` image URIs (e.g. embedded PNG/SVG logos) load synchronously while
+    // blocking unrequested remote HTTP(S) fetches inside the signature preview card.
+    let tiles = render_static_html_with_policy(
+        &wrapped,
+        width_bucket,
+        clamped_scale,
+        dark_preview,
+        theme,
+        false,
+        None,
+    );
+
+    SIG_PREVIEW_CACHE.with(|cache| {
+        let mut guard = cache.borrow_mut();
+        if guard.len() >= SIG_PREVIEW_CACHE_CAP {
+            guard.pop_front();
+        }
+        guard.push_back((key, tiles.clone()));
+    });
+
+    (sig_hash, tiles)
+}
 
 /// Curated email-safe brand accent swatches shared by Signature Studio & Settings.
 pub const SIG_ACCENT_HEXES: [&str; 6] = [
@@ -58,7 +165,8 @@ pub fn signature_subtitle(sig: &EmailSignature) -> String {
 
 /// Render a real pixel-accurate Blitz HTML/CSS preview of an [`EmailSignature`]
 /// (including embedded PNG/SVG logos, brand colors, tables, and borders) inside a
-/// clean paper-light or auto-dark card. Uses the global Blitz LRU cache (`< 0.05ms` hit).
+/// scrollable paper-light or auto-dark card. Caches rendered tiles by signature content
+/// hash and quantized width so unchanged frames skip HTML generation & Blitz layout/paint.
 pub fn render_live_signature_surface(
     sig: &EmailSignature,
     tokens: &S2Tokens,
@@ -67,29 +175,19 @@ pub fn render_live_signature_surface(
     dark_preview: bool,
     max_height_px: f32,
 ) -> Div {
-    let raw_html = sig.to_html();
-    let wrapped = format!(
-        "<!doctype html><html><head><meta charset=\"utf-8\"><style>\
-         html, body {{ margin: 0; padding: 10px 14px; background: #FFFFFF; color: #18181B; \
-           font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', system-ui, sans-serif; \
-           font-size: 13.5px; line-height: 1.45; }}\
-         body > div:first-child {{ margin-top: 0 !important; }}\
-         img {{ max-width: 100%; height: auto; }}\
-         </style></head><body>{raw_html}</body></html>"
-    );
-    let tiles = render_static_preview_tiles(
-        &wrapped,
-        css_width.clamp(320.0, 760.0),
-        scale.clamp(1.0, 2.5),
-        dark_preview,
-        tokens.blitz_theme(),
-    );
+    let (sig_hash, tiles) =
+        cached_signature_preview_tiles(sig, css_width, scale, dark_preview, tokens.blitz_theme());
 
     let paper_bg = if dark_preview {
         tokens.surface(SurfaceLayer::Layer2)
     } else {
         S2Tokens::for_mode(ThemeMode::Light).surface(SurfaceLayer::Layer2)
     };
+
+    let content_h: f32 = tiles.iter().map(|t| t.css_h).sum();
+    let max_h = max_height_px.clamp(SIG_PREVIEW_MIN_SCROLL_CAP_PX, SIG_PREVIEW_MAX_SCROLL_CAP_PX);
+    let min_h = SIG_PREVIEW_MIN_HEIGHT_PX.min(max_h);
+    let viewport_h = content_h.clamp(min_h, max_h);
 
     let mut tile_col = div().w_full().flex().flex_col();
     for tile in tiles {
@@ -106,13 +204,20 @@ pub fn render_live_signature_surface(
 
     div()
         .w_full()
-        .max_h(px(max_height_px))
-        .overflow_hidden()
         .rounded(px(RADIUS_MD))
         .bg(paper_bg)
         .border_1()
         .border_color(tokens.border)
-        .child(tile_col)
+        .child(
+            div()
+                .id(("sig-live-preview-scroll", sig_hash))
+                .w_full()
+                .min_h(px(min_h))
+                .max_h(px(max_h))
+                .h(px(viewport_h))
+                .overflow_y_scroll()
+                .child(tile_col),
+        )
 }
 
 /// Shared form controller for creating and editing structured or custom HTML signatures.
@@ -343,7 +448,7 @@ impl SignatureForm {
             );
 
         let preview_card =
-            render_live_signature_surface(&live_sig, tokens, preview_width, scale, dark, 240.0);
+            render_live_signature_surface(&live_sig, tokens, preview_width, scale, dark, 320.0);
 
         let mut col = div()
             .w_full()
@@ -629,5 +734,50 @@ impl TemplateForm {
                 .min_w_0()
                 .p_0(),
             )
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::sync::Arc;
+
+    use super::*;
+
+    #[test]
+    fn signature_preview_cache_reuses_tiles_on_unchanged_hash_and_width() {
+        let theme = BlitzThemeColors {
+            dark_ui: false,
+            canvas: [255, 255, 255],
+            surface_elevated: [245, 245, 245],
+            fg: [20, 20, 20],
+            fg_muted: [100, 100, 100],
+            link: [20, 115, 230],
+            border: [220, 220, 220],
+        };
+        let mut sig = EmailSignature {
+            full_name: "Daniel Matari".into(),
+            role: "Founder".into(),
+            company: "Matari Audio".into(),
+            ..EmailSignature::default()
+        };
+
+        let (h1, tiles1) = cached_signature_preview_tiles(&sig, 420.0, 1.0, false, theme);
+        assert!(!tiles1.is_empty());
+
+        // Same signature + width within the same 16px bucket -> cache hit (identical Arc).
+        let (h2, tiles2) = cached_signature_preview_tiles(&sig, 421.0, 1.0, false, theme);
+        assert_eq!(h1, h2);
+        assert_eq!(tiles1.len(), tiles2.len());
+        assert!(
+            Arc::ptr_eq(&tiles1[0].image, &tiles2[0].image),
+            "unchanged signature & width bucket must reuse cached RenderImage"
+        );
+
+        // Editing signature text invalidates the cache key.
+        sig.role = "DSP Architect".into();
+        let (h3, tiles3) = cached_signature_preview_tiles(&sig, 420.0, 1.0, false, theme);
+        assert_ne!(h1, h3);
+        assert!(!tiles3.is_empty());
+        assert!(!Arc::ptr_eq(&tiles1[0].image, &tiles3[0].image));
     }
 }

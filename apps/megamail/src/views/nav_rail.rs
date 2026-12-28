@@ -2,6 +2,7 @@
 //! Account Switcher dropdown and tooltip-enabled controls.
 
 use gpui_kit::component::menu::{DropdownMenu as _, PopupMenuItem};
+use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::{IconName, Selectable as _};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
@@ -21,6 +22,8 @@ use crate::ui::tokens::{ButtonTone, S2Tokens, SurfaceLayer, TYPE_TITLE_M, WEIGHT
 pub enum NavEvent {
     Compose,
     OpenAgentDraft(String),
+    OpenAgentDraftQueue,
+    MassMail,
     FolderSelected,
     OpenFiles,
     OpenSubscriptions,
@@ -40,7 +43,15 @@ impl EventEmitter<NavEvent> for NavRailView {}
 
 impl NavRailView {
     pub fn new(store: Entity<MailStore>, cx: &mut Context<Self>) -> Self {
-        let obs = cx.observe(&store, |_, _, cx| cx.notify());
+        let revision = |s: &MailStore| (s.list_version(), s.prefs_version(), s.nav_version());
+        let mut previous = revision(store.read(cx));
+        let obs = cx.observe(&store, move |_, store, cx| {
+            let next = revision(store.read(cx));
+            if previous != next {
+                previous = next;
+                cx.notify();
+            }
+        });
         Self {
             store,
             subscriptions_active: false,
@@ -103,7 +114,7 @@ impl Render for NavRailView {
             .iter()
             .filter(|s| !s.unsubscribed)
             .count();
-        let agent_drafts: Vec<_> = store.agent_drafts().to_vec();
+        let agent_drafts: Vec<_> = store.agent_draft_summaries();
         let is_demo = store.is_demo();
 
         let store_handle = self.store.clone();
@@ -405,23 +416,35 @@ impl Render for NavRailView {
         if !agent_drafts.is_empty() {
             folder_col =
                 folder_col.child(div().py(px(tokens.gap_peer())).child(hairline_h(&tokens)));
-            if !collapsed {
-                folder_col = folder_col.child(section_header(
-                    &tokens,
-                    &format!("Agent Drafts ({})", agent_drafts.len()),
-                ));
-            }
-            for (idx, ad) in agent_drafts
-                .iter()
-                .take(if collapsed { 1 } else { 5 })
-                .enumerate()
-            {
+            let queue = rail.clone();
+            let label = format!("Review Queue ({})", agent_drafts.len());
+            folder_col = folder_col.child(
+                kit_btn(
+                    "review-queue",
+                    ButtonTone::Secondary,
+                    Some(icons::sparkles()),
+                    (!collapsed).then_some(label.as_str()),
+                    Some(&label),
+                )
+                .w_full()
+                .on_click(move |_, _, cx| {
+                    queue.update(cx, |_, cx| cx.emit(NavEvent::OpenAgentDraftQueue))
+                }),
+            );
+            let mut draft_list = div()
+                .id("agent-draft-list")
+                .w_full()
+                .max_h(px(220.))
+                .flex_shrink_0()
+                .flex()
+                .flex_col();
+            for (idx, ad) in agent_drafts.iter().enumerate() {
                 let draft_id = ad.id.clone();
                 let r_ad = rail.clone();
                 let label = if !ad.subject.trim().is_empty() {
                     ad.subject.trim().to_owned()
-                } else if !ad.mass_recipients.is_empty() {
-                    format!("Mass send ({})", ad.mass_recipients.len())
+                } else if ad.mass_recipient_count > 0 {
+                    format!("Mass send ({})", ad.mass_recipient_count)
                 } else if !ad.to.trim().is_empty() {
                     format!("To {}", ad.to.trim())
                 } else {
@@ -432,7 +455,7 @@ impl Render for NavRailView {
                 } else {
                     format!("{label} — {}", ad.note.trim())
                 };
-                folder_col = folder_col.child(
+                draft_list = draft_list.child(
                     kit_btn(
                         ("nav-agent-draft", idx),
                         ButtonTone::Secondary,
@@ -441,6 +464,7 @@ impl Render for NavRailView {
                         Some(&tip),
                     )
                     .w_full()
+                    .flex_shrink_0()
                     .on_click(move |_, _, cx| {
                         r_ad.update(cx, |_, cx| {
                             cx.emit(NavEvent::OpenAgentDraft(draft_id.clone()));
@@ -448,7 +472,20 @@ impl Render for NavRailView {
                     }),
                 );
             }
+            folder_col = folder_col.child(draft_list.overflow_y_scrollbar());
         }
+        let mass = rail.clone();
+        folder_col = folder_col.child(
+            kit_btn(
+                "nav-mass",
+                ButtonTone::Secondary,
+                Some(icons::send()),
+                (!collapsed).then_some("Mass Mail"),
+                Some("New mass mail"),
+            )
+            .w_full()
+            .on_click(move |_, _, cx| mass.update(cx, |_, cx| cx.emit(NavEvent::MassMail))),
+        );
 
         // Tools section: Files (Attachment Gallery) + Subscriptions (Mass Unsubscriber)
         folder_col = folder_col.child(div().py(px(tokens.gap_peer())).child(hairline_h(&tokens)));

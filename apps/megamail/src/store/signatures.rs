@@ -127,93 +127,7 @@ impl Default for RichComposeOptions {
     }
 }
 
-/// One individualized recipient in a mass mail-merge campaign.
-#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
-pub struct MassRecipient {
-    pub email: String,
-    pub name: String,
-}
-
-impl MassRecipient {
-    pub fn first_name(&self) -> String {
-        let trimmed = self.name.trim();
-        if !trimmed.is_empty() {
-            return trimmed
-                .split_whitespace()
-                .next()
-                .unwrap_or(trimmed)
-                .to_owned();
-        }
-        self.email
-            .split('@')
-            .next()
-            .unwrap_or("there")
-            .split(['.', '_', '-'])
-            .next()
-            .filter(|s| !s.is_empty())
-            .map(|s| {
-                let mut ch = s.chars();
-                match ch.next() {
-                    Some(first) => format!("{}{}", first.to_uppercase(), ch.as_str()),
-                    None => "there".to_owned(),
-                }
-            })
-            .unwrap_or_else(|| "there".to_owned())
-    }
-}
-
-/// Parse newline- or semicolon-separated mass recipients (`email`, `email, Name`, `Name <email>`).
-pub fn parse_mass_recipients(raw: &str) -> Vec<MassRecipient> {
-    let mut out = Vec::new();
-    let mut seen = std::collections::HashSet::new();
-    for line in raw.lines().flat_map(|l| l.split(';')) {
-        let trimmed = line.trim();
-        if trimmed.is_empty() || trimmed.starts_with('#') {
-            continue;
-        }
-        let (email, name) = if let (Some(lt), Some(gt)) = (trimmed.find('<'), trimmed.rfind('>'))
-            && lt < gt
-        {
-            (
-                trimmed[lt + 1..gt].trim().to_owned(),
-                trimmed[..lt].trim().trim_matches('"').to_owned(),
-            )
-        } else if let Some((a, b)) = trimmed.split_once(',') {
-            let a = a.trim().trim_matches('"');
-            let b = b.trim().trim_matches('"');
-            if a.contains('@') {
-                (a.to_owned(), b.to_owned())
-            } else if b.contains('@') {
-                (b.to_owned(), a.to_owned())
-            } else {
-                continue;
-            }
-        } else if trimmed.contains('@') {
-            (trimmed.to_owned(), String::new())
-        } else {
-            continue;
-        };
-        let key = email.to_ascii_lowercase();
-        if !email.contains('@') || !email.contains('.') || !seen.insert(key) {
-            continue;
-        }
-        out.push(MassRecipient { email, name });
-    }
-    out
-}
-
-/// Replace `{{name}}`, `{{first_name}}`, and `{{email}}` merge placeholders for one recipient.
-pub fn apply_merge_vars(template: &str, recipient: &MassRecipient) -> String {
-    let full_name = if recipient.name.trim().is_empty() {
-        recipient.first_name()
-    } else {
-        recipient.name.trim().to_owned()
-    };
-    template
-        .replace("{{name}}", &full_name)
-        .replace("{{first_name}}", &recipient.first_name())
-        .replace("{{email}}", recipient.email.trim())
-}
+pub use super::mass_mail::{MassRecipient, apply_merge_vars, parse_mass_recipients};
 
 /// Reusable email body template / quick reply snippet (Superhuman + Spark style).
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -672,7 +586,12 @@ pub fn compose_rich_to_html(
         let mut out = String::with_capacity(trimmed_body.len() + 512);
         out.push_str(trimmed_body);
         if let Some(sig) = signature {
-            out.push_str(&sig.to_html());
+            let lower = trimmed_body.to_ascii_lowercase();
+            let pos = lower
+                .rfind("</body>")
+                .or_else(|| lower.rfind("</html>"))
+                .unwrap_or(out.len());
+            out.insert_str(pos, &sig.to_html());
         }
         return out;
     }
@@ -761,7 +680,7 @@ pub fn compose_rich_to_html(
                         .map(|s| sanitize_hex(&s.accent_hex))
                         .unwrap_or_else(|| "#4F46E5".to_owned());
                     html.push_str(&format!(
-                        "<div style=\"margin:14px 0;padding:16px 20px;border-radius:10px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid {accent};text-align:{align_css};\">"
+                        "<div style=\"margin:14px 0;padding:16px 20px;border-radius:0px;background-color:#F8FAFC;border:1px solid #E2E8F0;border-left:4px solid {accent};text-align:{align_css};\">"
                     ));
                     in_card = true;
                 } else {
@@ -819,7 +738,7 @@ pub fn compose_rich_to_html(
                 .unwrap_or_else(|| "#4F46E5".to_owned());
             html.push_str(&format!(
                 "<div style=\"margin:14px 0;text-align:{align_css};\">\
-                 <a href=\"{btn_url}\" style=\"display:inline-block;padding:10px 20px;border-radius:8px;background-color:{accent};color:#FFFFFF;font-weight:600;text-decoration:none;\">{btn_label}</a>\
+                 <a href=\"{btn_url}\" style=\"display:inline-block;padding:10px 20px;border-radius:0px;background-color:{accent};color:#FFFFFF;font-weight:600;text-decoration:none;\">{btn_label}</a>\
                  </div>"
             ));
             continue;
@@ -1241,5 +1160,29 @@ mod tests {
             Some("Standard Outreach")
         );
         assert!(snippets.default_for("99").is_none());
+    }
+
+    #[test]
+    fn document_signature_precedes_closing_tags_and_flat_ctas() {
+        let sig = EmailSignature {
+            style: SignatureStyle::CustomHtml,
+            raw_html: "<p>Signed</p>".into(),
+            ..Default::default()
+        };
+        let opts = RichComposeOptions::default();
+        for (doc, close) in [
+            ("<html><BODY>Hi</BODY></html>", "</BODY>"),
+            ("<html>Hi</html>", "</html>"),
+        ] {
+            let html = compose_rich_to_html(doc, &opts, Some(&sig));
+            assert!(html.find("Signed").unwrap() < html.find(close).unwrap());
+            assert_eq!(html.matches("Signed").count(), 1);
+        }
+        let html = compose_rich_to_html(
+            ":::card\nWelcome\n:::\n[btn: Open](https://example.org)",
+            &opts,
+            None,
+        );
+        assert_eq!(html.matches("border-radius:0px").count(), 2);
     }
 }

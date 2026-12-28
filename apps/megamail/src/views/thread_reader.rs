@@ -20,8 +20,8 @@ use gpui_kit::{
 };
 
 use crate::store::{
-    ActionTarget, DmarcStatus, FolderKind, LayoutMode, MailAction, MailStore, MessageItem,
-    ReaderMode, SnoozePreset, ThreadDetail,
+    ActionTarget, Density, DmarcStatus, FolderKind, LayoutMode, MailAction, MailStore, MessageItem,
+    ReaderMode, SnoozePreset, ThemePreset, ThreadDetail, UiScale,
 };
 use crate::ui::atoms::{
     container_card, empty_state, hairline_h, hairline_v, kit_btn, pill_tag, row_bond, row_peer,
@@ -67,6 +67,126 @@ struct PaneSyncKey {
     prefs_version: u64,
 }
 
+/// Narrow observation fingerprint of every [`MailStore`] field that [`ThreadReaderView`]
+/// actually renders. Background status ticks, agent-draft polls, nav-rail collapses, and
+/// unrelated list/selection updates leave this key unchanged so `cx.notify()` is skipped.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct ReaderObserveKey {
+    selected_thread_id: Option<String>,
+    detail_version: u64,
+    selected_starred: bool,
+    selected_unread: bool,
+    selected_pinned: bool,
+    selected_vip: bool,
+    sender_active_count: usize,
+    folder_count: usize,
+    reader_mode: ReaderMode,
+    layout_mode: LayoutMode,
+    show_sender_panel: bool,
+    dark_mode: Option<bool>,
+    theme_preset: ThemePreset,
+    custom_theme_hash: u64,
+    density: Density,
+    ui_scale: UiScale,
+    reduced_motion: bool,
+    auto_load_images: bool,
+}
+
+impl ReaderObserveKey {
+    fn custom_theme_hash(store: &MailStore) -> u64 {
+        let ct = &store.prefs().custom_theme;
+        let mut h = DefaultHasher::new();
+        ct.bg_canvas.hash(&mut h);
+        ct.bg_surface.hash(&mut h);
+        ct.accent.hash(&mut h);
+        ct.text_primary.hash(&mut h);
+        ct.border.hash(&mut h);
+        h.finish()
+    }
+
+    fn row_and_sender_state(
+        store: &MailStore,
+        sender_drawer_open: bool,
+    ) -> (bool, bool, bool, bool, usize) {
+        let selected_id = store.selected_thread_id();
+        let row = selected_id.and_then(|id| store.visible_threads().iter().find(|t| t.id == id));
+        let detail = store.active_detail();
+        let selected_starred = row.is_some_and(|t| t.starred);
+        let selected_unread = row.is_some_and(|t| t.unread);
+        let selected_pinned = detail.is_some_and(|d| store.is_pinned(&d.thread_id));
+        let selected_vip = detail.is_some_and(|d| store.is_vip(&d.sender_email));
+        let sender_visible = store.prefs().show_sender_panel || sender_drawer_open;
+        let sender_active_count = if sender_visible {
+            detail
+                .map(|d| store.count_threads_from_sender(&d.sender_email))
+                .unwrap_or(0)
+        } else {
+            0
+        };
+        (
+            selected_starred,
+            selected_unread,
+            selected_pinned,
+            selected_vip,
+            sender_active_count,
+        )
+    }
+
+    fn capture(store: &MailStore, sender_drawer_open: bool) -> Self {
+        let prefs = store.prefs();
+        let (selected_starred, selected_unread, selected_pinned, selected_vip, sender_active_count) =
+            Self::row_and_sender_state(store, sender_drawer_open);
+        Self {
+            selected_thread_id: store.selected_thread_id().map(str::to_owned),
+            detail_version: store.detail_version(),
+            selected_starred,
+            selected_unread,
+            selected_pinned,
+            selected_vip,
+            sender_active_count,
+            folder_count: store.folders().len(),
+            reader_mode: prefs.reader_mode,
+            layout_mode: prefs.layout,
+            show_sender_panel: prefs.show_sender_panel,
+            dark_mode: prefs.dark_mode,
+            theme_preset: prefs.theme_preset,
+            custom_theme_hash: Self::custom_theme_hash(store),
+            density: prefs.density,
+            ui_scale: prefs.ui_scale,
+            reduced_motion: prefs.reduced_motion,
+            auto_load_images: prefs.auto_load_images,
+        }
+    }
+
+    /// Allocation-free equality check against live store state.
+    fn matches(&self, store: &MailStore, sender_drawer_open: bool) -> bool {
+        let prefs = store.prefs();
+        if self.detail_version != store.detail_version()
+            || self.selected_thread_id.as_deref() != store.selected_thread_id()
+            || self.folder_count != store.folders().len()
+            || self.reader_mode != prefs.reader_mode
+            || self.layout_mode != prefs.layout
+            || self.show_sender_panel != prefs.show_sender_panel
+            || self.dark_mode != prefs.dark_mode
+            || self.theme_preset != prefs.theme_preset
+            || self.density != prefs.density
+            || self.ui_scale != prefs.ui_scale
+            || self.reduced_motion != prefs.reduced_motion
+            || self.auto_load_images != prefs.auto_load_images
+            || self.custom_theme_hash != Self::custom_theme_hash(store)
+        {
+            return false;
+        }
+        let (selected_starred, selected_unread, selected_pinned, selected_vip, sender_active_count) =
+            Self::row_and_sender_state(store, sender_drawer_open);
+        self.selected_starred == selected_starred
+            && self.selected_unread == selected_unread
+            && self.selected_pinned == selected_pinned
+            && self.selected_vip == selected_vip
+            && self.sender_active_count == sender_active_count
+    }
+}
+
 struct ReaderSnapshot {
     tokens: S2Tokens,
     reduced: bool,
@@ -90,6 +210,7 @@ pub struct ThreadReaderView {
     html_pane: Entity<HtmlPane>,
     sender_split_state: Entity<ResizableState>,
     last_pane_sync: Option<PaneSyncKey>,
+    last_observed: ReaderObserveKey,
     /// Overlay drawer state when viewport `< 1080px` auto-collapses the inline panel.
     sender_drawer_open: bool,
     _obs: Subscription,
@@ -101,15 +222,48 @@ impl ThreadReaderView {
     pub fn new(store: Entity<MailStore>, _window: &mut Window, cx: &mut Context<Self>) -> Self {
         let html_pane = cx.new(HtmlPane::new);
         let sender_split_state = cx.new(|_| ResizableState::default());
-        let obs = cx.observe(&store, |_, _, cx| cx.notify());
+        let last_observed = ReaderObserveKey::capture(store.read(cx), false);
+        let obs = cx.observe(&store, |this, store, cx| {
+            let s = store.read(cx);
+            if !this.last_observed.matches(s, this.sender_drawer_open) {
+                this.last_observed = ReaderObserveKey::capture(s, this.sender_drawer_open);
+                cx.notify();
+            }
+        });
         Self {
             store,
             html_pane,
             sender_split_state,
             last_pane_sync: None,
+            last_observed,
             sender_drawer_open: false,
             _obs: obs,
         }
+    }
+
+    /// Resolve a message on demand from the active `Arc<ThreadDetail>` when the user clicks
+    /// Reply / Reply All / Forward so rendering never clones full message bodies.
+    fn emit_reply_for_message(
+        &mut self,
+        msg_idx: usize,
+        msg_uid: u32,
+        reply_all: bool,
+        forward: bool,
+        cx: &mut Context<Self>,
+    ) {
+        let message = self.store.read(cx).active_detail().and_then(|detail| {
+            detail
+                .messages
+                .iter()
+                .find(|m| m.uid == msg_uid)
+                .or_else(|| detail.messages.get(msg_idx))
+                .cloned()
+        });
+        cx.emit(ReaderEvent::Reply {
+            message,
+            reply_all,
+            forward,
+        });
     }
 
     fn toggle_sender_drawer(&mut self, cx: &mut Context<Self>) {
@@ -1051,6 +1205,7 @@ fn render_expanded_message(
         strip
     });
 
+    let msg_uid = msg.uid;
     let mut reply_bar = row_peer(tokens).w_full();
     for (id, tone, ic, label, tip, reply_all, forward) in [
         (
@@ -1081,17 +1236,11 @@ fn render_expanded_message(
             true,
         ),
     ] {
-        let m = msg.clone();
         let re = reader_entity.clone();
         reply_bar = reply_bar.child(
             kit_btn((id, idx), tone, Some(ic), Some(label), Some(tip)).on_click(move |_, _, cx| {
-                let message = Some(m.clone());
-                re.update(cx, |_, cx| {
-                    cx.emit(ReaderEvent::Reply {
-                        message,
-                        reply_all,
-                        forward,
-                    });
+                re.update(cx, |this, cx| {
+                    this.emit_reply_for_message(idx, msg_uid, reply_all, forward, cx);
                 });
             }),
         );
@@ -1622,8 +1771,8 @@ fn render_sender_context_pane(
 
 #[cfg(test)]
 mod tests {
-    use super::{AVATAR_SIZE_PX, PaneSyncKey, spine_gutter};
-    use crate::store::{Density, ReaderMode, ThemePreset, UiScale};
+    use super::{AVATAR_SIZE_PX, PaneSyncKey, ReaderObserveKey, spine_gutter};
+    use crate::store::{Density, MailStore, ReaderMode, ThemePreset, UiScale};
     use crate::ui::tokens::{S2Tokens, ThemeMode};
 
     #[test]
@@ -1653,5 +1802,49 @@ mod tests {
         let mut other_msg = base;
         other_msg.primary_msg_uid = Some(43);
         assert_ne!(base, other_msg);
+    }
+
+    #[test]
+    fn reader_observe_key_ignores_unrelated_store_changes_and_detects_relevant_ones() {
+        let mut store = MailStore::new(true);
+        let key = ReaderObserveKey::capture(&store, false);
+        assert!(key.matches(&store, false));
+
+        // Unrelated nav-rail toggle must NOT trigger a reader re-render.
+        store.toggle_nav_collapsed();
+        assert!(
+            key.matches(&store, false),
+            "nav collapse should not invalidate thread reader"
+        );
+
+        // Switching reader mode MUST invalidate.
+        store.set_reader_mode(ReaderMode::Clean);
+        assert!(
+            !key.matches(&store, false),
+            "reader mode change must invalidate thread reader"
+        );
+        let key = ReaderObserveKey::capture(&store, false);
+
+        // Toggling dark mode MUST invalidate.
+        store.set_dark_mode(Some(true));
+        assert!(
+            !key.matches(&store, false),
+            "theme change must invalidate thread reader"
+        );
+        let key = ReaderObserveKey::capture(&store, false);
+
+        // Selecting a different thread MUST invalidate.
+        let other_id = store
+            .visible_threads()
+            .iter()
+            .map(|t| t.id.clone())
+            .find(|id| Some(id.as_str()) != store.selected_thread_id());
+        if let Some(tid) = other_id {
+            store.select_thread(Some(tid));
+            assert!(
+                !key.matches(&store, false),
+                "selected thread change must invalidate thread reader"
+            );
+        }
     }
 }

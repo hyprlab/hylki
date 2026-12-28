@@ -17,16 +17,17 @@ use megamail_core::worker::{
     self, CalendarPart, MailRequest, OutgoingMessage, SendOutcome, WorkerEvent,
 };
 
-use crate::store::agent_drafts::{AgentDraft, AgentDraftStore};
+use crate::store::agent_drafts::{AgentDraft, AgentDraftFields, AgentDraftStore};
 use crate::store::avatars;
 use crate::store::demo;
+use crate::store::mass_mail::{MassCampaignRun, RecipientSendState, valid_email};
 use crate::store::preferences;
 use crate::store::rules::{
     AutoRule, AutoRuleAction, RuleStore, is_high_priority_alert, is_noisy_ci_bot,
 };
 use crate::store::signatures::{
     ComposeFont, EmailSignature, QuickSnippet, RichComposeOptions, SignatureStore, SnippetStore,
-    TextAlign, apply_merge_vars, compose_body_to_plain, compose_rich_to_html,
+    TextAlign, compose_body_to_plain, compose_rich_to_html,
 };
 use crate::store::triage::{
     DateGroupCutoffs, TriageState, app_password_guide, classify_email_type, clean_app_password,
@@ -370,6 +371,28 @@ impl WorkerHandle {
     }
 }
 
+/// Count actual events, not empty channel probes. Check the deadline between handlers
+/// so the unread tail stays in its channel and the next frame can resume it.
+struct EventBudget {
+    deadline: Instant,
+    remaining: usize,
+}
+
+impl EventBudget {
+    fn exhausted(&self) -> bool {
+        self.remaining == 0 || Instant::now() >= self.deadline
+    }
+
+    fn take<T>(&mut self, rx: &Receiver<T>) -> Option<T> {
+        if self.exhausted() {
+            return None;
+        }
+        let event = rx.try_recv().ok()?;
+        self.remaining -= 1;
+        Some(event)
+    }
+}
+
 pub struct MailStore {
     demo: bool,
     prefs: UserPrefs,
@@ -378,6 +401,13 @@ pub struct MailStore {
     snippets: SnippetStore,
     agent_drafts: AgentDraftStore,
     agent_drafts_mtime: u128,
+    pub active_campaign: Option<MassCampaignRun>,
+    campaign_req_map: HashMap<u64, usize>,
+    pub campaign_version: u64,
+    compose_revision: u64,
+    nav_revision: u64,
+    pub more_events: bool,
+    poll_cursor: usize,
     wakeup_tx: futures::channel::mpsc::UnboundedSender<()>,
     wakeup_rx: Option<futures::channel::mpsc::UnboundedReceiver<()>>,
     accounts: Vec<AccountSummary>,
@@ -469,6 +499,13 @@ impl MailStore {
             snippets: SnippetStore::default(),
             agent_drafts: AgentDraftStore::default(),
             agent_drafts_mtime: 0,
+            active_campaign: None,
+            campaign_req_map: HashMap::new(),
+            campaign_version: 0,
+            compose_revision: 0,
+            nav_revision: 0,
+            more_events: false,
+            poll_cursor: 0,
             wakeup_tx,
             wakeup_rx: Some(wakeup_rx),
             accounts: Vec::new(),
@@ -540,7 +577,7 @@ impl MailStore {
 
         if demo {
             store.load_demo();
-        } else {
+        } else if !cfg!(test) {
             store.load_live();
         }
 
@@ -728,6 +765,7 @@ impl MailStore {
     }
 
     fn spawn_account_worker(&mut self, id: u32, cfg: AccountConfig) {
+        self.compose_revision += 1;
         let key = id.to_string();
         let label = cfg.display_label();
         let email = cfg.email.clone();
@@ -795,6 +833,7 @@ impl MailStore {
     }
 
     pub fn save_signature(&mut self, sig: EmailSignature) {
+        self.compose_revision += 1;
         self.signatures.upsert(sig);
         if !self.demo && !cfg!(test) {
             let _ = self.signatures.save();
@@ -802,6 +841,7 @@ impl MailStore {
     }
 
     pub fn delete_signature(&mut self, id: &str) {
+        self.compose_revision += 1;
         self.signatures.delete(id);
         if !self.demo && !cfg!(test) {
             let _ = self.signatures.save();
@@ -809,6 +849,7 @@ impl MailStore {
     }
 
     pub fn set_default_signature(&mut self, account_id: &str, sig_id: Option<String>) {
+        self.compose_revision += 1;
         self.signatures
             .default_for_account
             .insert(account_id.to_owned(), sig_id.unwrap_or_default());
@@ -822,6 +863,7 @@ impl MailStore {
     }
 
     pub fn save_snippet(&mut self, snippet: QuickSnippet) {
+        self.compose_revision += 1;
         self.snippets.upsert(snippet);
         if !self.demo && !cfg!(test) {
             let _ = self.snippets.save();
@@ -829,6 +871,7 @@ impl MailStore {
     }
 
     pub fn delete_snippet(&mut self, id: &str) {
+        self.compose_revision += 1;
         self.snippets.delete(id);
         if !self.demo && !cfg!(test) {
             let _ = self.snippets.save();
@@ -836,6 +879,7 @@ impl MailStore {
     }
 
     pub fn set_default_snippet(&mut self, account_id: &str, snippet_id: Option<String>) {
+        self.compose_revision += 1;
         self.snippets
             .default_for_account
             .insert(account_id.to_owned(), snippet_id.unwrap_or_default());
@@ -856,13 +900,25 @@ impl MailStore {
 
         let mut changed = false;
         // Detect any new review drafts staged by AI agents via `megamail mcp`.
-        let mtime = AgentDraftStore::mtime_token();
-        if mtime != self.agent_drafts_mtime {
+        let mtime = if cfg!(test) {
+            self.agent_drafts_mtime
+        } else {
+            AgentDraftStore::mtime_token()
+        };
+        if mtime != self.agent_drafts_mtime && self.agent_drafts.reload() {
             self.agent_drafts_mtime = mtime;
-            self.agent_drafts = AgentDraftStore::load();
             changed = true;
         }
-        let ids: Vec<u32> = self.workers.keys().copied().collect();
+        let mut ids: Vec<u32> = self.workers.keys().copied().collect();
+        if !ids.is_empty() {
+            let offset = self.poll_cursor % ids.len();
+            ids.rotate_left(offset);
+            self.poll_cursor = offset + 1;
+        }
+        let mut budget = EventBudget {
+            deadline: Instant::now() + Duration::from_millis(4),
+            remaining: 64,
+        };
         let mut to_load_messages: Vec<(u32, u32, String)> = Vec::new();
         let mut dirty_workers: HashSet<u32> = HashSet::new();
         let mut view_dirty = false;
@@ -872,13 +928,7 @@ impl MailStore {
         let mut dirty_checks: Vec<(u32, String, u32, DmarcStatus)> = Vec::new();
 
         // 1. Drain instant SQLite cache hydrator & async reader messages.
-        let mut cache_events = Vec::new();
-        if let Some(rx) = &self.cache_rx {
-            while let Ok(ev) = rx.try_recv() {
-                cache_events.push(ev);
-            }
-        }
-        for ev in cache_events {
+        while let Some(ev) = self.cache_rx.as_ref().and_then(|rx| budget.take(rx)) {
             changed = true;
             match ev {
                 CacheEvent::AccountInbox {
@@ -977,13 +1027,9 @@ impl MailStore {
         }
 
         // 2. Drain background brand-logo fetches.
-        let mut logo_events = Vec::new();
-        if let Some(rx) = &self.logo_fetch_rx {
-            while let Ok(ev) = rx.try_recv() {
-                logo_events.push(ev);
-            }
-        }
-        for (org_domain, maybe_path) in logo_events {
+        while let Some((org_domain, maybe_path)) =
+            self.logo_fetch_rx.as_ref().and_then(|rx| budget.take(rx))
+        {
             if let Some(path) = maybe_path {
                 if let Some(index) = self.disk_avatar_index.as_mut() {
                     index.logos.insert(path.clone());
@@ -1009,17 +1055,8 @@ impl MailStore {
 
         // 3. Drain live IMAP/JMAP/Graph worker events.
         for id in ids {
-            let mut drained = Vec::new();
-            if let Some(w) = self.workers.get(&id) {
-                while let Ok(ev) = w.rx.try_recv() {
-                    drained.push(ev);
-                }
-            }
-            if drained.is_empty() {
-                continue;
-            }
-            changed = true;
-            for ev in drained {
+            while let Some(ev) = self.workers.get(&id).and_then(|w| budget.take(&w.rx)) {
+                changed = true;
                 if let Some(w) = self.workers.get_mut(&id) {
                     match ev {
                         WorkerEvent::Folders(folders) => {
@@ -1215,6 +1252,18 @@ impl MailStore {
                             request_id,
                             outcome,
                         } => {
+                            if self.campaign_result(
+                                request_id,
+                                match outcome {
+                                    SendOutcome::Sent => RecipientSendState::Sent,
+                                    SendOutcome::Queued => RecipientSendState::Outbox,
+                                    SendOutcome::Failed => {
+                                        RecipientSendState::Failed("Send failed".into())
+                                    }
+                                },
+                            ) {
+                                continue;
+                            }
                             let matched = self
                                 .in_flight_sends
                                 .iter_mut()
@@ -1311,6 +1360,12 @@ impl MailStore {
                             changed = true;
                         }
                         WorkerEvent::SendUnknown { request_id, reason } => {
+                            if self.campaign_result(
+                                request_id,
+                                RecipientSendState::Unconfirmed(reason.clone()),
+                            ) {
+                                continue;
+                            }
                             if let Some(send) = self
                                 .in_flight_sends
                                 .iter_mut()
@@ -1331,6 +1386,15 @@ impl MailStore {
                             changed = true;
                         }
                         WorkerEvent::Unsent(out) => {
+                            // Only consume campaign recovery copies. A simultaneous one-off
+                            // to the same address still needs its normal recovery notice.
+                            if out
+                                .client_message_id
+                                .as_deref()
+                                .is_some_and(|id| id.starts_with("megamail-campaign-"))
+                            {
+                                continue;
+                            }
                             let recovered = ComposeDraft {
                                 id: format!("recovered-{}", self.next_draft_id),
                                 account_id: out.from_account_id.to_string(),
@@ -1345,6 +1409,7 @@ impl MailStore {
                                 font: ComposeFont::Sans,
                                 font_size_px: 15,
                                 text_color_hex: None,
+                                pacing: Default::default(),
                                 mass_recipients: Vec::new(),
                                 agent_draft_id: None,
                                 archive_after_send: false,
@@ -1438,7 +1503,7 @@ impl MailStore {
 
         // Drain server-wide Auto-Organize completion messages.
         if let Some(rx) = &self.organize_rx {
-            while let Ok(summary) = rx.try_recv() {
+            while let Some(summary) = budget.take(rx) {
                 self.organizing = false;
                 self.status_line = summary;
                 self.status_version = self.status_version.wrapping_add(1);
@@ -1446,6 +1511,7 @@ impl MailStore {
             }
         }
 
+        self.more_events = budget.exhausted();
         if !dirty_workers.is_empty() {
             if !self.demo {
                 self.apply_live_rules_for_workers(&dirty_workers);
@@ -3237,91 +3303,360 @@ impl MailStore {
         self.status_version = self.status_version.wrapping_add(1);
     }
 
-    fn commit_send_now(&mut self, draft: ComposeDraft, optimistic_target: Option<(String, u32)>) {
-        if let Some(ad_id) = draft.agent_draft_id.as_deref() {
-            self.discard_agent_draft(ad_id);
-        }
+    pub fn composer_version(&self) -> (u64, u64, u128) {
+        (
+            self.prefs_version,
+            self.compose_revision,
+            self.agent_drafts_mtime,
+        )
+    }
 
-        // Individualized mass mail-merge send (private 1:1 emails per recipient, zero BCC leak).
-        if !draft.mass_recipients.is_empty() {
-            let count = draft.mass_recipients.len();
-            if self.demo {
-                self.status_line = format!("Sent individualized mass email to {count} recipients");
-                return;
+    pub fn nav_version(&self) -> (u128, u64) {
+        (self.agent_drafts_mtime, self.nav_revision)
+    }
+
+    pub fn pending_review_id(&self) -> Option<&str> {
+        match &self.pending_undo {
+            Some((_, PendingUndo::Send { draft, .. })) => draft.agent_draft_id.as_deref(),
+            _ => None,
+        }
+    }
+
+    pub fn validate_sender(&self, draft: &ComposeDraft) -> Result<u32, String> {
+        if draft.agent_draft_id.is_some()
+            && draft.agent_draft_id.as_deref() == self.pending_review_id()
+        {
+            return Err(
+                "This draft is already awaiting delivery. Undo the pending send to edit it.".into(),
+            );
+        }
+        if !self.accounts.iter().any(|a| a.id == draft.account_id) {
+            return Err("Choose an available sending account".into());
+        }
+        if self.demo {
+            return Ok(0);
+        }
+        draft
+            .account_id
+            .parse::<u32>()
+            .ok()
+            .filter(|id| self.workers.get(id).is_some_and(|w| !w.tx.is_closed()))
+            .ok_or_else(|| "Account worker not running".into())
+    }
+
+    fn campaign_changed(&mut self) {
+        self.campaign_version += 1;
+        if let Some(run) = &self.active_campaign {
+            let summary = run.summary();
+            self.set_status(if self.demo {
+                format!("Demo · {summary}")
+            } else {
+                summary
+            });
+        }
+    }
+
+    pub fn start_mass_campaign(&mut self, mut draft: ComposeDraft) -> Result<u64, String> {
+        if self
+            .active_campaign
+            .as_ref()
+            .is_some_and(MassCampaignRun::pending)
+        {
+            return Err("Finish or cancel the current campaign first".into());
+        }
+        let account_id = self.validate_sender(&draft)?;
+        let mut seen = HashSet::new();
+        for recipient in draft.mass_recipients.iter().filter(|r| !r.excluded) {
+            if !valid_email(&recipient.email) || !seen.insert(recipient.email.to_ascii_lowercase())
+            {
+                return Err(format!(
+                    "Invalid or duplicate recipient: {}",
+                    recipient.email
+                ));
             }
-            let target_acc = draft
-                .account_id
-                .parse::<u32>()
-                .ok()
-                .or_else(|| self.workers.keys().copied().next());
-            let Some(acc_id) = target_acc else {
-                self.status_line = "No account available to send".into();
-                return;
-            };
-            let Some(w) = self.workers.get(&acc_id) else {
-                self.status_line = "Account worker not running".into();
-                return;
-            };
-            let send_at = draft
-                .send_later
-                .map(|preset| send_later_ts(preset, unix_now()));
-            let sent_path = w
-                .folder_by_core_kind(CoreFolderKind::Sent)
-                .map(|f| f.path.clone());
-            let sig = draft
-                .signature_id
-                .as_deref()
-                .and_then(|id| self.signatures.get(id))
-                .cloned();
-            let opts = RichComposeOptions {
-                align: draft.align,
-                font: draft.font,
-                font_size_px: draft.font_size_px,
-                text_color_hex: draft.text_color_hex.clone(),
-            };
-            for rec in &draft.mass_recipients {
-                let merged_subject = apply_merge_vars(&draft.subject, rec);
-                let merged_raw_body = apply_merge_vars(&draft.body, rec);
-                let merged_plain = compose_body_to_plain(&merged_raw_body, sig.as_ref());
-                let merged_html = compose_rich_to_html(&merged_raw_body, &opts, sig.as_ref());
-                let req_id = self.next_send_req_id;
-                self.next_send_req_id += 1;
-                let out = OutgoingMessage {
-                    client_message_id: None,
-                    from_account_id: acc_id,
-                    from_alias: None,
-                    to: if rec.name.trim().is_empty() {
-                        rec.email.clone()
-                    } else {
-                        format!("{} <{}>", rec.name.trim(), rec.email.trim())
-                    },
-                    cc: draft.cc.clone(),
-                    bcc: draft.bcc.clone(),
-                    reply_to: String::new(),
-                    subject: merged_subject,
-                    body: merged_plain,
-                    html: merged_html,
-                    attachments: draft.attachments.clone(),
-                    in_reply_to: String::new(),
-                    references: String::new(),
-                    draft_origin: None,
-                    outbox_origin: None,
-                    sign: false,
-                    encrypt: false,
-                    send_at,
-                    calendar: None,
-                };
-                w.send(MailRequest::Send {
-                    message: Box::new(out),
-                    sent_path: sent_path.clone(),
-                    request_id: Some(req_id),
+        }
+        if seen.is_empty() {
+            return Err("Add at least one active recipient".into());
+        }
+        let statuses = draft
+            .mass_recipients
+            .iter()
+            .map(|r| {
+                if r.excluded {
+                    RecipientSendState::Skipped
+                } else {
+                    RecipientSendState::Queued
+                }
+            })
+            .collect();
+        let signature = draft
+            .signature_id
+            .as_deref()
+            .and_then(|id| self.signatures.get(id))
+            .cloned();
+        if let Some(id) = draft.agent_draft_id.take() {
+            self.remove_review_draft(&id)?;
+        }
+        let id = self.campaign_version + 1;
+        self.active_campaign = Some(MassCampaignRun {
+            id,
+            account_id,
+            draft,
+            signature,
+            statuses,
+            paused: false,
+            cancelled: false,
+            next_idx: 0,
+            started_at: Instant::now(),
+        });
+        self.campaign_changed();
+        Ok(id)
+    }
+
+    /// One private envelope per row. Never copy Cc/Bcc, including on a self-test.
+    fn merged_message(
+        draft: &ComposeDraft,
+        idx: usize,
+        account_id: u32,
+        signature: Option<&EmailSignature>,
+    ) -> OutgoingMessage {
+        let rec = &draft.mass_recipients[idx];
+        let (subject, body) = rec.render(&draft.subject, &draft.body);
+        let options = RichComposeOptions {
+            align: draft.align,
+            font: draft.font,
+            font_size_px: draft.font_size_px,
+            text_color_hex: draft.text_color_hex.clone(),
+        };
+        OutgoingMessage {
+            client_message_id: None,
+            from_account_id: account_id,
+            from_alias: None,
+            to: rec.email.clone(),
+            cc: String::new(),
+            bcc: String::new(),
+            reply_to: String::new(),
+            subject: subject.text.replace(['\r', '\n'], " "),
+            body: compose_body_to_plain(&body.text, signature),
+            html: compose_rich_to_html(&body.text, &options, signature),
+            attachments: draft.attachments.clone(),
+            in_reply_to: String::new(),
+            references: String::new(),
+            draft_origin: None,
+            outbox_origin: None,
+            sign: false,
+            encrypt: false,
+            send_at: draft.send_later.map(|p| send_later_ts(p, unix_now())),
+            calendar: None,
+        }
+    }
+
+    fn queue_message(&mut self, message: OutgoingMessage) -> Result<u64, String> {
+        let w = self
+            .workers
+            .get(&message.from_account_id)
+            .ok_or("Account worker not running")?;
+        let sent_path = w
+            .folder_by_core_kind(CoreFolderKind::Sent)
+            .map(|f| f.path.clone());
+        let id = self.next_send_req_id;
+        self.next_send_req_id += 1;
+        w.tx.send(MailRequest::Send {
+            message: Box::new(message),
+            sent_path,
+            request_id: Some(id),
+        })
+        .map_err(|_| "Account worker disconnected")?;
+        Ok(id)
+    }
+
+    pub fn send_test_to_self(
+        &mut self,
+        draft: &ComposeDraft,
+        preview_idx: usize,
+    ) -> Result<String, String> {
+        let account_id = self.validate_sender(draft)?;
+        if self.demo {
+            return Err("Demo mode cannot send test mail".into());
+        }
+        if preview_idx >= draft.mass_recipients.len() {
+            return Err("Choose a recipient to preview".into());
+        }
+        let to = self.account_email_for(&draft.account_id);
+        if !valid_email(&to) {
+            return Err("Invalid sender address".into());
+        }
+        let sig = draft
+            .signature_id
+            .as_deref()
+            .and_then(|id| self.signatures.get(id));
+        let mut msg = Self::merged_message(draft, preview_idx, account_id, sig);
+        msg.to.clone_from(&to);
+        msg.subject.insert_str(0, "[TEST] ");
+        msg.send_at = None;
+        self.queue_message(msg)?;
+        Ok(format!("Test queued for {to}"))
+    }
+
+    pub fn dispatch_next_campaign_recipient(&mut self) -> Option<Duration> {
+        use RecipientSendState::*;
+        let run = self.active_campaign.as_mut()?;
+        if run.paused || run.cancelled {
+            return None;
+        }
+        let idx =
+            (run.next_idx..run.statuses.len()).find(|&i| matches!(run.statuses[i], Queued))?;
+        run.next_idx = idx + 1;
+        let delay = if self.demo {
+            Duration::from_millis(350)
+        } else {
+            run.draft.pacing.delay()
+        };
+        let state = if self.demo {
+            Sent
+        } else {
+            let mut msg =
+                Self::merged_message(&run.draft, idx, run.account_id, run.signature.as_ref());
+            let sender = self.account_email_for(&msg.from_account_id.to_string());
+            let queued = megamail_core::rng::nonce(24)
+                .map_err(|e| e.to_string())
+                .and_then(|nonce| {
+                    let host = sender
+                        .rsplit_once('@')
+                        .map_or("localhost", |(_, domain)| domain);
+                    msg.client_message_id = Some(format!("megamail-campaign-{nonce}@{host}"));
+                    self.queue_message(msg)
                 });
+            match queued {
+                Ok(request_id) => {
+                    self.campaign_req_map.insert(request_id, idx);
+                    Sending { request_id }
+                }
+                Err(e) => Failed(e),
             }
-            self.status_line = format!("Queued individualized mass email to {count} recipients");
+        };
+        self.active_campaign.as_mut()?.statuses[idx] = state;
+        self.campaign_changed();
+        Some(delay)
+    }
+
+    fn campaign_result(&mut self, request_id: u64, state: RecipientSendState) -> bool {
+        let Some(idx) = self.campaign_req_map.remove(&request_id) else {
+            return false;
+        };
+        if let Some(run) = self.active_campaign.as_mut() {
+            run.statuses[idx] = state;
+            self.campaign_changed();
+        }
+        true
+    }
+
+    pub fn pause_campaign(&mut self) {
+        if let Some(run) = &mut self.active_campaign {
+            run.paused = true;
+            self.campaign_changed();
+        }
+    }
+    pub fn resume_campaign(&mut self) {
+        if let Some(run) = &mut self.active_campaign {
+            run.paused = false;
+            self.campaign_changed();
+        }
+    }
+    pub fn cancel_campaign(&mut self) {
+        if let Some(run) = &mut self.active_campaign {
+            run.cancelled = true;
+            run.paused = false;
+            for s in &mut run.statuses {
+                if matches!(s, RecipientSendState::Queued) {
+                    *s = RecipientSendState::Skipped;
+                }
+            }
+            self.campaign_changed();
+        }
+    }
+    pub fn retry_failed_campaign(&mut self) {
+        if let Some(run) = &mut self.active_campaign
+            && !run.pending()
+        {
+            for s in &mut run.statuses {
+                if matches!(s, RecipientSendState::Failed(_)) {
+                    *s = RecipientSendState::Queued;
+                }
+            }
+            run.next_idx = 0;
+            run.paused = false;
+            run.cancelled = false;
+            self.campaign_changed();
+        }
+    }
+
+    pub fn update_agent_draft_from_compose(&mut self, draft: &ComposeDraft) -> Result<(), String> {
+        let Some(id) = &draft.agent_draft_id else {
+            return Ok(());
+        };
+        let fields = AgentDraftFields {
+            account: Some(draft.account_id.clone()),
+            to: Some(draft.to.clone()),
+            cc: Some(draft.cc.clone()),
+            bcc: Some(draft.bcc.clone()),
+            subject: Some(draft.subject.clone()),
+            body: Some(draft.body.clone()),
+            align: Some(draft.align),
+            font: Some(draft.font),
+            font_size_px: Some(draft.font_size_px),
+            text_color_hex: Some(draft.text_color_hex.clone()),
+            signature_id: Some(draft.signature_id.clone()),
+            attachments: Some(draft.attachments.clone()),
+            mass_recipients: Some(draft.mass_recipients.clone()),
+            note: None,
+        };
+        if self.demo || cfg!(test) {
+            let ad = self
+                .agent_drafts
+                .drafts
+                .iter_mut()
+                .find(|a| a.id == *id)
+                .ok_or("Draft no longer staged")?;
+            fields.apply_to(ad);
+            self.agent_drafts_mtime += 1;
+        } else {
+            if !self.agent_drafts.update_draft_fields(id, &fields)? {
+                return Err("Draft no longer staged".into());
+            }
+            self.agent_drafts_mtime = AgentDraftStore::mtime_token();
+        }
+        Ok(())
+    }
+
+    fn remove_review_draft(&mut self, id: &str) -> Result<(), String> {
+        if self.demo || cfg!(test) {
+            self.agent_drafts.remove(id);
+            self.agent_drafts_mtime += 1;
+        } else {
+            let mut latest = AgentDraftStore::try_load_from(&AgentDraftStore::file_path())?;
+            if latest.remove(id) {
+                latest.save()?;
+            }
+            self.agent_drafts = latest;
+            self.agent_drafts_mtime = AgentDraftStore::mtime_token();
+        }
+        Ok(())
+    }
+
+    fn commit_send_now(&mut self, draft: ComposeDraft, optimistic_target: Option<(String, u32)>) {
+        if !draft.mass_recipients.is_empty() {
+            if let Err(e) = self.start_mass_campaign(draft) {
+                self.set_status(e);
+            }
             return;
         }
 
         if self.demo {
+            if let Some(id) = draft.agent_draft_id.as_deref() {
+                self.agent_drafts.remove(id);
+                self.agent_drafts_mtime += 1;
+            }
             let msg = match draft.send_later {
                 Some(preset) => format!("Scheduled for {} (to {})", preset.label(), draft.to),
                 None => format!("Sent to {}", draft.to),
@@ -3345,39 +3680,17 @@ impl MailStore {
             );
             return;
         }
-        let target_acc = draft
-            .account_id
-            .parse::<u32>()
-            .ok()
-            .or_else(|| self.workers.keys().copied().next());
-        let Some(acc_id) = target_acc else {
-            self.status_line = "No account available to send".into();
-            self.set_delivery_notice(
-                DeliveryNoticeKind::Failed,
-                "No account available to send",
-                Some(draft),
-                None,
-            );
-            return;
-        };
-        let Some(w) = self.workers.get(&acc_id) else {
-            self.status_line = "Account worker not running".into();
-            self.set_delivery_notice(
-                DeliveryNoticeKind::Failed,
-                "Account worker is not running",
-                Some(draft),
-                None,
-            );
-            return;
+        let acc_id = match self.validate_sender(&draft) {
+            Ok(id) => id,
+            Err(e) => {
+                self.set_status(e.clone());
+                self.set_delivery_notice(DeliveryNoticeKind::Failed, e, Some(draft), None);
+                return;
+            }
         };
         let send_at = draft
             .send_later
             .map(|preset| send_later_ts(preset, unix_now()));
-        let req_id = self.next_send_req_id;
-        self.next_send_req_id += 1;
-        let sent_path = w
-            .folder_by_core_kind(CoreFolderKind::Sent)
-            .map(|f| f.path.clone());
         let out = OutgoingMessage {
             client_message_id: None,
             from_account_id: acc_id,
@@ -3399,11 +3712,25 @@ impl MailStore {
             send_at,
             calendar: None,
         };
-        w.send(MailRequest::Send {
-            message: Box::new(out),
-            sent_path,
-            request_id: Some(req_id),
-        });
+        let req_id = match self.queue_message(out) {
+            Ok(id) => id,
+            Err(e) => {
+                self.set_status(e.clone());
+                self.set_delivery_notice(DeliveryNoticeKind::Failed, e, Some(draft), None);
+                return;
+            }
+        };
+        if let Some(id) = &draft.agent_draft_id
+            && let Err(e) = self.remove_review_draft(id)
+        {
+            self.set_delivery_notice(
+                DeliveryNoticeKind::Failed,
+                format!("Message submitted, draft cleanup failed: {e}"),
+                None,
+                None,
+            );
+            return;
+        }
         let sender_email = self.account_email_for(&draft.account_id);
         let to_label = draft.to.clone();
         let send_later = draft.send_later;
@@ -3699,6 +4026,7 @@ impl MailStore {
 
     /// O(folders) update when a single thread transitions from `unread = true` to `false`.
     fn on_single_thread_marked_read(&mut self, idx: usize) {
+        self.nav_revision += 1;
         let now = unix_now();
         let due_reminders: HashSet<String> = self.triage.due_reminders(now).into_iter().collect();
         let (tid, acc_id, is_demo_inbox_unread, matches_acc, dec_folder_indices) = {
@@ -4429,6 +4757,10 @@ impl MailStore {
     }
 
     /// AI-staged review drafts waiting in `~/.config/megamail/agent-drafts.json`.
+    pub fn agent_draft_summaries(&self) -> Vec<super::agent_drafts::AgentDraftSummary> {
+        self.agent_drafts.summaries()
+    }
+
     pub fn agent_drafts(&self) -> &[AgentDraft] {
         &self.agent_drafts.drafts
     }
@@ -4440,6 +4772,9 @@ impl MailStore {
 
     /// Convert a staged [`AgentDraft`] into an editable [`ComposeDraft`] for the GUI Composer.
     pub fn open_agent_draft(&mut self, id: &str) -> Option<ComposeDraft> {
+        if self.pending_review_id() == Some(id) {
+            return None;
+        }
         let ad = self.agent_drafts.get(id)?.clone();
         let account_id = self
             .accounts
@@ -4449,9 +4784,13 @@ impl MailStore {
                     || a.label.eq_ignore_ascii_case(&ad.account)
                     || a.id == ad.account
             })
-            .or_else(|| self.accounts.first())
+            .or_else(|| {
+                self.accounts
+                    .first()
+                    .filter(|_| ad.account.trim().is_empty())
+            })
             .map(|a| a.id.clone())
-            .unwrap_or_default();
+            .unwrap_or_else(|| ad.account.clone());
         let signature_id = ad.signature_id.clone().or_else(|| {
             self.signatures
                 .default_for(&account_id)
@@ -4473,6 +4812,7 @@ impl MailStore {
             font: ad.font,
             font_size_px: ad.font_size_px,
             text_color_hex: ad.text_color_hex,
+            pacing: Default::default(),
             mass_recipients: ad.mass_recipients,
             agent_draft_id: Some(ad.id),
             archive_after_send: false,
@@ -4709,14 +5049,10 @@ impl MailStore {
         Ok(status)
     }
 
-    pub fn discard_agent_draft(&mut self, id: &str) {
-        if self.agent_drafts.remove(id) {
-            if !cfg!(test) && !self.demo {
-                let _ = self.agent_drafts.save();
-                self.agent_drafts_mtime = AgentDraftStore::mtime_token();
-            }
-            self.status_line = "Removed agent review draft".into();
-        }
+    pub fn discard_agent_draft(&mut self, id: &str) -> Result<(), String> {
+        self.remove_review_draft(id)?;
+        self.set_status("Removed agent review draft");
+        Ok(())
     }
 
     // --- Multi-Select & Mass Relabel / Bulk Triage Actions ---
@@ -4984,6 +5320,7 @@ impl MailStore {
             self.triage.mark_unsubscribed(sender, unix_now());
             for sub in &mut self.subscriptions {
                 if normalize_email(&sub.sender_email) == norm_sender {
+                    self.nav_revision += 1;
                     sub.unsubscribed = true;
                     sub.selected = false;
                 }
@@ -5010,6 +5347,7 @@ impl MailStore {
                 self.triage.mark_unsubscribed(sender, unix_now());
                 for sub in &mut self.subscriptions {
                     if normalize_email(&sub.sender_email) == norm_sender {
+                        self.nav_revision += 1;
                         sub.unsubscribed = true;
                         sub.selected = false;
                     }
@@ -5190,6 +5528,7 @@ impl MailStore {
                 font,
                 font_size_px,
                 text_color_hex,
+                pacing: Default::default(),
                 mass_recipients: Vec::new(),
                 agent_draft_id: None,
                 archive_after_send: false,
@@ -5225,6 +5564,7 @@ impl MailStore {
                 font: ComposeFont::Sans,
                 font_size_px: 15,
                 text_color_hex: None,
+                pacing: Default::default(),
                 mass_recipients: Vec::new(),
                 agent_draft_id: None,
                 archive_after_send: false,
@@ -5283,6 +5623,7 @@ impl MailStore {
             send_later: None,
             remind_if_no_reply: false,
             remind_at_ts: None,
+            pacing: Default::default(),
             mass_recipients: Vec::new(),
             agent_draft_id: None,
             archive_after_send: false,
@@ -6111,6 +6452,7 @@ impl MailStore {
     }
 
     pub fn sync_now(&mut self) {
+        self.status_version += 1;
         if self.demo {
             self.status_line = "Demo mailbox is already up to date".into();
             return;
@@ -6481,6 +6823,173 @@ fn optimistic_message(
 mod tests {
     use super::*;
     use crate::store::types::SnoozePreset;
+
+    #[test]
+    fn campaign_worker_envelopes_and_delivery_boundaries() {
+        use super::super::mass_mail::{MassPacing, RecipientSendState::*, parse_mass_recipients};
+        let mut s = MailStore::new(false);
+        let (tx, mut requests) = tokio::sync::mpsc::unbounded_channel();
+        let (events, rx) = channel();
+        s.workers.insert(
+            1,
+            WorkerHandle {
+                account_id: 1,
+                account_key: "1".into(),
+                tx,
+                rx,
+                folders: vec![],
+                messages: HashMap::new(),
+                bodies: HashMap::new(),
+                checks: HashMap::new(),
+                attachments: HashMap::new(),
+                syncing: false,
+                connected: true,
+            },
+        );
+        s.accounts.push(AccountSummary {
+            id: "1".into(),
+            label: "Studio".into(),
+            email: "studio@example.org".into(),
+            unread: 0,
+            connected: true,
+            syncing: false,
+        });
+        s.agent_drafts.stage(AgentDraft {
+            id: "abc".into(),
+            account: "1".into(),
+            cc: "other@example.org".into(),
+            bcc: "private@example.org".into(),
+            subject: "Hello {first}".into(),
+            body: "Hi {first}".into(),
+            mass_recipients: parse_mass_recipients(
+                "a@example.org;b@example.org;c@example.org;d@example.org;e@example.org",
+            ),
+            ..Default::default()
+        });
+        let mut d = s.open_agent_draft("abc").unwrap();
+        d.mass_recipients[0].excluded = true;
+        d.mass_recipients[1].subject_override = Some("VIP {first}".into());
+        d.mass_recipients[1].body_override = Some("Special for {email}".into());
+        d.pacing = MassPacing::Instant;
+        s.send_test_to_self(&d, 1).unwrap();
+        let MailRequest::Send { message, .. } = requests.try_recv().unwrap() else {
+            panic!("expected test envelope")
+        };
+        assert_eq!(message.to, "studio@example.org");
+        assert!(message.cc.is_empty() && message.bcc.is_empty());
+        assert_eq!(message.subject, "[TEST] VIP B");
+        assert!(message.html.contains("Special for b@example.org"));
+        assert!(s.agent_drafts.get("abc").is_some());
+        s.start_mass_campaign(d.clone()).unwrap();
+        assert!(s.agent_drafts.get("abc").is_none());
+        s.pause_campaign();
+        assert_eq!(s.dispatch_next_campaign_recipient(), None);
+        s.resume_campaign();
+        let mut ids = vec![];
+        for expected in ["b", "c", "d", "e"] {
+            assert_eq!(s.dispatch_next_campaign_recipient(), Some(Duration::ZERO));
+            let MailRequest::Send {
+                message,
+                request_id: Some(id),
+                ..
+            } = requests.try_recv().unwrap()
+            else {
+                panic!("expected campaign envelope")
+            };
+            assert_eq!(message.to, format!("{expected}@example.org"));
+            assert!(message.cc.is_empty() && message.bcc.is_empty());
+            assert!(requests.try_recv().is_err());
+            if expected == "b" {
+                assert_eq!(message.subject, "VIP B");
+                assert!(message.html.contains("Special for b@example.org"));
+                events.send(WorkerEvent::Unsent(message)).unwrap();
+            }
+            ids.push(id);
+        }
+        assert!(s.start_mass_campaign(d).is_err());
+        events
+            .send(WorkerEvent::SendFinished {
+                request_id: ids[0],
+                outcome: SendOutcome::Failed,
+            })
+            .unwrap();
+        events
+            .send(WorkerEvent::SendFinished {
+                request_id: ids[2],
+                outcome: SendOutcome::Sent,
+            })
+            .unwrap();
+        events
+            .send(WorkerEvent::SendUnknown {
+                request_id: ids[1],
+                reason: "Disconnected".into(),
+            })
+            .unwrap();
+        events
+            .send(WorkerEvent::SendFinished {
+                request_id: ids[3],
+                outcome: SendOutcome::Queued,
+            })
+            .unwrap();
+        assert!(s.poll_events());
+        assert!(s.delivery_notice().is_none());
+        assert_eq!(
+            s.active_campaign.as_ref().unwrap().statuses,
+            [
+                Skipped,
+                Failed("Send failed".into()),
+                Unconfirmed("Disconnected".into()),
+                Sent,
+                Outbox
+            ]
+        );
+        assert!(s.status_line().contains("1/4 sent (1 failed)"));
+        s.retry_failed_campaign();
+        assert_eq!(
+            s.active_campaign.as_ref().unwrap().statuses,
+            [
+                Skipped,
+                Queued,
+                Unconfirmed("Disconnected".into()),
+                Sent,
+                Outbox
+            ]
+        );
+        s.cancel_campaign();
+        assert_eq!(s.dispatch_next_campaign_recipient(), None);
+        assert_eq!(s.active_campaign.as_ref().unwrap().statuses[1], Skipped);
+        for i in 0..100 {
+            events
+                .send(WorkerEvent::Status(format!("Event {i}")))
+                .unwrap();
+        }
+        assert!(s.poll_events());
+        assert!(s.more_events);
+        assert_ne!(s.status_line(), "Event 99");
+        assert!(s.poll_events());
+        assert_eq!(s.status_line(), "Event 99");
+    }
+
+    #[test]
+    fn staged_edits_survive_missing_worker_and_queue_navigation() {
+        let mut store = MailStore::new(false);
+        for idx in 0..41 {
+            store.agent_drafts.stage(AgentDraft {
+                id: idx.to_string(),
+                to: "a@example.org".into(),
+                ..Default::default()
+            });
+        }
+        let mut draft = store.open_agent_draft("0").unwrap();
+        draft.body = "**raw source**".into();
+        store.update_agent_draft_from_compose(&draft).unwrap();
+        assert_eq!(store.open_agent_draft("0").unwrap().body, "**raw source**");
+        store.commit_send_now(draft.clone(), None);
+        assert_eq!(store.agent_drafts().len(), 41);
+        draft.mass_recipients = super::super::mass_mail::parse_mass_recipients("a@example.org");
+        assert!(store.start_mass_campaign(draft).is_err());
+        assert_eq!(store.agent_drafts().len(), 41);
+    }
 
     #[test]
     fn demo_mailbox_navigation_and_splits() {

@@ -549,7 +549,23 @@ impl ThreadListView {
         let sub_from = cx.subscribe_in(&range_from_input, window, on_range_event);
         let sub_to = cx.subscribe_in(&range_to_input, window, on_range_event);
 
-        let sub_store = cx.observe(&store, |_, _, cx| cx.notify());
+        let revision = |s: &MailStore| {
+            (
+                s.list_version(),
+                s.prefs_version(),
+                s.selection_version(),
+                s.status_version(),
+                s.is_syncing(),
+            )
+        };
+        let mut previous = revision(store.read(cx));
+        let sub_store = cx.observe(&store, move |_, store, cx| {
+            let next = revision(store.read(cx));
+            if previous != next {
+                previous = next;
+                cx.notify();
+            }
+        });
 
         Self {
             store,

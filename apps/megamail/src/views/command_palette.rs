@@ -26,6 +26,8 @@ pub enum PaletteCommand {
     Compose,
     ComposeMass,
     OpenFirstAgentDraft,
+    OpenAgentDraftQueue,
+    ImportAgentDraftsToMass,
     Reply,
     ReplyAll,
     Forward,
@@ -115,6 +117,8 @@ pub const STATIC_COMMANDS: &[CommandSpec] = {
     &[
         spec("compose", "Compose new message", "Open blank email composer", Some("C"), "Compose", I::Plus, C::Compose),
         spec("compose-mass", "New Mass Email / Mail-Merge Campaign", "Send individualized 1:1 emails", None, "Compose", I::ArrowUp, C::ComposeMass),
+        spec("agent-queue", "Review Agent Draft Queue", "Review all staged drafts", None, "Compose", I::Asterisk, C::OpenAgentDraftQueue),
+        spec("import-agent-drafts", "Import Agent Drafts to Mass Mail", "Create an individualized campaign", None, "Compose", I::ArrowUp, C::ImportAgentDraftsToMass),
         spec("agent-draft", "Open latest AI Agent Review Draft", "Review pending agent draft", None, "Compose", I::Asterisk, C::OpenFirstAgentDraft),
         spec("reply", "Reply to sender", "Reply to active message", Some("R"), "Compose", I::Undo2, C::Reply),
         spec("reply-all", "Reply all", "Reply to all participants", Some("A"), "Compose", I::Undo2, C::ReplyAll),

@@ -4,6 +4,7 @@ pub mod agent_drafts;
 pub mod avatars;
 pub mod demo;
 pub mod mailbox;
+pub mod mass_mail;
 pub mod mcp;
 pub mod preferences;
 pub mod rules;
@@ -15,8 +16,7 @@ pub use mailbox::MailStore;
 pub use mcp::run_mcp_stdio;
 pub use rules::{AutoRule, AutoRuleAction, RuleStore};
 pub use signatures::{
-    ComposeFont, EmailSignature, MassRecipient, QuickSnippet, RichComposeOptions, SignatureStyle,
-    TextAlign, apply_merge_vars, compose_body_to_plain, compose_rich_to_html,
-    parse_mass_recipients,
+    ComposeFont, EmailSignature, QuickSnippet, RichComposeOptions, SignatureStyle, TextAlign,
+    compose_body_to_plain, compose_rich_to_html,
 };
 pub use types::*;

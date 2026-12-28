@@ -19,7 +19,7 @@ use crate::store::{
 };
 use crate::ui::atoms::{
     DialogAlign, DialogBodyMode, DialogConfig, DialogHeight, ToastActionCallback,
-    delivery_notice_toast, dialog_bounds, dialog_shell, kbd_hint, kit_btn, surface, undo_toast,
+    delivery_notice_toast, dialog_shell, kbd_hint, kit_btn, surface, undo_toast,
 };
 use crate::ui::icons;
 use crate::ui::motion;
@@ -27,7 +27,7 @@ use crate::ui::tokens::{
     ButtonTone, RADIUS_MD, S2Tokens, SurfaceLayer, TYPE_DETAIL, TYPE_TITLE_M, WEIGHT_BOLD,
 };
 use crate::views::command_palette::{CommandPaletteView, PaletteCommand, PaletteEvent};
-use crate::views::composer::{ComposerEvent, ComposerView};
+use crate::views::composer::{ComposerEvent, ComposerView, campaign_controls};
 use crate::views::files_view::{FilesEvent, FilesView};
 use crate::views::nav_rail::{NavEvent, NavRailView};
 use crate::views::settings_modal::{SettingsEvent, SettingsModal};
@@ -104,6 +104,42 @@ const COMPOSER_DOCK_DEFAULT_PX: f32 = 340.0;
 const COMPOSER_DOCK_MIN_PX: f32 = 200.0;
 const COMPOSER_DOCK_MAX_PX: f32 = 640.0;
 
+#[derive(Clone, Copy, Default, Debug, PartialEq)]
+struct FloatingComposerRect {
+    x: f32,
+    y: f32,
+    width: f32,
+    height: f32,
+}
+
+impl FloatingComposerRect {
+    fn initial(w: f32, h: f32, mass: bool) -> Self {
+        let (width, height) = if mass { (980., 680.) } else { (920., 660.) };
+        Self {
+            x: w - width - 20.,
+            y: h - height - 20.,
+            width,
+            height,
+        }
+        .clamped(w, h)
+    }
+
+    fn clamped(mut self, w: f32, h: f32) -> Self {
+        self.width = self.width.max(440.).min(w);
+        self.height = self.height.max(320.).min(h);
+        self.x = self.x.clamp(0., (w - self.width).max(0.));
+        self.y = self.y.clamp(0., (h - self.height).max(0.));
+        self
+    }
+}
+
+#[derive(Clone, Copy)]
+struct ComposerDrag {
+    start: FloatingComposerRect,
+    pointer: (f32, f32),
+    resize: bool,
+}
+
 pub struct WorkspaceView {
     focus_handle: FocusHandle,
     shortcuts_focus: FocusHandle,
@@ -120,10 +156,11 @@ pub struct WorkspaceView {
     files_view: Option<Entity<FilesView>>,
     active_composer: Option<Entity<ComposerView>>,
     composer_dock_mode: ComposerDockMode,
-    composer_float_offset: (f32, f32),
-    composer_dragging: bool,
-    composer_drag_origin: (f32, f32),
-    composer_drag_start_offset: (f32, f32),
+    rect: FloatingComposerRect,
+    maximized: bool,
+    drag: Option<ComposerDrag>,
+    campaign_task: Option<Task<()>>,
+    campaign_panel: bool,
     overlay: Option<ActiveOverlay>,
     full_showing_reader: bool,
     _poll_task: Task<()>,
@@ -140,14 +177,35 @@ impl WorkspaceView {
         let thread_list = cx.new(|cx| ThreadListView::new(store.clone(), window, cx));
         let thread_reader = cx.new(|cx| ThreadReaderView::new(store.clone(), window, cx));
 
+        let revision = |s: &MailStore| (s.prefs_version(), s.status_version(), s.campaign_version);
+        let mut previous = revision(store.read(cx));
         let subs = vec![
-            cx.observe(&store, |_, _, cx| cx.notify()),
+            cx.observe(&store, move |this, store, cx| {
+                let next = revision(store.read(cx));
+                if previous == next {
+                    return;
+                }
+                if previous.2 != next.2 {
+                    this.drive_campaign(cx);
+                }
+                previous = next;
+                cx.notify();
+            }),
             cx.subscribe_in(
                 &nav_rail,
                 window,
                 |this, _, ev: &NavEvent, window, cx| match ev {
                     NavEvent::Compose => this.open_composer(None, false, false, window, cx),
+                    NavEvent::OpenAgentDraftQueue => {
+                        this.run_palette_command(PaletteCommand::OpenAgentDraftQueue, window, cx)
+                    }
+                    NavEvent::MassMail => {
+                        this.run_palette_command(PaletteCommand::ComposeMass, window, cx)
+                    }
                     NavEvent::OpenAgentDraft(id) => {
+                        if !this.save_review(cx) {
+                            return;
+                        }
                         let id = id.clone();
                         if let Some(draft) = this.store.update(cx, |s, _| s.open_agent_draft(&id)) {
                             this.open_compose_draft(draft, window, cx);
@@ -219,8 +277,13 @@ impl WorkspaceView {
         let store_poll = store.clone();
         let mut wakeup_rx = store.update(cx, |s, _| s.take_event_wakeup());
         let poll_task = cx.spawn(async move |this, cx| {
+            let mut backlog = false;
             loop {
-                if let Some(rx) = wakeup_rx.as_mut() {
+                if backlog {
+                    cx.background_executor()
+                        .timer(Duration::from_millis(16))
+                        .await;
+                } else if let Some(rx) = wakeup_rx.as_mut() {
                     let mut timer = cx
                         .background_executor()
                         .timer(Duration::from_millis(UNDO_TICK_INTERVAL_MS))
@@ -231,7 +294,7 @@ impl WorkspaceView {
                             if item.is_none() {
                                 wakeup_rx = None;
                             } else {
-                                while rx.try_recv().is_ok() {}
+                                for _ in 0..64 { if rx.try_recv().is_err() { break; } }
                             }
                         }
                         _ = timer => {}
@@ -242,16 +305,12 @@ impl WorkspaceView {
                         .await;
                 }
                 let alive = this.update(cx, |_, cx| {
-                    let changed = store_poll.update(cx, |s, cx| {
-                        let dirty = s.poll_events() | s.tick_undo();
-                        if dirty {
+                    backlog = store_poll.update(cx, |s, cx| {
+                        if s.poll_events() | s.tick_undo() {
                             cx.notify();
                         }
-                        dirty
+                        s.more_events
                     });
-                    if changed {
-                        cx.notify();
-                    }
                 });
                 if alive.is_err() {
                     break;
@@ -276,10 +335,11 @@ impl WorkspaceView {
             files_view: None,
             active_composer: None,
             composer_dock_mode: initial_dock,
-            composer_float_offset: (0.0, 0.0),
-            composer_dragging: false,
-            composer_drag_origin: (0.0, 0.0),
-            composer_drag_start_offset: (0.0, 0.0),
+            rect: FloatingComposerRect::default(),
+            maximized: false,
+            drag: None,
+            campaign_task: None,
+            campaign_panel: false,
             overlay: None,
             full_showing_reader: false,
             _poll_task: poll_task,
@@ -317,8 +377,54 @@ impl WorkspaceView {
         }
     }
 
+    fn drive_campaign(&mut self, cx: &mut Context<Self>) {
+        let Some(run) = self.store.read(cx).active_campaign.as_ref() else {
+            return;
+        };
+        if run.paused || run.cancelled || !run.pending() {
+            self.campaign_task = None;
+            return;
+        }
+        if self.campaign_task.is_some() {
+            return;
+        }
+        let id = run.id;
+        let store = self.store.clone();
+        self.campaign_task = Some(cx.spawn(async move |_, cx| {
+            loop {
+                let delay = store.update(cx, |s, cx| {
+                    if s.active_campaign.as_ref()?.id != id {
+                        return None;
+                    }
+                    let delay = s.dispatch_next_campaign_recipient()?;
+                    cx.notify();
+                    Some(delay)
+                });
+                let Some(delay) = delay else {
+                    break;
+                };
+                cx.background_executor()
+                    .timer(delay.max(Duration::from_millis(1)))
+                    .await;
+            }
+        }));
+    }
+
+    fn save_review(&mut self, cx: &mut Context<Self>) -> bool {
+        self.active_composer
+            .as_ref()
+            .is_none_or(|c| c.update(cx, |view, cx| view.save_review(cx)))
+    }
+
     fn close_composer(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.composer_dragging = false;
+        if !self.save_review(cx) {
+            return;
+        }
+        self.dismiss_composer(window, cx);
+    }
+
+    fn dismiss_composer(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.drag = None;
         if self.active_composer.take().is_some() {
             window.focus(&self.focus_handle, cx);
             cx.notify();
@@ -378,39 +484,60 @@ impl WorkspaceView {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
-        // Replies & forwards default to the user's preferred dock mode (DockedBelow by default)
-        // so the original message remains readable right beside/above the reply box.
-        // Brand-new emails open as a draggable non-blocking floating card (dockable in 1 click).
-        let is_reply_or_fwd = draft.in_reply_to.is_some()
-            || draft.subject.to_ascii_lowercase().starts_with("re:")
-            || draft.subject.to_ascii_lowercase().starts_with("fwd:");
-        let dock_mode = if is_reply_or_fwd {
-            self.store.read(cx).prefs().composer_dock_mode
-        } else {
-            ComposerDockMode::Floating
-        };
+        if !self.save_review(cx) {
+            return;
+        }
+        let dock_mode = self.store.read(cx).prefs().composer_dock_mode;
         if dock_mode != ComposerDockMode::Floating {
             self.ensure_reader_visible_for_dock(window, cx);
         }
         self.composer_dock_mode = dock_mode;
-        self.composer_float_offset = (0.0, 0.0);
-        self.composer_dragging = false;
+        let vp = window.viewport_size();
+        self.rect = FloatingComposerRect::initial(
+            vp.width.into(),
+            vp.height.into(),
+            !draft.mass_recipients.is_empty(),
+        );
+        self.maximized = false;
+        self.drag = None;
         let composer =
             cx.new(|cx| ComposerView::new(draft, dock_mode, self.store.clone(), window, cx));
         cx.subscribe_in(
             &composer,
             window,
             |this, _, ev: &ComposerEvent, window, cx| match ev {
-                ComposerEvent::Send(draft) => {
+                ComposerEvent::Send(draft, next) => {
                     let draft = draft.clone();
-                    this.update_store(cx, |s| s.send_draft(draft));
-                    this.close_composer(window, cx);
+                    this.update_store(cx, |s| s.send_draft(*draft));
+                    this.dismiss_composer(window, cx);
+                    if let Some(id) = next
+                        && let Some(draft) = this.store.update(cx, |s, _| s.open_agent_draft(id))
+                    {
+                        this.open_compose_draft(draft, window, cx);
+                    }
+                }
+                ComposerEvent::Review(next) => {
+                    this.dismiss_composer(window, cx);
+                    if let Some(id) = next
+                        && let Some(draft) = this.store.update(cx, |s, _| s.open_agent_draft(id))
+                    {
+                        this.open_compose_draft(draft, window, cx);
+                    }
+                }
+                ComposerEvent::OpenAll => {
+                    this.dismiss_composer(window, cx);
+                    this.run_palette_command(PaletteCommand::ImportAgentDraftsToMass, window, cx);
+                }
+                ComposerEvent::Maximize => {
+                    this.drag = None;
+                    this.maximized = !this.maximized;
+                    cx.notify();
                 }
                 ComposerEvent::Discard => this.close_composer(window, cx),
                 ComposerEvent::SetDockMode(mode) => {
                     this.composer_dock_mode = *mode;
-                    this.composer_float_offset = (0.0, 0.0);
-                    this.composer_dragging = false;
+                    this.drag = None;
+                    this.maximized = false;
                     if *mode != ComposerDockMode::Floating {
                         this.ensure_reader_visible_for_dock(window, cx);
                     }
@@ -418,9 +545,13 @@ impl WorkspaceView {
                     cx.notify();
                 }
                 ComposerEvent::StartDrag(pos) => {
-                    this.composer_dragging = true;
-                    this.composer_drag_origin = (f32::from(pos.x), f32::from(pos.y));
-                    this.composer_drag_start_offset = this.composer_float_offset;
+                    if !this.maximized {
+                        this.drag = Some(ComposerDrag {
+                            pointer: (pos.x.into(), pos.y.into()),
+                            start: this.rect,
+                            resize: false,
+                        });
+                    }
                     cx.notify();
                 }
             },
@@ -449,8 +580,7 @@ impl WorkspaceView {
             && self.composer_dock_mode != ComposerDockMode::Floating
         {
             self.composer_dock_mode = ComposerDockMode::Floating;
-            self.composer_float_offset = (0.0, 0.0);
-            self.composer_dragging = false;
+            self.drag = None;
             composer.update(cx, |c, cx| c.set_dock_mode(ComposerDockMode::Floating, cx));
         }
     }
@@ -565,22 +695,36 @@ impl WorkspaceView {
         }
         match cmd {
             PaletteCommand::Compose => self.open_composer(None, false, false, window, cx),
-            PaletteCommand::ComposeMass => {
-                let mut draft = self
+            PaletteCommand::ComposeMass | PaletteCommand::ImportAgentDraftsToMass => {
+                if !self.save_review(cx) {
+                    return;
+                }
+                let draft = self
                     .store
                     .update(cx, |s, _| s.start_compose(None, false, false));
-                draft.mass_recipients = vec![crate::store::MassRecipient {
-                    email: "recipient@example.com".into(),
-                    name: "First Name".into(),
-                }];
                 self.open_compose_draft(draft, window, cx);
+                let vp = window.viewport_size();
+                self.rect = FloatingComposerRect::initial(vp.width.into(), vp.height.into(), true);
+                if let Some(c) = &self.active_composer {
+                    c.update(cx, |view, cx| {
+                        view.enable_mass(
+                            matches!(cmd, PaletteCommand::ImportAgentDraftsToMass),
+                            window,
+                            cx,
+                        )
+                    });
+                }
             }
-            PaletteCommand::OpenFirstAgentDraft => {
+            PaletteCommand::OpenFirstAgentDraft | PaletteCommand::OpenAgentDraftQueue => {
+                if !self.save_review(cx) {
+                    return;
+                }
                 let first_id = self
                     .store
                     .read(cx)
                     .agent_drafts()
-                    .first()
+                    .iter()
+                    .find(|d| Some(d.id.as_str()) != self.store.read(cx).pending_review_id())
                     .map(|d| d.id.clone());
                 if let Some(id) = first_id
                     && let Some(draft) = self.store.update(cx, |s, _| s.open_agent_draft(&id))
@@ -970,28 +1114,107 @@ impl Render for WorkspaceView {
                 .into_any_element()
         };
 
-        let (float_w, float_h) = dialog_bounds(window, 720.0, 600.0);
-        let max_right_px = (viewport_w - float_w - 12.0).max(12.0);
-        let max_bottom_px = (viewport_h - float_h - 12.0).max(12.0);
-        let floating_composer_el: Option<AnyElement> = if self.composer_dock_mode
-            == ComposerDockMode::Floating
-        {
-            self.active_composer.as_ref().map(|c| {
-                let right_px = (20.0 - self.composer_float_offset.0).clamp(12.0, max_right_px);
-                let bottom_px = (20.0 - self.composer_float_offset.1).clamp(12.0, max_bottom_px);
+        self.rect = self.rect.clamped(viewport_w, viewport_h);
+        let rect = if self.maximized {
+            FloatingComposerRect {
+                x: 0.,
+                y: 0.,
+                width: viewport_w,
+                height: viewport_h,
+            }
+        } else {
+            self.rect
+        };
+        let floating_composer_el = self
+            .active_composer
+            .as_ref()
+            .filter(|_| self.composer_dock_mode == ComposerDockMode::Floating)
+            .map(|c| {
                 deferred(
                     div()
                         .absolute()
-                        .right(px(right_px))
-                        .bottom(px(bottom_px))
-                        .child(c.clone()),
+                        .left(px(rect.x))
+                        .top(px(rect.y))
+                        .w(px(rect.width))
+                        .h(px(rect.height))
+                        .child(c.clone())
+                        .when(!self.maximized, |el| {
+                            el.child(
+                                div()
+                                    .absolute()
+                                    .right(px(0.))
+                                    .bottom(px(0.))
+                                    .size(px(20.))
+                                    .cursor(gpui_kit::CursorStyle::ResizeUpLeftDownRight)
+                                    .text_color(tokens.text_muted)
+                                    .child("◢")
+                                    .on_mouse_down(
+                                        MouseButton::Left,
+                                        cx.listener(
+                                            |this, ev: &gpui_kit::MouseDownEvent, _, cx| {
+                                                cx.stop_propagation();
+                                                this.drag = Some(ComposerDrag {
+                                                    pointer: (
+                                                        ev.position.x.into(),
+                                                        ev.position.y.into(),
+                                                    ),
+                                                    start: this.rect,
+                                                    resize: true,
+                                                });
+                                            },
+                                        ),
+                                    ),
+                            )
+                        }),
                 )
                 .with_priority(1)
-                .into_any_element()
+            });
+        let campaign_bar = self
+            .store
+            .read(cx)
+            .active_campaign
+            .as_ref()
+            .filter(|run| {
+                !self
+                    .active_composer
+                    .as_ref()
+                    .is_some_and(|c| c.read(cx).is_campaign(&run.draft.id))
             })
-        } else {
-            None
-        };
+            .map(|run| {
+                let summary = if self.store.read(cx).is_demo() {
+                    format!("Demo · {}", run.summary())
+                } else {
+                    run.summary()
+                };
+                let ws = cx.entity();
+                let mut bar = surface(&tokens, SurfaceLayer::Elevated)
+                    .absolute()
+                    .bottom(px(10.))
+                    .right(px(24.))
+                    .p(px(4.))
+                    .rounded(px(RADIUS_MD))
+                    .flex()
+                    .flex_col()
+                    .child(
+                        kit_btn(
+                            "campaign-pill",
+                            ButtonTone::Secondary,
+                            None,
+                            Some(&summary),
+                            Some("Campaign controls"),
+                        )
+                        .on_click(move |_, _, cx| {
+                            ws.update(cx, |this, cx| {
+                                this.campaign_panel = !this.campaign_panel;
+                                cx.notify();
+                            })
+                        }),
+                    );
+                if self.campaign_panel {
+                    bar = bar.child(campaign_controls(run, &self.store, &tokens));
+                }
+                deferred(bar).with_priority(2)
+            });
 
         let overlay_el: Option<AnyElement> = match &self.overlay {
             Some(ActiveOverlay::Palette(p)) => Some(p.clone().into_any_element()),
@@ -1020,34 +1243,31 @@ impl Render for WorkspaceView {
             .track_focus(&self.focus_handle)
             .on_mouse_move(
                 cx.listener(|this, ev: &gpui_kit::MouseMoveEvent, window, cx| {
-                    if this.composer_dragging {
+                    if let Some(drag) = this.drag {
                         if ev.pressed_button != Some(MouseButton::Left) {
-                            this.composer_dragging = false;
-                            cx.notify();
+                            this.drag = None;
                             return;
                         }
                         let vp = window.viewport_size();
-                        let (fw, fh) = dialog_bounds(window, 720.0, 600.0);
-                        let min_dx = 20.0 - (f32::from(vp.width) - fw - 12.0).max(12.0);
-                        let min_dy = 20.0 - (f32::from(vp.height) - fh - 12.0).max(12.0);
-                        let dx = f32::from(ev.position.x) - this.composer_drag_origin.0;
-                        let dy = f32::from(ev.position.y) - this.composer_drag_origin.1;
-                        this.composer_float_offset = (
-                            (this.composer_drag_start_offset.0 + dx).clamp(min_dx, 8.0),
-                            (this.composer_drag_start_offset.1 + dy).clamp(min_dy, 8.0),
-                        );
+                        let (w, h) = (f32::from(vp.width), f32::from(vp.height));
+                        let dx = f32::from(ev.position.x) - drag.pointer.0;
+                        let dy = f32::from(ev.position.y) - drag.pointer.1;
+                        let mut rect = drag.start;
+                        if drag.resize {
+                            rect.width = (rect.width + dx).min(w - rect.x);
+                            rect.height = (rect.height + dy).min(h - rect.y);
+                        } else {
+                            rect.x += dx;
+                            rect.y += dy;
+                        }
+                        this.rect = rect.clamped(w, h);
                         cx.notify();
                     }
                 }),
             )
             .on_mouse_up(
                 MouseButton::Left,
-                cx.listener(|this, _, _, cx| {
-                    if this.composer_dragging {
-                        this.composer_dragging = false;
-                        cx.notify();
-                    }
-                }),
+                cx.listener(|this, _, _, _| this.drag = None),
             )
             .on_action(cx.listener(|this, _: &NextThread, _, cx| this.move_thread_selection(1, cx)))
             .on_action(
@@ -1158,6 +1378,7 @@ impl Render for WorkspaceView {
             )
             .child(main_shell)
             .when_some(floating_composer_el, |el, comp| el.child(comp))
+            .when_some(campaign_bar, |el, bar| el.child(bar))
             .when_some(undo_banner.clone(), |el, banner| {
                 let label = format!("{} ({}s)", banner.label, banner.seconds_left);
                 let toast_id = ("undo-toast", banner.id);
@@ -1303,5 +1524,21 @@ mod tests {
         // User's saved prefs remain completely untouched.
         assert_eq!(prefs.layout, LayoutMode::Right);
         assert!(!prefs.nav_collapsed);
+    }
+
+    #[test]
+    fn floating_defaults_and_drag_bounds() {
+        use super::FloatingComposerRect;
+        let mut rect = FloatingComposerRect::initial(1440., 900., true);
+        assert_eq!((rect.width, rect.height), (980., 680.));
+        rect.x = -10.;
+        rect.y = 400.;
+        let clamped = rect.clamped(1280., 800.);
+        assert_eq!((clamped.x, clamped.y), (0., 120.));
+        let small = clamped.clamped(400., 300.);
+        assert_eq!(
+            (small.x, small.y, small.width, small.height),
+            (0., 0., 400., 300.)
+        );
     }
 }

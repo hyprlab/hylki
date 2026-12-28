@@ -729,7 +729,7 @@ pub struct ThreadDetail {
 }
 
 #[allow(dead_code)]
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ComposeDraft {
     pub id: String,
     pub account_id: String,
@@ -744,6 +744,7 @@ pub struct ComposeDraft {
     pub font: crate::store::signatures::ComposeFont,
     pub font_size_px: u16,
     pub text_color_hex: Option<String>,
+    pub pacing: super::mass_mail::MassPacing,
     pub mass_recipients: Vec<crate::store::signatures::MassRecipient>,
     pub agent_draft_id: Option<String>,
     pub archive_after_send: bool,
