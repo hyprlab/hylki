@@ -3,7 +3,7 @@
 //! since (see `load_privacy`).
 
 use super::super::{default_on, save_private_toml};
-use super::{privacy_path, PrivacyFile, SectionPlacement};
+use super::{load_privacy, privacy_path, save_privacy, PrivacyFile, SectionPlacement};
 use crate::config::ActionsPlace;
 use std::path::PathBuf;
 
@@ -122,8 +122,35 @@ pub(in crate::config) fn apply_new_defaults(file: &mut PrivacyFile) -> bool {
 /// otherwise written only once a setting is changed, so an install that
 /// kept every default has no file, and a default changed for new installs
 /// would change it there too.
+///
+/// A first run can find a file all the same: Hylki was installed before and
+/// removed, with no account in it, and its settings stayed behind. That is a
+/// new install to whoever starts it, so it gets the look of one, once.
 pub(crate) fn settle_privacy(new_install: bool) {
     settle_at(privacy_path(), new_install);
+    if new_install {
+        let mut file = load_privacy();
+        if apply_new_install_look(&mut file) {
+            save_privacy(file);
+        }
+    }
+}
+
+/// Give a file left by an earlier install the look a new one starts with:
+/// the settings whose defaults changed for new installs alone. Whether
+/// anything changed.
+fn apply_new_install_look(file: &mut PrivacyFile) -> bool {
+    if file.new_install_look_applied {
+        return false;
+    }
+    let new = PrivacyFile::default();
+    file.new_install_look_applied = true;
+    file.compose_button = new.compose_button;
+    file.actions_place = new.actions_place;
+    file.hover_actions = new.hover_actions;
+    file.list_layout = new.list_layout;
+    file.toolbar_fold_right = new.toolbar_fold_right;
+    true
 }
 
 fn settle_at(path: Option<PathBuf>, new_install: bool) {
@@ -181,5 +208,24 @@ mod tests {
         assert!(read(&path).compose_button);
         assert_eq!(read(&path).actions_place, ActionsPlace::Under);
         std::fs::remove_dir_all(&dir).unwrap();
+    }
+
+    /// Settings left behind by an install that never had an account start
+    /// out looking new, once; what is changed afterwards stays.
+    #[test]
+    fn leftover_settings_get_a_new_installs_look_once() {
+        let mut file: PrivacyFile = toml::from_str("threading = false\n").unwrap();
+        assert!(!file.toolbar_fold_right && file.compose_button);
+        assert!(apply_new_install_look(&mut file));
+        assert!(file.toolbar_fold_right && !file.compose_button);
+        assert_eq!(file.actions_place, ActionsPlace::Right);
+        // Not part of the look: what was chosen stays.
+        assert!(!file.threading);
+
+        file.toolbar_fold_right = false;
+        assert!(!apply_new_install_look(&mut file));
+        assert!(!file.toolbar_fold_right);
+        // A new file needs none of it.
+        assert!(!apply_new_install_look(&mut PrivacyFile::default()));
     }
 }

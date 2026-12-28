@@ -599,6 +599,10 @@ pub(crate) struct PrivacyFile {
     /// group on the bar while it fits.
     #[serde(default)]
     pub(crate) toolbar_fold_right: bool,
+    /// Whether a first run has given this file a new install's look (see
+    /// `settle_privacy`). False in a file from before the key.
+    #[serde(default)]
+    pub(crate) new_install_look_applied: bool,
     /// The widths columns were dragged to, in pixels, by column name.
     #[serde(default)]
     pub(crate) list_column_widths: std::collections::BTreeMap<String, i32>,
@@ -1011,6 +1015,7 @@ impl Default for PrivacyFile {
             list_bulk_bar_bottom: false,
             list_search_start: SearchStart::Everywhere,
             toolbar_fold_right: true,
+            new_install_look_applied: true,
             list_column_widths: Default::default(),
             single_key_shortcuts: true,
             gmail_keys: false,
