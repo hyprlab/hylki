@@ -2,8 +2,8 @@
 //! to where each of its stiff parts is. Its legs bend to reach its feet, and
 //! its neck to reach its head.
 
-use super::birds::{frame, Frame, Kind, EYES, FOLDED, HEAD, NECK, NECKS, NECK_LONG, PARTS, SHANK, TAIL, THIGH, TOES, TORSO, WING};
-use super::dove;
+use super::birds::{frame, Kind, CREST, EYES, FOLDED, HEAD, PARTS, SHANK, TAIL, THIGH, TOES, TORSO, WING};
+use super::plumed;
 use super::wings;
 use super::shape::{add, cross, dot, mix, step, sub, times, unit, V3};
 
@@ -71,7 +71,7 @@ impl Stance {
 pub(super) struct Pose {
     pub(super) parts: [Option<Stance>; PARTS],
     /// Where its skin is held, if it has one.
-    pub(super) skin: Option<[Stance; dove::HOLDS]>,
+    pub(super) skin: Option<[Stance; plumed::HOLDS]>,
     /// Its middle, and how large it is about that.
     pub(super) mid: V3,
     pub(super) wide: f32,
@@ -96,12 +96,13 @@ pub(super) struct Held {
     pub(super) tail: [f32; 2],
     /// As wings.rs has them, the last how far they are shut.
     pub(super) wings: [f32; wings::NUMBERS],
-    /// How far its feathers stand off.
+    /// How far its feathers stand off, and how far its crest is laid back.
     pub(super) fluff: f32,
+    pub(super) crest: f32,
 }
 
 /// How many numbers that is, and where some of them are.
-pub(super) const HOLDS: usize = 28;
+pub(super) const HOLDS: usize = 29;
 pub(super) const AT: usize = 0;
 pub(super) const YAW: usize = 3;
 pub(super) const REACH: usize = 6;
@@ -115,7 +116,7 @@ impl Held {
         let [a, b] = self.feet;
         let (p, r, l, w) = (self.at, self.reach, self.looks, self.wings);
         [
-            p[0], p[1], p[2], self.yaw, self.pitch, self.roll, r[0], r[1], r[2], l[0], l[1], l[2], a[0], a[1], a[2], b[0], b[1], b[2], self.limp, self.tail[0], self.tail[1], w[0], w[1], w[2], w[3], w[4], w[5], self.fluff,
+            p[0], p[1], p[2], self.yaw, self.pitch, self.roll, r[0], r[1], r[2], l[0], l[1], l[2], a[0], a[1], a[2], b[0], b[1], b[2], self.limp, self.tail[0], self.tail[1], w[0], w[1], w[2], w[3], w[4], w[5], self.fluff, self.crest,
         ]
     }
 
@@ -133,6 +134,7 @@ impl Held {
             tail: [v[TAILS], v[TAILS + 1]],
             wings: std::array::from_fn(|n| v[WINGS + n]),
             fluff: v[FOLDS + 1],
+            crest: v[FOLDS + 2],
         }
     }
 
@@ -159,17 +161,14 @@ pub(super) fn joined(kind: Kind, h: &Held) -> Pose {
     let head = Stance::turned(add(torso.place(f.neck), turned(h.reach, h.yaw)), h.yaw + h.looks[0], h.looks[1], h.looks[2]);
     parts[HEAD] = Some(head.scaled([1.0, 1.0 + 0.04 * h.fluff, 1.0 + 0.04 * h.fluff]));
     parts[EYES] = Some(head);
-    let mut skin = None;
-    if kind == Kind::Dove {
-        let held = dove::bent(&torso, &head, h.fluff);
-        for (part, at) in dove::pieces(&held) {
+    let skin = plumed::bent(kind, &torso, &head, h.fluff);
+    if let Some(held) = &skin {
+        for (part, at) in plumed::pieces(held) {
             parts[part] = Some(at);
         }
-        skin = Some(held);
-    } else if kind != Kind::Owl {
-        for (n, one) in neck(&f, &torso, &head).into_iter().enumerate() {
-            parts[NECK + n] = Some(one);
-        }
+        // It goes back over the crown as it is laid down.
+        let laid = Stance::turned([-0.0020 * h.crest, 0.0, -0.0005 * h.crest], 0.0, h.crest, 0.0);
+        parts[CREST] = Some(head.then(laid).scaled([1.0, 1.0, 1.0 - 0.18 * h.crest]));
     }
     parts[TAIL] = Some(torso.then(Stance::turned(f.rump, 0.0, -h.tail[0], 0.0)).scaled([1.0, h.tail[1], 1.0]));
     let folds = h.wings[wings::NUMBERS - 1];
@@ -205,30 +204,6 @@ pub(super) fn bent(hip: V3, foot: V3, (thigh, shank): (f32, f32), back: V3) -> (
     let off = (thigh * thigh - along * along).max(0.0).sqrt();
     let aside = unit(sub(back, times(way, dot(back, way))));
     (add(add(hip, times(way, along)), times(aside, off)), add(hip, times(way, reach)))
-}
-
-/// The neck from the body to the head: a bow that leaves the one and comes to
-/// the other as they are turned, with its pieces strung along it.
-fn neck(f: &Frame, torso: &Stance, head: &Stance) -> [Stance; NECKS] {
-    let (from, to) = (torso.place(f.nape[0]), head.place(f.nape[1]));
-    let far = dot(sub(to, from), sub(to, from)).sqrt();
-    let pull = 0.9 * far + 0.006;
-    let (a, b) = (times(torso.way(unit([0.80, 0.0, 0.60])), pull), times(head.way(unit([0.45, 0.0, 0.89])), pull));
-    let bow = |t: f32| {
-        let (t2, t3) = (t * t, t * t * t);
-        let (h0, h1, h2, h3) = (2.0 * t3 - 3.0 * t2 + 1.0, t3 - 2.0 * t2 + t, 3.0 * t2 - 2.0 * t3, t3 - t2);
-        std::array::from_fn(|c| h0 * from[c] + h1 * a[c] + h2 * to[c] + h3 * b[c])
-    };
-    let long = (0..8).map(|i| sub(bow((i + 1) as f32 / 8.0), bow(i as f32 / 8.0))).map(|v: V3| dot(v, v).sqrt()).sum::<f32>();
-    // Each reaches well into the next, and gets thinner as it is drawn out.
-    let drawn = (long / (NECKS as f32 * NECK_LONG)).clamp(0.80, 1.7);
-    std::array::from_fn(|n| {
-        let t = (n as f32 + 0.5) / NECKS as f32;
-        let ahead = unit(sub(bow((t + 0.08).min(1.0)), bow((t - 0.08).max(0.0))));
-        let up = add(times(torso.axes[2], 1.0 - t), times(sub(head.axes[2], times(head.axes[0], 0.8)), t));
-        let thin = drawn.max(1.0).powf(-0.35);
-        Stance::along(bow(t), ahead, up).scaled([drawn, thin, thin])
-    })
 }
 
 /// Where something is that was `off` its place, and went there as fast as

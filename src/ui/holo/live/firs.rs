@@ -14,13 +14,13 @@ use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms};
 use super::birds::{self, Body, Kind};
-use super::dove::is_piece;
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
 use super::flock::{self, Bird};
 use super::glade::{self, land};
 use super::joints::Pose;
 use super::perches::Lawn;
+use super::plumed::is_piece;
 use super::shape::{cross, dot, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
 use super::stand::{stands, Crowd, Stand};

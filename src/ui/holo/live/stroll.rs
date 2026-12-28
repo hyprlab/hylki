@@ -7,17 +7,14 @@
 use std::f32::consts::{PI, TAU};
 
 use super::birds::{frame, Kind};
-use super::gait::Track;
+use super::gait::{bearing, Eased, Foot, Others, Track, D, ROOM};
 use super::joints::{turned, Held, HOLDS};
 use super::perches::{Lawn, Spot};
 use super::shape::{noise, step, sub, Dice, V3};
 use super::wings::SHUT;
 
-/// How many moments a second are kept of it, and how many are worked out for
-/// each of those.
-const RATE: f32 = 30.0;
+/// How many moments are worked out for each that is kept.
 const FINE: usize = 4;
-const D: f32 = 1.0 / (RATE * FINE as f32);
 
 /// How long a step is, and how far it turns with one.
 const STEP: f32 = 0.046;
@@ -30,47 +27,6 @@ const SEEKS: [f32; 2] = [0.100, 0.058];
 /// How far its bill is from the middle of its head.
 const BILL: f32 = 0.0300;
 
-/// A number that goes to where it is wanted as a muscle takes it there: it
-/// sets out and arrives softly, and does not swing past.
-#[derive(Clone, Copy)]
-struct Eased {
-    is: f32,
-    rate: f32,
-}
-
-impl Eased {
-    fn new(is: f32) -> Self {
-        Self { is, rate: 0.0 }
-    }
-
-    /// One moment on; the larger `quick` the sooner it is there.
-    fn to(&mut self, wants: f32, quick: f32) {
-        let (off, keeps) = (self.is - wants, (-quick * D).exp());
-        let push = self.rate + quick * off;
-        self.is = wants + (off + push * D) * keeps;
-        self.rate = (self.rate - quick * push * D) * keeps;
-    }
-}
-
-/// A foot: where it was, where it is set down next, and when it is lifted for
-/// that and is there.
-#[derive(Clone, Copy)]
-struct Foot {
-    from: [f32; 2],
-    to: [f32; 2],
-    lifts: f32,
-    lands: f32,
-}
-
-impl Foot {
-    /// Where it is, and how high it is held.
-    fn at(&self, t: f32) -> ([f32; 2], f32) {
-        let u = ((t - self.lifts) / (self.lands - self.lifts)).clamp(0.0, 1.0);
-        let go = step(0.0, 1.0, u);
-        ([0, 1].map(|c| self.from[c] + (self.to[c] - self.from[c]) * go), 0.015 * (PI * u).sin().max(0.0))
-    }
-}
-
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Does {
     Looks,
@@ -81,6 +37,7 @@ enum Does {
 /// A dove while all it does is worked out.
 struct Dove<'a> {
     lawn: &'a Lawn,
+    others: &'a Others,
     dice: Dice,
     seed: u32,
     home: [f32; 2],
@@ -88,6 +45,8 @@ struct Dove<'a> {
     /// What it does, and until when.
     does: Does,
     until: f32,
+    /// From when on it makes room for others.
+    yields: f32,
     at: [f32; 2],
     facing: f32,
     speed: Eased,
@@ -117,11 +76,6 @@ struct Dove<'a> {
     tail: Eased,
 }
 
-/// The turn from one way to another, the short way round.
-fn bearing(from: f32, to: f32) -> f32 {
-    (to - from + 3.0 * PI).rem_euclid(TAU) - PI
-}
-
 impl Dove<'_> {
     /// Where something is that is so far ahead and to the left of it, `secs`
     /// from now if it goes on as it does.
@@ -132,6 +86,10 @@ impl Dove<'_> {
         [self.at[0] + far * mid.cos() + v[0], self.at[1] + far * mid.sin() + v[1]]
     }
 
+    fn is_crowded(&self) -> bool {
+        self.others.come_near(self.at, ROOM, (self.t, self.t + 0.8))
+    }
+
     /// Somewhere near by where nothing is in its way, rather ahead of it.
     fn somewhere(&mut self) -> Option<[f32; 2]> {
         (0..26).find_map(|n| {
@@ -139,7 +97,7 @@ impl Dove<'_> {
             let (a, d) = (self.facing + self.dice.about(wide), self.dice.between(0.16, 0.75));
             let to = [self.at[0] + d * a.cos(), self.at[1] + d * a.sin()];
             let keeps = (to[0] - self.home[0]).hypot(to[1] - self.home[1]) < 0.80;
-            (keeps && self.lawn.is_open(self.at, to, 0.08)).then_some(to)
+            (keeps && self.lawn.is_open(self.at, to, 0.08) && !self.others.come_near(to, 1.3 * ROOM, (self.t, self.t + 6.0))).then_some(to)
         })
     }
 
@@ -152,6 +110,9 @@ impl Dove<'_> {
             Does::Goes(_) => (0.22, 0.58),
             Does::Feeds => (0.62, 0.0),
         };
+        // It makes room for one that comes near, or waits for that.
+        self.yields = self.t + 1.0;
+        let goes = if self.is_crowded() { 1.0 } else { goes };
         self.does = Does::Looks;
         self.rather = self.facing;
         self.until = self.t + self.dice.between(1.6, 5.0);
@@ -293,7 +254,7 @@ impl Dove<'_> {
 
     fn lifts(&mut self, side: usize, to: [f32; 2], takes: f32) {
         let foot = &mut self.feet[side];
-        *foot = Foot { from: foot.at(self.t).0, to, lifts: self.t, lands: self.t + takes };
+        *foot = Foot { from: foot.at(self.t).0, to, lifts: self.t, lands: self.t + takes, high: 0.015 };
     }
 
     /// With a step its head goes to where the body will be, and stays there
@@ -309,7 +270,9 @@ impl Dove<'_> {
 
     /// One moment on.
     fn lives(&mut self, ends: f32) {
-        if self.t >= self.until {
+        // What it is at is done with when it is time to leave.
+        let leaves = self.t >= ends && self.until < f32::MAX;
+        if self.t >= self.until || leaves || !matches!(self.does, Does::Goes(_)) && self.t > self.yields && self.t < ends && self.is_crowded() {
             self.chooses(ends);
         }
         let (speed, turns) = self.steers();
@@ -335,7 +298,12 @@ impl Dove<'_> {
             Does::Looks => (self.beside([ALERT[0] - 0.007 * look.abs(), 0.009 * look], 0.0), self.head_to[2], 12.0),
             Does::Feeds => (self.beside([self.head_to[0], self.head_to[1]], 0.0), self.head_to[2], self.quick),
         };
-        let ground = self.lawn.high(self.at[0], self.at[1]);
+        // Bent down it goes by the snow below its bill, not below its feet, as
+        // far as its neck can follow a slope down.
+        let mut ground = self.lawn.high(self.at[0], self.at[1]);
+        if self.does == Does::Feeds {
+            ground = self.lawn.high(to[0], to[1]).max(ground - 0.008);
+        }
         for (k, to) in self.head.iter_mut().zip([to[0], to[1], ground + high]) {
             k.to(to, quick);
         }
@@ -388,23 +356,25 @@ const WALKS_AT: [f32; 2] = [WALKS[0], 0.0];
 
 /// All it does on the snow from when it has come down until it leaves, `secs`
 /// later, and where it is then.
-pub(super) fn about(spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) -> (Track<HOLDS>, Spot) {
+pub(super) fn about(spot: &Spot, secs: f32, seed: u32, lawn: &Lawn, others: &Others) -> (Track<HOLDS>, Spot) {
     let at = [spot.at[0], spot.at[1]];
     let apart = frame(Kind::Dove).apart;
     let foot = |side: f32| {
         let v = turned([0.0, side * apart, 0.0], spot.yaw);
         let to = [at[0] + v[0], at[1] + v[1]];
-        Foot { from: to, to, lifts: -2.0, lands: -1.0 }
+        Foot { from: to, to, lifts: -2.0, lands: -1.0, high: 0.0 }
     };
     let ahead = turned([ALERT[0], 0.0, 0.0], spot.yaw);
     let mut me = Dove {
         lawn,
+        others,
         dice: Dice::new(seed),
         seed,
         home: at,
         t: 0.0,
         does: Does::Looks,
         until: 0.0,
+        yields: 1.4,
         at,
         facing: spot.yaw,
         speed: Eased::new(0.0),
@@ -431,7 +401,8 @@ pub(super) fn about(spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) -> (Track<HO
     };
     // It stands for a while and looks where it has come to.
     me.until = me.dice.between(1.4, 3.2);
-    let many = (secs * RATE).ceil() as usize + 2;
+    let rate = 1.0 / (D * FINE as f32);
+    let many = (secs * rate).ceil() as usize + 2;
     let all = (0..many)
         .map(|_| {
             let now = me.held().all();
@@ -440,5 +411,5 @@ pub(super) fn about(spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) -> (Track<HO
         })
         .collect();
     let end = Spot { at: [me.at[0], me.at[1], lawn.high(me.at[0], me.at[1])], yaw: me.facing, ..*spot };
-    (Track { rate: RATE, all }, end)
+    (Track { rate, all }, end)
 }

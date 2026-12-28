@@ -1,19 +1,27 @@
-//! The mourning dove. Its body, neck and head are one skin with all their
-//! feathers, which tools/gen-holo-dove.py built in Blender after the measures
-//! of real birds, and which is bent here along the neck. Its wings, its tail
-//! and its eyes are stiff.
+//! The mourning dove, the red cardinal and its brown hen. The body, neck and
+//! head of each are one skin with all their feathers, which
+//! tools/gen-holo-dove.py and gen-holo-cardinal.py built in Blender after the
+//! measures of real birds, and which is bent here along the neck. Wings, tail,
+//! crest and eyes are stiff.
 
 use std::sync::LazyLock;
 
-use super::birds::{packed, DOWN, EYES, FOLDED, HEAD, NECK, NECKS, PARTS, TAIL, TORSO};
+use super::birds::{packed, Kind, CREST, DOWN, EYES, FOLDED, HEAD, NECK, NECKS, PARTS, TAIL, TORSO};
 use super::conifers::what;
 use super::joints::Stance;
 use super::shape::{add, cross, dot, mix, step, sub, times, unit, Shape, V3};
 
-const FILE: &[u8] = include_bytes!("../../../../data/holo/dove.mesh");
+/// Those that have a skin, and where that is.
+const FILES: [(Kind, &[u8]); 3] = [
+    (Kind::Cardinal, include_bytes!("../../../../data/holo/cardinal.mesh")),
+    (Kind::Hen, include_bytes!("../../../../data/holo/hen.mesh")),
+    (Kind::Dove, include_bytes!("../../../../data/holo/dove.mesh")),
+];
 
-/// How far its back is raised as it was built, with its head level.
-const LEANS: f32 = std::f32::consts::FRAC_PI_6;
+/// Which of them a kind is, if it has a skin.
+fn which(kind: Kind) -> Option<usize> {
+    FILES.iter().position(|(k, _)| *k == kind)
+}
 
 /// In how many places the skin is held along the neck, from the body to the
 /// head.
@@ -23,6 +31,8 @@ pub(super) const HOLDS: usize = 11;
 /// in the head's own axes, and where the head is on the body.
 #[derive(Clone, Copy, Debug)]
 struct Joints {
+    /// How far the back is raised as it was built, with the head level.
+    leans: f32,
     from: V3,
     leaves: V3,
     to: V3,
@@ -36,10 +46,12 @@ struct Rest {
     held: [(Stance, f32); HOLDS],
 }
 
-static REST: LazyLock<Rest> = LazyLock::new(|| {
-    let joints = File(&FILE[4..]).joints().expect("the dove that was built in");
-    let held = bow(&joints, &Stance::turned([0.0; 3], 0.0, 0.0, 0.0), &Stance::turned(joints.head, 0.0, -LEANS, 0.0));
-    Rest { joints, held }
+static RESTS: LazyLock<[Rest; FILES.len()]> = LazyLock::new(|| {
+    FILES.map(|(_, file)| {
+        let joints = File(&file[4..]).joints().expect("a bird that was built in");
+        let held = bow(&joints, &Stance::turned([0.0; 3], 0.0, 0.0, 0.0), &Stance::turned(joints.head, 0.0, -joints.leans, 0.0));
+        Rest { joints, held }
+    })
 });
 
 // ---- The neck ----
@@ -109,11 +121,13 @@ fn bow(j: &Joints, torso: &Stance, head: &Stance) -> [(Stance, f32); HOLDS] {
     })
 }
 
-/// Where the skin goes from how it was built, at each place it is held.
-pub(super) fn bent(torso: &Stance, head: &Stance, fluff: f32) -> [Stance; HOLDS] {
-    let now = bow(&REST.joints, torso, head);
-    std::array::from_fn(|n| {
-        let ((was, slow), (is, quick)) = (&REST.held[n], &now[n]);
+/// Where the skin goes from how it was built, at each place it is held; none
+/// for a kind that has no skin.
+pub(super) fn bent(kind: Kind, torso: &Stance, head: &Stance, fluff: f32) -> Option<[Stance; HOLDS]> {
+    let rest = &RESTS[which(kind)?];
+    let now = bow(&rest.joints, torso, head);
+    Some(std::array::from_fn(|n| {
+        let ((was, slow), (is, quick)) = (&rest.held[n], &now[n]);
         let long = (quick / slow).clamp(0.5, 2.2);
         // Thinner as it is drawn out, and wider with its feathers raised.
         let thick = long.powf(-0.35) * (1.0 + 0.08 * fluff * (1.0 - 0.6 * n as f32 / (HOLDS - 1) as f32));
@@ -121,7 +135,7 @@ pub(super) fn bent(torso: &Stance, head: &Stance, fluff: f32) -> [Stance; HOLDS]
         let axes = std::array::from_fn(|c| (0..3).fold([0.0; 3], |sum, i| add(sum, times(is.axes[i], by[i] * was.axes[i][c]))));
         let turned = Stance { axes, at: [0.0; 3] };
         Stance { at: sub(is.at, turned.way(was.at)), axes }
-    })
+    }))
 }
 
 /// The stiff pieces rays meet in place of the skin: which part each is, and
@@ -154,9 +168,10 @@ impl<'a> File<'a> {
     }
 
     fn joints(&mut self) -> Option<Joints> {
+        let leans = f32::from_le_bytes(*self.take::<4>()?);
         let all = self.take::<60>()?.as_chunks::<4>().0;
         let v = |n: usize| -> V3 { std::array::from_fn(|c| f32::from_le_bytes(all[3 * n + c])) };
-        Some(Joints { from: v(0), leaves: v(1), to: v(2), comes: v(3), head: v(4) })
+        Some(Joints { leans, from: v(0), leaves: v(1), to: v(2), comes: v(3), head: v(4) })
     }
 }
 
@@ -211,12 +226,12 @@ fn feather(skin: &mut Shape, b: &[u8; 21]) {
     }
 }
 
-/// The skin, the folded wings, the tail and the eyes.
-fn read(file: &[u8]) -> Option<[Shape; 4]> {
-    let mut file = File(file.strip_prefix(b"DOVE")?);
+/// The skin, the folded wings, the tail, the eyes and the crest.
+fn read(file: &[u8]) -> Option<[Shape; 5]> {
+    let mut file = File(file.strip_prefix(b"BIRD")?);
     let joints = file.joints()?;
-    let level = Stance::turned([0.0; 3], 0.0, -LEANS, 0.0);
-    let mut all: [Shape; 4] = Default::default();
+    let level = Stance::turned([0.0; 3], 0.0, -joints.leans, 0.0);
+    let mut all: [Shape; 5] = Default::default();
     for _ in 0..file.many()? {
         let &[which, rows, across, _] = file.take::<4>()?;
         let shape = all.get_mut(which as usize)?;
@@ -224,8 +239,8 @@ fn read(file: &[u8]) -> Option<[Shape; 4]> {
         for _ in 0..usize::from(rows) * usize::from(across) {
             let b = file.take::<17>()?;
             let (mut p, mut n) = (place(b), way(&b[6..]));
-            if which == 3 {
-                // The eyes are the head's.
+            if which >= 3 {
+                // The eyes and the crest are the head's.
                 let from = sub(p, joints.head);
                 (p, n) = (level.axes.map(|a| dot(a, from)), level.axes.map(|a| dot(a, n)));
             }
@@ -249,9 +264,9 @@ fn read(file: &[u8]) -> Option<[Shape; 4]> {
 
 /// Its skin, and those of its parts that are not built for every bird alike,
 /// each at its place among all the parts.
-pub(super) fn build(parts: &mut [Shape; PARTS]) -> Shape {
-    let [skin, wings, tail, eyes] = read(FILE).expect("the dove that was built in");
-    (parts[FOLDED], parts[TAIL], parts[EYES]) = (wings, tail, eyes);
+pub(super) fn build(kind: Kind, parts: &mut [Shape; PARTS]) -> Option<Shape> {
+    let [skin, wings, tail, eyes, crest] = read(FILES[which(kind)?].1).expect("a bird that was built in");
+    (parts[FOLDED], parts[TAIL], parts[EYES], parts[CREST]) = (wings, tail, eyes, crest);
     let points = skin.points.as_chunks::<{ super::shape::POINT }>().0;
     for face in skin.order.as_chunks::<3>().0 {
         let bend = points[face[0] as usize][9].floor() / 255.0 * (HOLDS - 1) as f32;
@@ -262,28 +277,32 @@ pub(super) fn build(parts: &mut [Shape; PARTS]) -> Shape {
         });
         parts[near].face(a, b, c);
     }
-    skin
+    Some(skin)
 }
 
 #[cfg(test)]
 mod tests {
-    use super::super::birds::{frame, Kind, HORN};
+    use super::super::birds::{frame, HORN};
     use super::super::shape::POINT;
     use super::*;
 
     #[test]
-    fn it_is_joined_where_it_was_built() {
-        let off = sub(frame(Kind::Dove).neck, REST.joints.head);
-        assert!(dot(off, off).sqrt() < 5e-4, "{off:?}");
+    fn each_is_joined_where_it_was_built() {
+        for ((kind, _), rest) in FILES.iter().zip(RESTS.iter()) {
+            let off = sub(frame(*kind).neck, rest.joints.head);
+            assert!(dot(off, off).sqrt() < 5e-4, "{kind:?} {off:?}");
+        }
     }
 
     #[test]
     fn at_rest_the_skin_stays_as_it_was_built() {
-        let head = Stance::turned(REST.joints.head, 0.0, -LEANS, 0.0);
-        for held in bent(&Stance::turned([0.0; 3], 0.0, 0.0, 0.0), &head, 0.0) {
-            for p in [[0.05, 0.02, 0.01], [0.10, -0.01, 0.06]] {
-                let off = sub(held.place(p), p);
-                assert!(dot(off, off).sqrt() < 1e-5, "{off:?}");
+        for ((kind, _), rest) in FILES.iter().zip(RESTS.iter()) {
+            let head = Stance::turned(rest.joints.head, 0.0, -rest.joints.leans, 0.0);
+            for held in bent(*kind, &Stance::turned([0.0; 3], 0.0, 0.0, 0.0), &head, 0.0).unwrap() {
+                for p in [[0.05, 0.02, 0.01], [0.10, -0.01, 0.06]] {
+                    let off = sub(held.place(p), p);
+                    assert!(dot(off, off).sqrt() < 1e-5, "{kind:?} {off:?}");
+                }
             }
         }
     }
@@ -300,29 +319,34 @@ mod tests {
     #[test]
     fn the_skin_does_not_tear_or_fold_over() {
         // Up and about, over its shoulder, and down at a seed.
-        let f = frame(Kind::Dove);
-        for (pitch, off, looks) in [(0.45, [-0.01, 0.0, 0.02], [0.4, 0.0, 0.0]), (0.5, [-0.03, 0.03, -0.01], [1.75, -0.6, 0.25]), (-0.30, [0.0, 0.0, -0.075], [0.0, -1.1, 0.0])] {
-            let torso = Stance::turned([0.0; 3], 0.0, pitch, 0.0);
-            let head = Stance::turned(add(torso.place(f.neck), off), looks[0], looks[1], looks[2]);
-            let held = bent(&torso, &head, 0.0);
-            for two in held.windows(2) {
-                assert!(two[0].is_upright());
-                // Two that are next to each other hold a point nearly alike.
-                for p in [f.neck, [0.05, 0.0, 0.0], [0.06, 0.02, 0.02]] {
-                    let off = sub(two[0].place(p), two[1].place(p));
-                    assert!(dot(off, off).sqrt() < 0.030, "{pitch}: {off:?}");
+        for (kind, _) in FILES {
+            let f = frame(kind);
+            let size = f.neck[0] / 0.096;
+            for (pitch, off, looks) in [(0.45, [-0.01, 0.0, 0.02], [0.4, 0.0, 0.0]), (0.5, [-0.03, 0.03, -0.01], [1.75, -0.6, 0.25]), (-0.30, [0.0, 0.0, -0.075], [0.0, -1.1, 0.0])] {
+                let torso = Stance::turned([0.0; 3], 0.0, pitch, 0.0);
+                let head = Stance::turned(add(torso.place(f.neck), times(off, size)), looks[0], looks[1], looks[2]);
+                let held = bent(kind, &torso, &head, 0.0).unwrap();
+                for two in held.windows(2) {
+                    assert!(two[0].is_upright());
+                    // Two that are next to each other hold a point nearly alike.
+                    for p in [f.neck, [0.05 * size, 0.0, 0.0], [0.06 * size, 0.02 * size, 0.02 * size]] {
+                        let off = sub(two[0].place(p), two[1].place(p));
+                        assert!(dot(off, off).sqrt() < 0.030, "{kind:?} {pitch}: {off:?}");
+                    }
                 }
             }
         }
     }
 
     #[test]
-    fn the_file_is_whole() {
-        let [skin, wings, tail, eyes] = read(FILE).unwrap();
-        for (shape, least) in [(&skin, 30_000), (&wings, 8_000), (&tail, 1000), (&eyes, 400)] {
-            assert!(shape.len() > least && shape.points.as_chunks::<POINT>().0.iter().all(|p| p.iter().all(|v| v.is_finite())), "{}", shape.len());
+    fn the_files_are_whole() {
+        for (kind, file) in FILES {
+            let [skin, wings, tail, eyes, crest] = read(file).unwrap();
+            for (shape, least) in [(&skin, 30_000), (&wings, 6_000), (&tail, 1000), (&eyes, 400), (&crest, if kind == Kind::Dove { 0 } else { 3000 })] {
+                assert!(shape.len() >= least && shape.points.as_chunks::<POINT>().0.iter().all(|p| p.iter().all(|v| v.is_finite())), "{kind:?} {}", shape.len());
+            }
+            assert!(eyes.points.as_chunks::<POINT>().0.iter().any(|p| p[6].floor() == HORN));
+            assert!(read(&file[..file.len() - 1]).is_none());
         }
-        assert!(eyes.points.as_chunks::<POINT>().0.iter().any(|p| p[6].floor() == HORN));
-        assert!(read(&FILE[..FILE.len() - 1]).is_none());
     }
 }

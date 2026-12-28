@@ -3,11 +3,11 @@
 
 use super::super::super::gl::{Gl, Mesh, Program, Uniforms};
 use super::super::birds::{self, Body, Kind, FOLDED};
-use super::super::dove::is_piece;
 use super::super::flock::{gather, Bird};
 use super::super::glade::wood;
 use super::super::joints::Pose;
 use super::super::perches::Lawn;
+use super::super::plumed::is_piece;
 use super::super::shape::{Shape, PARTS};
 use super::super::sky::program;
 use super::super::stand::Crowd;
