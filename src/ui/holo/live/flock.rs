@@ -12,6 +12,7 @@ use super::joints::{joined, swings, turned, Held, Pose, AT, FEET, FOLDS, HOLDS, 
 use super::perches::{across, far, flown, is_clear, length, perches, Bend, Lawn, On, Spot, Wood};
 use super::shape::{add, mix, step, sub, times, Dice, V3};
 use super::stroll;
+use super::wings::{NUMBERS, SHUT};
 
 /// How long, in seconds, it is settled what they do; then all go back to
 /// where they began.
@@ -71,8 +72,7 @@ fn settles(kind: Kind, n: usize) -> (f32, f32) {
         // The head is held stiller than the body, and the feet have hold.
         REACH..FEET => quick * 1.5,
         FEET..TAILS => 40.0,
-        // The wings stay out for balance before they shut.
-        WINGS..FOLDS => quick * 1.25,
+        WINGS..=FOLDS => quick * 1.6,
         _ => quick,
     };
     (quick, 1.0)
@@ -186,7 +186,7 @@ impl Plan<'_> {
             (Kind::Owl, _) => 0.42,
             _ => 0.17,
         } * share;
-        let half = 0.10 + frame(kind).wrist * 1.4;
+        let half = 0.10 + 0.62 * frame(kind).span;
         let bends = [(0.0, 0.05), (0.5, 0.2), (-0.5, 0.2), (0.0, 0.5), (1.0, 0.3), (-1.0, 0.3), (1.8, 0.6), (-1.8, 0.6), (0.0, 1.1), (2.8, 0.9), (-2.8, 0.9), (0.0, 1.9)];
         // A dove goes off the way it faces, and comes round to how it will sit.
         let goes = |s: &Spot| if kind == Kind::Dove && s.on != On::Away { times([s.yaw.cos(), s.yaw.sin(), 0.0], 0.85 * far.min(2.2)) } else { [0.0; 3] };
@@ -399,21 +399,23 @@ impl Bird {
         let since = t - stay.there;
         let mut v = self.sits(k, t).all();
         if since < 4.5 && stay.sets_out < stay.there {
-            let (off, mut rate) = left_over([self.flies(k, stay.there - D), self.flies(k, stay.there)], [self.sits(k, stay.there), self.sits(k, stay.there + D)]);
+            let (mut off, mut rate) = left_over([self.flies(k, stay.there - D), self.flies(k, stay.there)], [self.sits(k, stay.there), self.sits(k, stay.there + D)]);
+            // Its height goes with how upright it is.
+            let taller = self.taller(stay.spot.on);
+            off[AT + 2] -= taller * off[YAW + 1];
+            rate[AT + 2] -= taller * rate[YAW + 1];
             // Its weight comes down on its legs.
             rate[AT + 2] -= if self.kind == Kind::Owl { 0.28 } else { 0.40 } * flight(self.kind).arrives;
             let mut by: [f32; HOLDS] = std::array::from_fn(|n| swings(off[n], rate[n], settles(self.kind, n), since));
             let high = high(self.kind, stay.spot.on);
             // Its legs only bend so far, and give way less and less.
             let gives = |v: f32, most: f32| most * (v / most).tanh();
-            // And its hands stop before they would fold down.
-            let hand = gives(by[WINGS + 1], 0.45);
-            by[WINGS + 1] = mix(by[WINGS + 1], hand, step(0.0, 0.10, since));
             // Where its body goes over its feet, it tips over them as well,
             // and is caught again. Its head does as little of that as it can.
             let (s, c) = stay.spot.yaw.sin_cos();
             let over = gives(by[AT] * c + by[AT + 1] * s, 0.8 * high);
-            by[AT + 2] = gives(by[AT + 2] - 0.5 * over * over / high, if stay.spot.on == On::Snow { 0.20 } else { 0.38 } * high);
+            let down = by[AT + 2] - 0.5 * over * over / high;
+            by[AT + 2] = gives(down, high * if down > 0.0 { 0.60 } else if stay.spot.on == On::Snow { 0.15 } else { 0.38 }) + taller * by[YAW + 1];
             for n in 0..HOLDS {
                 v[n] += by[n];
             }
@@ -462,22 +464,17 @@ impl Bird {
         let yaw = yaw + bearing(yaw, stay.spot.yaw) * comes;
         let bank = (bearing(ahead(was), ahead(way)) * -5.0).clamp(-0.75, 0.75) * gone * (1.0 - comes);
         let climbs = way[2].atan2(way[0].hypot(way[1])).clamp(-0.9, 0.9);
-        let phase = since * how.beats * TAU;
-        // Small ones beat and fold by turns, large ones beat and glide.
-        let rest = match self.kind {
-            Kind::Owl => step(0.35, 0.65, (since * 0.42 + 0.1).sin() * 0.5 + 0.5),
-            Kind::Dove => 0.15 * step(0.6, 0.9, (since * 2.0).sin()),
-            _ => 0.55 * step(0.45, 0.80, (since * 7.5).sin()),
-        } * (1.0 - in_) * gone;
-        let strong = mix(mix(1.0, 0.10, rest), 1.12, in_);
-        let arm = 0.16 + 0.85 * strong * phase.sin() + 0.30 * in_;
-        let hand = -0.12 + 0.75 * strong * (phase - 0.95).sin();
-        let sweep = mix(mix(0.10, 0.75, rest * f32::from(!owl)), -0.12, in_);
+        let (wings, phase) = self.strokes(k, t);
         // It stands up on its tail to brake, wings and tail against the air.
-        let rises = if owl { 1.18 } else { 1.12 };
+        let rises = match self.kind {
+            Kind::Owl => 1.18,
+            Kind::Dove => 0.98,
+            _ => 1.10,
+        };
         let pitch = mix(mix(self.leans(from.on), 0.16 + 0.55 * climbs, gone), rises, in_);
         let mut p = at(since);
-        p[2] += if owl { 0.022 } else { 0.012 } * -(phase - 0.5).sin() * strong * gone * (1.0 - in_);
+        p[2] += if owl { 0.022 } else { 0.012 } * -(phase - 0.5).sin() * gone * (1.0 - in_);
+        p[2] += self.taller(stay.spot.on) * (rises - self.leans(stay.spot.on)) * in_;
         let mut reach = self.rests(pitch);
         if self.kind == Kind::Dove {
             // Its neck is stretched as it flies.
@@ -486,7 +483,7 @@ impl Bird {
         }
         let mut h = Held { at: p, yaw, pitch, roll: bank, reach, looks: [0.0, 0.25 * climbs * (1.0 - in_), -0.5 * bank], ..Held::default() };
         h.tail = [mix(-0.05, 0.62, in_), mix(1.6, 3.6, in_.max(1.0 - gone))];
-        h.wings = [arm, hand, sweep, 1.0 - step(0.0, if owl { 0.30 } else { 0.09 }, since)];
+        h.wings = wings;
         // The feet let go last, trail under the tail, and are thrown forward
         // for what they are to take hold of.
         let body = h.body();
@@ -503,6 +500,73 @@ impl Bird {
         }
         h.limp = mix(1.25, -0.35, in_) * (1.0 - holds) * (1.0 - grasps);
         h
+    }
+
+    /// How it holds its wings at a moment from when it leaves the last place
+    /// until they are shut at the next, and how far on it is in its beat. That
+    /// goes on past when its feet take hold: the last stroke down is the one
+    /// they are folded in.
+    fn strokes(&self, k: usize, t: f32) -> ([f32; NUMBERS], f32) {
+        let (stay, how) = (&self.stays[k], flight(self.kind));
+        let owl = self.kind == Kind::Owl;
+        let takes = stay.there - stay.sets_out;
+        let (since, left) = (t - stay.sets_out, stay.there - t);
+        let brakes = how.brakes.min(0.45 * takes);
+        let in_ = 1.0 - step(0.0, 1.3 * brakes, left);
+        // From below when it jumps off to all the way up as it comes down.
+        let many = (takes * how.beats - 0.5).round().max(1.0) + 0.5;
+        let own = luck(self.own, k as f32 + 3.0);
+        let u = (since / takes).min(1.0);
+        // It beats a little faster at first, and slower as it brakes.
+        let done = many * (u + 0.05 * (TAU * u).sin() / TAU) + 1.3 * (1.0 - (-(-left).max(0.0) * how.beats / 1.3).exp());
+        let phase = TAU * (done - 0.25);
+        let (up, rate) = phase.sin_cos();
+        // Small ones beat and shut their wings by turns, large ones beat and
+        // glide.
+        let rest = match self.kind {
+            Kind::Owl => step(0.35, 0.65, (since * 0.42 + 0.1).sin() * 0.5 + 0.5),
+            Kind::Dove => 0.12 * step(0.6, 0.9, (since * 2.0).sin()),
+            _ => 0.80 * step(0.40, 0.85, (since * 7.5 + own).sin()),
+        } * (1.0 - in_) * step(0.0, 0.3, since);
+        // How long after its feet have hold its wings are shut.
+        let shuts = match self.kind {
+            Kind::Owl => 1.35,
+            Kind::Dove => 0.66,
+            _ => 0.50,
+        } * (0.88 + 0.24 * own);
+        let after = (-left).max(0.0);
+        let strong = mix(mix(0.92, 1.12, in_), 0.10, rest) * mix(0.93, 1.07, mix(luck(own * 9.0, done.floor()), luck(own * 9.0, done.floor() + 1.0), done.rem_euclid(1.0))) * (1.0 - 0.75 * step(0.0, 0.9 * shuts, after));
+        // On the way up the hand hangs and trails, and the wing is drawn in;
+        // on the way down it is spread, and its end is bent up by the air.
+        let rises = step(-0.15, 1.0, rate);
+        let lift = mix(0.14, 0.34, in_) + 0.86 * strong * up + 0.08 * strong * (2.0 * phase).cos();
+        let hand = -0.12 - 0.58 * strong * (phase + 0.35).cos();
+        let sweep = mix(0.12, -0.10, in_) + 0.30 * rises * strong + 0.16 * in_ * rate.min(0.0) * strong;
+        let twist = -0.34 * strong * (phase + 0.2).cos() + 0.10 * in_;
+        let mut folds = match self.kind {
+            Kind::Owl => 0.24,
+            Kind::Dove => 0.40,
+            _ => 0.46,
+        } * rises * strong.min(1.0);
+        folds = mix(folds, 0.78, rest * f32::from(!owl));
+        // They come out as it jumps, and are drawn in in two goes: nearly
+        // shut, and then laid in place.
+        let opens = 1.0 - step(0.0, if owl { 0.34 } else { 0.11 }, since);
+        let shut = 0.92 * step(-0.10 * shuts, shuts, after) + 0.08 * step(0.75 * shuts, 1.35 * shuts, after) - 0.92 * step(-0.10 * shuts, shuts, 0.0);
+        folds = mix(mix(folds, 1.0, opens), 1.0, shut);
+        let uneven = 0.05 * (t * 2.3 + self.own).sin() + 0.16 * (own - 0.5) * step(0.0, 0.3 * shuts, after);
+        ([lift, hand, sweep, twist, uneven, folds], phase)
+    }
+
+    /// How much higher its middle is over its feet the more upright it is, or
+    /// it would sit down on its tail.
+    fn taller(&self, on: On) -> f32 {
+        high(self.kind, on)
+            * match self.kind {
+                Kind::Owl => 0.0,
+                Kind::Dove => 0.55,
+                _ => 0.30,
+            }
     }
 
     /// How upright it sits.
@@ -542,14 +606,7 @@ impl Bird {
             Some(track) => Held::of(&track.at(since)),
             None => self.perched(spot, t, since, k),
         };
-        // It shuts its wings once it has its balance.
-        let (from, to) = match self.kind {
-            Kind::Owl => (0.55, 1.55),
-            Kind::Dove => (0.16, 0.52),
-            _ => (0.11, 0.38),
-        };
-        let shut = if stay.sets_out < stay.there { step(from, to, since) } else { 1.0 };
-        h.wings = [mix(0.46, 0.0, shut), mix(-0.10, 0.0, shut), 0.05, shut];
+        h.wings = if stay.sets_out < stay.there && since < 3.0 { self.strokes(k, t).0 } else { SHUT };
         // It looks where it will go, bends its legs and leans that way.
         // That is found from how it stands as it leaves: what lies right behind
         // it would be now on its left and now on its right.

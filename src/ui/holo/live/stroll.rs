@@ -11,6 +11,7 @@ use super::gait::Track;
 use super::joints::{turned, Held, HOLDS};
 use super::perches::{Lawn, Spot};
 use super::shape::{noise, step, sub, Dice, V3};
+use super::wings::SHUT;
 
 /// How many moments a second are kept of it, and how many are worked out for
 /// each of those.
@@ -369,7 +370,7 @@ impl Dove<'_> {
             pitch: self.pitch.is,
             roll: -0.055 * sway,
             tail: [self.tail.is, 1.0],
-            wings: [0.0, 0.0, 0.0, 1.0],
+            wings: SHUT,
             ..Held::default()
         };
         h.reach = turned(sub(self.head.map(|k| k.is), h.body().place(f.neck)), -h.yaw);

@@ -53,6 +53,7 @@ mod stroll;
 mod swimmers;
 mod ultra;
 mod vapor;
+mod wings;
 mod wildflowers;
 mod winter;
 mod woods;

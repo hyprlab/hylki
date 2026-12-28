@@ -4,11 +4,12 @@
 
 use super::conifers::what;
 use super::plants::ball;
+use super::wings;
 use super::shape::{add, cross, mix, noise, on, step, sub, times, unit, Curve, Dice, Shape, V3};
 
 /// What a bird has: soft feathers, those it flies with, horn, and eyes.
 pub(super) const DOWN: f32 = 20.0;
-const VANE: f32 = 21.0;
+pub(super) const VANE: f32 = 21.0;
 pub(super) const HORN: f32 = 22.0;
 pub(super) const EYE: f32 = 23.0;
 
@@ -24,26 +25,22 @@ impl Kind {
     pub(super) const ALL: [Kind; 4] = [Kind::Cardinal, Kind::Hen, Kind::Dove, Kind::Owl];
 }
 
-/// The stiff parts of a bird, in this order. An arm is a wing's inner half
-/// when it is spread, a hand its outer.
+/// The stiff parts of a bird, in this order.
 pub(super) const TORSO: usize = 0;
 pub(super) const HEAD: usize = 1;
 pub(super) const TAIL: usize = 2;
 pub(super) const FOLDED: usize = 3;
 pub(super) const EYES: usize = 4;
-pub(super) const ARM: usize = 5;
-pub(super) const HAND: usize = 6;
-/// Those of the other side.
-pub(super) const ARM_R: usize = 7;
-pub(super) const HAND_R: usize = 8;
 /// The neck's pieces, from the body up. An owl has no neck to speak of.
-pub(super) const NECK: usize = 9;
+pub(super) const NECK: usize = 5;
 pub(super) const NECKS: usize = 4;
 /// The legs', each left and right.
 pub(super) const THIGH: usize = NECK + NECKS;
 pub(super) const SHANK: usize = THIGH + 2;
 pub(super) const TOES: usize = SHANK + 2;
-pub(super) const PARTS: usize = TOES + 2;
+/// Those of the two wings when they are not shut.
+pub(super) const WING: usize = TOES + 2;
+pub(super) const PARTS: usize = WING + 2 * wings::PIECES;
 
 /// How large a bird is and where its parts are joined, in meters.
 pub(super) struct Frame {
@@ -51,8 +48,8 @@ pub(super) struct Frame {
     pub(super) neck: V3,
     pub(super) rump: V3,
     pub(super) shoulder: V3,
-    /// How far out along the arm the hand is joined.
-    pub(super) wrist: f32,
+    /// How far a wing reaches from there when it is spread.
+    pub(super) span: f32,
     /// How high its middle is over what it holds on to, and over the ground
     /// it walks on.
     pub(super) high: f32,
@@ -73,7 +70,7 @@ pub(super) fn frame(kind: Kind) -> Frame {
             neck: [0.043, 0.0, 0.010],
             rump: [-0.056, 0.0, 0.004],
             shoulder: [0.024, 0.024, 0.012],
-            wrist: 0.060,
+            span: 0.133,
             high: 0.046,
             stands: 0.060,
             nape: [[0.034, 0.0, 0.006], [-0.004, 0.0, -0.006]],
@@ -87,7 +84,7 @@ pub(super) fn frame(kind: Kind) -> Frame {
             neck: [0.0960, 0.0, 0.0512],
             rump: [-0.0506, 0.0, 0.0076],
             shoulder: [0.040, 0.028, 0.017],
-            wrist: 0.095,
+            span: 0.215,
             high: 0.054,
             stands: 0.066,
             nape: [[0.0; 3]; 2],
@@ -100,7 +97,7 @@ pub(super) fn frame(kind: Kind) -> Frame {
             neck: [0.125, 0.0, 0.004],
             rump: [-0.120, 0.0, -0.010],
             shoulder: [0.075, 0.070, 0.020],
-            wrist: 0.210,
+            span: 0.484,
             high: 0.140,
             stands: 0.140,
             nape: [[0.0; 3]; 2],
@@ -177,7 +174,7 @@ pub(super) fn unpacked(v: f32) -> V3 {
 
 /// Which feathers they are, for the paint.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
-enum Tract {
+pub(super) enum Tract {
     Body,
     Neck,
     Head,
@@ -189,7 +186,7 @@ enum Tract {
 
 /// The color of a feather: which kind of bird, where on it, and a number of
 /// its own. `p` is in the part it belongs to.
-fn paint(kind: Kind, tract: Tract, p: V3, luck: f32) -> V3 {
+pub(super) fn paint(kind: Kind, tract: Tract, p: V3, luck: f32) -> V3 {
     let shade = 0.82 + 0.36 * luck;
     let c = match kind {
         Kind::Cardinal => match tract {
@@ -445,9 +442,6 @@ struct Wing {
     wrist: f32,
     ends: f32,
     short: f32,
-    /// Spread: how deep from front to back, and how long the hand is.
-    deep: f32,
-    hand: f32,
     /// The tail: how long, how wide each of its feathers, and how much longer
     /// those amid are.
     tail: f32,
@@ -457,9 +451,9 @@ struct Wing {
 
 fn wing(kind: Kind) -> Wing {
     match kind {
-        Kind::Cardinal | Kind::Hen => Wing { wrist: 0.030, ends: -0.076, short: -0.056, deep: 0.062, hand: 0.082, tail: 0.104, vane: 0.0068, points: 0.10 },
-        Kind::Dove => Wing { wrist: 0.050, ends: -0.128, short: -0.074, deep: 0.088, hand: 0.142, tail: 0.142, vane: 0.0078, points: 0.48 },
-        Kind::Owl => Wing { wrist: 0.095, ends: -0.215, short: -0.165, deep: 0.230, hand: 0.290, tail: 0.200, vane: 0.0230, points: 0.08 },
+        Kind::Cardinal | Kind::Hen => Wing { wrist: 0.030, ends: -0.076, short: -0.056, tail: 0.104, vane: 0.0068, points: 0.10 },
+        Kind::Dove => Wing { wrist: 0.050, ends: -0.128, short: -0.074, tail: 0.142, vane: 0.0078, points: 0.48 },
+        Kind::Owl => Wing { wrist: 0.095, ends: -0.215, short: -0.165, tail: 0.200, vane: 0.0230, points: 0.08 },
     }
 }
 
@@ -511,54 +505,12 @@ fn both_sides(left: &Shape) -> Shape {
     all
 }
 
-fn mirrored(left: &Shape) -> Shape {
+pub(super) fn mirrored(left: &Shape) -> Shape {
     let mut right = left.clone();
     for p in right.points.as_chunks_mut::<{ super::shape::POINT }>().0 {
         (p[1], p[4]) = (-p[1], -p[4]);
     }
     right
-}
-
-/// A spread wing's inner half, out along y from the shoulder, and its hand,
-/// from the wrist.
-fn spread(kind: Kind, dice: &mut Dice) -> (Shape, Shape) {
-    let (w, wrist) = (wing(kind), frame(kind).wrist);
-    let (mut arm, mut hand) = (Shape::default(), Shape::default());
-    let up = [0.0, 0.0, 1.0];
-    let mut lay = |shape: &mut Shape, root: V3, way: V3, long: f32, wide: f32, tract: Tract, over: f32| {
-        let kind_ = if tract == Tract::Flight { VANE } else { DOWN };
-        let color = paint(kind, tract, [0.0, 0.0, 0.02], dice.roll());
-        quill(shape, &Quill { root: add(root, [0.0, 0.0, over]), way: unit(way), out: up, long, wide, lifts: -0.05, kind: kind_, open: 0.95, color });
-    };
-    let thin = w.deep * 0.012;
-    for n in 0..9 {
-        let y = wrist * (n as f32 + 0.3) / 9.0;
-        lay(&mut arm, [-0.12 * w.deep, y, 0.0], [-1.0, 0.10, 0.0], w.deep * 0.86, w.deep * 0.115, Tract::Flight, thin * 0.2 * n as f32);
-    }
-    for n in 0..10 {
-        // Fanned from straight back to nearly straight out.
-        let f = n as f32 / 9.0;
-        let a = mix(0.10, 1.38, f.powf(0.85));
-        let long = mix(w.deep * 0.84, w.hand, step(0.0, 0.85, f)) * mix(1.0, 0.86, step(0.80, 1.0, f));
-        lay(&mut hand, [-0.10 * w.deep * (1.0 - f), 0.30 * w.hand * f, 0.0], [-a.cos(), a.sin(), 0.0], long, w.deep * mix(0.120, 0.080, f), Tract::Flight, thin * 0.2 * n as f32);
-    }
-    for (row, (long, back)) in [(0.46, 0.10), (0.34, 0.02), (0.25, -0.05)].into_iter().enumerate() {
-        for over in [1.0, -1.0] {
-            let lift = over * thin * (3.0 + row as f32);
-            for n in 0..11 {
-                let y = wrist * (n as f32 + 0.5 * (row % 2) as f32) / 10.5;
-                lay(&mut arm, [-back * w.deep, y, 0.0], [-1.0, 0.12, 0.0], w.deep * long, w.deep * 0.085, Tract::Cover, lift);
-                let f = n as f32 / 10.0;
-                let a = mix(0.15, 1.30, f);
-                lay(&mut hand, [-back * w.deep * (1.0 - f), 0.36 * w.hand * f, 0.0], [-a.cos(), a.sin(), 0.0], w.deep * long * 0.85, w.deep * 0.075, Tract::Cover, lift);
-            }
-        }
-    }
-    // The bones along its front edge.
-    let bone = packed(paint(kind, Tract::Cover, [0.0, 0.0, 0.02], 0.5));
-    arm.tube(&[[-0.02 * w.deep, -0.1 * wrist, 0.0], [0.05 * w.deep, 0.5 * wrist, 0.0], [0.0, 1.02 * wrist, 0.0]], &[w.deep * 0.085, w.deep * 0.065, w.deep * 0.050], 8, |_| [what(DOWN, 0.9), 0.5, bone, 0.5]);
-    hand.tube(&[[0.0, 0.0, 0.0], [-0.01, 0.22 * w.hand, 0.0], [-0.03, 0.40 * w.hand, 0.0]], &[w.deep * 0.050, w.deep * 0.036, w.deep * 0.012], 8, |_| [what(DOWN, 0.9), 0.5, bone, 0.5]);
-    (arm, hand)
 }
 
 fn tail(kind: Kind, dice: &mut Dice) -> Shape {
@@ -664,9 +616,10 @@ pub(super) struct Body {
 
 pub(super) fn build(kind: Kind) -> Body {
     let mut dice = Dice::new(kind as u32 * 77 + 5);
-    let mut parts: [Shape; PARTS] = Default::default();
-    (parts[ARM], parts[HAND]) = spread(kind, &mut dice);
-    (parts[ARM_R], parts[HAND_R]) = (mirrored(&parts[ARM]), mirrored(&parts[HAND]));
+    let mut parts: [Shape; PARTS] = std::array::from_fn(|_| Shape::default());
+    for (part, shape) in parts[WING..].iter_mut().zip(wings::build(kind, &mut dice)) {
+        *part = shape;
+    }
     for (n, one) in leg(kind, &mut dice).into_iter().enumerate() {
         // Left and right are alike.
         (parts[THIGH + 2 * n], parts[THIGH + 2 * n + 1]) = (one.clone(), one);

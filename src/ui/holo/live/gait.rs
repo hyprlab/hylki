@@ -5,6 +5,7 @@
 use super::birds::{frame, Kind};
 use super::joints::{turned, Held, HOLDS};
 use super::perches::{Lawn, Spot};
+use super::wings::SHUT;
 use super::shape::{add, mix, step, sub, Dice, V3};
 
 /// How many moments a second are kept of it.
@@ -332,7 +333,7 @@ pub(super) fn about(kind: Kind, spot: &Spot, secs: f32, seed: u32, lawn: &Lawn) 
             });
             let [x, y] = [body[0][i], body[1][i]];
             let ground = lawn.high(x, y);
-            let mut h = Held { at: [x, y, ground + f.stands + lift[i] + arc], yaw: yaw[i], pitch: pitch[i], roll: roll[i], limp: if arc > 0.0 { 0.7 * step(0.0, 0.012, arc) } else { 0.0 }, tail: [tail[i], 1.0], wings: [0.0, 0.0, 0.0, 1.0], ..Held::default() };
+            let mut h = Held { at: [x, y, ground + f.stands + lift[i] + arc], yaw: yaw[i], pitch: pitch[i], roll: roll[i], limp: if arc > 0.0 { 0.7 * step(0.0, 0.012, arc) } else { 0.0 }, tail: [tail[i], 1.0], wings: SHUT, ..Held::default() };
             let to = add([x, y, ground + arc], turned([head[0][i], head[1][i], head[2][i]], yaw[i]));
             h.reach = turned(sub(to, h.body().place(f.neck)), -yaw[i]);
             h.looks = [looks[0][i], looks[1][i], looks[2][i]];

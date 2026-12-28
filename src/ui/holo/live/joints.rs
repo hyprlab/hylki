@@ -2,8 +2,9 @@
 //! to where each of its stiff parts is. Its legs bend to reach its feet, and
 //! its neck to reach its head.
 
-use super::birds::{frame, Frame, Kind, ARM, ARM_R, EYES, FOLDED, HAND, HAND_R, HEAD, NECK, NECKS, NECK_LONG, PARTS, SHANK, TAIL, THIGH, TOES, TORSO};
+use super::birds::{frame, Frame, Kind, EYES, FOLDED, HEAD, NECK, NECKS, NECK_LONG, PARTS, SHANK, TAIL, THIGH, TOES, TORSO, WING};
 use super::dove;
+use super::wings;
 use super::shape::{add, cross, dot, mix, step, sub, times, unit, V3};
 
 /// How something is turned, as the ways its three axes go, and where it is.
@@ -93,29 +94,28 @@ pub(super) struct Held {
     pub(super) limp: f32,
     /// How far down the tail is held, and how far it is spread.
     pub(super) tail: [f32; 2],
-    /// The arm's turn and the hand's, how far they are swept back, and how
-    /// far they are folded.
-    pub(super) wings: [f32; 4],
+    /// As wings.rs has them, the last how far they are shut.
+    pub(super) wings: [f32; wings::NUMBERS],
     /// How far its feathers stand off.
     pub(super) fluff: f32,
 }
 
 /// How many numbers that is, and where some of them are.
-pub(super) const HOLDS: usize = 27;
+pub(super) const HOLDS: usize = 28;
 pub(super) const AT: usize = 0;
 pub(super) const YAW: usize = 3;
 pub(super) const REACH: usize = 6;
 pub(super) const FEET: usize = 12;
 pub(super) const TAILS: usize = 19;
 pub(super) const WINGS: usize = 21;
-pub(super) const FOLDS: usize = 24;
+pub(super) const FOLDS: usize = WINGS + wings::NUMBERS - 1;
 
 impl Held {
     pub(super) fn all(&self) -> [f32; HOLDS] {
         let [a, b] = self.feet;
         let (p, r, l, w) = (self.at, self.reach, self.looks, self.wings);
         [
-            p[0], p[1], p[2], self.yaw, self.pitch, self.roll, r[0], r[1], r[2], l[0], l[1], l[2], a[0], a[1], a[2], b[0], b[1], b[2], self.limp, self.tail[0], self.tail[1], w[0], w[1], w[2], w[3], self.fluff, 0.0,
+            p[0], p[1], p[2], self.yaw, self.pitch, self.roll, r[0], r[1], r[2], l[0], l[1], l[2], a[0], a[1], a[2], b[0], b[1], b[2], self.limp, self.tail[0], self.tail[1], w[0], w[1], w[2], w[3], w[4], w[5], self.fluff,
         ]
     }
 
@@ -131,8 +131,8 @@ impl Held {
             feet: [three(FEET), three(FEET + 3)],
             limp: v[18],
             tail: [v[TAILS], v[TAILS + 1]],
-            wings: [v[WINGS], v[WINGS + 1], v[WINGS + 2], v[FOLDS]],
-            fluff: v[25],
+            wings: std::array::from_fn(|n| v[WINGS + n]),
+            fluff: v[FOLDS + 1],
         }
     }
 
@@ -172,28 +172,15 @@ pub(super) fn joined(kind: Kind, h: &Held) -> Pose {
         }
     }
     parts[TAIL] = Some(torso.then(Stance::turned(f.rump, 0.0, -h.tail[0], 0.0)).scaled([1.0, h.tail[1], 1.0]));
-    let [arm, hand, sweep, folds] = h.wings;
+    let folds = h.wings[wings::NUMBERS - 1];
     if folds < 0.97 {
-        // As they shut, the feathers close over one another like a fan and
-        // the whole of it goes back along the side.
-        let k = folds.clamp(0.0, 1.0);
-        let shut = step(0.0, 1.0, k);
-        for (side, arm_, hand_) in [(1.0, ARM, HAND), (-1.0, ARM_R, HAND_R)] {
-            let at = [f.shoulder[0], side * f.shoulder[1], f.shoulder[2]];
-            // Flat along the way it flies, not along its back.
-            let level = Stance::turned(at, 0.0, -h.pitch * 0.75 * (1.0 - shut), 0.0);
-            let lies = Stance::turned([0.0; 3], side * mix(sweep, 1.38, shut), -0.75 * shut, side * mix(arm, -0.10, shut));
-            let one = torso.then(level).then(lies);
-            let span = mix(1.0, 0.34, shut);
-            let deep = mix(1.0, 0.42, shut);
-            parts[arm_] = Some(one.scaled([deep, span, 1.0]));
-            let next = Stance::turned([0.0, side * f.wrist * span, 0.0], side * mix(sweep * 1.3, 0.06, shut), 0.0, side * mix(hand, 0.0, shut));
-            parts[hand_] = Some(one.then(next).scaled([deep, mix(1.0, 0.26, shut), 1.0]));
+        for (part, one) in parts[WING..].iter_mut().zip(wings::held(kind, &torso, h.pitch, h.wings)) {
+            *part = Some(one);
         }
     }
-    if folds > 0.45 {
-        // They come out from under the feathers of the back.
-        let out = mix(0.86, 1.0, step(0.45, 0.97, folds)) * puffed;
+    if folds > 0.80 {
+        // The feathers of the side come over them as they shut.
+        let out = mix(0.84, 1.0, step(0.80, 0.97, folds)) * puffed;
         parts[FOLDED] = Some(torso.scaled([1.0, out, out]));
     }
     for (n, side) in [1.0_f32, -1.0].into_iter().enumerate() {
