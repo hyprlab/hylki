@@ -19,7 +19,7 @@ use super::lift;
 use super::page::{self, Inks};
 use super::scene::{Key, Phase, Scene};
 use super::sway::{DEEPER, NEARER};
-use super::{pieces, Accounts, HoloEvent, HoloStage, Page, State};
+use super::{pieces, Accounts, HoloEvent, HoloStage, Page, State, WAYS};
 
 /// How long the front sheet may take to turn light or dark before those
 /// behind it do without it, and what lies between one of them and the next.
@@ -209,10 +209,12 @@ impl HoloStage {
         let Some((look, _)) = look.as_ref() else { return Ok(()) };
         let scene = inner.scene.borrow();
         let (wall, plan, to) = (inner.wall.borrow(), self.plan(), inner.laid(inner.stage.width(), inner.stage.height()));
-        let (reel, column, ways) = (inner.listing.reel.borrow(), self.column(), self.ways());
+        let (reel, column, oust, shove) = (inner.listing.reel.borrow(), self.column(), inner.oust.borrow(), inner.shove.borrow().bends());
+        let arrows = inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&to, &[to.lamp]);
         let arrow = |i: usize| Arrow {
             stance: inner.sways.borrow()[i].stance(if i == 1 { &NEARER } else { &DEEPER }),
-            usable: if scene.has_place(ways[i]) { 1.0 } else { 0.0 },
+            usable: if scene.has_place(WAYS[i]) { 1.0 } else { 0.0 },
+            shown: arrows * oust.left(i),
         };
         let view = View {
             layout: &self.layout(),
@@ -222,10 +224,9 @@ impl HoloStage {
             wants: inner.scenery.wants.get(),
             deeper: arrow(0),
             nearer: arrow(1),
-            arrows: inner.controls.get() * (1.0 - scene.aside()) * (1.0 - wall.shown()) * self.beside_drawer(&to, &[to.deeper, to.nearer]),
             cubed: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&to, &[to.slabs, to.sheaf, to.cubes]),
             kept: inner.controls.get() * (1.0 - scene.aside()) * self.beside_drawer(&to, &[to.lamp, to.waves]),
-            bends: inner.shove.borrow().bends(),
+            bends: std::array::from_fn(|i| shove[i].and(oust.bends()[i])),
             cubes: &inner.cubes_drawn.borrow(),
             slabs: &inner.slabs.drawn.borrow(),
             sheaf: &inner.sheaf.drawn.borrow(),
@@ -560,7 +561,9 @@ impl HoloStage {
         inner.actions.set_can_target(reading > 0.5);
         inner.gallery.drawer().widget().set_rest(shown);
         inner.scenes.set_can_target(shown > 0.5);
-        for (button, place) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
+        for (button, place) in [&inner.deeper, &inner.nearer].into_iter().zip(WAYS) {
+            // With the list up there are none, for the keyboard neither.
+            button.set_visible(!self.list_up() && !inner.oust.borrow().is_out());
             let on = scene.has_place(place);
             if button.is_sensitive() != on {
                 button.set_sensitive(on);
@@ -741,7 +744,7 @@ impl HoloStage {
         let (drawn, browsing) = self.tick_wall(film);
         draw |= drawn;
         let (drawn, listing) = self.tick_list(film);
-        draw |= drawn;
+        draw |= drawn | self.tick_oust(ms);
         if draw {
             inner.drawn.set(now);
             if let Some(area) = inner.area.borrow().as_ref() {
@@ -848,6 +851,7 @@ impl HoloStage {
         self.keep_awake();
         inner.close_but(None);
         inner.shove.take();
+        inner.oust.take();
         self.strike_list();
         self.strike_wall();
         while let Some(left) = inner.desk.first_child() {

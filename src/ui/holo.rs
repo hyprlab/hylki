@@ -42,6 +42,7 @@ mod listing;
 mod live;
 mod mails;
 mod morph;
+mod oust;
 mod page;
 mod panel;
 mod photo;
@@ -259,6 +260,8 @@ struct Inner {
     sways: RefCell<[sway::Sway; 2]>,
     /// How the drawer at the right pushes the controls about.
     shove: RefCell<shove::Shove>,
+    /// And how the list does, which has no use for the arrows.
+    oust: RefCell<oust::Oust>,
     /// The sheet the pointer is on.
     over: Cell<Option<Key>>,
     /// A card's menu is open.
@@ -283,7 +286,10 @@ impl Inner {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
         let layout = if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) };
         let one = |up: bool| f32::from(u8::from(up));
-        layout.before_list(one(self.listing.reel.borrow().is_up())).before_wall(one(self.wall.borrow().is_up()))
+        let listed = self.listing.reel.borrow().is_up();
+        let layout = layout.before_list(one(listed));
+        let layout = if listed { layout.without_arrows() } else { layout };
+        layout.before_wall(one(self.wall.borrow().is_up()))
     }
 
     fn layout_to(&self, w: i32, h: i32) -> Layout {
@@ -475,6 +481,7 @@ impl HoloStage {
             gallery_out: Cell::new(0.0),
             sways: Default::default(),
             shove: Default::default(),
+            oust: Default::default(),
             over: Cell::new(None),
             menu_up: Cell::default(),
             wheel: Default::default(),
@@ -544,7 +551,8 @@ impl HoloStage {
     fn layout(&self) -> Layout {
         let stage = &self.0.stage;
         let layout = self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32);
-        let layout = layout.before_list(self.0.listing.reel.borrow().shown()).before_wall(self.0.wall.borrow().shown());
+        let layout = layout.before_list(self.0.listing.reel.borrow().shown());
+        let layout = layout.with_controls(self.0.oust.borrow().places(layout.controls())).before_wall(self.0.wall.borrow().shown());
         layout.with_controls(self.0.shove.borrow().places(layout.controls()))
     }
 
@@ -725,16 +733,16 @@ impl HoloStage {
                 Some(inner.gallery.place(w, h))
             } else if is(close.upgrade().and_upcast()) {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
-                // At the foot, on the left: right at the edge where the arrows
+                // At the foot, on the left: right at the edge where the controls
                 // are above it.
-                let off = if layout.deeper.y > layout.paper.y + layout.paper.h { 4 } else { 12 };
+                let off = if layout.lamp.y > layout.paper.y + layout.paper.h { 4 } else { 12 };
                 Some(gdk::Rectangle::new(12, h - 36 - off, wide, 36))
             } else {
                 let (_, wide, _, _) = child.measure(gtk::Orientation::Horizontal, -1);
                 let wide = wide.min(w - 24).max(1);
-                // Under the sheet, or under the arrows where those are.
+                // Under the sheet, or under the controls where those are.
                 let foot = (layout.paper.y + layout.paper.h) as i32;
-                if (layout.deeper.y as i32) <= foot {
+                if (layout.lamp.y as i32) <= foot {
                     return Some(gdk::Rectangle::new((w - wide) / 2, foot + 18, wide, 24));
                 }
                 // There the Exit button is beside it.
@@ -750,7 +758,7 @@ impl HoloStage {
             let weak = Rc::downgrade(&self.0);
             button.connect_clicked(move |_| {
                 if let Some(this) = weak.upgrade().map(HoloStage) {
-                    this.emit(HoloEvent::Step(this.ways()[i]));
+                    this.emit(HoloEvent::Step(WAYS[i]));
                 }
             });
         }
@@ -913,6 +921,9 @@ impl HoloStage {
         self.0.pages.borrow_mut().extend(pages);
     }
 }
+
+/// Which way through the stack the two arrows lead.
+const WAYS: [i32; 2] = [1, -1];
 
 /// Whether the keyboard is on the stage `root` holds, or nowhere. A dialog
 /// and a menu that is open have it to themselves.

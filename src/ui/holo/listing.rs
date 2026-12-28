@@ -11,7 +11,7 @@ use std::time::{Duration, Instant};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
-use crate::i18n::{i18n, i18n_c};
+use crate::i18n::i18n_c;
 
 use super::camera::Layout;
 use super::film::to;
@@ -85,7 +85,7 @@ impl HoloStage {
         Column::new(&Layout::new(stage.width().max(1) as f32, stage.height().max(1) as f32).before_list(1.0))
     }
 
-    /// Whether the list is up, so that the keys and arrows go up and down it.
+    /// Whether the list is up, so that the keys go up and down it.
     pub(super) fn list_up(&self) -> bool {
         self.0.listing.reel.borrow().is_up()
     }
@@ -195,6 +195,11 @@ impl HoloStage {
         !self.0.listing.reel.borrow().flying()
     }
 
+    /// Whether the list goes only for the wall to come up.
+    pub(super) fn list_leads_to_wall(&self) -> bool {
+        self.0.listing.to_wall.get()
+    }
+
     /// The list up or gone, by all there is to it. It makes way for what is
     /// being written, and comes back after that.
     pub(super) fn sync_list(&self) {
@@ -236,18 +241,9 @@ impl HoloStage {
             }
         }
         self.tell_view();
-        for (button, way) in [&inner.deeper, &inner.nearer].into_iter().zip(self.ways()) {
-            button.update_property(&[gtk::accessible::Property::Label(&way_name(way))]);
-        }
         if on {
             self.paper_changed(front);
         }
-    }
-
-    /// Which way through the messages the two arrows lead. The upper one goes
-    /// into the stack, and up the list.
-    pub(super) fn ways(&self) -> [i32; 2] {
-        if self.list_up() { [-1, 1] } else { [1, -1] }
     }
 
     /// The stack has another message in front.
@@ -579,9 +575,4 @@ impl HoloStage {
 /// What the three icons are called, from the left.
 pub(super) fn views() -> [String; 3] {
     [i18n_c("message layout", "List"), i18n_c("message layout", "Stack"), i18n_c("message layout", "Grid")]
-}
-
-/// What an arrow does that leads so far.
-pub(super) fn way_name(way: i32) -> String {
-    if way > 0 { i18n("Next message") } else { i18n("Previous message") }
 }

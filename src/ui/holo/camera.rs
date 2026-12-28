@@ -184,8 +184,7 @@ impl Layout {
         let list_w = (width * 0.235).clamp(268.0, 400.0).round();
         let first = BESIDE_HANDLE + list_w + BESIDE_LIST;
         // The message ends at the right where it does with the stack, so that
-        // the controls beside it stay where they are and a second click where
-        // the first was undoes it.
+        // the controls beside it go straight up to the middle and down again.
         let to = layout.paper.x + layout.paper.w;
         let x = layout.paper.x.max(first).ceil();
         layout.paper = Rect::new(x, 46.0, to - x, (height - 46.0 - 30.0).max(1.0).round());
@@ -222,6 +221,27 @@ impl Layout {
         all
     }
 
+    /// With the list up nothing needs the arrows, and the other controls have
+    /// the middle to themselves. The arrows are out before them, where they
+    /// were thrown.
+    pub(super) fn without_arrows(&self) -> Self {
+        let mut all = self.controls();
+        let (side, sheaf) = (self.lamp.w, self.sheaf);
+        if self.beside() {
+            let top = ((self.height - 3.0 * side - 2.0 * CLOSE) / 2.0).round();
+            let by = top + (side - sheaf.h) / 2.0 - sheaf.y;
+            all[2..].iter_mut().for_each(|r| r.y += by);
+            (all[0].y, all[1].y) = (top - 1.1 * side, top - 0.7 * side);
+        } else {
+            let left = (self.width - 5.0 * side - 4.0 * CLOSE) / 2.0;
+            for (i, r) in all[2..].iter_mut().enumerate() {
+                r.x = left + i as f32 * (side + CLOSE);
+            }
+            (all[0].x, all[1].x) = (left - 1.1 * side, left - 0.7 * side);
+        }
+        self.with_controls(all)
+    }
+
     /// How much of the controls is left to see there.
     pub(super) fn squeezed_in(&self, edge: f32) -> f32 {
         let room = edge - self.paper.x - self.paper.w - 2.0 * TIGHT;
@@ -249,7 +269,7 @@ impl Layout {
     pub(super) fn before_wall(mut self, t: f32) -> Self {
         if t > 0.0 {
             let wide = self.width >= WIDE;
-            let side = if wide { self.deeper.w } else { self.cubes.w };
+            let side = if wide { self.lamp.w } else { self.cubes.w };
             let (width, height, low) = (self.width, self.height, self.cubes.y);
             let to = |i: f32| {
                 let off = (i - 2.0) * (side + CLOSE) - side / 2.0;
@@ -492,11 +512,29 @@ mod tests {
         assert_eq!(Layout::new(1400.0, 900.0).before_list(0.0).paper, Layout::new(1400.0, 900.0).paper);
     }
 
+    /// Without the arrows the others are in the middle of the window, as far
+    /// from each other as before.
     #[test]
-    fn the_same_click_brings_the_stack_back() {
-        for w in [1060.0, 1280.0, 1500.0, 1920.0, 3440.0] {
-            let l = Layout::new(w, 900.0);
-            assert_eq!(l.controls(), l.before_list(1.0).controls(), "{w}");
+    fn without_the_arrows_the_others_have_the_middle() {
+        for w in [420.0, 859.0, 860.0, 1060.0, 1500.0, 3440.0] {
+            for h in [300.0, 600.0, 900.0, 1440.0] {
+                let stand = Layout::new(w, h).before_list(1.0);
+                let l = stand.without_arrows();
+                let all = &l.controls()[2..];
+                let (first, last) = (all[0], all[4]);
+                if l.beside() {
+                    let top = first.y + first.h / 2.0 - l.lamp.h / 2.0;
+                    assert!((top + last.y + last.h - h).abs() <= 1.0, "{w}x{h}");
+                    assert!((l.lamp.y - l.sheaf.y - (stand.lamp.y - stand.sheaf.y)).abs() < 0.01);
+                } else {
+                    assert!((first.x + last.x + last.w - w).abs() < 0.1, "{w}x{h}");
+                }
+                for (i, a) in all.iter().enumerate() {
+                    assert!(a.x >= 0.0 && a.y >= 0.0 && a.x + a.w <= w && a.y + a.h <= h, "{w}x{h}: {a:?}");
+                    assert!(a.clip(&l.paper).is_none(), "{w}x{h}: {a:?}");
+                    assert!(all[i + 1..].iter().all(|b| a.clip(b).is_none()), "{w}x{h}: {a:?}");
+                }
+            }
         }
     }
 

@@ -3114,8 +3114,9 @@ forward.
 - A click on a slip unfolds its message into the middle of the window, and the one
   before folds back into its own slip.
 - <kbd>↓</kbd> or <kbd>→</kbd> opens the next message down the list, and
-  <kbd>↑</kbd> or <kbd>←</kbd> the one above it. The two arrows at the right do
-  the same: the upper one goes up the list.
+  <kbd>↑</kbd> or <kbd>←</kbd> the one above it.
+- The two arrows are gone while the list is up, and the icons, the switch and the
+  waves stand in the middle. The arrows drop in again with the stack.
 - The wheel scrolls the list, wherever the pointer is beside the message, and so
   does the scrollbar that shows with the pointer over the list. Over the message
   the wheel scrolls that.
