@@ -194,7 +194,7 @@ Recommends: gnome-keyring, gnupg, gpgsm, python3-nautilus
 Conflicts: veem, vireo
 Replaces: veem, vireo
 Homepage: https://hylki.hyprlab.co
-Description: Clean, fast GNOME-native email client
+Description: A GNOME-native email client
  Hylki is a desktop email client for Wayland that feels at home in GNOME. It
  talks IMAP/SMTP directly, keeps your mail and credentials on your machine,
  and blocks trackers by default - no telemetry, no analytics.

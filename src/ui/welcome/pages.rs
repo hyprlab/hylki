@@ -143,8 +143,10 @@ pub(super) fn build_hero_page(
 ) {
     let hero = gtk::Box::new(gtk::Orientation::Vertical, 18);
     hero.set_halign(gtk::Align::Center);
-    let tag = tagline(&i18n(
-        "A clean, fast home for your mail.\nSetting up takes about a minute.",
+    let tag = tagline(&format!(
+        "{}\n{}",
+        i18n("A GNOME-native email client"),
+        i18n("Setting up takes about a minute.")
     ));
     tag.set_margin_top(16);
     // The interface language, first of all (#179): System, English and

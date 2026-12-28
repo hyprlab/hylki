@@ -2,7 +2,7 @@
 name = "hylki"
 version = "2.3.2"
 edition = "2021"
-description = "A clean, fast GNOME-native email client"
+description = "A GNOME-native email client"
 license = "AGPL-3.0-or-later"
 repository = "https://github.com/hyprlab/hylki"
 homepage = "https://hylki.hyprlab.co"

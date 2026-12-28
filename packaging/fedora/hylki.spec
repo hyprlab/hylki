@@ -7,7 +7,7 @@
 Name:           hylki
 Version:        2.3.2
 Release:        1%{?dist}
-Summary:        A clean, fast GNOME-native email client
+Summary:        A GNOME-native email client
 License:        AGPL-3.0-or-later
 URL:            https://hylki.hyprlab.co
 Source0:        %{name}-%{version}-bin.tar

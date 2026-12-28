@@ -71,6 +71,15 @@
   Hylki.
 - **View Source is under View** (#887) in the menu of a message in the reading
   pane, from a right click or its ⋯. It was under **More**.
+- **Fixed: the sidebar of a new install was half there**. Before the first
+  account was added, the account rail was missing, with Attachments, Calendars,
+  Contacts and Settings, and the button to add an account ran across its place.
+  The rail is now there from the start. The button looks like New Message.
+- **Installing Hylki again starts it like a new install**. Settings left over
+  from an earlier install without an account kept the older look, with every
+  button out on the reader's toolbar. They now fold into its ⋯ menu.
+- **Hylki is now described as "A GNOME-native email client"** in the setup
+  wizard, About, the app menu and the packages.
 
 ## 2.3.2 — 2026-12-26
 

@@ -76,7 +76,7 @@ fn about_identity(page: &gtk::Box) {
     page.append(&version);
 
     // One-sentence description, directly under the version chip.
-    let desc = gtk::Label::new(Some(i18n("A fast, GNOME-native email client").as_str()));
+    let desc = gtk::Label::new(Some(i18n("A GNOME-native email client").as_str()));
     desc.set_wrap(true);
     desc.set_justify(gtk::Justification::Center);
     desc.add_css_class("dim-label");
