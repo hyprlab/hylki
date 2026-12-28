@@ -1200,6 +1200,9 @@ pub(crate) struct AppModel {
     /// A forward (#240) waiting on the body, or the attachments, it is to
     /// carry, and whether it opens inline or in a window.
     pub(super) pending_forward: Option<(Message, bool)>,
+    /// Add to Contacts (#894) waiting on the text of the message with this
+    /// key.
+    pub(super) pending_contact_text: Option<((u32, u32), crate::ui::contacts_page::MessageText)>,
     /// Create Event or Create Task (#564) waiting on the message's body.
     pub(super) pending_to_calendar: Option<(Message, crate::calendar::ItemKind)>,
     /// A reply started from a notification's button (#244), waiting for

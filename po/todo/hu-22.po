@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Looking for calendars…"
+msgstr ""
+
 msgid "{n} calendar"
 msgid_plural "{n} calendars"
 msgstr[0] ""
@@ -313,7 +316,4 @@ msgid "Closes every Files window, like “nautilus -q”."
 msgstr ""
 
 msgid "Without a cloud storage account, files are attached."
-msgstr ""
-
-msgid "Cut"
 msgstr ""

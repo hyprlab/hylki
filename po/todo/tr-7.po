@@ -34,6 +34,9 @@ msgid_plural "{n} contacts move to {to}, locally and on the server, and leave an
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Add message text"
+msgstr ""
+
 msgid "S/MIME Certificates"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Open Messages"
 msgstr ""
 
 msgid "Close Others"
-msgstr ""
-
-msgid "Clear All"
 msgstr ""

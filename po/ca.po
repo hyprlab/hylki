@@ -498,7 +498,6 @@ msgstr ""
 msgid "Job title"
 msgstr ""
 
-#. ---- note ----
 msgid "Note"
 msgstr "Nota"
 
@@ -2102,6 +2101,12 @@ msgstr "Treu les etiquetes"
 msgid "Open a message first, then print it."
 msgstr "Obre primer un missatge i després imprimeix-lo."
 
+msgid "New Contact"
+msgstr "Contacte nou"
+
+msgid "Edit Contact"
+msgstr "Edita el contacte"
+
 msgid "Message Source"
 msgstr "Codi font del missatge"
 
@@ -3392,6 +3397,10 @@ msgstr ""
 msgid "deleted for good"
 msgstr ""
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Carpeta"
+
 msgid "Then"
 msgstr "Llavors"
 
@@ -3403,10 +3412,6 @@ msgstr ""
 
 msgid "Addresses, separated by commas"
 msgstr ""
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Carpeta"
 
 msgid "Permanently deletes the message."
 msgstr ""
@@ -3593,6 +3598,9 @@ msgstr "comença per"
 
 msgid "ends with"
 msgstr "acaba amb"
+
+msgid "Choose…"
+msgstr "Tria…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6236,9 +6244,6 @@ msgstr "Edita el grup"
 msgid "Delete Group…"
 msgstr "Suprimeix el grup…"
 
-msgid "New Contact"
-msgstr "Contacte nou"
-
 msgid "New Group"
 msgstr "Grup nou"
 
@@ -6294,6 +6299,37 @@ msgstr[1] ""
 
 msgid "Move"
 msgstr "Mou"
+
+msgid "No address book available"
+msgstr "No hi ha cap llibreta d'adreces disponible"
+
+msgid "Could not add contact: {e}"
+msgstr "No s'ha pogut afegir el contacte: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "No s'ha pogut actualitzar el contacte: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identitat"
+
+msgid "Organization"
+msgstr "Organització"
+
+msgid "Another book moves the contact there when saved."
+msgstr "Una altra llibreta mou el contacte allà quan es desa."
+
+msgid "Add email"
+msgstr "Afegeix un correu"
+
+msgid "Add phone"
+msgstr "Afegeix un telèfon"
+
+msgid "Add website"
+msgstr "Afegeix un lloc web"
 
 msgid "View photo"
 msgstr "Mostra la foto"
@@ -6352,28 +6388,6 @@ msgid ""
 msgstr ""
 "Els grups d'aquesta llibreta d'adreces contenen els seus propis contactes: "
 "qualsevol que s'hi afegeixi i no hi sigui encara s'hi afegeix."
-
-msgid "Edit Contact"
-msgstr "Edita el contacte"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identitat"
-
-msgid "Organization"
-msgstr "Organització"
-
-msgid "Another book moves the contact there when saved."
-msgstr "Una altra llibreta mou el contacte allà quan es desa."
-
-msgid "Add email"
-msgstr "Afegeix un correu"
-
-msgid "Add phone"
-msgstr "Afegeix un telèfon"
-
-msgid "Add website"
-msgstr "Afegeix un lloc web"
 
 msgid "No label"
 msgstr "Sense etiqueta"
@@ -7060,9 +7074,6 @@ msgstr ""
 
 msgid "Its first row names the fields."
 msgstr ""
-
-msgid "Choose…"
-msgstr "Tria…"
 
 msgid "Fields"
 msgstr ""
@@ -10216,20 +10227,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Contactes importats: {added} nous, {updated} actualitzats"
 
-msgid "No address book available"
-msgstr "No hi ha cap llibreta d'adreces disponible"
-
 msgid "Added to Contacts"
 msgstr "Afegit a contactes"
 
 msgid "Added email to {name}"
 msgstr "S'ha afegit el correu a {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Ja és a contactes ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "No s'ha pogut afegir el contacte: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "No s'ha pogut canviar el nom de la llibreta d'adreces: {e}"
@@ -10243,9 +10245,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} contacte no s'ha pogut moure: {e}"
 msgstr[1] "{n} contactes no s'han pogut moure: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "No s'ha pogut actualitzar el contacte: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""

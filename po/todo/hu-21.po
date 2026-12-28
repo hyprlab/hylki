@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Choose Thunderbird’s Profile Folder"
+msgstr ""
+
 msgid "Could not import contacts: {e}"
 msgstr ""
 
@@ -316,7 +319,4 @@ msgid "A CardDAV account in Settings → Contacts"
 msgstr ""
 
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
-msgstr ""
-
-msgid "Looking for calendars…"
 msgstr ""

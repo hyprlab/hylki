@@ -47,7 +47,11 @@ pub(super) fn parse_bridge(msg: &str) -> Option<Bridge> {
         // menu): compose to it. `extra` is the bare address.
         "composeto" => MessageViewInput::ComposeTo(address()?.to_string()),
         // "Add to Contacts" from the address menu.
-        "addcontact" => MessageViewInput::AddContact(address()?.to_string()),
+        "addcontact" => MessageViewInput::AddContact {
+            account_id,
+            id,
+            email: address()?.to_string(),
+        },
         // "Copy Address" from the address menu.
         "copyaddr" => return Some(Bridge::Clipboard(address()?.to_string())),
         // The header's verification seal was clicked; extra is the seal's
@@ -253,7 +257,7 @@ mod tests {
             ("selall:1:2", "Some(Input(SelectAllCards))"),
             ("copy:1:2: a:b ", "Some(Clipboard(\" a:b \"))"),
             ("composeto:1:2: x@y ", "Some(Input(ComposeTo(\"x@y\")))"),
-            ("addcontact:1:2:x@y", "Some(Input(AddContact(\"x@y\")))"),
+            ("addcontact:1:2:x@y", "Some(Input(AddContact { account_id: 1, id: 2, email: \"x@y\" }))"),
             ("copyaddr:1:2: x@y", "Some(Clipboard(\"x@y\"))"),
             (
                 "senderinfo:1:2:1,2.5,3,4,800",

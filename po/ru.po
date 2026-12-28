@@ -500,7 +500,6 @@ msgstr "Отдел"
 msgid "Job title"
 msgstr "Должность"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Заметка"
 
@@ -2161,6 +2160,12 @@ msgstr "Удалить теги"
 msgid "Open a message first, then print it."
 msgstr "Сначала откройте сообщение, затем распечатайте его."
 
+msgid "New Contact"
+msgstr "Новый контакт"
+
+msgid "Edit Contact"
+msgstr "Редактировать контакт"
+
 msgid "Message Source"
 msgstr "Исходный текст сообщения"
 
@@ -3478,6 +3483,10 @@ msgstr "помечено как прочитанное"
 msgid "deleted for good"
 msgstr "удалил навсегда"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Папка"
+
 msgid "Then"
 msgstr "Затем"
 
@@ -3489,10 +3498,6 @@ msgstr "Удалить действие"
 
 msgid "Addresses, separated by commas"
 msgstr "Адреса через запятую"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Папка"
 
 msgid "Permanently deletes the message."
 msgstr ""
@@ -3685,6 +3690,9 @@ msgstr "начинается с"
 
 msgid "ends with"
 msgstr "заканчивается на"
+
+msgid "Choose…"
+msgstr "Выбрать…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6411,9 +6419,6 @@ msgstr "Редактировать группу"
 msgid "Delete Group…"
 msgstr "Удалить группу…"
 
-msgid "New Contact"
-msgstr "Новый контакт"
-
 msgid "New Group"
 msgstr "Новая группа"
 
@@ -6472,6 +6477,37 @@ msgstr[2] ""
 msgid "Move"
 msgstr "Переместить"
 
+msgid "No address book available"
+msgstr "Адресная книга недоступна"
+
+msgid "Could not add contact: {e}"
+msgstr "Не удалось добавить контакт: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Не удалось обновить контакт: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Идентичность"
+
+msgid "Organization"
+msgstr "Организация"
+
+msgid "Another book moves the contact there when saved."
+msgstr "Другая книга перемещает контакт туда при сохранении."
+
+msgid "Add email"
+msgstr "Добавить адрес"
+
+msgid "Add phone"
+msgstr "Добавить телефон"
+
+msgid "Add website"
+msgstr "Добавить веб-сайт"
+
 msgid "View photo"
 msgstr "Просмотреть фото"
 
@@ -6529,28 +6565,6 @@ msgid ""
 msgstr ""
 "Группы в этой адресной книге содержат свои контакты: в нее добавляются все, "
 "кого еще нет в ней."
-
-msgid "Edit Contact"
-msgstr "Редактировать контакт"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Идентичность"
-
-msgid "Organization"
-msgstr "Организация"
-
-msgid "Another book moves the contact there when saved."
-msgstr "Другая книга перемещает контакт туда при сохранении."
-
-msgid "Add email"
-msgstr "Добавить адрес"
-
-msgid "Add phone"
-msgstr "Добавить телефон"
-
-msgid "Add website"
-msgstr "Добавить веб-сайт"
 
 msgid "No label"
 msgstr "Без метки"
@@ -7258,9 +7272,6 @@ msgstr "CSV-файл"
 
 msgid "Its first row names the fields."
 msgstr "Его первая строка называет поля."
-
-msgid "Choose…"
-msgstr "Выбрать…"
 
 msgid "Fields"
 msgstr "Поля"
@@ -10447,20 +10458,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Импортированы контакты: {added} новые, {updated} обновлено."
 
-msgid "No address book available"
-msgstr "Адресная книга недоступна"
-
 msgid "Added to Contacts"
 msgstr "Добавлено в контакты"
 
 msgid "Added email to {name}"
 msgstr "Адрес электронной почты добавлен к контакту {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Уже есть в контактах ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Не удалось добавить контакт: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Не удалось переименовать адресную книгу: {e}"
@@ -10476,9 +10478,6 @@ msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} контакт не перемещён: {e}"
 msgstr[1] "{n} контакта не перемещены: {e}"
 msgstr[2] "{n} контактов не перемещены: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Не удалось обновить контакт: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""

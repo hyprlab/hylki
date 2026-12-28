@@ -415,11 +415,8 @@ impl Component for MessageWindow {
             MessageWindowInput::CardAction { action, message } => {
                 let _ = sender.output(MessageWindowOutput::Action { action, message });
             }
-            MessageWindowInput::AddContactAddr(addr) => {
-                let _ = sender.output(MessageWindowOutput::AddToContacts {
-                    name: String::new(),
-                    email: addr,
-                });
+            MessageWindowInput::AddContact { email, message } => {
+                let _ = sender.output(MessageWindowOutput::AddContact { email, message });
             }
             MessageWindowInput::ComposeTo(addr) => {
                 let _ = sender.output(MessageWindowOutput::ComposeTo(addr));
@@ -492,7 +489,9 @@ fn from_reader(out: MessageViewOutput) -> MessageWindowInput {
             invite,
             action,
         },
-        MessageViewOutput::AddContactAddr(addr) => MessageWindowInput::AddContactAddr(addr),
+        MessageViewOutput::AddContact { email, message } => {
+            MessageWindowInput::AddContact { email, message }
+        }
         MessageViewOutput::ShowImage(att) => MessageWindowInput::Lightbox {
             items: vec![att],
             start: 0,

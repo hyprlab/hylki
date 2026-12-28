@@ -539,7 +539,6 @@ msgstr "Abteilung"
 msgid "Job title"
 msgstr "Position"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Notiz"
 
@@ -2196,6 +2195,12 @@ msgstr "Tags entfernen"
 msgid "Open a message first, then print it."
 msgstr "Zuerst eine Nachricht öffnen, dann drucken."
 
+msgid "New Contact"
+msgstr "Neuer Kontakt"
+
+msgid "Edit Contact"
+msgstr "Kontakt bearbeiten"
+
 msgid "Message Source"
 msgstr "Nachrichtenquelle"
 
@@ -3618,6 +3623,10 @@ msgstr "als gelesen markiert"
 msgid "deleted for good"
 msgstr "dauerhaft gelöscht"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Ordner"
+
 msgid "Then"
 msgstr "Dann"
 
@@ -3629,10 +3638,6 @@ msgstr "Aktion entfernen"
 
 msgid "Addresses, separated by commas"
 msgstr "E-Mail-Adressen, kommagetrennt"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Ordner"
 
 msgid "Permanently deletes the message."
 msgstr "Nachricht dauerhaft löschen"
@@ -3827,6 +3832,9 @@ msgstr "beginnt mit"
 
 msgid "ends with"
 msgstr "endet mit"
+
+msgid "Choose…"
+msgstr "Auswählen…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6652,9 +6660,6 @@ msgstr "Kontaktliste bearbeiten"
 msgid "Delete Group…"
 msgstr "Kontaktliste löschen…"
 
-msgid "New Contact"
-msgstr "Neuer Kontakt"
-
 msgid "New Group"
 msgstr "Neue Kontaktliste"
 
@@ -6719,6 +6724,39 @@ msgstr[1] ""
 msgid "Move"
 msgstr "Verschieben"
 
+msgid "No address book available"
+msgstr "Kein Adressbuch verfügbar"
+
+msgid "Could not add contact: {e}"
+msgstr "Konnte keinen Kontakt hinzufügen: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Kontakt konnte nicht aktualisiert werden: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identität"
+
+msgid "Organization"
+msgstr "Organisation"
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+"Durch Auswahl eines anderen Adressbuchs wird der Kontakt beim Speichern "
+"dorthin verschoben."
+
+msgid "Add email"
+msgstr "E-Mail hinzufügen"
+
+msgid "Add phone"
+msgstr "Telefonnummer hinzufügen"
+
+msgid "Add website"
+msgstr "Website hinzufügen"
+
 msgid "View photo"
 msgstr "Foto ansehen"
 
@@ -6778,30 +6816,6 @@ msgid ""
 msgstr ""
 "Kontaktlisten in diesem Adressbuch enthalten eigene Kontakte. Neu "
 "hinzugefügte Personen werden dem Adressbuch automatisch hinzugefügt."
-
-msgid "Edit Contact"
-msgstr "Kontakt bearbeiten"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identität"
-
-msgid "Organization"
-msgstr "Organisation"
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-"Durch Auswahl eines anderen Adressbuchs wird der Kontakt beim Speichern "
-"dorthin verschoben."
-
-msgid "Add email"
-msgstr "E-Mail hinzufügen"
-
-msgid "Add phone"
-msgstr "Telefonnummer hinzufügen"
-
-msgid "Add website"
-msgstr "Website hinzufügen"
 
 msgid "No label"
 msgstr "Ohne Label"
@@ -7498,9 +7512,6 @@ msgstr "CSV-Datei"
 
 msgid "Its first row names the fields."
 msgstr "Die erste Zeile enthält die Feldnamen."
-
-msgid "Choose…"
-msgstr "Auswählen…"
 
 msgid "Fields"
 msgstr "Felder"
@@ -10808,20 +10819,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Kontakte importiert: {added} neu, {updated} aktualisiert"
 
-msgid "No address book available"
-msgstr "Kein Adressbuch verfügbar"
-
 msgid "Added to Contacts"
 msgstr "Zu den Kontakten hinzugefügt"
 
 msgid "Added email to {name}"
 msgstr "E-Mail zu {name} hinzugefügt"
-
-msgid "Already in Contacts ({name})"
-msgstr "Bereits in den Kontakten ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Konnte keinen Kontakt hinzufügen: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Das Adressbuch konnte nicht umbenannt werden: {e}"
@@ -10835,9 +10837,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} Kontakt konnte nicht verschoben werden: {e}"
 msgstr[1] "{n} Kontakte konnten nicht verschoben werden: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Kontakt konnte nicht aktualisiert werden: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Thunderbird-Profilordner auswählen"

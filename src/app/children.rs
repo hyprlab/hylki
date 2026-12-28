@@ -172,7 +172,7 @@ fn message_view_output_msg(out: MessageViewOutput) -> AppMsg {
         }
         MessageViewOutput::SelectCards(keys) => AppMsg::SelectCards(keys),
         MessageViewOutput::ComposeTo(addr) => AppMsg::ComposeTo(addr),
-        MessageViewOutput::AddContactAddr(addr) => AppMsg::AddContactAddr(addr),
+        MessageViewOutput::AddContact { email, message } => AppMsg::AddContact { email, message },
         MessageViewOutput::ReloadBody(m) => AppMsg::ReloadBody(m),
         MessageViewOutput::Notice(text) => AppMsg::Notice(text),
         MessageViewOutput::ReaderMode(on) => AppMsg::SetReaderMode(on),

@@ -196,6 +196,7 @@ pub(super) struct ContactForm {
     pub(super) org: adw::EntryRow,
     pub(super) title: adw::EntryRow,
     pub(super) note: gtk::TextView,
+    pub(super) note_list: gtk::ListBox,
     pub(super) emails: ValueRows,
     pub(super) phones: ValueRows,
     pub(super) urls: ValueRows,

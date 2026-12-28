@@ -533,7 +533,6 @@ msgstr "Departamento"
 msgid "Job title"
 msgstr "Puesto"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Nota"
 
@@ -2186,6 +2185,12 @@ msgstr "Eliminar etiquetas"
 msgid "Open a message first, then print it."
 msgstr "Abra primero un mensaje y después imprímalo."
 
+msgid "New Contact"
+msgstr "Contacto nuevo"
+
+msgid "Edit Contact"
+msgstr "Editar contacto"
+
 msgid "Message Source"
 msgstr "Código fuente del mensaje"
 
@@ -3582,6 +3587,10 @@ msgstr "marcado como leído"
 msgid "deleted for good"
 msgstr "eliminado permanentemente"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Carpeta"
+
 msgid "Then"
 msgstr "Entonces"
 
@@ -3593,10 +3602,6 @@ msgstr "Quitar acción"
 
 msgid "Addresses, separated by commas"
 msgstr "Direcciones separadas por comas"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Carpeta"
 
 msgid "Permanently deletes the message."
 msgstr "Elimina el mensaje de forma permanente."
@@ -3791,6 +3796,9 @@ msgstr "empieza por"
 
 msgid "ends with"
 msgstr "termina en"
+
+msgid "Choose…"
+msgstr "Elegir…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6570,9 +6578,6 @@ msgstr "Editar grupo"
 msgid "Delete Group…"
 msgstr "Eliminar grupo…"
 
-msgid "New Contact"
-msgstr "Contacto nuevo"
-
 msgid "New Group"
 msgstr "Nuevo grupo"
 
@@ -6637,6 +6642,37 @@ msgstr[1] ""
 msgid "Move"
 msgstr "Mover"
 
+msgid "No address book available"
+msgstr "No hay ninguna libreta de direcciones disponible"
+
+msgid "Could not add contact: {e}"
+msgstr "No se pudo añadir el contacto: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "No se pudo actualizar el contacto: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identidad"
+
+msgid "Organization"
+msgstr "Organización"
+
+msgid "Another book moves the contact there when saved."
+msgstr "Al guardar, se moverá el contacto a la otra libreta seleccionada."
+
+msgid "Add email"
+msgstr "Añadir correo electrónico"
+
+msgid "Add phone"
+msgstr "Añadir teléfono"
+
+msgid "Add website"
+msgstr "Añadir sitio web"
+
 msgid "View photo"
 msgstr "Ver foto"
 
@@ -6694,28 +6730,6 @@ msgid ""
 msgstr ""
 "Los grupos de esta libreta contienen sus propios contactos: si añades a "
 "alguien que aún no está en la libreta, se añadirá también a ella."
-
-msgid "Edit Contact"
-msgstr "Editar contacto"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identidad"
-
-msgid "Organization"
-msgstr "Organización"
-
-msgid "Another book moves the contact there when saved."
-msgstr "Al guardar, se moverá el contacto a la otra libreta seleccionada."
-
-msgid "Add email"
-msgstr "Añadir correo electrónico"
-
-msgid "Add phone"
-msgstr "Añadir teléfono"
-
-msgid "Add website"
-msgstr "Añadir sitio web"
 
 msgid "No label"
 msgstr "Sin etiqueta"
@@ -7415,9 +7429,6 @@ msgstr "Archivo CSV"
 
 msgid "Its first row names the fields."
 msgstr "La primera fila contiene los nombres de los campos."
-
-msgid "Choose…"
-msgstr "Elegir…"
 
 msgid "Fields"
 msgstr "Campos"
@@ -10683,20 +10694,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Contactos importados: {added} nuevos y {updated} actualizados"
 
-msgid "No address book available"
-msgstr "No hay ninguna libreta de direcciones disponible"
-
 msgid "Added to Contacts"
 msgstr "Añadido a Contactos"
 
 msgid "Added email to {name}"
 msgstr "Correo añadido a {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Ya está en Contactos ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "No se pudo añadir el contacto: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "No se pudo cambiar el nombre de la libreta de direcciones: {e}"
@@ -10710,9 +10712,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "No se pudo mover {n} contacto: {e}"
 msgstr[1] "No se pudieron mover {n} contactos: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "No se pudo actualizar el contacto: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Elija la carpeta de perfil de Thunderbird"

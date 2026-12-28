@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Cut"
+msgstr ""
+
 msgid "A GNOME-native email client built with Rust and libadwaita."
 msgstr ""
 

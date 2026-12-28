@@ -532,7 +532,6 @@ msgstr "Oddělení"
 msgid "Job title"
 msgstr "Pracovní pozice"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Poznámka"
 
@@ -2203,6 +2202,12 @@ msgstr "Odebrat štítky"
 msgid "Open a message first, then print it."
 msgstr "Nejprve otevřete zprávu, poté ji vytiskněte."
 
+msgid "New Contact"
+msgstr "Nový kontakt"
+
+msgid "Edit Contact"
+msgstr "Upravit kontakt"
+
 msgid "Message Source"
 msgstr "Zdrojový kód zprávy"
 
@@ -3568,6 +3573,10 @@ msgstr "označeno jako přečtené"
 msgid "deleted for good"
 msgstr "trvale smazáno"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Složka"
+
 msgid "Then"
 msgstr "Potom"
 
@@ -3579,10 +3588,6 @@ msgstr "Odebrat akci"
 
 msgid "Addresses, separated by commas"
 msgstr "Adresy oddělené čárkami"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Složka"
 
 msgid "Permanently deletes the message."
 msgstr "Trvale smaže zprávu."
@@ -3772,6 +3777,9 @@ msgstr "začíná na"
 
 msgid "ends with"
 msgstr "končí na"
+
+msgid "Choose…"
+msgstr "Vybrat…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6532,9 +6540,6 @@ msgstr "Upravit skupinu"
 msgid "Delete Group…"
 msgstr "Smazat skupinu…"
 
-msgid "New Contact"
-msgstr "Nový kontakt"
-
 msgid "New Group"
 msgstr "Nová skupina"
 
@@ -6603,6 +6608,37 @@ msgstr[2] ""
 msgid "Move"
 msgstr "Přesunout"
 
+msgid "No address book available"
+msgstr "Není k dispozici žádný adresář"
+
+msgid "Could not add contact: {e}"
+msgstr "Nepodařilo se přidat kontakt: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Nepodařilo se aktualizovat kontakt: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identita"
+
+msgid "Organization"
+msgstr "Organizace"
+
+msgid "Another book moves the contact there when saved."
+msgstr "Výběrem jiného adresáře se kontakt po uložení přesune do něj."
+
+msgid "Add email"
+msgstr "Přidat e-mail"
+
+msgid "Add phone"
+msgstr "Přidat telefon"
+
+msgid "Add website"
+msgstr "Přidat webovou stránku"
+
 msgid "View photo"
 msgstr "Zobrazit fotografii"
 
@@ -6660,28 +6696,6 @@ msgid ""
 msgstr ""
 "Skupiny v tomto adresáři obsahují jeho vlastní kontakty: každý přidaný člen, "
 "který v něm ještě není, bude do adresáře přidán."
-
-msgid "Edit Contact"
-msgstr "Upravit kontakt"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identita"
-
-msgid "Organization"
-msgstr "Organizace"
-
-msgid "Another book moves the contact there when saved."
-msgstr "Výběrem jiného adresáře se kontakt po uložení přesune do něj."
-
-msgid "Add email"
-msgstr "Přidat e-mail"
-
-msgid "Add phone"
-msgstr "Přidat telefon"
-
-msgid "Add website"
-msgstr "Přidat webovou stránku"
 
 msgid "No label"
 msgstr "Bez štítku"
@@ -7391,9 +7405,6 @@ msgstr "Soubor CSV"
 
 msgid "Its first row names the fields."
 msgstr "Jeho první řádek určuje názvy polí."
-
-msgid "Choose…"
-msgstr "Vybrat…"
 
 msgid "Fields"
 msgstr "Pole"
@@ -10632,20 +10643,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Importované kontakty: {added} nových, {updated} aktualizovaných"
 
-msgid "No address book available"
-msgstr "Není k dispozici žádný adresář"
-
 msgid "Added to Contacts"
 msgstr "Přidáno do Kontaktů"
 
 msgid "Added email to {name}"
 msgstr "E-mail přidán ke kontaktu {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Již v Kontaktech ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Nepodařilo se přidat kontakt: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Nepodařilo se přejmenovat adresář: {e}"
@@ -10661,9 +10663,6 @@ msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} kontakt nebyl přesunut: {e}"
 msgstr[1] "{n} kontakty nebyly přesunuty: {e}"
 msgstr[2] "{n} kontaktů nebylo přesunuto: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Nepodařilo se aktualizovat kontakt: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Vyberte složku profilu Thunderbird"

@@ -94,6 +94,13 @@
   mail from one account's Inbox can go to a folder of another account or of On
   This Computer. The original goes to its own account's Trash. When the other
   account can't be reached, the mail stays in the Inbox and Hylki tries again.
+- **Add to Contacts opens the complete contact form** (#894, asked for by
+  rsx-xp), with the address and the name from the message filled in. **Add
+  message text** puts the message in the note, to copy a phone number or an
+  address from. For an address that is already in Contacts, that contact opens
+  for changes.
+- **Fixed: the note of an event or a task made from a plain-text message was
+  one long line**. It keeps the line breaks of the message.
 - **Hylki is now described as "A GNOME-native email client"** in the setup
   wizard, About, the app menu and the packages.
 

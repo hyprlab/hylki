@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+msgid "Show Recently Read button"
+msgstr ""
+
 msgid "The picture could not be read."
 msgstr ""
 

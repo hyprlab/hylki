@@ -259,6 +259,27 @@ impl Message {
         crate::contacts::shown_name(name, addr)
     }
 
+    /// The name the message gives `addr`, as its sender or a recipient;
+    /// empty when it gives none, or only the address again.
+    pub(crate) fn name_of(&self, addr: &str) -> String {
+        let addr = addr.trim();
+        let given = |name: &str| {
+            Some(name.trim())
+                .filter(|n| !n.is_empty() && !n.eq_ignore_ascii_case(addr))
+                .map(str::to_string)
+        };
+        let from = self.from_addr.trim().eq_ignore_ascii_case(addr);
+        let from = if from { given(&self.from_name) } else { None };
+        from.or_else(|| {
+            [&self.reply_to, &self.to, &self.cc, &self.bcc]
+                .into_iter()
+                .flat_map(|list| crate::worker::parse_recipients(list))
+                .filter(|(_, email)| email.trim().eq_ignore_ascii_case(addr))
+                .find_map(|(name, _)| given(&name))
+        })
+        .unwrap_or_default()
+    }
+
     /// [`Message::shown_from_name`], or the bare address where neither
     /// names anyone.
     pub(crate) fn shown_from_name_or_addr(&self) -> std::borrow::Cow<'_, str> {

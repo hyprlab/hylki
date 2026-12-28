@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show attached messages in full"
+msgstr ""
+
 msgid "Below the message they came with."
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Installed, but nautilus-python is missing"
 msgstr ""
 
 msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr ""
-
-msgid "Installed, but from another version"
 msgstr ""

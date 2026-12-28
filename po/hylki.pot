@@ -492,7 +492,6 @@ msgstr ""
 msgid "Job title"
 msgstr ""
 
-#. ---- note ----
 msgid "Note"
 msgstr ""
 
@@ -2051,6 +2050,12 @@ msgstr ""
 msgid "Open a message first, then print it."
 msgstr ""
 
+msgid "New Contact"
+msgstr ""
+
+msgid "Edit Contact"
+msgstr ""
+
 msgid "Message Source"
 msgstr ""
 
@@ -3312,6 +3317,10 @@ msgstr ""
 msgid "deleted for good"
 msgstr ""
 
+#. Mail and folders.
+msgid "Folder"
+msgstr ""
+
 msgid "Then"
 msgstr ""
 
@@ -3322,10 +3331,6 @@ msgid "Remove action"
 msgstr ""
 
 msgid "Addresses, separated by commas"
-msgstr ""
-
-#. Mail and folders.
-msgid "Folder"
 msgstr ""
 
 msgid "Permanently deletes the message."
@@ -3504,6 +3509,9 @@ msgid "starts with"
 msgstr ""
 
 msgid "ends with"
+msgstr ""
+
+msgid "Choose…"
 msgstr ""
 
 #. Every condition, joined the way the rule combines them (#192).
@@ -6065,9 +6073,6 @@ msgstr ""
 msgid "Delete Group…"
 msgstr ""
 
-msgid "New Contact"
-msgstr ""
-
 msgid "New Group"
 msgstr ""
 
@@ -6124,6 +6129,37 @@ msgstr[1] ""
 msgid "Move"
 msgstr ""
 
+msgid "No address book available"
+msgstr ""
+
+msgid "Could not add contact: {e}"
+msgstr ""
+
+msgid "Could not update contact: {e}"
+msgstr ""
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+
+msgid "Add email"
+msgstr ""
+
+msgid "Add phone"
+msgstr ""
+
+msgid "Add website"
+msgstr ""
+
 msgid "View photo"
 msgstr ""
 
@@ -6174,28 +6210,6 @@ msgstr ""
 msgid ""
 "Groups in this address book hold its own contacts: anyone added who is not "
 "in it yet is added to it."
-msgstr ""
-
-msgid "Edit Contact"
-msgstr ""
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr ""
-
-msgid "Organization"
-msgstr ""
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-
-msgid "Add email"
-msgstr ""
-
-msgid "Add phone"
-msgstr ""
-
-msgid "Add website"
 msgstr ""
 
 msgid "No label"
@@ -6857,9 +6871,6 @@ msgid "CSV file"
 msgstr ""
 
 msgid "Its first row names the fields."
-msgstr ""
-
-msgid "Choose…"
 msgstr ""
 
 msgid "Fields"
@@ -9941,19 +9952,10 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr ""
 
-msgid "No address book available"
-msgstr ""
-
 msgid "Added to Contacts"
 msgstr ""
 
 msgid "Added email to {name}"
-msgstr ""
-
-msgid "Already in Contacts ({name})"
-msgstr ""
-
-msgid "Could not add contact: {e}"
 msgstr ""
 
 msgid "Could not rename the address book: {e}"
@@ -9968,9 +9970,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Could not update contact: {e}"
-msgstr ""
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""

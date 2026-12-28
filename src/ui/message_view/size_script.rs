@@ -393,7 +393,8 @@ if(m&&m.parentNode)m.parentNode.removeChild(m);window.__hylkiMailMenu=null;\
 var sc=window.__hylkiMailScrim;\
 if(sc&&sc.parentNode)sc.parentNode.removeChild(sc);window.__hylkiMailScrim=null;}\
 function mailMsg(mail){try{window.webkit.messageHandlers.hylki.postMessage('composeto:0:0:'+mail);}catch(_){}}\
-function showMailMenu(x,y,mail){hideMailMenu();\
+function showMailMenu(x,y,el){hideMailMenu();var mail=el.dataset.mail,\
+cd=el.closest('[data-key]'),key=(cd&&cd.dataset.key)||'0:0';\
 var sc=document.createElement('div');sc.className='hylki-mailmenu-scrim';\
 ['mousedown','contextmenu'].forEach(function(ev){sc.addEventListener(ev,function(e){\
 if(ev==='mousedown')e.preventDefault();e.stopPropagation();hideMailMenu();});});\
@@ -404,7 +405,7 @@ b.textContent=label;b.addEventListener('click',function(ev){\
 ev.stopPropagation();ev.preventDefault();hideMailMenu();fn();});mn.appendChild(b);}\
 item(hylkiAM[0],function(){mailMsg(mail);});\
 item(hylkiAM[1],function(){try{window.webkit.messageHandlers.hylki.postMessage('copyaddr:0:0:'+mail);}catch(_){}});\
-item(hylkiAM[2],function(){try{window.webkit.messageHandlers.hylki.postMessage('addcontact:0:0:'+mail);}catch(_){}});\
+item(hylkiAM[2],function(){try{window.webkit.messageHandlers.hylki.postMessage('addcontact:'+key+':'+mail);}catch(_){}});\
 document.body.appendChild(mn);window.__hylkiMailMenu=mn;\
 mn.style.left=Math.max(0,Math.min(x,window.innerWidth-mn.offsetWidth))+'px';\
 mn.style.top=Math.max(0,Math.min(y,window.innerHeight-mn.offsetHeight))+'px';}\
@@ -422,7 +423,7 @@ mn.style.top=Math.max(0,Math.min(y,window.innerHeight-mn.offsetHeight))+'px';}\
 window.__hylkiMenuAt=function(x,y,w){hideMailMenu();var r=window.innerWidth/w;x*=r;y*=r;\
 var el=document.elementFromPoint(x,y);\
 var ml=el&&el.closest?el.closest('.hylki-mail'):null;\
-if(ml&&ml.dataset.mail){showMailMenu(x,y,ml.dataset.mail);return JSON.stringify({skip:1});}\
+if(ml&&ml.dataset.mail){showMailMenu(x,y,ml);return JSON.stringify({skip:1});}\
 var m=el&&el.closest?el.closest('.hylki-msg'):null;\
 if(!m)return JSON.stringify({skip:1});\
 var sel='',q='';try{\
@@ -476,7 +477,7 @@ document.addEventListener('contextmenu',function(e){\
 var t=e.target&&e.target.closest?e.target.closest('.hylki-mail'):null;\
 if(!t||!t.dataset.mail)return;\
 e.preventDefault();e.stopPropagation();\
-showMailMenu(e.clientX,e.clientY,t.dataset.mail);},true);\
+showMailMenu(e.clientX,e.clientY,t);},true);\
 window.addEventListener('resize',function(){var fs=all();for(var i=0;i<fs.length;i++)s(fs[i]);\
 markClipped();});\
 var _st;function reportPos(){var ms=document.querySelectorAll('.hylki-msg');\

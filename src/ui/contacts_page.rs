@@ -15,6 +15,8 @@ use relm4::prelude::*;
 use crate::i18n::i18n;
 
 mod actions;
+mod add_window;
+mod contact_form;
 mod detail;
 mod forms;
 mod list;
@@ -27,6 +29,7 @@ mod types;
 use menus::{import_menu, new_menu, FilterMenu};
 use rows::{row_factory, DragKeys};
 
+pub(crate) use add_window::{show as show_add_contact, MessageText};
 pub(crate) use menus::{book_label_factory, choose_contact_files};
 pub(crate) use rows::dragged_contacts;
 pub(crate) use types::*;

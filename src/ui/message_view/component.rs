@@ -703,8 +703,18 @@ impl Component for MessageView {
             MessageViewInput::ComposeTo(addr) => {
                 let _ = sender.output(MessageViewOutput::ComposeTo(addr));
             }
-            MessageViewInput::AddContact(addr) => {
-                let _ = sender.output(MessageViewOutput::AddContactAddr(addr));
+            MessageViewInput::AddContact {
+                account_id,
+                id,
+                email,
+            } => {
+                let message = self
+                    .thread
+                    .iter()
+                    .find(|m| (m.account_id, m.id) == (account_id, id))
+                    .cloned()
+                    .map(Box::new);
+                let _ = sender.output(MessageViewOutput::AddContact { email, message });
             }
             MessageViewInput::SetSelectedCards(keys) => self.on_set_selected_cards(keys),
             MessageViewInput::FrameSized {

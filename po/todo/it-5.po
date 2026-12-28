@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
 msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
 msgstr ""
 
@@ -321,10 +324,4 @@ msgstr[1] ""
 #. Signed in through Hylki's own Microsoft app (#329) rather
 #. than GNOME Online Accounts: it is Hylki's sign-in to renew.
 msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
-msgstr ""
-
-#. Nothing wrong with the sign-in: the network or the keyring
-#. was not ready, at login most often (#790). The bar clears
-#. at the next sync that gets through.
-msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
 msgstr ""

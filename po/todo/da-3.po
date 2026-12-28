@@ -325,5 +325,5 @@ msgstr ""
 msgid "The name is used here only."
 msgstr ""
 
-msgid "S/MIME Certificates"
+msgid "Add message text"
 msgstr ""

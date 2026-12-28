@@ -139,6 +139,9 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
+msgid "Add message text"
+msgstr ""
+
 msgid "S/MIME Certificates"
 msgstr ""
 
@@ -321,9 +324,3 @@ msgstr ""
 
 msgid "No messages"
 msgstr ""
-
-msgid "{n} folder"
-msgid_plural "{n} folders"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""

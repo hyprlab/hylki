@@ -411,6 +411,7 @@ impl AppModel {
         // An event or a task made from it (#564); the reader may be
         // showing it too, so the body goes on.
         self.resume_to_calendar(account_id, message_id, body, sender);
+        self.resume_contact_text(account_id, message_id, body);
         // A reply from a notification's button (#244): the message
         // is opening in the reader too, so the body goes on to be
         // shown as usual.

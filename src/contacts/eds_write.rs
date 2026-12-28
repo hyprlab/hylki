@@ -1,12 +1,6 @@
 //! Writing through Evolution Data Server over D-Bus: finding the address
 //! book factory, opening a book, and adding an address.
 
-use super::book::{Find, OpenBook};
-use super::details::parse_vcard_fields;
-use super::photos::local_changed;
-use super::read::{is_local_book, read_contacts};
-use super::vcard::is_group_vcard;
-
 // ---------------------------------------------------------------------------
 // Writing (EDS D-Bus)
 // ---------------------------------------------------------------------------
@@ -165,93 +159,6 @@ pub(crate) fn open_book(
     Ok((bus_name, object_path))
 }
 
-/// What happened when adding an email to Contacts.
-#[derive(Debug)]
-pub(crate) enum AddOutcome {
-    /// A new contact was created.
-    Created,
-    /// The email was merged into an existing contact (carries its name).
-    Merged(String),
-    /// The email was already in the address book (carries the contact's name).
-    AlreadyPresent(String),
-}
-
-/// Add `email` (with `name`) to Contacts, detecting duplicates and merging:
-/// - if the email already exists anywhere, do nothing;
-/// - else if a contact with the same name exists in the book, append the email;
-/// - else create a new contact. Blocking — call from a background thread.
-pub(crate) fn add_or_merge(book_uid: &str, name: &str, email: &str) -> Result<AddOutcome, String> {
-    // 1. Already present (in any book)? Don't create a duplicate.
-    let email_l = email.trim().to_lowercase();
-    if let Some(existing) = read_contacts()
-        .into_iter()
-        .find(|c| c.email.to_lowercase() == email_l)
-    {
-        return Ok(AddOutcome::AlreadyPresent(existing.name));
-    }
-
-    if is_local_book(book_uid) {
-        return add_or_merge_local(name, email);
-    }
-
-    let book = OpenBook::open(book_uid)?;
-
-    // 2. A contact with the same name in this book → merge the email into it.
-    if !name.trim().is_empty() {
-        // A list of the same name is not that person.
-        for uid in &book.find(Find::Name(name.trim()))? {
-            let vcard = book.get(uid)?;
-            if is_group_vcard(&vcard) {
-                continue;
-            }
-            let merged = add_email_to_vcard(&vcard, email.trim());
-            book.modify(vec![merged])?;
-            return Ok(AddOutcome::Merged(name.trim().to_string()));
-        }
-    }
-
-    // 3. Create a new contact.
-    book.create(vec![vcard_for(name, email)])?;
-    Ok(AddOutcome::Created)
-}
-
-/// [`add_or_merge`] for the local book: merge into the contact with the same
-/// name, else create one.
-fn add_or_merge_local(name: &str, email: &str) -> Result<AddOutcome, String> {
-    let vcards = if crate::contacts::local::exists() {
-        crate::contacts::local::list_vcards()?
-    } else {
-        Vec::new()
-    };
-    let result = match merge_target(&vcards, name) {
-        Some(vcard) => {
-            crate::contacts::local::modify(&add_email_to_vcard(&vcard, email.trim()))?;
-            AddOutcome::Merged(name.trim().to_string())
-        }
-        None => {
-            crate::contacts::local::create(&vcard_for(name, email))?;
-            AddOutcome::Created
-        }
-    };
-    local_changed();
-    Ok(result)
-}
-
-/// The stored vCard whose display name equals `name` (case-insensitive).
-pub(super) fn merge_target(vcards: &[String], name: &str) -> Option<String> {
-    let name = name.trim();
-    if name.is_empty() {
-        return None;
-    }
-    vcards
-        .iter()
-        .find(|v| {
-            parse_vcard_fields(v)
-                .is_some_and(|d| !d.is_group() && d.name.trim().eq_ignore_ascii_case(name))
-        })
-        .cloned()
-}
-
 /// The calls that change a book.
 const WRITES: [&str; 3] = ["CreateContacts", "ModifyContacts", "RemoveContacts"];
 
@@ -337,40 +244,9 @@ pub(super) fn book_get_contact(
     Ok(vcard)
 }
 
-/// Insert an EMAIL line into an existing vCard, just before END:VCARD.
-pub(super) fn add_email_to_vcard(vcard: &str, email: &str) -> String {
-    let line = format!("EMAIL;TYPE=INTERNET:{email}\r\n");
-    match vcard.rfind("END:VCARD") {
-        Some(pos) => {
-            let mut s = String::with_capacity(vcard.len() + line.len());
-            s.push_str(&vcard[..pos]);
-            if !s.ends_with('\n') {
-                s.push_str("\r\n");
-            }
-            s.push_str(&line);
-            s.push_str(&vcard[pos..]);
-            s
-        }
-        None => vcard.to_string(),
-    }
-}
-
 /// Escape a value for an EDS S-expression string literal.
 pub(super) fn sexpr_escape(s: &str) -> String {
     s.replace('\\', "\\\\").replace('"', "\\\"")
-}
-
-pub(super) fn vcard_for(name: &str, email: &str) -> String {
-    let name = if name.trim().is_empty() {
-        email
-    } else {
-        name.trim()
-    };
-    // Minimal vCard 3.0; EDS assigns the UID.
-    format!(
-        "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:{name}\r\nN:;{name};;;\r\n\
-         EMAIL;TYPE=INTERNET:{email}\r\nEND:VCARD\r\n"
-    )
 }
 
 #[cfg(test)]

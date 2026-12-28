@@ -540,7 +540,6 @@ msgstr "Τμήμα"
 msgid "Job title"
 msgstr "Επαγγελματικός τίτλος"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Σημείωση"
 
@@ -2200,6 +2199,12 @@ msgstr "Αφαίρεση ετικετών"
 msgid "Open a message first, then print it."
 msgstr "Ανοίξτε πρώτα ένα μήνυμα και έπειτα εκτυπώστε το."
 
+msgid "New Contact"
+msgstr "Νέα επαφή"
+
+msgid "Edit Contact"
+msgstr "Επεξεργασία επαφής"
+
 msgid "Message Source"
 msgstr "Πηγαίος κώδικας μηνύματος"
 
@@ -3643,6 +3648,10 @@ msgstr "επισημάνθηκε ως αναγνωσμένο"
 msgid "deleted for good"
 msgstr "διαγράφηκε οριστικά"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Φάκελος"
+
 msgid "Then"
 msgstr "Τότε"
 
@@ -3654,10 +3663,6 @@ msgstr "Αφαίρεση ενέργειας"
 
 msgid "Addresses, separated by commas"
 msgstr "Διευθύνσεις χωρισμένες με κόμματα"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Φάκελος"
 
 msgid "Permanently deletes the message."
 msgstr "Διαγράφει οριστικά το μήνυμα."
@@ -3855,6 +3860,9 @@ msgstr "αρχίζει με"
 
 msgid "ends with"
 msgstr "τελειώνει με"
+
+msgid "Choose…"
+msgstr "Επιλογή…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6704,9 +6712,6 @@ msgstr "Επεξεργασία ομάδας"
 msgid "Delete Group…"
 msgstr "Διαγραφή ομάδας…"
 
-msgid "New Contact"
-msgstr "Νέα επαφή"
-
 msgid "New Group"
 msgstr "Νέα ομάδα"
 
@@ -6771,6 +6776,38 @@ msgstr[1] ""
 msgid "Move"
 msgstr "Μετακίνηση"
 
+msgid "No address book available"
+msgstr "Δεν υπάρχει διαθέσιμο βιβλίο διευθύνσεων"
+
+msgid "Could not add contact: {e}"
+msgstr "Αδυναμία προσθήκης επαφής: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Αδυναμία ενημέρωσης επαφής: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Ταυτότητα"
+
+msgid "Organization"
+msgstr "Οργανισμός"
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+"Αν επιλέξετε άλλον κατάλογο, η επαφή θα μεταφερθεί εκεί κατά την αποθήκευση."
+
+msgid "Add email"
+msgstr "Προσθήκη email"
+
+msgid "Add phone"
+msgstr "Προσθήκη τηλεφώνου"
+
+msgid "Add website"
+msgstr "Προσθήκη ιστοτόπου"
+
 msgid "View photo"
 msgstr "Προβολή φωτογραφίας"
 
@@ -6830,29 +6867,6 @@ msgid ""
 msgstr ""
 "Οι ομάδες αυτού του καταλόγου περιέχουν τις δικές του επαφές. Όποια επαφή "
 "προστεθεί και δεν υπάρχει ήδη στον κατάλογο προστίθεται σε αυτόν."
-
-msgid "Edit Contact"
-msgstr "Επεξεργασία επαφής"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Ταυτότητα"
-
-msgid "Organization"
-msgstr "Οργανισμός"
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-"Αν επιλέξετε άλλον κατάλογο, η επαφή θα μεταφερθεί εκεί κατά την αποθήκευση."
-
-msgid "Add email"
-msgstr "Προσθήκη email"
-
-msgid "Add phone"
-msgstr "Προσθήκη τηλεφώνου"
-
-msgid "Add website"
-msgstr "Προσθήκη ιστοτόπου"
 
 msgid "No label"
 msgstr "Χωρίς ετικέτα"
@@ -7558,9 +7572,6 @@ msgstr "Αρχείο CSV"
 
 msgid "Its first row names the fields."
 msgstr "Η πρώτη γραμμή περιέχει τα ονόματα των πεδίων."
-
-msgid "Choose…"
-msgstr "Επιλογή…"
 
 msgid "Fields"
 msgstr "Πεδία"
@@ -10894,20 +10905,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Εισαγωγή επαφών: {added} νέες, {updated} ενημερωμένες"
 
-msgid "No address book available"
-msgstr "Δεν υπάρχει διαθέσιμο βιβλίο διευθύνσεων"
-
 msgid "Added to Contacts"
 msgstr "Προστέθηκε στις επαφές"
 
 msgid "Added email to {name}"
 msgstr "Το email προστέθηκε στην επαφή {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Υπάρχει ήδη στις επαφές ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Αδυναμία προσθήκης επαφής: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Δεν ήταν δυνατή η μετονομασία του καταλόγου διευθύνσεων: {e}"
@@ -10921,9 +10923,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} επαφή δεν μετακινήθηκε: {e}"
 msgstr[1] "{n} επαφές δεν μετακινήθηκαν: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Αδυναμία ενημέρωσης επαφής: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Επιλογή φακέλου προφίλ του Thunderbird"

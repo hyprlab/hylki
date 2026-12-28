@@ -500,7 +500,6 @@ msgstr "Bölüm"
 msgid "Job title"
 msgstr "Unvan"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Not"
 
@@ -2127,6 +2126,12 @@ msgstr "Etiketleri Kaldır"
 msgid "Open a message first, then print it."
 msgstr "Önce bir ileti açın, ardından yazdırın."
 
+msgid "New Contact"
+msgstr "Yeni Kişi"
+
+msgid "Edit Contact"
+msgstr "Kişiyi Düzenle"
+
 msgid "Message Source"
 msgstr "İleti Kaynağı"
 
@@ -3442,6 +3447,10 @@ msgstr "okundu olarak işaretlendi"
 msgid "deleted for good"
 msgstr "kalıcı olarak silindi"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Klasör"
+
 msgid "Then"
 msgstr "Ardından"
 
@@ -3453,10 +3462,6 @@ msgstr "İşlemi kaldır"
 
 msgid "Addresses, separated by commas"
 msgstr "Virgülle ayrılmış adresler"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Klasör"
 
 msgid "Permanently deletes the message."
 msgstr ""
@@ -3650,6 +3655,9 @@ msgstr "şununla başlar"
 
 msgid "ends with"
 msgstr "şununla biter"
+
+msgid "Choose…"
+msgstr "Seç…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6353,9 +6361,6 @@ msgstr "Grubu Düzenle"
 msgid "Delete Group…"
 msgstr "Grubu Sil…"
 
-msgid "New Contact"
-msgstr "Yeni Kişi"
-
 msgid "New Group"
 msgstr "Yeni Grup"
 
@@ -6411,6 +6416,37 @@ msgstr[1] ""
 
 msgid "Move"
 msgstr "Taşı"
+
+msgid "No address book available"
+msgstr "Kullanılabilir adres defteri yok"
+
+msgid "Could not add contact: {e}"
+msgstr "Kişi eklenemedi: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Kişi güncellenemedi: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Kimlik"
+
+msgid "Organization"
+msgstr "Kuruluş"
+
+msgid "Another book moves the contact there when saved."
+msgstr "Kaydedildiğinde kişi diğer adres defterine taşınır."
+
+msgid "Add email"
+msgstr "E-posta Ekle"
+
+msgid "Add phone"
+msgstr "Telefon Ekle"
+
+msgid "Add website"
+msgstr "Web Sitesi Ekle"
 
 msgid "View photo"
 msgstr "Fotoğrafı görüntüle"
@@ -6469,28 +6505,6 @@ msgid ""
 msgstr ""
 "Bu adres defterindeki gruplar, kendi adres defterindeki kişileri içerir. "
 "Henüz grupta bulunmayan bir kişi eklendiğinde adres defterine de eklenir."
-
-msgid "Edit Contact"
-msgstr "Kişiyi Düzenle"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Kimlik"
-
-msgid "Organization"
-msgstr "Kuruluş"
-
-msgid "Another book moves the contact there when saved."
-msgstr "Kaydedildiğinde kişi diğer adres defterine taşınır."
-
-msgid "Add email"
-msgstr "E-posta Ekle"
-
-msgid "Add phone"
-msgstr "Telefon Ekle"
-
-msgid "Add website"
-msgstr "Web Sitesi Ekle"
 
 msgid "No label"
 msgstr "Etiket yok"
@@ -7180,9 +7194,6 @@ msgstr "CSV dosyası"
 
 msgid "Its first row names the fields."
 msgstr "İlk satırında alan adları bulunur."
-
-msgid "Choose…"
-msgstr "Seç…"
 
 msgid "Fields"
 msgstr "Alanlar"
@@ -10333,20 +10344,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "İçe aktarılan kişiler: {added} yeni, {updated} güncellenmiş"
 
-msgid "No address book available"
-msgstr "Kullanılabilir adres defteri yok"
-
 msgid "Added to Contacts"
 msgstr "Kişilere Eklendi"
 
 msgid "Added email to {name}"
 msgstr "{name} kişisine e-posta eklendi"
-
-msgid "Already in Contacts ({name})"
-msgstr "Zaten Kişilerde var ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Kişi eklenemedi: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Adres defteri yeniden adlandırılamadı: {e}"
@@ -10360,9 +10362,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} kişi taşınamadı: {e}"
 msgstr[1] "{n} kişi taşınamadı: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Kişi güncellenemedi: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Thunderbird Profil Klasörünü Seç"

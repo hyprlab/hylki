@@ -532,7 +532,6 @@ msgstr "Afdeling"
 msgid "Job title"
 msgstr "Stilling"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Note"
 
@@ -2155,6 +2154,12 @@ msgstr "Fjern mærkater"
 msgid "Open a message first, then print it."
 msgstr "Åbn først en meddelelse, og udskriv den derefter."
 
+msgid "New Contact"
+msgstr "Ny kontakt"
+
+msgid "Edit Contact"
+msgstr "Rediger kontakt"
+
 msgid "Message Source"
 msgstr "Meddelelsens kildekode"
 
@@ -3478,6 +3483,10 @@ msgstr "markeret som læst"
 msgid "deleted for good"
 msgstr "slettet permanent"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Mappe"
+
 msgid "Then"
 msgstr "Derefter"
 
@@ -3489,10 +3498,6 @@ msgstr "Fjern handling"
 
 msgid "Addresses, separated by commas"
 msgstr "Adresser, adskilt med komma"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Mappe"
 
 msgid "Permanently deletes the message."
 msgstr "Sletter meddelelsen permanent."
@@ -3679,6 +3684,9 @@ msgstr "begynder med"
 
 msgid "ends with"
 msgstr "slutter med"
+
+msgid "Choose…"
+msgstr "Vælg…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -6392,9 +6400,6 @@ msgstr "Rediger gruppe"
 msgid "Delete Group…"
 msgstr "Slet gruppe…"
 
-msgid "New Contact"
-msgstr "Ny kontakt"
-
 msgid "New Group"
 msgstr "Ny gruppe"
 
@@ -6459,6 +6464,37 @@ msgstr[1] ""
 msgid "Move"
 msgstr "Flyt"
 
+msgid "No address book available"
+msgstr "Ingen adressebog tilgængelig"
+
+msgid "Could not add contact: {e}"
+msgstr "Kunne ikke tilføje kontakten: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Kunne ikke opdatere kontakten: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identitet"
+
+msgid "Organization"
+msgstr "Organisation"
+
+msgid "Another book moves the contact there when saved."
+msgstr "Vælges en anden adressebog, flyttes kontakten dertil, når den gemmes."
+
+msgid "Add email"
+msgstr "Tilføj e-mailadresse"
+
+msgid "Add phone"
+msgstr "Tilføj telefonnummer"
+
+msgid "Add website"
+msgstr "Tilføj websted"
+
 msgid "View photo"
 msgstr "Vis foto"
 
@@ -6515,28 +6551,6 @@ msgid ""
 msgstr ""
 "Grupper i denne adressebog indeholder dens egne kontakter. Personer, der "
 "tilføjes og ikke allerede findes i adressebogen, tilføjes også til den."
-
-msgid "Edit Contact"
-msgstr "Rediger kontakt"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identitet"
-
-msgid "Organization"
-msgstr "Organisation"
-
-msgid "Another book moves the contact there when saved."
-msgstr "Vælges en anden adressebog, flyttes kontakten dertil, når den gemmes."
-
-msgid "Add email"
-msgstr "Tilføj e-mailadresse"
-
-msgid "Add phone"
-msgstr "Tilføj telefonnummer"
-
-msgid "Add website"
-msgstr "Tilføj websted"
 
 msgid "No label"
 msgstr "Intet mærkat"
@@ -7220,9 +7234,6 @@ msgstr "CSV-fil"
 
 msgid "Its first row names the fields."
 msgstr "Den første række angiver felternes navne."
-
-msgid "Choose…"
-msgstr "Vælg…"
 
 msgid "Fields"
 msgstr "Felter"
@@ -10428,20 +10439,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Kontakter importeret: {added} nye, {updated} opdaterede"
 
-msgid "No address book available"
-msgstr "Ingen adressebog tilgængelig"
-
 msgid "Added to Contacts"
 msgstr "Føjet til Kontakter"
 
 msgid "Added email to {name}"
 msgstr "E-mailadresse føjet til {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Findes allerede i Kontakter ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Kunne ikke tilføje kontakten: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Kunne ikke omdøbe adressebogen: {e}"
@@ -10455,9 +10457,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} kontakt blev ikke flyttet: {e}"
 msgstr[1] "{n} kontakter blev ikke flyttet: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Kunne ikke opdatere kontakten: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Vælg Thunderbirds profilmappe"

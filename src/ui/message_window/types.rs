@@ -230,7 +230,10 @@ pub(crate) enum MessageWindowInput {
     /// An email address in a card header was clicked — compose to it.
     ComposeTo(String),
     /// "Add to Contacts" from an address's right-click menu.
-    AddContactAddr(String),
+    AddContact {
+        email: String,
+        message: Option<Box<Message>>,
+    },
     /// A right-click in the message: its menu, at this window's point (x, y).
     CardMenu {
         message: Box<Message>,
@@ -300,10 +303,10 @@ pub(crate) enum MessageWindowOutput {
         action: RowAction,
         message: Box<Message>,
     },
-    /// Add this sender to Contacts.
-    AddToContacts {
-        name: String,
+    /// Add this address of the message to Contacts.
+    AddContact {
         email: String,
+        message: Option<Box<Message>>,
     },
     /// Download this message's attachments from the server.
     LoadAttachments(Box<Message>),

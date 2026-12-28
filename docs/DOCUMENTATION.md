@@ -1013,6 +1013,15 @@ list also shows under the name when there is no email address. Every card
 in every book is listed, so someone kept in two books shows twice, each
 with its book named.
 
+**Add to Contacts**, in the right-click menu of an address at the top of a
+message, and **Create** → **Add Sender to Contacts**, in a message's menu,
+open the same form over the message, with the address filled in and the name
+the message gives it. **Add message text**, under the note, puts the message's text there to copy the details
+from; the note is saved with the contact, so take out what it should not
+keep. A contact that already has the address opens for changes instead, and
+a new one with the name of a contact in the same book is added to that
+contact.
+
 The Hylki book's page in **Settings → Accounts → Contacts** shows how many contacts it
 holds, and has **Import vCard or CSV files**, **Export as a vCard file** (one `.vcf`
 file with every contact, which other apps can import) and **Delete all

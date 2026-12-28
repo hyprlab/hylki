@@ -252,6 +252,7 @@ impl AppModel {
             pending_template_insert: None,
             pending_edit_as_new: None,
             pending_forward: None,
+            pending_contact_text: None,
             pending_to_calendar: None,
             pending_notified_reply: None,
             files_prefs: config::load_files_prefs(),

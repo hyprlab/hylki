@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "“{folder}” is left out of search: {reason}"
+msgstr ""
+
 msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
 msgstr ""
 
@@ -331,7 +334,4 @@ msgid "Microsoft 365"
 msgstr ""
 
 msgid "Search the organization directory"
-msgstr ""
-
-msgid "Suggests people from your organization as you type."
 msgstr ""

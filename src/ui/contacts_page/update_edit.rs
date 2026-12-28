@@ -267,23 +267,7 @@ impl ContactsPage {
             return Flow::Break(());
         };
         let edit = collect_edit(editor);
-        // Anything at all is a contact; an empty form is nothing.
-        let empty = [
-            &edit.name,
-            &edit.nickname,
-            &edit.org,
-            &edit.title,
-            &edit.note,
-            &edit.birthday,
-        ]
-        .iter()
-        .all(|v| v.is_empty())
-            && edit.emails.is_empty()
-            && edit.phones.is_empty()
-            && edit.urls.is_empty()
-            && edit.addresses.is_empty()
-            && !matches!(edit.photo, crate::contacts::PhotoEdit::Set(_));
-        if empty {
+        if edit.is_empty() {
             return Flow::Break(());
         }
         let picked = editor

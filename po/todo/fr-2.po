@@ -100,6 +100,9 @@ msgstr ""
 msgid "The name is used here only."
 msgstr ""
 
+msgid "Add message text"
+msgstr ""
+
 msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
 msgstr ""
 

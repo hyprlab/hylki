@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Cloud"
+msgstr ""
+
 msgid "Sun"
 msgstr ""
 
@@ -333,7 +336,4 @@ msgid "Composer"
 msgstr ""
 
 msgid "Keep compose windows above the main window"
-msgstr ""
-
-msgid "Composer appearance"
 msgstr ""

@@ -4,13 +4,16 @@ use adw::prelude::*;
 use relm4::prelude::*;
 
 use crate::i18n::{i18n, i18n_f, ni18n_f};
-use crate::ui::contacts_page::ContactsPageInput;
+use crate::mail::quote::message_text;
+use crate::models::Message;
+use crate::ui::contacts_page::{show_add_contact, ContactsPageInput};
 use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::message_window::MessageWindowInput;
 use crate::ui::notifications::NotifyInput;
 use crate::ui::preferences::PrefInput;
 use crate::ui::sidebar::SidebarInput;
+use crate::worker::MailRequest;
 
 use super::demo::demo_mode;
 use super::model::AppModel;
@@ -170,87 +173,64 @@ impl AppModel {
             .or_else(|| Some(self.window.clone().upcast()))
     }
 
-    /// Dialog to add an email to GNOME Contacts (choosing the address book).
-    /// Which books can take it is asked of EDS first, off the UI thread:
-    /// that opens every book, and a remote one can go to its server (#315).
-    pub(super) fn show_add_contact_dialog(
+    /// Add to Contacts (#894) for `email`, an address of `message`. What the
+    /// form opens with is read first, off the UI thread.
+    pub(super) fn add_contact(
         &self,
-        name: &str,
-        email: &str,
+        email: String,
+        message: Option<Box<Message>>,
         sender: &ComponentSender<Self>,
     ) {
-        let (name, email) = (name.to_string(), email.to_string());
-        let input = sender.input_sender().clone();
+        let name = message.as_ref().map(|m| m.name_of(&email));
+        let name = name.unwrap_or_default();
+        let (input, demo) = (sender.input_sender().clone(), demo_mode());
         std::thread::spawn(move || {
-            let books = crate::contacts::writable_books();
-            let _ = input.send(AppMsg::AddContactBooks { name, email, books });
+            let start = Box::new(crate::contacts::add_start(&name, &email, demo));
+            let _ = input.send(AppMsg::AddContactReady { start, message });
         });
     }
 
-    #[allow(deprecated)] // adw::MessageDialog: AlertDialog would change how it looks
-    fn add_contact_dialog(
-        &self,
-        name: &str,
-        email: &str,
-        books: Vec<crate::contacts::Book>,
+    /// Open the form, and get the message's text for it if that is still on
+    /// the server.
+    fn show_add_contact(
+        &mut self,
+        start: crate::contacts::AddStart,
+        message: Option<Box<Message>>,
         sender: &ComponentSender<Self>,
     ) {
-        if books.is_empty() || email.trim().is_empty() {
-            self.notice_error(i18n("No address book available"));
-            return;
-        }
-
-        let dialog = crate::ui::dialog::message_dialog(
-            Some(&self.window),
-            Some(i18n("Add to Contacts").as_str()),
-            None,
-        );
-        dialog.add_response("cancel", &i18n("Cancel"));
-        dialog.add_response("add", &i18n("Add"));
-        dialog.set_response_appearance("add", adw::ResponseAppearance::Suggested);
-        dialog.set_default_response(Some("add"));
-        dialog.set_close_response("cancel");
-
-        let form = gtk::ListBox::new();
-        form.add_css_class("boxed-list");
-        form.set_selection_mode(gtk::SelectionMode::None);
-        let name_row = adw::EntryRow::new();
-        name_row.set_title(&i18n("Name"));
-        name_row.set_text(name);
-        let email_row = adw::EntryRow::new();
-        email_row.set_title(&i18n("Email"));
-        email_row.set_text(email);
-        let book_row = adw::ComboRow::new();
-        book_row.set_title(&i18n("Address book"));
-        let labels: Vec<&str> = books.iter().map(|b| b.name.as_str()).collect();
-        book_row.set_model(Some(&gtk::StringList::new(&labels)));
-        form.append(&name_row);
-        form.append(&email_row);
-        form.append(&book_row);
-        dialog.set_extra_child(Some(&form));
-
+        // A pop-out's menu opens the form over the pop-out.
+        let parent = relm4::main_application()
+            .active_window()
+            .unwrap_or_else(|| self.window.clone().upcast());
         let input = sender.input_sender().clone();
-        dialog.connect_response(None, move |_, resp| {
-            if resp != "add" {
-                return;
-            }
-            let name = name_row.text().trim().to_string();
-            let email = email_row.text().trim().to_string();
-            let idx = book_row.selected() as usize;
-            let Some(book) = books.get(idx).cloned() else {
-                return;
-            };
-            if email.is_empty() {
-                return;
-            }
-            // Writing talks to EDS over D-Bus (blocking) — do it off the UI thread.
-            let input = input.clone();
-            std::thread::spawn(move || {
-                let result = crate::contacts::add_or_merge(&book.uid, &name, &email);
-                let _ = input.send(AppMsg::ContactAdded(result));
-            });
+        let text = show_add_contact(&parent, start, demo_mode(), move |result| {
+            let _ = input.send(AppMsg::ContactAdded(result));
         });
-        dialog.present();
+        self.pending_contact_text = None;
+        let Some(m) = message.map(|m| self.with_cached_body(*m)) else {
+            return;
+        };
+        if !m.body.is_empty() {
+            text.set(&message_text(&m.body));
+        } else if let Some(path) = self.resolve_folder_path(&m) {
+            self.pending_contact_text = Some(((m.account_id, m.id), text));
+            self.send_to(
+                m.account_id,
+                MailRequest::LoadBody {
+                    message_id: m.id,
+                    path,
+                    uid: m.uid,
+                },
+            );
+        }
+    }
+
+    /// A body has arrived: the open form may be waiting for it.
+    pub(super) fn resume_contact_text(&mut self, account_id: u32, message_id: u32, body: &str) {
+        let key = (account_id, message_id);
+        if let Some((_, text)) = self.pending_contact_text.take_if(|(k, _)| *k == key) {
+            text.set(&message_text(body));
+        }
     }
 
     /// Show Contacts in place of the mail panes, read afresh.
@@ -272,26 +252,24 @@ impl AppModel {
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_contacts(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
-            AppMsg::AddContactAddr(addr) => {
-                // From an address's right-click menu: only the address is
-                // known; the dialog's name field starts blank for the user.
-                self.show_add_contact_dialog("", &addr, &sender);
+            AppMsg::AddContact { email, message } => self.add_contact(email, message, &sender),
+
+            AppMsg::AddContactReady { start, message } => {
+                self.show_add_contact(*start, message, &sender);
             }
 
-            AppMsg::AddContactBooks { name, email, books } => {
-                self.add_contact_dialog(&name, &email, books, &sender);
-            }
             AppMsg::ContactAdded(result) => {
                 use crate::contacts::AddOutcome;
+                if result.is_ok() {
+                    // As after any other write.
+                    reload_contacts(&sender, 500);
+                }
                 let (text, error) = match result {
+                    Ok(AddOutcome::Changed) => return,
                     Ok(AddOutcome::Created) => (i18n("Added to Contacts"), false),
                     Ok(AddOutcome::Merged(name)) => {
                         (i18n_f("Added email to {name}", &[("name", &name)]), false)
                     }
-                    Ok(AddOutcome::AlreadyPresent(name)) => (
-                        i18n_f("Already in Contacts ({name})", &[("name", &name)]),
-                        false,
-                    ),
                     Err(e) => (
                         i18n_f("Could not add contact: {e}", &[("e", &e.to_string())]),
                         true,
