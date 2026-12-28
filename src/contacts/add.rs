@@ -5,7 +5,7 @@ use super::book::OpenBook;
 use super::details::{parse_vcard_fields, read_contact_details, ContactDetails, Labeled};
 use super::edit::{create_contact, merged_vcard, new_vcard, save_contact, ContactEdit};
 use super::online::Find;
-use super::read::{is_local_book, writable_books};
+use super::read::{is_local_book, writable_books_now};
 use super::Book;
 
 /// What the form opens with.
@@ -29,13 +29,13 @@ pub(crate) enum AddOutcome {
     Changed,
 }
 
-/// Read the books and look the address up. Slow: it asks EDS for every
-/// book, and a remote one can go to its server (#315).
+/// Read the books and look the address up, from what is on this computer:
+/// the form is waiting for it.
 pub(crate) fn add_start(name: &str, email: &str, demo: bool) -> AddStart {
     let (books, contacts) = if demo {
         (super::demo_books(), super::demo_contacts())
     } else {
-        (writable_books(), read_contact_details())
+        (writable_books_now(), read_contact_details())
     };
     let contact = saved_with(contacts, &books, email).unwrap_or_else(|| ContactDetails {
         name: name.trim().to_string(),
@@ -165,6 +165,22 @@ mod tests {
         assert_eq!(card.matches("TEL").count(), 2, "{card}");
         assert_eq!(card.matches("NOTE").count(), 1, "{card}");
         assert_eq!(card.matches("END:VCARD").count(), 1, "{card}");
+    }
+
+    /// How long the form waits, with the books of this computer. Reads only.
+    #[test]
+    #[ignore]
+    fn live_the_form_opens_at_once() {
+        for _ in 0..3 {
+            let at = std::time::Instant::now();
+            let books = add_start("", "nobody@x.invalid", false).books.len();
+            let took = at.elapsed();
+            println!("{books} books in {took:?}");
+            assert!(took < std::time::Duration::from_millis(500));
+        }
+        let at = std::time::Instant::now();
+        let books = super::super::writable_books().len();
+        println!("asking them: {books} books in {:?}", at.elapsed());
     }
 
     #[test]

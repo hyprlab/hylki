@@ -607,6 +607,17 @@ fn read_book_db(
 
 /// Address books the user can add contacts to (local + cached/CardDAV).
 pub(crate) fn writable_books() -> Vec<Book> {
+    books_to_write(true)
+}
+
+/// [`writable_books`] without the wait on a read-only book, up to
+/// [`READ_ONLY_WAIT`]: by what each book said last, however long ago. One
+/// not asked yet is among them, and a save to it reports the failure.
+pub(crate) fn writable_books_now() -> Vec<Book> {
+    books_to_write(false)
+}
+
+fn books_to_write(ask: bool) -> Vec<Book> {
     let mut books = Vec::new();
     let (active, formats) = registry_books_and_formats();
     let own = crate::contacts::online::books();
@@ -632,7 +643,9 @@ pub(crate) fn writable_books() -> Vec<Book> {
             books.push(Book { uid, name, groups });
         }
     }
-    if let (Some(dest), Ok(conn)) = (factory, zbus::blocking::Connection::session()) {
+    if !ask {
+        books.retain(|b| own.contains_key(&b.uid) || last_read_only(&b.uid, None) != Some(true));
+    } else if let (Some(dest), Ok(conn)) = (factory, zbus::blocking::Connection::session()) {
         // Side by side: a read-only book takes the whole wait to tell.
         let read_only: Vec<bool> = std::thread::scope(|s| {
             let checks: Vec<_> = books
@@ -671,6 +684,19 @@ const READ_ONLY_WAIT: Duration = Duration::from_secs(5);
 /// How long a book's answer is kept before it is asked again.
 const READ_ONLY_KEPT: Duration = Duration::from_secs(10 * 60);
 
+/// What each book last said, and when.
+static READ_ONLY: Mutex<Option<HashMap<String, (bool, Instant)>>> = Mutex::new(None);
+
+/// Whether the book last said it is read-only; `None` when it was not asked,
+/// or longer than `within` ago.
+fn last_read_only(uid: &str, within: Option<Duration>) -> Option<bool> {
+    let guard = READ_ONLY.lock().ok()?;
+    let (read_only, at) = guard.as_ref()?.get(uid)?;
+    within
+        .is_none_or(|limit| at.elapsed() < limit)
+        .then_some(*read_only)
+}
+
 /// Whether EDS says the book is read-only (Nextcloud's "Recently contacted"
 /// and system address books are). A server's book says so for a moment
 /// after it opens, until EDS has connected (#652), so it gets
@@ -678,20 +704,14 @@ const READ_ONLY_KEPT: Duration = Duration::from_secs(10 * 60);
 /// list of books would otherwise wait that long on each read-only one. Any
 /// error counts as writable, so a save still reports EDS's real failure.
 fn book_read_only(conn: &zbus::blocking::Connection, dest: &str, uid: &str) -> bool {
-    static KNOWN: Mutex<Option<HashMap<String, (bool, Instant)>>> = Mutex::new(None);
-    let known = |uid: &str| {
-        let guard = KNOWN.lock().ok()?;
-        let (read_only, at) = guard.as_ref()?.get(uid)?;
-        (at.elapsed() < READ_ONLY_KEPT).then_some(*read_only)
-    };
-    if let Some(read_only) = known(uid) {
+    if let Some(read_only) = last_read_only(uid, Some(READ_ONLY_KEPT)) {
         return read_only;
     }
     let Ok((bus, path)) = open_book(conn, dest, uid) else {
         return false;
     };
     let read_only = !wait_writable(conn, &bus, &path, READ_ONLY_WAIT);
-    if let Ok(mut guard) = KNOWN.lock() {
+    if let Ok(mut guard) = READ_ONLY.lock() {
         guard
             .get_or_insert_with(HashMap::new)
             .insert(uid.to_string(), (read_only, Instant::now()));
