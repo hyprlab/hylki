@@ -3,6 +3,7 @@
 //! walked, and pitted where it fell from the boughs.
 
 use super::super::shape::{faces, on, rough, step, Dice, Shape};
+use super::feet::Foot;
 use super::kinds::{what, GROUND, ICE};
 
 /// Toward the sun, as in air.glsl.
@@ -151,48 +152,75 @@ fn well(crowns: &[(f32, f32, f32)], x: f32, y: f32) -> (f32, f32) {
 const FAR: f32 = 120.0;
 const FIRST: f32 = 1.5;
 
-/// All of it, with the bed of the creek, of so many points across and along;
-/// `pitted`, if those are close enough together for the pits. They are the
-/// closer together the nearer they are.
-pub(in super::super) fn sheet(crowns: &[(f32, f32, f32)], (across, along): (usize, usize), pitted: bool) -> Shape {
-    let pits = Pits::under(if pitted { crowns } else { &[] });
-    let rows: Vec<usize> = (0..along).collect();
-    let row = |j: usize| -> Vec<([f32; 3], [f32; 3], [f32; 4])> {
-        // More than half of the rows where the treads are close to the eye, or
-        // their walls would come out as combs.
-        let y = FIRST * (FAR / FIRST).powf(on(&[(0.0, 0.0), (0.10, 0.17), (0.66, 0.49), (1.0, 1.0)], j as f32 / (along - 1) as f32));
-        let near: Vec<_> = crowns.iter().filter(|c| (c.1 - y).abs() < c.2 * 1.6).copied().collect();
-        let pits = pits.row(y);
-        let mid = 0.5 * (trail(y) + creek(y)) * step(60.0, 20.0, y);
-        let fine = (y * 0.0022).max(0.007);
-        let lies = |x: f32, y: f32| {
-            let mut z = ground(x, y) - well(&near, x, y).1 * step(0.3, 1.2, ashore(x, y));
-            if y < 26.0 {
-                if (x - trail(y)).abs() < 0.7 {
-                    z += trod(x, y);
-                }
-                z += Pits::at(pits, x, y) + hopped(x, y);
-            }
-            z
+/// The snow with all that fell, trod and grew there.
+pub(in super::super) struct Snow<'a> {
+    crowns: &'a [(f32, f32, f32)],
+    pub(super) feet: &'a [Foot],
+    pits: Pits,
+}
+
+impl<'a> Snow<'a> {
+    /// `pitted`, if its points are close enough together for the pits.
+    pub(in super::super) fn new(crowns: &'a [(f32, f32, f32)], feet: &'a [Foot], pitted: bool) -> Self {
+        Self { crowns, feet, pits: Pits::under(if pitted { crowns } else { &[] }) }
+    }
+
+    /// How high it lies, but for the banks in feet.rs.
+    pub(super) fn lies(&self, x: f32, y: f32) -> f32 {
+        lies(self.crowns, self.pits.row(y), x, y)
+    }
+
+    /// How much of the sky it sees there.
+    pub(super) fn open(&self, x: f32, y: f32) -> f32 {
+        well(self.crowns, x, y).0
+    }
+
+    /// All of it, with the bed of the creek, of so many points across and
+    /// along. They are the closer together the nearer they are.
+    pub(in super::super) fn sheet(&self, (across, along): (usize, usize)) -> Shape {
+        let rows: Vec<usize> = (0..along).collect();
+        let row = |j: usize| -> Vec<([f32; 3], [f32; 3], [f32; 4])> {
+            // More than half of the rows where the treads are close to the eye, or
+            // their walls would come out as combs.
+            let y = FIRST * (FAR / FIRST).powf(on(&[(0.0, 0.0), (0.10, 0.17), (0.66, 0.49), (1.0, 1.0)], j as f32 / (along - 1) as f32));
+            let near: Vec<_> = self.crowns.iter().filter(|c| (c.1 - y).abs() < c.2 * 1.6).copied().collect();
+            let feet: Vec<_> = self.feet.iter().map(|f| (f, f.around())).filter(|(_, c)| (c.1 - y).abs() < c.2).collect();
+            let pits = self.pits.row(y);
+            let mid = 0.5 * (trail(y) + creek(y)) * step(60.0, 20.0, y);
+            let fine = (y * 0.0022).max(0.007);
+            (0..across)
+                .map(|i| {
+                    let s = i as f32 / (across - 1) as f32 * 2.0 - 1.0;
+                    let x = mid + (4.5 + 1.15 * y) * (0.30 * s + 0.70 * s * s * s);
+                    let (open, _) = well(&near, x, y);
+                    let tread = if y < 34.0 && (x - trail(y)).abs() < 0.7 { trod(x, y) } else { 0.0 } + hopped(x, y);
+                    let under = feet.iter().filter(|(_, c)| (c.0 - x).hypot(c.1 - y) < c.2).map(|(f, _)| f.sinks(x, y)).fold(0.0, f32::max);
+                    let at = [x, y, lies(&near, pits, x, y) - under];
+                    (at, faces(|x, y| lies(&near, pits, x, y), x, y, fine), [what(GROUND, open), (-tread / 0.15).clamp(0.0, 1.0), ashore(x, y).clamp(-1.0, 3.0), 0.0])
+                })
+                .collect()
         };
-        (0..across)
-            .map(|i| {
-                let s = i as f32 / (across - 1) as f32 * 2.0 - 1.0;
-                let x = mid + (4.5 + 1.15 * y) * (0.30 * s + 0.70 * s * s * s);
-                let (open, _) = well(&near, x, y);
-                let tread = if y < 34.0 && (x - trail(y)).abs() < 0.7 { trod(x, y) } else { 0.0 } + hopped(x, y);
-                ([x, y, lies(x, y)], faces(lies, x, y, fine), [what(GROUND, open), (-tread / 0.15).clamp(0.0, 1.0), ashore(x, y).clamp(-1.0, 3.0), 0.0])
-            })
-            .collect()
-    };
-    let workers = std::thread::available_parallelism().map_or(2, usize::from).clamp(1, 12);
-    let parts: Vec<Vec<_>> = std::thread::scope(|s| {
-        let hands: Vec<_> = rows.chunks(along.div_ceil(workers)).map(|some| s.spawn(move || some.iter().flat_map(|j| row(*j)).collect())).collect();
-        hands.into_iter().map(|h| h.join().expect("part of the land")).collect()
-    });
-    let all: Vec<_> = parts.into_iter().flatten().collect();
-    let mut next = all.into_iter();
-    Shape::sheet(across, along, |_, _| next.next().expect("a point for each"))
+        let workers = std::thread::available_parallelism().map_or(2, usize::from).clamp(1, 12);
+        let parts: Vec<Vec<_>> = std::thread::scope(|s| {
+            let row = &row;
+            let hands: Vec<_> = rows.chunks(along.div_ceil(workers)).map(|some| s.spawn(move || some.iter().flat_map(|j| row(*j)).collect())).collect();
+            hands.into_iter().map(|h| h.join().expect("part of the land")).collect()
+        });
+        let mut next = parts.into_iter().flatten();
+        Shape::sheet(across, along, |_, _| next.next().expect("a point for each"))
+    }
+}
+
+/// How high the snow lies by these trees and with these pits.
+fn lies(crowns: &[(f32, f32, f32)], pits: &[[f32; 4]], x: f32, y: f32) -> f32 {
+    let mut z = ground(x, y) - well(crowns, x, y).1 * step(0.3, 1.2, ashore(x, y));
+    if y < 26.0 {
+        if (x - trail(y)).abs() < 0.7 {
+            z += trod(x, y);
+        }
+        z += Pits::at(pits, x, y) + hopped(x, y);
+    }
+    z
 }
 
 /// Shelves of ice along both banks, thin and ragged toward the water.
@@ -250,7 +278,7 @@ mod tests {
 
     #[test]
     fn it_is_whole() {
-        let land = sheet(&[(3.0, 9.0, 1.5)], (90, 106), true);
+        let land = Snow::new(&[(3.0, 9.0, 1.5)], &[], true).sheet((90, 106));
         assert!(land.points.iter().all(|v| v.is_finite()));
         assert!(ice().points.iter().all(|v| v.is_finite()));
     }

@@ -64,13 +64,15 @@ void main() {
             vec3 plate = mix(mix(vec3(0.052, 0.036, 0.028), vec3(0.235, 0.160, 0.120), flakes_), mix(vec3(0.120, 0.045, 0.020), vec3(0.420, 0.190, 0.080), flakes_), up);
             base = mix(vec3(0.020, 0.013, 0.010), plate, smoothstep(0.02, 0.32, seam));
         } else if (kind == BIRCH) {
-            // White paper with dark lines across, black and torn at its foot.
+            // White paper with dark lines across, burst open at its foot.
             float line = grain(vec3(v * 1.3, along * 5.5, vOwn.x)).g, scar = grain(vec3(v * 2.0 + 0.3, along * 0.85, vOwn.x + 0.5)).a;
             base = mix(vec3(0.42, 0.39, 0.36), vec3(0.70, 0.67, 0.62), fine);
             base = mix(base, vec3(0.50, 0.30, 0.19), 0.35 * smoothstep(0.50, 0.70, grain(vec3(v * 2.0, along * 0.4, 0.1)).b));
             base = mix(base, vec3(0.040, 0.032, 0.028), smoothstep(0.52, 0.62, line) * 0.86);
-            base = mix(base, vec3(0.022, 0.018, 0.016), smoothstep(0.62, 0.70, scar + 0.55 * exp(-max(along, 0.0) * 2.0)));
-            high = 0.006 * line;
+            float seam = cells(vec2(v * 9.0, along * 3.4 + vOwn.x) + 0.7 * (grain(vec3(v * 3.0, along * 0.7, 0.2)).ga - 0.45));
+            scar = smoothstep(0.60, 0.70, scar + 0.34 * exp(-max(along, 0.0) * 2.6) + 0.10 * (fine - 0.5));
+            base = mix(base, mix(vec3(0.022, 0.018, 0.016), vec3(0.150, 0.132, 0.116), smoothstep(0.04, 0.45, seam) * (0.4 + fine)), scar);
+            high = mix(0.006 * line, 0.012 * smoothstep(0.0, 0.40, seam), scar);
         } else if (kind == TWIG) {
             base = mix(vec3(0.042, 0.028, 0.021), vec3(0.150, 0.104, 0.076), which);
             frost = 0.75 * smoothstep(-0.15, 0.55, n.z + 0.7 * (fine - 0.45));
@@ -117,6 +119,12 @@ void main() {
             float blown = dot(normalize(vFaces), normalize(vec3(-0.93, -0.20, 0.28))) + 1.25 * (grain(vHere * vec3(2.4, 2.4, 0.8)).g - 0.52) + 0.22 * (grain(vHere * 5.3).g - 0.5) - 7.0 * high;
             frost = max(frost, smoothstep(0.62, 1.02, blown) * 0.90);
             frost = max(frost, smoothstep(0.35, 0.70, whole.z + 0.5 * (fine - 0.5))) * (1.0 - wet);
+            // What packed on to the foot of a bole: all white there, then in
+            // patches, and farther up on the side it came from.
+            if (kind != STONE && vHere.z < 1.0 && (kind != SPRUCE || which > 0.95)) {
+                float up = max(vHere.z - 0.05, 0.0), top = 0.05 + 0.15 * max(dot(normalize(vFaces), normalize(vec3(-0.93, -0.20, 0.0))), 0.0);
+                frost = max(frost, smoothstep(0.49, 0.56, 0.46 * grain(vHere * vec3(3.3, 3.3, 2.7)).g + 0.32 * grain(vHere * 10.0).a + 0.22 * grain(vHere * 29.0).g + 0.40 * exp(-up / top) - 0.15 - 0.20 * smoothstep(1.0, 3.5, up / top)));
+            }
         }
         faces_ = dot(n, SUN);
         light = base * (SUNLIGHT * uBright * sun * (max(faces_, 0.0) + through * vec3(1.55, 1.35, 0.75) * max(-faces_, 0.10)) + around(n) * open);

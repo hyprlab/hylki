@@ -3,7 +3,8 @@
 
 use std::f32::consts::TAU;
 
-use super::shape::{add, cross, mix, rough, step, times, unit, Dice, Shape, V3};
+use super::boles::Bole;
+use super::shape::{add, cross, mix, step, times, unit, Dice, Shape, V3};
 
 /// What a thing in the woods is, as winter.kinds.glsl numbers them. How open
 /// it lies goes into the same number, behind the point.
@@ -307,19 +308,13 @@ pub(super) fn spruce(seed: u32, h: Habit, seen: Seen) -> Shape {
 
 /// A tall pine: a bare bole with scales of bark, limbs that died long ago,
 /// and its crown far up.
-pub(super) fn pine(seed: u32, high: f32, r: f32, seen: Seen) -> Shape {
-    let k = seed as f32;
-    let bent = move |z: f32| 0.16 * (z * 0.21 + k).sin() * (z * 0.12).min(1.0);
-    let wide = move |a: f32, z: f32| {
-        let low = z.max(0.0);
-        let roots = (0.5 + 0.5 * (a * 5.0 + k).cos()).powi(3);
-        let scales = rough(a.cos() * 3.0 + k, a.sin() * 3.0 + z * 1.1, seed, 4, 0.6);
-        r * (1.0 - 0.72 * low / high) * (1.0 + (0.30 + 0.45 * roots) * (-low / 0.35).exp() + 0.055 * scales)
-    };
+pub(super) fn pine(is: Bole, seen: Seen) -> Shape {
+    let Bole { seed, high, r, .. } = is;
+    let bent = move |z: f32| is.mid(z)[0];
     let (around, up) = match seen { Seen::Near => (49, 120), Seen::Mid => (17, 26), Seen::Far | Seen::Row => (7, 8) };
     let bole = Shape::sheet(around, up, |s, t| {
         let (a, z) = (s * TAU, -0.3 + (high + 0.3) * t.powf(1.4));
-        let w = wide(a, z);
+        let w = is.wide(a, z);
         ([w * a.cos() + bent(z), w * a.sin(), z], [0.0, 0.0, 1.0], [what(PINE, 0.85), s, 0.5, z])
     });
     let mut shape = Shape::default();

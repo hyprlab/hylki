@@ -1,8 +1,10 @@
 //! What the fine winter wood is planted with, for the eye and for the rays.
 
 use super::super::bare::{beech, berried, birch, boulder, bush, fallen, pebble, straw, stump};
+use super::super::boles::{BIRCH, BOULDER, FAR_PINE, MID_BIRCH, MID_PINE, PINE, STONE, STUMP, THIN_BIRCH};
 use super::super::conifers::Habit;
-use super::super::glade::{built, laid, Grows, BROAD, LIMBS, LITTLE, SLENDER, TALL, YOUNG};
+use super::super::glade::feet::Foot;
+use super::super::glade::{built, laid, Grows, BROAD, LIMBS, LITTLE, LOG, SLENDER, TALL, YOUNG};
 use super::super::limbs::{limb, Both};
 use super::super::stand::Crowd;
 use super::spruce::{pine, spruce, Seen};
@@ -21,12 +23,12 @@ fn grown(kind: Grows) -> Both {
         Grows::FarBroad => spruce(9, Habit { whorls: 19, ..BROAD }, Far),
         Grows::RowTall => spruce(10, Habit { high: 17.0, whorls: 22, each: 5, ..TALL }, Far),
         Grows::RowSlender => spruce(27, Habit { whorls: 17, each: 5, ..SLENDER }, Far),
-        Grows::Pine => pine(11, 21.0, 0.27, Near),
-        Grows::MidPine => pine(12, 20.0, 0.21, Mid),
-        Grows::FarPine => pine(13, 19.0, 0.20, Far),
-        Grows::Birch => Both::same(birch(14, 11.0, 0.095, (true, true))),
-        Grows::ThinBirch => Both::same(birch(15, 9.0, 0.070, (true, true))),
-        Grows::MidBirch => Both::same(birch(16, 10.0, 0.080, (false, true))),
+        Grows::Pine => pine(PINE, Near),
+        Grows::MidPine => pine(MID_PINE, Mid),
+        Grows::FarPine => pine(FAR_PINE, Far),
+        Grows::Birch => Both::same(birch(BIRCH, (true, true))),
+        Grows::ThinBirch => Both::same(birch(THIN_BIRCH, (true, true))),
+        Grows::MidBirch => Both::same(birch(MID_BIRCH, (false, true))),
         Grows::Bush => Both::same(bush(17, 1.35, 13, true)),
         Grows::LowBush => Both::same(bush(18, 0.8, 9, true)),
         Grows::Berries => berried(29, 1.25, true),
@@ -34,10 +36,10 @@ fn grown(kind: Grows) -> Both {
         Grows::LowBeech => Both::same(beech(20, 1.3, true)),
         Grows::Straw => Both::same(straw(21, 26)),
         Grows::Tuft => Both::same(straw(22, 14)),
-        Grows::Boulder => Both::same(boulder(23)),
-        Grows::Stone => Both::same(boulder(24)),
-        Grows::Log => Both::same(fallen(25, 4.6, 0.20)),
-        Grows::Stump => Both::same(stump(26)),
+        Grows::Boulder => Both::same(boulder(BOULDER.seed)),
+        Grows::Stone => Both::same(boulder(STONE.seed)),
+        Grows::Log => Both::same(fallen(25, LOG)),
+        Grows::Stump => Both::same(stump(STUMP)),
         Grows::Limb(n) => limb(n, &LIMBS[n]),
         Grows::Rock => Both::same(boulder(31)),
         Grows::Islet => Both::same(boulder(32)),
@@ -50,6 +52,7 @@ pub(super) struct Planted {
     pub(super) drawn: Crowd,
     pub(super) met: Crowd,
     pub(super) crowns: Vec<(f32, f32, f32)>,
+    pub(super) feet: Vec<Foot>,
 }
 
 pub(super) fn plant() -> Planted {
@@ -59,7 +62,7 @@ pub(super) fn plant() -> Planted {
         drawn.add(kind.drawn, run.clone());
         met.add(kind.met, run);
     }
-    Planted { drawn, met, crowns: laid.crowns }
+    Planted { drawn, met, crowns: laid.crowns, feet: laid.feet }
 }
 
 #[cfg(test)]

@@ -5,9 +5,10 @@
 
 use std::f32::consts::TAU;
 
+use super::super::boles::Bole;
 use super::super::conifers::Habit;
 use super::super::limbs::{along, aside, path_long, ridge, Both};
-use super::super::shape::{add, cross, mix, noise, rough, step, times, unit, Dice, Shape, V3};
+use super::super::shape::{add, cross, mix, noise, step, times, unit, Dice, Shape, V3};
 use super::super::glade::kinds::{what, PINE, SNOW, SPRAY, SPRUCE};
 use super::twigs::{reaches, HALF, LONG, TUFT};
 
@@ -295,24 +296,16 @@ pub(super) fn spruce(seed: u32, h: Habit, seen: Seen) -> Both {
     into
 }
 
-/// Where a pine's bole is off its foot at a height.
-pub(super) fn bole_of(seed: u32, z: f32) -> f32 {
-    0.16 * (z * 0.21 + seed as f32).sin() * (z * 0.12).clamp(0.0, 1.0)
-}
-
 /// A tall pine: a bare bole in plates of bark, limbs that died long ago, and
 /// a crown of tufts far up, each with its cap.
-pub(super) fn pine(seed: u32, high: f32, r: f32, seen: Seen) -> Both {
-    let k = seed as f32;
-    let bent = move |z: f32| bole_of(seed, z);
+pub(super) fn pine(is: Bole, seen: Seen) -> Both {
+    let Bole { seed, high, r, .. } = is;
+    let bent = move |z: f32| is.mid(z)[0];
     let wide = move |a: f32, z: f32| {
-        let low = z.max(0.0);
-        let roots = (0.5 + 0.5 * (a * 5.0 + k).cos()).powi(3);
-        let scales = rough(a.cos() * 3.0 + k, a.sin() * 3.0 + z * 1.1, seed, 4, 0.6);
         // Long plates with furrows between, where it is old.
         let q = a / TAU * 13.0 + 0.55 * noise(z * 1.1, a * 1.3, seed + 5) + 0.3 * (z * 1.7 + a * 3.0).sin();
         let furrow = 1.0 - ((q - q.floor()) * 2.0 - 1.0).abs();
-        r * (1.0 - 0.72 * low / high) * (1.0 + (0.30 + 0.45 * roots) * (-low / 0.35).exp() + 0.045 * scales - 0.065 * step(0.30, 0.02, furrow) * step(9.0, 4.0, z))
+        is.wide(a, z) - 0.065 * r * (1.0 - 0.72 * z.max(0.0) / high) * step(0.30, 0.02, furrow) * step(9.0, 4.0, z)
     };
     let skin = |around: usize, up: usize| {
         Shape::sheet(around, up, |s, t| {

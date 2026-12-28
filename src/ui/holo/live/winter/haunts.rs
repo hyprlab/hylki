@@ -5,13 +5,11 @@ use super::super::super::gl::{Gl, Program, Uniforms};
 use super::super::birds::{self, Body, Kind};
 use super::super::casts::{put, Parts};
 use super::super::flock::{gather, Bird};
-use super::super::glade::wood;
 use super::super::joints::Pose;
-use super::super::perches::Lawn;
+use super::super::perches::{Lawn, Wood};
 use super::super::shape::{Shape, PARTS};
 use super::super::sky::program;
-use super::super::stand::Crowd;
-use super::{stands, AIR, LIGHT, OVER};
+use super::{AIR, LIGHT, OVER};
 
 pub(super) struct Built {
     pub(super) flock: Vec<Bird>,
@@ -19,9 +17,8 @@ pub(super) struct Built {
 }
 
 impl Built {
-    pub(super) fn new(crowd: &Crowd, seed: u32) -> Self {
-        let wood = wood(crowd, stands);
-        Self { flock: gather(&wood, &Lawn::new(&wood), seed), bodies: Kind::ALL.map(birds::build).to_vec() }
+    pub(super) fn new(wood: &Wood, seed: u32) -> Self {
+        Self { flock: gather(wood, &Lawn::new(wood), seed), bodies: Kind::ALL.map(birds::build).to_vec() }
     }
 }
 

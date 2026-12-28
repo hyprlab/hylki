@@ -32,7 +32,8 @@ use super::ultra::settle::{Film, Settle, Shade, Sheets, Shot};
 use super::ultra::skins::SIDE as SKIN;
 use super::ultra::tracer::Tracer;
 use super::{Frame, Ready, Set, Site};
-use land::SUN;
+use glade::feet::banks;
+use land::{Snow, SUN};
 
 const AIR: &str = include_str!("firs/air.glsl");
 const KINDS: &str = include_str!("firs/kinds.glsl");
@@ -110,13 +111,16 @@ impl Built {
             let bodies = s.spawn(|| Kind::ALL.map(birds::build).to_vec());
             let ice = s.spawn(land::ice);
             let planted = plan::plant();
-            let snow = land::sheet(&planted.crowns, (900, 1060), true);
-            let wood = glade::wood(&planted.drawn, stands);
+            let lies = Snow::new(&planted.crowns, &planted.feet, true);
+            let mut snow = lies.sheet((900, 1060));
+            let sparks = sparks(&snow);
+            snow.put(&banks(&lies, 6), [0.0; 3], 0.0, 1.0);
+            let wood = glade::wood(&planted.drawn, &planted.feet, stands);
             let laden = glade::laden(&wood);
             let birds = flock::gather(&wood, &Lawn::new(&wood), flock::any());
             let done = "part of the wood";
             Self {
-                sparks: sparks(&snow),
+                sparks,
                 land: [snow, ice.join().expect(done)],
                 birds,
                 laden,
@@ -512,7 +516,7 @@ impl Set for Firs {
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let planted = plan::plant();
-    let wood = glade::wood(&planted.drawn, stands);
+    let wood = glade::wood(&planted.drawn, &planted.feet, stands);
     flock::gather(&wood, &Lawn::new(&wood), seed)
 }
 

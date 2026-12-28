@@ -3,6 +3,7 @@
 
 use std::f32::consts::TAU;
 
+use super::boles::{stone, Bole};
 use super::conifers::{pillow, what, SNOW, SPRUCE};
 use super::limbs::Both;
 use super::plants::ball;
@@ -108,17 +109,16 @@ fn leaf(shape: &mut Shape, dice: &mut Dice, at: V3) {
 }
 
 /// A birch: a slender white bole that leans, and twigs that hang.
-pub(super) fn birch(seed: u32, high: f32, r: f32, (fine, soft): (bool, bool)) -> Shape {
+pub(super) fn birch(is: Bole, (fine, soft): (bool, bool)) -> Shape {
+    let Bole { seed, high, r, .. } = is;
     let (mut dice, mut shape) = (Dice::new(seed), Shape::default());
-    let k = seed as f32;
-    let lean = dice.about(0.09);
-    let at = move |z: f32| [lean * z + 0.10 * (z * 0.45 + k).sin() * (z * 0.2).min(1.0), 0.05 * (z * 0.6 + k).cos() * (z * 0.2).min(1.0), z];
-    let (around, up) = if fine { (25, 70) } else { (9, 18) };
+    // The first of them says how it leans, in boles.rs.
+    dice.roll();
+    let at = move |z: f32| [is.mid(z)[0], is.mid(z)[1], z];
+    let (around, up, low) = if fine { (37, 76, 1.7) } else { (17, 24, 1.6) };
     let bole = Shape::sheet(around, up, |s, t| {
-        let (a, z) = (s * TAU, -0.2 + (high + 0.2) * t.powf(1.2));
-        let low = z.max(0.0);
-        let w = r * (1.0 - 0.90 * low / high) * (1.0 + 0.55 * (-low / 0.22).exp() + 0.05 * rough(a.cos() * 2.0 + k, a.sin() * 2.0 + z * 2.0, seed, 3, 0.5));
-        let mid = at(z);
+        let (a, z) = (s * TAU, -0.2 + (high + 0.2) * t.powf(low));
+        let (w, mid) = (is.wide(a, z), at(z));
         ([mid[0] + w * a.cos(), mid[1] + w * a.sin(), z], [0.0, 0.0, 1.0], [what(BIRCH, 0.95), s, 0.5, z])
     });
     shape.put(&bole, [0.0; 3], 0.0, 1.0);
@@ -193,7 +193,7 @@ pub(super) fn straw(seed: u32, blades: usize) -> Shape {
 pub(super) fn boulder(seed: u32) -> Shape {
     let mut shape = Shape::default();
     let k = seed as f32;
-    let stone = move |v: V3| 1.0 + 0.26 * rough(v[0] * 1.2 + k, v[1] * 1.2 + 1.7 * v[2], seed, 5, 0.55);
+    let stone = move |v: V3| stone(seed, v);
     ball(&mut shape, [0.0, 0.0, 0.12], 0.5, (44, 26), |v, _| stone(v) * (1.0 - 0.22 * v[2].abs()), |t| [what(STONE, 0.35 + 0.65 * t), 0.0, 0.5, t]);
     let (first, from) = (shape.len(), shape.order.len());
     // A cap that swells over its edge.
@@ -223,7 +223,7 @@ pub(super) fn boulder(seed: u32) -> Shape {
 
 /// A tree that fell, on its side along x, with the stubs of its limbs and a
 /// long bank of snow.
-pub(super) fn fallen(seed: u32, long: f32, r: f32) -> Shape {
+pub(super) fn fallen(seed: u32, (long, r): (f32, f32)) -> Shape {
     let (mut dice, mut shape) = (Dice::new(seed), Shape::default());
     let at = |t: f32| [long * t, 0.10 * (t * 5.0).sin(), r * (0.75 - 0.35 * t)];
     let thick = |t: f32| r * (1.0 - 0.45 * t);
@@ -237,7 +237,7 @@ pub(super) fn fallen(seed: u32, long: f32, r: f32) -> Shape {
             shape.face(cut, cut + i, cut + i + 1);
         }
     }
-    shape.tube(&path, &(0..=24).map(|i| thick(i as f32 / 24.0) * (1.0 + 0.05 * (i as f32 * 2.1).sin())).collect::<Vec<_>>(), 16, |t| [what(SPRUCE, 0.6), t, 1.0, t * long]);
+    shape.tube(&path, &(0..=24).map(|i| thick(i as f32 / 24.0) * (1.0 + 0.05 * (i as f32 * 2.1).sin())).collect::<Vec<_>>(), 16, |t| [what(SPRUCE, 0.6), t, 0.9, t * long]);
     let bank: Vec<V3> = (0..=40).map(|i| add(at(i as f32 / 40.0), [0.0, 0.0, thick(i as f32 / 40.0) * 0.72])).collect();
     pillow(&mut shape, &mut dice, &bank, |t| {
         let some = 0.85 + 0.20 * (t * 17.0).sin() + 0.12 * (t * 41.0).sin();
@@ -257,16 +257,13 @@ pub(super) fn fallen(seed: u32, long: f32, r: f32) -> Shape {
 }
 
 /// What is left of a felled tree, under what the winter has piled on it.
-pub(super) fn stump(seed: u32) -> Shape {
+pub(super) fn stump(is: Bole) -> Shape {
     let mut shape = Shape::default();
-    let k = seed as f32;
-    let round = move |a: f32, z: f32| {
-        let roots = (0.5 + 0.5 * (a * 4.0 + k).cos()).powi(2);
-        0.185 * (1.0 + (-z.max(0.0) / 0.11).exp() * (0.15 + 0.85 * roots) + 0.10 * rough(a.cos() * 2.0 + k, a.sin() * 2.0 + z, seed, 4, 0.55))
-    };
+    let (seed, k) = (is.seed, is.seed as f32);
     let bole = Shape::sheet(97, 40, |s, t| {
         let (a, z) = (s * TAU, -0.15 + 0.53 * t);
-        ([round(a, z) * a.cos(), round(a, z) * a.sin(), z], [0.0, 0.0, 1.0], [what(SPRUCE, 0.75), s, 1.0, z])
+        let r = is.wide(a, z);
+        ([r * a.cos(), r * a.sin(), z], [0.0, 0.0, 1.0], [what(SPRUCE, 0.75), s, 1.0, z])
     });
     shape.put(&bole, [0.0; 3], 0.0, 1.0);
     shape.smooth_from(0, 0);

@@ -7,13 +7,15 @@ use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Mesh, Program, Table, Uniforms};
 use super::bare::{beech, berried, birch, boulder, bush, fallen, pebble, straw, stump};
+use super::boles::{BIRCH, BOULDER, FAR_PINE, MID_BIRCH, MID_PINE, PINE, STONE, STUMP, THIN_BIRCH};
 use super::casts::Casts;
 use super::clouds::{self, SIDE};
 use super::conifers::{pine, spruce, Habit, Seen};
 use super::eye::Eye;
 use super::flock::{any, Bird};
-use super::glade::land::{self, ground, trail, trod, SUN};
-use super::glade::{self, built, laid, Grows, BROAD, LIMBS, LITTLE, SLENDER, TALL, YOUNG};
+use super::glade::feet::{banks, Foot};
+use super::glade::land::{self, ground, trail, trod, Snow, SUN};
+use super::glade::{self, built, laid, Grows, BROAD, LIMBS, LITTLE, LOG, SLENDER, TALL, YOUNG};
 use super::joints::Pose;
 use super::limbs::limb;
 use super::shape::{step, Dice, Shape, PARTS, POINT, V3};
@@ -51,12 +53,12 @@ fn grown(kind: Grows) -> Shape {
         Grows::FarBroad => spruce(9, Habit { whorls: 15, ..BROAD }, Far),
         Grows::RowTall => spruce(10, Habit { high: 17.0, whorls: 17, each: 5, ..TALL }, Row),
         Grows::RowSlender => spruce(27, Habit { whorls: 13, each: 5, ..SLENDER }, Row),
-        Grows::Pine => pine(11, 21.0, 0.27, Near),
-        Grows::MidPine => pine(12, 20.0, 0.21, Mid),
-        Grows::FarPine => pine(13, 19.0, 0.20, Far),
-        Grows::Birch => birch(14, 11.0, 0.095, (true, false)),
-        Grows::ThinBirch => birch(15, 9.0, 0.070, (true, false)),
-        Grows::MidBirch => birch(16, 10.0, 0.080, (false, false)),
+        Grows::Pine => pine(PINE, Near),
+        Grows::MidPine => pine(MID_PINE, Mid),
+        Grows::FarPine => pine(FAR_PINE, Far),
+        Grows::Birch => birch(BIRCH, (true, false)),
+        Grows::ThinBirch => birch(THIN_BIRCH, (true, false)),
+        Grows::MidBirch => birch(MID_BIRCH, (false, false)),
         Grows::Bush => bush(17, 1.35, 13, false),
         Grows::LowBush => bush(18, 0.8, 9, false),
         Grows::Berries => berried(29, 1.25, false).met,
@@ -64,10 +66,10 @@ fn grown(kind: Grows) -> Shape {
         Grows::LowBeech => beech(20, 1.3, false),
         Grows::Straw => straw(21, 26),
         Grows::Tuft => straw(22, 14),
-        Grows::Boulder => boulder(23),
-        Grows::Stone => boulder(24),
-        Grows::Log => fallen(25, 4.6, 0.20),
-        Grows::Stump => stump(26),
+        Grows::Boulder => boulder(BOULDER.seed),
+        Grows::Stone => boulder(STONE.seed),
+        Grows::Log => fallen(25, LOG),
+        Grows::Stump => stump(STUMP),
         Grows::Limb(n) => limb(n, &LIMBS[n]).drawn,
         Grows::Rock => boulder(31),
         Grows::Islet => boulder(32),
@@ -76,13 +78,13 @@ fn grown(kind: Grows) -> Shape {
 }
 
 /// The wood as it is planted, and what the light has to get past there.
-fn plant() -> (Crowd, Vec<(f32, f32, f32)>) {
+fn plant() -> (Crowd, Vec<(f32, f32, f32)>, Vec<Foot>) {
     let (laid, mut crowd) = (laid(), Crowd::default());
     for (shape, (_, run)) in built(&laid, grown).into_iter().zip(laid.runs) {
         // Nothing is tilted here: that number says how white the frost is.
         crowd.add(shape, run.into_iter().map(|[at, how]| [at, [how[0], how[1], (how[1] * 3.7).fract(), how[3]]]));
     }
-    (crowd, laid.crowns)
+    (crowd, laid.crowns, laid.feet)
 }
 
 /// Where winter.vert puts the thing at a place, in three rows.
@@ -113,8 +115,10 @@ fn sunned(x: f32, y: f32, to: f32) -> f32 {
 
 /// The snow on the ground with the ice on the creek, as winter.ground.frag
 /// wants it.
-fn snow(crowns: &[(f32, f32, f32)]) -> Shape {
-    let mut all = land::sheet(crowns, (360, 660), false);
+fn snow(crowns: &[(f32, f32, f32)], feet: &[Foot]) -> Shape {
+    let snow = Snow::new(crowns, feet, false);
+    let mut all = snow.sheet((360, 660));
+    all.put(&banks(&snow, 2), [0.0; 3], 0.0, 1.0);
     let workers = std::thread::available_parallelism().map_or(2, usize::from).clamp(1, 12);
     let part = (all.len() / workers + 1) * POINT;
     std::thread::scope(|s| {
@@ -159,10 +163,10 @@ impl Built {
     pub(super) fn new() -> Self {
         std::thread::scope(|s| {
             let block = s.spawn(clouds::block);
-            let (crowd, crowns) = plant();
-            let (land, creek) = (s.spawn(move || snow(&crowns)), creek());
-            let laden = glade::laden(&glade::wood(&crowd, stands));
-            let birds = haunts::Built::new(&crowd, any());
+            let (crowd, crowns, feet) = plant();
+            let wood = glade::wood(&crowd, &feet, stands);
+            let (laden, birds) = (glade::laden(&wood), haunts::Built::new(&wood, any()));
+            let (land, creek) = (s.spawn(move || snow(&crowns, &feet)), creek());
             Self { crowd, ground: land.join().expect("the snow"), creek, laden, birds, block: block.join().expect("the block") }
         })
     }
@@ -384,7 +388,8 @@ impl Set for Winter {
 /// The birds here.
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
-    haunts::Built::new(&plant().0, seed).flock
+    let (crowd, _, feet) = plant();
+    haunts::Built::new(&glade::wood(&crowd, &feet, stands), seed).flock
 }
 
 #[cfg(test)]
@@ -394,7 +399,7 @@ mod tests {
 
     #[test]
     fn all_that_stands_in_the_woods_is_whole() {
-        let (crowd, _) = plant();
+        let (crowd, ..) = plant();
         assert_eq!(crowd.kinds.len(), crowd.places.runs.len());
         for (n, shape) in crowd.kinds.iter().enumerate() {
             assert!(!shape.order.is_empty() && shape.order.iter().all(|i| (*i as usize) < shape.len()), "{n}");
@@ -412,7 +417,7 @@ mod tests {
 
     #[test]
     fn the_snow_and_the_creek_are_whole() {
-        for shape in [snow(&[(3.0, 9.0, 1.5)]), creek()] {
+        for shape in [snow(&[(3.0, 9.0, 1.5)], &laid().feet), creek()] {
             for p in shape.points.as_chunks::<POINT>().0 {
                 assert!(p.iter().all(|v| v.is_finite()) && (0.0..=1.0).contains(&p[6]) && (0.0..=1.0).contains(&p[7]), "{p:?}");
             }

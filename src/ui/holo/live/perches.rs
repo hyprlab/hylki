@@ -54,6 +54,9 @@ pub(super) struct Wood<'a> {
     /// Those of them an owl comes to.
     pub(super) owls: &'a [usize],
     pub(super) trees: &'a [Tree],
+    /// Where the snow is banked up against something, and higher than `ground`
+    /// says: the middle, and how far around.
+    pub(super) banks: Vec<(f32, f32, f32)>,
     /// Logs and stumps: the middle, how far they go to both sides of it, and
     /// which way.
     pub(super) flats: &'a [(f32, f32, f32, f32)],
@@ -146,7 +149,7 @@ impl Lawn {
                 [x, y, (wood.ground)(x, y) + 0.45]
             })
             .collect();
-        let free = rests(wood, &all).into_iter().zip(&all).map(|(z, p)| z < p[2] - 0.45 + 0.035 && (wood.dry)(p[0], p[1])).collect();
+        let free = rests(wood, &all).into_iter().zip(&all).map(|(z, p)| z < p[2] - 0.45 + 0.035 && (wood.dry)(p[0], p[1]) && wood.banks.iter().all(|b| (p[0] - b.0).hypot(p[1] - b.1) > b.2)).collect();
         Self { free, ground: wood.ground }
     }
 

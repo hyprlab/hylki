@@ -2,6 +2,7 @@
 //! Each quality plants it with what it has, so that it is the same wood in all
 //! of them.
 
+pub(super) mod feet;
 pub(super) mod kinds;
 pub(super) mod land;
 
@@ -13,6 +14,7 @@ use super::limbs::Limb;
 use super::perches::{rests, Tree, Wood};
 use super::shape::{Dice, V3};
 use super::stand::{Crowd, Place};
+use feet::Foot;
 use land::{ashore, creek, ground, half, trail, SUN};
 
 /// Where something stands: x, y, how it is turned and how large it is.
@@ -83,6 +85,9 @@ pub(super) const LIMBS: [Limb; 6] = [
     Limb { way: &[[5.75, 5.95, 1.10], [4.95, 5.60, 1.62], [4.20, 5.42, 1.86], [3.50, 5.35, 1.90], [2.98, 5.38, 1.80]], r: 0.022, bare: &[0.46, 0.64, 0.82] },
 ];
 
+/// How long a fallen tree is, and how thick where it broke.
+pub(super) const LOG: (f32, f32) = (4.6, 0.20);
+
 /// Boughs that now and then let go of their snow, on the side of their trees
 /// that is seen.
 const LADEN: [V3; 5] = [[-5.6, 9.6, 5.2], [6.3, 8.6, 4.8], [-4.2, 6.3, 3.2], [5.3, 11.5, 4.4], [-6.3, 9.4, 4.0]];
@@ -92,6 +97,8 @@ pub(super) struct Laid {
     pub(super) runs: Vec<(Grows, Vec<Place>)>,
     /// What the light has to get past to the ground: x, y, how wide.
     pub(super) crowns: Vec<(f32, f32, f32)>,
+    /// What the snow is banked up against.
+    pub(super) feet: Vec<Foot>,
 }
 
 /// The same while it is laid out, and where it is taken already.
@@ -191,7 +198,7 @@ pub(super) fn laid() -> Laid {
         g.runs.push((Grows::Limb(n), vec![[[0.0; 4], [1.0, 4.0, UPRIGHT, 0.0]]]));
     }
     in_the_creek(&mut g);
-    Laid { runs: g.runs, crowns: g.crowns }
+    Laid { feet: feet::of(&g.runs), runs: g.runs, crowns: g.crowns }
 }
 
 /// Stones the water goes around, each under a cap, and gravel on the bed.
@@ -225,8 +232,8 @@ pub(super) fn built<T: Send>(laid: &Laid, one: fn(Grows) -> T) -> Vec<T> {
 }
 
 /// What the animals know of it.
-pub(super) fn wood(crowd: &Crowd, turned: fn(&Place) -> [f32; 12]) -> Wood<'_> {
-    Wood { crowd, turned, ground, dry: |x, y| ashore(x, y) > 0.42, limbs: &LIMBS, owls: &[3, 4], trees: &TREES, flats: &FLATS }
+pub(super) fn wood<'a>(crowd: &'a Crowd, feet: &[Foot], turned: fn(&Place) -> [f32; 12]) -> Wood<'a> {
+    Wood { crowd, turned, ground, dry: |x, y| ashore(x, y) > 0.42, limbs: &LIMBS, owls: &[3, 4], trees: &TREES, flats: &FLATS, banks: feet.iter().map(Foot::around).collect() }
 }
 
 /// Where the snow comes from that boughs let go of.

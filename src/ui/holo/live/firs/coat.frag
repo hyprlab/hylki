@@ -87,6 +87,15 @@ float blown(vec3 n, float high) {
     return max(0.80 * smoothstep(0.98, 1.26, side_), smoothstep(0.42, 0.68, up));
 }
 
+// And what of it packed on to a bole `high` over the ground: all white at the
+// foot, then in patches, and farther up on the side it came from.
+float stuck(vec3 n, float high) {
+    float side_ = max(dot(n, normalize(vec3(-0.93, -0.20, 0.0))), 0.0), top = 0.05 + 0.15 * side_;
+    float a = noise_(vOn * vec3(1.0, 1.0, 0.8) / 0.30, 0.30).g, b = noise_(vOn / 0.10, 0.10).a, c = noise_(vOn / 0.034, 0.034).g;
+    float much = 0.46 * a + 0.32 * b + 0.22 * c + 0.40 * exp(-max(high, 0.0) / top) - 0.15 - 0.20 * smoothstep(1.0, 3.5, high / top);
+    return smoothstep(0.49, 0.56, much);
+}
+
 Coat covered(Coat c, vec3 n, float much, float open) {
     if (much <= 0.0) return c;
     Coat s = snowy(n, open, 0.01, 0.8);
@@ -174,20 +183,22 @@ void main() {
         c.base = mix(c.base, vec3(0.200, 0.225, 0.175), 0.45 * smoothstep(0.60, 0.68, noise_(vOn / 0.7, 0.7).a) * (1.0 - up));
         c.n = normalize(n - vTurn * (1.5 * a + 0.9 * b));
         c.open = open * mix(0.45, 1.0, smoothstep(0.2, 0.6, high));
-        c = covered(c, n, blown(n, high), open);
+        c = covered(c, n, max(blown(n, high), stuck(n, vRest.z - is.z - 0.05)), open);
     } else if (kind == BIRCH) {
-        // White paper with dark lines across, black and torn at its foot.
-        vec3 a, b;
+        // White paper with dark lines across, burst open at its foot, where
+        // it is as furrowed as any old bark.
+        vec3 a, b, d;
         vec2 skin_ = skin(PAPER, vOn, 0.58, a), small = skin(POWDER, vOn, 0.10, b);
         vec4 wide = noise_(vOn * vec3(1.0, 1.0, 0.5) / 0.9, 0.9);
         c.base = mix(DARK[BIRCH], PALE[BIRCH], smoothstep(0.2, 0.6, skin_.x));
         c.base = mix(c.base, vec3(0.46, 0.27, 0.17), 0.40 * smoothstep(0.50, 0.72, wide.b));
         c.base = mix(c.base, vec3(0.045, 0.034, 0.029), 0.86 * skin_.y);
-        float foot = 0.55 * exp(-max(vRest.z - is.z, 0.0) * 2.0), scar = smoothstep(0.62, 0.70, noise_(vOn * vec3(1.0, 1.0, 1.9) / 1.1 + 0.3, 1.1).a + foot);
-        c.base = mix(c.base, vec3(0.026, 0.021, 0.018) * (0.6 + small.x), scar);
-        c.n = normalize(n - vTurn * (0.8 * a + 0.5 * scar * b));
+        vec2 burst = skin(PLATES, vOn, 0.30, d);
+        float high = vRest.z - is.z - 0.05, foot = 0.34 * exp(-max(high, 0.0) * 2.6), scar = smoothstep(0.60, 0.70, noise_(vOn * vec3(1.0, 1.0, 1.9) / 1.1 + 0.3, 1.1).a + foot + 0.22 * (burst.x - 0.5));
+        c.base = mix(c.base, mix(vec3(0.022, 0.018, 0.016), vec3(0.170, 0.150, 0.132), smoothstep(0.35, 0.85, burst.x)) * (0.7 + 0.6 * small.x), scar);
+        c.n = normalize(n - vTurn * (0.8 * a * (1.0 - scar) + scar * (0.3 * b + 1.4 * d)));
         c.gloss = 0.18 * (1.0 - scar);
-        c = covered(c, n, blown(n, 0.5 + 0.5 * scar) * 0.9, open);
+        c = covered(c, n, max(blown(n, 0.5 + 0.5 * scar) * 0.9, stuck(n, high)), open);
     } else if (kind == SPRUCE) {
         vec3 a;
         vec2 bark = skin(SCALES, vOn, 0.36, a);
@@ -200,7 +211,7 @@ void main() {
             float v = vTint.y, ring = noise_(vOn / 0.35, 0.35).g;
             c.base = mix(vec3(0.150, 0.085, 0.045), vec3(0.400, 0.265, 0.145), 0.55 + 0.24 * sin(v * 105.0 + 6.0 * ring) + 0.35 * (ring - 0.5)) * (0.60 + 0.40 * v);
             c.n = n;
-        } else c = covered(c, n, blown(n, bark.x), open);
+        } else c = covered(c, n, max(blown(n, bark.x), vTint.z > 0.95 ? stuck(n, vRest.z - is.z - 0.05) : 0.0), open);
     } else if (kind == TWIG) {
         vec3 a;
         vec2 bark = skin(SCALES, vOn, 0.13, a);
@@ -209,7 +220,7 @@ void main() {
         c.n = normalize(n - vTurn * a * 0.8);
         // Hoar frost all over the thin ones.
         float rime = noise_(vOn / 0.16, 0.16).g;
-        c = covered(c, n, max(blown(n, bark.x), 0.85 * smoothstep(0.42, 0.60, rime + 0.30 * n.z + 0.22 * (0.4 - vTint.z))), open);
+        c = covered(c, n, max(max(blown(n, bark.x), stuck(n, 1.6 * (vRest.z - is.z - 0.07))), 0.85 * smoothstep(0.42, 0.60, rime + 0.30 * n.z + 0.22 * (0.4 - vTint.z))), open);
     } else if (kind == STONE) {
         vec3 a, b;
         vec2 r = skin(ROCK, vOn, 0.55, a), f = skin(ROCK, vOn + 0.6, 0.17, b);
