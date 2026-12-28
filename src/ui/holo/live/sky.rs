@@ -19,8 +19,10 @@ pub(super) struct Air {
     /// How far the map goes to either side and up, in radians.
     pub(super) span: (f32, f32),
     pub(super) size: (i32, i32),
-    /// The place's own colors, and how its clouds are.
-    pub(super) colors: &'static str,
+    /// What a strip of the map is drawn with, and in how many strips a whole
+    /// one is while the picture moves.
+    pub(super) march: &'static [&'static str],
+    pub(super) strips: f32,
     /// How much of the light the eye lets in.
     pub(super) exposure: f32,
 }
@@ -52,9 +54,6 @@ const LEAST: f32 = 0.28;
 /// A card this slow draws one map and leaves it at that.
 const HOPELESS_MS: f32 = 1500.0;
 
-/// How many strips a map is drawn in while the picture moves.
-const STRIPS: f32 = 30.0;
-
 pub(super) fn program(gl: &Gl, name: &str, vertex: &[&str], fragment: &[&str]) -> Result<Program, String> {
     gl.program(&vertex.concat(), &fragment.concat()).map_err(|e| format!("{name}: {e}"))
 }
@@ -65,7 +64,7 @@ impl Sky {
         Ok(Self {
             air,
             block: gl.block(SIDE as i32, block)?,
-            march: program(gl, "clouds", &[include_str!("../full.vert")], &[COMMON, air.colors, include_str!("clouds.frag")])?,
+            march: program(gl, "clouds", &[include_str!("../full.vert")], air.march)?,
             square: gl.grid(1)?,
             maps: [canvas()?, canvas()?, canvas()?],
             drawn: 0.0,
@@ -159,7 +158,7 @@ impl Sky {
     /// The strip that goes with a picture.
     pub(super) fn go_on(&mut self, frame: &Frame) {
         if !self.hopeless {
-            self.work(frame.gl, frame.secs, 1.0 / STRIPS);
+            self.work(frame.gl, frame.secs, 1.0 / self.air.strips);
         }
     }
 

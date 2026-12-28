@@ -236,7 +236,7 @@ const OWN: u32 = 3;
 
 impl Lagoon {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let air = Air { sun: sun(), span: (1.15, 0.72), size: (2048, 768), colors: DUSK, exposure: 0.52 };
+        let air = Air { sun: sun(), span: (1.15, 0.72), size: (2048, 768), march: &[COMMON, DUSK, include_str!("clouds.frag")], strips: 30.0, exposure: 0.52 };
         let (dome, solid) = (include_str!("sky.vert"), include_str!("solid.vert"));
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
         let all = |shapes: &[Shape]| shapes.iter().map(mesh).collect::<Result<Vec<_>, _>>();

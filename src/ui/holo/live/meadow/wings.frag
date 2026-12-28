@@ -6,11 +6,10 @@ uniform highp sampler2DArray uWings;
 out vec4 oColor;
 
 void main() {
-    vec3 off = vAt - uEye, n = normalize(vFaces), base;
-    float through = 0.0;
-    if (vTint.w > 1.5) {
-        base = mix(vec3(0.018, 0.014, 0.012), vec3(0.070, 0.052, 0.040), vTint.y);
-    } else {
+    vec3 off = vAt - uEye, n = normalize(vFaces);
+    vec3 base = mix(DARK[BODY], PALE[BODY], vTint.y);
+    float through = 0.0, far = length(off);
+    if (vTint.w < 1.5) {
         float layer = floor((fract(vTint.x) - 0.02) / 0.94 * 31.0 + 0.5);
         // The sheet after it is of the other side.
         if (dot(n, off) > 0.0) {
@@ -21,7 +20,6 @@ void main() {
         base *= base;
         through = 0.5;
     }
-    float open = sunny(vAt.xy) * cloudless(vAt.xy), facing = dot(n, uSun);
-    vec3 light = SUNLIGHT * open * (0.10 + 0.80 * max(facing, 0.0) + through * max(-facing, 0.0)) + SKYLIGHT * (0.62 + 0.30 * n.z);
-    oColor = vec4(shown(airy(base * light, off)), 1.0);
+    vec3 c = lit(base, n, off / far, sunny(vAt.xy) * cloudless(vAt.xy, uSecs), 1.0, through, 0.08, false);
+    oColor = vec4(shown(through_air(c, off / far, far, max(vAt.z, 0.0))), 1.0);
 }

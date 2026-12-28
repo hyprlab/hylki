@@ -6,7 +6,7 @@ use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::eye::Eye;
-use super::meadow::{grows_in, hill, spot, sunlit, Band, Grid, CELLS, FAR, FROM, SQUARES};
+use super::meadow::{hill, spot, sunlit, Grid, CELLS, FAR, FROM};
 use super::shape::{faces, mix, noise, ridged, step, unit, Shape, PARTS, V3};
 use super::sky::{program, Air, Sky, COMMON};
 use super::{clouds, Frame, Ready, Set};
@@ -133,6 +133,32 @@ impl Built {
     }
 }
 
+/// Grass between two distances: the farther off, the fewer blades stand for
+/// the many.
+struct Band {
+    /// The side of the squares it grows in, and how many blades in each.
+    side: f32,
+    blades: f32,
+    near: f32,
+    far: f32,
+    high: f32,
+    wide: f32,
+    /// The points of one blade.
+    points: i32,
+}
+
+/// How many squares the shader takes at once.
+const SQUARES: usize = 120;
+
+/// The squares something grows in, two to a vector.
+fn grows_in(u: &Uniforms, squares: &[[f32; 2]]) {
+    let mut pairs = vec![[0.0; 4]; squares.len().div_ceil(2)];
+    for (i, s) in squares.iter().enumerate() {
+        pairs[i / 2][i % 2 * 2..i % 2 * 2 + 2].copy_from_slice(s);
+    }
+    u.v4s("uSquares", &pairs);
+}
+
 const BANDS: [Band; 4] = [
     Band { side: 2.0, blades: 1700.0, near: 0.0, far: 14.0, high: 0.21, wide: 0.0042, points: 9 },
     Band { side: 4.0, blades: 1500.0, near: 11.0, far: 34.0, high: 0.25, wide: 0.0075, points: 7 },
@@ -156,7 +182,7 @@ pub(super) struct Bliss {
 
 impl Bliss {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let air = Air { sun: SUN, span: (1.15, 0.62), size: (2304, 768), colors: DAY, exposure: 1.0 };
+        let air = Air { sun: SUN, span: (1.15, 0.62), size: (2304, 768), march: &[COMMON, DAY, include_str!("clouds.frag")], strips: 30.0, exposure: 1.0 };
         let dome = include_str!("sky.vert");
         let solid = include_str!("solid.vert");
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);

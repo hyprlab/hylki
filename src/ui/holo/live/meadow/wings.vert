@@ -1,4 +1,4 @@
-// A butterfly over the meadow, on a flower that bloom.vert sways.
+// A butterfly over the meadow, or on a flower that plants.vert bends.
 in vec3 aPos3;
 in vec3 aNormal;
 in vec4 aTint;
@@ -13,7 +13,6 @@ void main() {
     vFaces = aTint.w > 1.5 ? bodily(aNormal, uHeldIs) : n;
     vTint = aTint;
     vec4 on = uWingsIs[2];
-    float swing = 0.04 + 0.13 * gust(on.xy) + 0.022 * sin(uSecs * (2.2 + on.z) + 6.0 * on.w);
-    vAt.xy += uWingsIs[1].y * vec2(0.93, 0.36) * swing * (0.4 + uWingsIs[1].z);
+    vAt += uWingsIs[1].y * bent(vec3(0.0, 0.0, uWingsIs[1].z), gust(on.xy), on.z, on.w, uSecs);
     gl_Position = uSee * vec4(vAt, 1.0);
 }

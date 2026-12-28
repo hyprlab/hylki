@@ -10,10 +10,10 @@ use super::super::shape::{faces, rough, step, Dice, Shape, POINT, V3};
 use super::super::flutter::Seat;
 use super::super::stand::{stands, Crowd, Place};
 use super::blades::{heads, thatch, tuft, Head, Tuft, HEART, HILL, RANGE, SOIL};
-use super::blooms::{dabs, Flower};
+use super::blooms::{dabs, Flower, Grade};
 
 /// How high the ground lies, with what is too small for Medium.
-pub(super) fn floor(x: f32, y: f32) -> f32 {
+pub(in super::super) fn floor(x: f32, y: f32) -> f32 {
     let near = 1.0 - step(25.0, 70.0, x.hypot(y));
     land(x, y) + near * (0.030 * rough(x * 1.1, y * 1.1, 61, 3, 0.55) - 0.01)
 }
@@ -35,6 +35,11 @@ fn hue(x: f32, y: f32) -> f32 {
 /// Where the ground dries out first.
 fn dry(x: f32, y: f32) -> f32 {
     step(0.52, 0.74, 0.6 * soft(x, y, 34.0, 41) + 0.4 * soft(x, y, 7.0, 47))
+}
+
+/// Both of them in two numbers, for Medium's ground.
+pub(in super::super) fn grown(x: f32, y: f32) -> [f32; 2] {
+    [hue(x, y), 0.16 * rank(x, y) + 0.18 * dry(x, y)]
 }
 
 /// Where flowers stand in drifts: white, yellow, red and violet ones. Close
@@ -80,7 +85,7 @@ pub(super) fn tables(lit: &[f32]) -> [Vec<f32>; 2] {
 /// How far to the side of the eye something stands, for its distance, up to
 /// which each of the three parts of the field goes: what is seen in a window
 /// as most are, in a wide one, and in the widest.
-pub(super) const PARTS: [f32; 3] = [0.64, 1.05, 1.90];
+pub(in super::super) const PARTS: [f32; 3] = [0.64, 1.05, 1.90];
 
 fn part_of(x: f32, y: f32) -> Option<usize> {
     let aside = (x.abs() - 0.9).max(0.0) / y.max(0.5);
@@ -89,13 +94,13 @@ fn part_of(x: f32, y: f32) -> Option<usize> {
 
 /// All that grows, and which part of the field each of its kinds is for.
 #[derive(Default)]
-pub(super) struct Field {
-    pub(super) crowd: Crowd,
-    pub(super) part: Vec<usize>,
+pub(in super::super) struct Field {
+    pub(in super::super) crowd: Crowd,
+    pub(in super::super) part: Vec<usize>,
     /// Whether rays stop at it.
     pub(super) solid: Vec<bool>,
     /// The flowers a butterfly can sit on.
-    pub(super) seats: Vec<Seat>,
+    pub(in super::super) seats: Vec<Seat>,
 }
 
 /// Leaning as the ground does, in the one number a place has for it.
@@ -146,8 +151,9 @@ impl Sower {
 
 const FLAT: Reach = (0.0, 0.0);
 
-/// The four sorts of grass, for each of the four levels.
-fn grasses(level: usize) -> [Tuft; 4] {
+/// The four sorts of grass, for each of the four levels. Where there is to be
+/// less of it, one blade stands for two or three.
+fn grasses(level: usize, lean: bool) -> [Tuft; 4] {
     let lawn = Tuft { blades: 40, steps: 5, round: 0.095, high: (0.07, 0.24), wide: (0.0022, 0.0042), bend: 1.0, dry: 0.07, canopy: 0.21 };
     let near = [
         lawn,
@@ -157,6 +163,14 @@ fn grasses(level: usize) -> [Tuft; 4] {
         Tuft { blades: 58, round: 0.060, high: (0.14, 0.44), wide: (0.0013, 0.0022), bend: 0.80, dry: 0.22, canopy: 0.33, ..lawn },
     ];
     let as_far = |blades: usize, steps: usize, round: f32, wide: f32, taller: f32| near.map(|t| Tuft { blades, steps, round, wide: (t.wide.0.max(0.0022) * wide, t.wide.1.max(0.0032) * wide), high: (t.high.0 * 1.3, t.high.1 * taller), canopy: t.canopy * taller, ..t });
+    if lean {
+        return match level {
+            0 => as_far(20, 3, 0.115, 1.9, 1.0).map(|t| Tuft { high: (t.high.0 / 1.3, t.high.1), ..t }),
+            1 => as_far(19, 2, 0.21, 4.4, 1.0),
+            2 => as_far(26, 1, 0.46, 13.0, 0.98),
+            _ => as_far(30, 1, 1.35, 22.0, 0.95),
+        };
+    }
     match level {
         0 => near,
         1 => as_far(36, 3, 0.16, 2.0, 1.0),
@@ -201,8 +215,27 @@ fn flowers(flower: Flower, x: f32, y: f32) -> f32 {
 
 type Job = Box<dyn FnOnce() -> Shape + Send>;
 
-/// Sow the field.
-pub(super) fn sow() -> Field {
+/// How far apart things are sown, each level of them; where flowers go over
+/// into simpler ones; and how those near by are made.
+struct Sown {
+    grass: [f32; 4],
+    heads: [f32; 2],
+    near: Reach,
+    /// From where they are no more than specks.
+    specks: Reach,
+    dabs: [f32; 2],
+    grade: Grade,
+    /// How many flowers there are for one of High's.
+    many: f32,
+}
+
+const FULL: Sown = Sown { grass: [0.105, 0.172, 0.40, 1.30], heads: [0.30, 0.42], near: (11.0, 14.0), specks: (46.0, 60.0), dabs: [0.85, 1.9], grade: Grade::Fine, many: 1.0 };
+const LEAN: Sown = Sown { grass: [0.152, 0.282, 0.57, 1.95], heads: [0.46, 0.78], near: (4.4, 6.0), specks: (13.0, 18.0), dabs: [0.95, 2.3], grade: Grade::Plain, many: 1.35 };
+
+/// Sow the field, or for Medium the same field with a tenth of the work in
+/// it.
+pub(in super::super) fn sow(lean: bool) -> Field {
+    let much = if lean { &LEAN } else { &FULL };
     let mut jobs: Vec<(Job, bool)> = Vec::new();
     let mut add = |solid: bool, job: Job| {
         jobs.push((job, solid));
@@ -212,14 +245,20 @@ pub(super) fn sow() -> Field {
     // Three of each sort of grass, at each level.
     let grass: Vec<[[usize; SEEDS]; 4]> = (0..4)
         .map(|level| {
-            let sorts = grasses(level);
+            let sorts = grasses(level, lean);
             std::array::from_fn(|s| std::array::from_fn(|k| add(level < 3, Box::new(move || tuft((100 * level + 10 * s + k + 1) as u32, sorts[s])))))
         })
         .collect();
     let old: [usize; 2] = std::array::from_fn(|k| add(false, Box::new(move || thatch(900 + k as u32, 26, 0.16))));
     const HEADS: [Head; 5] = [Head::Panicle, Head::Spike, Head::Oat, Head::Quaking, Head::Fog];
-    let seeds: [[[usize; 2]; 5]; 2] = std::array::from_fn(|far| std::array::from_fn(|h| std::array::from_fn(|k| add(far == 0, Box::new(move || heads((40 + 10 * h + k) as u32, HEADS[h], 3, far == 0))))));
-    let blooms: [[[usize; SEEDS]; 9]; 2] = std::array::from_fn(|far| std::array::from_fn(|f| std::array::from_fn(|k| add(true, Box::new(move || Flower::ALL[f].grown((70 + 10 * f + k) as u32, far == 0))))));
+    let seeds: [[[usize; 2]; 5]; 2] = std::array::from_fn(|far| std::array::from_fn(|h| std::array::from_fn(|k| add(far == 0, Box::new(move || heads((40 + 10 * h + k) as u32, HEADS[h], if lean { 2 - far } else { 3 }, far == 0 && !lean))))));
+    let blooms: [[[usize; SEEDS]; 9]; 3] = std::array::from_fn(|far| std::array::from_fn(|f| std::array::from_fn(|k| {
+                add(far < 2, Box::new(move || match far {
+                    0 => Flower::ALL[f].grown((70 + 10 * f + k) as u32, much.grade),
+                    1 => Flower::ALL[f].grown((70 + 10 * f + k) as u32, Grade::Far),
+                    _ => Flower::ALL[f].speck((400 + 10 * f + k) as u32),
+                }))
+            })));
     // Drifts from afar: dabs of their color.
     let drifted: [[usize; 4]; 2] = std::array::from_fn(|far| {
         std::array::from_fn(|c| {
@@ -234,7 +273,7 @@ pub(super) fn sow() -> Field {
     let jobs_sow = |own: usize| Sower { dice: Dice::new(4711 + own as u32), sown: vec![Default::default(); kinds] };
     let all = std::thread::scope(|s| {
         let mut hands = Vec::new();
-        for (level, (gap, from, to)) in [(0.105, FLAT, NEAR), (0.172, NEAR, MIDDLE), (0.40, MIDDLE, FAR), (1.30, FAR, (LAST - 30.0, LAST))].into_iter().enumerate() {
+        for (level, (gap, from, to)) in [(much.grass[0], FLAT, NEAR), (much.grass[1], NEAR, MIDDLE), (much.grass[2], MIDDLE, FAR), (much.grass[3], FAR, (LAST - 30.0, LAST))].into_iter().enumerate() {
             let (grass, mut sower) = (&grass, jobs_sow(level));
             hands.push(s.spawn(move || {
                 sower.sow(gap, from, to, |dice, x, y| {
@@ -242,13 +281,13 @@ pub(super) fn sow() -> Field {
                     let kind = grass[level][n][(dice.roll() * SEEDS as f32) as usize % SEEDS];
                     Some((kind, dice.between(0.78, 1.22), 1.0, TAU))
                 });
-                if level == 0 {
+                if level == 0 && !lean {
                     sower.sow(0.30, FLAT, (8.0, 10.0), |dice, _, _| Some((old[(dice.roll() * 2.0) as usize % 2], dice.between(0.8, 1.3), 0.0, TAU)));
                 }
                 sower
             }));
         }
-        for (far, (gap, from, to)) in [(0.30, FLAT, (13.0, 17.0)), (0.42, (13.0, 17.0), (48.0, 62.0))].into_iter().enumerate() {
+        for (far, (gap, from, to)) in [(much.heads[0], FLAT, (13.0, 17.0)), (much.heads[1], (13.0, 17.0), if lean { (26.0, 36.0) } else { (48.0, 62.0) })].into_iter().enumerate() {
             let (seeds, mut sower) = (&seeds, jobs_sow(10 + far));
             hands.push(s.spawn(move || {
                 sower.sow(gap, from, to, |dice, x, y| {
@@ -274,9 +313,10 @@ pub(super) fn sow() -> Field {
                 sower
             }));
         }
-        for (far, (from, to)) in [(FLAT, (11.0, 14.0)), ((11.0, 14.0), (46.0, 60.0))].into_iter().enumerate() {
+        for (far, (from, to)) in [(FLAT, much.near), (much.near, much.specks), (much.specks, (46.0, 60.0))].into_iter().enumerate() {
             for (f, flower) in Flower::ALL.into_iter().enumerate() {
-                if far == 1 && flower == Flower::Herbs {
+                // Of the small ones nothing is left that far off but a flicker.
+                if far > 0 && flower == Flower::Herbs || far == 2 && (!lean || matches!(flower, Flower::Clover | Flower::Harebell)) {
                     continue;
                 }
                 let (blooms, mut sower) = (&blooms, jobs_sow(20 + 10 * far + f));
@@ -284,7 +324,7 @@ pub(super) fn sow() -> Field {
                     // One of these stands for two when it is farther off.
                     let gap = if far == 0 { 0.36 } else { 0.50 };
                     sower.sow(gap, from, to, |dice, x, y| {
-                        if dice.roll() > flowers(flower, x, y) * gap * gap * if far == 0 { 1.0 } else { 0.62 } {
+                        if dice.roll() > flowers(flower, x, y) * gap * gap * if far == 0 { much.many } else { 0.62 * much.many } * if lean && flower == Flower::Sage { 1.7 } else { 1.0 } {
                             return None;
                         }
                         let kind = blooms[far][f][(dice.roll() * SEEDS as f32) as usize % SEEDS];
@@ -294,7 +334,7 @@ pub(super) fn sow() -> Field {
                 }));
             }
         }
-        for (far, (gap, from, to)) in [(0.85, (26.0, 40.0), (62.0, 80.0)), (1.9, (60.0, 80.0), (LAST - 40.0, LAST))].into_iter().enumerate() {
+        for (far, (gap, from, to)) in [(much.dabs[0], (26.0, 40.0), (62.0, 80.0)), (much.dabs[1], (60.0, 80.0), (LAST - 40.0, LAST))].into_iter().enumerate() {
             for (c, kind) in drifted[far].into_iter().enumerate() {
                 let mut sower = jobs_sow(60 + 10 * far + c);
                 hands.push(s.spawn(move || {
@@ -314,10 +354,15 @@ pub(super) fn sow() -> Field {
     });
     let mut field = Field::default();
     for (kind, ((shape, solid), sown)) in all.into_iter().enumerate() {
-        if let Some(f) = blooms[0].iter().position(|kinds| kinds.contains(&kind)) {
+        if let Some(f) = blooms[..if lean { 2 } else { 1 }].iter().find_map(|level| level.iter().position(|kinds| kinds.contains(&kind))) {
             field.seats.extend(seats(Flower::ALL[f], &shape, &sown[0]));
         }
-        for (part, places) in sown.into_iter().enumerate().filter(|(_, p)| !p.is_empty()) {
+        for (part, mut places) in sown.into_iter().enumerate().filter(|(_, p)| !p.is_empty()) {
+            if lean {
+                // A slow card draws only the first of them: they are to be
+                // from all over the field.
+                places.sort_by_key(|p| (p[0][3] * 1e6) as i64);
+            }
             field.crowd.add(shape.clone(), places);
             field.part.push(part);
             field.solid.push(solid);
@@ -346,18 +391,20 @@ fn seats(flower: Flower, shape: &Shape, sown: &[Place]) -> Vec<Seat> {
         .collect()
 }
 
-/// The ground as a sheet, closer meshed the nearer it is.
-pub(super) fn soil() -> Shape {
-    Shape::sheet(420, 460, |s, t| {
+/// The ground as a sheet, closer meshed the nearer it is, and
+/// what each point is to be known by.
+pub(in super::super) fn soil((across, along): (usize, usize), known: impl Fn(f32, f32) -> [f32; 3]) -> Shape {
+    Shape::sheet(across, along, |s, t| {
         let y = -4.0 + 1604.0 * t * (0.010 + 0.990 * t * t);
         let s = s * 2.0 - 1.0;
         let x = 460.0 * s * (0.10 + 0.90 * s * s) * (0.12 + y.max(0.0) / 330.0);
-        ([x, y, floor(x, y) - 0.01], faces(floor, x, y, 0.12 + 0.004 * y.max(0.0)), [SOIL + 0.02, 0.0, 1.0, 0.0])
+        let [a, b, c] = known(x, y);
+        ([x, y, floor(x, y) - 0.01], faces(floor, x, y, 0.12 + 0.004 * y.max(0.0)), [SOIL + 0.02, a, b, c])
     })
 }
 
 /// The mountains and the hills before them, for these shaders.
-pub(super) fn range() -> [Shape; 2] {
+pub(in super::super) fn range(every: usize) -> [Shape; 2] {
     let of = |mut shape: Shape, kind: f32| {
         for p in shape.points.as_chunks_mut::<POINT>().0 {
             let [hollow, wear] = [p[6], p[7]];
@@ -366,8 +413,8 @@ pub(super) fn range() -> [Shape; 2] {
         shape
     };
     std::thread::scope(|s| {
-        let far = s.spawn(move || of(mountains(), RANGE));
-        let near = of(foothills(), HILL);
+        let far = s.spawn(move || of(mountains(every), RANGE));
+        let near = of(foothills(every), HILL);
         [far.join().expect("the mountains"), near]
     })
 }
@@ -378,18 +425,23 @@ mod tests {
 
     #[test]
     fn it_grows_everywhere_and_not_too_much_of_it() {
-        let field = sow();
-        assert_eq!(field.crowd.kinds.len(), field.part.len());
-        assert!(field.seats.len() > 150, "{}", field.seats.len());
-        let runs = &field.crowd.places.runs;
-        let of = |part: usize| field.crowd.kinds.iter().zip(runs).zip(&field.part).filter(|(_, p)| **p == part).map(|((s, (_, many)), _)| s.order.len() / 3 * *many as usize).sum::<usize>();
-        let first = of(0);
-        eprintln!("{first} {} {} in {} places", of(1), of(2), field.crowd.places.all.len());
-        assert!((5_000_000..17_000_000).contains(&first), "{first}");
-        // Every one stands on the ground.
-        for [[x, y, z, _], [size, hue, _, soft]] in field.crowd.places.all.iter().step_by(97) {
-            assert!((floor(*x, *y) - z).abs() < 1e-3 && *size > 0.5 && (0.0..9.0).contains(hue) && (0.0..=2.0).contains(soft));
-        }
+        let faces = [(false, 5_000_000..17_000_000), (true, 500_000..1_700_000)].map(|(lean, wanted)| {
+            let field = sow(lean);
+            assert_eq!(field.crowd.kinds.len(), field.part.len());
+            assert!(field.seats.len() > 150, "{}", field.seats.len());
+            let runs = &field.crowd.places.runs;
+            let of = |part: usize| field.crowd.kinds.iter().zip(runs).zip(&field.part).filter(|(_, p)| **p == part).map(|((s, (_, many)), _)| s.order.len() / 3 * *many as usize).sum::<usize>();
+            let first = of(0);
+            eprintln!("{first} {} {} in {} places", of(1), of(2), field.crowd.places.all.len());
+            assert!(wanted.contains(&first), "{first}");
+            // Every one stands on the ground.
+            for [[x, y, z, _], [size, hue, _, soft]] in field.crowd.places.all.iter().step_by(97) {
+                assert!((floor(*x, *y) - z).abs() < 1e-3 && *size > 0.5 && (0.0..9.0).contains(hue) && (0.0..=2.0).contains(soft));
+            }
+            first
+        });
+        // Medium is the same field with about a tenth of the work in it.
+        assert!(faces[1] * 9 < faces[0], "{faces:?}");
     }
 
     #[test]

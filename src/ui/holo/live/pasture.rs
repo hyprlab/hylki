@@ -4,7 +4,7 @@
 
 mod blades;
 mod blooms;
-mod plan;
+pub(super) mod plan;
 
 use std::sync::Arc;
 
@@ -29,10 +29,10 @@ use super::ultra::tracer::Tracer;
 use super::{Frame, Ready, Set, Site};
 use plan::Field;
 
-const AIR: &str = include_str!("pasture/air.glsl");
-const LIES: &str = include_str!("pasture/sky.glsl");
-const KINDS: &str = include_str!("pasture/kinds.glsl");
-const WIND: &str = include_str!("pasture/wind.glsl");
+pub(super) const AIR: &str = include_str!("pasture/air.glsl");
+pub(super) const LIES: &str = include_str!("pasture/sky.glsl");
+pub(super) const KINDS: &str = include_str!("pasture/kinds.glsl");
+pub(super) const WIND: &str = include_str!("pasture/wind.glsl");
 const TURNED: &str = include_str!("ultra/stand.glsl");
 const MADE: &str = include_str!("ultra/made.glsl");
 const FRAME: &str = include_str!("jungle/frame.glsl");
@@ -68,10 +68,10 @@ pub(super) struct Built {
 impl Built {
     pub(super) fn new() -> Self {
         std::thread::scope(|s| {
-            let field = s.spawn(plan::sow);
+            let field = s.spawn(|| plan::sow(false));
             let block = s.spawn(clouds::block);
-            let soil = s.spawn(plan::soil);
-            let range = s.spawn(plan::range);
+            let soil = s.spawn(|| plan::soil((420, 460), |_, _| [0.0, 1.0, 0.0]));
+            let range = s.spawn(|| plan::range(1));
             let flies = s.spawn(Made::new);
             let heights: Vec<f32> = (0..CELLS * CELLS).map(spot).map(|(x, y)| land(x, y)).collect();
             let tables = plan::tables(&sunlit(&heights, SUN));

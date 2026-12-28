@@ -39,19 +39,38 @@ fn across(axis: V3) -> (V3, V3) {
     (side, cross(axis, side))
 }
 
-/// What is put together, for near by or for where only its color and its
-/// size tell.
+/// How closely a flower is made: petal by petal, as Medium has it near by, or
+/// for where only its color and its size tell.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(super) enum Grade {
+    Fine,
+    Plain,
+    Far,
+}
+
+impl Grade {
+    fn of<T>(self, fine: T, plain: T, far: T) -> T {
+        match self {
+            Self::Fine => fine,
+            Self::Plain => plain,
+            Self::Far => far,
+        }
+    }
+}
+
+/// What is put together.
 struct Bloom {
     shape: Shape,
     dice: Dice,
+    grade: Grade,
     fine: bool,
     /// How high the grass about it reaches.
     canopy: f32,
 }
 
 impl Bloom {
-    fn new(seed: u32, fine: bool) -> Self {
-        Self { shape: Shape::default(), dice: Dice::new(seed), fine, canopy: 0.36 }
+    fn new(seed: u32, grade: Grade) -> Self {
+        Self { shape: Shape::default(), dice: Dice::new(seed), grade, fine: grade == Grade::Fine, canopy: 0.36 }
     }
 
     /// One petal at `at`, `r` from the middle, that lies toward the angle `a`
@@ -104,7 +123,7 @@ impl Bloom {
     /// or flatter by `edge`.
     fn knob(&mut self, at: V3, axis: V3, (r, high): (f32, f32), edge: &Curve, kind: f32, which: f32, lit: f32) {
         let (side, other) = across(axis);
-        let cells = if self.fine { (5, 8) } else { (2, 5) };
+        let cells = self.grade.of((5, 8), (3, 6), (2, 5));
         self.shape.loft(
             cells,
             |t, a| {
@@ -119,14 +138,14 @@ impl Bloom {
     /// to where it is seen from.
     fn stalk(&mut self, foot: V3, turn: f32, high: f32, lean: f32, r: (f32, f32), kind: f32) -> (V3, V3) {
         let which = self.dice.roll();
-        stalk(&mut self.shape, (foot, turn, high, lean), r, if self.fine { (7, 4) } else { (2, 3) }, kind, which, self.canopy);
+        stalk(&mut self.shape, (foot, turn, high, lean), r, self.grade.of((7, 4), (4, 3), (2, 3)), kind, which, self.canopy);
         let (at, way) = bow(foot, turn, high, lean, 1.0);
         let looks = [way[0] + self.dice.about(0.38) + 0.12, way[1] + self.dice.about(0.38) - 0.42, way[2]];
         (at, unit(looks))
     }
 
     fn leaf(&mut self, at: V3, turn: f32, up: f32, long: f32, wide: f32, edge: &'static Curve) {
-        let cells = if self.fine { (if edge.len() > 8 { 11 } else { 6 }, 2) } else { (3, 2) };
+        let cells = self.grade.of((if edge.len() > 8 { 11 } else { 6 }, 2), (4, 1), (3, 2));
         self.petal(at, [0.0, 0.0, 1.0], turn, 0.0, Petal { kind: LEAF, long, wide, edge, up, curl: -1.1 * up - 0.25, trough: 0.35, ruffled: 0.10, cells }, 1.0);
     }
 
@@ -170,8 +189,9 @@ const EGG: &Curve = &[(0.0, 0.0), (0.12, 0.55), (0.40, 1.0), (0.70, 0.80), (0.92
 
 /// An ox-eye daisy: one large head to a stalk, some still shut, some with
 /// their rays laid back.
-fn daisy(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn daisy(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     let stalks = if fine { 3 } else { 2 };
     for n in 0..stalks {
         let foot = [p.dice.about(0.05), p.dice.about(0.05), -0.02];
@@ -185,10 +205,13 @@ fn daisy(seed: u32, fine: bool) -> Shape {
             continue;
         }
         let laid = p.dice.between(-0.22, 0.30);
-        let rays = if fine { 21 } else { 9 };
-        let ray = Petal { kind: DAISY, long: 0.0215, wide: if fine { 0.0062 } else { 0.0140 }, edge: STRAP, up: laid, curl: -0.35, trough: -0.35, ruffled: 0.12, cells: if fine { (5, 2) } else { (1, 1) } };
+        let rays = grade.of(21, 17, 9);
+        let ray = Petal { kind: DAISY, long: 0.0215, wide: grade.of(0.0062, 0.0076, 0.0140), edge: STRAP, up: laid, curl: -0.35, trough: -0.35, ruffled: 0.12, cells: grade.of((5, 2), (3, 1), (1, 1)) };
         p.ring(add(at, times(axis, 0.0012)), axis, rays, 0.0062, ray, 1.0);
         p.knob(at, axis, (0.0088, 0.0058), DOME, HEART, 0.1 + 0.3 * n as f32, 1.0);
+    }
+    if grade == Grade::Plain {
+        p.rosette(4, (0.085, 0.016), POINTED);
     }
     if fine {
         p.rosette(6, (0.085, 0.022), JAGGED);
@@ -201,15 +224,16 @@ fn daisy(seed: u32, fine: bool) -> Shape {
 }
 
 /// A buttercup: it branches, and each branch ends in a small cup that shines.
-fn buttercup(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn buttercup(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     let (turn, high) = (p.dice.roll() * TAU, p.dice.between(0.26, 0.38));
     let (fork, _) = p.stalk([0.0, 0.0, -0.02], turn, high * 0.55, 0.15, (0.0015, 0.0011), STEM);
     for k in 0..if fine { 4 } else { 3 } {
         let turn = turn + 2.2 * k as f32 + p.dice.about(0.5);
         let (tall, lean) = (high * p.dice.between(0.40, 0.75), p.dice.between(0.35, 0.95));
         let (at, axis) = p.stalk(fork, turn, tall, lean, (0.0010, 0.0008), STEM);
-        let cup = Petal { kind: BUTTERCUP, long: 0.0135, wide: 0.0140, edge: ROUND, up: 0.62, curl: 0.35, trough: 0.45, ruffled: 0.05, cells: if fine { (4, 4) } else { (2, 1) } };
+        let cup = Petal { kind: BUTTERCUP, long: 0.0135, wide: 0.0140, edge: ROUND, up: 0.62, curl: 0.35, trough: 0.45, ruffled: 0.05, cells: grade.of((4, 4), (3, 2), (2, 1)) };
         p.ring(at, axis, 5, 0.0010, cup, 1.0);
         p.knob(at, axis, (0.0030, 0.0040), DOME, HEART, 0.9, 1.0);
         if fine {
@@ -230,8 +254,9 @@ fn buttercup(seed: u32, fine: bool) -> Shape {
 
 /// A field poppy, its petals thin as paper and never quite smooth: open wide
 /// or still a bowl, with buds that hang and the urns of those that are over.
-fn poppy(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn poppy(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     for n in 0..if fine { 3 } else { 2 } {
         let foot = [p.dice.about(0.045), p.dice.about(0.045), -0.02];
         let (turn, high, lean) = (p.dice.roll() * TAU, p.dice.between(0.40, 0.66), p.dice.between(0.10, 0.50));
@@ -246,7 +271,7 @@ fn poppy(seed: u32, fine: bool) -> Shape {
         }
         let wide = p.dice.between(0.25, 1.05);
         let paper = |up: f32, long: f32, cells| Petal { kind: POPPY, long, wide: long * 1.95, edge: BROAD, up, curl: 0.30 - 0.75 * wide, trough: 0.50, ruffled: 0.30, cells };
-        let cells = if fine { (8, 9) } else { (3, 3) };
+        let cells = grade.of((8, 9), (5, 6), (3, 3));
         let turn = p.dice.roll() * TAU;
         for (k, long) in [(0.0, 0.041), (PI, 0.041), (0.5 * PI, 0.037), (1.5 * PI, 0.037)] {
             let up = mix(1.15, 0.52, wide) + if long < 0.040 { 0.16 } else { 0.0 } + p.dice.about(0.12);
@@ -270,17 +295,18 @@ fn poppy(seed: u32, fine: bool) -> Shape {
 }
 
 /// A cornflower: ragged trumpets about a violet middle, on a scaly egg.
-fn cornflower(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn cornflower(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     for n in 0..if fine { 3 } else { 2 } {
         let foot = [p.dice.about(0.03), p.dice.about(0.03), -0.02];
         let (turn, high, lean) = (p.dice.roll() * TAU, p.dice.between(0.42, 0.66), p.dice.between(0.05, 0.40));
         let (at, axis) = p.stalk(foot, turn, high, lean, (0.0014, 0.0011), STEM);
         p.knob(add(at, times(axis, -0.012)), axis, (0.0060, 0.0145), URN, STEM, 0.75, 0.9);
-        let outer = Petal { kind: CORNFLOWER, long: 0.0215, wide: 0.0150, edge: FLARED, up: 0.42 + 0.12 * n as f32, curl: -0.30, trough: 0.75, ruffled: 0.45, cells: if fine { (6, 4) } else { (3, 1) } };
-        p.ring(at, axis, if fine { 10 } else { 7 }, 0.0025, outer, 1.0);
+        let outer = Petal { kind: CORNFLOWER, long: 0.0215, wide: 0.0150, edge: FLARED, up: 0.42 + 0.12 * n as f32, curl: -0.30, trough: 0.75, ruffled: 0.45, cells: grade.of((6, 4), (4, 2), (3, 1)) };
+        p.ring(at, axis, grade.of(10, 9, 7), 0.0025, outer, 1.0);
         let inner = Petal { long: 0.0110, wide: 0.0046, edge: STRAP, up: 1.05, curl: -0.1, cells: if fine { (3, 2) } else { (1, 1) }, ..outer };
-        p.ring(at, axis, if fine { 14 } else { 5 }, 0.0014, Petal { kind: SAGE, ..inner }, 0.9);
+        p.ring(at, axis, grade.of(14, 8, 5), 0.0014, Petal { kind: SAGE, ..inner }, 0.9);
         if fine {
             p.threads(at, axis, 12, (0.0020, 0.0110), 0.35, SAGE);
         }
@@ -293,15 +319,16 @@ fn cornflower(seed: u32, fine: bool) -> Shape {
 }
 
 /// Red clover: balls of small lips over leaves in three parts.
-fn clover(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn clover(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     p.canopy = 0.26;
     for _ in 0..if fine { 4 } else { 3 } {
         let foot = [p.dice.about(0.07), p.dice.about(0.07), -0.02];
         let (turn, high, lean) = (p.dice.roll() * TAU, p.dice.between(0.16, 0.32), p.dice.between(0.10, 0.60));
         let (at, axis) = p.stalk(foot, turn, high, lean, (0.0013, 0.0012), STEM);
         let mid = add(at, times(axis, 0.009));
-        let many = if fine { 62 } else { 14 };
+        let many = grade.of(62, 32, 14);
         let (side, other) = across(axis);
         for k in 0..many {
             // Spread evenly over a ball, but for its foot.
@@ -312,7 +339,7 @@ fn clover(seed: u32, fine: bool) -> Shape {
             let long = p.dice.between(0.0085, 0.0120);
             // They all bend upward.
             let way = unit(add(out, times(axis, 0.75)));
-            let r = if fine { 0.00125 } else { 0.0030 };
+            let r = grade.of(0.00125, 0.0019, 0.0030);
             let flat = times(unit(cross(way, [0.3, 0.2, 0.93])), r);
             let from = add(mid, times(out, 0.0035));
             let which = p.dice.roll();
@@ -329,7 +356,7 @@ fn clover(seed: u32, fine: bool) -> Shape {
             trefoil(&mut p, add(at, [0.0, 0.0, -0.018]), turn + 1.0, 0.024, 0.35);
         }
     }
-    trefoils(&mut p, if fine { 13 } else { 4 }, 0.11);
+    trefoils(&mut p, grade.of(13, 6, 4), 0.11);
     p.shape
 }
 
@@ -337,7 +364,7 @@ fn clover(seed: u32, fine: bool) -> Shape {
 fn trefoil(p: &mut Bloom, at: V3, turn: f32, long: f32, up: f32) {
     for k in 0..3 {
         let a = turn + TAU * k as f32 / 3.0;
-        let cells = if p.fine { (4, 2) } else { (2, 1) };
+        let cells = p.grade.of((4, 2), (2, 1), (1, 1));
         p.petal(at, [0.0, 0.0, 1.0], a, 0.0, Petal { kind: LEAF, long, wide: long * 0.72, edge: OVAL, up, curl: -0.35, trough: 0.45, ruffled: 0.05, cells }, 1.0);
     }
 }
@@ -356,11 +383,12 @@ fn trefoils(p: &mut Bloom, count: usize, round: f32) {
 }
 
 /// Clover that does not flower, and other low broad leaves.
-fn herbs(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn herbs(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     p.canopy = 0.24;
     if seed % 2 == 0 {
-        trefoils(&mut p, if fine { 20 } else { 6 }, 0.15);
+        trefoils(&mut p, grade.of(20, 9, 6), 0.15);
     } else {
         // Plantain: ribbed tongues, and its brown heads on wires.
         p.rosette(if fine { 9 } else { 5 }, (0.17, 0.028), OVAL);
@@ -377,8 +405,9 @@ fn herbs(seed: u32, fine: bool) -> Shape {
 }
 
 /// Cow parsley: white lace on spokes.
-fn parsley(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn parsley(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     let (turn, high) = (p.dice.roll() * TAU, p.dice.between(0.55, 0.82));
     for n in 0..if fine { 3 } else { 2 } {
         let turn = turn + 2.3 * n as f32;
@@ -386,7 +415,7 @@ fn parsley(seed: u32, fine: bool) -> Shape {
         let (at, axis) = p.stalk([0.0, 0.0, -0.02], turn, tall, lean, (0.0026, 0.0016), STEM);
         let axis = unit([0.4 * axis[0], 0.4 * axis[1], 1.0]);
         let (side, other) = across(axis);
-        let (spokes, wide) = (if fine { 15 } else { 7 }, p.dice.between(0.036, 0.052));
+        let (spokes, wide) = (grade.of(15, 12, 7), p.dice.between(0.036, 0.052));
         for k in 0..spokes {
             let r = wide * ((k as f32 + 0.6) / spokes as f32).sqrt();
             let (s, c) = (2.399_96 * k as f32).sin_cos();
@@ -397,11 +426,11 @@ fn parsley(seed: u32, fine: bool) -> Shape {
             let looks = unit(add(axis, times(out, 7.0 * r)));
             // A little plate of flowers of five petals each.
             let (a, b) = across(looks);
-            for m in 0..if fine { 13 } else { 3 } {
-                let r = if fine { 0.0026 * (m as f32).sqrt() } else { 0.0042 };
+            for m in 0..grade.of(13, 6, 3) {
+                let r = grade.of(0.0026, 0.0034, 0.0) * (m as f32).sqrt() + grade.of(0.0, 0.0, 0.0042);
                 let (s, c) = (2.399_96 * m as f32 + k as f32).sin_cos();
                 let at = add(add(tip, add(times(a, r * c), times(b, r * s))), times(looks, 0.004 - 45.0 * r * r));
-                let size = if fine { 0.0029 } else { 0.0062 } * p.dice.between(0.8, 1.2);
+                let size = grade.of(0.0029, 0.0041, 0.0062) * p.dice.between(0.8, 1.2);
                 let which = p.dice.roll();
                 let turn = p.dice.roll() * TAU;
                 let middle = p.shape.point(add(at, times(looks, -0.2 * size)), looks, [named(PARSLEY, which), 0.0, 0.85, 0.0]);
@@ -432,19 +461,20 @@ fn parsley(seed: u32, fine: bool) -> Shape {
 }
 
 /// Meadow sage: a spike of hooded lips, those at its foot over already.
-fn sage(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn sage(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     for n in 0..if fine { 3 } else { 2 } {
         let foot = [p.dice.about(0.04), p.dice.about(0.04), -0.02];
         let (turn, high, lean) = (p.dice.roll() * TAU, p.dice.between(0.40, 0.66) * if n == 0 { 1.0 } else { 0.86 }, p.dice.between(0.05, 0.30));
         p.stalk(foot, turn, high, lean, (0.0019, 0.0010), STEM);
-        let whorls = if fine { 15 } else { 7 };
+        let whorls = grade.of(15, 12, 7);
         for i in 0..whorls {
             let t = i as f32 / (whorls - 1) as f32;
             let (at, way) = bow(foot, turn, high, lean, mix(0.50, 0.99, t));
             let (side, other) = across(way);
             let young = ((t - 0.70) / 0.30).clamp(0.0, 1.0);
-            let round = if fine { 6 } else { 4 };
+            let round = grade.of(6, 5, 4);
             for k in 0..round {
                 let (s, c) = (TAU * (k as f32 + 0.5 * (i % 2) as f32) / round as f32 + p.dice.about(0.2)).sin_cos();
                 let out = add(times(side, c), times(other, s));
@@ -453,7 +483,7 @@ fn sage(seed: u32, fine: bool) -> Shape {
                 // The husk it comes out of.
                 p.petal(from, way, c.atan2(s), 0.0, Petal { kind: STEM, long: 0.006, wide: 0.0040, edge: OVAL, up: 0.55, curl: 0.2, trough: 0.8, ruffled: 0.0, cells: (2, 1) }, 0.6);
                 let axis = unit(add(out, times(way, 0.35)));
-                let hood = Petal { kind: SAGE, long: size, wide: size * if fine { 0.42 } else { 0.62 }, edge: OVAL, up: 0.95, curl: -1.6, trough: -0.9, ruffled: 0.0, cells: if fine { (4, 2) } else { (1, 1) } };
+                let hood = Petal { kind: SAGE, long: size, wide: size * grade.of(0.42, 0.50, 0.62), edge: OVAL, up: 0.95, curl: -1.6, trough: -0.9, ruffled: 0.0, cells: grade.of((4, 2), (3, 1), (1, 1)) };
                 let angle = |to: V3| {
                     let (a, b) = across(axis);
                     let dot = |u: V3, v: V3| u[0] * v[0] + u[1] * v[1] + u[2] * v[2];
@@ -471,8 +501,9 @@ fn sage(seed: u32, fine: bool) -> Shape {
 }
 
 /// Harebells that nod on wires.
-fn harebell(seed: u32, fine: bool) -> Shape {
-    let mut p = Bloom::new(seed, fine);
+fn harebell(seed: u32, grade: Grade) -> Shape {
+    let mut p = Bloom::new(seed, grade);
+    let fine = p.fine;
     for _ in 0..if fine { 5 } else { 3 } {
         let foot = [p.dice.about(0.05), p.dice.about(0.05), -0.02];
         let (turn, high, lean) = (p.dice.roll() * TAU, p.dice.between(0.28, 0.50), p.dice.between(0.35, 1.05));
@@ -483,7 +514,7 @@ fn harebell(seed: u32, fine: bool) -> Shape {
         let axis = unit([0.45 * side[0] + p.dice.about(0.2), 0.45 * side[1] + p.dice.about(0.2), -1.0]);
         let (a, b) = across(axis);
         let which = p.dice.roll();
-        let cells = if fine { (7, 20) } else { (3, 10) };
+        let cells = grade.of((7, 20), (4, 10), (3, 10));
         p.shape.loft(
             cells,
             |t, w| {
@@ -521,7 +552,7 @@ pub(super) enum Flower {
 impl Flower {
     pub(super) const ALL: [Self; 9] = [Self::Daisy, Self::Buttercup, Self::Poppy, Self::Cornflower, Self::Clover, Self::Parsley, Self::Sage, Self::Harebell, Self::Herbs];
 
-    pub(super) fn grown(self, seed: u32, fine: bool) -> Shape {
+    pub(super) fn grown(self, seed: u32, grade: Grade) -> Shape {
         let of = match self {
             Self::Daisy => daisy,
             Self::Buttercup => buttercup,
@@ -533,7 +564,23 @@ impl Flower {
             Self::Harebell => harebell,
             Self::Herbs => herbs,
         };
-        of(seed, fine)
+        of(seed, grade)
+    }
+
+    /// What is left of one where it is a few points of the picture: its color,
+    /// as high as it stands.
+    pub(super) fn speck(self, seed: u32) -> Shape {
+        let (count, size, high) = match self {
+            Self::Daisy => (2, 0.025, 0.50),
+            Self::Buttercup => (3, 0.016, 0.34),
+            Self::Poppy => (2, 0.050, 0.56),
+            Self::Cornflower => (2, 0.024, 0.54),
+            Self::Clover => (3, 0.012, 0.24),
+            Self::Parsley => (2, 0.058, 0.70),
+            Self::Sage => (4, 0.022, 0.48),
+            Self::Harebell | Self::Herbs => (2, 0.012, 0.36),
+        };
+        dabs(seed, self.petal().unwrap_or(LEAF), count, 0.06, (0.85 * size, 1.15 * size), high)
     }
 
     /// What its color is from afar.
@@ -578,9 +625,10 @@ mod tests {
     #[test]
     fn every_flower_is_whole_and_simpler_far_off() {
         for flower in Flower::ALL {
-            let (near, far) = (flower.grown(3, true), flower.grown(3, false));
-            assert!(far.order.len() * 3 < near.order.len(), "{flower:?} {} {}", far.order.len(), near.order.len());
-            for shape in [near, far, dabs(1, DAISY, 20, 1.0, (0.02, 0.03), 0.4)] {
+            let [near, plain, far] = [Grade::Fine, Grade::Plain, Grade::Far].map(|grade| flower.grown(3, grade));
+            let [a, b, c] = [&near, &plain, &far].map(|s| s.order.len());
+            assert!(c * 3 < a && b * 2 < a && c <= b, "{flower:?} {a} {b} {c}");
+            for shape in [near, plain, far, dabs(1, DAISY, 20, 1.0, (0.02, 0.03), 0.4)] {
                 assert!(!shape.order.is_empty() && shape.order.iter().all(|i| (*i as usize) < shape.len()), "{flower:?}");
                 for p in shape.points.as_chunks::<POINT>().0 {
                     assert!(p.iter().all(|v| v.is_finite()) && (0.0..KINDS as f32).contains(&p[6]), "{flower:?}: {p:?}");

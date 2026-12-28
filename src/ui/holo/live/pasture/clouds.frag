@@ -8,6 +8,16 @@ uniform highp sampler3D uBlock;       // red billows, green frayed edges
 uniform float uSecs;
 uniform float uTurn;
 
+// How often it looks, along the ray, toward the sun, and for where a cloud
+// begins.
+#ifdef LEAN
+const int STEPS = 64, SUNS = 4, FINDS = 3;
+const float FIRST = 34.0, WIDER = 2.1, CLOSE = 34.0;
+#else
+const int STEPS = 150, SUNS = 7, FINDS = 4;
+const float FIRST = 20.0, WIDER = 1.72, CLOSE = 15.0;
+#endif
+
 const float THICK = 0.030, FEW = 0.654;
 
 float hash(vec2 p) {
@@ -71,9 +81,8 @@ void main() {
     float toward = dot(dir, SUN);
 
     float from = BASE / dir.z, to = min(TOP / dir.z, BASE / dir.z + 16000.0);
-    const int STEPS = 150;
-    float stride = min((to - from) / float(STEPS), 160.0), at = from + stride * hash(gl_FragCoord.xy * 0.731 + 5.588 * uTurn);
-    float close = min(stride, 15.0 + 0.0011 * from);
+    float stride = min((to - from) / float(STEPS), 24000.0 / float(STEPS)), at = from + stride * hash(gl_FragCoord.xy * 0.731 + 5.588 * uTurn);
+    float close = min(stride, CLOSE * (1.0 + 0.000073 * from));
     float ahead_ = 0.52 + 0.30 * lobe(toward, 0.62) + 0.18 * lobe(toward, 0.15), wide_ = 0.72 + 0.28 * lobe(toward, 0.35);
     float left = 1.0, inside = 0.0, middle = 0.0, all = 0.0, done = from;
     vec3 sum = vec3(0.0);
@@ -96,7 +105,7 @@ void main() {
             // would be all grain.
             if (!was) {
                 float out_ = at - close, in_ = at;
-                for (int k = 0; k < 4; k++) {
+                for (int k = 0; k < FINDS; k++) {
                     float half_ = 0.5 * (out_ + in_);
                     if (dense(dir * half_, 2) > 0.0) in_ = half_;
                     else out_ = half_;
@@ -105,11 +114,11 @@ void main() {
                 p = dir * at;
                 d = dense(p, 2);
             }
-            float before = 0.0, step_ = 20.0, gone = 0.0;
-            for (int k = 0; k < 7; k++) {
+            float before = 0.0, step_ = FIRST, gone = 0.0;
+            for (int k = 0; k < SUNS; k++) {
                 before += dense(p + SUN * (gone + 0.5 * step_), k < 4 ? 1 : 0) * step_ * (k < 4 ? 1.0 : 0.7);
                 gone += step_;
-                step_ *= 1.72;
+                step_ *= WIDER;
             }
             before *= THICK;
             float high = clamp((p.z - BASE) / 1000.0, 0.0, 1.0);
@@ -145,4 +154,8 @@ void main() {
     vec3 iced = SUNBEAM * (0.060 * lobe(toward, 0.55) + 0.080) + 0.5 * SKYFALL;
     ice *= 0.40;
     oColor = vec4(sum + iced * ice * (1.0 - covers), covers + (1.0 - covers) * ice * 0.75);
+#ifdef LEAN
+    // Its map has but a byte for each color.
+    oColor.rgb = sqrt(clamp(oColor.rgb / 5.0, 0.0, 1.0)) + (hash(gl_FragCoord.xy * 1.7) - 0.5) / 255.0;
+#endif
 }

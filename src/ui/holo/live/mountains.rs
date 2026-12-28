@@ -15,7 +15,7 @@ const DROPS: usize = 70_000;
 const REACH: usize = 46;
 
 /// How tall they stand against how they were raised and worn. What grows and
-/// lies on them goes by the height they had; range.frag has it too.
+/// lies on them goes by the height they had; the shaders have it too.
 const TALL: f32 = 0.62;
 
 fn bell(x: f32) -> f32 {
@@ -149,14 +149,16 @@ fn weathered(raw: Vec<f32>) -> (Vec<f32>, Vec<f32>) {
 }
 
 /// The range, as a mesh. For the shader: how steep and hollow it is, how it
-/// was worn, and that it is no foothill.
-pub(super) fn mountains() -> Shape {
+/// was worn, and that it is no foothill. Of the points there are, each
+/// `every`th a side.
+pub(super) fn mountains(every: usize) -> Shape {
     let (land, worn) = weathered(ribbed(slid((0..ACROSS * DEEP).map(|n| raised(n % ACROSS, n / ACROSS)).collect(), 7)));
     let land = slid(land, 2);
     let get = |i: usize, j: usize| land[j.min(DEEP - 1) * ACROSS + i.min(ACROSS - 1)];
-    Shape::sheet(ACROSS, DEEP, |s, t| {
+    Shape::sheet(ACROSS.div_ceil(every), DEEP.div_ceil(every), |s, t| {
         let (i, j) = ((s * (ACROSS - 1) as f32).round() as usize, (t * (DEEP - 1) as f32).round() as usize);
-        let (left, right, front, back) = (get(i.saturating_sub(1), j), get(i + 1, j), get(i, j.saturating_sub(1)), get(i, j + 1));
+        let near = |i: usize, j: usize| get(i, j) / every as f32;
+        let (left, right, front, back) = (near(i.saturating_sub(every), j), near(i + every, j), near(i, j.saturating_sub(every)), near(i, j + every));
         // Against what lies round it, some way off.
         let r = 5;
         let round = (get(i.saturating_sub(r), j) + get(i + r, j) + get(i, j.saturating_sub(r)) + get(i, j + r)) / 4.0;
@@ -166,8 +168,8 @@ pub(super) fn mountains() -> Shape {
     })
 }
 
-/// The hills before them, under grass.
-pub(super) fn foothills() -> Shape {
+/// The hills before them, under grass, with fewer points likewise.
+pub(super) fn foothills(every: usize) -> Shape {
     let rise = |x: f32, y: f32| {
         let t = (y - 1500.0) / 2900.0;
         let long = 0.5 + 0.5 * rough(x / 1100.0, y / 800.0, 71, 3, 0.45);
@@ -175,7 +177,7 @@ pub(super) fn foothills() -> Shape {
         // Lower where the mountains are to be seen.
         TALL * hills * (1.0 - 0.35 * bell((x + 200.0) / 1500.0)) - 32.0
     };
-    Shape::sheet(560, 260, |s, t| {
+    Shape::sheet(560 / every, 260 / every, |s, t| {
         let y = 1500.0 + 2900.0 * t * (0.6 + 0.4 * t);
         let x = (2.0 * s - 1.0) * y * 0.95;
         ([x, y, rise(x, y)], super::shape::faces(rise, x, y, 7.0), [0.5, 0.5, 1.0, 0.0])
@@ -211,12 +213,12 @@ mod tests {
 
     #[test]
     fn the_shader_knows_how_tall_they_are() {
-        assert!(include_str!("range.frag").contains(&format!("const float TALL = {TALL:?};")));
+        assert!([include_str!("meadow/ground.frag"), include_str!("pasture/coat.frag")].iter().all(|s| s.contains(&format!("const float TALL = {TALL:?};"))));
     }
 
     #[test]
     fn the_hills_are_lower_than_the_mountains() {
         let top = |s: &Shape| s.points.as_chunks::<POINT>().0.iter().map(|p| p[2]).fold(0.0, f32::max);
-        assert!(top(&foothills()) < 0.45 * top(&mountains()));
+        assert!(top(&foothills(1)) < 0.45 * top(&mountains(1)));
     }
 }
