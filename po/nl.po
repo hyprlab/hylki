@@ -10114,6 +10114,18 @@ msgstr "Eerste account toevoegen"
 msgid "No accounts yet"
 msgstr "Nog geen accounts"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Volg Instellingen"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Instellingen zoeken"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Accountinstellingen…"
+
 msgid "Show each inbox"
 msgstr "Toon elke inbox"
 

@@ -10234,6 +10234,18 @@ msgstr "Προσθήκη πρώτου λογαριασμού"
 msgid "No accounts yet"
 msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Ακολούθηση ρυθμίσεων"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Αναζήτηση στις Ρυθμίσεις"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Ρυθμίσεις λογαριασμού…"
+
 msgid "Show each inbox"
 msgstr "Εμφάνιση κάθε φακέλου εισερχομένων"
 

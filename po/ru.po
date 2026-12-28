@@ -10238,6 +10238,18 @@ msgstr "Добавить первую учётную запись"
 msgid "No accounts yet"
 msgstr "Учётные записи пока не добавлены"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Из системных настроек"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Поиск по параметрам"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Параметры учётной записи…"
+
 msgid "Show each inbox"
 msgstr "Показывать каждую папку «Входящие»"
 

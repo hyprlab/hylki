@@ -9599,6 +9599,18 @@ msgstr "最初のアカウントを追加"
 msgid "No accounts yet"
 msgstr "アカウントはまだありません"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "設定に従う"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "設定を検索"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "アカウント設定…"
+
 msgid "Show each inbox"
 msgstr "各受信トレイを表示"
 

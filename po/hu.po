@@ -10416,6 +10416,18 @@ msgstr "Első fiók hozzáadása"
 msgid "No accounts yet"
 msgstr "Még nincsenek fiókok"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Beállítások követése"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Keresési Beállítások"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Fiókbeállítások…"
+
 msgid "Show each inbox"
 msgstr "Minden beérkezett megjelenítése"
 

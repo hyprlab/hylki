@@ -9816,6 +9816,18 @@ msgstr "Aggiungi il primo account"
 msgid "No accounts yet"
 msgstr "Nessun account ancora"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Segui le impostazioni"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Cerca nelle impostazioni"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Impostazioni account…"
+
 msgid "Show each inbox"
 msgstr "Mostra ogni posta in arrivo"
 

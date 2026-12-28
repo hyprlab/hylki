@@ -9123,6 +9123,18 @@ msgstr "添加第一个账户"
 msgid "No accounts yet"
 msgstr "还没有账户"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "跟随设置"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "搜索设置"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "账户设置…"
+
 msgid "Show each inbox"
 msgstr "分别显示每个收件箱"
 

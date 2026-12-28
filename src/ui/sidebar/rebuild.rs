@@ -1,6 +1,7 @@
 //! Rebuilding the whole sidebar from its data (`rebuild_normal`), and
 //! restyling the unread counts in place.
 
+use super::settings_menu::{hang_settings_menu, OwnPage};
 use super::types::UnifiedRow;
 use super::widgets::{style_badge, ROW_LEFT_INSET};
 use super::*;
@@ -533,36 +534,15 @@ impl Sidebar {
             }
 
             // "Contacts" row: the in-app contacts view, where Settings →
-            // Sidebar puts it by default. Right-click offers GNOME Contacts.
+            // Sidebar puts it by default. Right-click offers GNOME Contacts
+            // and its page in Settings.
             // The rows go Attachments, Calendar, Contacts, in every
             // language.
             let mut rows: Vec<(u8, gtk::ListBoxRow)> = Vec::new();
             if self.contacts_in_footer() {
                 let name = i18n("Contacts");
                 let row = self.footer_row("x-office-address-book-symbolic", &name, compact);
-                let right_click = gtk::GestureClick::new();
-                right_click.set_button(3);
-                let s = sender.clone();
-                right_click.connect_pressed(move |gesture, _, x, y| {
-                    let Some(widget) = gesture.widget() else {
-                        return;
-                    };
-                    let s2 = s.clone();
-                    show_context_menu(
-                        &widget,
-                        x,
-                        y,
-                        vec![vec![MenuEntry::new(
-                            i18n("Open GNOME Contacts"),
-                            move || {
-                                let _ = s2.output(SidebarOutput::OpenGnomeContacts);
-                            },
-                        )
-                        .icon("adw-external-link-symbolic")]],
-                    );
-                });
-                crate::ui::context_menu::hold_for_menu(&row, &right_click);
-                row.add_controller(right_click);
+                hang_settings_menu(&row, OwnPage::Contacts, sender);
                 // Clicked again while Contacts is open: every contact.
                 let again = gtk::GestureClick::new();
                 again.set_propagation_phase(gtk::PropagationPhase::Capture);
@@ -585,6 +565,7 @@ impl Sidebar {
             if self.show_calendar {
                 let name = i18n("Calendars");
                 let row = self.footer_row("x-office-calendar-symbolic", &name, compact);
+                hang_settings_menu(&row, OwnPage::Calendar, sender);
                 rows.push((1, row.clone()));
                 self.calendar_row = Some(row);
             }

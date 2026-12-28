@@ -620,6 +620,7 @@ impl AppModel {
     pub(super) fn on_settings_window(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
             AppMsg::ShowSettingsPage(id) => {
+                self.open_settings_window(&sender, false, false);
                 if let Some(p) = &self.prefs {
                     p.emit(PrefInput::ShowPageById(id));
                 }

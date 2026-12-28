@@ -10093,6 +10093,18 @@ msgstr "İlk hesabı ekle"
 msgid "No accounts yet"
 msgstr "Henüz hesap yok"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Ayarları İzle"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Ayarlarda Ara"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Hesap Ayarları…"
+
 msgid "Show each inbox"
 msgstr "Her gelen kutusunu göster"
 

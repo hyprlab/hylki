@@ -9750,6 +9750,18 @@ msgstr "Adicionar a primeira conta"
 msgid "No accounts yet"
 msgstr "Ainda não existem contas"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Seguir as Definições"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Pesquisar definições"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Definições da conta…"
+
 msgid "Show each inbox"
 msgstr "Mostrar cada caixa de entrada"
 

@@ -5,11 +5,16 @@ use std::cell::Cell;
 
 use super::*;
 
+/// How long GTK may take to hand the focus of a closed menu back.
+const HAND_BACK: std::time::Duration = std::time::Duration::from_millis(80);
+
 thread_local! {
     /// A click, a touch or a key press is under way in a sidebar.
     static USER_INPUT: Cell<bool> = const { Cell::new(false) };
     /// The latest of those was a click or a touch, not a key.
     static POINTER: Cell<bool> = const { Cell::new(false) };
+    /// A row has its own menu open (see `hold_picks`).
+    static ROW_MENU: Cell<bool> = const { Cell::new(false) };
 }
 
 /// Note the sidebar's clicks and key presses as they happen, so that a
@@ -48,6 +53,38 @@ pub(super) fn pointer_pick() -> bool {
     USER_INPUT.get() && POINTER.get()
 }
 
+/// While the menu of `row` that `open` opens closes, the focus it hands back is no
+/// pick, though a click or a key closed it. The row that was selected and the
+/// widget that had the keyboard have them again after.
+pub(super) fn hold_picks(row: &gtk::Widget, open: impl FnOnce() -> crate::ui::context_menu::MenuShown) {
+    let list = row.ancestor(gtk::ListBox::static_type()).and_downcast::<gtk::ListBox>();
+    let picked = list.as_ref().and_then(|l| l.selected_row());
+    let Some(root) = row.root() else { return };
+    let focus = gtk::prelude::RootExt::focus(&root);
+    let root = root.downgrade();
+    ROW_MENU.set(true);
+    open().connect_closed(move || {
+        let (list, picked, focus, root) = (list.clone(), picked.clone(), focus.clone(), root.clone());
+        // GTK moves the focus with a frame of the window's, not at once.
+        gtk::glib::timeout_add_local_once(HAND_BACK, move || {
+            match focus.filter(|w| w.root().is_some() && w.is_mapped()) {
+                Some(w) => {
+                    w.grab_focus();
+                }
+                None => {
+                    if let Some(root) = root.upgrade() {
+                        root.set_focus(None::<&gtk::Widget>);
+                    }
+                }
+            }
+            if let Some((list, row)) = list.zip(picked).filter(|(_, r)| r.root().is_some()) {
+                list.select_row(Some(&row));
+            }
+            ROW_MENU.set(false);
+        });
+    });
+}
+
 /// Whether a row was selected only because GTK moved the focus onto it,
 /// with no click or key behind it: a list box selects the row that takes
 /// the focus, and GTK moves the focus on by itself when the widget holding
@@ -57,7 +94,8 @@ pub(super) fn stray_focus(list: &gtk::ListBox, row: Option<&gtk::ListBoxRow>) ->
     let Some(row) = row else {
         return false;
     };
-    if USER_INPUT.get() || !row.state_flags().contains(gtk::StateFlags::FOCUS_WITHIN) {
+    let picked = USER_INPUT.get() && !ROW_MENU.get();
+    if picked || !row.state_flags().contains(gtk::StateFlags::FOCUS_WITHIN) {
         return false;
     }
     list.unselect_row(row);

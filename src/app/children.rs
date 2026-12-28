@@ -353,6 +353,7 @@ pub(super) fn sidebar_output_msg(out: SidebarOutput) -> AppMsg {
         SidebarOutput::RefreshRequested => AppMsg::Refresh,
         SidebarOutput::HoloSlowly => AppMsg::Holo(super::holo::HoloMsg::Slowly),
         SidebarOutput::StatusBarRequested => AppMsg::ToggleNotifications,
+        SidebarOutput::SettingsPage(page) => AppMsg::ShowSettingsPage(page.id().into()),
         SidebarOutput::OpenGnomeContacts => AppMsg::LaunchGnomeContacts,
         SidebarOutput::ContactScope(scope) => AppMsg::ContactScope(scope),
         SidebarOutput::ContactDrop { keys, on, moving } => AppMsg::ContactDrop { keys, on, moving },

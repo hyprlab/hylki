@@ -9840,6 +9840,18 @@ msgstr "Přidat první účet"
 msgid "No accounts yet"
 msgstr "Zatím žádné účty"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Podle nastavení"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Hledat v nastavení"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Nastavení účtu…"
+
 msgid "Show each inbox"
 msgstr "Zobrazit každou doručenou poštu"
 

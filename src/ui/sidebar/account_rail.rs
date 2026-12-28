@@ -420,6 +420,7 @@ impl Sidebar {
         let holo = (self.holo_shown && !self.glass).then(holo_row);
         if let Some(row) = &holo {
             edge_marked(row);
+            super::settings_menu::hang_settings_menu(row, super::settings_menu::OwnPage::Holo, sender);
             list.append(row);
         }
         let row = self.footer_row("emblem-system-symbolic", &i18n("Settings"), true);

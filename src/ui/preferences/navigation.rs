@@ -531,4 +531,12 @@ mod tests {
         }
         assert!(side_page("nope").is_none());
     }
+
+    #[test]
+    fn the_sidebar_s_icons_lead_to_pages_there_are() {
+        use crate::ui::sidebar::OwnPage;
+        for page in [OwnPage::Holo, OwnPage::Calendar, OwnPage::Contacts] {
+            assert!(side_page(page.id()).is_some(), "{page:?}");
+        }
+    }
 }

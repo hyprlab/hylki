@@ -9790,6 +9790,18 @@ msgstr "Tilføj første konto"
 msgid "No accounts yet"
 msgstr "Ingen konti endnu"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Følg indstillinger"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Søg i indstillinger"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Kontoindstillinger…"
+
 msgid "Show each inbox"
 msgstr "Vis hver indbakke"
 

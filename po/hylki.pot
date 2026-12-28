@@ -9025,6 +9025,15 @@ msgstr ""
 msgid "No accounts yet"
 msgstr ""
 
+msgid "Holo Mode Settings…"
+msgstr ""
+
+msgid "Calendar Settings…"
+msgstr ""
+
+msgid "Contacts Settings…"
+msgstr ""
+
 msgid "Show each inbox"
 msgstr ""
 

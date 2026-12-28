@@ -10234,6 +10234,18 @@ msgstr "Afegeix el primer compte"
 msgid "No accounts yet"
 msgstr "Encara no hi ha comptes"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Segueix els paràmetres"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Cerca als paràmetres"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Paràmetres del compte…"
+
 msgid "Show each inbox"
 msgstr "Mostra cada bústia d'entrada"
 

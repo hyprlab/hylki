@@ -10560,6 +10560,18 @@ msgstr "Dodaj pierwsze konto"
 msgid "No accounts yet"
 msgstr "Brak kont"
 
+#, fuzzy
+msgid "Holo Mode Settings…"
+msgstr "Zgodnie z ustawieniami"
+
+#, fuzzy
+msgid "Calendar Settings…"
+msgstr "Wyszukaj ustawienia"
+
+#, fuzzy
+msgid "Contacts Settings…"
+msgstr "Ustawienia konta…"
+
 msgid "Show each inbox"
 msgstr "Wyświetl poszczególne skrzynki odbiorcze"
 

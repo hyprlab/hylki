@@ -39,6 +39,7 @@ mod rail_lists;
 mod rebuild;
 mod refresh;
 mod selection;
+mod settings_menu;
 mod totals;
 mod tree;
 mod types;
@@ -49,6 +50,7 @@ mod widgets;
 
 pub(crate) use account_rail::{RailScope, ACCOUNT_RAIL_WIDTH};
 pub(crate) use button_hover::on_sidebar_button_rest;
+pub(crate) use settings_menu::OwnPage;
 pub(crate) use messages::{CtxAction, SidebarInput, SidebarOutput, TagUnread};
 pub(crate) use tree::{
     container_ancestors, folder_depth, order_folders, placed_run, TREE_EXPANDER_WIDTH,

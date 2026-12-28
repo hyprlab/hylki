@@ -290,6 +290,8 @@ pub(crate) enum SidebarOutput {
     HoloSlowly,
     /// Long-press on the rail's refresh button: reveal the status bar.
     StatusBarRequested,
+    /// The right-click menu of an icon with a page of its own in Settings.
+    SettingsPage(super::settings_menu::OwnPage),
     /// Right-click on the Contacts row: open the GNOME Contacts app.
     OpenGnomeContacts,
     /// What the contact list shows, picked in the sidebar.

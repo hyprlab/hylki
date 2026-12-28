@@ -290,7 +290,8 @@ colors, blending one into the next, which turns and glows in them under the
 pointer; then a circle for each account, with its unread mail as a dot or a count. At its foot are Attachments, Calendars and Contacts, and the Outbox
 while mail waits in it, and last, under a rule of their own, a button
 that starts [Holo Mode](#holo-mode) and a gear that opens
-Settings. The sidebar beside the strip lists only what is
+Settings. Right-clicking Calendars, Contacts or Holo Mode, or holding it on a
+touch screen, leads to its own page in Settings. The sidebar beside the strip lists only what is
 picked there. Under Inboxes it lists the unified section, Favorites, Filters,
 Tags and Smart Folders. Under an account it lists that account's folders, tags
 and labels, with its name and address at the top and its right-click menu on

@@ -59,6 +59,8 @@
   set the minutes in **Settings → Holo Mode**, or click the three waves under the
   light and dark switch at any time. The screen is not blanked or
   locked for lack of input while Holo Mode is on.
+- **New: from an icon to its settings.** Right-click **Calendars**, **Contacts** or
+  **Holo Mode** in the sidebar to go to its page in Settings.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the
   whole message, left it no margin and still ran out of view. It wraps now, in
