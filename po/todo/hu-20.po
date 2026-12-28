@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
 msgid "Terminal"
 msgstr ""
 
@@ -336,10 +342,4 @@ msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""
 
 msgid "Could not import contacts: {e}"
-msgstr ""
-
-msgid "Could not read: {files}"
-msgstr ""
-
-msgid "{folder} in {account}"
 msgstr ""

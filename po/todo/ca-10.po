@@ -14,6 +14,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{n} selected"
+msgid_plural "{n} selected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Reading your mail…"
+msgstr ""
+
 msgid "No One New"
 msgstr ""
 
@@ -314,10 +322,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Import Mail"
-msgstr ""
-
-msgid "Add Files…"
-msgstr ""
-
-msgid ".eml, .msg and mbox files"
 msgstr ""

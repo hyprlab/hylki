@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The mail kept on this computer could not be read. Try again, or reset the cache to download your mail again."
+msgstr ""
+
+msgid "Mail that exists only on this computer is lost: a POP3 account’s mail, and unsent mail in the Outbox."
+msgstr ""
+
 msgid "Mail kept on this computer is deleted and downloaded again from the server."
 msgstr ""
 
@@ -320,11 +326,3 @@ msgstr ""
 
 msgid "Not supported by {provider}"
 msgstr ""
-
-msgid "all-day"
-msgstr ""
-
-msgid "{n} more"
-msgid_plural "{n} more"
-msgstr[0] ""
-msgstr[1] ""

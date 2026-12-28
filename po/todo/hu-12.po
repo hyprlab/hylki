@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Formatting, images and links are removed."
+msgstr ""
+
+msgid "Switch"
+msgstr ""
+
 msgid "Save the Template?"
 msgstr ""
 
@@ -312,10 +318,4 @@ msgid "Leave empty for a directory that needs no sign-in."
 msgstr ""
 
 msgid "The server took too long to answer."
-msgstr ""
-
-msgid "Kept by Evolution Data Server"
-msgstr ""
-
-msgid "The address books GNOME Contacts and Evolution keep on this computer."
 msgstr ""

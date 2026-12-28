@@ -14,6 +14,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#. Not "On This Computer": that names an account kind.
+msgid "Stored Mail"
+msgstr ""
+
+msgid "Encrypt stored mail"
+msgstr ""
+
 msgid "Encrypt Stored Mail?"
 msgstr ""
 
@@ -316,10 +323,4 @@ msgstr[1] ""
 msgstr[2] ""
 
 msgid "Show or hide favorites"
-msgstr ""
-
-msgid "Show or hide labels"
-msgstr ""
-
-msgid "Labels ({len})"
 msgstr ""

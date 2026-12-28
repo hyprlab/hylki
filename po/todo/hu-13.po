@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Kept by Evolution Data Server"
+msgstr ""
+
+msgid "The address books GNOME Contacts and Evolution keep on this computer."
+msgstr ""
+
 msgid "Set up in GNOME Online Accounts"
 msgstr ""
 
@@ -323,10 +329,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Move to Address Book"
-msgstr ""
-
-msgid "Directories"
-msgstr ""
-
-msgid "Has Photo"
 msgstr ""

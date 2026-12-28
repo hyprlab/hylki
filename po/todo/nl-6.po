@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Online"
+msgstr ""
+
+msgid "New Calendar…"
+msgstr ""
+
 msgid "Subscribe to Calendar…"
 msgstr ""
 
@@ -318,10 +324,4 @@ msgid "The message has no subject."
 msgstr ""
 
 msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
-msgid "Rename a book here, or switch it off to leave it out."
-msgstr ""
-
-msgid "Use this address book"
 msgstr ""

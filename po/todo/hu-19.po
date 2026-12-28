@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Messages {bodies}, attachments {files}. {total} in all, with the message list."
+msgstr ""
+
+msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
+msgstr ""
+
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
 msgstr ""
 
@@ -318,10 +324,4 @@ msgid "Certificate"
 msgstr ""
 
 msgid "Package"
-msgstr ""
-
-msgid "Printer"
-msgstr ""
-
-msgid "Code"
 msgstr ""

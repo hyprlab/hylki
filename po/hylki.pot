@@ -356,13 +356,13 @@ msgstr ""
 msgid "Edit as New Message"
 msgstr ""
 
-msgid "View Source"
-msgstr ""
-
 msgid "Save as File…"
 msgstr ""
 
 msgid "More"
+msgstr ""
+
+msgid "View Source"
 msgstr ""
 
 msgid "Import…"
@@ -3599,6 +3599,14 @@ msgid "Import Mbox Files"
 msgstr ""
 
 msgid "Import Maildir Folders"
+msgstr ""
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
 msgstr ""
 
 msgid "Signed in as {address}, not {email}."

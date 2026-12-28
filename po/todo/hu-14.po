@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Directories"
+msgstr ""
+
+msgid "Has Photo"
+msgstr ""
+
 msgid "Has Email"
 msgstr ""
 
@@ -324,10 +330,4 @@ msgid ".eml, .msg and mbox files"
 msgstr ""
 
 msgid "Add Folders…"
-msgstr ""
-
-msgid "Maildir folders, or folders of mail files"
-msgstr ""
-
-msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""

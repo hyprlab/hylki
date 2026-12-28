@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
 
@@ -329,10 +335,4 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
-msgstr ""
-
-msgid "The sender’s key was taken from the message."
-msgstr ""
-
-msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
 msgstr ""

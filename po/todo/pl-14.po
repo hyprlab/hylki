@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Groups here hold addresses, so people with no email address are left out."
+msgstr ""
+
+msgid "Group"
+msgstr ""
+
 msgid "Send as Bcc"
 msgstr ""
 
@@ -339,10 +345,4 @@ msgid "New message from a template"
 msgstr ""
 
 msgid "Show the keyboard shortcuts"
-msgstr ""
-
-msgid "Command palette: search actions, folders and tags"
-msgstr ""
-
-msgid "Command palette, actions only"
 msgstr ""

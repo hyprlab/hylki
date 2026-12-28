@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Search events"
+msgstr ""
+
+msgid "No Calendars"
+msgstr ""
+
 msgid "Calendars set up on this computer show here."
 msgstr ""
 
@@ -329,10 +335,4 @@ msgid "Light / Dark Mode"
 msgstr ""
 
 msgid "Switch to Plain Text?"
-msgstr ""
-
-msgid "Formatting, images and links are removed."
-msgstr ""
-
-msgid "Switch"
 msgstr ""

@@ -204,6 +204,12 @@ msgstr ""
 msgid "Run only when you apply filters"
 msgstr ""
 
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgstr ""
+
 msgid "{n} version"
 msgid_plural "{n} versions"
 msgstr[0] ""
@@ -316,10 +322,4 @@ msgid "Icon"
 msgstr ""
 
 msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
 msgstr ""

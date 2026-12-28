@@ -101,6 +101,12 @@ msgstr ""
 msgid "Incoming server"
 msgstr ""
 
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgstr ""
+
 msgid "Enter a client ID first, and the endpoints for a custom provider."
 msgstr ""
 
@@ -316,10 +322,4 @@ msgid "End repeat"
 msgstr ""
 
 msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Last day"
 msgstr ""

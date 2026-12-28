@@ -362,14 +362,14 @@ msgstr "Görünüm"
 msgid "Edit as New Message"
 msgstr "Yeni İleti Olarak Düzenle"
 
-msgid "View Source"
-msgstr "Kaynağı Görüntüle"
-
 msgid "Save as File…"
 msgstr "Dosya Olarak Kaydet…"
 
 msgid "More"
 msgstr "Daha Fazla"
+
+msgid "View Source"
+msgstr "Kaynağı Görüntüle"
 
 msgid "Import…"
 msgstr "İçe Aktar…"
@@ -3750,6 +3750,14 @@ msgstr "Mbox Dosyalarını İçe Aktar"
 
 msgid "Import Maildir Folders"
 msgstr "Maildir Klasörlerini İçe Aktar"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "{email} yerine {address} olarak oturum açıldı."

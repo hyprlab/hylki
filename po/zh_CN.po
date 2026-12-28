@@ -383,14 +383,14 @@ msgstr "查看"
 msgid "Edit as New Message"
 msgstr "作为新邮件编辑"
 
-msgid "View Source"
-msgstr "查看源代码"
-
 msgid "Save as File…"
 msgstr "另存为文件…"
 
 msgid "More"
 msgstr "更多"
+
+msgid "View Source"
+msgstr "查看源代码"
 
 msgid "Import…"
 msgstr "导入…"
@@ -3620,6 +3620,14 @@ msgstr "导入 Mbox 文件"
 
 msgid "Import Maildir Folders"
 msgstr "导入 Maildir 文件夹"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "已登录为 {address}，而非 {email}。"

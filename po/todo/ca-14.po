@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
 msgid "No Tasks"
 msgstr ""
 
@@ -325,11 +331,3 @@ msgstr ""
 
 msgid "Message sent, but saving it to On This Computer failed: {e}"
 msgstr ""
-
-msgid "Could not open the folders on this computer: {e}"
-msgstr ""
-
-msgid "Reading {n} message…"
-msgid_plural "Reading {n} messages…"
-msgstr[0] ""
-msgstr[1] ""

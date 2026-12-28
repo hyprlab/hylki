@@ -142,6 +142,12 @@ msgstr ""
 msgid "Incoming server"
 msgstr ""
 
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgstr ""
+
 msgid "Enter a client ID first, and the endpoints for a custom provider."
 msgstr ""
 
@@ -325,13 +331,4 @@ msgid "Loading the calendar list"
 msgstr ""
 
 msgid "Could not read the calendars: {e}"
-msgstr ""
-
-msgid "Loading calendar: {names}"
-msgid_plural "Loading calendars: {names}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Could not save the change to {calendar}: {e}"
 msgstr ""

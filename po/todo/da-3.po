@@ -109,6 +109,12 @@ msgstr ""
 msgid "Run only when you apply filters"
 msgstr ""
 
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgstr ""
+
 msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
 msgstr ""
 
@@ -320,10 +326,4 @@ msgid "S/MIME Certificates"
 msgstr ""
 
 msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "One Color"
-msgstr ""
-
-msgid "Import All…"
 msgstr ""

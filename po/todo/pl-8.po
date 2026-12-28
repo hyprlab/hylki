@@ -83,6 +83,12 @@ msgstr ""
 msgid "Import Maildir Folders"
 msgstr ""
 
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgstr ""
+
 msgid "Signed in as {address}, not {email}."
 msgstr ""
 
@@ -324,10 +330,4 @@ msgstr[1] ""
 msgstr[2] ""
 
 msgid "Version {n}"
-msgstr ""
-
-msgid "No preview available"
-msgstr ""
-
-msgid "Type"
 msgstr ""

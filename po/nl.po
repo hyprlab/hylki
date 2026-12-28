@@ -362,14 +362,14 @@ msgstr "Bekijk"
 msgid "Edit as New Message"
 msgstr "Bewerken als nieuw bericht"
 
-msgid "View Source"
-msgstr "Bron bekijken"
-
 msgid "Save as File…"
 msgstr "Opslaan als bestand…"
 
 msgid "More"
 msgstr "Meer"
+
+msgid "View Source"
+msgstr "Bron bekijken"
 
 msgid "Import…"
 msgstr "Importeren…"
@@ -3751,6 +3751,14 @@ msgstr "Importeer Mbox-bestanden"
 
 msgid "Import Maildir Folders"
 msgstr "Maildir-mappen importeren"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Aangemeld als {address}, niet als {email}."

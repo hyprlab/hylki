@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Use this address book"
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
@@ -320,10 +326,4 @@ msgid "Canceled"
 msgstr ""
 
 msgid "Organized by {name}"
-msgstr ""
-
-msgid "Tells the organizer you will be there"
-msgstr ""
-
-msgid "Tells the organizer you might be there"
 msgstr ""

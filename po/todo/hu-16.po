@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The sender’s key was taken from the message."
+msgstr ""
+
+msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
+msgstr ""
+
 msgid "Fetch Sender’s Key"
 msgstr ""
 
@@ -312,10 +318,4 @@ msgid "Check the settings"
 msgstr ""
 
 msgid "Sends a test sentence to the server."
-msgstr ""
-
-msgid "Check"
-msgstr ""
-
-msgid "Checking…"
 msgstr ""

@@ -397,14 +397,14 @@ msgstr "Vista"
 msgid "Edit as New Message"
 msgstr "Modifica come nuovo messaggio"
 
-msgid "View Source"
-msgstr "Visualizza sorgente"
-
 msgid "Save as File…"
 msgstr "Salva come file…"
 
 msgid "More"
 msgstr "Altro"
+
+msgid "View Source"
+msgstr "Visualizza sorgente"
 
 msgid "Import…"
 msgstr "Importa…"
@@ -3772,6 +3772,14 @@ msgstr "Importa file Mbox"
 
 msgid "Import Maildir Folders"
 msgstr "Importa cartelle Maildir"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Accesso effettuato come {address}, non come {email}."

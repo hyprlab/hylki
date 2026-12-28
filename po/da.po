@@ -394,14 +394,14 @@ msgstr "Vis"
 msgid "Edit as New Message"
 msgstr "Rediger som ny meddelelse"
 
-msgid "View Source"
-msgstr "Vis kildekode"
-
 msgid "Save as File…"
 msgstr "Gem som fil…"
 
 msgid "More"
 msgstr "Mere"
+
+msgid "View Source"
+msgstr "Vis kildekode"
 
 msgid "Import…"
 msgstr "Importér…"
@@ -3779,6 +3779,14 @@ msgstr "Importér mbox-filer"
 
 msgid "Import Maildir Folders"
 msgstr "Importér Maildir-mapper"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Logget ind som {address}, ikke {email}."

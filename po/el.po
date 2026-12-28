@@ -401,14 +401,14 @@ msgstr "Προβολή"
 msgid "Edit as New Message"
 msgstr "Επεξεργασία ως νέο μήνυμα"
 
-msgid "View Source"
-msgstr "Προβολή πηγαίου κώδικα"
-
 msgid "Save as File…"
 msgstr "Αποθήκευση ως αρχείο…"
 
 msgid "More"
 msgstr "Περισσότερα"
+
+msgid "View Source"
+msgstr "Προβολή πηγαίου κώδικα"
 
 msgid "Import…"
 msgstr "Εισαγωγή…"
@@ -3959,6 +3959,14 @@ msgstr "Εισαγωγή αρχείων Mbox"
 
 msgid "Import Maildir Folders"
 msgstr "Εισαγωγή φακέλων Maildir"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Συνδεθήκατε ως {address}, όχι ως {email}."

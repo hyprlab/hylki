@@ -362,14 +362,14 @@ msgstr "Visualitza"
 msgid "Edit as New Message"
 msgstr "Edita com a missatge nou"
 
-msgid "View Source"
-msgstr "Mostra el codi font"
-
 msgid "Save as File…"
 msgstr "Desa com a fitxer…"
 
 msgid "More"
 msgstr "Més"
+
+msgid "View Source"
+msgstr "Mostra el codi font"
 
 msgid "Import…"
 msgstr "Importa…"
@@ -3687,6 +3687,14 @@ msgid "Import Mbox Files"
 msgstr ""
 
 msgid "Import Maildir Folders"
+msgstr ""
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
 msgstr ""
 
 msgid "Signed in as {address}, not {email}."

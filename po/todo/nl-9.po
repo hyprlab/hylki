@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Search and Selection"
+msgstr ""
+
+msgid "Swipe Actions"
+msgstr ""
+
 msgid "Show actions in the message list"
 msgstr ""
 
@@ -316,11 +322,4 @@ msgid "Cloud"
 msgstr ""
 
 msgid "Sun"
-msgstr ""
-
-msgid "Moon"
-msgstr ""
-
-#. Signs.
-msgid "Shield"
 msgstr ""

@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
 msgid "Tells the organizer you might be there"
 msgstr ""
 
@@ -323,10 +329,4 @@ msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at 
 msgstr ""
 
 msgid "This account may not send from {address}. Your organization gives that right in Exchange."
-msgstr ""
-
-msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
-msgstr ""
-
-msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
 msgstr ""

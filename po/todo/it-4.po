@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "OpenPGP key passed on in someone else’s encrypted mail."
+msgstr ""
+
 msgid "Cannot Merge an Encrypted Message"
 msgstr ""
 
@@ -315,10 +321,4 @@ msgid "Reader View shows the text alone, without the sender’s layout, colors a
 msgstr ""
 
 msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-
-msgid "Message zoom. Click to go back to the default."
-msgstr ""
-
-msgid "Tells the organizer you will be there"
 msgstr ""
