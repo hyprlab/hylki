@@ -56,6 +56,11 @@ switch brings one into Hylki. An account added in GNOME Settings while Hylki
 is open joins the list as soon as GNOME announces it; the refresh button
 beside **Add Account…** looks again at once.
 
+On a desktop without GNOME Settings, such as Linux Mint, the accounts are set
+up in the desktop's own **Online Accounts** app, from the
+`gnome-online-accounts-gtk` package. **Open Online Accounts** opens it, except
+from the Flatpak, which cannot start it: open it from your apps there.
+
 GNOME keeps such an account's address, servers and password, and Hylki
 follows it. The password is read from GNOME Online Accounts each time the
 account connects, and server changes made in GNOME Settings are picked up

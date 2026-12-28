@@ -67,15 +67,40 @@ fn sign_in(
     });
 }
 
-/// Open GNOME Settings → Online Accounts. Uses D-Bus app activation so it works
-/// both natively and inside a Flatpak (with `--talk-name=org.gnome.Settings`);
-/// falls back to the CLI on non-GNOME/older setups.
+/// Open Online Accounts: GNOME Settings by D-Bus, which works inside a
+/// Flatpak too (with `--talk-name=org.gnome.Settings`), else by its command,
+/// else the app Linux Mint and other desktops have for it (#882). No sandbox
+/// can start that one, so the user is told where to find it.
 pub(crate) fn open_online_accounts() {
-    if activate_online_accounts_panel().is_err() {
-        let _ = std::process::Command::new("gnome-control-center")
-            .arg("online-accounts")
-            .spawn();
+    if activate_online_accounts_panel().is_ok()
+        || start_program("gnome-control-center online-accounts")
+        || start_program("gnome-online-accounts-gtk")
+    {
+        return;
     }
+    tracing::warn!("nothing here opens Online Accounts");
+    crate::ui::dialog::alert(
+        relm4::main_application().active_window().as_ref(),
+        &i18n("Could Not Open Online Accounts"),
+        &i18n("Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."),
+    );
+}
+
+/// Start a program of the desktop's. Answers whether it is there and started.
+fn start_program(command: &str) -> bool {
+    use gtk::gio;
+    let program = command.split(' ').next().unwrap_or(command);
+    if gtk::glib::find_program_in_path(program).is_none() {
+        return false;
+    }
+    let context = gtk::gdk::Display::default().map(|d| d.app_launch_context());
+    let started =
+        gio::AppInfo::create_from_commandline(command, None, gio::AppInfoCreateFlags::NONE)
+            .and_then(|app| app.launch(&[], context.as_ref()));
+    if let Err(e) = &started {
+        tracing::warn!("{program} did not start: {e}");
+    }
+    started.is_ok()
 }
 
 fn activate_online_accounts_panel() -> Result<(), gtk::glib::Error> {
