@@ -11,10 +11,10 @@ float kept(vec2 at) {
     return (h.r * 65280.0 + h.g * 255.0) / 65535.0;
 }
 
-// How much of the sun reaches a place, and how much of it still does a hand
+// How much of the sun gets past the wood to a place, and how much of it still does a hand
 // deep in snow. Its shadows are softer the further off what throws them is, and
 // never harder than `least`, in meters.
-vec2 sun_at(vec3 p, float least) {
+vec2 past_wood(vec3 p, float least) {
     vec3 s = from_sun(p + SUN * 0.035);
     vec2 rim = abs(s.xy - 0.5);
     float in_ = smoothstep(0.495, 0.45, max(rim.x, rim.y));
@@ -34,6 +34,11 @@ vec2 sun_at(vec3 p, float least) {
         sum += 1.0 - smoothstep(vec2(0.0), vec2(0.05, 0.20), vec2(d));
     }
     return mix(vec2(0.55), sum / 16.0, in_);
+}
+
+// The same past the wood and the birds in it.
+vec2 sun_at(vec3 p, float least) {
+    return past_wood(p, least) * past_birds(p, 0.004, 6.2831853 * hashed(gl_FragCoord.xy));
 }
 
 // What a level white place gets of the sun.

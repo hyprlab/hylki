@@ -14,6 +14,7 @@ use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms};
 use super::birds::{self, Body, Kind};
+use super::casts::{Casts, Parts, CASTS};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
 use super::flock::{self, Bird};
@@ -187,7 +188,7 @@ impl Programs {
             bird: program(gl, "birds", &[include_str!("firs/bird.vert")], &[MADE, KINDS, include_str!("firs/bird.frag")])?,
             coat: over("coats", &[KINDS, AIR, TURNED, FRAME, include_str!("ultra/skin.glsl"), include_str!("firs/coat.frag")])?,
             guess: over("guessed light", &[AIR, SHADES, include_str!("firs/guess.frag")])?,
-            light: over("light", &[AIR, include_str!("firs/light.frag")])?,
+            light: over("light", &[AIR, CASTS, include_str!("firs/light.frag")])?,
             beams: over("beams", &[AIR, SHADES, include_str!("firs/beams.frag")])?,
             falls: program(gl, "snow", &[AIR, SHADES, include_str!("firs/falls.vert")], &[include_str!("firs/falls.frag")])?,
         })
@@ -248,7 +249,8 @@ pub(super) struct Firs {
     stand: Stand,
     land: [Mesh; 2],
     /// The parts of each kind of bird, and the skin of one that has it.
-    birds: Vec<(Vec<Mesh>, Mesh)>,
+    birds: Vec<Parts>,
+    casts: Casts,
     square: Mesh,
     programs: Programs,
     shades: [Shade; 2],
@@ -280,6 +282,7 @@ impl Firs {
             stand: Stand::new(gl, &built.drawn)?,
             land: [mesh(&built.land[0])?, mesh(&built.land[1])?],
             birds: built.bodies.iter().map(|b| Ok((b.parts.iter().map(mesh).collect::<Result<_, String>>()?, mesh(&b.skin)?))).collect::<Result<_, String>>()?,
+            casts: Casts::new(gl, AIR)?,
             square: gl.grid(1)?,
             programs: Programs::new(gl)?,
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
@@ -303,8 +306,8 @@ impl Firs {
         self.tracer.choose(gl, &mut self.sheets, wanted, build);
     }
 
-    /// Nothing but the birds and the tips of the boughs moves: the shadows are
-    /// drawn once.
+    /// Nothing but the birds and the tips of the boughs moves: these shadows
+    /// are drawn once, and those of the birds are in casts.rs.
     fn draw_shade(&self, shot: &Shot, shade: &Shade, sun: &[f32; 16]) {
         let gl = shot.frame.gl;
         // SAFETY: plain state on the current context.
@@ -382,15 +385,10 @@ impl Firs {
         let Some(sheets) = &self.sheets else { return Ok(()) };
         if let Some(guess) = &sheets.guess {
             let u = shot.flat(&self.programs.guess);
-            let mut balls = [[0.0; 4]; 8];
-            for (ball, pose) in balls.iter_mut().zip(poses) {
-                *ball = [pose.mid[0], pose.mid[1], pose.mid[2], pose.wide];
-            }
             u.picture("uPlace", 0, Some(&sheets.place))
                 .picture("uFaces", 1, Some(&sheets.glow))
                 .picture("uWas", 2, Some(&sheets.held[1 - shot.now()]))
                 .f("uBright", bright(frame.secs))
-                .v4s("uBirds", &balls)
                 .i("uMany", if self.lean { 2 } else { 4 });
             self.sunlit(&u, 3, suns);
             guess.fill(gl, &self.square);
@@ -451,6 +449,7 @@ impl Set for Firs {
                 self.draw_shade(&shot, shade, sun);
             }
         }
+        self.casts.draw(gl, &self.birds, &self.built.birds, &poses);
         if let Some(sheets) = &self.sheets {
             self.draw_first(&shot, sheets, &poses);
         }
@@ -464,6 +463,7 @@ impl Set for Firs {
             u.picture(name, unit as u32, Some(&picture));
         }
         u.table("uBlock", 5, self.block).f("uBright", bright(frame.secs));
+        self.casts.show(&u, 6, true);
         s.lights.fill(gl, &self.square);
         let u = shot.with(&self.programs.beams);
         u.picture("uPlace", 0, Some(&s.place)).table("uBlock", 1, self.block).f("uBright", bright(frame.secs));
@@ -494,6 +494,7 @@ impl Set for Firs {
         self.tracer.close(gl);
         self.settle.close(gl);
         self.programs.close(gl);
+        self.casts.close(gl);
         for shade in self.shades {
             shade.close(gl);
         }

@@ -14,6 +14,7 @@ uniform vec3 uUp;
 uniform vec2 uSize;
 uniform float uSecs;
 uniform float uBright;
+uniform float uTurn;
 out vec4 oColor;
 
 const float PI = 3.14159265;
@@ -27,7 +28,12 @@ vec3 unfold(vec2 e) {
 vec3 lit(ivec2 at, bool drowned) {
     vec4 place = texelFetch(uPlace, at, 0), base = texelFetch(uBase, at, 0), faces = texelFetch(uFaces, at, 0);
     vec4 sun = texelFetch(uSunNow, at, 0), light = texelFetch(uLightNow, at, 0);
-    vec3 n = unfold(faces.xy), dir = normalize(place.xyz - uEye), beam = SUNBEAM * uBright * sun.r;
+    vec3 n = unfold(faces.xy), dir = normalize(place.xyz - uEye);
+    // The light was gathered over many pictures, without the birds: theirs is
+    // the shadow of this one.
+    float turn = 6.2831853 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))) + uTurn * 0.61803399);
+    vec3 beam = SUNBEAM * uBright * sun.r * past_birds(place.xyz + n * 0.003, 0.003, turn);
+    if (place.w < 2.0) light.rgb *= beside_birds(place.xyz, n);
     float gloss = drowned ? min(faces.z, 0.3) : faces.z, to = dot(n, SUN), toward = max(dot(dir, SUN), 0.0);
     vec3 c;
     if (base.a >= 0.999) {

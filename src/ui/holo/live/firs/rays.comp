@@ -76,6 +76,9 @@ void main() {
         float r = -0.022 * log(1.0 - 0.95 * u.x), a = 2.0 * PI * u.y;
         from += around(n) * vec3(r * cos(a), r * sin(a), 0.004);
     }
+    // Light is gathered over many pictures, and a bird is gone before that:
+    // casts.glsl has what it keeps off.
+    gMeets = 1u;
     float sun = free_(from, toward_sun(deal(1)), 95.0) ? 1.0 : 0.0;
     // One more ray for each point: by turns for the light from all around and
     // for what is mirrored. Points side by side do not have the same turn.
@@ -105,6 +108,7 @@ void main() {
         way += n * max(0.05 - dot(way, n), 0.0);
         reach = 40.0;
     }
+    if (bird || !around_) gMeets = 0xFFu;
     vec3 c = seen(from, normalize(way), reach, gone);
     imageStore(sun_, at, vec4(sun, around_ ? vec3(shines || drowned ? -1.0 : 0.0) : min(c, vec3(8.0))));
     imageStore(light_, at, around_ ? vec4(min(c, vec3(4.0)), min(gone / 0.45, 1.0)) : vec4(0.0, 0.0, 0.0, -1.0));

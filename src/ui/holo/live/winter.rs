@@ -7,6 +7,7 @@ use glow::HasContext;
 
 use super::super::gl::{Canvas, Gl, Mesh, Program, Table, Uniforms};
 use super::bare::{beech, berried, birch, boulder, bush, fallen, pebble, straw, stump};
+use super::casts::Casts;
 use super::clouds::{self, SIDE};
 use super::conifers::{pine, spruce, Habit, Seen};
 use super::eye::Eye;
@@ -24,7 +25,7 @@ const OVER: &str = include_str!("over.glsl");
 /// The light is that of the fine wood.
 const LIGHT: &str = concat!(include_str!("firs/air.glsl"), include_str!("winter.glsl"));
 const KINDS: &str = include_str!("winter.kinds.glsl");
-const AIR: &str = concat!(include_str!("firs/air.glsl"), include_str!("winter.glsl"), include_str!("winter.air.glsl"));
+const AIR: &str = concat!(include_str!("firs/air.glsl"), include_str!("winter.glsl"), include_str!("casts.glsl"), include_str!("winter.air.glsl"));
 
 /// What the sun is made to see of it all: corner and size.
 const SHADED: [f32; 4] = [-36.0, -17.0, 66.0, 36.0];
@@ -185,6 +186,7 @@ pub(super) struct Winter {
     air: Program,
     flock: Vec<Bird>,
     birds: haunts::Drawn,
+    casts: Casts,
     shade: Canvas,
     depth: Option<Canvas>,
     /// The wood on its head, as the creek shows it.
@@ -224,6 +226,7 @@ impl Winter {
             air: program(gl, "winter air", &[sees], &[OVER, AIR, include_str!("winter.air.frag")])?,
             flock: built.birds.flock.clone(),
             birds: haunts::Drawn::new(gl, &built.birds)?,
+            casts: Casts::new(gl, LIGHT)?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
             depth: None,
             mirror: None,
@@ -247,6 +250,8 @@ impl Winter {
             .f("uDown", if mirrored { -1.0 } else { 1.0 })
             .f("uFlat", 0.0)
             .v2("uSize", size.0 as f32, size.1 as f32);
+        // What the creek shows is kept too long for them.
+        self.casts.show(&u, 4, !mirrored);
         u
     }
 
@@ -304,16 +309,16 @@ impl Set for Winter {
         }
         let detail = frame.plenty.detail;
         let poses: Vec<Pose> = self.flock.iter().map(|b| b.pose(frame.secs)).collect();
-        // Nothing but the boughs moves, and they hardly do.
+        self.casts.draw(gl, &self.birds.bodies, &self.flock, &poses);
+        // SAFETY: as above.
+        unsafe { gl.raw.enable(glow::DEPTH_TEST) };
+        // Of the wood nothing but the boughs moves, and they hardly do.
         if self.taken.is_multiple_of(RENEWED) {
             gl.onto(&self.shade);
             let u = self.with(frame, &self.far, (SHADE_SIDE, SHADE_SIDE));
             u.f("uFlat", 1.0);
             self.stand.show(&u, 2);
             self.stand.draw(gl, &u, detail);
-            let u = self.with(frame, &self.birds.far, (SHADE_SIDE, SHADE_SIDE));
-            u.f("uFlat", 1.0);
-            self.birds.draw(gl, &u, &self.flock, &poses, true);
             gl.settle(&self.shade);
         }
         let half = ((frame.size.0 / 2).max(4), (frame.size.1 / 2).max(4));
@@ -341,7 +346,7 @@ impl Set for Winter {
         gl.onto(picture);
         self.draw_woods(frame, frame.size, false);
         let u = self.with(frame, &self.birds.seen, frame.size);
-        self.birds.draw(gl, &u, &self.flock, &poses, false);
+        self.birds.draw(gl, &u, &self.flock, &poses);
         // SAFETY: as above.
         unsafe {
             gl.raw.enable(glow::BLEND);
@@ -368,6 +373,7 @@ impl Set for Winter {
         }
         self.stand.close(gl);
         self.birds.close(gl);
+        self.casts.close(gl);
         gl.drop_table(self.block);
         for c in [Some(self.shade), self.depth, self.mirror].into_iter().flatten() {
             gl.drop_canvas(c);

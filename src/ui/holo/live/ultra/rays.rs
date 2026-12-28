@@ -149,6 +149,9 @@ impl Rays {
     /// good part of a second, and can be done on any thread.
     pub(in super::super) fn new(on: (Shares, Ids), shapes: &[(&Shape, u32)], things: &[Thing], more: usize, how: &Follows) -> Result<Self, String> {
         let card = Card::new(on)?;
+        let nothing = nothing();
+        let shapes: Vec<_> = shapes.iter().map(|(s, how)| (if s.order.is_empty() { &nothing } else { *s }, *how)).collect();
+        let shapes = &shapes[..];
         // SAFETY: plain calls on a device this owns, each with what the
         // specification wants of it.
         unsafe {
@@ -203,7 +206,7 @@ impl Rays {
             let turn = |n: usize| -> Result<Turn, String> {
                 let input = vk::BufferUsageFlags::ACCELERATION_STRUCTURE_BUILD_INPUT_READ_ONLY_KHR;
                 let all = card.buffer((room * size_of::<vk::AccelerationStructureInstanceKHR>()) as u64, input, true)?;
-                let list: Vec<_> = things.iter().map(|t| placed(&trees, t)).collect();
+                let list: Vec<_> = things.iter().map(|t| placed(&trees, t, 0xFF)).collect();
                 all.write(0, &list);
                 Ok(Turn {
                     commands: commands[n],
@@ -286,7 +289,7 @@ impl Rays {
         // as long as this does.
         unsafe {
             d.wait_for_fences(&[turn.done], true, 2_000_000_000).map_err(said)?;
-            let mut list: Vec<_> = moving.take(self.room - self.still).map(|t| placed(&self.shapes, &t)).collect();
+            let mut list: Vec<_> = moving.take(self.room - self.still).map(|t| placed(&self.shapes, &t, 2)).collect();
             let count = (self.still + list.len()) as u32;
             if !list.is_empty() {
                 turn.things.write((self.still * size_of::<vk::AccelerationStructureInstanceKHR>()) as u64, &list);
@@ -362,10 +365,18 @@ impl Rays {
     }
 }
 
-fn placed(shapes: &[Tree], thing: &Thing) -> vk::AccelerationStructureInstanceKHR {
+/// What a ray that meets it is told: its shape and its color, in the 24 bits
+/// there are for that.
+fn named(thing: &Thing) -> u32 {
+    debug_assert!(thing.shape < 1 << 16 && thing.hue < 1 << 8);
+    thing.shape as u32 | thing.hue << 16
+}
+
+/// `mask` says which rays meet it: 0xFF is all of them.
+fn placed(shapes: &[Tree], thing: &Thing, mask: u8) -> vk::AccelerationStructureInstanceKHR {
     vk::AccelerationStructureInstanceKHR {
         transform: vk::TransformMatrixKHR { matrix: thing.stands },
-        instance_custom_index_and_mask: vk::Packed24_8::new(thing.shape as u32 | thing.hue << 7, 0xFF),
+        instance_custom_index_and_mask: vk::Packed24_8::new(named(thing), mask),
         instance_shader_binding_table_record_offset_and_flags: vk::Packed24_8::new(0, vk::GeometryInstanceFlagsKHR::TRIANGLE_FACING_CULL_DISABLE.as_raw() as u8),
         acceleration_structure_reference: vk::AccelerationStructureReferenceKHR { device_handle: shapes[thing.shape].address },
     }
@@ -401,6 +412,15 @@ unsafe fn once(card: &Card, pool: vk::CommandPool, record: impl FnOnce(vk::Comma
     d.queue_wait_idle(card.queue).map_err(said)?;
     d.free_command_buffers(pool, &commands);
     Ok(())
+}
+
+/// What stands for a shape that has nothing to it, as the crest of a dove: a
+/// tree is not built of no points. No ray meets a face without a size.
+fn nothing() -> Shape {
+    let mut one = Shape::default();
+    let at = one.point([0.0; 3], [0.0, 0.0, 1.0], [0.0; 4]);
+    one.face(at, at, at);
+    one
 }
 
 /// The lists the shader looks up what a ray has hit in.
@@ -566,6 +586,16 @@ mod tests {
     fn the_compiled_shader_is_up_to_date() {
         assert_eq!(sum(&[TRACING, include_str!("water.glsl"), include_str!("rays.comp")]), include_str!("rays.sum").trim());
         assert_eq!(words(compiled())[0], 0x0723_0203);
+    }
+
+    #[test]
+    fn a_ray_is_told_which_of_many_shapes_it_met() {
+        let stands = [0.0; 12];
+        for (shape, hue) in [(0, 0), (127, 1), (300, 15), (65_535, 255)] {
+            let what = named(&Thing { shape, hue, stands });
+            assert_eq!((what & 0xFFFF, what >> 16 & 0xFF, what >> 24), (shape as u32, hue, 0));
+        }
+        assert!(!nothing().order.is_empty() && !nothing().points.is_empty());
     }
 
     #[test]

@@ -30,6 +30,9 @@ void main() {
     // Well settled places keep their fine shadows.
     float lets = mix(1.0, 0.16, smoothstep(6.0, 48.0, age)), sharp = mix(1.0, 0.05, smoothstep(3.0, 12.0, age));
     if (uStep > 2) sharp *= 0.35;
+    // What something quick has just laid bare has one look at the light, which
+    // may be far off: it takes what those around it have, bright or dark.
+    float bare = 4.0 * smoothstep(5.0, 1.0, age);
     vec4 a = sun, b = light;
     float wa = 1.0, wb = 1.0, own = dot(light.rgb, vec3(0.3, 0.5, 0.2));
     for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
@@ -42,7 +45,7 @@ void main() {
         float same = exp(-abs(dot(d, n)) / (pixel * reach * 0.9 + 0.002) - dot(d, d) / (pixel * pixel * reach * reach * 90.0));
         same *= pow(max(dot(n, unfold(texelFetch(uFaces, q, 0).zw)), 0.0), 8.0) * (x == 0 || y == 0 ? 0.7 : 0.5);
         vec4 s = texelFetch(uSunNow, q, 0), l = texelFetch(uLightNow, q, 0);
-        float to = same * sharp, all = same * lets * exp(-abs(dot(l.rgb, vec3(0.3, 0.5, 0.2)) - own) / (0.6 * own + 0.04));
+        float to = same * sharp, all = same * lets * exp(-abs(dot(l.rgb, vec3(0.3, 0.5, 0.2)) - own) / (0.6 * own + 0.04 + bare));
         a += s * to;
         wa += to;
         b += l * all;

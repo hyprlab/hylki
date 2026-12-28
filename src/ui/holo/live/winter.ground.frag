@@ -21,7 +21,7 @@ void main() {
     n = normalize(n + lumps * 0.9 * (grain(vAt * 5.5).gar - vec3(0.45)) * near);
     vec2 sunny = sun_at(vAt, 0.090);
     float sun = sunny.x * vTint.y, through = sunny.y * mix(1.0, vTint.y, 0.5);
-    float open = vTint.z * (1.0 - 0.55 * vTint.x);
+    float open = vTint.z * (1.0 - 0.55 * vTint.x) * beside_birds(vAt, n);
     vec3 light = snowy(n, dir, open, sun, through * 0.55);
     light += crystals(vAt, dir, far, sun);
     // Needles and scales of cones the trees let fall.

@@ -14,7 +14,6 @@ uniform float uTurn;
 uniform float uBright;
 uniform float uFresh;
 uniform int uMany;       // how often it looks, each picture
-uniform vec4 uBirds[8];  // the middle of each, and how large it is
 ON(0) out vec4 oBase;
 ON(1) out vec4 oFaces;
 
@@ -91,16 +90,6 @@ void main() {
     else if (within(as_sun(uFromSunFar, p))) sun = free_(uShadeFar, uFromSunFar, p, least, 0.14 + 0.004 * far);
     // A bird's own body is in the way of what faces away from the sun.
     if (bird) sun *= smoothstep(-0.25, 0.15, dot(n, SUN)) * 0.9 + 0.1;
-    // The birds are not in the sun's pictures: each is a ball in its way.
-    float shut = 1.0;
-    for (int i = 0; i < 8; i++) {
-        vec4 b = uBirds[i];
-        vec3 to = b.xyz - place.xyz;
-        float d = dot(to, SUN), r = 0.42 * b.w, l = length(to);
-        if (b.w <= 0.0 || bird && l < b.w * 1.6) continue;
-        if (d > 0.0) sun *= smoothstep(0.80, 1.15, length(to - SUN * d) / (r + 0.004 * d));
-        shut *= 1.0 - 0.75 * clamp(dot(n, to / l), 0.0, 1.0) * min(r * r / (l * l), 1.0);
-    }
     vec3 side = normalize(abs(n.z) < 0.9 ? cross(vec3(0.0, 0.0, 1.0), n) : cross(vec3(1.0, 0.0, 0.0), n)), other = cross(n, side);
     vec3 light = vec3(0.0);
     float open = 0.0;
@@ -125,7 +114,6 @@ void main() {
         light += mix(tint, beyond(way, uBright) * deep, free_);
         open += free_;
     }
-    light *= shut;
     vec3 mirrored = vec3(0.0);
     if (drowned) {
         vec3 on = uEye - dir * (uEye.z / dir.z);

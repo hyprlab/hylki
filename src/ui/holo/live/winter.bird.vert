@@ -4,7 +4,6 @@ in vec3 aNormal;
 in vec4 aTint;           // what it is and how open it lies, across, its color, along
 uniform mat4 uSee;
 uniform vec4 uIs[3];
-uniform float uFlat;     // 1 as the sun sees it
 uniform int uBends;      // 1 for a skin, which is held in several places
 uniform vec4 uHeld[33];
 out vec3 vAt;
@@ -27,6 +26,5 @@ void main() {
     vFaces = vec3(dot(is[0].xyz, aNormal), dot(is[1].xyz, aNormal), dot(is[2].xyz, aNormal));
     vec3 c = vec3(floor(aTint.z / 16384.0), mod(floor(aTint.z / 128.0), 128.0), mod(aTint.z, 128.0)) / 127.0;
     vColor = c * c;
-    vec3 s = from_sun(vAt);
-    gl_Position = uFlat > 0.5 ? vec4(s.xy * 2.0 - 1.0, 1.0 - 2.0 * s.z, 1.0) : uSee * vec4(vAt, 1.0);
+    gl_Position = uSee * vec4(vAt, 1.0);
 }

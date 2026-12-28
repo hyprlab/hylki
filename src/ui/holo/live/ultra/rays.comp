@@ -20,7 +20,7 @@ vec3 seen(vec3 from, vec3 way, float far, vec2 u, out float off) {
     bool any_ = meets(from, way, far, met);
     off = met.off;
     if (!any_) return open_water(way, from.z);
-    uint what = met.what, how = kinds[what & 127u].how;
+    uint what = met.what, how = kinds[what & 0xFFFFu].how;
     vec3 n = met.n;
     vec4 tint = met.tint;
     vec3 base;
@@ -29,7 +29,7 @@ vec3 seen(vec3 from, vec3 way, float far, vec2 u, out float off) {
     } else if (how == 31u) {
         base = vec3(0.62, 0.56, 0.44);
     } else {
-        uint hue = 3u * ((what >> 7u) & 15u);
+        uint hue = 3u * ((what >> 16u) & 15u);
         base = mix(mix(living[hue].rgb, living[hue + 1u].rgb, smoothstep(0.1, 0.7, tint.x)), living[hue + 2u].rgb, 0.6 * tint.w);
     }
     vec3 at = from + way * off;

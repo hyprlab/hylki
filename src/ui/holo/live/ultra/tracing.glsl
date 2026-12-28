@@ -17,6 +17,7 @@ const float PI = 3.14159265;
 
 uint gSeed;
 int gTurn;               // the number of this picture
+uint gMeets = 0xFFu;     // what rays meet: 1 is all but what moves
 
 float roll() {
     gSeed = gSeed * 747796405u + 2891336453u;
@@ -47,7 +48,7 @@ vec3 unfold(vec2 e) {
 
 bool free_(vec3 from, vec3 way, float far) {
     rayQueryEXT ray;
-    rayQueryInitializeEXT(ray, all, gl_RayFlagsTerminateOnFirstHitEXT | gl_RayFlagsOpaqueEXT, 0xFF, from, 0.0, way, far);
+    rayQueryInitializeEXT(ray, all, gl_RayFlagsTerminateOnFirstHitEXT | gl_RayFlagsOpaqueEXT, gMeets, from, 0.0, way, far);
     while (rayQueryProceedEXT(ray)) {}
     return rayQueryGetIntersectionTypeEXT(ray, true) == gl_RayQueryCommittedIntersectionNoneEXT;
 }
@@ -58,13 +59,13 @@ struct Met { float off; uint what; vec3 n; vec4 tint; };
 
 bool meets(vec3 from, vec3 way, float far, out Met met) {
     rayQueryEXT ray;
-    rayQueryInitializeEXT(ray, all, gl_RayFlagsOpaqueEXT, 0xFF, from, 0.0, way, far);
+    rayQueryInitializeEXT(ray, all, gl_RayFlagsOpaqueEXT, gMeets, from, 0.0, way, far);
     while (rayQueryProceedEXT(ray)) {}
     met = Met(far, 0u, vec3(0.0), vec4(0.0));
     if (rayQueryGetIntersectionTypeEXT(ray, true) == gl_RayQueryCommittedIntersectionNoneEXT) return false;
     met.off = rayQueryGetIntersectionTEXT(ray, true);
     met.what = uint(rayQueryGetIntersectionInstanceCustomIndexEXT(ray, true));
-    Made made = kinds[met.what & 127u];
+    Made made = kinds[met.what & 0xFFFFu];
     uint first = made.order + 3u * uint(rayQueryGetIntersectionPrimitiveIndexEXT(ray, true));
     vec2 b = rayQueryGetIntersectionBarycentricsEXT(ray, true);
     vec3 part = vec3(1.0 - b.x - b.y, b);
