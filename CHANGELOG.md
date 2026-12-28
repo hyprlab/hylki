@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.4.0-beta.3 — 2026-12-27
+
+Contacts are synced again on Linux Mint once Evolution is gone, the sidebar of
+a new install is whole and its text no longer flashes when an account
+reconnects, and Arch packagers get ready-made builds.
+
+- **Fixed: Open Online Accounts did nothing on Linux Mint** (#882) and other
+  desktops without GNOME Settings. It now opens the desktop's own Online
+  Accounts app. When there is none to open, or the Flatpak cannot start it, a
+  message says where to find it.
+- **Fixed: no contacts after removing Evolution Data Server** (#882) until you
+  logged out. It keeps running until then, and Hylki left the address books to
+  it. Hylki now takes over as soon as the package is gone.
+- **Builds for Arch packagers** (#889 by bjesus). Each release on GitHub now has
+  a `hylki-<version>-arch-<arch>.tar.zst` for x86_64 and ARM, built against
+  Arch's own libraries, so that an Arch package can be made without compiling
+  Hylki.
+- **View Source is under View** (#887) in the menu of a message in the reading
+  pane, from a right click or its ⋯. It was under **More**.
+- **Fixed: the sidebar of a new install was half there**. Before the first
+  account was added, the account rail was missing, with Attachments, Calendars,
+  Contacts and Settings, and the button to add an account ran across its place.
+  The rail is now there from the start. The button looks like New Message.
+- **Fixed: the folder names in the sidebar flashed** (PR #891 by inryoku) when
+  an account reconnected, most visibly while you were switching folders. The
+  sidebar is no longer redrawn for that, and when it is redrawn, its text keeps
+  its brightness.
+- **Installing Hylki again starts it like a new install**. Settings left over
+  from an earlier install without an account kept the older look, with every
+  button out on the reader's toolbar. They now fold into its ⋯ menu.
+- **Hylki is now described as "A GNOME-native email client"** in the setup
+  wizard, About, the app menu and the packages.
+
 ## 2.4.0-beta.2 — 2026-12-26
 
 Everything in 2.3.2, its security fix for IMAP accounts included, and: whole
@@ -56,13 +89,6 @@ without Evolution, and colors for events in Google calendars.
   works there too, for any CardDAV server. Contacts are read, added, changed
   and deleted, with their photos and groups. A change made offline is sent
   later, and a contact changed in two places is never overwritten.
-- **Fixed: Open Online Accounts did nothing on Linux Mint** (#882) and other
-  desktops without GNOME Settings. It now opens the desktop's own Online
-  Accounts app. When there is none to open, or the Flatpak cannot start it, a
-  message says where to find it.
-- **Fixed: no contacts after removing Evolution Data Server** (#882) until you
-  logged out. It keeps running until then, and Hylki left the address books to
-  it. Hylki now takes over as soon as the package is gone.
 - **The next messages stay in sight as you move through the list with the
   keyboard** (PR #864, by Gabriele Monaco). The arrow keys, Page Up and Page
   Down and the single keys keep two more rows in view past the one you reach,
@@ -75,25 +101,6 @@ without Evolution, and colors for events in Google calendars.
   **Color** row in the event editor was greyed out there. It now offers
   Google's eleven event colors, which show in Google Calendar on the web and
   on your phone too, and colors set there show in Hylki.
-- **Builds for Arch packagers** (#889 by bjesus). Each release on GitHub now has
-  a `hylki-<version>-arch-<arch>.tar.zst` for x86_64 and ARM, built against
-  Arch's own libraries, so that an Arch package can be made without compiling
-  Hylki.
-- **View Source is under View** (#887) in the menu of a message in the reading
-  pane, from a right click or its ⋯. It was under **More**.
-- **Fixed: the sidebar of a new install was half there**. Before the first
-  account was added, the account rail was missing, with Attachments, Calendars,
-  Contacts and Settings, and the button to add an account ran across its place.
-  The rail is now there from the start. The button looks like New Message.
-- **Fixed: the folder names in the sidebar flashed** (PR #891 by inryoku) when
-  an account reconnected, most visibly while you were switching folders. The
-  sidebar is no longer redrawn for that, and when it is redrawn, its text keeps
-  its brightness.
-- **Installing Hylki again starts it like a new install**. Settings left over
-  from an earlier install without an account kept the older look, with every
-  button out on the reader's toolbar. They now fold into its ⋯ menu.
-- **Hylki is now described as "A GNOME-native email client"** in the setup
-  wizard, About, the app menu and the packages.
 
 ## 2.3.2 — 2026-12-26
 

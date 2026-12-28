@@ -2,6 +2,21 @@
 
 Hylki (formerly Vireo) is a GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.4.0-beta.3
+
+### New features:
+
+- Ready-made builds for Arch packagers by @bjesus - (#889)
+- View Source in the View menu of a message - (#887)
+- Installing Hylki again starts it like a new install
+
+### Fixes:
+
+- Open Online Accounts doing nothing on Linux Mint - (#882)
+- no contacts after removing Evolution until you logged out - (#882)
+- folder names flashing when an account reconnected by @yukionr - (#891)
+- the sidebar half there before the first account
+
 ## What's new in 2.4.0-beta.2
 
 ### New features:
