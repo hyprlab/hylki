@@ -110,6 +110,24 @@ pub(super) fn rests(wood: &Wood, all: &[V3]) -> Vec<f32> {
     best
 }
 
+/// How many places for an owl are looked at on a bough.
+const TRIED: usize = 16;
+
+/// Which of an owl's places have room for it: from its breast to its crown no
+/// twig may go through it. On a bough where that is so nowhere, the best one.
+/// `spots` has them bough after bough.
+fn roomy(wood: &Wood, spots: &[(usize, Spot)]) -> Vec<usize> {
+    const TALL: f32 = 0.50;
+    let over: Vec<V3> = (0..7).flat_map(|i| (0..7).map(move |k| [i, k].map(|n| 0.032 * (n as f32 - 3.0)))).filter(|p| p[0].hypot(p[1]) < 0.10).map(|[x, y]| [x, y, TALL]).collect();
+    let found = rests(wood, &spots.iter().flat_map(|(_, s)| over.iter().map(|p| add(s.at, *p))).collect::<Vec<_>>());
+    let mut all: Vec<(usize, usize)> = spots.iter().zip(found.chunks(over.len())).map(|((n, s), z)| (z.iter().filter(|z| **z > s.at[2] + 0.02).count(), *n)).collect();
+    all.chunks_mut(TRIED).flat_map(|bough| {
+        bough.sort_unstable();
+        let free = bough.iter().filter(|(crowded, _)| *crowded == 0).count();
+        bough.iter().take(free.max(1)).map(|(_, n)| *n).collect::<Vec<_>>()
+    }).collect()
+}
+
 /// The snow near by, and where on it nothing stands.
 pub(super) struct Lawn {
     free: Vec<bool>,
@@ -163,7 +181,7 @@ pub(super) fn perches(wood: &Wood, lawn: &Lawn, dice: &mut Dice) -> Vec<Spot> {
     let mut spots = Vec::new();
     for (n, limb) in wood.limbs.iter().enumerate() {
         let owls = wood.owls.contains(&n);
-        let (from, to, many) = if owls { (0.24, 0.52, 4) } else { (0.26, 0.92, 9) };
+        let (from, to, many) = if owls { (0.22, 0.58, TRIED) } else { (0.26, 0.92, 9) };
         for k in 0..many {
             let (at, way) = limb_at(n, limb, from + (to - from) * (k as f32 + 0.8 * dice.roll()) / many as f32);
             // Across it, one way or the other.
@@ -203,6 +221,7 @@ pub(super) fn perches(wood: &Wood, lawn: &Lawn, dice: &mut Dice) -> Vec<Spot> {
     };
     let asked: Vec<V3> = spots.iter().flat_map(|s| (0..5).map(move |k| around(s, k))).collect();
     let found = rests(wood, &asked);
+    let roomy = roomy(wood, &spots.iter().copied().enumerate().filter(|(_, s)| s.on == On::Bough).collect::<Vec<_>>());
     let mut good: Vec<Spot> = Vec::new();
     for (n, mut spot) in spots.into_iter().enumerate() {
         let z = &found[5 * n..5 * n + 5];
@@ -211,7 +230,7 @@ pub(super) fn perches(wood: &Wood, lawn: &Lawn, dice: &mut Dice) -> Vec<Spot> {
             if high - low > 0.045 || z[0] < (wood.ground)(spot.at[0], spot.at[1]) + 0.12 {
                 continue;
             }
-        } else if z[0] < spot.at[2] - 0.30 {
+        } else if z[0] < spot.at[2] - 0.30 || spot.on == On::Bough && !roomy.contains(&n) {
             continue;
         }
         // It sinks in a little.

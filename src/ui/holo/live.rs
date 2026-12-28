@@ -54,6 +54,7 @@ mod stroll;
 mod swimmers;
 mod ultra;
 mod vapor;
+mod watcher;
 mod wings;
 mod wildflowers;
 mod winter;

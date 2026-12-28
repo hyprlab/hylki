@@ -28,7 +28,7 @@ impl Built {
 /// The parts of each kind of bird, on the card, and the skin of one that
 /// has it.
 pub(super) struct Drawn {
-    bodies: Vec<(Vec<Mesh>, Option<Mesh>)>,
+    bodies: Vec<(Vec<Mesh>, Mesh)>,
     pub(super) seen: Program,
     /// How far off they are, from the sun.
     pub(super) far: Program,
@@ -39,7 +39,7 @@ impl Drawn {
         let stands = include_str!("../winter.bird.vert");
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
         Ok(Self {
-            bodies: built.bodies.iter().map(|b| Ok((b.parts.iter().map(mesh).collect::<Result<_, String>>()?, b.skin.as_ref().map(mesh).transpose()?))).collect::<Result<_, String>>()?,
+            bodies: built.bodies.iter().map(|b| Ok((b.parts.iter().map(mesh).collect::<Result<_, String>>()?, mesh(&b.skin)?))).collect::<Result<_, String>>()?,
             seen: program(gl, "winter birds", &[LIGHT, stands], &[OVER, AIR, include_str!("../winter.bird.frag")])?,
             far: program(gl, "winter bird shade", &[LIGHT, stands], &[OVER, LIGHT, "#define GROUND\n", include_str!("../winter.far.frag")])?,
         })
@@ -52,13 +52,13 @@ impl Drawn {
             let (parts, skin) = &self.bodies[bird.kind as usize];
             u.i("uBends", 0);
             for (n, (mesh, part)) in parts.iter().zip(&pose.parts).enumerate() {
-                let Some(part) = part.as_ref().filter(|_| skin.is_none() || !is_piece(n)) else { continue };
+                let Some(part) = part.as_ref().filter(|_| !is_piece(n)) else { continue };
                 u.v4s("uIs", &part.fours());
                 gl.draw(mesh);
             }
-            if let (Some(mesh), Some(held)) = (skin, &pose.skin) {
+            if let Some(held) = &pose.skin {
                 u.i("uBends", 1).v4s("uHeld", held.map(|h| h.fours()).as_flattened());
-                gl.draw(mesh);
+                gl.draw(skin);
             }
         }
     }
@@ -66,7 +66,7 @@ impl Drawn {
     pub(super) fn close(self, gl: &Gl) {
         gl.drop_program(self.seen);
         gl.drop_program(self.far);
-        for mesh in self.bodies.into_iter().flat_map(|(parts, skin)| parts.into_iter().chain(skin)) {
+        for mesh in self.bodies.into_iter().flat_map(|(parts, skin)| parts.into_iter().chain([skin])) {
             gl.drop_mesh(mesh);
         }
     }

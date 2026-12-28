@@ -7,7 +7,7 @@
 use super::birds::{frame, mirrored, packed, paint, Kind, Tract, DOWN, VANE};
 use super::conifers::what;
 use super::joints::Stance;
-use super::shape::{add, cross, mix, step, times, unit, Dice, Shape, V3};
+use super::shape::{add, cross, mix, on, step, times, unit, Dice, Shape, V3};
 
 /// How many bones a wing has, how many long feathers its arm and its hand
 /// carry, and how many pieces that makes.
@@ -69,16 +69,37 @@ struct Plume {
     droops: f32,
     kind: f32,
     color: V3,
+    /// Another color it has: in bars this far apart, and at its end.
+    other: V3,
+    apart: f32,
 }
 
 fn plume(shape: &mut Shape, p: &Plume) {
     const LONG: [(f32, f32); 8] = [(0.0, 0.35), (0.15, 0.80), (0.35, 1.0), (0.55, 1.0), (0.74, 0.88), (0.88, 0.62), (0.96, 0.34), (1.0, 0.06)];
     const SOFT: [(f32, f32); 5] = [(0.0, 0.45), (0.35, 0.95), (0.68, 0.95), (0.90, 0.58), (1.0, 0.10)];
-    let rows: &[(f32, f32)] = if p.kind == VANE { &LONG } else { &SOFT };
+    let mut rows: Vec<(f32, f32, f32)> = if p.kind == VANE { &LONG[..] } else { &SOFT }.iter().map(|&(t, w)| (t, w, 0.0)).collect();
+    if p.kind == VANE && p.apart > 0.0 {
+        // Their ends are round, and there are two rows at each edge of a bar.
+        const ROUND: [(f32, f32); 8] = [(0.0, 0.35), (0.15, 0.80), (0.35, 1.0), (0.55, 1.0), (0.74, 0.95), (0.88, 0.82), (0.96, 0.60), (1.0, 0.28)];
+        rows = ROUND.map(|(t, w)| (t, w, 0.0)).into();
+        let wide = |t: f32| on(&ROUND, t);
+        let (apart, soft) = (p.apart / p.long, 0.0014 / p.long);
+        for n in 0..7 {
+            let (from, to) = ((n as f32 + 0.75) * apart, (n as f32 + 1.08) * apart);
+            if to < 0.98 {
+                rows.retain(|(t, ..)| *t < from - soft || *t > to + soft);
+                rows.extend([(from - soft, 0.0), (from + soft, 1.0), (to - soft, 1.0), (to + soft, 0.0)].map(|(t, much)| (t, wide(t), much)));
+            }
+        }
+        rows.sort_by(|a, b| a.0.total_cmp(&b.0));
+    }
     let first = shape.len() as u32;
-    let color = packed(p.color);
-    for &(t, w) in rows {
+    for &(t, w, much) in &rows {
+        let much = if p.apart > 0.0 { much.max(0.8 * step(0.80, 1.0, t)) } else { 0.0 };
         for v in [-1.0_f32, -0.15, 1.0] {
+            // A spot at the end of a small one is on its outer side.
+            let much = if p.kind == VANE || v < 0.0 { much } else { 0.15 * much };
+            let color = packed([0, 1, 2].map(|c| mix(p.color[c], p.other[c], much)));
             // Narrower on the side that meets the air.
             let across = v * w * p.wide * if p.kind == VANE && v < 0.0 { 0.72 } else { 1.0 };
             let arch = 0.22 * p.wide * w * v * v;
@@ -95,11 +116,23 @@ fn plume(shape: &mut Shape, p: &Plume) {
     }
 }
 
+/// The colors of one of the small feathers, above or below, and whether its
+/// end has the second one, as `many` of an owl's do.
+fn cover(kind: Kind, luck: f32, over: f32, many: f32) -> (V3, V3, f32) {
+    let color = paint(kind, Tract::Cover, luck);
+    match (kind, over > 0.0) {
+        (Kind::Owl, true) => (color, [0.620, 0.560, 0.470], f32::from(luck < many)),
+        (Kind::Owl, false) => (paint(kind, Tract::Body, luck), color, 0.0),
+        (_, true) => (color, color, 0.0),
+        _ => (times(color, 1.18), color, 0.0),
+    }
+}
+
 /// A bone in its flesh and its feathers, along x: how thick it is at both
 /// ends, from front to back and from above to below.
 fn bone(kind: Kind, dice: &mut Dice, long: f32, (from, to): (f32, f32)) -> Shape {
     let mut shape = Shape::default();
-    let skin = packed(times(paint(kind, Tract::Cover, [0.0, 0.0, 0.02], 0.5), 0.8));
+    let skin = packed(times(paint(kind, Tract::Cover, 0.5), 0.8));
     let at = |t: f32, a: f32| {
         let r = mix(from, to, t) * (1.0 - (2.0 * t - 1.0).abs().powi(6)).max(0.0).sqrt();
         [long * mix(-0.10, 1.10, t), r * a.cos(), 0.42 * r * a.sin()]
@@ -111,10 +144,10 @@ fn bone(kind: Kind, dice: &mut Dice, long: f32, (from, to): (f32, f32)) -> Shape
         for (over, at_) in [(1.0_f32, 0.75_f32), (1.0, 0.15), (-1.0, 0.75), (-1.0, 0.15)] {
             let r = mix(from, to, n as f32 / many as f32);
             let from = [long * (n as f32 + 0.5) / many as f32, -at_ * r, over * (0.42 * r * (1.0 - at_ * at_).sqrt() + 0.0004)];
-            let color = times(paint(kind, Tract::Cover, [0.0, 0.0, 0.02], dice.roll()), if over > 0.0 { 1.0 } else { 1.15 });
+            let (color, other, apart) = cover(kind, dice.roll(), over, 0.45);
             // They point back across it.
             let first = shape.len();
-            plume(&mut shape, &Plume { from: [0.0; 3], long: r * 1.9, wide: long / many as f32 * 1.15, aside: 0.0, back: 0.0, droops: 0.10 * over, kind: DOWN, color });
+            plume(&mut shape, &Plume { from: [0.0; 3], long: r * 1.9, wide: long / many as f32 * 1.15, aside: 0.0, back: 0.0, droops: 0.10 * over, kind: DOWN, color, other, apart });
             for p in shape.points.as_chunks_mut::<{ super::shape::POINT }>().0.iter_mut().skip(first) {
                 let (x, y) = (p[0], p[1]);
                 (p[0], p[1], p[2]) = (from[0] + 0.25 * x - y, from[1] + x, from[2] + p[2]);
@@ -137,15 +170,19 @@ pub(super) fn build(kind: Kind, dice: &mut Dice) -> Vec<Shape> {
         let (long, hand) = (long(&s, n), n >= ARMS);
         let f = if hand { (n - ARMS) as f32 / (HANDS - 1) as f32 } else { 0.0 };
         let wide = if hand { s.wide[1] * mix(1.08, 0.86, f) } else { s.wide[0] };
-        let color = paint(kind, Tract::Flight, [0.0, 0.0, 0.02], 0.35 + 0.3 * dice.roll());
-        plume(&mut shape, &Plume { from: [0.0; 3], long, wide, aside: 0.0, back: if hand { mix(0.02, 0.09, f) } else { 0.03 }, droops: if hand { mix(0.05, 0.03, f) } else { 0.09 }, kind: VANE, color });
-        // The rows over its root, above and below.
+        let color = paint(kind, Tract::Flight, 0.35 + 0.3 * dice.roll());
+        let droops = if hand { mix(0.05, 0.03, f) } else { 0.09 };
+        // An owl's are barred across.
+        let (other, apart) = if kind == Kind::Owl { ([0.440, 0.345, 0.235], 0.031) } else { (color, 0.0) };
+        plume(&mut shape, &Plume { from: [0.0; 3], long, wide, aside: 0.0, back: if hand { mix(0.02, 0.09, f) } else { 0.03 }, droops, kind: VANE, color, other, apart });
+        // The rows over its root, above and below, bent as it is, or they
+        // would come through it.
         for (row, much) in [0.50_f32, 0.34, 0.23].into_iter().enumerate() {
             let much = much * if hand { mix(1.0, 0.62, f) } else { 1.0 };
             for over in [1.0_f32, -1.0] {
-                let color = times(paint(kind, Tract::Cover, [0.0, 0.0, 0.02], dice.roll()), if over > 0.0 { 1.0 } else { 1.20 });
+                let (color, other, apart) = cover(kind, dice.roll(), over, 0.55);
                 let from = [-0.03 * long, wide * dice.about(0.10), over * thick * (0.05 + 0.055 * row as f32)];
-                plume(&mut shape, &Plume { from, long: long * much, wide: wide * 1.04, aside: dice.about(0.03), back: 0.03, droops: 0.05 * over, kind: DOWN, color });
+                plume(&mut shape, &Plume { from, long: long * much, wide: wide * 1.04, aside: dice.about(0.03), back: 0.03, droops: droops * much, kind: DOWN, color, other, apart });
             }
         }
         left.push(shape);

@@ -248,7 +248,7 @@ pub(super) struct Firs {
     stand: Stand,
     land: [Mesh; 2],
     /// The parts of each kind of bird, and the skin of one that has it.
-    birds: Vec<(Vec<Mesh>, Option<Mesh>)>,
+    birds: Vec<(Vec<Mesh>, Mesh)>,
     square: Mesh,
     programs: Programs,
     shades: [Shade; 2],
@@ -279,7 +279,7 @@ impl Firs {
             sparks: gl.table(1024, (SPARKS / 1024) as i32, &built.sparks, Kept::Fours)?,
             stand: Stand::new(gl, &built.drawn)?,
             land: [mesh(&built.land[0])?, mesh(&built.land[1])?],
-            birds: built.bodies.iter().map(|b| Ok((b.parts.iter().map(mesh).collect::<Result<_, String>>()?, b.skin.as_ref().map(mesh).transpose()?))).collect::<Result<_, String>>()?,
+            birds: built.bodies.iter().map(|b| Ok((b.parts.iter().map(mesh).collect::<Result<_, String>>()?, mesh(&b.skin)?))).collect::<Result<_, String>>()?,
             square: gl.grid(1)?,
             programs: Programs::new(gl)?,
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
@@ -340,14 +340,14 @@ impl Firs {
             let (parts, skin) = &self.birds[bird.kind as usize];
             u.i("uBends", 0);
             for (n, ((mesh, is), was)) in parts.iter().zip(&pose.parts).zip(&before.parts).enumerate() {
-                let Some(is) = is.as_ref().filter(|_| skin.is_none() || !is_piece(n)) else { continue };
+                let Some(is) = is.as_ref().filter(|_| !is_piece(n)) else { continue };
                 u.v4s("uIs", &is.fours()).v4s("uWas", &was.as_ref().unwrap_or(is).fours());
                 gl.draw(mesh);
             }
-            if let (Some(mesh), Some(held)) = (skin, &pose.skin) {
+            if let Some(held) = &pose.skin {
                 let was = before.skin.as_ref().unwrap_or(held);
                 u.i("uBends", 1).v4s("uHeld", held.map(|h| h.fours()).as_flattened()).v4s("uHeldWas", was.map(|h| h.fours()).as_flattened());
-                gl.draw(mesh);
+                gl.draw(skin);
             }
         }
         // SAFETY: as above.
@@ -498,7 +498,7 @@ impl Set for Firs {
             shade.close(gl);
         }
         self.stand.close(gl);
-        for m in self.birds.into_iter().flat_map(|(parts, skin)| parts.into_iter().chain(skin)).chain(self.land).chain([self.square]) {
+        for m in self.birds.into_iter().flat_map(|(parts, skin)| parts.into_iter().chain([skin])).chain(self.land).chain([self.square]) {
             gl.drop_mesh(m);
         }
         for t in [self.block, self.skins, self.twigs, self.sparks] {

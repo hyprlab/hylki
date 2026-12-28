@@ -70,7 +70,7 @@ impl Stance {
 /// A bird at a moment.
 pub(super) struct Pose {
     pub(super) parts: [Option<Stance>; PARTS],
-    /// Where its skin is held, if it has one.
+    /// Where its skin is held, if it is there.
     pub(super) skin: Option<[Stance; plumed::HOLDS]>,
     /// Its middle, and how large it is about that.
     pub(super) mid: V3,
@@ -96,7 +96,8 @@ pub(super) struct Held {
     pub(super) tail: [f32; 2],
     /// As wings.rs has them, the last how far they are shut.
     pub(super) wings: [f32; wings::NUMBERS],
-    /// How far its feathers stand off, and how far its crest is laid back.
+    /// How far its feathers stand off, and how far its crest is laid back or
+    /// an owl's eyes are shut.
     pub(super) fluff: f32,
     pub(super) crest: f32,
 }
@@ -162,14 +163,19 @@ pub(super) fn joined(kind: Kind, h: &Held) -> Pose {
     parts[HEAD] = Some(head.scaled([1.0, 1.0 + 0.04 * h.fluff, 1.0 + 0.04 * h.fluff]));
     parts[EYES] = Some(head);
     let skin = plumed::bent(kind, &torso, &head, h.fluff);
-    if let Some(held) = &skin {
-        for (part, at) in plumed::pieces(held) {
-            parts[part] = Some(at);
-        }
+    for (part, at) in plumed::pieces(&skin) {
+        parts[part] = Some(at);
+    }
+    parts[CREST] = Some(if kind == Kind::Owl {
+        // Its lids turn down over both eyes, about the line through them.
+        const EYES: V3 = [0.0499, 0.0, -0.0020];
+        let laid = Stance::turned(EYES, 0.0, -1.65 * h.crest, 0.0);
+        head.then(Stance { at: sub(EYES, laid.way(EYES)), ..laid })
+    } else {
         // It goes back over the crown as it is laid down.
         let laid = Stance::turned([-0.0020 * h.crest, 0.0, -0.0005 * h.crest], 0.0, h.crest, 0.0);
-        parts[CREST] = Some(head.then(laid).scaled([1.0, 1.0, 1.0 - 0.18 * h.crest]));
-    }
+        head.then(laid).scaled([1.0, 1.0, 1.0 - 0.18 * h.crest])
+    });
     parts[TAIL] = Some(torso.then(Stance::turned(f.rump, 0.0, -h.tail[0], 0.0)).scaled([1.0, h.tail[1], 1.0]));
     let folds = h.wings[wings::NUMBERS - 1];
     if folds < 0.97 {
@@ -190,7 +196,7 @@ pub(super) fn joined(kind: Kind, h: &Held) -> Pose {
         parts[SHANK + n] = Some(Stance::along(heel, unit(sub(foot, heel)), ahead));
         parts[TOES + n] = Some(Stance::turned(foot, h.yaw, -h.limp, 0.0));
     }
-    Pose { parts, skin, mid: torso.at, wide: f.neck[0] - f.rump[0] }
+    Pose { parts, skin: Some(skin), mid: torso.at, wide: f.neck[0] - f.rump[0] }
 }
 
 /// Where a leg's joint is, and its foot, which it may not quite reach. A

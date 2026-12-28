@@ -1,5 +1,6 @@
 # What the birds of Holo Mode's Winter Woods have in common while Blender
-# builds them: gen-holo-dove.py and gen-holo-cardinal.py say what each is like.
+# builds them: gen-holo-dove.py, gen-holo-cardinal.py and gen-holo-owl.py say
+# what each is like.
 #
 # A bird is one skin from the bill to the rump, drawn through sections that
 # were measured on real birds, with its feathers laid over it from the bill
@@ -7,14 +8,18 @@
 # out feather by feather and stay stiff.
 #
 # The file, all little-endian: "BIRD", how far its back is raised as it was
-# built, then the joints as f32 (where the neck leaves the body and its way
+# built, how many times coarser it is measured than below, then the joints as
+# f32 (where the neck leaves the body and its way
 # there, where it comes to the head and its way there in the head's own axes,
 # and the head's place), then two lists, each with its count as u32 before it:
 #   sheets  part u8, rows u8, across u8, 0, then a point each:
 #           place 3 i16 (200000 to the meter), way out 3 i8, kind u8,
 #           open u8, side i8, color 3 u8 (square roots), along u8, bend u8
 #   quills  place 3 i16, way 3 i8, out 3 i8, long, half width (50 um), lift
-#           (1/255), open u8, color 3 u8, bend at its root and at its tip u8
+#           (1/255), open u8, color 3 u8, bend at its root and at its tip u8,
+#           another color 3 u8, and how it has that u8: 0 not at all, up to 100
+#           from so many hundredths of its length to its tip, 101 along its
+#           middle
 # Sheets are grids. Places are in the axes of the part they belong to: 0 the
 # skin, 1 the folded wings, 2 the tail, 3 the eyes, 4 the crest.
 
@@ -78,11 +83,12 @@ class Bird:
     `leans` how far its back is raised. A section is its upper and lower end
     in that view, half its width in pixels, and how far down it is widest;
     `marks` are swellings of the skin: where, how wide and how high in mm.
-    From one section to another it bends along a bow, the rest is stiff."""
+    From one section to another it bends along a bow, the rest is stiff. A
+    large one is measured more coarsely in the file."""
 
-    def __init__(self, seed, mm, mid, leans, sections, marks, bends, head):
+    def __init__(self, seed, mm, mid, leans, sections, marks, bends, head, coarse=1.0):
         self.rng = np.random.default_rng(seed)
-        self.mm, self.mid, self.leans = mm, mid, leans
+        self.mm, self.mid, self.leans, self.coarse = mm, mid, leans, coarse
         self.co, self.si = math.cos(leans), math.sin(leans)
         self.sect, self.last, self.marks = np.array(sections, float), len(sections) - 1, marks
         self.sheets, self.quills = [], []
@@ -312,11 +318,11 @@ class Bird:
     def write(self, out):
         b8 = lambda v: np.clip(np.round(np.asarray(v, float) * 255), 0, 255).astype("u1")
         s8 = lambda v: np.clip(np.round(np.asarray(v, float) * 127), -127, 127).astype("i1")
-        i16 = lambda v: np.clip(np.round(np.asarray(v, float) * 200000), -32767, 32767).astype("<i2")
+        i16 = lambda v: np.clip(np.round(np.asarray(v, float) * 200000 / self.coarse), -32767, 32767).astype("<i2")
         root = lambda c: np.sqrt(np.clip(c, 0, 1))
         turned = lambda v: np.array([v[0] * self.co - v[2] * self.si, 0, v[0] * self.si + v[2] * self.co])
         with open(out, "wb") as f:
-            f.write(b"BIRD" + struct.pack("<f", self.leans))
+            f.write(b"BIRD" + struct.pack("<2f", self.leans, self.coarse))
             # The head is level in the side view, the body is not.
             f.write(np.concatenate([self.a, self.da, turned(self.b - self.head), turned(self.db), self.head]).astype("<f4").tobytes())
             f.write(struct.pack("<I", len(self.sheets)))
@@ -329,8 +335,10 @@ class Bird:
                 point["t"], point["s"] = b8(along).ravel(), b8(bend).ravel()
                 f.write(point.tobytes())
             f.write(struct.pack("<I", len(self.quills)))
-            for at, way, out_, long, half, lift, open_, color, s0, s1 in self.quills:
+            tiny = 5e-5 * self.coarse
+            for at, way, out_, long, half, lift, open_, color, s0, s1, *more in self.quills:
+                other, how = more or ((0, 0, 0), 0)
                 f.write(i16(at).tobytes() + s8(way).tobytes() + s8(out_).tobytes())
-                f.write(bytes([min(int(long / 5e-5 + 0.5), 255), min(int(half / 5e-5 + 0.5), 255), *b8([lift, open_]), *b8(root(color)), *b8([s0, s1])]))
+                f.write(bytes([min(int(long / tiny + 0.5), 255), min(int(half / tiny + 0.5), 255), *b8([lift, open_]), *b8(root(color)), *b8([s0, s1]), *b8(root(other)), how]))
         points = sum(s[1].shape[0] * s[1].shape[1] for s in self.sheets)
         print(f"BIRD {out}: {len(self.sheets)} sheets of {points} points, {len(self.quills)} quills; head at {self.head.round(4)}, neck from {self.a.round(4)}")
