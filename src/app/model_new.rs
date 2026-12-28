@@ -570,6 +570,7 @@ impl AppModel {
             filter_run: None,
             filter_run_id: 0,
             filter_moved: Default::default(),
+            filter_retries: Default::default(),
             forwarded_log: config::ForwardedLog::load(),
             auto_forwards: Vec::new(),
             auto_forward_inflight: Default::default(),

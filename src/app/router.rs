@@ -269,7 +269,8 @@ impl AppModel {
             | AppMsg::RemoveSender(..)
             | AppMsg::AddBlacklist(..)
             | AppMsg::RemoveBlacklist(..)
-            | AppMsg::SetFilters(..)) => self.on_filters(msg),
+            | AppMsg::SetFilters(..)
+            | AppMsg::RetryFilterMoves { .. }) => self.on_filters(msg),
             msg @ (AppMsg::Unsubscribe { .. }
             | AppMsg::UnsubscribeGo { .. }
             | AppMsg::UnsubscribeByMail { .. }

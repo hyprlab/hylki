@@ -846,6 +846,8 @@ pub(crate) struct AppModel {
     /// (the message still showed up in the last sync). A sync racing the
     /// server-side move must neither re-request the move nor re-notify.
     pub(super) filter_moved: std::collections::HashMap<(u32, u32), std::collections::HashSet<u32>>,
+    /// The filters' moves to other accounts that failed or came this way.
+    pub(super) filter_retries: super::filter_transfer::FilterRetries,
     /// The messages filters have forwarded, so none goes out twice.
     pub(super) forwarded_log: config::ForwardedLog,
     /// Forwards waiting for the body or the files of their message.

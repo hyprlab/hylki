@@ -131,6 +131,18 @@ impl AccountConfig {
         self.protocol == Protocol::Local
     }
 
+    /// Whether mail from another account can be stored in this one (#265):
+    /// IMAP and JMAP accounts take a message whole, and so does On This
+    /// Computer (#552), which is what it is for. A Microsoft account files
+    /// one posted to a folder as a draft, and POP3 has only an inbox.
+    pub(crate) fn can_receive(&self) -> bool {
+        self.enabled
+            && matches!(
+                self.protocol,
+                Protocol::Imap | Protocol::Jmap | Protocol::Local
+            )
+    }
+
     /// Whether this account is one of GNOME Online Accounts' own, which
     /// switching off returns to the import list: a shared mailbox (#701)
     /// borrows one's sign-in but is not in that list.

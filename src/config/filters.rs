@@ -40,6 +40,10 @@ pub(crate) struct FilterRule {
     /// is (a rule that only tags, #71).
     #[serde(default)]
     pub(crate) dest_path: String,
+    /// The address of the account `dest_path` is on, when that is not the
+    /// rule's own; empty for the rule's own.
+    #[serde(default)]
+    pub(crate) dest_account: String,
     /// The keyword of a [`Tag`] to put on matching mail (#71); empty tags
     /// nothing. Tagging and filing combine: the tag goes on first, and the
     /// move carries it along.
@@ -231,6 +235,13 @@ struct FilterRuleDisk {
     any: bool,
     #[serde(default)]
     dest_path: String,
+    /// A destination on another account, under keys of its own with
+    /// `dest_path` left empty: an older Hylki knows no other account, and
+    /// would file the mail into its own folder of that name.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    dest_account: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    dest_account_path: String,
     #[serde(default)]
     tag: String,
     #[serde(default = "count_unread_default")]
@@ -249,9 +260,20 @@ struct FilterRuleDisk {
 
 impl From<FilterRuleDisk> for FilterRule {
     fn from(d: FilterRuleDisk) -> Self {
+        let elsewhere = !d.dest_account.is_empty() && !d.dest_account_path.is_empty();
+        let (dest_account, dest_path) = if elsewhere {
+            (d.dest_account, d.dest_account_path)
+        } else {
+            (String::new(), d.dest_path)
+        };
+        let dest_account = if dest_account.eq_ignore_ascii_case(&d.account_email) {
+            String::new()
+        } else {
+            dest_account
+        };
         // A destination and a delete exclude each other; the safer of the
         // two wins.
-        let delete = d.delete && d.dest_path.is_empty();
+        let delete = d.delete && dest_path.is_empty();
         if d.delete && !delete {
             tracing::warn!(
                 "filter: a rule with a destination and Delete keeps only the destination"
@@ -265,7 +287,8 @@ impl From<FilterRuleDisk> for FilterRule {
             value: d.value,
             more: d.more,
             any: d.any,
-            dest_path: d.dest_path,
+            dest_path,
+            dest_account,
             tag: d.tag,
             count_unread: d.count_unread,
             forward_to: d.forward_to,
@@ -285,6 +308,11 @@ impl From<FilterRule> for FilterRuleDisk {
         } else {
             r.value
         };
+        let (dest_path, dest_account_path) = if r.dest_account.is_empty() {
+            (r.dest_path, String::new())
+        } else {
+            (String::new(), r.dest_path)
+        };
         FilterRuleDisk {
             name: r.name,
             account_email: r.account_email,
@@ -294,7 +322,9 @@ impl From<FilterRule> for FilterRuleDisk {
             contacts,
             more: r.more,
             any: r.any,
-            dest_path: r.dest_path,
+            dest_path,
+            dest_account: r.dest_account,
+            dest_account_path,
             tag: r.tag,
             count_unread: r.count_unread,
             forward_to: r.forward_to,
@@ -510,6 +540,7 @@ impl FilterRule {
             more: Vec::new(),
             any: false,
             dest_path: String::new(),
+            dest_account: String::new(),
             tag: String::new(),
             count_unread: count_unread_default(),
             forward_to: Vec::new(),
@@ -559,6 +590,21 @@ impl FilterRule {
             .map(|c| format!("{:?} {:?} {}", c.field, c.matcher, c.value))
             .collect::<Vec<_>>()
             .join(if self.any { " or " } else { " and " })
+    }
+
+    /// The address of the account the rule files into: another one, or its
+    /// own.
+    pub(crate) fn dest_email(&self) -> &str {
+        if self.dest_account.is_empty() {
+            &self.account_email
+        } else {
+            &self.dest_account
+        }
+    }
+
+    /// Whether the rule files into `path` on the account of `email`.
+    pub(crate) fn files_into(&self, email: &str, path: &str) -> bool {
+        self.dest_path == path && self.dest_email().eq_ignore_ascii_case(email)
     }
 
     /// Whether the rule does anything to a match: files it, tags it,

@@ -1,6 +1,6 @@
 //! Filter rules (#47): the list on the Filters page and the rule editor.
 
-use super::action_editor::{action_summary, ActionList};
+use super::action_editor::{action_summary, ActionList, DestAccount};
 use super::condition_editor::{form_scaffold, CondAdder, CondControls, CondRows};
 use super::*;
 
@@ -51,6 +51,49 @@ impl AccountsWindow {
         )
     }
 
+    /// What the filters call an account: its address, which On This
+    /// Computer has none of.
+    fn account_title(&self, email: &str) -> String {
+        self.accounts
+            .iter()
+            .find(|a| a.is_local() && a.email.eq_ignore_ascii_case(email))
+            .map_or_else(|| email.to_string(), |a| a.display_label())
+    }
+
+    /// The accounts a rule of `own` can move mail into: that one, then the
+    /// others that take mail.
+    fn filter_destinations(&self, own: &str) -> Vec<DestAccount> {
+        let folders = |email: &str| {
+            self.folders_by_email
+                .get(email)
+                .cloned()
+                .unwrap_or_default()
+        };
+        let mut out = vec![DestAccount {
+            email: String::new(),
+            label: self.account_title(own),
+            folders: folders(own),
+        }];
+        out.extend(
+            self.accounts
+                .iter()
+                .filter(|a| a.can_receive() && a.email != own)
+                .map(|a| DestAccount {
+                    email: a.email.clone(),
+                    label: self.account_title(&a.email),
+                    folders: folders(&a.email),
+                })
+                .filter(|a| !a.folders.is_empty())
+                .map(|mut a| {
+                    // Its first folder may well be its Trash: none is
+                    // picked until the user does.
+                    a.folders.insert(0, (String::new(), i18n("Choose…")));
+                    a
+                }),
+        );
+        out
+    }
+
     /// Re-render the Filters group's rule rows.
     pub(super) fn rebuild_filter_rows(&self, sender: &ComponentSender<Self>) {
         let Some(list) = &self.filters_list else {
@@ -84,21 +127,25 @@ impl AccountsWindow {
             } else {
                 conditions.as_str()
             });
-            // "account → folder", "account, tagged Work", or both (#71).
+            // "account → folder", "account, tagged Work", or both (#71);
+            // "account → folder (other account)" for one that files there.
             let mut subtitle = String::new();
             if named {
                 subtitle.push_str(&conditions);
                 subtitle.push('\n');
             }
-            subtitle.push_str(&r.account_email);
+            subtitle.push_str(&self.account_title(&r.account_email));
             if !r.dest_path.is_empty() {
                 let dest = self
                     .folders_by_email
-                    .get(&r.account_email)
+                    .get(r.dest_email())
                     .and_then(|fs| fs.iter().find(|(p, _)| *p == r.dest_path))
                     .map(|(_, name)| name.clone())
                     .unwrap_or_else(|| r.dest_path.clone());
                 subtitle.push_str(&format!(" \u{2192} {dest}"));
+                if !r.dest_account.is_empty() {
+                    subtitle.push_str(&format!(" ({})", self.account_title(&r.dest_account)));
+                }
             }
             for part in action_summary(r) {
                 subtitle.push_str(&format!(", {part}"));
@@ -186,8 +233,9 @@ impl AccountsWindow {
         account_group.add(&name_row);
         let account_row = adw::ComboRow::new();
         account_row.set_title(&i18n("Account"));
-        let email_refs: Vec<&str> = emails.iter().map(|s| s.as_str()).collect();
-        account_row.set_model(Some(&gtk::StringList::new(&email_refs)));
+        let titles: Vec<String> = emails.iter().map(|e| self.account_title(e)).collect();
+        let titles: Vec<&str> = titles.iter().map(String::as_str).collect();
+        account_row.set_model(Some(&gtk::StringList::new(&titles)));
         account_group.add(&account_row);
 
         // The conditions (#192): each a titled group of Where/Match/Text
@@ -301,20 +349,14 @@ impl AccountsWindow {
             .map(|a| (a.name.clone(), a.email.clone()))
             .collect();
         let actions = ActionList::new(std::rc::Rc::new(changed.clone()), own);
-        // The Move rows offer the chosen account's folders.
-        let folders = std::rc::Rc::new(self.folders_by_email.clone());
-        let emails_rc = std::rc::Rc::new(emails.clone());
+        // The Move rows offer the chosen account's folders, then those of
+        // the other accounts that take mail.
+        let dests: std::rc::Rc<Vec<Vec<DestAccount>>> =
+            std::rc::Rc::new(emails.iter().map(|e| self.filter_destinations(e)).collect());
         let fill_dest = {
             let actions = actions.clone();
-            let folders = folders.clone();
-            let emails_rc = emails_rc.clone();
             move |idx: usize| {
-                let empty = Vec::new();
-                let list = emails_rc
-                    .get(idx)
-                    .and_then(|e| folders.get(e))
-                    .unwrap_or(&empty);
-                actions.set_destinations(list);
+                actions.set_destinations(dests.get(idx).cloned().unwrap_or_default());
             }
         };
         fill_dest(0);
@@ -461,6 +503,7 @@ impl AccountsWindow {
                 more: Vec::new(),
                 any: combine_row.selected() == 1,
                 dest_path: acts.dest_path,
+                dest_account: acts.dest_account,
                 tag,
                 count_unread: count_row.is_active(),
                 // Forwarding starts from the moment the Forward was added,

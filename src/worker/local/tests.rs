@@ -3,7 +3,7 @@ use std::rc::Rc;
 
 use super::maildir::tests::Scratch;
 use super::*;
-use crate::worker::{MailFlag, SeenMarks, Stored};
+use crate::worker::{FromFile, MailFlag, SeenMarks, Stored};
 
 const RAW: &[u8] = b"From: Ann <ann@example.org>\r\n\
 To: me@example.com\r\n\
@@ -45,6 +45,7 @@ fn import(w: &mut LocalWorker<impl Fn(WorkerEvent)>, path: &str, seen: bool) {
             raw: RAW.to_vec(),
             seen,
             flagged: false,
+            keywords: Vec::new(),
             from_file: None,
         },
     );
@@ -115,6 +116,7 @@ References: <kept-1@example.org>\r\n\r\nThe reply\r\n";
             raw: REPLY.to_vec(),
             seen: true,
             flagged: false,
+            keywords: Vec::new(),
             from_file: None,
         },
     );
@@ -499,4 +501,51 @@ fn old_mail_goes_by_the_messages_date() {
     };
     assert_eq!(find(sent), Some(0));
     assert_eq!(find(sent + 1), Some(1));
+}
+
+/// What a filter moves here from another account: the tags come along, a
+/// second try finds the first one's copy, and a message that only shares
+/// its Message-ID can still be stored.
+#[test]
+fn mail_a_filter_moves_here_is_stored_once_with_its_tags() {
+    let dir = Scratch::new();
+    let (mut w, events) = worker(&dir);
+    let mut store = |anyway: bool| {
+        run(
+            &mut w,
+            MailRequest::ImportRaw {
+                token: 9,
+                path: "Receipts".to_string(),
+                raw: RAW.to_vec(),
+                seen: false,
+                flagged: false,
+                keywords: vec!["$label1".to_string()],
+                from_file: Some(FromFile {
+                    answered: false,
+                    received: None,
+                    new_folder: anyway,
+                }),
+            },
+        );
+        events.borrow().iter().rev().find_map(|e| match e {
+            WorkerEvent::RawImported { result, .. } => Some(result.clone()),
+            _ => None,
+        })
+    };
+    assert_eq!(store(false), Some(Ok(Stored::New)));
+    assert_eq!(store(false), Some(Ok(Stored::AlreadyThere)));
+    assert_eq!(store(true), Some(Ok(Stored::New)));
+    let f = w.folder("Receipts").expect("listed").clone();
+    run(
+        &mut w,
+        MailRequest::LoadMessages {
+            folder_id: f.id,
+            path: f.path,
+        },
+    );
+    let list = last_list(&events, f.id);
+    assert_eq!(list.len(), 2);
+    assert!(list
+        .iter()
+        .all(|m| m.unread && m.keywords == ["$label1".to_string()]));
 }

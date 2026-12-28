@@ -1444,6 +1444,12 @@ pub(crate) enum AppMsg {
     FilterRunToBackground(u64),
     /// A folder's load has been to the server and back (#198).
     FolderSynced { account_id: u32, folder_id: u32 },
+    /// The wait after a filter's failed move to another account is over:
+    /// read the folder again.
+    RetryFilterMoves {
+        account_id: u32,
+        path: String,
+    },
 
     // ---- on_smart (smart.rs) ----
     /// A smart folder (#417) was picked, by id.

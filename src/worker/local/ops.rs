@@ -348,12 +348,12 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
         token: u64,
         path: String,
         raw: Vec<u8>,
-        seen: bool,
-        flagged: bool,
+        (seen, flagged): (bool, bool),
+        tags: Vec<String>,
         from_file: Option<FromFile>,
     ) {
         let account_id = self.account_id;
-        if from_file.is_some()
+        if from_file.is_some_and(|f| !f.new_folder)
             && !cached_in(self.cache.as_ref(), account_id, &path, &raw).is_empty()
         {
             (self.emit)(WorkerEvent::RawImported {
@@ -372,13 +372,14 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
         );
         let result = self
             .store
-            .deliver(&path, &raw, &flags, &[])
+            .deliver(&path, &raw, &flags, &tags)
             .map_err(|e| i18n_f("Could not store the message: {e}", &[("e", &e.to_string())]));
         if let (Ok(uid), Some(c)) = (&result, self.cache.as_ref()) {
             let mut m = summary_from_raw(account_id, self.folder_id(&path), *uid, &raw);
             m.unread = !seen;
             m.starred = flagged;
             m.answered = answered;
+            m.keywords = tags;
             c.upsert_messages(account_id, &path, &[m]);
         }
         if made {

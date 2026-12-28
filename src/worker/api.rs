@@ -59,15 +59,17 @@ impl SeenMarks {
 }
 
 /// A request from the UI to the worker.
-/// What a message imported from a file carries beside its read and starred
-/// state. One its folder already holds is left out.
+/// What a message imported from a file, or moved to another account by a
+/// filter, carries beside its read and starred state. One its folder already
+/// holds is left out.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) struct FromFile {
     pub(crate) answered: bool,
     /// When it was sent, which the server files it under rather than the
     /// time of the import.
     pub(crate) received: Option<i64>,
-    /// The folder was made for the import: there is nothing to look for.
+    /// The folder was made for the import, or the message is to be stored
+    /// whatever the folder holds: there is nothing to look for.
     pub(crate) new_folder: bool,
 }
 
@@ -315,7 +317,10 @@ pub(crate) enum MailRequest {
         raw: Vec<u8>,
         seen: bool,
         flagged: bool,
-        /// Set for mail imported from a file.
+        /// The keywords of the tags it is stored with.
+        keywords: Vec<String>,
+        /// Set for mail its folder may hold already: imported from a file,
+        /// or moved by a filter.
         from_file: Option<FromFile>,
     },
     /// Import mail files and folders into On This Computer (#552), all of

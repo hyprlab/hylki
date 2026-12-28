@@ -426,9 +426,10 @@ impl<E: Emit> ImapWorker<E> {
                 raw,
                 seen,
                 flagged,
+                keywords,
                 from_file,
             } => {
-                self.on_import_raw(token, path, raw, seen, flagged, from_file)
+                self.on_import_raw(token, path, raw, (seen, flagged), keywords, from_file)
                     .await
             }
             MailRequest::DeleteAttachment {

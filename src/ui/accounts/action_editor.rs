@@ -60,7 +60,7 @@ pub(super) fn action_summary(rule: &FilterRule) -> Vec<String> {
 struct ActionRow {
     kind: adw::ComboRow,
     forward: adw::EntryRow,
-    dest: adw::ComboRow,
+    move_to: MoveRows,
 }
 
 impl ActionRow {
@@ -69,12 +69,110 @@ impl ActionRow {
     }
 }
 
-/// The folders the Move rows offer: the chosen account's, as display names
-/// and server paths side by side.
-#[derive(Default)]
-struct Destinations {
-    names: Vec<String>,
-    paths: Vec<String>,
+/// An account a rule can move mail into.
+#[derive(Clone, Default)]
+pub(super) struct DestAccount {
+    /// Its address; empty for the account the rule is for.
+    pub(super) email: String,
+    pub(super) label: String,
+    /// Its folders, as (path, display name). One with no path only asks for
+    /// a choice.
+    pub(super) folders: Vec<(String, String)>,
+}
+
+/// Where a Move row files: an account, and one of its folders.
+#[derive(Clone)]
+struct MoveRows {
+    account: adw::ComboRow,
+    folder: adw::ComboRow,
+    /// What the two rows list, in their order.
+    accounts: Rc<RefCell<Vec<DestAccount>>>,
+}
+
+impl MoveRows {
+    fn new(changed: &Rc<dyn Fn()>) -> Self {
+        let account = adw::ComboRow::new();
+        account.set_title(&i18n("Account"));
+        let folder = adw::ComboRow::new();
+        folder.set_title(&i18n("Folder"));
+        let rows = MoveRows {
+            account,
+            folder,
+            accounts: Default::default(),
+        };
+        {
+            // Weak: the handler is on one of the rows it would hold.
+            let folder = rows.folder.downgrade();
+            let accounts = rows.accounts.clone();
+            rows.account.connect_selected_notify(move |row| {
+                let accounts = accounts.borrow();
+                if let (Some(folder), Some(a)) =
+                    (folder.upgrade(), accounts.get(row.selected() as usize))
+                {
+                    list_names(&folder, a.folders.iter().map(|(_, name)| name));
+                }
+            });
+        }
+        {
+            let changed = changed.clone();
+            rows.folder.connect_selected_notify(move |_| changed());
+        }
+        rows
+    }
+
+    /// Offer `accounts`, with the folder at `path` on the account of `email`
+    /// picked. One that is not listed now is offered all the same: the rule
+    /// would be saved with another folder.
+    fn fill(&self, mut accounts: Vec<DestAccount>, email: &str, path: &str) {
+        let same = |a: &DestAccount| a.email.eq_ignore_ascii_case(email);
+        if !path.is_empty() {
+            if !accounts.iter().any(same) {
+                accounts.push(DestAccount {
+                    email: email.to_string(),
+                    label: email.to_string(),
+                    folders: Vec::new(),
+                });
+            }
+            if let Some(a) = accounts.iter_mut().find(|a| same(a)) {
+                if !a.folders.iter().any(|(p, _)| p == path) {
+                    a.folders.push((path.to_string(), path.to_string()));
+                }
+            }
+        }
+        let at = accounts.iter().position(same).unwrap_or(0);
+        let chosen = accounts.get(at).cloned().unwrap_or_default();
+        *self.accounts.borrow_mut() = accounts.clone();
+        list_names(&self.account, accounts.iter().map(|a| &a.label));
+        self.account.set_selected(at as u32);
+        list_names(&self.folder, chosen.folders.iter().map(|(_, name)| name));
+        if let Some(i) = chosen.folders.iter().position(|(p, _)| p == path) {
+            self.folder.set_selected(i as u32);
+        }
+    }
+
+    /// The account's address (empty for the rule's own) and the folder's
+    /// path, or `None` while no folder is picked.
+    fn chosen(&self) -> Option<(String, String)> {
+        let accounts = self.accounts.borrow();
+        let account = accounts.get(self.account.selected() as usize)?;
+        let (path, _) = account.folders.get(self.folder.selected() as usize)?;
+        if path.is_empty() {
+            return None;
+        }
+        Some((account.email.clone(), path.clone()))
+    }
+
+    /// The account is only asked for when there is a choice of them.
+    fn show(&self, on: bool) {
+        self.folder.set_visible(on);
+        self.account
+            .set_visible(on && self.accounts.borrow().len() > 1);
+    }
+}
+
+fn list_names<'a>(row: &adw::ComboRow, names: impl Iterator<Item = &'a String>) {
+    let names: Vec<&str> = names.map(String::as_str).collect();
+    row.set_model(Some(&gtk::StringList::new(&names)));
 }
 
 /// The actions group of the filter editor and the rows in it.
@@ -85,7 +183,7 @@ pub(super) struct ActionList {
     /// The Add Action row, in a group of its own below.
     pub(super) add_group: adw::PreferencesGroup,
     rows: Rc<RefCell<Vec<ActionRow>>>,
-    dests: Rc<RefCell<Destinations>>,
+    dests: Rc<RefCell<Vec<DestAccount>>>,
     changed: Rc<dyn Fn()>,
     own: Vec<(String, String)>,
 }
@@ -113,51 +211,45 @@ impl ActionList {
             own,
         };
         let adder = list.clone();
-        add_row.connect_activated(move |_| adder.add(None));
+        add_row.connect_activated(move |_| adder.add(ActionKind::Forward, "", ""));
         list
     }
 
-    /// Offer the folders of the chosen account to every Move row.
-    pub(super) fn set_destinations(&self, folders: &[(String, String)]) {
-        {
-            let mut d = self.dests.borrow_mut();
-            d.names = folders.iter().map(|(_, n)| n.clone()).collect();
-            d.paths = folders.iter().map(|(p, _)| p.clone()).collect();
-        }
+    /// Offer these accounts to every Move row, the rule's own first. A row
+    /// set to another account's folder keeps it.
+    pub(super) fn set_destinations(&self, accounts: Vec<DestAccount>) {
         for row in self.rows.borrow().iter() {
-            self.fill_dest(&row.dest, "");
+            let (email, path) = row
+                .move_to
+                .chosen()
+                .filter(|(email, _)| accounts.iter().any(|a| a.email == *email))
+                .filter(|(email, _)| !email.is_empty())
+                .unwrap_or_default();
+            row.move_to.fill(accounts.clone(), &email, &path);
+            row.move_to.show(row.selected() == ActionKind::Move);
         }
-    }
-
-    /// Put the folder list in a Move row, keeping `keep` (a path) selected.
-    fn fill_dest(&self, dest: &adw::ComboRow, keep: &str) {
-        let d = self.dests.borrow();
-        let names: Vec<&str> = d.names.iter().map(String::as_str).collect();
-        dest.set_model(Some(&gtk::StringList::new(&names)));
-        if let Some(i) = d.paths.iter().position(|p| p == keep) {
-            dest.set_selected(i as u32);
-        }
+        *self.dests.borrow_mut() = accounts;
     }
 
     /// Fill the list from `rule`: one row per action it takes.
     pub(super) fn load(&self, rule: &FilterRule) {
         if !rule.forward_to.is_empty() {
-            self.add(Some((ActionKind::Forward, rule.forward_to.join(", "))));
+            self.add(ActionKind::Forward, &rule.forward_to.join(", "), "");
         }
         if rule.mark_read {
-            self.add(Some((ActionKind::MarkRead, String::new())));
+            self.add(ActionKind::MarkRead, "", "");
         }
         if !rule.dest_path.is_empty() {
-            self.add(Some((ActionKind::Move, rule.dest_path.clone())));
+            self.add(ActionKind::Move, &rule.dest_path, &rule.dest_account);
         }
         if rule.delete {
-            self.add(Some((ActionKind::Delete, String::new())));
+            self.add(ActionKind::Delete, "", "");
         }
     }
 
-    /// Add a row: blank (Forward), or set to a kind with its value (the
-    /// addresses of a Forward, the path of a Move).
-    fn add(&self, init: Option<(ActionKind, String)>) {
+    /// Add a row set to `init` with its value: the addresses of a Forward,
+    /// the path of a Move, on the account of `email`.
+    fn add(&self, init: ActionKind, value: &str, email: &str) {
         let kind = adw::ComboRow::new();
         kind.set_title(&i18n("Action"));
         let labels: Vec<String> = ActionKind::ALL.iter().map(|k| k.label()).collect();
@@ -171,37 +263,24 @@ impl ActionList {
         let forward = adw::EntryRow::new();
         forward.set_title(&i18n("Addresses, separated by commas"));
         super::address_suggest::attach(&forward, self.own.clone());
-        let dest = adw::ComboRow::new();
-        dest.set_title(&i18n("Folder"));
-        let (init_kind, value) = init.unwrap_or((ActionKind::Forward, String::new()));
-        self.fill_dest(
-            &dest,
-            if init_kind == ActionKind::Move {
-                &value
-            } else {
-                ""
-            },
-        );
-        if init_kind == ActionKind::Forward {
-            forward.set_text(&value);
+        let move_to = MoveRows::new(&self.changed);
+        let path = if init == ActionKind::Move { value } else { "" };
+        move_to.fill(self.dests.borrow().clone(), email, path);
+        if init == ActionKind::Forward {
+            forward.set_text(value);
         }
-        kind.set_selected(
-            ActionKind::ALL
-                .iter()
-                .position(|k| *k == init_kind)
-                .unwrap_or(0) as u32,
-        );
+        kind.set_selected(ActionKind::ALL.iter().position(|k| *k == init).unwrap_or(0) as u32);
         let row = ActionRow {
             kind: kind.clone(),
             forward: forward.clone(),
-            dest: dest.clone(),
+            move_to: move_to.clone(),
         };
         let show = {
-            let (forward, dest) = (forward.clone(), dest.clone());
+            let (forward, move_to) = (forward.clone(), move_to.clone());
             move |kind: &adw::ComboRow| {
                 let chosen = ActionKind::ALL[kind.selected() as usize % ActionKind::ALL.len()];
                 forward.set_visible(chosen == ActionKind::Forward);
-                dest.set_visible(chosen == ActionKind::Move);
+                move_to.show(chosen == ActionKind::Move);
                 kind.set_subtitle(&if chosen == ActionKind::Delete {
                     i18n("Permanently deletes the message.")
                 } else {
@@ -221,19 +300,17 @@ impl ActionList {
             let changed = self.changed.clone();
             forward.connect_changed(move |_| changed());
         }
-        {
-            let changed = self.changed.clone();
-            dest.connect_selected_notify(move |_| changed());
-        }
         self.group.add(&kind);
         self.group.add(&forward);
-        self.group.add(&dest);
+        self.group.add(&move_to.account);
+        self.group.add(&move_to.folder);
         {
             let list = self.clone();
             trash.connect_clicked(move |_| {
                 list.group.remove(&kind);
                 list.group.remove(&forward);
-                list.group.remove(&dest);
+                list.group.remove(&move_to.account);
+                list.group.remove(&move_to.folder);
                 list.rows.borrow_mut().retain(|r| r.kind != kind);
                 (list.changed)();
             });
@@ -250,7 +327,6 @@ impl ActionList {
         let mut out = Actions::default();
         let mut seen: Vec<ActionKind> = Vec::new();
         let mut valid = true;
-        let dests = self.dests.borrow();
         for row in self.rows.borrow().iter() {
             let kind = row.selected();
             if seen.contains(&kind) {
@@ -270,8 +346,8 @@ impl ActionList {
                     }
                 },
                 ActionKind::MarkRead => out.mark_read = true,
-                ActionKind::Move => match dests.paths.get(row.dest.selected() as usize) {
-                    Some(path) => out.dest_path = path.clone(),
+                ActionKind::Move => match row.move_to.chosen() {
+                    Some((account, path)) => (out.dest_account, out.dest_path) = (account, path),
                     None => valid = false,
                 },
                 ActionKind::Delete => out.delete = true,
@@ -290,6 +366,8 @@ pub(super) struct Actions {
     pub(super) forward_to: Vec<String>,
     pub(super) mark_read: bool,
     pub(super) dest_path: String,
+    /// The account `dest_path` is on, when it is not the rule's own.
+    pub(super) dest_account: String,
     pub(super) delete: bool,
 }
 

@@ -158,6 +158,7 @@ impl MailImport {
                 path: to.path.clone(),
                 seen: has('S'),
                 flagged: has('F'),
+                keywords: Vec::new(),
                 from_file: Some(FromFile {
                     answered: has('R'),
                     received: read.sent,

@@ -5,6 +5,8 @@
 use crate::config::{forward_key, FilterRule, Forwarded, ForwardedLog, FORWARD_WINDOW_SECS};
 use crate::models::Message;
 
+use super::filter_transfer::{Destination, Reach};
+
 /// One forward to send: the destinations of one rule for one message.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(super) struct ForwardJob {
@@ -26,7 +28,7 @@ pub(super) struct ActionPlan {
     /// Delete the message for good.
     pub(super) delete: bool,
     /// Move the message here.
-    pub(super) move_to: Option<String>,
+    pub(super) move_to: Option<Destination>,
     /// A forward that cannot be made (the message is encrypted), or one
     /// still waiting in the Outbox, holds the message: nothing else a rule
     /// does to it may run.
@@ -41,8 +43,8 @@ pub(super) struct PlanContext<'a> {
     pub(super) own: &'a [String],
     /// The forwards already made.
     pub(super) log: &'a ForwardedLog,
-    /// Whether a destination folder exists on the account.
-    pub(super) dest_ok: &'a dyn Fn(&str) -> bool,
+    /// Whether the destination of a rule can take the message.
+    pub(super) reach: &'a dyn Fn(&FilterRule, &Message) -> Reach,
     /// Whether the account's Outbox still holds a forward of the message.
     pub(super) in_outbox: &'a dyn Fn(&Message) -> bool,
     /// The time now, Unix seconds.
@@ -138,7 +140,8 @@ pub(super) fn plan_actions(matched: &[&FilterRule], m: &Message, cx: &PlanContex
     // The first rule that moves or deletes decides. A move that does not
     // apply (the message is already there, or the folder is gone) blocks the
     // deletes of later rules, which would otherwise erase mail an earlier
-    // rule meant to keep; a later move may still apply.
+    // rule meant to keep; a later move may still apply. One that has to
+    // wait for its account decides all the same, by leaving the message be.
     let mut blocked = false;
     for rule in &matching {
         if rule.delete {
@@ -147,11 +150,23 @@ pub(super) fn plan_actions(matched: &[&FilterRule], m: &Message, cx: &PlanContex
                 break;
             }
         } else if !rule.dest_path.is_empty() {
-            if (cx.dest_ok)(&rule.dest_path) && cx.src_path != Some(&rule.dest_path) {
-                plan.move_to = Some(rule.dest_path.clone());
-                break;
+            let there = rule.dest_account.is_empty() && cx.src_path == Some(&rule.dest_path);
+            let reach = if there {
+                Reach::Gone
+            } else {
+                (cx.reach)(rule, m)
+            };
+            match reach {
+                Reach::Ready => {
+                    plan.move_to = Some(Destination {
+                        account: rule.dest_account.clone(),
+                        path: rule.dest_path.clone(),
+                    });
+                    break;
+                }
+                Reach::Later => break,
+                Reach::Gone => blocked = true,
             }
-            blocked = true;
         }
     }
     plan
@@ -193,7 +208,11 @@ mod tests {
             src_path: src,
             own: &own,
             log,
-            dest_ok,
+            reach: &|r, _| match (dest_ok(&r.dest_path), r.dest_account.as_str()) {
+                (_, "away@x.org") => Reach::Later,
+                (true, _) => Reach::Ready,
+                (false, _) => Reach::Gone,
+            },
             in_outbox: &|_| false,
             now: NOW,
         };
@@ -203,6 +222,10 @@ mod tests {
     fn plan(rules: &[FilterRule], m: &Message, log: &ForwardedLog) -> ActionPlan {
         let refs: Vec<&FilterRule> = rules.iter().collect();
         plan_in(&refs, m, Some("INBOX"), log, &|_| true)
+    }
+
+    fn path(p: &ActionPlan) -> Option<&str> {
+        p.move_to.as_ref().map(|d| d.path.as_str())
     }
 
     fn arrived(mut m: Message) -> Message {
@@ -298,7 +321,7 @@ mod tests {
             &m,
             &ForwardedLog::default(),
         );
-        assert_eq!(p.move_to.as_deref(), Some("Admin"));
+        assert_eq!(path(&p), Some("Admin"));
         assert!(!p.delete);
         assert_eq!(p.forwards.len(), 1);
         let p = plan(&[del, mv], &m, &ForwardedLog::default());
@@ -335,7 +358,7 @@ mod tests {
         let p = plan_in(&refs, &m, Some("INBOX"), &ForwardedLog::default(), &|d| {
             d == "Admin"
         });
-        assert_eq!(p.move_to.as_deref(), Some("Admin"));
+        assert_eq!(path(&p), Some("Admin"));
     }
 
     #[test]
@@ -398,7 +421,7 @@ mod tests {
             src_path: Some("INBOX"),
             own: &own,
             log: &log,
-            dest_ok: &|_| true,
+            reach: &|_, _| Reach::Ready,
             in_outbox: &|_| true,
             now: NOW,
         };
@@ -417,7 +440,7 @@ mod tests {
             src_path: Some("INBOX"),
             own: &own,
             log: &log,
-            dest_ok: &|_| true,
+            reach: &|_, _| Reach::Ready,
             in_outbox: &|_| false,
             now: m.timestamp + FORWARD_WINDOW_SECS + 1,
         };
@@ -436,5 +459,29 @@ mod tests {
         let mut second = arrived(msg(1, 1, 2));
         second.timestamp = 3_000;
         assert_eq!(plan(&rules, &second, &log).forwards.len(), 1);
+    }
+    #[test]
+    fn a_folder_of_the_same_name_in_another_account_is_a_destination() {
+        let m = arrived(msg(1, 1, 1));
+        let mut r = rule();
+        r.dest_path = "INBOX".into();
+        r.dest_account = "local".into();
+        let p = plan(&[r], &m, &ForwardedLog::default());
+        let to = p.move_to.expect("moved");
+        assert_eq!((to.account.as_str(), to.path.as_str()), ("local", "INBOX"));
+    }
+
+    #[test]
+    fn an_account_that_is_away_holds_the_message_for_later() {
+        let m = arrived(msg(1, 1, 1));
+        let mut first = rule();
+        first.dest_path = "Receipts".into();
+        first.dest_account = "away@x.org".into();
+        let mut second = rule();
+        second.dest_path = "Admin".into();
+        let mut third = rule();
+        third.delete = true;
+        let p = plan(&[first, second, third], &m, &ForwardedLog::default());
+        assert!(p.move_to.is_none() && !p.delete && !p.held);
     }
 }

@@ -323,7 +323,10 @@ impl AppModel {
         {
             self.follow_folder_ids(account_id, &folders);
         }
-        self.folders.insert(account_id, folders);
+        let before = self.folders.insert(account_id, folders);
+        if before.is_none_or(|old| old.is_empty()) {
+            self.filters_can_reach(account_id);
+        }
         self.push_template_folders();
         // Snoozed mail (#527): the rows follow the folder ids, and an
         // account listed at last can have its mail back.

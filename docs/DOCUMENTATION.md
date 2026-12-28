@@ -1187,6 +1187,30 @@ the filter away from arriving mail: only the three ways above use it. It is
 `manual_only = true` in `filters.toml`. A version of Hylki from before this
 option ignores it and runs the filter on arriving mail as well.
 
+### Filtering into another account
+
+**Move to**, under **Then** in a filter's editor, has an **Account** row when
+another account can take mail. Pick one, then a folder, and the filter moves
+matching mail there, for example from an IMAP Inbox to a folder of
+[On This Computer](#on-this-computer). Which accounts can take mail is the
+same as for [Move To](#moving-mail-to-another-account): IMAP, JMAP and On This
+Computer can, Microsoft 365 and POP3 cannot. The message keeps its read and
+starred state and its tags.
+
+The original goes to its own account's Trash once the copy is stored. When
+that account has no Trash folder, the filter leaves its mail where it is.
+
+If the other account can't be reached, the message stays in the Inbox and the
+move is tried again after five minutes, then after longer waits of up to an
+hour. The status bar says so once. A message the folder already holds is not
+stored twice. A message that a filter of the other account would send straight
+back is not moved.
+
+These moves are not in Undo, as with any filter. In `filters.toml` the
+destination is `dest_account` (the account's address, or `local` for On This
+Computer) and `dest_account_path`. A version of Hylki from before this option
+leaves the mail where it is.
+
 ### Filtering on Contacts
 
 A filter condition can be **Sender is in Contacts** or **Sender is not in
