@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr ""
+
+msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
+msgstr ""
+
+msgid "The draft is not an encrypted message."
+msgstr ""
+
+msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
+msgstr ""
+
 msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
 msgstr ""
 

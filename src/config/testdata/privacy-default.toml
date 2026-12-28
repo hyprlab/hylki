@@ -138,6 +138,7 @@ list_search_bottom = false
 list_bulk_bar_bottom = false
 list_search_start = "everywhere"
 toolbar_fold_right = true
+new_install_look_applied = true
 single_key_shortcuts = true
 gmail_keys = false
 keep_downloads_days = 0

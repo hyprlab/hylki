@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Sends a test sentence to the server."
+msgstr ""
+
+msgid "Check"
+msgstr ""
+
+msgid "Checking…"
+msgstr ""
+
 msgid "The check stopped unexpectedly."
 msgstr ""
 
@@ -310,13 +319,4 @@ msgid "Following the reading order puts it where the conversation ends."
 msgstr ""
 
 msgid "Show attached messages in full"
-msgstr ""
-
-msgid "Below the message they came with."
-msgstr ""
-
-msgid "Dates follow the system unless a format is chosen here."
-msgstr ""
-
-msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""

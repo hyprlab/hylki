@@ -13,6 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
 msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""
 
@@ -318,12 +327,3 @@ msgid_plural "{n} folders"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "Import Mail"
-msgstr ""
-
-msgid "Add Files…"
-msgstr ""
-
-msgid ".eml, .msg and mbox files"
-msgstr ""

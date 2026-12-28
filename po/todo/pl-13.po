@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Import into"
+msgstr ""
+
+msgid "Search names and addresses"
+msgstr ""
+
+msgid "{n} selected"
+msgid_plural "{n} selected"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Reading your mail…"
 msgstr ""
 
@@ -312,13 +324,4 @@ msgid "Changed in the app it came from"
 msgstr ""
 
 msgid "Its members are listed by contact, which cannot be edited here."
-msgstr ""
-
-msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
-msgstr ""
-
-msgid "Groups here hold addresses, so people with no email address are left out."
-msgstr ""
-
-msgid "Group"
 msgstr ""

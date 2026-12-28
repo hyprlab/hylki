@@ -18,9 +18,8 @@ msgstr ""
 "X-Generator: Gtranslator 51.0\n"
 "Generated-By: Babel 2.18.0\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Μια γρήγορη εφαρμογή email, εγγενή στο GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -401,14 +400,14 @@ msgstr "Προβολή"
 msgid "Edit as New Message"
 msgstr "Επεξεργασία ως νέο μήνυμα"
 
-msgid "View Source"
-msgstr "Προβολή πηγαίου κώδικα"
-
 msgid "Save as File…"
 msgstr "Αποθήκευση ως αρχείο…"
 
 msgid "More"
 msgstr "Περισσότερα"
+
+msgid "View Source"
+msgstr "Προβολή πηγαίου κώδικα"
 
 msgid "Import…"
 msgstr "Εισαγωγή…"
@@ -3959,6 +3958,14 @@ msgstr "Εισαγωγή αρχείων Mbox"
 
 msgid "Import Maildir Folders"
 msgstr "Εισαγωγή φακέλων Maildir"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Συνδεθήκατε ως {address}, όχι ως {email}."
@@ -10040,11 +10047,11 @@ msgstr "Επεξεργασία ετικέτας…"
 msgid "Add account"
 msgstr "Προσθήκη λογαριασμού"
 
-msgid "Add first account"
-msgstr "Προσθήκη πρώτου λογαριασμού"
-
 msgid "No accounts yet"
 msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
+
+msgid "Add first account"
+msgstr "Προσθήκη πρώτου λογαριασμού"
 
 msgid "Show each inbox"
 msgstr "Εμφάνιση κάθε φακέλου εισερχομένων"
@@ -10314,12 +10321,8 @@ msgstr "{email} (διακομιστής εξερχομένων): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ Το {email} συνδέθηκε και προστέθηκε"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"Ένα καθαρό και γρήγορο περιβάλλον για την αλληλογραφία σας.\n"
-"Η ρύθμιση διαρκεί περίπου ένα λεπτό."
 
 msgid "Language"
 msgstr "Γλώσσα"

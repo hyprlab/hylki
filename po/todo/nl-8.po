@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Organized by {name}"
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
+msgid "Tells the organizer you might be there"
+msgstr ""
+
 msgid "Tells the organizer you will not be there"
 msgstr ""
 
@@ -306,13 +315,4 @@ msgid "Ignore senders (addresses or domains)"
 msgstr ""
 
 msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Avatars and Tags"
-msgstr ""
-
-msgid "Search and Selection"
-msgstr ""
-
-msgid "Swipe Actions"
 msgstr ""

@@ -56,6 +56,11 @@ switch brings one into Hylki. An account added in GNOME Settings while Hylki
 is open joins the list as soon as GNOME announces it; the refresh button
 beside **Add Account…** looks again at once.
 
+On a desktop without GNOME Settings, such as Linux Mint, the accounts are set
+up in the desktop's own **Online Accounts** app, from the
+`gnome-online-accounts-gtk` package. **Open Online Accounts** opens it, except
+from the Flatpak, which cannot start it: open it from your apps there.
+
 GNOME keeps such an account's address, servers and password, and Hylki
 follows it. The password is read from GNOME Online Accounts each time the
 account connects, and server changes made in GNOME Settings are picked up
@@ -3118,9 +3123,9 @@ The ⋯ at the end of a message's header opens the same menu as a right click on
 the message. It acts on that message, and has **Show Sender's Fonts and Colors**
 under **View** while **Settings → Reading → Use my own font** or **Use my own
 colors** is on, and **Show Plain Text** or **Show Formatted Text** (see
-[Plain text](#plain-text)). The menu's first page holds replying, where the
-message goes, then starring, read state and tags; **Create**, **View** and **More**
-hold the rest.
+[Plain text](#plain-text)). **View Source** is under **View** too. The menu's
+first page holds replying, where the message goes, then starring, read state
+and tags; **Create**, **View** and **More** hold the rest.
 
 The buttons above the message are in two groups. The left group, up to seven
 buttons, stays on the bar at every width: Reply, Reply All, Forward, Star,

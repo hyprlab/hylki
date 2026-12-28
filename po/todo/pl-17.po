@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr ""
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
 msgid "Look up recipients’ keys"
 msgstr ""
 
@@ -309,13 +318,4 @@ msgid "Finds mail not downloaded yet."
 msgstr ""
 
 msgid "Read attachments"
-msgstr ""
-
-msgid "Agents can also save copies, which are kept for a day."
-msgstr ""
-
-msgid "Prepare messages"
-msgstr ""
-
-msgid "Each opens in a window for you to check and send."
 msgstr ""

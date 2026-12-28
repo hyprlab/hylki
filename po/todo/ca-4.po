@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "It means the message was shown on the recipient’s screen, not that it was read or understood."
+msgstr ""
+
 msgid "Read by {reader}"
 msgstr ""
 
@@ -346,10 +349,4 @@ msgid "There is no home directory."
 msgstr ""
 
 msgid "Sequoia’s key store has no signing key for this key."
-msgstr ""
-
-msgid ""
-"Enter the password of your OpenPGP key in Sequoia’s key store:\n"
-"{uid}\n"
-"{fingerprint}"
 msgstr ""

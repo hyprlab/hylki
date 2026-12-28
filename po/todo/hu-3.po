@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "This account cannot have folders at the top level."
+msgstr ""
+
 msgid "Folders on this account cannot hold other folders."
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Preview the highlighted attachment"
 msgstr ""
 
 msgid "Open the highlighted attachment"
-msgstr ""
-
-msgid "Previous or next in the gallery’s preview"
 msgstr ""

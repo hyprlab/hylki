@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "New Task"
+msgstr ""
+
+msgid "Open in Calendar"
+msgstr ""
+
+msgid "Task list"
+msgstr ""
+
 msgid "All day"
 msgstr ""
 
@@ -320,13 +329,4 @@ msgid "No answer yet"
 msgstr ""
 
 msgid "{name} (you)"
-msgstr ""
-
-msgid "Name and Color"
-msgstr ""
-
-msgid "New Calendar"
-msgstr ""
-
-msgid "Kept on this computer."
 msgstr ""

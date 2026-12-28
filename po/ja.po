@@ -14,9 +14,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "GNOME向けの高速なメールクライアント"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -391,14 +390,14 @@ msgstr "表示"
 msgid "Edit as New Message"
 msgstr "新しいメッセージとして編集"
 
-msgid "View Source"
-msgstr "ソースを表示"
-
 msgid "Save as File…"
 msgstr "ファイルに保存…"
 
 msgid "More"
 msgstr "その他"
+
+msgid "View Source"
+msgstr "ソースを表示"
 
 msgid "Import…"
 msgstr "インポート…"
@@ -3779,6 +3778,14 @@ msgstr "mboxファイルをインポート"
 
 msgid "Import Maildir Folders"
 msgstr "Maildirフォルダーをインポート"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "{email}ではなく{address}でサインインしました。"
@@ -9614,11 +9621,11 @@ msgstr "タグを編集…"
 msgid "Add account"
 msgstr "アカウントを追加"
 
-msgid "Add first account"
-msgstr "最初のアカウントを追加"
-
 msgid "No accounts yet"
 msgstr "アカウントはまだありません"
+
+msgid "Add first account"
+msgstr "最初のアカウントを追加"
 
 msgid "Show each inbox"
 msgstr "各受信トレイを表示"
@@ -9887,12 +9894,8 @@ msgstr "{email}（送信サーバー）：{e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} にサインインし、追加しました"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"メールをすっきり整理し、すばやく読めます。\n"
-"設定は約1分で完了します。"
 
 msgid "Language"
 msgstr "言語"

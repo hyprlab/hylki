@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Name and Color"
+msgstr ""
+
+msgid "New Calendar"
+msgstr ""
+
+msgid "Kept on this computer."
+msgstr ""
+
 msgid "Could not add the calendar: {e}"
 msgstr ""
 
@@ -335,13 +344,4 @@ msgid "Coming Up shows"
 msgstr ""
 
 msgid "First day of the week"
-msgstr ""
-
-msgid "As the system has it"
-msgstr ""
-
-msgid "Sunday"
-msgstr ""
-
-msgid "Monday"
 msgstr ""

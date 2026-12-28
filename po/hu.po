@@ -16,9 +16,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Egy gyors, GNOME-alapú e-mail kliens"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -364,14 +363,14 @@ msgstr ""
 msgid "Edit as New Message"
 msgstr "Szerkesztés új üzenetként"
 
-msgid "View Source"
-msgstr "Forrás megtekintése"
-
 msgid "Save as File…"
 msgstr ""
 
 msgid "More"
 msgstr "Továbbiak"
+
+msgid "View Source"
+msgstr "Forrás megtekintése"
 
 msgid "Import…"
 msgstr "Importálás…"
@@ -3650,6 +3649,14 @@ msgid "Import Mbox Files"
 msgstr ""
 
 msgid "Import Maildir Folders"
+msgstr ""
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
 msgstr ""
 
 msgid "Signed in as {address}, not {email}."
@@ -9261,11 +9268,11 @@ msgstr "Címke szerkesztése…"
 msgid "Add account"
 msgstr "Fiók hozzáadása"
 
-msgid "Add first account"
-msgstr "Első fiók hozzáadása"
-
 msgid "No accounts yet"
 msgstr "Még nincsenek fiókok"
+
+msgid "Add first account"
+msgstr "Első fiók hozzáadása"
 
 msgid "Show each inbox"
 msgstr "Minden beérkezett megjelenítése"
@@ -9530,9 +9537,7 @@ msgstr ""
 msgid "✓ {email} signed in and added"
 msgstr ""
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Language"

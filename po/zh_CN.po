@@ -14,9 +14,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "快速、GNOME 原生的邮件客户端"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -383,14 +382,14 @@ msgstr "查看"
 msgid "Edit as New Message"
 msgstr "作为新邮件编辑"
 
-msgid "View Source"
-msgstr "查看源代码"
-
 msgid "Save as File…"
 msgstr "另存为文件…"
 
 msgid "More"
 msgstr "更多"
+
+msgid "View Source"
+msgstr "查看源代码"
 
 msgid "Import…"
 msgstr "导入…"
@@ -3620,6 +3619,14 @@ msgstr "导入 Mbox 文件"
 
 msgid "Import Maildir Folders"
 msgstr "导入 Maildir 文件夹"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "已登录为 {address}，而非 {email}。"
@@ -9241,11 +9248,11 @@ msgstr "编辑标签…"
 msgid "Add account"
 msgstr "添加账户"
 
-msgid "Add first account"
-msgstr "添加第一个账户"
-
 msgid "No accounts yet"
 msgstr "还没有账户"
+
+msgid "Add first account"
+msgstr "添加第一个账户"
 
 msgid "Show each inbox"
 msgstr "分别显示每个收件箱"
@@ -9511,12 +9518,8 @@ msgstr "{email}（发送服务器）：{e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ 已登录并添加 {email}"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"一个干净、快速的邮件之家。\n"
-"设置大约需要一分钟。"
 
 msgid "Language"
 msgstr "语言"

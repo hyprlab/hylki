@@ -87,7 +87,7 @@ pub(crate) fn eds_present() -> bool {
             return present;
         }
     }
-    let present = sources_dest().is_some() || !super::eds_write::bus_lacks(SOURCES);
+    let present = super::eds_write::can_start(SOURCES) != Some(false);
     if let Ok(mut k) = KNOWN.lock() {
         *k = Some((present, Instant::now()));
     }

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Show or Hide the New Message Button"
+msgstr ""
+
 msgid "Show or Hide the Status Bar"
 msgstr ""
 
@@ -341,7 +344,4 @@ msgid "Issued by {name}."
 msgstr ""
 
 msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
 msgstr ""

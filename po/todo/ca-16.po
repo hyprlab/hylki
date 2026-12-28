@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+
+msgid "Keep in Inbox"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid "Mark as read when moved to Trash"
 msgstr ""
 

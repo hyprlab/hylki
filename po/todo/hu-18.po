@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "Dates follow the system unless a format is chosen here."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
 msgid "While it is on, the message list and the reader follow this page in place of their own settings."
 msgstr ""
 
@@ -306,13 +315,4 @@ msgid "Installed. Needs nautilus-python and a restart of Files."
 msgstr ""
 
 msgid "Installed, but from another version"
-msgstr ""
-
-msgid "Measuring…"
-msgstr ""
-
-msgid "Messages {bodies}, attachments {files}. {total} in all, with the message list."
-msgstr ""
-
-msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
 msgstr ""

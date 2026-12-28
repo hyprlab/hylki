@@ -467,6 +467,11 @@ impl AppModel {
 
             AppMsg::SetAccount(account) => {
                 if let Some(existing) = self.accounts.iter_mut().find(|a| a.id == account.id) {
+                    // A worker reports its account again at every reconnect
+                    // (#891): the same one changes nothing on screen.
+                    if *existing == account {
+                        return;
+                    }
                     *existing = account;
                 } else {
                     // Layout not remembered: an account starts folded up,

@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Forwarded message"
+msgstr ""
+
 msgid "Subject: {subject}"
 msgstr ""
 
@@ -372,9 +375,4 @@ msgid "Folder of the original"
 msgstr ""
 
 msgid "Folder of the original, not the Inbox"
-msgstr ""
-
-#. First, where a banner cut short still shows it. Hidden with the
-#. rest of the content: GNOME draws notifications on the lock screen.
-msgid "Verification code: {code}"
 msgstr ""

@@ -14,9 +14,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Een snelle mailapp voor GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -362,14 +361,14 @@ msgstr "Bekijk"
 msgid "Edit as New Message"
 msgstr "Bewerken als nieuw bericht"
 
-msgid "View Source"
-msgstr "Bron bekijken"
-
 msgid "Save as File…"
 msgstr "Opslaan als bestand…"
 
 msgid "More"
 msgstr "Meer"
+
+msgid "View Source"
+msgstr "Bron bekijken"
 
 msgid "Import…"
 msgstr "Importeren…"
@@ -3751,6 +3750,14 @@ msgstr "Importeer Mbox-bestanden"
 
 msgid "Import Maildir Folders"
 msgstr "Maildir-mappen importeren"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Aangemeld als {address}, niet als {email}."
@@ -9559,11 +9566,11 @@ msgstr "Tag bewerken…"
 msgid "Add account"
 msgstr "Account toevoegen"
 
-msgid "Add first account"
-msgstr "Eerste account toevoegen"
-
 msgid "No accounts yet"
 msgstr "Nog geen accounts"
+
+msgid "Add first account"
+msgstr "Eerste account toevoegen"
 
 msgid "Show each inbox"
 msgstr "Toon elke inbox"
@@ -9831,9 +9838,7 @@ msgstr ""
 msgid "✓ {email} signed in and added"
 msgstr ""
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Language"

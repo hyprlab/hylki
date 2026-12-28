@@ -192,6 +192,11 @@ it and use the stable AppImage.
 Arch and Snap packages were discontinued after 1.7.0. Use the Flatpak (it
 works on every distribution) or [build from source](BUILDING.md).
 
+If you package Hylki for Arch, each release on GitHub from 2.4.0 on has
+`hylki-<version>-arch-<arch>.tar.zst` for x86_64 and aarch64: the program built
+against Arch's own libraries, with its launchers, icons and translations. See
+[Arch binary tarball](BUILDING.md#arch-binary-tarball).
+
 ## Runtime requirements
 
 A Secret Service provider (e.g. gnome-keyring, preinstalled on GNOME) is needed

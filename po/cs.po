@@ -15,9 +15,8 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Rychlý e-mailový klient nativní pro GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -394,14 +393,14 @@ msgstr "Zobrazení"
 msgid "Edit as New Message"
 msgstr "Upravit jako novou zprávu"
 
-msgid "View Source"
-msgstr "Zobrazit zdrojový kód"
-
 msgid "Save as File…"
 msgstr "Uložit jako soubor…"
 
 msgid "More"
 msgstr "Další"
+
+msgid "View Source"
+msgstr "Zobrazit zdrojový kód"
 
 msgid "Import…"
 msgstr "Importovat…"
@@ -3874,6 +3873,14 @@ msgstr "Importovat soubory Mbox"
 
 msgid "Import Maildir Folders"
 msgstr "Importovat složky Maildir"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Přihlášeno jako {address}, nikoli {email}."
@@ -9804,11 +9811,11 @@ msgstr "Upravit štítek…"
 msgid "Add account"
 msgstr "Přidat účet"
 
-msgid "Add first account"
-msgstr "Přidat první účet"
-
 msgid "No accounts yet"
 msgstr "Zatím žádné účty"
+
+msgid "Add first account"
+msgstr "Přidat první účet"
 
 msgid "Show each inbox"
 msgstr "Zobrazit každou doručenou poštu"
@@ -10078,12 +10085,8 @@ msgstr "{email} (server odchozí pošty): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} přihlášen a přidán"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
-"Přehledný a rychlý domov pro vaši poštu.\n"
-"Nastavení zabere asi minutu."
 
 msgid "Language"
 msgstr "Jazyk"

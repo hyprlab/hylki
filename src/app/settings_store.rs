@@ -138,6 +138,7 @@ impl AppModel {
             list_bulk_bar_bottom: self.list_bulk_bar_bottom,
             list_search_start: self.list_search_start,
             toolbar_fold_right: self.toolbar_fold_right,
+            new_install_look_applied: true,
             list_column_widths: config::list_column_widths_to(&self.list_column_widths),
             single_key_shortcuts: self.single_key.get(),
             gmail_keys: self.gmail_keys.get(),

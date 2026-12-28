@@ -16,6 +16,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Not supported by {provider}"
+msgstr ""
+
+msgid "all-day"
+msgstr ""
+
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Calendar files"
 msgstr ""
 
@@ -333,13 +344,4 @@ msgid "Month"
 msgstr ""
 
 msgid "Year"
-msgstr ""
-
-msgid "List"
-msgstr ""
-
-msgid "Search events"
-msgstr ""
-
-msgid "No Calendars"
 msgstr ""

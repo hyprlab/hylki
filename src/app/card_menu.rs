@@ -322,8 +322,11 @@ impl AppModel {
             .icon("list-add-symbolic"),
         );
         last.push(
-            MenuEntry::submenu(i18n("View"), self.card_view_sections(&m, &hit, sender))
-                .icon("eye-open-negative-filled-symbolic"),
+            MenuEntry::submenu(
+                i18n("View"),
+                self.card_view_sections(&item, &m, &hit, sender),
+            )
+            .icon("eye-open-negative-filled-symbolic"),
         );
         let mut edit = Vec::new();
         if kind != Some(FolderKind::Templates) {
@@ -336,27 +339,23 @@ impl AppModel {
         if !from_file {
             edit.push(self.copy_to_entry(&m, popout, (x, y), sender));
         }
-        let more = vec![
-            edit,
-            vec![
-                item(RowAction::ViewSource, i18n("View Source"), "code"),
-                item(
-                    RowAction::SaveAsFile,
-                    i18n("Save as File…"),
-                    "document-save",
-                ),
-            ],
-            self.card_print_entries(popout, sender),
-        ];
+        let mut output = vec![item(
+            RowAction::SaveAsFile,
+            i18n("Save as File…"),
+            "document-save",
+        )];
+        output.extend(self.card_print_entries(popout, sender));
+        let more = vec![edit, output];
         last.push(MenuEntry::submenu(i18n("More"), more).icon("view-more-horizontal-symbolic"));
         sections.push(last);
         show_context_menu(&parent, x, y, sections);
     }
 
     /// How the message shows: its remote content, the sender's fonts and
-    /// colors, and the conversation's folds.
+    /// colors, the conversation's folds, and its source (#887).
     fn card_view_sections(
         &self,
+        item: &impl Fn(RowAction, String, &str) -> MenuEntry,
         m: &Message,
         hit: &crate::ui::message_view::MenuHit,
         sender: &ComponentSender<Self>,
@@ -366,6 +365,11 @@ impl AppModel {
         content.extend(plain_text_entry(hit, m, sender));
         let mut sections = vec![content];
         sections.extend(fold_entries(hit));
+        sections.push(vec![item(
+            RowAction::ViewSource,
+            i18n("View Source"),
+            "code",
+        )]);
         sections
     }
 

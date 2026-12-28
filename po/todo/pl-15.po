@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Show the keyboard shortcuts"
+msgstr ""
+
+msgid "Command palette: search actions, folders and tags"
+msgstr ""
+
+msgid "Command palette, actions only"
+msgstr ""
+
 msgid "Open a message or mbox file"
 msgstr ""
 
@@ -325,13 +334,4 @@ msgid "Verification code:"
 msgstr ""
 
 msgid "Puts the code on the clipboard"
-msgstr ""
-
-msgid "Not sent:"
-msgstr ""
-
-msgid "The actions above the list apply to all of them."
-msgstr ""
-
-msgid "Show Message"
 msgstr ""

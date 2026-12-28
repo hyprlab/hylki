@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Enter the LanguageTool server’s address in Settings → Composing."
+msgstr ""
+
 msgid "Enter the server’s address first."
 msgstr ""
 
@@ -105,6 +108,12 @@ msgid "Import Mbox Files"
 msgstr ""
 
 msgid "Import Maildir Folders"
+msgstr ""
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
 msgstr ""
 
 msgid "Enter a client ID first, and the endpoints for a custom provider."
@@ -318,13 +327,4 @@ msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
 
 msgid "Edit Task"
-msgstr ""
-
-msgid "New Task"
-msgstr ""
-
-msgid "Open in Calendar"
-msgstr ""
-
-msgid "Task list"
 msgstr ""

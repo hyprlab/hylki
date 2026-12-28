@@ -17,9 +17,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Un client email veloce, nativo di GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -397,14 +396,14 @@ msgstr "Vista"
 msgid "Edit as New Message"
 msgstr "Modifica come nuovo messaggio"
 
-msgid "View Source"
-msgstr "Visualizza sorgente"
-
 msgid "Save as File…"
 msgstr "Salva come file…"
 
 msgid "More"
 msgstr "Altro"
+
+msgid "View Source"
+msgstr "Visualizza sorgente"
 
 msgid "Import…"
 msgstr "Importa…"
@@ -3772,6 +3771,14 @@ msgstr "Importa file Mbox"
 
 msgid "Import Maildir Folders"
 msgstr "Importa cartelle Maildir"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Accesso effettuato come {address}, non come {email}."
@@ -9550,11 +9557,11 @@ msgstr "Modifica etichetta…"
 msgid "Add account"
 msgstr "Nuovo account"
 
-msgid "Add first account"
-msgstr "Aggiungi il primo account"
-
 msgid "No accounts yet"
 msgstr "Nessun account ancora"
+
+msgid "Add first account"
+msgstr "Aggiungi il primo account"
 
 msgid "Show each inbox"
 msgstr "Mostra ogni posta in arrivo"
@@ -9821,9 +9828,7 @@ msgstr "{email} (server posta in uscita): {e}"
 msgid "✓ {email} signed in and added"
 msgstr "✓ {email} accesso effettuato e aggiunto"
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Language"

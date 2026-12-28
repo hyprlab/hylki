@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Keeps checking this folder for old messages"
+msgstr ""
+
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr ""
 
@@ -339,7 +342,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "The dock and the app’s own windows keep the old icon until it restarts."
-msgstr ""
-
-msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
 msgstr ""

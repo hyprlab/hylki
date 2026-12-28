@@ -16,6 +16,17 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Messages have their own setting under Reading."
+msgstr ""
+
+msgid "Adjusts the interface and message text size."
+msgstr ""
+
 msgid "Use your desktop environment’s icon set"
 msgstr ""
 
@@ -305,13 +316,4 @@ msgid "Without a cloud storage account, files are attached."
 msgstr ""
 
 msgid "Cut"
-msgstr ""
-
-msgid "A GNOME-native email client built with Rust and libadwaita."
-msgstr ""
-
-msgid "Email;Mail;IMAP;Calendar;CalDAV;"
-msgstr ""
-
-msgid "Hylki is an email client for the Linux desktop made to fit in with GNOME. It sends no telemetry or analytics. It is free software built to be both feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 accounts as well as iCloud, Gmail and Proton Bridge."
 msgstr ""

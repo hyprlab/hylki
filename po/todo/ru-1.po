@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "This is a beta build for trying upcoming changes early. Expect bugs, and report anything broken on GitHub. It shares your accounts and mail with the stable install."
 msgstr ""
 
@@ -339,7 +342,4 @@ msgid "Years"
 msgstr ""
 
 msgid "Counting messages…"
-msgstr ""
-
-msgid "No messages are that old yet."
 msgstr ""

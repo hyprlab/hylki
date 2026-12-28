@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "On {date} at {time}, {name} wrote:"
+msgstr ""
+
 msgid "First Name"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Encrypted, and signed by {signer} with a revoked certificate"
 msgstr ""
 
 msgid "Encrypted with S/MIME"
-msgstr ""
-
-msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""

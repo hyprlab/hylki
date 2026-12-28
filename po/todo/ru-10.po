@@ -13,6 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
 msgid "Activities"
 msgstr ""
 
@@ -126,9 +135,7 @@ msgstr ""
 msgid "✓ {email} signed in and added"
 msgstr ""
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
@@ -330,13 +337,4 @@ msgid "Set up under Contacts"
 msgstr ""
 
 msgid "Its sign-in and its Calendars switch are on its page there."
-msgstr ""
-
-msgid "Back to Accounts"
-msgstr ""
-
-msgid "Set up in Evolution"
-msgstr ""
-
-msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr ""

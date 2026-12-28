@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
 msgstr[0] ""
@@ -108,4 +117,7 @@ msgid "Could Not Print"
 msgstr ""
 
 msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Setting up takes about a minute."
 msgstr ""

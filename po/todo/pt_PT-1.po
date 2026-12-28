@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "Saved an attachment"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Find in the Text"
 msgstr ""
 
 msgid "Cancel This Message"
-msgstr ""
-
-msgid "Day View"
 msgstr ""

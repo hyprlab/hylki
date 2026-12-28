@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
 msgid "The S/MIME signature does not match; the message may have been altered"
 msgstr ""
 
@@ -311,7 +314,4 @@ msgid "API Token"
 msgstr ""
 
 msgid "Incoming server"
-msgstr ""
-
-msgid "Import Mbox Files"
 msgstr ""

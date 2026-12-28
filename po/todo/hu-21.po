@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Could not import contacts: {e}"
+msgstr ""
+
+msgid "Could not read: {files}"
+msgstr ""
+
+msgid "{folder} in {account}"
+msgstr ""
+
 msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
 msgstr ""
 
@@ -310,15 +319,4 @@ msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
 msgstr ""
 
 msgid "Looking for calendars…"
-msgstr ""
-
-msgid "{n} calendar"
-msgid_plural "{n} calendars"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Messages have their own setting under Reading."
-msgstr ""
-
-msgid "Adjusts the interface and message text size."
 msgstr ""

@@ -14,6 +14,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
 msgid "Organizer"
 msgstr ""
 
@@ -333,13 +343,4 @@ msgid "Overdue since {date}"
 msgstr ""
 
 msgid "Due {date}"
-msgstr ""
-
-msgid "Due Today"
-msgstr ""
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
 msgstr ""

@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Looks in the system address books and the Hylki Address Book."
+msgstr ""
+
 msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""
 
@@ -27,6 +30,12 @@ msgid "Uses the original’s folder at the time the reply is sent. Replies to ma
 msgstr ""
 
 msgid "Incoming server"
+msgstr ""
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
 msgstr ""
 
 msgid "Enter a client ID first, and the endpoints for a custom provider."
@@ -326,13 +335,4 @@ msgid "Accepting removes this text’s formatting, links and pictures."
 msgstr ""
 
 msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
-msgstr ""
-
-msgid "Show the editor in light or dark mode. The message sent is not affected."
-msgstr ""
-
-msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr ""
-
-msgid "OpenPGP key passed on in someone else’s encrypted mail."
 msgstr ""

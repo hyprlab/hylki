@@ -14,9 +14,8 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
-#. One-sentence description, directly under the version chip.
-msgid "A fast, GNOME-native email client"
-msgstr "Быстрый почтовый клиент, разработанный для GNOME"
+msgid "A GNOME-native email client"
+msgstr ""
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -362,14 +361,14 @@ msgstr "Вид"
 msgid "Edit as New Message"
 msgstr "Изменить как новое сообщение"
 
-msgid "View Source"
-msgstr "Просмотр исходного кода"
-
 msgid "Save as File…"
 msgstr "Сохранить как файл…"
 
 msgid "More"
 msgstr "Ещё"
+
+msgid "View Source"
+msgstr "Просмотр исходного кода"
 
 msgid "Import…"
 msgstr "Импортировать…"
@@ -3786,6 +3785,14 @@ msgstr "Импорт файлов Mbox"
 
 msgid "Import Maildir Folders"
 msgstr "Импортировать папки Maildir"
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid ""
+"Open Online Accounts from your apps. If it is not there, install the gnome-"
+"online-accounts-gtk package."
+msgstr ""
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Выполнен вход как {address}, а не {email}."
@@ -9646,11 +9653,11 @@ msgstr "Редактировать метку…"
 msgid "Add account"
 msgstr "Добавить учётную запись"
 
-msgid "Add first account"
-msgstr "Добавить первую учётную запись"
-
 msgid "No accounts yet"
 msgstr "Учётные записи пока не добавлены"
+
+msgid "Add first account"
+msgstr "Добавить первую учётную запись"
 
 msgid "Show each inbox"
 msgstr "Показывать каждую папку «Входящие»"
@@ -9920,9 +9927,7 @@ msgstr ""
 msgid "✓ {email} signed in and added"
 msgstr ""
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Language"

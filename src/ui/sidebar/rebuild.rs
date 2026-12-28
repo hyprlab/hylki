@@ -34,13 +34,6 @@ impl Sidebar {
         self.forget_widgets();
         self.build_account_rail(widgets, sender);
 
-        // No accounts yet: show a prompt to add the first one instead of an empty
-        // sidebar (the app is blank in this state).
-        if self.sections.is_empty() {
-            self.build_empty_state(container, sender);
-            return;
-        }
-
         // With the account rail, the sidebar lists what the rail has
         // picked, and the rail holds Refresh (collapsed, or placed at its
         // foot), the Outbox and the footer's rows.
@@ -49,7 +42,8 @@ impl Sidebar {
         let sections = self.sections.clone();
         // New Message belongs to the mail, not to Contacts' or the
         // calendar's own sidebar.
-        if !(rail && self.collapsed) && !self.contacts_view && self.panel_shown().is_none() {
+        let mail = !self.contacts_view && self.panel_shown().is_none();
+        if !(rail && self.collapsed) && mail && !sections.is_empty() {
             self.build_compose_bar(pinned, sender);
         }
         if !rail {
@@ -68,6 +62,14 @@ impl Sidebar {
             self.build_panel_view(container, footer);
             self.load_account_css(&sections);
             pin_scroll(scroller, saved_scroll);
+            return;
+        }
+        // No accounts yet: a prompt to add the first one in place of the
+        // mail. The collapsed account rail has its own.
+        if sections.is_empty() {
+            if !(rail && self.collapsed) {
+                self.build_empty_state(container, sender);
+            }
             return;
         }
         if unified {
@@ -145,10 +147,15 @@ impl Sidebar {
         // Freeze the sidebar's last-rendered pixels over the swap: even with
         // the scroll pinned, tearing down and recreating every row can
         // shimmer for a frame. The snapshot covers the rebuild and lifts a
-        // few frames later, once the fresh tree has painted beneath it —
-        // identical pixels, so the crossover is invisible. The snapshot is of
-        // the overlay's whole child (pinned block + scroller + footer),
+        // few frames later, once the fresh tree has its layout. The snapshot
+        // is of the overlay's whole child (pinned block + scroller + footer),
         // matching the area the freeze-frame Picture stretches over.
+        //
+        // It has a transparent background, so the fresh rows stay
+        // see-through until it lifts: the same text painted twice has its
+        // smooth edges doubled, and every label flashed (#891). A second
+        // rebuild before then may have moved a folder, so it ends the freeze
+        // early, and the rows stay live until rebuilds pause.
         //
         // A toggle between the full sidebar and the icon rail is different:
         // the pane's width animates underneath the snapshot for 200ms (the
@@ -171,14 +178,36 @@ impl Sidebar {
                     prev.skip();
                 }
                 let pending = self.freeze_timer.borrow_mut().take();
+                let repeated = pending.is_some();
                 if let Some(prev) = pending {
                     prev.remove();
                 }
-                let live = gtk::WidgetPaintable::new(Some(&area));
-                freeze.set_paintable(Some(&live.current_image()));
-                freeze.set_size_request(area.width().max(1), -1);
+                // The timer just dropped was to bring the rows back, so they
+                // come back here: a way out below must not leave them hidden.
+                area.set_opacity(1.0);
+                if !repeated || (rail_toggle && !freeze.get_visible()) {
+                    if !area.is_mapped() || area.width() <= 0 || area.height() <= 0 {
+                        freeze.set_visible(false);
+                        return (scroller, saved_scroll);
+                    }
+                    let live = gtk::WidgetPaintable::new(Some(&area));
+                    // Blank when the last freeze lifted and GTK has not
+                    // painted the rows since: nothing to cover them with.
+                    let image = live.current_image();
+                    let snapshot = gtk::Snapshot::new();
+                    image.snapshot(&snapshot, area.width() as f64, area.height() as f64);
+                    if snapshot.to_node().is_none() {
+                        freeze.set_visible(false);
+                        return (scroller, saved_scroll);
+                    }
+                    freeze.set_paintable(Some(&image));
+                    freeze.set_size_request(area.width(), -1);
+                }
                 freeze.set_opacity(1.0);
-                freeze.set_visible(true);
+                // The row under the pointer may not be the one the snapshot
+                // shows: a click must not land on it.
+                freeze.set_can_target(!rail_toggle);
+                freeze.set_visible(rail_toggle || !repeated);
                 if rail_toggle {
                     let target = adw::CallbackAnimationTarget::new({
                         let freeze = freeze.clone();
@@ -198,12 +227,16 @@ impl Sidebar {
                     *self.freeze_fade.borrow_mut() = Some(anim.clone());
                     anim.play();
                 } else {
+                    if !repeated {
+                        area.set_opacity(0.0);
+                    }
                     let timer =
                         gtk::glib::timeout_add_local_once(std::time::Duration::from_millis(80), {
                             let freeze = freeze.clone();
                             let slot = self.freeze_timer.clone();
                             move || {
                                 slot.borrow_mut().take();
+                                area.set_opacity(1.0);
                                 freeze.set_visible(false);
                             }
                         });
@@ -287,47 +320,39 @@ impl Sidebar {
     }
 
     /// The prompt shown instead of an empty sidebar while there are no
-    /// accounts.
-    fn build_empty_state(&self, container: &gtk::Box, sender: &ComponentSender<Self>) {
-        let s = sender.clone();
-        let add = gtk::Button::new();
-        add.add_css_class("suggested-action");
-        add.add_css_class("pill");
-        add.set_valign(gtk::Align::Center);
-        add.set_halign(gtk::Align::Center);
-        add.connect_clicked(move |_| {
-            let _ = s.output(SidebarOutput::AddAccount);
-        });
-        if self.collapsed {
-            add.set_icon_name("list-add-symbolic");
-            add.set_tooltip_text(Some(i18n("Add account").as_str()));
-            add.set_margin_top(12);
-            container.append(&add);
+    /// accounts: a button drawn as New Message is.
+    pub(super) fn build_empty_state(&self, container: &gtk::Box, sender: &ComponentSender<Self>) {
+        let list = gtk::ListBox::new();
+        list.set_selection_mode(gtk::SelectionMode::None);
+        list.add_css_class("navigation-sidebar");
+        let row = gtk::ListBoxRow::new();
+        row.add_css_class("compose-row");
+        let hbox = if self.collapsed {
+            let img = gtk::Image::from_icon_name("list-add-symbolic");
+            img.add_css_class("folder-icon");
+            pin_icon_size(&img);
+            row.set_tooltip_text(Some(i18n("Add account").as_str()));
+            let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+            hbox.set_halign(gtk::Align::Center);
+            hbox.append(&img);
+            hbox
         } else {
-            let label_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-            label_box.append(&gtk::Image::from_icon_name("list-add-symbolic"));
-
-            let add_label = gtk::Label::new(Some(i18n("Add first account").as_str()));
-            add_label.set_wrap(true);
-            add_label.set_wrap_mode(gtk::pango::WrapMode::WordChar);
-            add_label.set_justify(gtk::Justification::Center);
-            add_label.set_xalign(0.5);
-            add_label.set_hexpand(true);
-            label_box.append(&add_label);
-
-            add.set_halign(gtk::Align::Fill);
-            add.set_child(Some(&label_box));
-            let empty = gtk::Box::new(gtk::Orientation::Vertical, 12);
-            empty.set_valign(gtk::Align::Start);
-            empty.set_margin_top(36);
-            empty.set_margin_start(16);
-            empty.set_margin_end(16);
             let hint = gtk::Label::new(Some(i18n("No accounts yet").as_str()));
             hint.add_css_class("dim-label");
-            empty.append(&hint);
-            empty.append(&add);
-            container.append(&empty);
-        }
+            hint.set_wrap(true);
+            hint.set_margin_top(36);
+            hint.set_margin_bottom(6);
+            container.append(&hint);
+            compose_face("list-add-symbolic", &i18n("Add first account"))
+        };
+        hbox.add_css_class("folder-row");
+        row.set_child(Some(&hbox));
+        list.append(&row);
+        let s = sender.clone();
+        list.connect_row_activated(move |_, _| {
+            let _ = s.output(SidebarOutput::AddAccount);
+        });
+        container.append(&list);
     }
 
     pub(super) fn build_compose_bar(&mut self, pinned: &gtk::Box, sender: &ComponentSender<Self>) {
@@ -403,19 +428,7 @@ impl Sidebar {
             } else {
                 hbox.set_spacing(0);
                 hbox.add_css_class("compose-split");
-                let main = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-                main.set_hexpand(true);
-                main.set_halign(gtk::Align::Center);
-                let icon = gtk::Image::from_icon_name("mail-message-new-symbolic");
-                icon.add_css_class("folder-icon");
-                main.append(&icon);
-                let label = gtk::Label::new(Some(i18n("New Message").as_str()));
-                label.add_css_class("account-name");
-                // The pill must be able to shrink with the sidebar (down to its
-                // 180px minimum) — otherwise the whole column's minimum width
-                // exceeds the pane and every row highlight overflows the edge.
-                label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-                main.append(&label);
+                let main = compose_face("mail-message-new-symbolic", &i18n("New Message"));
                 hbox.append(&main);
                 hbox.append(&gtk::Separator::new(gtk::Orientation::Vertical));
                 // Its own click: the row's activation, which composes, never
@@ -859,4 +872,23 @@ fn pin_scroll(scroller: Option<gtk::ScrolledWindow>, saved_scroll: Option<f64>) 
             });
         }
     }
+}
+
+/// What New Message shows in the full sidebar: an icon and a label, centred
+/// in the row.
+fn compose_face(icon: &str, text: &str) -> gtk::Box {
+    let face = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+    face.set_hexpand(true);
+    face.set_halign(gtk::Align::Center);
+    let icon = gtk::Image::from_icon_name(icon);
+    icon.add_css_class("folder-icon");
+    face.append(&icon);
+    let label = gtk::Label::new(Some(text));
+    label.add_css_class("account-name");
+    // It must be able to shrink with the sidebar (down to its 180px
+    // minimum), or the whole column's minimum width exceeds the pane and
+    // every row highlight overflows the edge.
+    label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+    face.append(&label);
+    face
 }

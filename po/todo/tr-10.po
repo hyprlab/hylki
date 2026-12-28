@@ -14,6 +14,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "A few popular choices. Everything can be changed later in Settings."
+msgstr ""
+
+msgid ""
+"To report a problem or ask for a feature,\n"
+"open an issue on <a href=\"{url}\">GitHub</a>."
+msgstr ""
+
+msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
+msgstr ""
+
 msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
 msgstr ""
 
@@ -324,7 +335,4 @@ msgid "Email;Mail;IMAP;Calendar;CalDAV;"
 msgstr ""
 
 msgid "Hylki is an email client for the Linux desktop made to fit in with GNOME. It sends no telemetry or analytics. It is free software built to be both feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 accounts as well as iCloud, Gmail and Proton Bridge."
-msgstr ""
-
-msgid "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a “Send with Hylki” entry in GNOME Files"
 msgstr ""

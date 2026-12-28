@@ -45,7 +45,7 @@ impl Sidebar {
         let Some(bar) = top_bar(&view, widgets.rail_box.upcast_ref()) else {
             return;
         };
-        let up = self.refresh_in_strip() && !self.sections.is_empty();
+        let up = self.refresh_in_strip();
         if up && !self.header_watched {
             self.header_watched = true;
             let s = sender.input_sender().clone();

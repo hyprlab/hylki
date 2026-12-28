@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "Import All…"
+msgstr ""
+
 msgid "Icon"
 msgstr ""
 
@@ -310,13 +319,4 @@ msgid "Press a key for “{action}”."
 msgstr ""
 
 msgid "Set Shortcut"
-msgstr ""
-
-msgid "Remove Key"
-msgstr ""
-
-msgid "Replace"
-msgstr ""
-
-msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
 msgstr ""

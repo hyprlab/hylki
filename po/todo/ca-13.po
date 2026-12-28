@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "People in your mail"
+msgstr ""
+
+msgid "From every account, shared or not."
+msgstr ""
+
+msgid "Full access"
+msgstr ""
+
 msgid "Every folder but Trash and Junk."
 msgstr ""
 
@@ -310,13 +319,4 @@ msgid "Add to {list}"
 msgstr ""
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
-msgstr ""
-
-msgid "No Task Lists"
-msgstr ""
-
-msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
-msgstr ""
-
-msgid "Every Task List Hidden"
 msgstr ""

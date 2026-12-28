@@ -17,6 +17,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
 msgid "Tells the organizer you might be there"
 msgstr ""
 
@@ -268,9 +277,7 @@ msgstr ""
 msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
 msgstr ""
 
-msgid ""
-"A clean, fast home for your mail.\n"
-"Setting up takes about a minute."
+msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
@@ -320,13 +327,4 @@ msgstr ""
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
 msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
-msgstr ""
-
-msgid "This account may not send from {address}. Your organization gives that right in Exchange."
-msgstr ""
-
-msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
-msgstr ""
-
-msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
 msgstr ""

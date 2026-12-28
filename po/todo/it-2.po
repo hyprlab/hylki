@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Insert Merge Field"
+msgstr ""
+
 msgid "Find in the Text"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "only when you apply filters"
 msgstr ""
 
 msgid "Searched on the server; nothing is downloaded."
-msgstr ""
-
-msgid "Looks in the system address books and the Hylki Address Book."
 msgstr ""

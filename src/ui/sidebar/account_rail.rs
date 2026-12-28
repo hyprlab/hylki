@@ -51,6 +51,7 @@ impl Sidebar {
     /// Tags across accounts go with it; each account keeps its own).
     pub(super) fn rail_has_unified(&self) -> bool {
         self.unified_on
+            && !self.sections.is_empty()
             && (self.show_unified
                 || self.sections.len() > 1
                 || !self.favorite_folders.is_empty()
@@ -248,7 +249,7 @@ impl Sidebar {
         self.rail_list_badges.clear();
         self.rail_list_heading_badges.clear();
         self.place_strip(widgets, sender);
-        let on = self.account_rail && !self.sections.is_empty();
+        let on = self.account_rail;
         rail.set_visible(on);
         widgets.rail_sep.set_visible(on && !self.collapsed);
         widgets.body_box.set_visible(!(on && self.collapsed));
@@ -277,6 +278,10 @@ impl Sidebar {
             let head = gtk::Box::new(gtk::Orientation::Vertical, 0);
             self.build_compose_bar(&head, sender);
             rail.append(&head);
+        }
+        // Collapsed, the strip is all there is to add the first account from.
+        if self.collapsed && self.sections.is_empty() {
+            self.build_empty_state(rail, sender);
         }
 
         let list = gtk::ListBox::new();

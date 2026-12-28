@@ -1,0 +1,123 @@
+name: Build Arch binary tarball
+run-name: Arch ${{ inputs.ref || github.ref_name }}
+
+# Dynamically linked binary tarballs built against current Arch Linux
+# libraries for downstream packaging (such as an AUR -bin package). Both
+# architectures build natively, x86_64 in the official Arch image and aarch64
+# in pkgforge's Arch Linux ARM image on GitHub's arm64 runners, then each
+# tarball is unpacked in a clean Arch container to check its libraries and
+# metadata.
+#
+# Every tag builds, stable and beta alike: a beta tag (vX.Y.Z-beta.N) builds
+# the beta app (co.hyprlab.Hylki.Beta, see tools/build-arch.sh). Nothing is
+# published from here: the ship scripts download the two artifacts and attach
+# them to the GitHub release.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 'Tag, branch or SHA to build'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.arch }}
+    runs-on: ${{ matrix.runs-on }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runs-on: ubuntu-latest
+            container: docker.io/library/archlinux:latest
+          - arch: aarch64
+            runs-on: ubuntu-24.04-arm
+            container: ghcr.io/pkgforge-dev/archlinux:latest
+
+    container: ${{ matrix.container }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.ref || github.ref }}
+          path: src
+
+      # The build script as this workflow knows it, so a run started by hand
+      # on an older tag still builds.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: ci
+
+      - name: Build
+        env:
+          HYLKI_ARCH_CONTAINER: "1"
+        run: HYLKI_ARCH_SRC="$PWD/src" ci/tools/build-arch.sh
+
+      - name: Check the tarball was produced for the expected version
+        run: |
+          want="$(sed -n 's/^version = "\(.*\)"/\1/p' src/Cargo.toml | head -1)"
+          tarball="hylki-$want-arch-${{ matrix.arch }}.tar.zst"
+          test -s "src/packaging/out/$tarball" \
+            || { echo "missing binary tarball $tarball" >&2; exit 1; }
+          echo "built $tarball"
+          echo "TARBALL=$tarball" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hylki-arch-${{ matrix.arch }}
+          path: src/packaging/out/${{ env.TARBALL }}
+          retention-days: 30
+          if-no-files-found: error
+
+  check:
+    name: ${{ matrix.arch }} tarball installs
+    needs: build
+    runs-on: ${{ matrix.runs-on }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            runs-on: ubuntu-latest
+            container: docker.io/library/archlinux:latest
+            file_arch: x86-64
+          - arch: aarch64
+            runs-on: ubuntu-24.04-arm
+            container: ghcr.io/pkgforge-dev/archlinux:latest
+            file_arch: ARM aarch64
+
+    container: ${{ matrix.container }}
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: hylki-arch-${{ matrix.arch }}
+
+      - name: Unpack on a clean Arch and check its libraries
+        run: |
+          pacman -Syu --noconfirm --needed \
+            file desktop-file-utils gtk4 libadwaita webkitgtk-6.0 poppler-glib
+          tarball=$(ls hylki-*-arch-${{ matrix.arch }}.tar.zst)
+          tar -xf "$tarball"
+          dir="${tarball%.tar.zst}"
+          want="${tarball#hylki-}"
+          want="${want%-arch-${{ matrix.arch }}.tar.zst}"
+          file "$dir/bin/hylki" | tee /dev/stderr | grep -q '${{ matrix.file_arch }}'
+          if ldd -r "$dir/bin/hylki" 2>&1 | grep -E 'not found|undefined symbol'; then
+            exit 1
+          fi
+          grep -q "version=\"$want\"" "$dir/share/metainfo/"*.metainfo.xml \
+            || { echo "tarball metainfo does not match $want" >&2; exit 1; }
+          test -f "$dir/LICENSE"
+          desktop-file-validate "$dir/share/applications/"*.desktop
+          test -n "$(find "$dir/share/locale" -name 'hylki.mo' -print -quit)"

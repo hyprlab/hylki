@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "A GNOME-native email client"
+msgstr ""
+
 msgid "Saved an attachment"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Go to Cc"
 msgstr ""
 
 msgid "Go to Bcc"
-msgstr ""
-
-msgid "Insert Merge Field"
 msgstr ""

@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Remove Key"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
+msgstr ""
+
 msgid "Restore the Default Shortcuts?"
 msgstr ""
 
@@ -313,14 +322,5 @@ msgstr ""
 msgid "Symbols"
 msgstr ""
 
-msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr ""
-
-msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
-msgstr ""
-
-msgid "The draft is not an encrypted message."
-msgstr ""
-
-msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
+msgid "Setting up takes about a minute."
 msgstr ""
