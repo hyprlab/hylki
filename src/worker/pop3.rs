@@ -27,7 +27,8 @@ use crate::worker::render::{body_cacheable, files_found};
 use crate::worker::smtp::{send_smtp, smtp_refused};
 use crate::worker::strip::strip_refused;
 use crate::worker::{
-    answered_copies, render_raw, summary_from_raw, MailRequest, OutgoingMessage, WorkerEvent,
+    answered_copies, render_raw, summary_from_raw, FlushWhat, MailRequest, OutgoingMessage,
+    WorkerEvent,
 };
 
 pub(super) mod client;
@@ -407,7 +408,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
 
             MailRequest::DeleteOutbox { id } => delete_queued(cache.as_ref(), account_id, id, emit),
 
-            MailRequest::FlushOutbox { id } => self.on_flush_outbox(id).await,
+            MailRequest::FlushOutbox { what } => self.on_flush_outbox(what).await,
 
             // Recompute every folder's chip from the cache, once Junk and
             // Trash are rid of what is past its age.
@@ -644,7 +645,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
         let emit = &self.emit;
         restore_msgid_case(cache.as_ref(), &mut message);
         if let Some(id) = queued_in_copies(cache.as_ref(), account_id, account, &message, None) {
-            self.on_flush_outbox(Some(id)).await;
+            self.on_flush_outbox(FlushWhat::One(id)).await;
             let sent = has_gone(self.cache.as_ref(), account_id, id);
             (self.emit)(WorkerEvent::SendDone { ticket, sent });
             return;
@@ -696,7 +697,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
     }
 
     /// Try the Outbox now, one message or all of them.
-    async fn on_flush_outbox(&mut self, id: Option<u32>) {
+    async fn on_flush_outbox(&mut self, what: FlushWhat) {
         let account_id = self.account_id;
         let account = &self.account;
         let cache = &self.cache;
@@ -706,7 +707,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             cache.as_ref(),
             account_id,
             account,
-            id,
+            what,
             &mut no_session,
             &mut true,
             emit,

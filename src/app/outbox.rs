@@ -6,7 +6,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::ui::compose::{ComposePrefill, Original};
 use crate::ui::message_list::{MessageListInput, SearchScope};
 use crate::ui::sidebar::SidebarInput;
-use crate::worker::MailRequest;
+use crate::worker::{FlushWhat, MailRequest};
 
 use super::model::AppModel;
 use super::msg::AppMsg;
@@ -279,7 +279,7 @@ impl AppModel {
 
             AppMsg::SendCurrentOutbox => {
                 if let Some(m) = self.current.clone() {
-                    self.send_to(m.account_id, MailRequest::FlushOutbox { id: Some(m.id) });
+                    self.send_to(m.account_id, MailRequest::FlushOutbox { what: FlushWhat::One(m.id) });
                 }
             }
 
@@ -301,7 +301,7 @@ impl AppModel {
                     })
                     .collect();
                 for (account_id, id) in due {
-                    self.send_to(account_id, MailRequest::FlushOutbox { id: Some(id) });
+                    self.send_to(account_id, MailRequest::FlushOutbox { what: FlushWhat::One(id) });
                 }
             }
 
@@ -313,7 +313,7 @@ impl AppModel {
                     .map(|(id, _)| *id)
                     .collect();
                 for account_id in accounts {
-                    self.send_to(account_id, MailRequest::FlushOutbox { id: None });
+                    self.send_to(account_id, MailRequest::FlushOutbox { what: FlushWhat::All });
                 }
             }
             _ => unreachable!("not routed to on_outbox"),

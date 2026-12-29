@@ -6,12 +6,14 @@ use std::collections::{HashMap, HashSet};
 use adw::prelude::*;
 use relm4::prelude::*;
 
+use crate::desktop::notify::MailNotice;
 use crate::models::{FolderKind, Message};
 use crate::ui::message_list::MessageListInput;
 use crate::ui::notifications::NotifyInput;
 use crate::worker::MailRequest;
 
 use super::conversation::{body_key, next_after_vanish};
+use super::filter_transfer::Filed;
 use super::model::AppModel;
 use super::msg::AppMsg;
 
@@ -256,7 +258,7 @@ impl AppModel {
         account_id: u32,
         folder_id: u32,
         messages: Vec<Message>,
-    ) -> (Vec<Message>, Vec<(Message, String)>) {
+    ) -> (Vec<Message>, Vec<Filed>) {
         let messages = self.merge_local_tags(account_id, messages);
         // Mail already moved or deleted here, in a list fetched before
         // the worker got to the move.
@@ -370,7 +372,7 @@ impl AppModel {
         account_id: u32,
         folder_id: u32,
         messages: &[Message],
-        filed: &[(Message, String)],
+        filed: &[Filed],
     ) {
         let in_back = !self.window.is_active();
         let all_mail =
@@ -385,31 +387,35 @@ impl AppModel {
             return;
         };
         let old_uids: std::collections::HashSet<u32> = old.iter().map(|m| m.uid).collect();
+        // A filter's move to another account that failed brings its message
+        // back: it was announced when it was filed.
+        let src = self.folder_path(account_id, folder_id).unwrap_or_default();
+        let announced = |m: &Message| {
+            old_uids.contains(&m.uid) || self.filter_retries.has_failed(account_id, &src, m.uid)
+        };
         let fresh: Vec<&Message> = messages
             .iter()
-            .filter(|m| m.unread && !old_uids.contains(&m.uid))
+            .filter(|m| m.unread && !announced(m))
             .filter(|m| !self.imported_ids.contains(&m.message_id))
             .collect();
-        let fresh_filed: Vec<&(Message, String)> = filed
+        let fresh_filed: Vec<&Filed> = filed
             .iter()
-            .filter(|(m, _)| m.unread && !old_uids.contains(&m.uid))
-            .filter(|(m, _)| !self.imported_ids.contains(&m.message_id))
-            .filter(|(_, dest)| {
-                announces_filed(self.folder_by_path(account_id, dest).map(|f| f.kind))
-            })
+            .filter(|f| f.message.unread && !announced(&f.message))
+            .filter(|f| !self.imported_ids.contains(&f.message.message_id))
+            .filter(|f| announces_filed(self.folder_by_path(f.account_id, &f.path).map(|f| f.kind)))
             .collect();
         if codes_only {
-            self.notify_codes_only(account_id, folder_id, &fresh, &fresh_filed);
+            self.notify_codes_only(folder_id, &fresh, &fresh_filed);
             return;
         }
         let others = (fresh.len() + fresh_filed.len()).saturating_sub(1);
         let newest = fresh.iter().max_by_key(|m| m.timestamp);
-        let newest_filed = fresh_filed.iter().max_by_key(|(m, _)| m.timestamp);
+        let newest_filed = fresh_filed.iter().max_by_key(|f| f.message.timestamp);
         match (newest, newest_filed) {
             // The newest arrival is still in the inbox: anchor
             // there. Ties go to the inbox copy — its click
             // target and action buttons actually work.
-            (Some(m), nf) if nf.is_none_or(|(f, _)| f.timestamp <= m.timestamp) => {
+            (Some(m), nf) if nf.is_none_or(|f| f.message.timestamp <= m.timestamp) => {
                 self.announce_new_mail(self.mail_notice(m, folder_id, others, true));
             }
             // The newest arrival was filed by a filter: anchor
@@ -417,11 +423,8 @@ impl AppModel {
             // click lands where the mail went. Its buttons stay
             // off — the message is no longer where Mark as
             // Read/Archive would look for it.
-            (_, Some((m, dest_path))) => {
-                let dest_id = self
-                    .folder_by_path(account_id, dest_path)
-                    .map_or(folder_id, |f| f.id);
-                self.announce_new_mail(self.mail_notice(m, dest_id, others, false));
+            (_, Some(f)) => {
+                self.announce_new_mail(self.filed_notice(f, folder_id, others));
             }
             _ => {}
         }
@@ -432,32 +435,24 @@ impl AppModel {
     /// message with a code in what is downloaded of it, or else the newest
     /// few held until their bodies show whether they bring one. No
     /// summary of several: the code is about one message.
-    fn notify_codes_only(
-        &self,
-        account_id: u32,
-        folder_id: u32,
-        fresh: &[&Message],
-        fresh_filed: &[&(Message, String)],
-    ) {
+    fn notify_codes_only(&self, folder_id: u32, fresh: &[&Message], fresh_filed: &[&Filed]) {
         /// A batch larger than this is a sync catching up, not someone
         /// waiting for a code.
         const AWAIT_AT_MOST: usize = 5;
-        let mut arrived: Vec<(&Message, u32, bool)> = fresh
+        let mut arrived: Vec<(i64, MailNotice)> = fresh
             .iter()
-            .map(|m| (*m, folder_id, true))
-            .chain(fresh_filed.iter().map(|(m, dest)| {
-                let dest_id = self
-                    .folder_by_path(account_id, dest)
-                    .map_or(folder_id, |f| f.id);
-                (m, dest_id, false)
-            }))
+            .map(|m| (m.timestamp, self.mail_notice(m, folder_id, 0, true)))
+            .chain(
+                fresh_filed
+                    .iter()
+                    .map(|f| (f.message.timestamp, self.filed_notice(f, folder_id, 0))),
+            )
             .collect();
-        arrived.sort_by_key(|(m, _, _)| std::cmp::Reverse(m.timestamp));
+        arrived.sort_by_key(|(at, _)| std::cmp::Reverse(*at));
         let notices: Vec<_> = arrived
             .into_iter()
             .take(AWAIT_AT_MOST)
-            .map(|(m, folder, in_place)| {
-                let mut notice = self.mail_notice(m, folder, 0, in_place);
+            .map(|(_, mut notice)| {
                 notice.code_only = true;
                 notice
             })
@@ -469,6 +464,20 @@ impl AppModel {
                 .into_iter()
                 .for_each(crate::desktop::notify::await_code);
         }
+    }
+
+    /// The notice of a message a filter filed, on the folder it went to so a
+    /// click lands there; `inbox` when that folder is not listed yet.
+    fn filed_notice(&self, f: &Filed, inbox: u32, others: usize) -> MailNotice {
+        let folder = self.folder_by_path(f.account_id, &f.path).map(|f| f.id);
+        let mut notice = self.mail_notice(&f.message, folder.unwrap_or(inbox), others, false);
+        if folder.is_some() && f.account_id != f.message.account_id {
+            // Its number is the old account's: in the new one it may be
+            // another message's.
+            notice.account_id = f.account_id;
+            (notice.message_id, notice.uid) = (0, 0);
+        }
+        notice
     }
 
     /// What the badge counts when it counts arrivals (#431): the

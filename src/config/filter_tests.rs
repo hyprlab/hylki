@@ -217,6 +217,7 @@ pub(super) fn rule(field: FilterField, matcher: FilterMatch, value: &str) -> Fil
         more: Vec::new(),
         any: false,
         dest_path: "Archive".into(),
+        dest_account: String::new(),
         tag: String::new(),
         count_unread: true,
         forward_to: Vec::new(),
@@ -1012,4 +1013,20 @@ fn filter_reply_to_matchers_look_at_each_address() {
     assert!(hit(FilterMatch::Equals, "b@y.example"));
     assert!(hit(FilterMatch::Contains, "help"));
     assert!(!hit(FilterMatch::Equals, "ann@x.example"));
+}
+
+/// A rule filing into another account keeps the folder out of `dest_path`,
+/// which an older Hylki would look for on the rule's own account.
+#[test]
+fn a_destination_on_another_account_is_hidden_from_older_versions() {
+    let mut r = rule(FilterField::Subject, FilterMatch::Contains, "receipt");
+    r.dest_account = "local".into();
+    let text = toml::to_string(&r).unwrap();
+    assert!(text.contains("dest_path = \"\""), "{text}");
+    assert_eq!(toml::from_str::<FilterRule>(&text).unwrap(), r);
+    assert!(r.files_into("LOCAL", "Archive") && !r.files_into("a@b.c", "Archive"));
+    // The rule's own account named as another one is its own.
+    let own = text.replace("\"local\"", "\"A@b.c\"");
+    let own: FilterRule = toml::from_str(&own).unwrap();
+    assert!(own.dest_account.is_empty() && own.files_into("a@b.c", "Archive"));
 }

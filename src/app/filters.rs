@@ -7,13 +7,14 @@ use crate::worker::MailRequest;
 
 use super::filter_actions::{plan_actions, ForwardJob, PlanContext};
 use super::filter_run::{ByHand, FolderTally};
+use super::filter_transfer::{Destination, Filed, Reach};
 use super::model::AppModel;
 use super::msg::AppMsg;
 
 /// The rules among `rules` that match `m`, as indexes in order. The list
 /// rarely carries a body (the demo's does); the preview is what a sync
 /// brings for every message, so it stands in for an empty body.
-fn rules_matching(
+pub(super) fn rules_matching(
     rules: &[&config::FilterRule],
     m: &Message,
     body_hits: &[String],
@@ -44,6 +45,15 @@ fn rules_matching(
         .filter(|(_, r)| r.matches(&input))
         .map(|(i, _)| i)
         .collect()
+}
+
+/// What to call the first of the `matching` rules that files into `dest`.
+fn label_of(matching: &[&config::FilterRule], dest: &Destination) -> String {
+    matching
+        .iter()
+        .find(|r| r.dest_path == dest.path && r.dest_account == dest.account)
+        .map(|r| r.label())
+        .unwrap_or_default()
 }
 
 impl AppModel {
@@ -106,7 +116,7 @@ impl AppModel {
     /// while Hylki was closed still gets filed on the next sync.
     ///
     /// Returns the messages staying in the inbox, plus the ones filed away on
-    /// this sync (paired with their destination path) so the caller can still
+    /// this sync (with where they went) so the caller can still
     /// count them as new mail when notifying.
     ///
     /// A manual run (#198) adds the folder it was pointed at to the pass, or
@@ -117,7 +127,7 @@ impl AppModel {
         account_id: u32,
         folder_id: u32,
         messages: Vec<Message>,
-    ) -> (Vec<Message>, Vec<(Message, String)>) {
+    ) -> (Vec<Message>, Vec<Filed>) {
         let key = (account_id, folder_id);
         let run = self
             .filter_run
@@ -211,13 +221,17 @@ impl AppModel {
         folder_id: u32,
         messages: Vec<Message>,
         by_hand: &ByHand,
-    ) -> (Vec<Message>, Vec<(Message, String)>, FolderTally) {
+    ) -> (Vec<Message>, Vec<Filed>, FolderTally) {
         let manual = *by_hand != ByHand::None;
         let is_inbox = self.inbox_of(account_id).map(|f| f.id) == Some(folder_id);
         let Some(email) = self.filtered_account(account_id, is_inbox || manual) else {
             return (messages, Vec::new(), FolderTally::default());
         };
         self.purge_stale_auto_forwards();
+        let pending = self
+            .filter_moved
+            .remove(&(account_id, folder_id))
+            .unwrap_or_default();
         let rules: Vec<&config::FilterRule> = self
             .filters
             .iter()
@@ -255,14 +269,20 @@ impl AppModel {
         let mut per_rule = vec![0usize; rules.len()];
         let folders = self.folders.get(&account_id);
         let src = self.folder_path(account_id, folder_id);
-        let known = |path: &str| folders.is_some_and(|fs| fs.iter().any(|f| f.path == path));
-        let pending = self
-            .filter_moved
-            .remove(&(account_id, folder_id))
-            .unwrap_or_default();
+        // A destination that vanished from the server keeps the mail in
+        // the inbox rather than erroring it into limbo.
+        let reach = |rule: &config::FilterRule, m: &Message| match &src {
+            Some(src) if !rule.dest_account.is_empty() => self.reach_elsewhere(rule, m, src),
+            _ if folders.is_some_and(|fs| fs.iter().any(|f| f.path == rule.dest_path)) => {
+                Reach::Ready
+            }
+            _ => Reach::Gone,
+        };
         let mut still_pending = std::collections::HashSet::new();
         let mut kept = Vec::with_capacity(messages.len());
         let mut filed = Vec::new();
+        // The mail for other accounts, sent off once the loop is done.
+        let mut elsewhere = Vec::new();
         let own = self.own_mail_to_skip(account_id, src.as_deref());
         let hits = self.body_hits.get(&(account_id, folder_id));
         // The address books are read once per pass, and only when a rule asks
@@ -303,14 +323,12 @@ impl AppModel {
             if let Some(src) = &src {
                 tally.tagged += count * self.tag_by_rules(account_id, src, &mut m, &matching);
             }
-            // A destination that vanished from the server keeps the mail in
-            // the inbox rather than erroring it into limbo.
             let matching_rules: Vec<&config::FilterRule> = matching.iter().map(|r| **r).collect();
             let cx = PlanContext {
                 src_path: src.as_deref(),
                 own: &own_addrs,
                 log: &self.forwarded_log,
-                dest_ok: &known,
+                reach: &reach,
                 in_outbox: &in_outbox,
                 now,
             };
@@ -371,6 +389,29 @@ impl AppModel {
                 continue;
             }
             match plan.move_to {
+                Some(dest) if !dest.account.is_empty() => {
+                    // On its way already: the list was read before it left.
+                    if self.being_moved(account_id, src, m.uid) {
+                        continue;
+                    }
+                    let Some(to) = self.account_id_of(&dest.account) else {
+                        kept.push(m);
+                        continue;
+                    };
+                    let label = label_of(&matching_rules, &dest);
+                    tracing::info!(
+                        "filter: {} → account {to}, {} [{label}]",
+                        m.from_addr,
+                        dest.path
+                    );
+                    elsewhere.push((src.clone(), m.clone(), to, dest.path.clone()));
+                    tally.filed += count;
+                    filed.push(Filed {
+                        message: m,
+                        account_id: to,
+                        path: dest.path,
+                    });
+                }
                 Some(dest) => {
                     still_pending.insert(m.uid);
                     if pending.contains(&m.uid) {
@@ -382,7 +423,11 @@ impl AppModel {
                     }
                     self.request_filter_move(account_id, src, &m, &dest, &matching_rules);
                     tally.filed += count;
-                    filed.push((m, dest));
+                    filed.push(Filed {
+                        message: m,
+                        account_id,
+                        path: dest.path,
+                    });
                 }
                 None => kept.push(m),
             }
@@ -402,6 +447,7 @@ impl AppModel {
             self.bulk_pending += deleted;
             self.update_busy_indicator();
         }
+        self.file_elsewhere(elsewhere);
         for (m, job, asked) in to_forward {
             self.start_auto_forward(m, job, asked);
         }
@@ -425,14 +471,11 @@ impl AppModel {
         account_id: u32,
         src: &str,
         m: &Message,
-        dest: &str,
+        dest: &Destination,
         matching: &[&config::FilterRule],
     ) {
-        let label = matching
-            .iter()
-            .find(|r| r.dest_path == dest)
-            .map(|r| r.label())
-            .unwrap_or_default();
+        let label = label_of(matching, dest);
+        let dest = dest.path.as_str();
         tracing::info!("filter: {} → {dest} [{label}]", m.from_addr);
         self.mark_trashed(account_id, src, dest, std::slice::from_ref(m));
         self.send_to(
@@ -461,6 +504,9 @@ impl AppModel {
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_filters(&mut self, msg: AppMsg) {
         match msg {
+            AppMsg::RetryFilterMoves { account_id, path } => {
+                self.retry_filter_moves(account_id, path)
+            }
             AppMsg::AllowSender(addr) | AppMsg::AddSender(addr) => {
                 let addr = addr.trim().to_lowercase();
                 if !addr.is_empty() && !self.allowed_senders.contains(&addr) {

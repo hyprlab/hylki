@@ -4,10 +4,11 @@
 use lettre::transport::smtp::authentication::Credentials;
 use lettre::{AsyncSmtpTransport, AsyncTransport, Tokio1Executor};
 
-use crate::config::AccountConfig;
+use crate::config::{is_yahoo_host, AccountConfig};
 use crate::worker::auth::{fetch_oauth_token, oauth_user, sign_in_password};
 use crate::worker::compose::build::build_email;
 use crate::worker::compose::editable::with_bcc;
+use crate::worker::compose::recipients::each_once;
 use crate::worker::tls::is_loopback_host;
 use crate::worker::{offline_text, OutgoingMessage};
 
@@ -184,6 +185,11 @@ pub(super) async fn send_raw_smtp(
     if !crate::desktop::power::reaches(&host) {
         return Err(offline_text().into());
     }
+    let mut envelope = envelope.clone();
+    if is_yahoo_host(&host) {
+        envelope =
+            lettre::address::Envelope::new(envelope.from().cloned(), each_once(envelope.to()))?;
+    }
     let mailer = smtp_transport(account, alias).await?;
     // The SMTP leg for the console: size and recipient count, then the verdict.
     tracing::debug!(
@@ -193,7 +199,7 @@ pub(super) async fn send_raw_smtp(
         envelope.to().len(),
         alias.map(|a| a.smtp_host.as_str()).unwrap_or(&smtp_host(account)),
     );
-    let r = mailer.send_raw(envelope, raw).await;
+    let r = mailer.send_raw(&envelope, raw).await;
     match &r {
         Ok(_) => tracing::debug!(target: "hylki::smtp", "< OK (send)"),
         Err(e) => tracing::warn!(target: "hylki::smtp", "< {e} (send)"),

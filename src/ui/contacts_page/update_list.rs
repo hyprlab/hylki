@@ -397,12 +397,27 @@ impl ContactsPage {
 
     pub(super) fn on_set_books(
         &mut self,
+        widgets: &mut ContactsPageWidgets,
         sender: ComponentSender<Self>,
         books: Vec<crate::contacts::Book>,
     ) -> Flow {
+        // What the pane allows, and its groups take, hangs on the books.
+        let locked = |page: &Self| -> std::collections::HashSet<String> {
+            page.contacts
+                .iter()
+                .filter(|c| page.read_only(&c.book_uid))
+                .map(|c| c.book_uid.clone())
+                .collect()
+        };
+        let shown = self.selected.is_some() || !self.multi.is_empty();
+        let before = locked(self);
         self.books = books;
+        self.books_read = true;
         self.refresh_book_filter();
         self.publish_tree(&sender);
+        if shown && self.editor.is_none() && locked(self) != before {
+            self.render_detail(widgets, &sender);
+        }
         Flow::Continue(())
     }
 

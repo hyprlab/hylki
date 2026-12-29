@@ -48,6 +48,24 @@ fn label_menu(labels: &'static [&'static str], current: &str) -> gtk::DropDown {
     menu
 }
 
+/// The row that adds one more, with a plus before its label.
+pub(super) fn add_row(label: &str) -> gtk::ListBoxRow {
+    let row = gtk::ListBoxRow::new();
+    row.set_activatable(true);
+    let line = gtk::Box::new(gtk::Orientation::Horizontal, 8);
+    line.set_margin_top(10);
+    line.set_margin_bottom(10);
+    line.set_margin_start(12);
+    let plus = gtk::Image::from_icon_name("list-add-symbolic");
+    plus.add_css_class("dim-label");
+    let label = gtk::Label::new(Some(label));
+    label.add_css_class("dim-label");
+    line.append(&plus);
+    line.append(&label);
+    row.set_child(Some(&line));
+    row
+}
+
 /// A titled group of editable value rows with a remove button each and an
 /// "add" row at the bottom. Returns the live handle used at save time.
 pub(super) fn editable_values(
@@ -64,19 +82,7 @@ pub(super) fn editable_values(
     }));
 
     // The "add" row sits last; value rows are inserted above it.
-    let add_row = gtk::ListBoxRow::new();
-    add_row.set_activatable(true);
-    let add_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    add_box.set_margin_top(10);
-    add_box.set_margin_bottom(10);
-    add_box.set_margin_start(12);
-    let plus = gtk::Image::from_icon_name("list-add-symbolic");
-    plus.add_css_class("dim-label");
-    let label = gtk::Label::new(Some(add_label));
-    label.add_css_class("dim-label");
-    add_box.append(&plus);
-    add_box.append(&label);
-    add_row.set_child(Some(&add_box));
+    let add_row = add_row(add_label);
 
     let field = title.to_string();
     let add_value = {
@@ -180,19 +186,7 @@ pub(super) fn address_editor(
     let add_list = gtk::ListBox::new();
     add_list.add_css_class("boxed-list");
     add_list.set_selection_mode(gtk::SelectionMode::None);
-    let add_row = gtk::ListBoxRow::new();
-    add_row.set_activatable(true);
-    let add_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    add_box.set_margin_top(10);
-    add_box.set_margin_bottom(10);
-    add_box.set_margin_start(12);
-    let plus = gtk::Image::from_icon_name("list-add-symbolic");
-    plus.add_css_class("dim-label");
-    let add_label = gtk::Label::new(Some(&i18n("Add address")));
-    add_label.add_css_class("dim-label");
-    add_box.append(&plus);
-    add_box.append(&add_label);
-    add_row.set_child(Some(&add_box));
+    let add_row = add_row(&i18n("Add address"));
     add_list.append(&add_row);
 
     let add = {

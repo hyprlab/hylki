@@ -309,6 +309,9 @@ msgstr ""
 msgid "The name is used here only."
 msgstr ""
 
+msgid "Add message text"
+msgstr ""
+
 msgid "S/MIME Certificates"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "One Color"
 msgstr ""
 
 msgid "Import All…"
-msgstr ""
-
-msgid "Icon"
 msgstr ""

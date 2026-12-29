@@ -500,7 +500,6 @@ msgstr ""
 msgid "Job title"
 msgstr ""
 
-#. ---- note ----
 msgid "Note"
 msgstr ""
 
@@ -2079,6 +2078,12 @@ msgstr "Címkék eltávolítása"
 msgid "Open a message first, then print it."
 msgstr "Előbb nyisson meg egy üzenetet, majd nyomtassa ki."
 
+msgid "New Contact"
+msgstr "Új névjegy"
+
+msgid "Edit Contact"
+msgstr "Névjegy szerkesztése"
+
 msgid "Message Source"
 msgstr "Üzenetforrás"
 
@@ -3357,6 +3362,10 @@ msgstr ""
 msgid "deleted for good"
 msgstr ""
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Mappa"
+
 msgid "Then"
 msgstr "Aztán"
 
@@ -3368,10 +3377,6 @@ msgstr ""
 
 msgid "Addresses, separated by commas"
 msgstr ""
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Mappa"
 
 msgid "Permanently deletes the message."
 msgstr ""
@@ -3556,6 +3561,9 @@ msgstr "ezzel kezdődik"
 
 msgid "ends with"
 msgstr "ezzel végződik"
+
+msgid "Choose…"
+msgstr "Választás…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -4889,9 +4897,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -6128,14 +6133,14 @@ msgstr ""
 msgid "Looking for address books on {name}…"
 msgstr ""
 
+msgid "Read-only"
+msgstr ""
+
 msgid "Edit Group"
 msgstr ""
 
 msgid "Delete Group…"
 msgstr ""
-
-msgid "New Contact"
-msgstr "Új névjegy"
 
 msgid "New Group"
 msgstr ""
@@ -6193,6 +6198,37 @@ msgstr[1] ""
 msgid "Move"
 msgstr ""
 
+msgid "No address book available"
+msgstr "Nem érhető el címjegyzék"
+
+msgid "Could not add contact: {e}"
+msgstr "A névjegy nem adható hozzá: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "A névjegy nem frissíthető: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+
+msgid "Add email"
+msgstr "E-mail hozzáadása"
+
+msgid "Add phone"
+msgstr "Telefonszám hozzáadása"
+
+msgid "Add website"
+msgstr "Webhely hozzáadása"
+
 msgid "View photo"
 msgstr "Fénykép megtekintése"
 
@@ -6244,28 +6280,6 @@ msgid ""
 "Groups in this address book hold its own contacts: anyone added who is not "
 "in it yet is added to it."
 msgstr ""
-
-msgid "Edit Contact"
-msgstr "Névjegy szerkesztése"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr ""
-
-msgid "Organization"
-msgstr ""
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-
-msgid "Add email"
-msgstr "E-mail hozzáadása"
-
-msgid "Add phone"
-msgstr "Telefonszám hozzáadása"
-
-msgid "Add website"
-msgstr "Webhely hozzáadása"
 
 msgid "No label"
 msgstr ""
@@ -6935,9 +6949,6 @@ msgstr ""
 
 msgid "Its first row names the fields."
 msgstr ""
-
-msgid "Choose…"
-msgstr "Választás…"
 
 msgid "Fields"
 msgstr ""
@@ -9902,6 +9913,9 @@ msgstr "Nem törölhető véglegesen: {e}"
 msgid "Could not move folder: {e}"
 msgstr "A mappa nem helyezhető át: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Mellékletek letöltése… még {n} van hátra"
@@ -10048,20 +10062,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr ""
 
-msgid "No address book available"
-msgstr "Nem érhető el címjegyzék"
-
 msgid "Added to Contacts"
 msgstr "Hozzáadva a névjegyekhez"
 
 msgid "Added email to {name}"
 msgstr "E-mail-cím hozzáadva ehhez: {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Már a névjegyek között van ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "A névjegy nem adható hozzá: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr ""
@@ -10075,9 +10080,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Could not update contact: {e}"
-msgstr "A névjegy nem frissíthető: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""

@@ -1,17 +1,22 @@
 //! Changing mail on the server: flags and keywords, moves, deleting for
 //! good, folders, and spam reports.
 
+use std::time::Instant;
+
 use async_imap::types::{Fetch, Flag};
 use futures::TryStreamExt;
 
+use crate::i18n::i18n;
 use crate::worker::imap::wire::{
     copy_uids, create_box, delete_box, expunge_all, expunge_uids, has_capability, imap_unquote,
-    mv_uids, quote_mailbox, rename_box, sel, select_for_write, store_uids, subscribe_box, uid_set,
-    unsubscribe_box, wire,
+    mv_uids, quote_mailbox, rename_box, search_uids, sel, select_for_write, store_uids,
+    subscribe_box, uid_set, unsubscribe_box, wire,
 };
 use crate::worker::imap::ImapSession;
+use crate::worker::pace::Pace;
 
 /// Permanently erase messages from a mailbox: flag them `\Deleted`, then expunge.
+/// On Yahoo as many at a time as it takes in a few seconds (see [`Pace`]).
 ///
 /// `UID EXPUNGE` (RFC 4315) removes only the UIDs we asked for, leaving alone
 /// anything another client flagged `\Deleted` in the meantime. Servers without
@@ -24,9 +29,21 @@ pub(super) async fn purge_messages(
     if uids.is_empty() {
         return Ok(());
     }
-    let set = uid_set(uids);
     sel(session, path).await?;
-    flag_deleted_and_expunge(session, &set).await
+    let mut pace = if session.as_mut().is_yahoo() {
+        Pace::up_to(500)
+    } else {
+        Pace::steady(uids.len())
+    };
+    let mut left = uids;
+    while !left.is_empty() {
+        let (chunk, rest) = left.split_at(pace.size().min(left.len()));
+        left = rest;
+        let started = Instant::now();
+        flag_deleted_and_expunge(session, &uid_set(chunk)).await?;
+        pace.took(chunk.len(), started.elapsed());
+    }
+    Ok(())
 }
 
 /// Flag a UID set `\Deleted` and expunge it: `UID EXPUNGE` where the server
@@ -233,9 +250,10 @@ pub(super) async fn move_message(
 }
 
 /// Move many messages from `path` to `dest` with as few IMAP commands as
-/// possible: one SELECT, then a UID MOVE per chunk of the UID set (chunked so a
-/// huge selection never overflows the server's command-length limit). Creates and
-/// subscribes to `dest` on demand. Returns whether the destination was created.
+/// possible: one SELECT, then a UID MOVE per chunk of the UID set, so that a huge
+/// selection overflows neither the server's command-length limit nor, on Yahoo,
+/// the connection's timeout (#896). Creates and subscribes to `dest` on demand.
+/// Returns whether the destination was created.
 pub(super) async fn move_messages(
     session: &mut ImapSession,
     path: &str,
@@ -245,10 +263,24 @@ pub(super) async fn move_messages(
     select_for_write(session, path).await?;
     let mut created = false;
     let mut ensured_dest = false;
-    for chunk in uids.chunks(300) {
+    // Yahoo moves 200 messages of a command at most and says OK all the same,
+    // so the rest came back at the next sync (#896).
+    let mut pace = if session.as_mut().is_yahoo() {
+        Pace::up_to(100)
+    } else {
+        Pace::steady(300)
+    };
+    let mut left = uids;
+    while !left.is_empty() {
+        let (chunk, rest) = left.split_at(pace.size().min(left.len()));
+        left = rest;
         let set = uid_set(chunk);
+        let started = Instant::now();
         match uid_move(session, &set, dest).await {
-            Ok(()) => continue,
+            Ok(()) => {
+                pace.took(chunk.len(), started.elapsed());
+                continue;
+            }
             Err(e) if !worth_creating(&e) => return Err(e),
             Err(_) => {}
         }
@@ -319,6 +351,30 @@ pub(super) async fn rename_folder(
     Ok(())
 }
 
+/// On Yahoo, move all of a mailbox to `trash`, creating that if needed, and
+/// make sure: what is still there when the mailbox is deleted is gone for
+/// good. A single `UID MOVE 1:*` took only 200 of them and said OK (#896).
+async fn empty_into(
+    session: &mut ImapSession,
+    path: &str,
+    trash: &str,
+) -> Result<(), async_imap::error::Error> {
+    for _ in 0..3 {
+        if sel(session, path).await?.exists == 0 {
+            return Ok(());
+        }
+        let mut uids: Vec<u32> = search_uids(session, "ALL").await?.into_iter().collect();
+        uids.sort_unstable();
+        move_messages(session, path, &uids, trash).await?;
+    }
+    match sel(session, path).await?.exists {
+        0 => Ok(()),
+        _ => Err(async_imap::error::Error::No(i18n(
+            "some of its messages could not be moved to Trash",
+        ))),
+    }
+}
+
 /// Delete a mailbox after moving all of its messages to `trash` (creating the
 /// trash mailbox if needed). With no trash target the contents are discarded.
 pub(super) async fn delete_folder(
@@ -329,14 +385,16 @@ pub(super) async fn delete_folder(
     let mailbox = sel(session, path).await?;
     if mailbox.exists > 0 {
         if let Some(trash) = trash {
-            if !trash.eq_ignore_ascii_case(path) {
-                // Move everything to Trash; create it first if the move fails.
-                if uid_move(session, "1:*", trash).await.is_err() {
-                    let _ = create_box(session, trash).await;
-                    let _ = subscribe_box(session, trash).await;
-                    sel(session, path).await?;
-                    uid_move(session, "1:*", trash).await?;
-                }
+            if trash.eq_ignore_ascii_case(path) {
+                // Trash itself: nowhere to move its mail.
+            } else if session.as_mut().is_yahoo() {
+                empty_into(session, path, trash).await?;
+            } else if uid_move(session, "1:*", trash).await.is_err() {
+                // Create Trash first if the move fails.
+                let _ = create_box(session, trash).await;
+                let _ = subscribe_box(session, trash).await;
+                sel(session, path).await?;
+                uid_move(session, "1:*", trash).await?;
             }
         }
     }

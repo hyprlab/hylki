@@ -9,7 +9,7 @@ use super::model::AppModel;
 
 impl AppModel {
     /// The folders an account's own "Filtered Folders" section lists: the
-    /// destination of every one of its rules, in rule order, without
+    /// destination of every rule that files into it, in rule order, without
     /// repeats — whether or not the rule opted into the unified section.
     /// An inbox destination is the account's Inbox row already.
     pub(super) fn account_filtered_folders(&self, account_id: u32) -> Vec<Folder> {
@@ -23,7 +23,7 @@ impl AppModel {
         let rules = self
             .filters
             .iter()
-            .filter(|r| r.account_email.eq_ignore_ascii_case(&email));
+            .filter(|r| r.dest_email().eq_ignore_ascii_case(&email));
         for r in rules {
             let Some(f) = folders.iter().find(|f| f.path == r.dest_path) else {
                 continue;
@@ -56,7 +56,7 @@ impl AppModel {
         let rules = self
             .filters
             .iter()
-            .filter(|r| r.count_unread && r.account_email.eq_ignore_ascii_case(&email));
+            .filter(|r| r.count_unread && r.dest_email().eq_ignore_ascii_case(&email));
         for r in rules {
             let Some(f) = folders.iter().find(|f| f.path == r.dest_path) else {
                 continue;
@@ -120,7 +120,7 @@ impl AppModel {
             let rules = self
                 .filters
                 .iter()
-                .filter(|r| r.account_email.eq_ignore_ascii_case(&email));
+                .filter(|r| r.dest_email().eq_ignore_ascii_case(&email));
             for r in rules {
                 let Some(f) = folders.iter().find(|f| f.path == r.dest_path) else {
                     continue;

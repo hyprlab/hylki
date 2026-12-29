@@ -143,6 +143,7 @@ pub(super) fn demo_filters() -> Vec<config::FilterRule> {
         more: Vec::new(),
         any: false,
         dest_path: dest.into(),
+        dest_account: String::new(),
         tag: String::new(),
         count_unread: true,
         forward_to: Vec::new(),

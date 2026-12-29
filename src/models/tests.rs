@@ -574,3 +574,23 @@ fn the_reply_to_sender_names_the_mail_when_asked() {
     assert_eq!(m.sender(), ("Example Site", "no-reply@site.example"));
     crate::contacts::set_reply_to_sender(false);
 }
+
+#[test]
+fn an_address_goes_by_the_name_its_message_gives_it() {
+    let m = Message {
+        from_name: "Ann Lee".into(),
+        from_addr: "ann@x.example".into(),
+        to: "\"Doe, Pat\" <pat@x.example>, bare@x.example".into(),
+        cc: "ann@x.example <ann2@x.example>".into(),
+        ..Message::blank()
+    };
+    assert_eq!(m.name_of("Ann@x.example"), "Ann Lee");
+    assert_eq!(m.name_of("pat@x.example"), "Doe, Pat");
+    assert_eq!(m.name_of("bare@x.example"), "");
+    assert_eq!(m.name_of("nobody@x.example"), "");
+    let unnamed = Message {
+        from_name: "ann@x.example".into(),
+        ..m
+    };
+    assert_eq!(unnamed.name_of("ann@x.example"), "");
+}

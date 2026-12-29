@@ -222,6 +222,14 @@ contacts = "not_in_contacts"
 field = "body"
 matcher = "contains"
 value = "unsubscribe"
+
+[[rules]]
+account_email = "ada@example.org"
+field = "subject"
+matcher = "contains"
+value = "receipt"
+dest_account = "local"
+dest_account_path = "Receipts"
 "#,
     );
 }

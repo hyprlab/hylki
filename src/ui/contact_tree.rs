@@ -10,6 +10,7 @@ use crate::ui::contacts_page::{
     dragged_contacts, ContactScope, ContactTree, DropOn, TreeAction, TreeBook, TreeGroup,
 };
 use crate::ui::context_menu::{show_context_menu, MenuEntry};
+use crate::ui::read_only_mark;
 use crate::ui::sidebar::SidebarInput;
 
 /// What [`fill`] made: the rows with the scope each picks, and what the
@@ -191,11 +192,14 @@ impl Ctx<'_> {
         } else {
             String::new()
         };
-        let tip = if book.account.is_empty() {
+        let mut tip = if book.account.is_empty() {
             book.name.clone()
         } else {
             format!("{} · {}", book.name, book.account)
         };
+        if book.read_only {
+            tip = format!("{tip} · {}", i18n("Read-only"));
+        }
         let count = (!book.directory).then_some(book.count);
         let key = book_key(&book.uid);
         let expander =
@@ -207,6 +211,9 @@ impl Ctx<'_> {
         let r = row(
             &book.name, &place, &tip, icon, count, lead, depth, collapsed, inset,
         );
+        if book.read_only {
+            mark_read_only(&r);
+        }
         if book.writable && !book.directory {
             drop_target(&r, DropOn::Book(book.uid.clone()), input);
         }
@@ -469,6 +476,16 @@ fn row(
         hbox.append(&label);
     }
     row
+}
+
+/// The padlock of a book that cannot be changed, before its count. In the
+/// icon rail only the tooltip says so.
+fn mark_read_only(row: &gtk::ListBoxRow) {
+    let Some(hbox) = row.child().and_downcast::<gtk::Box>() else {
+        return;
+    };
+    let before = hbox.last_child().and_then(|count| count.prev_sibling());
+    hbox.insert_child_after(&read_only_mark(), before.as_ref());
 }
 
 /// A right-click menu on `row`, made by `sections` each time it opens.

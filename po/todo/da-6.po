@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Setting up takes about a minute."
+msgstr ""
+
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
 
@@ -46,6 +49,9 @@ msgid "Could not tag messages: {e}"
 msgstr ""
 
 msgid "Could not update messages: {e}"
+msgstr ""
+
+msgid "some of its messages could not be moved to Trash"
 msgstr ""
 
 msgid "Keys are managed under Encryption in the sidebar."

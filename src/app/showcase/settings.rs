@@ -84,23 +84,32 @@ pub(super) fn stage_settings_go(sender: &ComponentSender<AppModel>) {
 }
 
 /// HYLKI_SHOWCASE_ADD_CONTACT=<address> opens Add to Contacts
-/// for it at 6s and captures the dialog at 10s, beside the
+/// for it at 6s and captures the form at 10s, beside the
 /// HYLKI_SHOWCASE file, so the books it offers can be checked.
-#[allow(deprecated)] // adw::MessageDialog: AlertDialog would change how it looks
 pub(super) fn stage_add_contact(sender: &ComponentSender<AppModel>) {
     if let Ok(addr) = std::env::var("HYLKI_SHOWCASE_ADD_CONTACT") {
-        input_after(sender, 6, AppMsg::AddContactAddr(addr));
+        input_after(
+            sender,
+            6,
+            AppMsg::AddContact {
+                email: addr,
+                message: None,
+            },
+        );
         gtk::glib::timeout_add_seconds_local_once(10, move || {
             let tops = gtk::Window::toplevels();
+            let titles = [i18n("New Contact"), i18n("Edit Contact")];
             let dialog = (0..tops.n_items())
                 .filter_map(|i| tops.item(i))
-                .filter_map(|o| o.downcast::<adw::MessageDialog>().ok())
-                .find(|d| d.is_visible());
+                .filter_map(|o| o.downcast::<adw::Window>().ok())
+                .find(|w| {
+                    w.is_visible() && w.title().is_some_and(|t| titles.iter().any(|x| t == *x))
+                });
             match (dialog, std::env::var("HYLKI_SHOWCASE")) {
                 (Some(d), Ok(path)) => {
                     showcase_capture(d.upcast_ref(), &format!("{path}.contact.png"))
                 }
-                _ => tracing::warn!("showcase: no Add to Contacts dialog"),
+                _ => tracing::warn!("showcase: no Add to Contacts form"),
             }
         });
     }

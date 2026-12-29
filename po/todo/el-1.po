@@ -292,6 +292,9 @@ msgstr ""
 msgid "The name is used here only."
 msgstr ""
 
+msgid "Add message text"
+msgstr ""
+
 msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
 msgstr ""
 
@@ -299,4 +302,7 @@ msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 
 msgid "Setting up takes about a minute."
+msgstr ""
+
+msgid "some of its messages could not be moved to Trash"
 msgstr ""

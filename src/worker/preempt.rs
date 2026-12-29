@@ -5,7 +5,9 @@
 //! the same reads, though no mutation. The count the Empty Trash question
 //! asks for overtakes queued list syncs and refresh ticks, and interrupts
 //! nothing. So does a move, a delete or an erase, with the `Settle` behind
-//! it.
+//! it; on Yahoo until a folder the user opened has waited [`OPENED_WAITS`].
+
+use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
 
@@ -84,6 +86,17 @@ fn is_list_load(req: &MailRequest) -> bool {
     )
 }
 
+/// What a move goes ahead of: list fetches and refresh ticks.
+fn gives_way_to_moves(req: &MailRequest) -> bool {
+    is_list_load(req)
+        || matches!(
+            req,
+            MailRequest::RefreshUnread
+                | MailRequest::RefreshFlags { .. }
+                | MailRequest::RefreshKeywords { .. }
+        )
+}
+
 /// Refresh ticks now only schedule idle work, so they are no longer a
 /// barrier between a reader and a folder sync already in the backlog.
 /// Drafts fetched ahead of time (and a message's bytes for a move to
@@ -103,6 +116,62 @@ fn can_yield_to_reader(req: &MailRequest) -> bool {
                     ..
                 }
         )
+}
+
+/// How long, on Yahoo, a folder the user opened lets moves and erases go
+/// ahead of it. Deleting 1,700 messages sends a chunk as soon as one is done,
+/// so Trash, opened to see them arrive, stayed as it was until the last of
+/// them, five minutes later (#896). Single deletes are through well within
+/// this, and still do not wait behind a slow fetch (#676).
+const OPENED_WAITS: Duration = Duration::from_secs(5);
+
+/// For Yahoo, after [`reorder_reader_loads`]: a folder the user opened gets its
+/// turn during a big move. `waiting` is kept between calls.
+pub(super) fn opened_folder_first(
+    first: MailRequest,
+    backlog: &mut std::collections::VecDeque<MailRequest>,
+    waiting: &mut Option<Instant>,
+) -> MailRequest {
+    let mut queue = vec![first];
+    queue.extend(backlog.drain(..));
+    let_opened_folder_in(&mut queue, waiting, Instant::now());
+    let first = queue.remove(0);
+    backlog.extend(queue);
+    first
+}
+
+/// Put the first folder the user opened ahead of the moves and erases that
+/// go before it in `queue`, once they have done so for [`OPENED_WAITS`].
+/// `waiting` is when the first of them did. What it lists may still be on
+/// its way out: the app keeps that off the list until its `Settle`.
+fn let_opened_folder_in(queue: &mut Vec<MailRequest>, waiting: &mut Option<Instant>, now: Instant) {
+    let opened = queue
+        .iter()
+        .position(|r| matches!(r, MailRequest::LoadMessages { .. }));
+    let Some(at) = opened else {
+        *waiting = None;
+        return;
+    };
+    let passes = |r: &MailRequest| takes_mail_out(r) || gives_way_to_moves(r);
+    let mut to = queue[..at]
+        .iter()
+        .rposition(|r| !passes(r))
+        .map_or(0, |i| i + 1);
+    // A settle costs nothing and ends the move before it.
+    while matches!(queue[to], MailRequest::Settle { .. }) {
+        to += 1;
+    }
+    if !queue[to..at].iter().any(takes_mail_out) {
+        if at == 0 {
+            *waiting = None;
+        }
+        return;
+    }
+    let since = *waiting.get_or_insert(now);
+    if now.duration_since(since) >= OPENED_WAITS {
+        let load = queue.remove(at);
+        queue.insert(to, load);
+    }
 }
 
 /// The folder and UIDs a reader load reads, `None` for any other request.
@@ -169,13 +238,7 @@ fn may_overtake(reader: &MailRequest, ahead: &MailRequest) -> bool {
 /// its place before it.
 fn overtakes(req: &MailRequest, ahead: &MailRequest) -> bool {
     if takes_mail_out(req) {
-        is_list_load(ahead)
-            || matches!(
-                ahead,
-                MailRequest::RefreshUnread
-                    | MailRequest::RefreshFlags { .. }
-                    | MailRequest::RefreshKeywords { .. }
-            )
+        gives_way_to_moves(ahead)
     } else {
         may_overtake(req, ahead)
     }

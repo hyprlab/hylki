@@ -16,9 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "The server took too long to answer."
-msgstr ""
-
 msgid "Kept by Evolution Data Server"
 msgstr ""
 
@@ -147,6 +144,9 @@ msgstr ""
 msgid "Looking for address books on {name}…"
 msgstr ""
 
+msgid "Read-only"
+msgstr ""
+
 msgid "Edit Group"
 msgstr ""
 
@@ -196,6 +196,19 @@ msgstr[1] ""
 msgid "Move"
 msgstr ""
 
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+
 msgid "Directory"
 msgstr ""
 
@@ -235,16 +248,6 @@ msgstr ""
 #. An Apple group (iCloud's) or a category (Nextcloud's) holds
 #. cards of its own book.
 msgid "Groups in this address book hold its own contacts: anyone added who is not in it yet is added to it."
-msgstr ""
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr ""
-
-msgid "Organization"
-msgstr ""
-
-msgid "Another book moves the contact there when saved."
 msgstr ""
 
 msgid "No label"
@@ -325,8 +328,3 @@ msgstr ""
 
 msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
 msgstr ""
-
-msgid "{n} contact leaves its address book, locally and on the server, and any group there that holds it."
-msgid_plural "{n} contacts leave their address books, locally and on the server, and any group there that holds them."
-msgstr[0] ""
-msgstr[1] ""

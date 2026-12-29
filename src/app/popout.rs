@@ -52,9 +52,7 @@ fn popout_output_msg(key: (u32, u32), out: MessageWindowOutput) -> AppMsg {
                 conversation: Vec::new(),
             }
         }
-        MessageWindowOutput::AddToContacts { name, email } => {
-            AppMsg::AddContactFrom { name, email }
-        }
+        MessageWindowOutput::AddContact { email, message } => AppMsg::AddContact { email, message },
         MessageWindowOutput::LoadAttachments(message) => AppMsg::LoadAttachmentsFor(message),
         MessageWindowOutput::MarkSeen { account_id, id } => AppMsg::PopoutSeen { account_id, id },
         MessageWindowOutput::MoveTo { message, x, y } => {
@@ -495,10 +493,6 @@ impl AppModel {
                         self.file_raws.remove(&member);
                     }
                 }
-            }
-
-            AppMsg::AddContactFrom { name, email } => {
-                self.show_add_contact_dialog(&name, &email, &sender);
             }
 
             AppMsg::PopoutMoveTo { key, message, x, y } => {

@@ -16,7 +16,9 @@ use crate::worker::jmap::wire::{
     args, call, jmap_call, jmap_upload, JmapSession, CAP_CORE, CAP_MAIL, CAP_SUBMISSION,
 };
 use crate::worker::outbox::{due_outbox_items, emit_outbox, note_answered, raw_in_reply_to};
-use crate::worker::{answered_copies, blocking, reply_copy_path, OutgoingMessage, WorkerEvent};
+use crate::worker::{
+    answered_copies, blocking, reply_copy_path, FlushWhat, OutgoingMessage, WorkerEvent,
+};
 
 /// How a refused EmailSubmission starts its error. Every `notCreated` type
 /// there (invalidRecipients, forbiddenToSend and the rest) is final, so the
@@ -344,12 +346,12 @@ pub(super) async fn jmap_flush_outbox(
     cache: Option<&Cache>,
     account_id: u32,
     account: &AccountConfig,
-    id: Option<u32>,
+    what: FlushWhat,
     state: &mut JmapState,
     emit: &impl Fn(WorkerEvent),
 ) {
     let Some(cache) = cache else { return };
-    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, what));
     if items.is_empty() {
         return;
     }

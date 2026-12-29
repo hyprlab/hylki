@@ -9,6 +9,7 @@ use futures::TryStreamExt;
 use crate::cache::Cache;
 use crate::config::AccountConfig;
 use crate::i18n::i18n;
+use crate::models::OutboxItem;
 use crate::worker::bcc_copies::flush_failed;
 use crate::worker::compose::editable::queued_with_bcc;
 use crate::worker::imap::keywords::FORWARDED_KEYWORD;
@@ -24,7 +25,7 @@ use crate::worker::outbox::{
     raw_in_reply_to,
 };
 use crate::worker::smtp::{send_raw_smtp, smtp_refused};
-use crate::worker::{answered_copies, reply_copy_path, WorkerEvent};
+use crate::worker::{answered_copies, reply_copy_path, FlushWhat, WorkerEvent};
 
 /// Mark what a sent message answered (#454): `\Answered` on the original
 /// of a reply, `$Forwarded` on that of a forward. A mailbox that takes no
@@ -77,16 +78,22 @@ pub(super) async fn file_sent_copy(
         .map(|()| Some(path.to_string()))
 }
 
-/// Try the queue: one message when `id` is given, otherwise all of them, oldest
-/// first. A message that goes out is copied to Sent and dropped from the queue;
-/// one that fails again keeps its place with the new reason recorded. `loud`
-/// reports failures to the UI — background sweeps stay quiet, since the user did
-/// not ask for anything and already knows the message is waiting.
+/// Whether a queued message stays put until the user sends it: one that
+/// Yahoo's server refused (#896).
+fn left_for_the_user(account: &AccountConfig, what: FlushWhat, item: &OutboxItem) -> bool {
+    what == FlushWhat::Waiting && account.is_yahoo() && item.refused()
+}
+
+/// Try the queue, or the part of it `what` says, oldest first. A message that
+/// goes out is copied to Sent and dropped from the queue; one that fails again
+/// keeps its place with the new reason recorded. `loud` reports failures to the
+/// UI — background sweeps stay quiet, since the user did not ask for anything and
+/// already knows the message is waiting.
 pub(in crate::worker) async fn flush_outbox(
     cache: Option<&Cache>,
     account_id: u32,
     account: &AccountConfig,
-    id: Option<u32>,
+    what: FlushWhat,
     session: &mut Option<ImapSession>,
     use_envelope: &mut bool,
     emit: &impl Fn(WorkerEvent),
@@ -94,7 +101,8 @@ pub(in crate::worker) async fn flush_outbox(
 ) {
     let Some(cache) = cache else { return };
     file_pending_sent_copies(cache, account_id, account, session, use_envelope, emit).await;
-    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, what));
+    items.retain(|item| !left_for_the_user(account, what, item));
     if items.is_empty() {
         return;
     }
@@ -464,6 +472,40 @@ mod tests {
         });
     }
 
+    /// A message Yahoo refused is not tried again until the user asks, also
+    /// one an earlier Hylki queued; one that only waited for the network or a
+    /// password goes by itself. Any other account tries all of them (#896).
+    #[test]
+    fn a_message_yahoo_refused_waits_for_the_user() {
+        use super::left_for_the_user;
+        use crate::worker::test_support::sample_account;
+        let cache = Cache::in_memory().expect("cache");
+        for error in [
+            "permanent error (503): 5.5.0 Recipient already specified",
+            "permanent error (535): 5.7.8 Bad credentials",
+            "transient error (451): try later",
+        ] {
+            let to = ["bob@x".to_string()];
+            cache
+                .queue_outbox(1, "me@x", &to, "Bob", "S", "", b"m", None, error, None)
+                .expect("queued");
+        }
+        let items = cache.outbox_items(1);
+        let left = |host: &str, what| -> Vec<bool> {
+            let account = AccountConfig {
+                imap_host: host.into(),
+                ..sample_account()
+            };
+            let left = |i| left_for_the_user(&account, what, i);
+            items.iter().map(left).collect()
+        };
+        let yahoo = "imap.mail.yahoo.com";
+        assert_eq!(left(yahoo, FlushWhat::Waiting), [true, false, false]);
+        assert_eq!(left(yahoo, FlushWhat::All), [false; 3]);
+        assert_eq!(left(yahoo, FlushWhat::One(items[0].id)), [false; 3]);
+        assert_eq!(left("imap.example.com", FlushWhat::Waiting), [false; 3]);
+    }
+
     /// #678 against a real server, with `IMAP_LIVE=host,port,user,password`
     /// and `SMTP_LIVE=host,port` (implicit TLS): a message journaled at Send
     /// whose session ended before it went (a quit, a crash) is in the
@@ -521,7 +563,7 @@ mod tests {
                 Some(&cache),
                 1,
                 &account,
-                None,
+                FlushWhat::Waiting,
                 &mut session,
                 &mut use_envelope,
                 &|_| {},
@@ -535,7 +577,7 @@ mod tests {
                 Some(&cache),
                 1,
                 &account,
-                None,
+                FlushWhat::Waiting,
                 &mut session,
                 &mut use_envelope,
                 &|_| {},

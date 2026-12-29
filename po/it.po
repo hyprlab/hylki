@@ -536,7 +536,6 @@ msgstr "Dipartimento"
 msgid "Job title"
 msgstr "Titolo professionale"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Nota"
 
@@ -2166,6 +2165,12 @@ msgstr "Rimuovi etichette"
 msgid "Open a message first, then print it."
 msgstr "Apri prima un messaggio, poi stampalo."
 
+msgid "New Contact"
+msgstr "Nuovo contatto"
+
+msgid "Edit Contact"
+msgstr "Modifica contatto"
+
 msgid "Message Source"
 msgstr "Sorgente del messaggio"
 
@@ -3474,6 +3479,10 @@ msgstr "segnato come letto"
 msgid "deleted for good"
 msgstr "eliminato definitivamente"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Cartella"
+
 msgid "Then"
 msgstr "Allora"
 
@@ -3485,10 +3494,6 @@ msgstr "Rimuovi azione"
 
 msgid "Addresses, separated by commas"
 msgstr "Indirizzi, separati da virgole"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Cartella"
 
 msgid "Permanently deletes the message."
 msgstr "Elimina permanentemente questo messaggio."
@@ -3675,6 +3680,9 @@ msgstr "inizia con"
 
 msgid "ends with"
 msgstr "termina con"
+
+msgid "Choose…"
+msgstr "Scegli…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -5054,9 +5062,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] "Calendari: {n} nascosto"
 msgstr[1] "Calendari: {n} nascosti"
 
-msgid "Read-only"
-msgstr "Sola Lettura"
-
 msgid "Subscriptions"
 msgstr "Iscrizioni"
 
@@ -6342,14 +6347,14 @@ msgstr "Rubrica"
 msgid "Looking for address books on {name}…"
 msgstr "Ricerca di rubriche su {name} in corso…"
 
+msgid "Read-only"
+msgstr "Sola Lettura"
+
 msgid "Edit Group"
 msgstr "Modifica gruppo"
 
 msgid "Delete Group…"
 msgstr "Elimina gruppo…"
-
-msgid "New Contact"
-msgstr "Nuovo contatto"
 
 msgid "New Group"
 msgstr "Nuovo gruppo"
@@ -6406,6 +6411,39 @@ msgstr[1] ""
 
 msgid "Move"
 msgstr "Sposta"
+
+msgid "No address book available"
+msgstr "Nessuna rubrica disponibile"
+
+msgid "Could not add contact: {e}"
+msgstr "Impossibile aggiungere il contatto: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Impossibile aggiornare il contatto: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identità"
+
+msgid "Organization"
+msgstr "Organizzazione"
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+"Selezionando un'altra rubrica, il contatto verrà spostato lì al momento del "
+"salvataggio."
+
+msgid "Add email"
+msgstr "Aggiungi email"
+
+msgid "Add phone"
+msgstr "Aggiungi telefono"
+
+msgid "Add website"
+msgstr "Aggiungi sito web"
 
 msgid "View photo"
 msgstr "Visualizza foto"
@@ -6464,30 +6502,6 @@ msgid ""
 msgstr ""
 "I gruppi in questa rubrica contengono solo i relativi contatti: eventuali "
 "membri aggiunti che non ne fanno ancora parte verranno aggiunti alla rubrica."
-
-msgid "Edit Contact"
-msgstr "Modifica contatto"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identità"
-
-msgid "Organization"
-msgstr "Organizzazione"
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-"Selezionando un'altra rubrica, il contatto verrà spostato lì al momento del "
-"salvataggio."
-
-msgid "Add email"
-msgstr "Aggiungi email"
-
-msgid "Add phone"
-msgstr "Aggiungi telefono"
-
-msgid "Add website"
-msgstr "Aggiungi sito web"
 
 msgid "No label"
 msgstr "Nessuna etichetta"
@@ -7171,9 +7185,6 @@ msgstr "File CSV"
 
 msgid "Its first row names the fields."
 msgstr "La sua prima riga indica i nomi dei campi."
-
-msgid "Choose…"
-msgstr "Scegli…"
 
 msgid "Fields"
 msgstr "Campi"
@@ -10196,6 +10207,9 @@ msgstr "Impossibile eliminare definitivamente: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Impossibile spostare la cartella: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Download allegati in corso… {n} rimanenti"
@@ -10347,20 +10361,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Contatti importati: {added} nuovi, {updated} aggiornati"
 
-msgid "No address book available"
-msgstr "Nessuna rubrica disponibile"
-
 msgid "Added to Contacts"
 msgstr "Aggiunto ai contatti"
 
 msgid "Added email to {name}"
 msgstr "Aggiunta email a {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Già nei contatti ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Impossibile aggiungere il contatto: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Impossibile rinominare la rubrica: {e}"
@@ -10374,9 +10379,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} contatto non è stato spostato: {e}"
 msgstr[1] "{n} contatti non sono stati spostati: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Impossibile aggiornare il contatto: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""

@@ -192,10 +192,7 @@ fn symbolic_name(dotted: bool) -> &'static str {
 /// Everywhere but GNOME the pixel icon is drawn instead, in a grey that
 /// reads on light and dark panels alike.
 fn panel_recolors_files() -> bool {
-    std::env::var("XDG_CURRENT_DESKTOP")
-        .unwrap_or_default()
-        .split(':')
-        .any(|d| d.eq_ignore_ascii_case("gnome"))
+    crate::desktop::platform::desktop_is(&["GNOME"])
 }
 
 /// Where in the theme at `root` the symbolic icons are written.
@@ -559,11 +556,7 @@ fn render_set(icon: TrayIcon, app_png: AppIconPng, dotted: bool) -> Vec<Icon> {
 /// while the symbolic icons beside it get the smaller symbolic size, so
 /// ours towered over them. Drawing at five-eighths brings it level.
 fn panel_fill() -> f64 {
-    let desktop = std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default();
-    let cinnamon = desktop
-        .split(':')
-        .any(|d| d.eq_ignore_ascii_case("x-cinnamon") || d.eq_ignore_ascii_case("cinnamon"));
-    if cinnamon {
+    if crate::desktop::platform::desktop_is(&["X-Cinnamon", "Cinnamon"]) {
         0.625
     } else {
         1.0

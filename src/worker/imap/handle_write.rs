@@ -22,6 +22,7 @@ use crate::worker::imap::retry::load_messages_retry;
 use crate::worker::imap::snooze::{find_by_message_ids, set_marks};
 use crate::worker::imap::strip_attachment::strip_imap_attachment;
 use crate::worker::imap::wire::{append_msg, search_uids, sel, uid_set};
+use crate::worker::import_plan::exact_message_id;
 use crate::worker::strip::{cache_rewritten, strip_refused};
 use crate::worker::{
     cached_in, has_gmail_labels, FromFile, MailFlag, SeenMarks, Stored, WorkerEvent,
@@ -353,13 +354,12 @@ impl<E: Emit> ImapWorker<E> {
         token: u64,
         path: String,
         raw: Vec<u8>,
-        seen: bool,
-        flagged: bool,
+        (seen, flagged): (bool, bool),
+        tags: Vec<String>,
         from_file: Option<FromFile>,
     ) -> After {
         let cached = cached_in(self.cache.as_ref(), self.account_id, &path, &raw);
         let session = &mut self.session;
-        let emit = &self.emit;
         let sess = ensured(session);
         let result = match from_file {
             Some(f) => append_from_file(sess, &path, &raw, (seen, flagged), f, &cached).await,
@@ -376,11 +376,37 @@ impl<E: Emit> ImapWorker<E> {
             e,
             async_imap::error::Error::No(_) | async_imap::error::Error::Bad(_)
         ));
-        emit(WorkerEvent::RawImported {
+        if result.is_ok() && !tags.is_empty() {
+            self.tag_imported(&path, &raw, tags).await;
+        }
+        (self.emit)(WorkerEvent::RawImported {
             token,
             result: result.map_err(|e| e.to_string()),
         });
         After::lost_if(lost)
+    }
+
+    /// Put `tags` on the message just added to `path`. Not with the APPEND:
+    /// a server that keeps no custom keywords may refuse the message over
+    /// one, and Gmail wants a label as well.
+    async fn tag_imported(&mut self, path: &str, raw: &[u8], tags: Vec<String>) {
+        let Some(id) = exact_message_id(raw) else {
+            return;
+        };
+        let sess = ensured(&mut self.session);
+        let found = find_by_message_ids(sess, path, std::slice::from_ref(&id)).await;
+        let uids = found.unwrap_or_else(|e| {
+            tracing::warn!("a message moved here could not be found to tag it: {e}");
+            Vec::new()
+        });
+        if uids.is_empty() {
+            return;
+        }
+        let ids = vec![id.to_ascii_lowercase(); uids.len()];
+        for tag in tags {
+            self.on_set_keyword_many(path.to_string(), uids.clone(), ids.clone(), tag, true)
+                .await;
+        }
     }
 
     /// Take one attachment out of a message on the server (#289).

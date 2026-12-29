@@ -350,8 +350,13 @@ pub(crate) enum MessageViewInput {
     CopySelection,
     /// An email address in a card header was clicked — compose to it.
     ComposeTo(String),
-    /// "Add to Contacts" from an address's right-click menu.
-    AddContact(String),
+    /// "Add to Contacts" from an address's right-click menu, on this
+    /// message's card.
+    AddContact {
+        account_id: u32,
+        id: u32,
+        email: String,
+    },
     /// Which messages the list has selected. Drawn as an accent outline on the
     /// matching cards, applied to the live document rather than by rendering it
     /// again — a re-render would lose the reader's scroll position.
@@ -561,8 +566,12 @@ pub(crate) enum MessageViewOutput {
     ShowImage(crate::models::Attachment),
     /// An email address in a card header was clicked — open a composer to it.
     ComposeTo(String),
-    /// "Add to Contacts" picked on an address's right-click menu.
-    AddContactAddr(String),
+    /// "Add to Contacts" picked on an address's right-click menu, and the
+    /// message it was on.
+    AddContact {
+        email: String,
+        message: Option<Box<Message>>,
+    },
     /// Fetch this message's body again (its OpenPGP verdict changed, #133).
     ReloadBody(Box<Message>),
     /// Something to tell the user in a toast.

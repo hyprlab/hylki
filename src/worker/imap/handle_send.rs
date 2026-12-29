@@ -16,7 +16,7 @@ use crate::worker::imap::send::{
 use crate::worker::local::sent::keep_sent_here;
 use crate::worker::outbox::{drop_superseded_outbox, schedule_send, send_failed};
 use crate::worker::smtp::{send_smtp, smtp_refused};
-use crate::worker::{reply_copy_path, OutgoingMessage, WorkerEvent};
+use crate::worker::{reply_copy_path, FlushWhat, OutgoingMessage, WorkerEvent};
 
 /// Remove the draft a sent message was written in, if it is this account's,
 /// and list Drafts again.
@@ -152,7 +152,7 @@ impl<E: Emit> ImapWorker<E> {
                 cache.as_ref(),
                 account_id,
                 account,
-                Some(id),
+                FlushWhat::One(id),
                 session,
                 use_envelope,
                 emit,
@@ -299,7 +299,7 @@ impl<E: Emit> ImapWorker<E> {
     }
 
     /// Try the Outbox now, one message or all of them.
-    pub(super) async fn on_flush_outbox(&mut self, id: Option<u32>) -> After {
+    pub(super) async fn on_flush_outbox(&mut self, what: FlushWhat) -> After {
         let account_id = self.account_id;
         let account = &self.account;
         let cache = &self.cache;
@@ -310,7 +310,7 @@ impl<E: Emit> ImapWorker<E> {
             cache.as_ref(),
             account_id,
             account,
-            id,
+            what,
             session,
             use_envelope,
             emit,

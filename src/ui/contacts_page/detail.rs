@@ -1,6 +1,6 @@
 //! The detail pane: a contact's card, a group's card, and the editors.
 
-use std::cell::{Cell, RefCell};
+use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -8,16 +8,15 @@ use relm4::prelude::*;
 
 use crate::contacts::{ContactDetails, GroupFormat, Labeled, Member};
 use crate::i18n::{i18n, i18n_f};
+use crate::ui::read_only_mark;
 
-use super::forms::{
-    address_editor, editable_values, entry_row, photo_editor, BirthdayForm, EMAIL_LABELS,
-    PHONE_LABELS,
-};
+use super::contact_form::contact_form;
+use super::forms::entry_row;
 use super::member_editor::member_editor;
 use super::menus::{book_label_factory, editor_bar};
 use super::rows::{avatar_for, avatar_with, copy_button, flat_button, group, labeled_row};
 use super::types::{
-    ContactForm, ContactsPage, ContactsPageInput, ContactsPageOutput, Editor, GroupForm, DIRECTORY,
+    ContactsPage, ContactsPageInput, ContactsPageOutput, Editor, GroupForm, DIRECTORY,
 };
 use super::ContactsPageWidgets;
 
@@ -103,6 +102,7 @@ fn field_groups(
     sender: &ComponentSender<ContactsPage>,
     c: &ContactDetails,
     hit: Option<usize>,
+    read_only: bool,
 ) {
     if !c.emails.is_empty() {
         let list = group(detail, &i18n("Email"));
@@ -182,13 +182,9 @@ fn field_groups(
             label: i18n("Directory"),
             value: c.book_name.clone(),
         });
-    } else if !c.book_name.is_empty() {
-        extras.push(Labeled {
-            label: i18n("Address Book"),
-            value: c.book_name.clone(),
-        });
     }
-    if !extras.is_empty() {
+    let book = hit.is_none() && !c.book_name.is_empty();
+    if !extras.is_empty() || book {
         let list = group(detail, &i18n("Details"));
         for x in &extras {
             let row = adw::ActionRow::new();
@@ -197,7 +193,22 @@ fn field_groups(
             row.add_css_class("property");
             list.append(&row);
         }
+        if book {
+            list.append(&book_row(c, read_only));
+        }
     }
+}
+
+/// The address book `c` is in, marked when it cannot be changed.
+fn book_row(c: &ContactDetails, read_only: bool) -> adw::ActionRow {
+    let row = adw::ActionRow::new();
+    row.set_title(&i18n("Address Book"));
+    row.set_subtitle(&gtk::glib::markup_escape_text(&c.book_name));
+    row.add_css_class("property");
+    if read_only {
+        row.add_suffix(&read_only_mark());
+    }
+    row
 }
 
 /// The S/MIME certificates mail to `c` can be encrypted to (#847); nothing
@@ -235,6 +246,7 @@ fn render_group_card(
     sender: &ComponentSender<ContactsPage>,
     c: &ContactDetails,
     idx: usize,
+    read_only: bool,
 ) {
     let avatar = avatar_for(c, 96);
     avatar.set_halign(gtk::Align::Center);
@@ -312,11 +324,7 @@ fn render_group_card(
 
     let details = group(detail, &i18n("Details"));
     if !c.book_name.is_empty() {
-        let row = adw::ActionRow::new();
-        row.set_title(&i18n("Address Book"));
-        row.set_subtitle(&gtk::glib::markup_escape_text(&c.book_name));
-        row.add_css_class("property");
-        details.append(&row);
+        details.append(&book_row(c, read_only));
     }
     if !c.group_editable() {
         let row = adw::ActionRow::new();
@@ -443,22 +451,23 @@ impl ContactsPage {
             return;
         };
         let hit = self.selected.filter(|&i| i >= DIRECTORY);
+        let read_only = self.read_only(&c.book_uid);
         widgets
             .edit_btn
-            .set_sensitive(hit.is_none() && (!c.is_group() || c.group_editable()));
+            .set_sensitive(hit.is_none() && self.editable(c));
         if let Some(idx) = self.selected.filter(|_| c.is_group()) {
-            render_group_card(detail, sender, c, idx);
+            render_group_card(detail, sender, c, idx, read_only);
             return;
         }
 
         // Someone already kept as a contact is not offered again.
         identity_header(detail, sender, c, hit.filter(|_| !self.in_contacts(c)));
-        field_groups(detail, sender, c, hit);
+        field_groups(detail, sender, c, hit, read_only);
         certificate_group(detail, c);
     }
 
-    /// Open the form for the entry at `idx`: a group's, or a contact's. A
-    /// group Hylki cannot write stays as it is.
+    /// Open the form for the entry at `idx`: a group's, or a contact's. One
+    /// that cannot be changed stays as it is.
     pub(super) fn edit(
         &mut self,
         widgets: &ContactsPageWidgets,
@@ -468,7 +477,7 @@ impl ContactsPage {
         let Some(c) = self.contacts.get(idx) else {
             return;
         };
-        if c.is_group() && !c.group_editable() {
+        if !self.editable(c) {
             return;
         }
         let group = c.is_group();
@@ -689,120 +698,19 @@ impl ContactsPage {
         };
         editor_bar(detail, sender, &heading);
 
-        let photo = Rc::new(RefCell::new(crate::contacts::PhotoEdit::Keep));
-        photo_editor(detail, c, photo.clone());
-
-        // ---- identity fields ----
-        let identity = group(detail, &i18n("Identity"));
-        let name = entry_row(&i18n("Name"), &c.name);
-        let nickname = entry_row(&i18n("Nickname"), &c.nickname);
-        let org = entry_row(&i18n("Organization"), &c.org);
-        let title = entry_row(&i18n("Title"), &c.title);
-        identity.append(&name);
-        identity.append(&nickname);
-        identity.append(&org);
-        identity.append(&title);
-        let (birthday_row, birthday) = BirthdayForm::new(&c.birthday_raw);
-        identity.append(&birthday_row);
-
-        // ---- the address book: chosen for a new contact; for one being
-        // edited, its own, or another to move it to (when Hylki can write
-        // to its book, and so delete from it) ----
-        let mut book = None;
-        let editing = self.editing_target.is_some();
-        let own = self
-            .books
-            .iter()
-            .position(|b| b.uid == c.book_uid)
-            .filter(|_| !c.eds_uid.is_empty());
-        if (!editing || own.is_some()) && !self.books.is_empty() {
-            let row = adw::ComboRow::new();
-            row.set_title(&i18n("Address book"));
-            let labels: Vec<&str> = self.books.iter().map(|b| b.name.as_str()).collect();
-            row.set_model(Some(&gtk::StringList::new(&labels)));
-            row.set_factory(Some(&book_label_factory(true)));
-            row.set_list_factory(Some(&book_label_factory(false)));
-            // Its own book, or for a new one the first book the list shows,
-            // else the default (first).
-            let at = own
-                .filter(|_| editing)
-                .unwrap_or_else(|| self.scope_book(&self.books));
-            row.set_selected(at as u32);
-            row.set_sensitive(self.books.len() > 1);
-            if editing {
-                row.set_subtitle(&i18n("Another book moves the contact there when saved."));
-            }
-            identity.prepend(&row);
-            book = Some(row);
-        } else if !c.book_name.is_empty() {
-            let row = adw::ActionRow::new();
-            row.set_title(&i18n("Address book"));
-            row.set_subtitle(&gtk::glib::markup_escape_text(&c.book_name));
-            row.add_css_class("property");
-            identity.prepend(&row);
-        }
-
-        // ---- repeating value groups ----
-        let emails = editable_values(
-            detail,
-            &i18n("Email"),
-            &i18n("Add email"),
-            &c.emails
+        // The address book: chosen for a new contact; for one being edited,
+        // its own, or another to move it to (when Hylki can write to its
+        // book, and so delete from it).
+        let book = if self.editing_target.is_none() {
+            // The book the list shows, else the default (first).
+            Some(self.scope_book(&self.books))
+        } else {
+            self.books
                 .iter()
-                .map(|l| (l.value.clone(), l.label.clone()))
-                .collect::<Vec<_>>(),
-            EMAIL_LABELS,
-        );
-        let phones = editable_values(
-            detail,
-            &i18n("Phone"),
-            &i18n("Add phone"),
-            &c.phones
-                .iter()
-                .map(|l| (l.value.clone(), l.label.clone()))
-                .collect::<Vec<_>>(),
-            PHONE_LABELS,
-        );
-        let addresses = address_editor(detail, &c.postal);
-        let urls = editable_values(
-            detail,
-            &i18n("Website"),
-            &i18n("Add website"),
-            &c.urls
-                .iter()
-                .map(|u| (u.clone(), String::new()))
-                .collect::<Vec<_>>(),
-            &[],
-        );
-
-        // ---- note ----
-        let note_list = group(detail, &i18n("Note"));
-        let note = gtk::TextView::new();
-        note.set_wrap_mode(gtk::WrapMode::WordChar);
-        note.buffer().set_text(&c.note);
-        note.set_top_margin(8);
-        note.set_bottom_margin(8);
-        note.set_left_margin(10);
-        note.set_right_margin(10);
-        note.set_height_request(72);
-        let note_row = gtk::ListBoxRow::new();
-        note_row.set_activatable(false);
-        note_row.set_child(Some(&note));
-        note_list.append(&note_row);
-
-        self.editor = Some(Editor::Contact(ContactForm {
-            name,
-            nickname,
-            org,
-            title,
-            note,
-            emails,
-            phones,
-            urls,
-            addresses,
-            birthday,
-            photo,
-            book,
-        }));
+                .position(|b| b.uid == c.book_uid)
+                .filter(|_| !c.eds_uid.is_empty())
+        };
+        let form = contact_form(detail, c, &self.books, book);
+        self.editor = Some(Editor::Contact(form));
     }
 }

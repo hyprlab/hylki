@@ -14,9 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "As the system has it"
-msgstr ""
-
 msgid "Sunday"
 msgstr ""
 
@@ -316,4 +313,7 @@ msgid "Import from Mail"
 msgstr ""
 
 msgid "Import into"
+msgstr ""
+
+msgid "Search names and addresses"
 msgstr ""

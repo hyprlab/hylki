@@ -84,7 +84,7 @@ pub(crate) fn message_text(body: &str) -> String {
     if !body.contains('<') {
         return body.trim().to_string();
     }
-    crate::mail::markdown::plain_text(body)
+    crate::mail::markdown::plain_text(&hard_wrap_plain_regions(body))
 }
 
 /// Drop the empty blocks a quoted body opens or closes with. Every message
@@ -777,6 +777,13 @@ mod tests {
     #[test]
     fn message_text_trims_plain_text() {
         assert_eq!(message_text("  hello\n "), "hello");
+    }
+
+    #[test]
+    fn message_text_keeps_the_lines_of_a_plain_text_part() {
+        let whole = "<html><head><style>body{white-space:pre-wrap}</style></head>\
+            <body>Ann Lee\r\nPhone 555\n\nBye</body></html>";
+        assert_eq!(message_text(whole), "Ann Lee\nPhone 555\n\nBye");
     }
 
     #[test]

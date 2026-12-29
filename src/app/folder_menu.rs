@@ -325,9 +325,9 @@ impl AppModel {
                 // Filters page's editor.
                 let email = self.email_of(account_id);
                 let index = email.and_then(|email| {
-                    self.filters.iter().position(|r| {
-                        r.account_email.eq_ignore_ascii_case(&email) && r.dest_path == path
-                    })
+                    self.filters
+                        .iter()
+                        .position(|r| r.files_into(&email, &path))
                 });
                 if let Some(i) = index {
                     self.open_settings_at(

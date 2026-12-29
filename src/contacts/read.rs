@@ -607,7 +607,19 @@ fn read_book_db(
 
 /// Address books the user can add contacts to (local + cached/CardDAV).
 pub(crate) fn writable_books() -> Vec<Book> {
+    books_to_write(true)
+}
+
+/// [`writable_books`] without the wait on a book EDS keeps no record of
+/// yet, up to [`READ_ONLY_WAIT`]. One not asked either is among them, and a
+/// save to it reports the failure.
+pub(crate) fn writable_books_now() -> Vec<Book> {
+    books_to_write(false)
+}
+
+fn books_to_write(ask: bool) -> Vec<Book> {
     let mut books = Vec::new();
+    let mut unknown = HashSet::new();
     let (active, formats) = registry_books_and_formats();
     let own = crate::contacts::online::books();
     // With EDS gone, nothing writes the books it left.
@@ -623,22 +635,31 @@ pub(crate) fn writable_books() -> Vec<Book> {
         } else {
             GroupFormat::Evolution
         };
-        for (_, uid) in layout.books() {
-            if !book_uid_active(&uid, &active) || own.get(&uid) == Some(&false) {
+        for (db, uid) in layout.books() {
+            if !book_uid_active(&uid, &active) {
                 continue;
+            }
+            let read_only = known_read_only(layout, &db, &uid, &own);
+            if read_only == Some(true) {
+                continue;
+            }
+            if read_only.is_none() {
+                unknown.insert(uid.clone());
             }
             let name = book_uid_name(&uid, &active, layout.unnamed);
             let groups = formats.get(&uid).copied().unwrap_or(Some(usual));
             books.push(Book { uid, name, groups });
         }
     }
-    if let (Some(dest), Ok(conn)) = (factory, zbus::blocking::Connection::session()) {
+    if !ask {
+        books.retain(|b| !unknown.contains(&b.uid) || last_read_only(&b.uid, None) != Some(true));
+    } else if let (Some(dest), Ok(conn)) = (factory, zbus::blocking::Connection::session()) {
         // Side by side: a read-only book takes the whole wait to tell.
         let read_only: Vec<bool> = std::thread::scope(|s| {
             let checks: Vec<_> = books
                 .iter()
                 .map(|b| {
-                    s.spawn(|| !own.contains_key(&b.uid) && book_read_only(&conn, &dest, &b.uid))
+                    s.spawn(|| unknown.contains(&b.uid) && book_read_only(&conn, &dest, &b.uid))
                 })
                 .collect();
             checks
@@ -666,32 +687,86 @@ pub(super) fn prefer_book(books: &mut [Book], uid: &str) {
     }
 }
 
+/// Whether a book is read-only, as far as this computer knows: the server's
+/// word for a book Hylki syncs, and for EDS's what it noted in the book's
+/// cache when it last connected, which holds offline too. `None` for a book
+/// of this computer, or one EDS never reached.
+fn known_read_only(
+    layout: &EdsLayout,
+    db: &std::path::Path,
+    uid: &str,
+    own: &HashMap<String, bool>,
+) -> Option<bool> {
+    if let Some(writable) = own.get(uid) {
+        return Some(!writable);
+    }
+    if !layout.cached {
+        return None;
+    }
+    let conn = open_book_db(db).ok()?;
+    let noted = |key: &str| -> Option<bool> {
+        conn.query_row(
+            "SELECT value FROM ECacheKeys WHERE key = ?1",
+            [format!("user::ebmb::{key}")],
+            |r| r.get::<_, String>(0),
+        )
+        .ok()
+        .map(|v| v == "1")
+    };
+    noted("ever-connected")
+        .filter(|connected| *connected)
+        .and_then(|_| noted("connected-writable"))
+        .map(|writable| !writable)
+}
+
+/// The books of a server known to be read-only, such as Nextcloud's
+/// "Recently contacted" and Microsoft 365's "Recent Contacts".
+pub(super) fn read_only_books() -> HashSet<String> {
+    let own = crate::contacts::online::books();
+    LAYOUTS
+        .into_iter()
+        .flat_map(|layout| layout.books().into_iter().map(move |book| (layout, book)))
+        .filter(|(layout, (db, uid))| {
+            known_read_only(layout, db, uid, &own).or_else(|| last_read_only(uid, None))
+                == Some(true)
+        })
+        .map(|(_, (_, uid))| uid)
+        .collect()
+}
+
 /// How long a book gets to turn writable before it counts as read-only.
 const READ_ONLY_WAIT: Duration = Duration::from_secs(5);
 /// How long a book's answer is kept before it is asked again.
 const READ_ONLY_KEPT: Duration = Duration::from_secs(10 * 60);
 
+/// What each book last said, and when.
+static READ_ONLY: Mutex<Option<HashMap<String, (bool, Instant)>>> = Mutex::new(None);
+
+/// Whether the book last said it is read-only; `None` when it was not asked,
+/// or longer than `within` ago.
+fn last_read_only(uid: &str, within: Option<Duration>) -> Option<bool> {
+    let guard = READ_ONLY.lock().ok()?;
+    let (read_only, at) = guard.as_ref()?.get(uid)?;
+    within
+        .is_none_or(|limit| at.elapsed() < limit)
+        .then_some(*read_only)
+}
+
 /// Whether EDS says the book is read-only (Nextcloud's "Recently contacted"
 /// and system address books are). A server's book says so for a moment
 /// after it opens, until EDS has connected (#652), so it gets
 /// [`READ_ONLY_WAIT`] to turn writable; the answer is kept a while, as every
-/// list of books would otherwise wait that long on each read-only one. Any
-/// error counts as writable, so a save still reports EDS's real failure.
+/// list of books would otherwise wait that long on each read-only one. Only
+/// for a book [`known_read_only`] cannot tell of. Any error counts as writable, so a save still reports EDS's real failure.
 fn book_read_only(conn: &zbus::blocking::Connection, dest: &str, uid: &str) -> bool {
-    static KNOWN: Mutex<Option<HashMap<String, (bool, Instant)>>> = Mutex::new(None);
-    let known = |uid: &str| {
-        let guard = KNOWN.lock().ok()?;
-        let (read_only, at) = guard.as_ref()?.get(uid)?;
-        (at.elapsed() < READ_ONLY_KEPT).then_some(*read_only)
-    };
-    if let Some(read_only) = known(uid) {
+    if let Some(read_only) = last_read_only(uid, Some(READ_ONLY_KEPT)) {
         return read_only;
     }
     let Ok((bus, path)) = open_book(conn, dest, uid) else {
         return false;
     };
     let read_only = !wait_writable(conn, &bus, &path, READ_ONLY_WAIT);
-    if let Ok(mut guard) = KNOWN.lock() {
+    if let Ok(mut guard) = READ_ONLY.lock() {
         guard
             .get_or_insert_with(HashMap::new)
             .insert(uid.to_string(), (read_only, Instant::now()));
@@ -707,4 +782,55 @@ pub(super) fn source_display_name(uid: &str) -> Option<String> {
         "Data Source",
         "DisplayName",
     )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_book_is_read_only_by_what_was_noted_when_it_last_connected() {
+        let dir = std::env::temp_dir().join(format!("hylki-read-only-{}", std::process::id()));
+        std::fs::create_dir_all(&dir).unwrap();
+        let db = dir.join("cache.db");
+        let conn = rusqlite::Connection::open(&db).unwrap();
+        conn.execute_batch("CREATE TABLE ECacheKeys (key TEXT PRIMARY KEY, value TEXT)")
+            .unwrap();
+        let note = |key: &str, value: &str| {
+            conn.execute(
+                "INSERT OR REPLACE INTO ECacheKeys VALUES (?1, ?2)",
+                [&format!("user::ebmb::{key}"), value],
+            )
+            .unwrap();
+        };
+        let none = HashMap::new();
+        let said = |layout| known_read_only(layout, &db, "b", &none);
+        assert_eq!(said(&CACHED_BOOKS), None);
+        note("connected-writable", "0");
+        assert_eq!(said(&CACHED_BOOKS), None, "never connected");
+        note("ever-connected", "1");
+        assert_eq!(said(&CACHED_BOOKS), Some(true));
+        note("connected-writable", "1");
+        assert_eq!(said(&CACHED_BOOKS), Some(false));
+        // A book of this computer has no such note; one Hylki syncs has the
+        // server's word.
+        assert_eq!(said(&LOCAL_BOOKS), None);
+        let own = HashMap::from([("b".to_string(), false)]);
+        assert_eq!(known_read_only(&OWN_BOOKS, &db, "b", &own), Some(true));
+        drop(conn);
+        let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// The books of this computer and what is known of each. Reads only.
+    #[test]
+    #[ignore]
+    fn live_read_only_books() {
+        let at = Instant::now();
+        let marked = read_only_books();
+        println!("{} marked in {:?}: {marked:?}", marked.len(), at.elapsed());
+        let at = Instant::now();
+        let books = writable_books();
+        println!("{} writable in {:?}", books.len(), at.elapsed());
+        assert!(books.iter().all(|b| !marked.contains(&b.uid)));
+    }
 }

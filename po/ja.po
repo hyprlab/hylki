@@ -529,7 +529,6 @@ msgstr "部署"
 msgid "Job title"
 msgstr "役職"
 
-#. ---- note ----
 msgid "Note"
 msgstr "メモ"
 
@@ -2120,6 +2119,12 @@ msgstr "タグを外す"
 msgid "Open a message first, then print it."
 msgstr "印刷するには、先にメッセージを開いてください。"
 
+msgid "New Contact"
+msgstr "新しい連絡先"
+
+msgid "Edit Contact"
+msgstr "連絡先を編集"
+
 msgid "Message Source"
 msgstr "メッセージのソース"
 
@@ -3470,6 +3475,10 @@ msgstr "既読にする"
 msgid "deleted for good"
 msgstr "完全に削除"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "フォルダー"
+
 msgid "Then"
 msgstr "実行する操作"
 
@@ -3481,10 +3490,6 @@ msgstr "操作を削除"
 
 msgid "Addresses, separated by commas"
 msgstr "アドレス（半角カンマ区切り）"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "フォルダー"
 
 msgid "Permanently deletes the message."
 msgstr "メッセージを完全に削除します。"
@@ -3680,6 +3685,9 @@ msgstr "次で始まる"
 
 msgid "ends with"
 msgstr "次で終わる"
+
+msgid "Choose…"
+msgstr "選択…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -5074,9 +5082,6 @@ msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
 msgstr[0] "カレンダー：{n}個を非表示"
 
-msgid "Read-only"
-msgstr "読み取り専用"
-
 msgid "Subscriptions"
 msgstr "購読中"
 
@@ -6402,14 +6407,14 @@ msgstr "アドレス帳"
 msgid "Looking for address books on {name}…"
 msgstr "{name} のアドレス帳を検索中…"
 
+msgid "Read-only"
+msgstr "読み取り専用"
+
 msgid "Edit Group"
 msgstr "グループを編集"
 
 msgid "Delete Group…"
 msgstr "グループを削除…"
-
-msgid "New Contact"
-msgstr "新しい連絡先"
 
 msgid "New Group"
 msgstr "新しいグループ"
@@ -6471,6 +6476,37 @@ msgstr[0] ""
 msgid "Move"
 msgstr "移動"
 
+msgid "No address book available"
+msgstr "利用できるアドレス帳がありません"
+
+msgid "Could not add contact: {e}"
+msgstr "連絡先を追加できませんでした：{e}"
+
+msgid "Could not update contact: {e}"
+msgstr "連絡先を更新できませんでした：{e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "基本情報"
+
+msgid "Organization"
+msgstr "組織"
+
+msgid "Another book moves the contact there when saved."
+msgstr "別のアドレス帳を選ぶと、保存時に連絡先をそちらに移動します。"
+
+msgid "Add email"
+msgstr "メールアドレスを追加"
+
+msgid "Add phone"
+msgstr "電話番号を追加"
+
+msgid "Add website"
+msgstr "ウェブサイトを追加"
+
 msgid "View photo"
 msgstr "写真を表示"
 
@@ -6528,28 +6564,6 @@ msgid ""
 msgstr ""
 "このアドレス帳のグループには、同じアドレス帳の連絡先を登録します。未登録の人"
 "をグループに追加すると、このアドレス帳にも登録されます。"
-
-msgid "Edit Contact"
-msgstr "連絡先を編集"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "基本情報"
-
-msgid "Organization"
-msgstr "組織"
-
-msgid "Another book moves the contact there when saved."
-msgstr "別のアドレス帳を選ぶと、保存時に連絡先をそちらに移動します。"
-
-msgid "Add email"
-msgstr "メールアドレスを追加"
-
-msgid "Add phone"
-msgstr "電話番号を追加"
-
-msgid "Add website"
-msgstr "ウェブサイトを追加"
 
 msgid "No label"
 msgstr "ラベルなし"
@@ -7205,9 +7219,6 @@ msgstr "CSV ファイル"
 
 msgid "Its first row names the fields."
 msgstr "1行目をフィールド名として使用します。"
-
-msgid "Choose…"
-msgstr "選択…"
 
 msgid "Fields"
 msgstr "フィールド"
@@ -10290,6 +10301,9 @@ msgstr "完全に削除できませんでした：{e}"
 msgid "Could not move folder: {e}"
 msgstr "フォルダーを移動できませんでした：{e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "添付ファイルをダウンロード中… 残り {n} 件"
@@ -10443,20 +10457,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "連絡先をインポートしました：新規 {added} 件、更新 {updated} 件"
 
-msgid "No address book available"
-msgstr "利用できるアドレス帳がありません"
-
 msgid "Added to Contacts"
 msgstr "連絡先に追加しました"
 
 msgid "Added email to {name}"
 msgstr "{name} にメールアドレスを追加しました"
-
-msgid "Already in Contacts ({name})"
-msgstr "すでに連絡先に登録されています（{name}）"
-
-msgid "Could not add contact: {e}"
-msgstr "連絡先を追加できませんでした：{e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "アドレス帳の名前を変更できませんでした：{e}"
@@ -10468,9 +10473,6 @@ msgstr[0] "{n} 件の連絡先をコピーできませんでした：{e}"
 msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} 件の連絡先を移動できませんでした：{e}"
-
-msgid "Could not update contact: {e}"
-msgstr "連絡先を更新できませんでした：{e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Thunderbird のプロファイルフォルダーを選択"

@@ -537,7 +537,6 @@ msgstr "Service"
 msgid "Job title"
 msgstr "Fonction"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Note"
 
@@ -2183,6 +2182,12 @@ msgstr "Supprimer les tags"
 msgid "Open a message first, then print it."
 msgstr "Ouvrez d’abord un message, puis imprimez-le."
 
+msgid "New Contact"
+msgstr "Nouveau contact"
+
+msgid "Edit Contact"
+msgstr "Modifier le contact"
+
 msgid "Message Source"
 msgstr "Code source du message"
 
@@ -3587,6 +3592,10 @@ msgstr "marqué comme lu"
 msgid "deleted for good"
 msgstr "supprimé définitivement"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Dossier"
+
 msgid "Then"
 msgstr "Alors"
 
@@ -3598,10 +3607,6 @@ msgstr "Supprimer l’action"
 
 msgid "Addresses, separated by commas"
 msgstr "Adresses, séparées par des virgules"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Dossier"
 
 msgid "Permanently deletes the message."
 msgstr "Supprime définitivement le message."
@@ -3796,6 +3801,9 @@ msgstr "commence par"
 
 msgid "ends with"
 msgstr "se termine par"
+
+msgid "Choose…"
+msgstr "Choisir…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -5220,9 +5228,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] "Agendas : {n} masqué"
 msgstr[1] "Agendas : {n} masqués"
 
-msgid "Read-only"
-msgstr "Lecture seule"
-
 msgid "Subscriptions"
 msgstr "Abonnements"
 
@@ -6579,14 +6584,14 @@ msgstr "Carnet d’adresses"
 msgid "Looking for address books on {name}…"
 msgstr "Recherche de carnets d’adresses sur {name}…"
 
+msgid "Read-only"
+msgstr "Lecture seule"
+
 msgid "Edit Group"
 msgstr "Modifier le groupe"
 
 msgid "Delete Group…"
 msgstr "Supprimer le groupe…"
-
-msgid "New Contact"
-msgstr "Nouveau contact"
 
 msgid "New Group"
 msgstr "Nouveau groupe"
@@ -6652,6 +6657,39 @@ msgstr[1] ""
 msgid "Move"
 msgstr "Déplacer"
 
+msgid "No address book available"
+msgstr "Aucun carnet d’adresses disponible"
+
+msgid "Could not add contact: {e}"
+msgstr "Impossible d’ajouter le contact : {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Impossible de mettre à jour le contact : {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identité"
+
+msgid "Organization"
+msgstr "Organisation"
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+"Si vous choisissez un autre carnet, le contact y sera déplacé à "
+"l’enregistrement."
+
+msgid "Add email"
+msgstr "Ajouter une adresse e-mail"
+
+msgid "Add phone"
+msgstr "Ajouter un numéro de téléphone"
+
+msgid "Add website"
+msgstr "Ajouter un site web"
+
 msgid "View photo"
 msgstr "Voir la photo"
 
@@ -6710,30 +6748,6 @@ msgid ""
 msgstr ""
 "Les groupes de ce carnet d’adresses contiennent ses propres contacts : toute "
 "personne ajoutée qui n’y figure pas encore y est ajoutée."
-
-msgid "Edit Contact"
-msgstr "Modifier le contact"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identité"
-
-msgid "Organization"
-msgstr "Organisation"
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-"Si vous choisissez un autre carnet, le contact y sera déplacé à "
-"l’enregistrement."
-
-msgid "Add email"
-msgstr "Ajouter une adresse e-mail"
-
-msgid "Add phone"
-msgstr "Ajouter un numéro de téléphone"
-
-msgid "Add website"
-msgstr "Ajouter un site web"
 
 msgid "No label"
 msgstr "Aucune étiquette"
@@ -7432,9 +7446,6 @@ msgstr "Fichier CSV"
 
 msgid "Its first row names the fields."
 msgstr "Sa première ligne nomme les champs."
-
-msgid "Choose…"
-msgstr "Choisir…"
 
 msgid "Fields"
 msgstr "Champs"
@@ -10547,6 +10558,9 @@ msgstr "Impossible de supprimer définitivement : {e}"
 msgid "Could not move folder: {e}"
 msgstr "Impossible de déplacer le dossier : {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Téléchargement des pièces jointes… {n} restante"
@@ -10702,20 +10716,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Contacts importés : {added} nouveaux, {updated} mis à jour"
 
-msgid "No address book available"
-msgstr "Aucun carnet d’adresses disponible"
-
 msgid "Added to Contacts"
 msgstr "Ajouté aux contacts"
 
 msgid "Added email to {name}"
 msgstr "Adresse e-mail ajoutée à {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Déjà dans les contacts ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Impossible d’ajouter le contact : {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Impossible de renommer le carnet d’adresses : {e}"
@@ -10729,9 +10734,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} contact n’a pas été déplacé : {e}"
 msgstr[1] "{n} contacts n’ont pas été déplacés : {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Impossible de mettre à jour le contact : {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Choisir le dossier de profil de Thunderbird"

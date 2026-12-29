@@ -11,7 +11,7 @@ use crate::models::{Folder, FolderKind};
 use crate::worker::compose::build::{build_outgoing, restore_msgid_case};
 use crate::worker::compose::smime_mime::Built;
 use crate::worker::ids::first_msgid;
-use crate::worker::{offline_text, OutgoingMessage, WorkerEvent};
+use crate::worker::{offline_text, FlushWhat, OutgoingMessage, WorkerEvent};
 
 /// Push the account's queue to the UI (empty list = nothing waiting).
 pub(super) fn emit_outbox(cache: Option<&Cache>, account_id: u32, emit: &impl Fn(WorkerEvent)) {
@@ -551,7 +551,7 @@ pub(super) fn outbox_envelope(
 pub(super) fn due_outbox_items(
     cache: &Cache,
     account_id: u32,
-    id: Option<u32>,
+    what: FlushWhat,
 ) -> Vec<crate::models::OutboxItem> {
     let now = crate::datefmt::now();
     let mut items = cache.outbox_items(account_id);
@@ -559,9 +559,12 @@ pub(super) fn due_outbox_items(
     super::send_journal::hide_in_hand(&mut items);
     items
         .into_iter()
-        .filter(|item| match id {
-            Some(wanted) => wanted == item.id,
-            None => item.send_at.is_none_or(|t| t <= now),
+        .filter(|item| {
+            let due = item.send_at.is_none_or(|t| t <= now);
+            match what {
+                FlushWhat::One(wanted) => wanted == item.id,
+                FlushWhat::All | FlushWhat::Waiting => due,
+            }
         })
         .collect()
 }

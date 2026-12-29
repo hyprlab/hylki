@@ -303,9 +303,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -343,4 +340,7 @@ msgid "Overdue since {date}"
 msgstr ""
 
 msgid "Due {date}"
+msgstr ""
+
+msgid "Due Today"
 msgstr ""

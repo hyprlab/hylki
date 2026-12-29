@@ -16,7 +16,7 @@ use crate::worker::graph::send::{graph_flush_outbox, graph_mark_answered, graph_
 use crate::worker::outbox::{
     drop_superseded_outbox, emit_outbox, schedule_send, send_failed, waits_for_network,
 };
-use crate::worker::{blocking, OutgoingMessage, WorkerEvent};
+use crate::worker::{blocking, FlushWhat, OutgoingMessage, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> GraphWorker<E> {
     /// Save a draft or a template, replacing the version it was edited from.
@@ -216,8 +216,15 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         restore_msgid_case(cache.as_ref(), &mut message);
         if let Some(id) = queued_in_copies(cache.as_ref(), account_id, account, &message, None) {
             if crate::desktop::power::reaches_internet() {
-                graph_flush_outbox(cache.as_ref(), account_id, account, Some(id), state, emit)
-                    .await;
+                graph_flush_outbox(
+                    cache.as_ref(),
+                    account_id,
+                    account,
+                    FlushWhat::One(id),
+                    state,
+                    emit,
+                )
+                .await;
             } else {
                 emit(WorkerEvent::Status(String::new()));
                 emit(waits_for_network());

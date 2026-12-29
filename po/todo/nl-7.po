@@ -14,9 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
 msgid "Rename a book here, or switch it off to leave it out."
 msgstr ""
 
@@ -59,6 +56,9 @@ msgstr ""
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
+msgid "Read-only"
+msgstr ""
+
 msgid "The name is used here only."
 msgstr ""
 
@@ -72,6 +72,9 @@ msgid "{n} contact moves to {to}, locally and on the server, and leaves any grou
 msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Add message text"
+msgstr ""
 
 msgid "S/MIME Certificates"
 msgstr ""
@@ -324,6 +327,3 @@ msgid "Repeats every {n} year"
 msgid_plural "Repeats every {n} years"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Canceled"
-msgstr ""

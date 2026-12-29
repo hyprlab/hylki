@@ -743,11 +743,11 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         token: u64,
         path: String,
         raw: Vec<u8>,
-        seen: bool,
-        flagged: bool,
+        (seen, flagged): (bool, bool),
+        tags: Vec<String>,
         from_file: Option<FromFile>,
     ) {
-        if from_file.is_some()
+        if from_file.is_some_and(|f| !f.new_folder)
             && !cached_in(self.cache.as_ref(), self.account_id, &path, &raw).is_empty()
         {
             (self.emit)(WorkerEvent::RawImported {
@@ -771,6 +771,9 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 }
                 if from_file.is_some_and(|f| f.answered) {
                     keywords.insert("$answered".into(), true.into());
+                }
+                for tag in tags {
+                    keywords.insert(tag, true.into());
                 }
                 blocking(move || {
                     let mut email = serde_json::json!({

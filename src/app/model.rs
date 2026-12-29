@@ -846,6 +846,8 @@ pub(crate) struct AppModel {
     /// (the message still showed up in the last sync). A sync racing the
     /// server-side move must neither re-request the move nor re-notify.
     pub(super) filter_moved: std::collections::HashMap<(u32, u32), std::collections::HashSet<u32>>,
+    /// The filters' moves to other accounts that failed or came this way.
+    pub(super) filter_retries: super::filter_transfer::FilterRetries,
     /// The messages filters have forwarded, so none goes out twice.
     pub(super) forwarded_log: config::ForwardedLog,
     /// Forwards waiting for the body or the files of their message.
@@ -1198,6 +1200,9 @@ pub(crate) struct AppModel {
     /// A forward (#240) waiting on the body, or the attachments, it is to
     /// carry, and whether it opens inline or in a window.
     pub(super) pending_forward: Option<(Message, bool)>,
+    /// Add to Contacts (#894) waiting on the text of the message with this
+    /// key.
+    pub(super) pending_contact_text: Option<((u32, u32), crate::ui::contacts_page::MessageText)>,
     /// Create Event or Create Task (#564) waiting on the message's body.
     pub(super) pending_to_calendar: Option<(Message, crate::calendar::ItemKind)>,
     /// A reply started from a notification's button (#244), waiting for

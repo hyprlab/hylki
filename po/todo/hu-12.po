@@ -16,9 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Switch to Plain Text?"
-msgstr ""
-
 msgid "Formatting, images and links are removed."
 msgstr ""
 
@@ -318,4 +315,7 @@ msgid "Recipients are looked up here as you type, and Contacts searches it too."
 msgstr ""
 
 msgid "Leave empty for a directory that needs no sign-in."
+msgstr ""
+
+msgid "The server took too long to answer."
 msgstr ""

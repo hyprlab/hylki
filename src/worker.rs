@@ -39,6 +39,7 @@ mod local;
 mod mock;
 mod offline;
 mod outbox;
+pub(crate) mod pace;
 mod pop3;
 mod preempt;
 mod preview;
@@ -56,7 +57,7 @@ pub(crate) use api::{
     begin_text_search, text_search_is_current, CalendarPart, FromFile, KeyringRead, MailFlag,
     MailRequest, OutgoingMessage, SeenMarks, Stored, WorkerEvent, TEXT_SEARCH_LIMIT,
 };
-pub(crate) use api::{ServerFound, ServerSearch};
+pub(crate) use api::{FlushWhat, ServerFound, ServerSearch};
 pub(crate) use auth::{forget_access_token, oauth_token_blocking};
 pub(crate) use compose::build::sent_body_preview;
 pub(crate) use compose::editable::{addr_list, decrypt_draft, editable_from_raw, EditableMessage};

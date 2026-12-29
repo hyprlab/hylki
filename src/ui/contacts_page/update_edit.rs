@@ -104,6 +104,9 @@ impl ContactsPage {
         let (Some(g), Some(p)) = (self.contacts.get(group), self.contacts.get(person)) else {
             return Flow::Break(());
         };
+        if self.read_only(&g.book_uid) {
+            return Flow::Break(());
+        }
         let Some(member) = member_for(g, p, true) else {
             return Flow::Break(());
         };
@@ -267,23 +270,7 @@ impl ContactsPage {
             return Flow::Break(());
         };
         let edit = collect_edit(editor);
-        // Anything at all is a contact; an empty form is nothing.
-        let empty = [
-            &edit.name,
-            &edit.nickname,
-            &edit.org,
-            &edit.title,
-            &edit.note,
-            &edit.birthday,
-        ]
-        .iter()
-        .all(|v| v.is_empty())
-            && edit.emails.is_empty()
-            && edit.phones.is_empty()
-            && edit.urls.is_empty()
-            && edit.addresses.is_empty()
-            && !matches!(edit.photo, crate::contacts::PhotoEdit::Set(_));
-        if empty {
+        if edit.is_empty() {
             return Flow::Break(());
         }
         let picked = editor
@@ -363,7 +350,11 @@ impl ContactsPage {
         sender: ComponentSender<Self>,
         idx: usize,
     ) -> Flow {
-        let Some(c) = self.contacts.get(idx) else {
+        let Some(c) = self
+            .contacts
+            .get(idx)
+            .filter(|c| !self.read_only(&c.book_uid))
+        else {
             return Flow::Break(());
         };
         let synced = self.synced(&c.book_uid);

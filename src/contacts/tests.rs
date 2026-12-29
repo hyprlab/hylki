@@ -24,8 +24,8 @@ fn registry_reply_keeps_sources_and_skips_unrelated_objects() {
 }
 
 use super::{
-    details_from_local_vcards, is_local_book, merge_target, prefer_book, vcard_display_name,
-    vcard_photo, vcard_photo_with, Book,
+    details_from_local_vcards, is_local_book, prefer_book, vcard_display_name, vcard_photo,
+    vcard_photo_with, Book,
 };
 
 pub(super) const ONE_PIXEL_PNG: &str =
@@ -322,16 +322,6 @@ fn same_email_in_two_books_is_kept_per_book() {
 fn local_vcards_never_read_file_photos() {
     let v = "BEGIN:VCARD\r\nFN:Ann\r\nPHOTO;VALUE=uri:file:///etc/hostname\r\nEND:VCARD\r\n";
     assert!(vcard_photo_with(v, false).is_none());
-}
-
-#[test]
-fn merge_target_matches_the_name_ignoring_case() {
-    let vcards = vec![card("Ann Lee", "ann@x.org"), card("Bob", "bob@x.org")];
-    assert!(merge_target(&vcards, " ann lee ")
-        .unwrap()
-        .contains("ann@x.org"));
-    assert!(merge_target(&vcards, "Carl").is_none());
-    assert!(merge_target(&vcards, "  ").is_none());
 }
 
 #[test]

@@ -291,6 +291,7 @@ async fn connect_inner(
         }
         r?
     };
+    session.as_mut().set_yahoo(account.is_yahoo());
     // Before any folder opens: NetEase refuses SELECT until it has seen ID.
     identify(&mut session).await;
     Ok(session)

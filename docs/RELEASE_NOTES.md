@@ -2,6 +2,26 @@
 
 Hylki (formerly Vireo) is a GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.4.0-beta.4
+
+### New features:
+
+- Filters that move mail into another account - (#895)
+- Add to Contacts opens the complete contact form - (#894)
+- A padlock on the address books you can't change - (#894)
+
+### Fixes:
+
+- part of a big delete or move coming back on Yahoo and AOL - (#896)
+- Delete Folder losing mail from a big folder on Yahoo and AOL - (#896)
+- Trash staying empty during a big delete on Yahoo and AOL - (#896)
+- mail to someone named twice refused by Yahoo and AOL - (#896)
+- refused mail tried again and again on Yahoo and AOL - (#896)
+- a signature that is only a picture not saved - (#893)
+- an imported signature lost without a question
+- Open Online Accounts still doing nothing on Linux Mint - (#882)
+- the note of an event or task from plain text on one long line
+
 ## What's new in 2.4.0-beta.3
 
 ### New features:

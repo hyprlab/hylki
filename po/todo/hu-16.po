@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Ignore"
+msgstr ""
+
 msgid "Sends nothing and stops asking"
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "Username (LanguageTool Premium)"
 msgstr ""
 
 msgid "API key (LanguageTool Premium)"
-msgstr ""
-
-msgid "Check the settings"
 msgstr ""

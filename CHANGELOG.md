@@ -1,5 +1,54 @@
 # Changelog
 
+## 2.4.0-beta.4 — 2026-12-28
+
+Big deletes on Yahoo and AOL reach Trash in full, filters can move mail into
+another account, and a message opens the complete contact form.
+
+- **Fixed: Open Online Accounts still did nothing on Linux Mint** (#882) where
+  GNOME Settings is installed but does not run on that desktop. It now opens the
+  desktop's own Online Accounts app there too.
+- **Fixed: a signature that is only a picture was not saved** (#893, reported by
+  henricoetzee). It was taken for an empty one and left out, so the editor was
+  blank the next time. A signature that is only a line is kept too.
+- **Fixed: a signature imported from a file could be lost without a question**
+  when you left the account without saving. Hylki now asks, as it does after
+  typing.
+- **Filters can move mail into another account** (#895, asked for by
+  tledford4). **Move to** in a filter's editor now has an **Account** row, so
+  mail from one account's Inbox can go to a folder of another account or of On
+  This Computer. The original goes to its own account's Trash. When the other
+  account can't be reached, the mail stays in the Inbox and Hylki tries again.
+- **Add to Contacts opens the complete contact form** (#894, asked for by
+  rsx-xp), with the address and the name from the message filled in. **Add
+  message text** puts the message in the note, to copy a phone number or an
+  address from. For an address that is already in Contacts, that contact opens
+  for changes.
+- **A padlock marks the address books you can't change** (#894), such as
+  Nextcloud's "Recently contacted" and Microsoft 365's "Recent Contacts": in
+  the sidebar of Contacts, on a contact's page and in Settings → Accounts.
+  Edit and Delete are greyed out for the contacts in them, and Add to Group
+  and Remove from Group for their groups.
+  Contacts, and everything that asks where to save one, no longer waits
+  5 seconds on such a book.
+- **Fixed: the note of an event or a task made from a plain-text message was
+  one long line**. It keeps the line breaks of the message.
+- **Fixed on Yahoo and AOL: part of a big delete or move came back** (#896,
+  reported by DarkStarCrashes123). Yahoo, which runs both, moves no more than
+  200 messages at a time and reports success for all of them, and Hylki sent
+  300. **Delete Folder** put only 200 in Trash and deleted the rest with the
+  folder; it now makes sure the folder is empty first.
+- **Fixed on Yahoo and AOL: a big move or delete counted "0 of 1700" for a
+  minute** (#896) and could then fail, and Trash, opened meanwhile, stayed empty
+  until all of it was done.
+- **Fixed on Yahoo and AOL: a message to someone named twice could not be sent**
+  (#896). With the same address in both To and Cc, or typed twice, Yahoo
+  answered "Recipient already specified". Each address is now given to it once.
+- **On a Yahoo or AOL account, a message the server refused is no longer tried
+  again by itself** (#896). It stays in the Outbox until you send it again or
+  delete it there, and the error is not reported each time the network comes
+  back.
+
 ## 2.4.0-beta.3 — 2026-12-27
 
 Contacts are synced again on Linux Mint once Evolution is gone, the sidebar of

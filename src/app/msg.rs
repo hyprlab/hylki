@@ -461,8 +461,6 @@ pub(crate) enum AppMsg {
     /// The list crossed a fold width of the toolbar in its header, while
     /// the reading pane is off.
     SetListFold { collapsed: bool, compact: bool },
-    /// Add a contact from a popout window's sender.
-    AddContactFrom { name: String, email: String },
     /// A message window's Move To: the folder picker over that window, at
     /// its point (x, y). The window closes once a folder is picked.
     PopoutMoveTo {
@@ -741,18 +739,19 @@ pub(crate) enum AppMsg {
     PresentComposers,
 
     // ---- on_contacts (contacts.rs) ----
-    /// Add this address to Contacts, the name left for the user to fill in
-    /// (an address's right-click menu).
-    AddContactAddr(String),
-    /// The address books an "Add to Contacts" can go to, gathered off the
-    /// UI thread: the dialog for `name` and `email` opens with them.
-    AddContactBooks {
-        name: String,
+    /// Add this address of `message` to Contacts.
+    AddContact {
         email: String,
-        books: Vec<crate::contacts::Book>,
+        message: Option<Box<Message>>,
     },
-    /// Adding a contact finished: created, merged into a contact, or why
-    /// not.
+    /// What the form of "Add to Contacts" opens with, gathered off the UI
+    /// thread.
+    AddContactReady {
+        start: Box<crate::contacts::AddStart>,
+        message: Option<Box<Message>>,
+    },
+    /// Adding a contact finished: created, merged into a contact, changed,
+    /// or why not.
     ContactAdded(Result<crate::contacts::AddOutcome, String>),
     /// The GNOME Contacts photo index changed (EDS sync, or the first load
     /// finished) — refresh the avatars that are on screen.
@@ -1444,6 +1443,12 @@ pub(crate) enum AppMsg {
     FilterRunToBackground(u64),
     /// A folder's load has been to the server and back (#198).
     FolderSynced { account_id: u32, folder_id: u32 },
+    /// The wait after a filter's failed move to another account is over:
+    /// read the folder again.
+    RetryFilterMoves {
+        account_id: u32,
+        path: String,
+    },
 
     // ---- on_smart (smart.rs) ----
     /// A smart folder (#417) was picked, by id.

@@ -9,12 +9,15 @@ use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::models::{FolderKind, Message};
 use crate::ui::message_list::MessageListInput;
 use crate::ui::notifications::NotifyInput;
-use crate::worker::MailRequest;
+use crate::worker::{FromFile, MailRequest, Stored};
 
 use super::demo::demo_mode;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::undo::{UndoEntry, UndoStep};
+
+mod by_filter;
+use by_filter::ByFilter;
 
 /// One message being moved to another account (#265): copied out of its
 /// folder, into the destination, and only then taken out of the source.
@@ -34,6 +37,9 @@ pub(super) struct Transfer {
     /// An agent asked for it: the original is never erased, even should its
     /// account's Trash be gone by the time the copy has landed.
     never_erase: bool,
+    /// A filter asked for it, on its own: it is not in Undo, and a failure
+    /// is tried again.
+    by_filter: Option<ByFilter>,
 }
 
 /// A message that has landed in another account, and where its original
@@ -86,21 +92,14 @@ const TRANSFERS_IN_FLIGHT: usize = 4;
 type TrashPair = (u32, String, String, u32, String, String);
 
 impl AppModel {
-    /// Whether mail from another account can be moved into this one (#265):
-    /// IMAP and JMAP accounts take a message whole, and so does On This
-    /// Computer (#552), which is what it is for. A Microsoft account files
-    /// one posted to a folder as a draft, and POP3 has only an inbox.
+    /// Whether mail from another account can be moved into this one: see
+    /// [`config::AccountConfig::can_receive`].
     pub(super) fn can_receive(&self, account_id: u32) -> bool {
         if demo_mode() {
             return true;
         }
-        self.saved_account_config(account_id).is_some_and(|c| {
-            c.enabled
-                && matches!(
-                    c.protocol,
-                    config::Protocol::Imap | config::Protocol::Jmap | config::Protocol::Local
-                )
-        })
+        self.saved_account_config(account_id)
+            .is_some_and(config::AccountConfig::can_receive)
     }
 
     /// What the Move To picker lists: `own` account's folders less
@@ -185,6 +184,7 @@ impl AppModel {
                 row: cached.clone(),
                 copy: false,
                 never_erase: false,
+                by_filter: None,
             });
             taken.extend(cached);
             removed_ids.push(id);
@@ -245,6 +245,7 @@ impl AppModel {
                 row: Some(m),
                 copy: false,
                 never_erase: true,
+                by_filter: None,
             });
         }
         self.start_moves(dest_account, dest);
@@ -298,6 +299,7 @@ impl AppModel {
                     row: None,
                     copy: true,
                     never_erase: false,
+                    by_filter: None,
                 },
             );
             self.transfer_tally.total += 1;
@@ -429,7 +431,16 @@ impl AppModel {
                 None => {}
             }
         }
-        if let Some(row) = t.row.filter(|m| !m.message_id.is_empty()) {
+        if t.by_filter.is_some() {
+            self.filter_retries
+                .landed((t.src_account, t.src_path.clone(), t.uid), t.dest_account);
+            if let Some(m) = &t.row {
+                self.filter_retries
+                    .note_stored(t.dest_account, &t.dest_path, m);
+            }
+        }
+        let undoable = t.by_filter.is_none();
+        if let Some(row) = t.row.filter(|m| undoable && !m.message_id.is_empty()) {
             self.transfer_tally.landed.push(Landed {
                 src_account: t.src_account,
                 src_path: t.src_path.clone(),
@@ -469,9 +480,18 @@ impl AppModel {
             self.transfer_step();
             return;
         }
-        self.put_back(t);
-        self.transfer_tally.failed += 1;
-        self.transfer_tally.error.get_or_insert(error);
+        let report = t.by_filter.is_none() || self.filter_retries.to_report(t.dest_account);
+        if t.by_filter.is_some() {
+            self.filter_move_failed(t);
+        } else {
+            self.put_back(t);
+        }
+        if report {
+            self.transfer_tally.failed += 1;
+            self.transfer_tally.error.get_or_insert(error);
+        } else {
+            self.transfer_tally.done += 1;
+        }
         self.transfer_step();
     }
 
@@ -812,6 +832,14 @@ impl AppModel {
                 let Some(t) = self.transfers.get(&token) else {
                     return;
                 };
+                let by_filter = t.by_filter.clone();
+                // A filter's move cut short after the copy was stored runs
+                // again: the folder is asked whether it has the message.
+                let from_file = by_filter.as_ref().map(|f| FromFile {
+                    answered: t.row.as_ref().is_some_and(|m| m.answered),
+                    received: t.row.as_ref().map(|m| m.timestamp).filter(|at| *at > 0),
+                    new_folder: f.store_anyway,
+                });
                 match raw {
                     Ok(raw) => self.send_to(
                         t.dest_account,
@@ -821,10 +849,11 @@ impl AppModel {
                             raw,
                             seen: t.seen,
                             flagged: t.flagged,
-                            from_file: None,
+                            keywords: by_filter.map(|f| f.tags).unwrap_or_default(),
+                            from_file,
                         },
                     ),
-                    Err(e) => self.transfer_failed(token, e),
+                    Err(e) => self.transfer_unread(token, e),
                 }
             }
 
@@ -833,6 +862,7 @@ impl AppModel {
                     return;
                 }
                 match result {
+                    Ok(Stored::AlreadyThere) if self.stored_all_the_same(token) => {}
                     Ok(_) => self.transfer_landed(token),
                     Err(e) => self.transfer_failed(token, e),
                 }

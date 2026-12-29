@@ -30,6 +30,27 @@ pub(crate) struct ContactEdit {
     pub(crate) photo: PhotoEdit,
 }
 
+impl ContactEdit {
+    /// Whether there is nothing to save. Anything at all is a contact.
+    pub(crate) fn is_empty(&self) -> bool {
+        [
+            &self.name,
+            &self.nickname,
+            &self.org,
+            &self.title,
+            &self.note,
+            &self.birthday,
+        ]
+        .iter()
+        .all(|v| v.trim().is_empty())
+            && self.emails.is_empty()
+            && self.phones.is_empty()
+            && self.urls.is_empty()
+            && self.addresses.is_empty()
+            && !matches!(self.photo, PhotoEdit::Set(_))
+    }
+}
+
 /// What the editor does to a contact's photo.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub(crate) enum PhotoEdit {
@@ -99,6 +120,13 @@ pub(crate) fn patched_vcard(original: &str, e: &ContactEdit) -> String {
         escape_vcard_value(family),
         escape_vcard_value(&words.join(" "))
     ));
+    push_values(&mut out, e);
+    out.push("END:VCARD".to_string());
+    out.join("\r\n") + "\r\n"
+}
+
+/// The lines for everything `e` holds but the name.
+fn push_values(out: &mut Vec<String>, e: &ContactEdit) {
     for a in e.addresses.iter().filter(|a| !a.is_empty()) {
         out.push(format!("ADR{}:{}", type_param_for(&a.label), a.adr_value()));
     }
@@ -149,6 +177,56 @@ pub(crate) fn patched_vcard(original: &str, e: &ContactEdit) -> String {
     for url in &e.urls {
         out.push(format!("URL:{}", escape_vcard_value(url)));
     }
+}
+
+/// `saved`'s card with what `new` adds to it: the values it does not have
+/// yet, and each single field given in `new`. A note goes under the one
+/// that is there. The name and every other line stay as they were.
+pub(super) fn merged_vcard(saved: &ContactDetails, new: &ContactEdit) -> String {
+    let same = |a: &str, b: &str| a.trim().to_lowercase() == b.trim().to_lowercase();
+    let digits = |s: &str| -> String { s.chars().filter(char::is_ascii_digit).collect() };
+    let single = |new: &str, old: &str| {
+        if new.trim() == old.trim() {
+            String::new()
+        } else {
+            new.trim().to_string()
+        }
+    };
+    let mut add = ContactEdit {
+        name: String::new(),
+        nickname: single(&new.nickname, &saved.nickname),
+        org: single(&new.org, &saved.org),
+        title: single(&new.title, &saved.title),
+        note: single(&new.note, &saved.note),
+        birthday: single(&new.birthday, &saved.birthday_raw),
+        photo: new.photo.clone(),
+        ..new.clone()
+    };
+    add.emails
+        .retain(|e| !saved.emails.iter().any(|s| same(&s.value, &e.value)));
+    add.phones.retain(|p| {
+        !saved.phones.iter().any(|s| {
+            same(&s.value, &p.value)
+                || (!digits(&p.value).is_empty() && digits(&s.value) == digits(&p.value))
+        })
+    });
+    add.urls.retain(|u| !saved.urls.iter().any(|s| same(s, u)));
+    add.addresses
+        .retain(|a| !saved.postal.iter().any(|s| s.adr_value() == a.adr_value()));
+    if !add.note.is_empty() && !saved.note.trim().is_empty() {
+        add.note = format!("{}\n\n{}", saved.note.trim(), add.note);
+    }
+    let photo = matches!(add.photo, PhotoEdit::Set(_));
+    let mut out = kept_lines_by(&saved.raw_vcard, |prop| match prop {
+        "NICKNAME" => !add.nickname.is_empty(),
+        "ORG" => !add.org.is_empty(),
+        "TITLE" => !add.title.is_empty(),
+        "NOTE" => !add.note.is_empty(),
+        "BDAY" => !add.birthday.is_empty(),
+        "PHOTO" | "X-IMAGETYPE" | "X-IMAGEHASH" => photo,
+        _ => false,
+    });
+    push_values(&mut out, &add);
     out.push("END:VCARD".to_string());
     out.join("\r\n") + "\r\n"
 }

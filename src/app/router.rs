@@ -157,7 +157,6 @@ impl AppModel {
             | AppMsg::RenderThread) => self.on_reader_select(msg, sender),
             msg @ (AppMsg::OpenMessageWindow { .. }
             | AppMsg::PopoutClosed(..)
-            | AppMsg::AddContactFrom { .. }
             | AppMsg::PopoutMoveTo { .. }
             | AppMsg::PopoutCopyTo { .. }
             | AppMsg::PopoutShortcut { .. }
@@ -228,8 +227,8 @@ impl AppModel {
             | AppMsg::ComposeBcc(..)
             | AppMsg::OpenMailto(..)
             | AppMsg::PresentComposers) => self.on_compose_open(msg, sender),
-            msg @ (AppMsg::AddContactAddr(..)
-            | AppMsg::AddContactBooks { .. }
+            msg @ (AppMsg::AddContact { .. }
+            | AppMsg::AddContactReady { .. }
             | AppMsg::ContactAdded(..)
             | AppMsg::ContactPhotosChanged
             | AppMsg::ShowContactsPage
@@ -269,7 +268,8 @@ impl AppModel {
             | AppMsg::RemoveSender(..)
             | AppMsg::AddBlacklist(..)
             | AppMsg::RemoveBlacklist(..)
-            | AppMsg::SetFilters(..)) => self.on_filters(msg),
+            | AppMsg::SetFilters(..)
+            | AppMsg::RetryFilterMoves { .. }) => self.on_filters(msg),
             msg @ (AppMsg::Unsubscribe { .. }
             | AppMsg::UnsubscribeGo { .. }
             | AppMsg::UnsubscribeByMail { .. }

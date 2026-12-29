@@ -2,10 +2,11 @@
 //! (#676), and keeps its place among everything else.
 
 use std::collections::VecDeque;
+use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
 
-use super::{reorder_reader_loads, yield_to_queued_reader};
+use super::{let_opened_folder_in, reorder_reader_loads, yield_to_queued_reader, OPENED_WAITS};
 use crate::worker::MailRequest;
 
 fn sync(path: &str) -> MailRequest {
@@ -197,4 +198,62 @@ fn a_folder_fetch_yields_to_a_delete_after_connecting() {
         names(&first, &backlog),
         ["move [5]", "sync INBOX", "settle [5]"]
     );
+}
+
+/// Deleting 1,700 messages keeps two chunks queued: Trash, opened meanwhile,
+/// still gets its turn (#896).
+#[test]
+fn a_folder_opened_during_a_big_delete_gets_its_turn() {
+    let queued = || {
+        vec![
+            settle(&[4]),
+            delete(&[3]),
+            settle(&[3]),
+            sync("Archive"),
+            load("Trash"),
+        ]
+    };
+    let shown = |mut queue: Vec<MailRequest>| {
+        let first = queue.remove(0);
+        names(&first, &queue.into())
+    };
+    let start = Instant::now();
+    let mut waiting = None;
+    let mut queue = queued();
+    let_opened_folder_in(&mut queue, &mut waiting, start);
+    assert_eq!(shown(queue), shown(queued()));
+
+    // Not yet, for deletes made one by one behind a slow fetch (#676).
+    let mut queue = queued();
+    let_opened_folder_in(&mut queue, &mut waiting, start + Duration::from_secs(3));
+    assert_eq!(shown(queue), shown(queued()));
+
+    let mut queue = queued();
+    let_opened_folder_in(&mut queue, &mut waiting, start + OPENED_WAITS);
+    assert_eq!(
+        shown(queue),
+        [
+            "settle [4]",
+            "load Trash",
+            "move [3]",
+            "settle [3]",
+            "sync Archive"
+        ]
+    );
+
+    // Served: the next folder opened waits its own time.
+    let mut queue = vec![load("Trash"), delete(&[3])];
+    let_opened_folder_in(&mut queue, &mut waiting, start + OPENED_WAITS);
+    assert_eq!(waiting, None);
+}
+
+/// A folder opened keeps its place behind any other change.
+#[test]
+fn a_folder_opened_never_passes_a_change_to_folders() {
+    let create = MailRequest::CreateFolder { path: "New".into() };
+    let mut queue = vec![delete(&[1]), create, delete(&[2]), load("New")];
+    let mut waiting = Some(Instant::now() - OPENED_WAITS * 2);
+    let_opened_folder_in(&mut queue, &mut waiting, Instant::now());
+    assert!(matches!(queue[1], MailRequest::CreateFolder { .. }));
+    assert!(matches!(queue[2], MailRequest::LoadMessages { .. }));
 }

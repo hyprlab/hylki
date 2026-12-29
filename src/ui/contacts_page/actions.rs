@@ -113,7 +113,7 @@ impl ContactsPage {
     /// Put these people (indexes into `contacts`) in the group at `g`,
     /// those it can take and does not have.
     pub(super) fn add_to_group(&self, sender: &ComponentSender<Self>, g: usize, people: &[usize]) {
-        let Some(group) = self.contacts.get(g) else {
+        let Some(group) = self.contacts.get(g).filter(|g| self.editable(g)) else {
             return;
         };
         let Some(format) = group.group else { return };
@@ -198,6 +198,17 @@ impl ContactsPage {
         entry.grab_focus();
     }
 
+    /// Whether contacts in book `uid` cannot be changed.
+    pub(super) fn read_only(&self, uid: &str) -> bool {
+        self.books_read && !uid.is_empty() && !self.books.iter().any(|b| b.uid == uid)
+    }
+
+    /// Whether `c` can be changed here: not in a read-only book, nor as a
+    /// group Hylki cannot write.
+    pub(super) fn editable(&self, c: &ContactDetails) -> bool {
+        !self.read_only(&c.book_uid) && (!c.is_group() || c.group_editable())
+    }
+
     /// The books and groups for the sidebar, handed over when they change.
     pub(super) fn publish_tree(&mut self, sender: &ComponentSender<Self>) {
         let directories: std::collections::HashSet<&String> =
@@ -233,6 +244,7 @@ impl ContactsPage {
                     name: own,
                     count: counts.get(uid.as_str()).copied().unwrap_or(0),
                     writable: book.is_some(),
+                    read_only: !directory && self.read_only(uid),
                     takes_groups: book.is_some_and(|b| b.groups.is_some()),
                     directory,
                     groups,
@@ -389,6 +401,13 @@ impl ContactsPage {
             .copied()
             .filter(|&i| i < self.contacts.len())
             .collect()
+    }
+
+    /// Those of them that can be deleted: the rest are in read-only books.
+    pub(super) fn chosen_deletable(&self) -> Vec<usize> {
+        let mut chosen = self.chosen();
+        chosen.retain(|&i| !self.read_only(&self.contacts[i].book_uid));
+        chosen
     }
 
     /// Whether a person can move to the book `to`: from another book Hylki

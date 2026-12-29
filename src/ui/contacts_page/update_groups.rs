@@ -124,6 +124,7 @@ impl ContactsPage {
             .contacts
             .iter()
             .find(|c| c.is_group() && c.book_uid == *book && c.eds_uid == *uid)
+            .filter(|g| self.editable(g))
         else {
             return Flow::Break(());
         };
@@ -287,7 +288,8 @@ impl ContactsPage {
         widgets: &mut ContactsPageWidgets,
         sender: ComponentSender<Self>,
     ) -> Flow {
-        let chosen = self.chosen();
+        // Those in read-only books stay, and are not counted.
+        let chosen = self.chosen_deletable();
         if chosen.is_empty() {
             return Flow::Break(());
         }

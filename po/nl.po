@@ -500,7 +500,6 @@ msgstr "Afdeling"
 msgid "Job title"
 msgstr "Functietitel"
 
-#. ---- note ----
 msgid "Note"
 msgstr "Let op"
 
@@ -2131,6 +2130,12 @@ msgstr "Tags verwijderen"
 msgid "Open a message first, then print it."
 msgstr "Open eerst een bericht en druk het vervolgens af."
 
+msgid "New Contact"
+msgstr "Nieuw contact"
+
+msgid "Edit Contact"
+msgstr "Contactpersoon bewerken"
+
 msgid "Message Source"
 msgstr "Berichtbron"
 
@@ -3445,6 +3450,10 @@ msgstr "gemarkeerd als gelezen"
 msgid "deleted for good"
 msgstr "voorgoed verwijderd"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "Map"
+
 msgid "Then"
 msgstr "Dan"
 
@@ -3456,10 +3465,6 @@ msgstr "Actie verwijderen"
 
 msgid "Addresses, separated by commas"
 msgstr "Adressen, gescheiden door komma's"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "Map"
 
 msgid "Permanently deletes the message."
 msgstr ""
@@ -3651,6 +3656,9 @@ msgstr "begint met"
 
 msgid "ends with"
 msgstr "eindigt met"
+
+msgid "Choose…"
+msgstr "Kies…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -5036,9 +5044,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -6341,14 +6346,14 @@ msgstr "Adresboek"
 msgid "Looking for address books on {name}…"
 msgstr "Adresboeken zoeken op {name}…"
 
+msgid "Read-only"
+msgstr ""
+
 msgid "Edit Group"
 msgstr "Groep bewerken"
 
 msgid "Delete Group…"
 msgstr "Groep verwijderen…"
-
-msgid "New Contact"
-msgstr "Nieuw contact"
 
 msgid "New Group"
 msgstr "Nieuwe groep"
@@ -6405,6 +6410,38 @@ msgstr[1] ""
 
 msgid "Move"
 msgstr "Verplaatsen"
+
+msgid "No address book available"
+msgstr "Geen adresboek beschikbaar"
+
+msgid "Could not add contact: {e}"
+msgstr "Kan contactpersoon niet toevoegen: {e}"
+
+msgid "Could not update contact: {e}"
+msgstr "Kan contactpersoon niet updaten: {e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "Identiteit"
+
+msgid "Organization"
+msgstr "Organisatie"
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+"Een ander boek verplaatst het contact daarheen wanneer het wordt opgeslagen."
+
+msgid "Add email"
+msgstr "E-mailadres toevoegen"
+
+msgid "Add phone"
+msgstr "Telefoon toevoegen"
+
+msgid "Add website"
+msgstr "Website toevoegen"
 
 msgid "View photo"
 msgstr "Bekijk foto"
@@ -6463,29 +6500,6 @@ msgid ""
 msgstr ""
 "Groepen in dit adresboek bevatten hun eigen contacten: iedereen die wordt "
 "toegevoegd en die er nog niet in staat, wordt eraan toegevoegd."
-
-msgid "Edit Contact"
-msgstr "Contactpersoon bewerken"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "Identiteit"
-
-msgid "Organization"
-msgstr "Organisatie"
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-"Een ander boek verplaatst het contact daarheen wanneer het wordt opgeslagen."
-
-msgid "Add email"
-msgstr "E-mailadres toevoegen"
-
-msgid "Add phone"
-msgstr "Telefoon toevoegen"
-
-msgid "Add website"
-msgstr "Website toevoegen"
 
 msgid "No label"
 msgstr "Geen etiket"
@@ -7179,9 +7193,6 @@ msgstr "CSV-bestand"
 
 msgid "Its first row names the fields."
 msgstr "De eerste rij noemt de velden."
-
-msgid "Choose…"
-msgstr "Kies…"
 
 msgid "Fields"
 msgstr "Velden"
@@ -10203,6 +10214,9 @@ msgstr "Kan niet permanent verwijderen: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Kan map niet verplaatsen: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Bijlagen downloaden… nog {n} te gaan"
@@ -10355,20 +10369,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "Contacten geïmporteerd: {added} nieuw, {updated} bijgewerkt"
 
-msgid "No address book available"
-msgstr "Geen adresboek beschikbaar"
-
 msgid "Added to Contacts"
 msgstr "Toegevoegd aan Contacten"
 
 msgid "Added email to {name}"
 msgstr "E-mailadres toegevoegd aan {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "Al in Contacten ({name})"
-
-msgid "Could not add contact: {e}"
-msgstr "Kan contactpersoon niet toevoegen: {e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "Kan de naam van het adresboek niet wijzigen: {e}"
@@ -10382,9 +10387,6 @@ msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "{n} contact is niet verplaatst: {e}"
 msgstr[1] "{n} contacten zijn niet verplaatst: {e}"
-
-msgid "Could not update contact: {e}"
-msgstr "Kan contactpersoon niet updaten: {e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "Kies de profielmap van Thunderbird"

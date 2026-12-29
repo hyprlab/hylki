@@ -32,6 +32,8 @@ pub(in crate::worker) struct ImapIo<S> {
     /// for the life of a session, and asking again cost a round trip before
     /// every move (#296).
     capabilities: Option<Vec<String>>,
+    /// Whether this is Yahoo's server (#896).
+    yahoo: bool,
     /// While NAMESPACE is out (#554), what arrives is read through this.
     namespace: Option<NamespaceFilter>,
     /// Every read goes through this first (#672).
@@ -52,6 +54,7 @@ impl<S> ImapIo<S> {
             selected_folder: None,
             selected_writable: false,
             capabilities: None,
+            yahoo: false,
             namespace: None,
             doubled_flags: DoubledFlags::default(),
             passing: Vec::new(),
@@ -78,6 +81,15 @@ impl<S> ImapIo<S> {
 
     pub(in crate::worker) fn set_capabilities(&mut self, caps: Vec<String>) {
         self.capabilities = Some(caps);
+    }
+
+    /// See `AccountConfig::is_yahoo`.
+    pub(in crate::worker) fn is_yahoo(&self) -> bool {
+        self.yahoo
+    }
+
+    pub(in crate::worker) fn set_yahoo(&mut self, yahoo: bool) {
+        self.yahoo = yahoo;
     }
 
     /// Stop holding, and hand over the NAMESPACE reply if one came.

@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "No email address"
+msgstr ""
+
+msgid "No one is in this group yet."
+msgstr ""
+
+msgid "Changed in the app it came from"
+msgstr ""
+
+msgid "Its members are listed by contact, which cannot be edited here."
+msgstr ""
+
 msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
 msgstr ""
 
@@ -32,16 +44,6 @@ msgstr ""
 #. An Apple group (iCloud's) or a category (Nextcloud's) holds
 #. cards of its own book.
 msgid "Groups in this address book hold its own contacts: anyone added who is not in it yet is added to it."
-msgstr ""
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr ""
-
-msgid "Organization"
-msgstr ""
-
-msgid "Another book moves the contact there when saved."
 msgstr ""
 
 msgid "No label"
@@ -342,7 +344,4 @@ msgid "Preview before printing"
 msgstr ""
 
 msgid "Compose in a window"
-msgstr ""
-
-msgid "New message from a template"
 msgstr ""

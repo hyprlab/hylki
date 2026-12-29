@@ -426,9 +426,10 @@ impl<E: Emit> ImapWorker<E> {
                 raw,
                 seen,
                 flagged,
+                keywords,
                 from_file,
             } => {
-                self.on_import_raw(token, path, raw, seen, flagged, from_file)
+                self.on_import_raw(token, path, raw, (seen, flagged), keywords, from_file)
                     .await
             }
             MailRequest::DeleteAttachment {
@@ -520,7 +521,7 @@ impl<E: Emit> ImapWorker<E> {
                 delete_queued(self.cache.as_ref(), self.account_id, id, &self.emit);
                 After::Done
             }
-            MailRequest::FlushOutbox { id } => self.on_flush_outbox(id).await,
+            MailRequest::FlushOutbox { what } => self.on_flush_outbox(what).await,
             MailRequest::SaveDraft {
                 message,
                 folder_id,

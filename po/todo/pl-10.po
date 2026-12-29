@@ -348,9 +348,6 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -358,4 +355,7 @@ msgid "Online"
 msgstr ""
 
 msgid "New Calendar…"
+msgstr ""
+
+msgid "Subscribe to Calendar…"
 msgstr ""

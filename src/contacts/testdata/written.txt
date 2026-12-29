@@ -66,26 +66,6 @@ N:Friends;;;;
 X-ADDRESSBOOKSERVER-KIND:group
 X-ADDRESSBOOKSERVER-MEMBER:urn:uuid:p1
 END:VCARD
-== person for an address
-BEGIN:VCARD
-VERSION:3.0
-FN:who@x.example
-N:;who@x.example;;;
-EMAIL;TYPE=INTERNET:who@x.example
-END:VCARD
-== person with a name
-BEGIN:VCARD
-VERSION:3.0
-FN:Ann
-N:;Ann;;;
-EMAIL;TYPE=INTERNET:ann@x.example
-END:VCARD
-== address added
-BEGIN:VCARD
-VERSION:3.0
-TEL:+1 555 0199
-EMAIL;TYPE=INTERNET:added@x.example
-END:VCARD
 == line after the version
 BEGIN:VCARD
 VERSION:3.0

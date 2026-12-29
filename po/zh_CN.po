@@ -519,7 +519,6 @@ msgstr "部门"
 msgid "Job title"
 msgstr "职位"
 
-#. ---- note ----
 msgid "Note"
 msgstr "备注"
 
@@ -2057,6 +2056,12 @@ msgstr "移除标签"
 msgid "Open a message first, then print it."
 msgstr "请先打开一封邮件，然后再打印。"
 
+msgid "New Contact"
+msgstr "新建联系人"
+
+msgid "Edit Contact"
+msgstr "编辑联系人"
+
 msgid "Message Source"
 msgstr "邮件源码"
 
@@ -3327,6 +3332,10 @@ msgstr "标记为已读"
 msgid "deleted for good"
 msgstr "永久删除"
 
+#. Mail and folders.
+msgid "Folder"
+msgstr "文件夹"
+
 msgid "Then"
 msgstr "然后"
 
@@ -3338,10 +3347,6 @@ msgstr "移除操作"
 
 msgid "Addresses, separated by commas"
 msgstr "地址，以逗号分隔"
-
-#. Mail and folders.
-msgid "Folder"
-msgstr "文件夹"
 
 msgid "Permanently deletes the message."
 msgstr "永久删除该邮件"
@@ -3524,6 +3529,9 @@ msgstr "开头是"
 
 msgid "ends with"
 msgstr "结尾是"
+
+msgid "Choose…"
+msgstr "选择…"
 
 #. Every condition, joined the way the rule combines them (#192).
 msgid " and "
@@ -4855,9 +4863,6 @@ msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
 msgstr[0] "日历：已隐藏 {n} 个"
 
-msgid "Read-only"
-msgstr "只读"
-
 msgid "Subscriptions"
 msgstr "订阅"
 
@@ -6114,14 +6119,14 @@ msgstr "地址簿"
 msgid "Looking for address books on {name}…"
 msgstr "正在 {name} 上查找地址簿…"
 
+msgid "Read-only"
+msgstr "只读"
+
 msgid "Edit Group"
 msgstr "编辑群组"
 
 msgid "Delete Group…"
 msgstr "删除群组…"
-
-msgid "New Contact"
-msgstr "新建联系人"
 
 msgid "New Group"
 msgstr "新建群组"
@@ -6182,6 +6187,37 @@ msgstr[0] ""
 msgid "Move"
 msgstr "移动"
 
+msgid "No address book available"
+msgstr "没有可用的地址簿"
+
+msgid "Could not add contact: {e}"
+msgstr "无法添加联系人：{e}"
+
+msgid "Could not update contact: {e}"
+msgstr "无法更新联系人：{e}"
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr "身份"
+
+msgid "Organization"
+msgstr "组织"
+
+msgid "Another book moves the contact there when saved."
+msgstr "选择其他地址簿会在保存时把联系人移到那里。"
+
+msgid "Add email"
+msgstr "添加电子邮件"
+
+msgid "Add phone"
+msgstr "添加电话"
+
+msgid "Add website"
+msgstr "添加网站"
+
 msgid "View photo"
 msgstr "查看照片"
 
@@ -6235,28 +6271,6 @@ msgid ""
 msgstr ""
 "此地址簿中的群组包含该地址簿自己的联系人：添加的任何人如果还不在其中，都会被"
 "加入。"
-
-msgid "Edit Contact"
-msgstr "编辑联系人"
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr "身份"
-
-msgid "Organization"
-msgstr "组织"
-
-msgid "Another book moves the contact there when saved."
-msgstr "选择其他地址簿会在保存时把联系人移到那里。"
-
-msgid "Add email"
-msgstr "添加电子邮件"
-
-msgid "Add phone"
-msgstr "添加电话"
-
-msgid "Add website"
-msgstr "添加网站"
 
 msgid "No label"
 msgstr "无标签"
@@ -6907,9 +6921,6 @@ msgstr "CSV 文件"
 
 msgid "Its first row names the fields."
 msgstr "其第一行为字段名称。"
-
-msgid "Choose…"
-msgstr "选择…"
 
 msgid "Fields"
 msgstr "字段"
@@ -9888,6 +9899,9 @@ msgstr "无法永久删除：{e}"
 msgid "Could not move folder: {e}"
 msgstr "无法移动文件夹：{e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "正在下载附件… 剩余 {n}"
@@ -10024,20 +10038,11 @@ msgstr ""
 msgid "Contacts imported: {added} new, {updated} updated"
 msgstr "联系人已导入：新增 {added} 个，更新 {updated} 个"
 
-msgid "No address book available"
-msgstr "没有可用的地址簿"
-
 msgid "Added to Contacts"
 msgstr "已添加到联系人"
 
 msgid "Added email to {name}"
 msgstr "已将电子邮件添加到 {name}"
-
-msgid "Already in Contacts ({name})"
-msgstr "已在联系人中（{name}）"
-
-msgid "Could not add contact: {e}"
-msgstr "无法添加联系人：{e}"
 
 msgid "Could not rename the address book: {e}"
 msgstr "无法重命名地址簿：{e}"
@@ -10049,9 +10054,6 @@ msgstr[0] "有 {n} 个联系人未被复制：{e}"
 msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] "有 {n} 个联系人未被移动：{e}"
-
-msgid "Could not update contact: {e}"
-msgstr "无法更新联系人：{e}"
 
 msgid "Choose Thunderbird’s Profile Folder"
 msgstr "选择 Thunderbird 的配置文件文件夹"

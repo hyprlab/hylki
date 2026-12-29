@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Cloud"
+msgstr ""
+
 msgid "Sun"
 msgstr ""
 
@@ -145,6 +148,9 @@ msgid "Could not move {len} message: {e}"
 msgid_plural "Could not move {len} messages: {e}"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
 
 msgid "On This Computer does not keep drafts: choose another From address"
 msgstr ""
@@ -330,10 +336,4 @@ msgid "Drag buttons between the groups."
 msgstr ""
 
 msgid "Composer"
-msgstr ""
-
-msgid "Keep compose windows above the main window"
-msgstr ""
-
-msgid "Composer appearance"
 msgstr ""

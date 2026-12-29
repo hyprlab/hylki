@@ -867,7 +867,7 @@ account's switch. A name left blank, applied, is the account's or the
 book's own again. The Hylki book's page holds its import and export. A
 GNOME Online Accounts account's page has **Open Online Accounts**, where its
 sign-in is changed; a CardDAV account's and a directory's page is their form,
-with **Remove**.
+with **Remove**. A padlock marks a book that cannot be changed.
 
 **Add Address Book…** offers a CardDAV server, iCloud, Nextcloud, Fastmail,
 Yahoo and an LDAP directory, set up in Hylki, and Google and Microsoft 365,
@@ -974,6 +974,15 @@ when it needs them (see [Contact groups](#contact-groups)). A drag takes
 every contact selected with the one dragged. A book Hylki cannot write
 to, and a group it cannot change, take no drop.
 
+A padlock marks a book whose server lets nobody change it, such as
+Nextcloud's "Recently contacted" and Microsoft 365's "Recent Contacts":
+beside its name in the sidebar, by the **Address Book** on a contact's page
+and on the account's page in Settings. Such a book is not offered where you
+choose what book to save a contact in, and **Edit** and **Delete…** are greyed
+out for its contacts, as are **Add to Group** and **Remove from Group** for
+its groups. With several contacts selected, **Delete…** removes only
+those that are not in such a book.
+
 Several contacts are selected together with <kbd>Ctrl</kbd> or
 <kbd>Shift</kbd> and a click, or <kbd>Ctrl+A</kbd> for the whole list. The
 right-hand pane then lists them, with **Add to Group**, which puts them in
@@ -1012,6 +1021,15 @@ listed by its email address, nickname, company or phone number, which the
 list also shows under the name when there is no email address. Every card
 in every book is listed, so someone kept in two books shows twice, each
 with its book named.
+
+**Add to Contacts**, in the right-click menu of an address at the top of a
+message, and **Create** → **Add Sender to Contacts**, in a message's menu,
+open the same form over the message, with the address filled in and the name
+the message gives it. **Add message text**, under the note, puts the message's text there to copy the details
+from; the note is saved with the contact, so take out what it should not
+keep. A contact that already has the address opens for changes instead, and
+a new one with the name of a contact in the same book is added to that
+contact.
 
 The Hylki book's page in **Settings → Accounts → Contacts** shows how many contacts it
 holds, and has **Import vCard or CSV files**, **Export as a vCard file** (one `.vcf`
@@ -1186,6 +1204,30 @@ smart folder, which hold mail from many folders, select the messages first.
 the filter away from arriving mail: only the three ways above use it. It is
 `manual_only = true` in `filters.toml`. A version of Hylki from before this
 option ignores it and runs the filter on arriving mail as well.
+
+### Filtering into another account
+
+**Move to**, under **Then** in a filter's editor, has an **Account** row when
+another account can take mail. Pick one, then a folder, and the filter moves
+matching mail there, for example from an IMAP Inbox to a folder of
+[On This Computer](#on-this-computer). Which accounts can take mail is the
+same as for [Move To](#moving-mail-to-another-account): IMAP, JMAP and On This
+Computer can, Microsoft 365 and POP3 cannot. The message keeps its read and
+starred state and its tags.
+
+The original goes to its own account's Trash once the copy is stored. When
+that account has no Trash folder, the filter leaves its mail where it is.
+
+If the other account can't be reached, the message stays in the Inbox and the
+move is tried again after five minutes, then after longer waits of up to an
+hour. The status bar says so once. A message the folder already holds is not
+stored twice. A message that a filter of the other account would send straight
+back is not moved.
+
+These moves are not in Undo, as with any filter. In `filters.toml` the
+destination is `dest_account` (the account's address, or `local` for On This
+Computer) and `dest_account_path`. A version of Hylki from before this option
+leaves the mail where it is.
 
 ### Filtering on Contacts
 
@@ -4088,8 +4130,9 @@ connections: the timed mail check, the push channels and Send Later wait, the
 Refresh button turns orange, and its tooltip says why. The status bar does not
 open by itself, but opened it explains the same. A message sent meanwhile
 goes to the Outbox, and what waits there is sent for every kind of account
-once the network is back. A server on the computer itself, such as Proton
-Mail Bridge on `127.0.0.1`, is still reached. A desktop can report no
+once the network is back, except a message Yahoo or AOL refused, which stays in
+the Outbox until you send it again or delete it. A server on the computer itself,
+such as Proton Mail Bridge on `127.0.0.1`, is still reached. A desktop can report no
 network when there is one (a network without a default route); clicking
 Refresh then tries the servers anyway for a minute.
 

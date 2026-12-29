@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Set Shortcut"
+msgstr ""
+
 msgid "Remove Key"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Question"
 msgstr ""
 
 msgid "Symbols"
-msgstr ""
-
-msgid "Setting up takes about a minute."
 msgstr ""

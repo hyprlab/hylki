@@ -57,9 +57,9 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Filters:** multi-condition rules on sender, recipient, subject, body and
   Reply-To, with comma-separated alternatives, or on whether the sender is in
   your Contacts (the system address books and the Hylki book, not addresses
-  collected from mail); they tag mail, file it away, or both, and can be run
-  over a folder or the selected messages with a key. A filter can be kept for
-  those runs only.
+  collected from mail); they tag mail, file it away (in another account too), or
+  both, and can be run over a folder or the selected messages with a key. A
+  filter can be kept for those runs only.
 - **Tags:** IMAP keywords, Graph categories, or a local fallback where the
   server has neither; custom colours, drag to reorder, and number-key
   shortcuts. Gmail's labels show beside them.

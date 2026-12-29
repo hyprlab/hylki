@@ -171,6 +171,9 @@ msgid_plural "{n} contacts move to {to}, locally and on the server, and leave an
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Add message text"
+msgstr ""
+
 msgid "S/MIME Certificates"
 msgstr ""
 
@@ -318,7 +321,4 @@ msgid "Started by {name}"
 msgstr ""
 
 msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
 msgstr ""

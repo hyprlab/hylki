@@ -15,6 +15,7 @@ use std::sync::Arc;
 
 use crate::i18n::ni18n_f;
 
+mod add;
 mod book;
 mod categories;
 mod csv_import;
@@ -40,6 +41,7 @@ pub(crate) mod import;
 pub(crate) mod local;
 pub(crate) mod thunderbird;
 
+pub(crate) use add::*;
 pub(crate) use demo::*;
 pub(crate) use details::*;
 pub(crate) use duck::{duck_original, shown_addr, shown_duck};

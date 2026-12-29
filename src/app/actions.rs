@@ -378,7 +378,7 @@ impl AppModel {
             RowAction::ViewSource => self.request_source(&m),
             RowAction::SaveAsFile => self.save_as_file(&m, conversation, &sender),
             RowAction::AddContact => {
-                self.show_add_contact_dialog(&m.from_name, &m.from_addr, &sender);
+                self.add_contact(m.from_addr.clone(), Some(Box::new(m)), &sender);
             }
             RowAction::CreateFilter => self.create_filter_from(&m, &sender),
             // A conversation's row makes it from the message it shows.

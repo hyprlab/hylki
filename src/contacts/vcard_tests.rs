@@ -161,12 +161,6 @@ fn the_editors_write_these_cards() {
         "patched apple group",
         patched_apple_group(CORPUS[5].1, &apple),
     );
-    show("person for an address", vcard_for("  ", "who@x.example"));
-    show("person with a name", vcard_for(" Ann ", "ann@x.example"));
-    show(
-        "address added",
-        add_email_to_vcard(CORPUS[7].1, "added@x.example"),
-    );
     show(
         "line after the version",
         insert_after_version(CORPUS[7].1, "UID:new"),

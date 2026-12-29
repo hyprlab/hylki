@@ -11,7 +11,7 @@ use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::notifications::NotifyInput;
 use crate::ui::sidebar::SidebarInput;
-use crate::worker::{self, MailRequest};
+use crate::worker::{self, FlushWhat, MailRequest};
 
 use super::demo::demo_mode;
 use super::folders::fit_to_account;
@@ -296,11 +296,10 @@ impl AppModel {
                 !matches!(
                     f.kind,
                     FolderKind::Inbox | FolderKind::Trash | FolderKind::Junk
-                ) && self.filters.iter().any(|r| {
-                    r.count_unread
-                        && r.account_email.eq_ignore_ascii_case(&account.email)
-                        && r.dest_path == f.path
-                })
+                ) && self
+                    .filters
+                    .iter()
+                    .any(|r| r.count_unread && r.files_into(&account.email, &f.path))
             };
             let inbox = folders.iter().find(|f| f.kind == FolderKind::Inbox);
             for f in inbox.into_iter().chain(folders.iter().filter(counted)) {
@@ -537,7 +536,7 @@ impl AppModel {
                     .map(|(id, _)| *id)
                     .collect();
                 for account_id in queued {
-                    self.send_to(account_id, MailRequest::FlushOutbox { id: None });
+                    self.send_to(account_id, MailRequest::FlushOutbox { what: FlushWhat::Waiting });
                 }
             }
 

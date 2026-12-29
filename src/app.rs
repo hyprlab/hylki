@@ -68,6 +68,7 @@ mod events_messages;
 mod filter_actions;
 mod filter_forward;
 mod filter_run;
+mod filter_transfer;
 mod filters;
 mod flags;
 mod focus;

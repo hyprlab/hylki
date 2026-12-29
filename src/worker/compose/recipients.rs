@@ -35,6 +35,19 @@ pub(crate) fn split_addresses(
     (visible, hidden)
 }
 
+/// Each address once, as first written, whatever its letter case. Someone in
+/// both To and Cc is one recipient, and Yahoo refuses the whole message when
+/// it is given an address twice: "503 5.5.0 Recipient already specified"
+/// (#896).
+pub(in crate::worker) fn each_once<T: Clone + ToString>(addrs: &[T]) -> Vec<T> {
+    let mut seen = std::collections::HashSet::new();
+    addrs
+        .iter()
+        .filter(|a| seen.insert(a.to_string().to_lowercase()))
+        .cloned()
+        .collect()
+}
+
 /// Parse a recipient field ("Name <a@b>, c@d") into (name, email) pairs.
 ///
 /// A comma inside a quoted name (`"Martin, Jason" <j@x>`) or inside the
@@ -439,5 +452,14 @@ mod recipient_tests {
             "\"Doe, Bo\" <b@x.example>"
         );
         assert_eq!(kept(""), "");
+    }
+
+    /// Someone in To and Cc, or typed twice, is handed to the server once
+    /// (#896).
+    #[test]
+    fn a_recipient_is_named_to_the_server_once() {
+        use super::each_once;
+        let given = ["Ann@Example.com", "bob@example.com", "ann@example.com"].map(String::from);
+        assert_eq!(each_once(&given), ["Ann@Example.com", "bob@example.com"]);
     }
 }

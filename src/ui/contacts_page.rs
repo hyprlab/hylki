@@ -15,6 +15,8 @@ use relm4::prelude::*;
 use crate::i18n::i18n;
 
 mod actions;
+mod add_window;
+mod contact_form;
 mod detail;
 mod forms;
 mod list;
@@ -27,6 +29,7 @@ mod types;
 use menus::{import_menu, new_menu, FilterMenu};
 use rows::{row_factory, DragKeys};
 
+pub(crate) use add_window::{show as show_add_contact, MessageText};
 pub(crate) use menus::{book_label_factory, choose_contact_files};
 pub(crate) use rows::dragged_contacts;
 pub(crate) use types::*;
@@ -354,6 +357,7 @@ impl Component for ContactsPage {
             editing_target: None,
             deleted: std::collections::HashSet::new(),
             books: Vec::new(),
+            books_read: false,
             filter_books: Vec::new(),
             directory_hits: Vec::new(),
             directory_generation: 0,
@@ -576,7 +580,7 @@ impl Component for ContactsPage {
             ContactsPageInput::DeleteRequest(idx) => {
                 self.on_delete_request(widgets, sender.clone(), idx)
             }
-            ContactsPageInput::SetBooks(books) => self.on_set_books(sender.clone(), books),
+            ContactsPageInput::SetBooks(books) => self.on_set_books(widgets, sender.clone(), books),
             ContactsPageInput::PhotosDecoded => self.on_photos_decoded(),
             ContactsPageInput::RowMenu { idx, x, y } => {
                 self.on_row_menu(widgets, sender.clone(), idx, x, y)

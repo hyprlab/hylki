@@ -14,6 +14,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Import Mail"
 msgstr ""
 
@@ -328,7 +333,4 @@ msgid "Sequoia’s key store"
 msgstr ""
 
 msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
 msgstr ""

@@ -8,7 +8,7 @@ use std::time::{Duration, Instant};
 use relm4::prelude::*;
 
 use crate::i18n::i18n_f;
-use crate::worker::MailRequest;
+use crate::worker::{FlushWhat, MailRequest};
 
 use super::model::AppModel;
 use super::msg::AppMsg;
@@ -54,7 +54,7 @@ impl AppModel {
                 let worker = self.spawn_worker(account_id, Some(account), sender);
                 self.workers.insert(account_id, worker);
                 self.send_to(account_id, MailRequest::LoadOutbox);
-                self.send_to(account_id, MailRequest::FlushOutbox { id: None });
+                self.send_to(account_id, MailRequest::FlushOutbox { what: FlushWhat::Waiting });
                 self.resend_sweeps(account_id);
             }
             // Nothing is listening: sending to it would only drop the request.

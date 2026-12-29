@@ -111,6 +111,21 @@ fn is_linux_mint() -> bool {
     text_is_mint(&os_release())
 }
 
+/// Whether `XDG_CURRENT_DESKTOP` lists one of `names`.
+pub(crate) fn desktop_is(names: &[&str]) -> bool {
+    lists_desktop(
+        &std::env::var("XDG_CURRENT_DESKTOP").unwrap_or_default(),
+        names,
+    )
+}
+
+/// [`desktop_is`], for the variable's value: names with colons between them.
+fn lists_desktop(value: &str, names: &[&str]) -> bool {
+    value
+        .split(':')
+        .any(|d| names.iter().any(|n| d.eq_ignore_ascii_case(n)))
+}
+
 /// True when the current desktop session is Cinnamon (Mint's default).
 fn is_cinnamon() -> bool {
     let has_cinnamon = |var: &str| {
@@ -168,7 +183,18 @@ fn install_command_for(text: &str) -> Option<&'static str> {
 
 #[cfg(test)]
 mod tests {
-    use super::{field_in, install_command_for, text_is_mint};
+    use super::{field_in, install_command_for, lists_desktop, text_is_mint};
+
+    #[test]
+    fn a_desktop_is_found_by_its_whole_name() {
+        let settings = ["GNOME", "Unity"];
+        assert!(lists_desktop("GNOME", &settings));
+        assert!(lists_desktop("ubuntu:GNOME", &settings));
+        assert!(lists_desktop("Unity:Unity7:ubuntu", &settings));
+        assert!(!lists_desktop("X-Cinnamon", &settings));
+        assert!(!lists_desktop("GNOME-Flashback", &settings));
+        assert!(!lists_desktop("", &settings));
+    }
 
     #[test]
     fn install_command_follows_the_distribution_family() {

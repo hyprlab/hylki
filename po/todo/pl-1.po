@@ -310,7 +310,6 @@ msgstr ""
 msgid "Job title"
 msgstr ""
 
-#. ---- note ----
 msgid "Note"
 msgstr ""
 

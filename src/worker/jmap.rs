@@ -397,7 +397,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             } => self.on_send(message, sent_path, ticket).await,
             MailRequest::LoadOutbox => emit_outbox(cache.as_ref(), account_id, emit),
             MailRequest::DeleteOutbox { id } => delete_queued(cache.as_ref(), account_id, id, emit),
-            MailRequest::FlushOutbox { id } => self.on_flush_outbox(id).await,
+            MailRequest::FlushOutbox { what } => self.on_flush_outbox(what).await,
             MailRequest::RefreshUnread => self.on_refresh_unread().await,
             MailRequest::Reconnect => self.on_reconnect().await,
             // Only On This Computer imports mail (#552).
@@ -422,9 +422,10 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 raw,
                 seen,
                 flagged,
+                keywords,
                 from_file,
             } => {
-                self.on_import_raw(token, path, raw, seen, flagged, from_file)
+                self.on_import_raw(token, path, raw, (seen, flagged), keywords, from_file)
                     .await
             }
         }

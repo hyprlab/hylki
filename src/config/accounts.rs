@@ -125,10 +125,38 @@ pub(crate) fn local_account() -> AccountConfig {
     }
 }
 
+/// Whether `host` is one of Yahoo Mail's servers. AOL Mail runs on the same
+/// ones: `smtp.aol.com` greets as `smtp.mail.yahoo.com`.
+pub(crate) fn is_yahoo_host(host: &str) -> bool {
+    let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+    ["yahoo.com", "aol.com"].iter().any(|domain| {
+        host.strip_suffix(domain)
+            .is_some_and(|rest| rest.is_empty() || rest.ends_with('.'))
+    })
+}
+
 impl AccountConfig {
+    /// Whether this is a Yahoo or AOL account, whose server needs big changes in
+    /// small parts and refuses what others take (#896).
+    pub(crate) fn is_yahoo(&self) -> bool {
+        is_yahoo_host(&self.imap_host)
+    }
+
     /// Whether this is the On This Computer account.
     pub(crate) fn is_local(&self) -> bool {
         self.protocol == Protocol::Local
+    }
+
+    /// Whether mail from another account can be stored in this one (#265):
+    /// IMAP and JMAP accounts take a message whole, and so does On This
+    /// Computer (#552), which is what it is for. A Microsoft account files
+    /// one posted to a folder as a draft, and POP3 has only an inbox.
+    pub(crate) fn can_receive(&self) -> bool {
+        self.enabled
+            && matches!(
+                self.protocol,
+                Protocol::Imap | Protocol::Jmap | Protocol::Local
+            )
     }
 
     /// Whether this account is one of GNOME Online Accounts' own, which
@@ -1052,5 +1080,23 @@ mod tests {
             NamedSignature::default().sender_from("Office <office@example.com>"),
             "Office <office@example.com>"
         );
+    }
+
+    /// Only Yahoo's own servers, AOL's among them, get what #896 changed.
+    #[test]
+    fn yahoo_is_known_by_its_server() {
+        use super::is_yahoo_host;
+        for host in [
+            "imap.mail.yahoo.com",
+            "SMTP.mail.Yahoo.com",
+            "yahoo.com",
+            "imap.aol.com",
+            "smtp.aol.com",
+        ] {
+            assert!(is_yahoo_host(host), "{host}");
+        }
+        for host in ["imap.gmail.com", "notaol.com", "yahoo.com.example.org"] {
+            assert!(!is_yahoo_host(host), "{host}");
+        }
     }
 }

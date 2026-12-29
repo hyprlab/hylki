@@ -147,6 +147,15 @@ pub(crate) fn close_if_focus_left_row(entry: &gtk::SearchEntry, close: impl Fn()
     });
 }
 
+/// The padlock beside a calendar or an address book that cannot be changed.
+pub(crate) fn read_only_mark() -> gtk::Image {
+    use gtk::prelude::*;
+    let lock = gtk::Image::from_icon_name("changes-prevent-symbolic");
+    lock.add_css_class("dim-label");
+    lock.set_tooltip_text(Some(&crate::i18n::i18n("Read-only")));
+    lock
+}
+
 /// A style provider for the whole display that is loaded only when what it
 /// holds changes. Loading one restyles every widget in every window, the
 /// message list's rows included, and with hundreds of rows that takes longer

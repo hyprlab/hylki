@@ -129,22 +129,28 @@ impl FilterMenu {
 }
 
 /// The groups a selection of several can go to, as (index into
-/// `contacts`, name), and whether any of them can move to another book.
+/// `contacts`, name, whether its book takes changes), and whether any of them can move to another book.
 pub(super) struct BulkChoices {
-    pub(super) groups: Vec<(usize, String)>,
+    pub(super) groups: Vec<(usize, String, bool)>,
     pub(super) can_move: bool,
 }
 
 impl BulkChoices {
+    /// Whether any of the groups takes them.
+    pub(super) fn can_add(&self) -> bool {
+        self.groups.iter().any(|(_, _, takes)| *takes)
+    }
+
     pub(super) fn group_entries(&self, s: &relm4::Sender<ContactsPageInput>) -> Vec<MenuEntry> {
         self.groups
             .iter()
-            .map(|(g, name)| {
+            .map(|(g, name, takes)| {
                 let (s, g) = (s.clone(), *g);
                 MenuEntry::new(name.clone(), move || {
                     let _ = s.send(ContactsPageInput::BulkAddToGroup(g));
                 })
                 .icon("system-users-symbolic")
+                .enabled(*takes)
             })
             .collect()
     }
