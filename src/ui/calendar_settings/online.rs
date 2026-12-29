@@ -1,6 +1,7 @@
 //! Settings → Calendars → Online Meetings (#898): the accounts the event
 //! editor makes meetings with.
 
+use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -55,11 +56,14 @@ fn add(group: &adw::PreferencesGroup, service: &'static dyn Service) {
         let button = button.clone();
         app.connect_changed(move |a| button.set_sensitive(!a.text().trim().is_empty()));
     }
+    // Connect stays usable while the browser is out, for a tab closed by
+    // mistake: only the last attempt may report a failure.
+    let attempts = Rc::new(Cell::new(0u32));
     button.connect_clicked(move |b| {
-        b.set_sensitive(false);
         let account = load_online_meetings().account(service.id());
         let (row, app, show) = (row.clone(), app.clone(), show.clone());
         if !account.user.is_empty() {
+            b.set_sensitive(false);
             gtk::glib::spawn_future_local(async move {
                 let _ = gtk::gio::spawn_blocking(move || {
                     service.sign_out(&account);
@@ -78,6 +82,9 @@ fn add(group: &adw::PreferencesGroup, service: &'static dyn Service) {
         // The build's own app wins over an ID entered before it had one: the
         // entry is hidden by then, so nobody could clear it.
         let own = if service.client_id().is_empty() { app.text().trim().to_string() } else { String::new() };
+        let attempt = attempts.get() + 1;
+        attempts.set(attempt);
+        let attempts = attempts.clone();
         app.set_sensitive(false);
         row.set_subtitle(&i18n("Waiting for the sign-in in your browser…"));
         gtk::glib::spawn_future_local(async move {
@@ -95,6 +102,12 @@ fn add(group: &adw::PreferencesGroup, service: &'static dyn Service) {
             })
             .await
             .unwrap_or_else(|_| Err(String::new()));
+            if let Err(e) = &r {
+                tracing::warn!("{} sign-in: {e}", service.name());
+                if attempts.get() != attempt || !load_online_meetings().account(service.id()).user.is_empty() {
+                    return;
+                }
+            }
             app.set_sensitive(true);
             show();
             if let Err(e) = r {

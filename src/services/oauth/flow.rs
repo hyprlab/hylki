@@ -187,7 +187,7 @@ pub(crate) fn run_flow_as(
     open_uri(&request.url);
 
     // Wait for the redirect (with a timeout so a cancelled sign-in doesn't hang).
-    let code = wait_for_code(&listener, &request.state).map_err(|e| {
+    let code = wait_for_code(&listener, &request.state, WAIT).map_err(|e| {
         if microsoft {
             explain_microsoft_refusal(settings, e)
         } else {
@@ -204,7 +204,7 @@ pub(crate) fn run_flow_at(settings: &OAuthSettings, path: &str) -> Result<FlowRe
     let port = listener.local_addr().map_err(|e| e.to_string())?.port();
     let request = Authorization::new(settings, &format!("http://127.0.0.1:{port}/{path}"), "")?;
     open_uri(&request.url);
-    let code = wait_for_code(&listener, &request.state)?;
+    let code = wait_for_code(&listener, &request.state, LONG_WAIT)?;
     exchange_code(settings, &request, &code)
 }
 
@@ -324,17 +324,25 @@ fn bind_fixed_port(port: u16) -> Result<TcpListener, String> {
     ))
 }
 
+/// How long the browser may take. A forgotten password or a code by mail
+/// needs the long one, for a sign-in that can be started again meanwhile.
+const LONG_WAIT: Duration = Duration::from_secs(20 * 60);
+const WAIT: Duration = Duration::from_secs(300);
+
 /// Accept the browser redirect and return the authorization code, validating the
-/// anti-CSRF state. Times out after 5 minutes.
-fn wait_for_code(listener: &TcpListener, expected_state: &str) -> Result<String, String> {
+/// anti-CSRF state. Anything else that connects (a browser connecting ahead, a
+/// request for an icon) is answered and waited past.
+fn wait_for_code(listener: &TcpListener, expected_state: &str, wait: Duration) -> Result<String, String> {
     listener.set_nonblocking(true).map_err(|e| e.to_string())?;
-    let deadline = Instant::now() + Duration::from_secs(300);
+    let deadline = Instant::now() + wait;
     loop {
         match listener.accept() {
             Ok((mut stream, _)) => {
                 stream.set_nonblocking(false).ok();
+                // A connection that says nothing must not hold up the real one.
+                stream.set_read_timeout(Some(Duration::from_secs(2))).ok();
                 let mut buf = [0u8; 8192];
-                let n = stream.read(&mut buf).map_err(|e| e.to_string())?;
+                let n = stream.read(&mut buf).unwrap_or(0);
                 let req = String::from_utf8_lossy(&buf[..n]);
                 let line = req.lines().next().unwrap_or("");
                 // A newer sign-in of ours taking the port over.
@@ -367,6 +375,14 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str) -> Result<String,
                     }
                 }
 
+                // Not the sign-in's answer: keep waiting for it.
+                if code.is_none() || state.as_deref() != Some(expected_state) {
+                    let _ = stream.write_all(
+                        b"HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n",
+                    );
+                    continue;
+                }
+
                 let body = success_page();
                 let _ = stream.write_all(
                     format!(
@@ -378,9 +394,6 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str) -> Result<String,
                     .as_bytes(),
                 );
 
-                if state.as_deref() != Some(expected_state) {
-                    return Err("sign-in state mismatch (possible CSRF)".into());
-                }
                 return code.ok_or_else(|| "no authorization code returned".to_string());
             }
             Err(ref e) if e.kind() == std::io::ErrorKind::WouldBlock => {
@@ -489,6 +502,28 @@ mod tests {
         assert_eq!(parse_redirect("GET / HTTP/1.1"), (None, None));
         assert_eq!(parse_redirect(""), (None, None));
         assert_eq!(parse_redirect("GET /?code HTTP/1.1"), (None, None));
+    }
+
+    #[test]
+    fn a_stray_connection_does_not_end_the_wait() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let at = listener.local_addr().unwrap();
+        let ask = move |line: &str| {
+            let mut c = std::net::TcpStream::connect(at).unwrap();
+            c.write_all(format!("{line}\r\n\r\n").as_bytes()).unwrap();
+            let mut answer = String::new();
+            c.read_to_string(&mut answer).unwrap();
+            answer
+        };
+        let browser = std::thread::spawn(move || {
+            drop(std::net::TcpStream::connect(at).unwrap());
+            assert!(ask("GET /favicon.ico HTTP/1.1").starts_with("HTTP/1.1 404"));
+            assert!(ask("GET /callback?code=bad&state=other HTTP/1.1").starts_with("HTTP/1.1 404"));
+            ask("GET /callback?code=good&state=st HTTP/1.1")
+        });
+        assert_eq!(wait_for_code(&listener, "st", Duration::from_secs(20)), Ok("good".to_string()));
+        assert!(browser.join().unwrap().starts_with("HTTP/1.1 200"));
+        assert_eq!(wait_for_code(&listener, "st", Duration::ZERO), Err("sign-in timed out".to_string()));
     }
 
     #[test]

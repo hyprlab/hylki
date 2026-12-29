@@ -173,6 +173,8 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **Fixed: a browser sign-in could fail before you finished it** when the browser
+  opened another connection to Hylki first.
 
 ## 2.3.2 — 2026-12-26
 
