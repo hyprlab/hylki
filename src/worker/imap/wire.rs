@@ -204,17 +204,6 @@ pub(super) async fn search_uids<S: AsRef<str>>(
     r
 }
 
-/// Whether the server says that one command covers only so many messages
-/// (`MESSAGELIMIT`, RFC 9738).
-pub(super) async fn limits_messages(session: &mut ImapSession) -> bool {
-    // Reads the capabilities if this connection has not yet.
-    has_capability(session, "IMAP4REV1").await.is_some()
-        && session
-            .as_mut()
-            .capabilities()
-            .is_some_and(|caps| caps.iter().any(|c| c.starts_with("MESSAGELIMIT=")))
-}
-
 /// Whether the server lists `name` among its capabilities, read once per
 /// connection; `None` when it would not say.
 pub(super) async fn has_capability<S>(session: &mut Session<ImapIo<S>>, name: &str) -> Option<bool>

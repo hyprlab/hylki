@@ -88,9 +88,9 @@ pub(crate) enum FlushWhat {
     One(u32),
     /// Every one that is due: the user asked.
     All,
-    /// Those that waited for a connection, now that there is one. One the
-    /// server refused is left until the user asks: it would be refused again
-    /// and reported at every return of the network (#896).
+    /// Every one that is due, now that there is a connection. On a Yahoo
+    /// account, one the server refused is left until the user asks: it would
+    /// be refused again and reported at every return of the network (#896).
     Waiting,
 }
 

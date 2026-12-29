@@ -10295,6 +10295,9 @@ msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
 "No se pudo enviar «{subject}»: {e}. El mensaje está en la bandeja de salida."
 
+msgid "Still could not send “{subject}”: {e}"
+msgstr "Todavía no se pudo enviar «{subject}»: {e}"
+
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "
 "could not be opened."

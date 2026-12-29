@@ -5,7 +5,7 @@
 //! the same reads, though no mutation. The count the Empty Trash question
 //! asks for overtakes queued list syncs and refresh ticks, and interrupts
 //! nothing. So does a move, a delete or an erase, with the `Settle` behind
-//! it, until a folder the user opened has waited [`OPENED_WAITS`] for them.
+//! it; on Yahoo until a folder the user opened has waited [`OPENED_WAITS`].
 
 use std::time::{Duration, Instant};
 
@@ -118,12 +118,27 @@ fn can_yield_to_reader(req: &MailRequest) -> bool {
         )
 }
 
-/// How long a folder the user opened lets moves and erases go ahead of it.
-/// Deleting 1,700 messages sends a chunk as soon as one is done, so Trash,
-/// opened to see them arrive, stayed as it was until the last of them, five
-/// minutes later (#896). Single deletes are through well within this, and
-/// still do not wait behind a slow fetch (#676).
+/// How long, on Yahoo, a folder the user opened lets moves and erases go
+/// ahead of it. Deleting 1,700 messages sends a chunk as soon as one is done,
+/// so Trash, opened to see them arrive, stayed as it was until the last of
+/// them, five minutes later (#896). Single deletes are through well within
+/// this, and still do not wait behind a slow fetch (#676).
 const OPENED_WAITS: Duration = Duration::from_secs(5);
+
+/// For Yahoo, after [`reorder_reader_loads`]: a folder the user opened gets its
+/// turn during a big move. `waiting` is kept between calls.
+pub(super) fn opened_folder_first(
+    first: MailRequest,
+    backlog: &mut std::collections::VecDeque<MailRequest>,
+    waiting: &mut Option<Instant>,
+) -> MailRequest {
+    let mut queue = vec![first];
+    queue.extend(backlog.drain(..));
+    let_opened_folder_in(&mut queue, waiting, Instant::now());
+    let first = queue.remove(0);
+    backlog.extend(queue);
+    first
+}
 
 /// Put the first folder the user opened ahead of the moves and erases that
 /// go before it in `queue`, once they have done so for [`OPENED_WAITS`].
@@ -243,12 +258,11 @@ fn overtakes(req: &MailRequest, ahead: &MailRequest) -> bool {
 /// toggles on a slow server kept the message clicked on its spinner for a
 /// minute). It never overtakes a move of the mail it reads, nor a folder
 /// change or reconnect, so what it reads is what the requests before it
-/// left. `opened_waiting` is kept between calls for [`let_opened_folder_in`].
+/// left.
 pub(super) fn reorder_reader_loads(
     first: MailRequest,
     rx: &mut mpsc::UnboundedReceiver<MailRequest>,
     backlog: &mut std::collections::VecDeque<MailRequest>,
-    opened_waiting: &mut Option<Instant>,
 ) -> MailRequest {
     let mut queue: Vec<MailRequest> = Vec::with_capacity(backlog.len() + 2);
     queue.push(first);
@@ -272,7 +286,6 @@ pub(super) fn reorder_reader_loads(
         }
         queue = ordered;
     }
-    let_opened_folder_in(&mut queue, opened_waiting, Instant::now());
     let mut it = queue.into_iter();
     let first = it.next().expect("queue holds at least the request taken");
     backlog.extend(it);

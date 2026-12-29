@@ -108,24 +108,20 @@
   5 seconds on such a book.
 - **Fixed: the note of an event or a task made from a plain-text message was
   one long line**. It keeps the line breaks of the message.
-- **Fixed: a message to someone named twice could not be sent** with Yahoo
-  (#896, reported by DarkStarCrashes123). With the same address in both To and
-  Cc, or typed twice, Yahoo answered "Recipient already specified". Each
-  address is now given to the server once.
-- **A message the server refused is no longer tried again by itself** (#896).
-  It stays in the Outbox, but Hylki does not send it again and report the same
-  error each time the network comes back. Send it from the Outbox once you have
-  changed it, or delete it there.
-- **Fixed: Trash stayed empty while many messages were being deleted** (#896).
-  A folder opened during a big move or delete on an IMAP account was only
-  loaded once all of it was done, which takes minutes on Yahoo.
-- **Fixed: a big move or delete counted "0 of 1700" for a minute** (#896) and
-  could then fail, on servers that take only a few messages a second. Hylki now
-  sends as many at a time as the server handles in a few seconds.
-- **Fixed: part of a big delete or move came back on Yahoo** (#896). Yahoo moves
-  no more than 200 messages at a time and reports success for all of them, and
-  Hylki sent 300. **Delete Folder** put only 200 in Trash and deleted the rest
-  with the folder; it now makes sure the folder is empty first.
+- **Fixed on Yahoo: part of a big delete or move came back** (#896, reported by
+  DarkStarCrashes123). Yahoo moves no more than 200 messages at a time and
+  reports success for all of them, and Hylki sent 300. **Delete Folder** put
+  only 200 in Trash and deleted the rest with the folder; it now makes sure the
+  folder is empty first.
+- **Fixed on Yahoo: a big move or delete counted "0 of 1700" for a minute**
+  (#896) and could then fail, and Trash, opened meanwhile, stayed empty until
+  all of it was done.
+- **Fixed on Yahoo: a message to someone named twice could not be sent** (#896).
+  With the same address in both To and Cc, or typed twice, Yahoo answered
+  "Recipient already specified". Each address is now given to it once.
+- **On a Yahoo account, a message the server refused is no longer tried again by
+  itself** (#896). It stays in the Outbox until you send it again or delete it
+  there, and the error is not reported each time the network comes back.
 - **Hylki is now described as "A GNOME-native email client"** in the setup
   wizard, About, the app menu and the packages.
 

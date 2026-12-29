@@ -125,7 +125,19 @@ pub(crate) fn local_account() -> AccountConfig {
     }
 }
 
+/// Whether `host` is one of Yahoo Mail's servers.
+pub(crate) fn is_yahoo_host(host: &str) -> bool {
+    let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
+    host == "yahoo.com" || host.ends_with(".yahoo.com")
+}
+
 impl AccountConfig {
+    /// Whether this is a Yahoo account, whose server needs big changes in
+    /// small parts and refuses what others take (#896).
+    pub(crate) fn is_yahoo(&self) -> bool {
+        is_yahoo_host(&self.imap_host)
+    }
+
     /// Whether this is the On This Computer account.
     pub(crate) fn is_local(&self) -> bool {
         self.protocol == Protocol::Local
@@ -1064,5 +1076,17 @@ mod tests {
             NamedSignature::default().sender_from("Office <office@example.com>"),
             "Office <office@example.com>"
         );
+    }
+
+    /// Only Yahoo's own servers get what #896 changed.
+    #[test]
+    fn yahoo_is_known_by_its_server() {
+        use super::is_yahoo_host;
+        for host in ["imap.mail.yahoo.com", "SMTP.mail.Yahoo.com", "yahoo.com"] {
+            assert!(is_yahoo_host(host), "{host}");
+        }
+        for host in ["imap.gmail.com", "notyahoo.com", "yahoo.com.example.org"] {
+            assert!(!is_yahoo_host(host), "{host}");
+        }
     }
 }

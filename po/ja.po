@@ -10055,6 +10055,9 @@ msgstr ""
 "「{subject}」を送信できませんでした（{e}）。メッセージは送信トレイにありま"
 "す。"
 
+msgid "Still could not send “{subject}”: {e}"
+msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
+
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "
 "could not be opened."

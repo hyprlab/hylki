@@ -55,7 +55,6 @@ mod wire;
 
 use crate::worker::outbox::{delete_queued, emit_outbox};
 pub(super) use ops::crlf_line_endings;
-pub(crate) use send::SUBMISSION_REFUSED;
 pub(super) use wire::test_jmap;
 
 /// A JMAP account's worker: the session and index state, the push channel,

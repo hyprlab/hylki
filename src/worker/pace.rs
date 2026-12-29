@@ -4,9 +4,9 @@
 //! Yahoo moves about ten messages a second whatever the size of the command,
 //! and says nothing until all of them are done (#896). Three hundred in one
 //! command were half a minute of silence on a quick day; on a slow one they
-//! ran into the connection's timeout, and the move was given up. Dovecot
-//! takes five hundred at once in well under a second. So a run starts small
-//! and goes by what the commands before it took.
+//! ran into the connection's timeout, and the move was given up. So there a
+//! run starts small and goes by what the commands before it took. Every other
+//! server gets the same large number each time.
 
 use std::time::Duration;
 
@@ -25,14 +25,25 @@ const GROWTH: usize = 4;
 pub(crate) struct Pace {
     next: usize,
     most: usize,
+    steady: bool,
 }
 
 impl Pace {
-    /// A run whose commands never take more than `most` messages.
+    /// A run on Yahoo, whose commands never take more than `most` messages.
     pub(crate) fn up_to(most: usize) -> Self {
         Self {
             next: most.min(50),
             most,
+            steady: false,
+        }
+    }
+
+    /// A run on any other server: `n` messages in every command.
+    pub(crate) fn steady(n: usize) -> Self {
+        Self {
+            next: n,
+            most: n,
+            steady: true,
         }
     }
 
@@ -43,7 +54,7 @@ impl Pace {
 
     /// The last command took `elapsed` over `n` messages.
     pub(crate) fn took(&mut self, n: usize, elapsed: Duration) {
-        if n == 0 {
+        if n == 0 || self.steady {
             return;
         }
         let fits = AIM.as_secs_f64() / (elapsed.as_secs_f64() / n as f64).max(1e-6);
@@ -80,9 +91,9 @@ mod tests {
         assert_eq!(pace.size(), 40);
     }
 
-    /// A quick server is at full size by the third command.
+    /// On a quick day it is at full size by the third command.
     #[test]
-    fn a_quick_server_gets_large_commands() {
+    fn a_quick_day_gets_large_commands() {
         let mut pace = Pace::up_to(500);
         let mut sizes = Vec::new();
         for _ in 0..4 {
@@ -94,14 +105,14 @@ mod tests {
         assert_eq!(pace.size(), 500);
     }
 
-    /// Graph's cap holds from the first command on.
+    /// Any other server gets the same number whatever it takes.
     #[test]
-    fn the_cap_holds() {
-        let mut pace = Pace::up_to(20);
-        assert_eq!(pace.size(), 20);
-        pace.took(20, secs(0.1));
-        assert_eq!(pace.size(), 20);
-        pace.took(0, secs(9.0));
-        assert_eq!(pace.size(), 20);
+    fn other_servers_keep_one_size() {
+        let mut pace = Pace::steady(500);
+        for s in [0.1, 30.0, 0.0] {
+            assert_eq!(pace.size(), 500);
+            pace.took(500, secs(s));
+        }
+        assert_eq!(pace.size(), 500);
     }
 }

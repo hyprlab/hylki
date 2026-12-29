@@ -19,7 +19,7 @@ use crate::worker::imap::ladder::Idle;
 use crate::worker::imap::send::flush_outbox;
 use crate::worker::imap::stream::ImapIo;
 use crate::worker::imap::watch::{watch_folder, FolderWatch};
-use crate::worker::preempt::{reorder_reader_loads, superseded};
+use crate::worker::preempt::{opened_folder_first, reorder_reader_loads, superseded};
 use crate::worker::{FlushWhat, MailRequest, WorkerEvent};
 
 pub(super) mod backfill;
@@ -261,7 +261,8 @@ struct ImapWorker<E> {
     /// Requests already queued when one was taken, reordered so the reader's
     /// loads come before list syncs (see `reorder_reader_loads`).
     backlog: VecDeque<MailRequest>,
-    /// Since when a folder the user opened has let moves go ahead of it.
+    /// On Yahoo, since when a folder the user opened has let moves go ahead
+    /// of it.
     opened_waiting: Option<Instant>,
     /// IMAP IDLE push: watch the most recently loaded folder for new mail.
     /// The account's own setting wins over the global switch (#91).
@@ -350,12 +351,10 @@ impl<E: Emit> ImapWorker<E> {
                     Idle::Stop => break,
                 },
             };
-            let req = reorder_reader_loads(
-                req,
-                &mut self.rx,
-                &mut self.backlog,
-                &mut self.opened_waiting,
-            );
+            let mut req = reorder_reader_loads(req, &mut self.rx, &mut self.backlog);
+            if self.account.is_yahoo() {
+                req = opened_folder_first(req, &mut self.backlog, &mut self.opened_waiting);
+            }
             if superseded(&req, &self.backlog) {
                 continue;
             }

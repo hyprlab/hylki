@@ -74,7 +74,6 @@ pub(crate) use imap::fetch_mode::readable_error;
 pub(crate) use imap::gmail::has_gmail_labels;
 pub(crate) use imap::keywords::is_system_keyword;
 use imap::run_imap;
-pub(crate) use jmap::SUBMISSION_REFUSED;
 use lane::cache_lane;
 use mock::run_mock;
 pub(crate) use outbox::{answered_copies, keep_after_stop, park_for_next_launch, reply_copy_path};

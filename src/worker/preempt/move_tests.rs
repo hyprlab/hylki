@@ -82,7 +82,7 @@ fn a_delete_overtakes_queued_folder_fetches() {
     tx.send(delete(&[5])).unwrap();
     tx.send(settle(&[5])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
     assert_eq!(
         names(&first, &backlog),
         [
@@ -104,7 +104,7 @@ fn a_delete_never_passes_another_change() {
     tx.send(delete(&[5])).unwrap();
     tx.send(settle(&[5])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(seen(9), &mut rx, &mut backlog, &mut None);
+    let first = reorder_reader_loads(seen(9), &mut rx, &mut backlog);
     assert_eq!(
         names(&first, &backlog),
         ["seen 9", "move [5]", "settle [5]", "sync Archive"]
@@ -121,7 +121,7 @@ fn deletes_keep_their_order_among_themselves() {
     tx.send(delete(&[2])).unwrap();
     tx.send(settle(&[2])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
     assert_eq!(
         names(&first, &backlog),
         [
@@ -143,7 +143,7 @@ fn a_delete_waits_behind_the_reader() {
     tx.send(delete(&[5])).unwrap();
     tx.send(settle(&[5])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
     assert_eq!(
         names(&first, &backlog),
         ["body 3", "move [5]", "settle [5]", "sync INBOX"]
@@ -162,7 +162,7 @@ fn a_delete_does_not_pass_bytes_fetched_for_another_move() {
         uid: 5,
         for_reader: false,
     };
-    let first = reorder_reader_loads(export, &mut rx, &mut backlog, &mut None);
+    let first = reorder_reader_loads(export, &mut rx, &mut backlog);
     assert_eq!(names(&first, &backlog), ["export 5", "move [5]"]);
 }
 
@@ -177,7 +177,7 @@ fn the_empty_count_waits_for_a_delete_that_overtook_a_sync() {
     })
     .unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
     assert_eq!(
         names(&first, &backlog),
         ["move [5]", "settle [5]", "count", "sync INBOX"]

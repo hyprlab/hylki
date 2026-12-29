@@ -547,7 +547,7 @@ pub(super) fn outbox_envelope(
 
 /// The queued messages a flush sends. A scheduled message waits for its
 /// time; asking for it by id (Send Now, or the app's clock) sends it
-/// regardless. See [`FlushWhat`] for what the server refused.
+/// regardless.
 pub(super) fn due_outbox_items(
     cache: &Cache,
     account_id: u32,
@@ -563,8 +563,7 @@ pub(super) fn due_outbox_items(
             let due = item.send_at.is_none_or(|t| t <= now);
             match what {
                 FlushWhat::One(wanted) => wanted == item.id,
-                FlushWhat::All => due,
-                FlushWhat::Waiting => due && !item.refused(),
+                FlushWhat::All | FlushWhat::Waiting => due,
             }
         })
         .collect()
@@ -990,33 +989,5 @@ mod tests {
         // A missing sender is legal (SMTP's null reverse-path), so it is not a
         // reason to refuse.
         assert!(outbox_envelope(&queued("", &["ada@example.com"])).is_some());
-    }
-
-    /// A message the server refused is not tried again until the user asks,
-    /// also one an earlier Hylki queued; one that only waited for the network
-    /// or a password goes by itself (#896).
-    #[test]
-    fn a_refused_message_waits_for_the_user() {
-        let cache = Cache::in_memory().expect("cache");
-        let queue = |error: &str| {
-            let to = ["bob@x".to_string()];
-            cache
-                .queue_outbox(1, "me@x", &to, "Bob", "S", "", b"m", None, error, None)
-                .expect("queued")
-        };
-        let twice = queue("permanent error (503): 5.5.0 Recipient already specified");
-        let password = queue("permanent error (535): 5.7.8 Bad credentials");
-        let offline = queue(&offline_text());
-        let busy = queue("transient error (451): try later");
-        let jmap = queue(&format!("{}: no", crate::worker::SUBMISSION_REFUSED));
-        let due = |what| -> Vec<u32> {
-            due_outbox_items(&cache, 1, what)
-                .iter()
-                .map(|i| i.id)
-                .collect()
-        };
-        assert_eq!(due(FlushWhat::Waiting), [password, offline, busy]);
-        assert_eq!(due(FlushWhat::All), [twice, password, offline, busy, jmap]);
-        assert_eq!(due(FlushWhat::One(twice)), [twice]);
     }
 }

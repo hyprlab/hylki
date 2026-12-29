@@ -9669,6 +9669,9 @@ msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr "无法发送“{subject}”：{e}。它已在发件箱中。"
 
+msgid "Still could not send “{subject}”: {e}"
+msgstr "仍无法发送“{subject}”：{e}"
+
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "
 "could not be opened."

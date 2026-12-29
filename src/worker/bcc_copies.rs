@@ -52,22 +52,20 @@ pub(super) fn has_gone(cache: Option<&Cache>, account_id: u32, id: u32) -> bool 
     cache.is_some_and(|c| !c.outbox_items(account_id).iter().any(|i| i.id == id))
 }
 
-/// What the user reads when a queued message would not go: where it is, each
-/// time, as the Outbox is easily missed (#896).
+/// What the user reads when a queued message would not go: that it is kept,
+/// the first time.
 pub(super) fn flush_failed(item: &OutboxItem, error: &str) -> WorkerEvent {
-    let first = item.attempts <= 1;
-    if first && error == offline_text() {
-        return waits_for_network();
+    let args = [("subject", item.subject.as_str()), ("e", error)];
+    if item.attempts <= 1 {
+        if error == offline_text() {
+            return waits_for_network();
+        }
+        return WorkerEvent::send_error(i18n_f(
+            "Could not send “{subject}”: {e}. It is in the Outbox.",
+            &args,
+        ));
     }
-    let text = i18n_f(
-        "Could not send “{subject}”: {e}. It is in the Outbox.",
-        &[("subject", item.subject.as_str()), ("e", error)],
-    );
-    if first {
-        WorkerEvent::send_error(text)
-    } else {
-        WorkerEvent::error(text)
-    }
+    WorkerEvent::error(i18n_f("Still could not send “{subject}”: {e}", &args))
 }
 
 #[cfg(test)]

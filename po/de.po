@@ -10409,6 +10409,9 @@ msgstr ""
 "»{subject}« konnte nicht gesendet werden: {e}. Die Nachricht liegt im "
 "Postausgang."
 
+msgid "Still could not send “{subject}”: {e}"
+msgstr "»{subject}« konnte immer noch nicht gesendet werden: {e}"
+
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "
 "could not be opened."

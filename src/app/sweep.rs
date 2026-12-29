@@ -4,10 +4,10 @@
 //!
 //! The screen changes in one pass: the list, the counts and the reader see
 //! the whole change at once. The server gets it in chunks, one request
-//! each, as large as it takes in a few seconds ([`Pace`]), and only
-//! [`IN_FLIGHT`] of them sit in an account's queue at a time, so a folder
-//! opened or a message clicked meanwhile waits for a chunk or two, never
-//! for the whole change. The
+//! of several hundred messages each (on Yahoo as many as it takes in a few
+//! seconds, see [`Pace`]), and only [`IN_FLIGHT`] of them sit in an
+//! account's queue at a time, so a folder opened or a message clicked
+//! meanwhile waits for a chunk or two, never for the whole change. The
 //! refresh button spins and the status bar counts until the last chunk is
 //! in. Until then a folder synced meanwhile keeps the change as made here.
 //!
@@ -335,7 +335,13 @@ impl AppModel {
         then_all_read: Option<u32>,
         message_ids: HashMap<u32, String>,
     ) {
-        let protocol = self.account_config(account_id).map(|c| c.protocol);
+        let account = self.account_config(account_id);
+        let most = most_at_once(account.map(|c| c.protocol));
+        let pace = if account.is_some_and(|c| c.is_yahoo()) {
+            Pace::up_to(most)
+        } else {
+            Pace::steady(most)
+        };
         let to = match &op {
             SweepOp::Move { dest, .. } => self
                 .folder_by_path(account_id, dest)
@@ -359,7 +365,7 @@ impl AppModel {
             total: uids.len(),
             left: uids.into(),
             flying: Vec::new(),
-            pace: Pace::up_to(most_at_once(protocol)),
+            pace,
             since: Instant::now(),
             done: 0,
             failed: false,
@@ -617,12 +623,15 @@ impl AppModel {
             } else if let Some(folder_id) = s.then_all_read {
                 self.send_to(account_id, MailRequest::MarkAllRead { folder_id, path });
             } else if let SweepOp::Move { dest, .. } = &op {
-                // Opened while the mail was still on its way, it shows only
-                // what had arrived by then (#896).
+                // Opened while the mail was still on its way to it, a folder
+                // on Yahoo shows only what had arrived by then (#896).
+                let yahoo = self
+                    .account_config(account_id)
+                    .is_some_and(|c| c.is_yahoo());
                 let open = self
                     .selected
                     .as_ref()
-                    .filter(|s| s.account_id == account_id && s.path == *dest);
+                    .filter(|s| yahoo && s.account_id == account_id && s.path == *dest);
                 if let Some(folder_id) = open.map(|s| s.folder_id) {
                     self.sync_background_folder(account_id, folder_id);
                 }
@@ -779,7 +788,7 @@ mod tests {
             message_ids: HashMap::new(),
             left: VecDeque::new(),
             flying: Vec::new(),
-            pace: Pace::up_to(500),
+            pace: Pace::steady(500),
             since: Instant::now(),
             done: 0,
             total: 4,
