@@ -401,6 +401,7 @@ impl ContactsPage {
         books: Vec<crate::contacts::Book>,
     ) -> Flow {
         self.books = books;
+        self.books_read = true;
         self.refresh_book_filter();
         self.publish_tree(&sender);
         Flow::Continue(())

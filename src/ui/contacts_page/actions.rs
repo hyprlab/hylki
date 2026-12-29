@@ -198,6 +198,11 @@ impl ContactsPage {
         entry.grab_focus();
     }
 
+    /// Whether contacts in book `uid` cannot be changed.
+    pub(super) fn read_only(&self, uid: &str) -> bool {
+        self.books_read && !uid.is_empty() && !self.books.iter().any(|b| b.uid == uid)
+    }
+
     /// The books and groups for the sidebar, handed over when they change.
     pub(super) fn publish_tree(&mut self, sender: &ComponentSender<Self>) {
         let directories: std::collections::HashSet<&String> =
@@ -233,6 +238,7 @@ impl ContactsPage {
                     name: own,
                     count: counts.get(uid.as_str()).copied().unwrap_or(0),
                     writable: book.is_some(),
+                    read_only: !directory && self.read_only(uid),
                     takes_groups: book.is_some_and(|b| b.groups.is_some()),
                     directory,
                     groups,

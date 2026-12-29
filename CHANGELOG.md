@@ -99,6 +99,11 @@
   message text** puts the message in the note, to copy a phone number or an
   address from. For an address that is already in Contacts, that contact opens
   for changes.
+- **A padlock marks the address books you can't change** (#894), such as
+  Nextcloud's "Recently contacted" and Microsoft 365's "Recent Contacts": in
+  the sidebar of Contacts, on a contact's page and in Settings → Accounts.
+  Contacts, and everything that asks where to save one, no longer waits
+  5 seconds on such a book.
 - **Fixed: the note of an event or a task made from a plain-text message was
   one long line**. It keeps the line breaks of the message.
 - **Hylki is now described as "A GNOME-native email client"** in the setup

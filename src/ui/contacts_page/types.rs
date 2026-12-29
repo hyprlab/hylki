@@ -61,6 +61,8 @@ pub(crate) struct TreeBook {
     pub(crate) count: usize,
     /// Hylki can write to it, so contacts can be copied or moved in.
     pub(crate) writable: bool,
+    /// It cannot, which is marked; neither before that is known.
+    pub(crate) read_only: bool,
     pub(crate) takes_groups: bool,
     /// An LDAP directory, searched rather than listed.
     pub(crate) directory: bool,
@@ -289,6 +291,9 @@ pub(crate) struct ContactsPage {
     /// The books new contacts can go to, the chosen default first; the
     /// Hylki book is always among them.
     pub(super) books: Vec<crate::contacts::Book>,
+    /// `books` has been read: a contact's book that is not in it is
+    /// read-only.
+    pub(super) books_read: bool,
     /// The books the sidebar lists: (book UID, name).
     pub(super) filter_books: Vec<(String, String)>,
     /// The people the LDAP directories hold for the search (#307), listed

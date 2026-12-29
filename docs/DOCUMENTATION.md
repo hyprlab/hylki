@@ -867,7 +867,7 @@ account's switch. A name left blank, applied, is the account's or the
 book's own again. The Hylki book's page holds its import and export. A
 GNOME Online Accounts account's page has **Open Online Accounts**, where its
 sign-in is changed; a CardDAV account's and a directory's page is their form,
-with **Remove**.
+with **Remove**. A padlock marks a book that cannot be changed.
 
 **Add Address Book…** offers a CardDAV server, iCloud, Nextcloud, Fastmail,
 Yahoo and an LDAP directory, set up in Hylki, and Google and Microsoft 365,
@@ -973,6 +973,12 @@ Dropped onto a group, they join it, copied first into the group's book
 when it needs them (see [Contact groups](#contact-groups)). A drag takes
 every contact selected with the one dragged. A book Hylki cannot write
 to, and a group it cannot change, take no drop.
+
+A padlock marks a book whose server lets nobody change it, such as
+Nextcloud's "Recently contacted" and Microsoft 365's "Recent Contacts":
+beside its name in the sidebar, by the **Address Book** on a contact's page
+and on the account's page in Settings. Such a book is not offered where you
+choose what book to save a contact in.
 
 Several contacts are selected together with <kbd>Ctrl</kbd> or
 <kbd>Shift</kbd> and a click, or <kbd>Ctrl+A</kbd> for the whole list. The

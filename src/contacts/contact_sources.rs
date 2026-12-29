@@ -208,6 +208,8 @@ pub(crate) struct Book {
     given: Option<String>,
     /// Switched on for Hylki (its own switch; the source's is apart).
     pub(crate) on: bool,
+    /// Its server lets nobody change it.
+    pub(crate) read_only: bool,
 }
 
 /// One row of Settings → Contacts.
@@ -327,6 +329,7 @@ impl Book {
 /// books in place of their own.
 pub(crate) fn list() -> Vec<Source> {
     let names = names();
+    let read_only = crate::contacts::read_only_books();
     let mut sources = list_own();
     for s in &mut sources {
         s.own_title = s.title.clone();
@@ -336,6 +339,7 @@ pub(crate) fn list() -> Vec<Source> {
         }
         for b in &mut s.books {
             b.given = names.get(&b.uid).cloned();
+            b.read_only = read_only.contains(&b.uid);
         }
     }
     sources
@@ -459,6 +463,7 @@ fn books_by_group<'a>(
             name,
             given: None,
             on: !off.contains(uid),
+            read_only: false,
         };
         groups
             .entry(group_of(uid, sources))

@@ -386,9 +386,7 @@ impl Side {
             .push((c.uid.clone(), check.clone()));
         row.append(&check);
         if !c.writable {
-            let lock = gtk::Image::from_icon_name("changes-prevent-symbolic");
-            lock.add_css_class("dim-label");
-            lock.set_tooltip_text(Some(&i18n("Read-only")));
+            let lock = crate::ui::read_only_mark();
             lock.set_margin_end(4);
             row.append(&lock);
         }

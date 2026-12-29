@@ -8,6 +8,7 @@ use relm4::prelude::*;
 
 use crate::contacts::{ContactDetails, GroupFormat, Labeled, Member};
 use crate::i18n::{i18n, i18n_f};
+use crate::ui::read_only_mark;
 
 use super::contact_form::contact_form;
 use super::forms::entry_row;
@@ -101,6 +102,7 @@ fn field_groups(
     sender: &ComponentSender<ContactsPage>,
     c: &ContactDetails,
     hit: Option<usize>,
+    read_only: bool,
 ) {
     if !c.emails.is_empty() {
         let list = group(detail, &i18n("Email"));
@@ -180,13 +182,9 @@ fn field_groups(
             label: i18n("Directory"),
             value: c.book_name.clone(),
         });
-    } else if !c.book_name.is_empty() {
-        extras.push(Labeled {
-            label: i18n("Address Book"),
-            value: c.book_name.clone(),
-        });
     }
-    if !extras.is_empty() {
+    let book = hit.is_none() && !c.book_name.is_empty();
+    if !extras.is_empty() || book {
         let list = group(detail, &i18n("Details"));
         for x in &extras {
             let row = adw::ActionRow::new();
@@ -195,7 +193,22 @@ fn field_groups(
             row.add_css_class("property");
             list.append(&row);
         }
+        if book {
+            list.append(&book_row(c, read_only));
+        }
     }
+}
+
+/// The address book `c` is in, marked when it cannot be changed.
+fn book_row(c: &ContactDetails, read_only: bool) -> adw::ActionRow {
+    let row = adw::ActionRow::new();
+    row.set_title(&i18n("Address Book"));
+    row.set_subtitle(&gtk::glib::markup_escape_text(&c.book_name));
+    row.add_css_class("property");
+    if read_only {
+        row.add_suffix(&read_only_mark());
+    }
+    row
 }
 
 /// The S/MIME certificates mail to `c` can be encrypted to (#847); nothing
@@ -233,6 +246,7 @@ fn render_group_card(
     sender: &ComponentSender<ContactsPage>,
     c: &ContactDetails,
     idx: usize,
+    read_only: bool,
 ) {
     let avatar = avatar_for(c, 96);
     avatar.set_halign(gtk::Align::Center);
@@ -310,11 +324,7 @@ fn render_group_card(
 
     let details = group(detail, &i18n("Details"));
     if !c.book_name.is_empty() {
-        let row = adw::ActionRow::new();
-        row.set_title(&i18n("Address Book"));
-        row.set_subtitle(&gtk::glib::markup_escape_text(&c.book_name));
-        row.add_css_class("property");
-        details.append(&row);
+        details.append(&book_row(c, read_only));
     }
     if !c.group_editable() {
         let row = adw::ActionRow::new();
@@ -441,17 +451,18 @@ impl ContactsPage {
             return;
         };
         let hit = self.selected.filter(|&i| i >= DIRECTORY);
+        let read_only = self.read_only(&c.book_uid);
         widgets
             .edit_btn
             .set_sensitive(hit.is_none() && (!c.is_group() || c.group_editable()));
         if let Some(idx) = self.selected.filter(|_| c.is_group()) {
-            render_group_card(detail, sender, c, idx);
+            render_group_card(detail, sender, c, idx, read_only);
             return;
         }
 
         // Someone already kept as a contact is not offered again.
         identity_header(detail, sender, c, hit.filter(|_| !self.in_contacts(c)));
-        field_groups(detail, sender, c, hit);
+        field_groups(detail, sender, c, hit, read_only);
         certificate_group(detail, c);
     }
 

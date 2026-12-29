@@ -18,6 +18,11 @@ pub(crate) fn demo_books() -> Vec<Book> {
             name: "CardDAV — jason@hylki.hyprlab.co".into(),
             groups: Some(GroupFormat::Apple),
         },
+        Book {
+            uid: "Google — jason.m@gmail.com".into(),
+            name: "Google — jason.m@gmail.com".into(),
+            groups: None,
+        },
         local_book(),
     ]
 }

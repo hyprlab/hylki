@@ -357,6 +357,7 @@ impl Component for ContactsPage {
             editing_target: None,
             deleted: std::collections::HashSet::new(),
             books: Vec::new(),
+            books_read: false,
             filter_books: Vec::new(),
             directory_hits: Vec::new(),
             directory_generation: 0,

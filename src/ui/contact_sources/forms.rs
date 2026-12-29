@@ -125,6 +125,9 @@ pub(super) fn books_group(
                 on: w.is_active(),
             });
         });
+        if book.read_only {
+            row.add_suffix(&crate::ui::read_only_mark());
+        }
         row.add_suffix(&switch);
         group.add(&row);
     }
