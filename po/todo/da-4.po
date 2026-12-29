@@ -16,6 +16,68 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
+msgstr ""
+
+msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
+msgstr ""
+
+msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
+msgstr ""
+
+msgid "OpenPGP Key"
+msgstr ""
+
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Send Unencrypted"
 msgstr ""
 
@@ -256,66 +318,4 @@ msgid "Subkey"
 msgstr ""
 
 msgid "created {date}"
-msgstr ""
-
-msgid "Not valid"
-msgstr ""
-
-msgid "secret key available"
-msgstr ""
-
-msgid "Fingerprint"
-msgstr ""
-
-msgid "Copy Fingerprint"
-msgstr ""
-
-msgid "Version"
-msgstr ""
-
-msgid "Sequoia’s key store"
-msgstr ""
-
-msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
-msgstr ""
-
-msgid "User IDs"
-msgstr ""
-
-msgid "Keys"
-msgstr ""
-
-msgid "Key Details"
-msgstr ""
-
-msgid "Forget Passphrase"
-msgstr ""
-
-msgid "gpgsm {version} found."
-msgstr ""
-
-msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
-msgstr ""
-
-msgid "No certificate of your own"
-msgstr ""
-
-msgid "Import one with gpgsm --import."
-msgstr ""
-
-msgid "Other People’s Certificates"
-msgstr ""
-
-msgid "{n} certificate, from signed mail or a directory"
-msgid_plural "{n} certificates, from signed mail or a directory"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "in Sequoia’s key store"
-msgstr ""
-
-msgid "Each account chooses its key and whether it signs and encrypts by default."
 msgstr ""

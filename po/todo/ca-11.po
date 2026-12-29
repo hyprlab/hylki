@@ -14,6 +14,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Collapse or expand the sidebar"
+msgstr ""
+
+msgid "Show or hide the New Message button"
+msgstr ""
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr ""
+
+msgid "Turn the classic layout on or off"
+msgstr ""
+
+msgid "Turn Focus Mode on or off"
+msgstr ""
+
+msgid "Turn fullscreen on or off"
+msgstr ""
+
+msgid "Show or hide the day panel"
+msgstr ""
+
+msgid "Show or hide the task panel"
+msgstr ""
+
+msgid "Zoom the message in"
+msgstr ""
+
+msgid "Zoom the message out"
+msgstr ""
+
+msgid "Reset the message zoom"
+msgstr ""
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr ""
+
+msgid "The number keys add and remove tags."
+msgstr ""
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+msgid "This key is not editable."
+msgstr ""
+
+msgid "Text fields and the composer need this key."
+msgstr ""
+
+msgid "Later today ({time})"
+msgstr ""
+
+msgid "Saturday morning ({time})"
+msgstr ""
+
+msgid "Unsnooze"
+msgstr ""
+
 msgid "Keep Folders"
 msgstr ""
 
@@ -271,66 +331,4 @@ msgid "The sender’s key was taken from the message."
 msgstr ""
 
 msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
-msgstr ""
-
-msgid "Fetch Sender’s Key"
-msgstr ""
-
-msgid "Trust This Key…"
-msgstr ""
-
-msgid "A pass proves the address was not forged, not that the message is safe."
-msgstr ""
-
-#. The translation decides where the address sits; only the text around
-#. it is escaped, and the address goes in as a link of its own.
-msgid "via {sender}"
-msgstr ""
-
-msgid "Could not unsubscribe: {why}"
-msgstr ""
-
-msgid "Open Messages"
-msgstr ""
-
-msgid "Close Others"
-msgstr ""
-
-msgid "Clear All"
-msgstr ""
-
-msgid "Wrong passphrase. Try again."
-msgstr ""
-
-msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
-
-msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "issued by {issuer}"
-msgstr ""
-
-msgid "Paste the fingerprint they gave you"
-msgstr ""
-
-msgid "The fingerprints match."
-msgstr ""
-
-msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
-
-msgid "Primary key"
 msgstr ""

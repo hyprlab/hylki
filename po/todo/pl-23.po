@@ -14,6 +14,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "The standard “-- ” line, which other mail apps recognize."
+msgstr ""
+
+msgid "Reply Header"
+msgstr ""
+
+msgid "{name}, {address}, {date} and {time} are filled in from the original."
+msgstr ""
+
+msgid "Line above the quoted message"
+msgstr ""
+
+msgid "Replies answer from the address they were sent to."
+msgstr ""
+
+msgid "Undo Send"
+msgstr ""
+
+msgid "How long Undo is offered after sending."
+msgstr ""
+
+msgid "Undo after Discard"
+msgstr ""
+
+msgid "A notice offers the message back. Ctrl+Z works either way."
+msgstr ""
+
+msgid "Ask before sending without a subject"
+msgstr ""
+
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid "Send asks first when the message mentions one of these words and nothing is attached."
+msgstr ""
+
+msgid "Words, separated by commas"
+msgstr ""
+
+msgid "Read Receipts"
+msgstr ""
+
+msgid "Request read receipts"
+msgstr ""
+
+msgid "Returned receipts"
+msgstr ""
+
+msgid "Sent mail shows who read it; the receipt goes here."
+msgstr ""
+
+msgid "Keep in Inbox"
+msgstr ""
+
+msgid "Right-click a word for corrections."
+msgstr ""
+
+msgid "Languages"
+msgstr ""
+
 msgid "Applies after app restarts."
 msgstr ""
 

@@ -326,5 +326,5 @@ msgstr ""
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
 
-msgid "Kept on the server; change it in your provider’s webmail."
+msgid "sign in to Zoom again in Settings → Calendars"
 msgstr ""

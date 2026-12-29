@@ -14,6 +14,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
+msgid "Customize Columns…"
+msgstr ""
+
+msgid "This account (except Trash and Junk)"
+msgstr ""
+
+msgid "All folders (except Trash and Junk)"
+msgstr ""
+
+msgid "Everywhere"
+msgstr ""
+
+msgid "This account"
+msgstr ""
+
+msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, except Trash and Junk. A search started in Trash or Junk looks there too."
+msgstr ""
+
+msgid "Every folder of every account, Trash and Junk included."
+msgstr ""
+
+msgid "Only the folder or view the list is showing."
+msgstr ""
+
+msgid "Every folder of this account, Trash and Junk included."
+msgstr ""
+
+msgid "me"
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
+msgid "Drag to resize, double-click for the usual width"
+msgstr ""
+
+msgid "High importance"
+msgstr ""
+
+msgid "Low importance"
+msgstr ""
+
+msgid "Forwarded"
+msgstr ""
+
+msgid "Snoozed until {when}"
+msgstr ""
+
 msgid "Fold replies"
 msgstr ""
 
@@ -272,64 +332,4 @@ msgid "issued by {issuer}"
 msgstr ""
 
 msgid "Page {page} of {pages}"
-msgstr ""
-
-msgid "Paste the fingerprint they gave you"
-msgstr ""
-
-msgid "The fingerprints match."
-msgstr ""
-
-msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
-
-msgid "Primary key"
-msgstr ""
-
-msgid "Subkey"
-msgstr ""
-
-msgid "created {date}"
-msgstr ""
-
-msgid "Not valid"
-msgstr ""
-
-msgid "secret key available"
-msgstr ""
-
-msgid "Fingerprint"
-msgstr ""
-
-msgid "Copy Fingerprint"
-msgstr ""
-
-msgid "Version"
-msgstr ""
-
-msgid "Sequoia’s key store"
-msgstr ""
-
-msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
-msgstr ""
-
-msgid "User IDs"
-msgstr ""
-
-msgid "Keys"
-msgstr ""
-
-msgid "Key Details"
-msgstr ""
-
-msgid "Forget Passphrase"
-msgstr ""
-
-msgid "gpgsm {version} found."
-msgstr ""
-
-msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
 msgstr ""

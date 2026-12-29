@@ -16,6 +16,30 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Checking the copy"
+msgstr ""
+
+msgid "Encrypting Stored Mail"
+msgstr ""
+
+msgid "Decrypting Stored Mail"
+msgstr ""
+
+msgid "Store Unencrypted…"
+msgstr ""
+
+msgid "Reset Cache…"
+msgstr ""
+
+msgid "Keyring Unavailable"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
+msgstr ""
+
+msgid "Mail Cache Key Missing"
+msgstr ""
+
 msgid "Mail kept on this computer is encrypted, and the keyring no longer holds its key. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
 msgstr ""
 
@@ -245,6 +269,9 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -298,31 +325,4 @@ msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
-
-msgid "URL"
-msgstr ""
-
-msgid "Notes"
-msgstr ""
-
-msgid "Every"
-msgstr ""
-
-msgid "Unit"
-msgstr ""
-
-msgid "Day {n}"
-msgstr ""
-
-msgid "The {nth} {day}"
-msgstr ""
-
-msgid "The last {day}"
-msgstr ""
-
-msgid "first"
-msgstr ""
-
-msgid "second"
 msgstr ""

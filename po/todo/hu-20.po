@@ -16,6 +16,67 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
 msgid "Activities"
 msgstr ""
 
@@ -268,71 +329,3 @@ msgstr ""
 
 msgid "IMAP connection stopped making progress"
 msgstr ""
-
-msgid "On This Computer does not keep drafts: choose another From address"
-msgstr ""
-
-msgid "Mail is not sent from On This Computer: choose another From address"
-msgstr ""
-
-msgid "Could not import {path}: {e}"
-msgstr ""
-
-msgid "A folder by that name already exists"
-msgstr ""
-
-msgid "The folder still holds mail"
-msgstr ""
-
-msgid "That is not a folder name"
-msgstr ""
-
-msgid "Could not store the message: {e}"
-msgstr ""
-
-msgid "Message sent, but saving it to On This Computer failed: {e}"
-msgstr ""
-
-msgid "Could not open the folders on this computer: {e}"
-msgstr ""
-
-msgid "Reading {n} message…"
-msgid_plural "Reading {n} messages…"
-msgstr[0] ""
-msgstr[1] ""
-
-#. A merge's message the server would not take: retrying will
-#. not help unless it is edited, or the server's limit resets.
-msgid "Send failed: {e}. The message is in the Outbox."
-msgstr ""
-
-msgid "No network connection. The message is in the Outbox and will be sent when the connection is back."
-msgstr ""
-
-msgid "Could not schedule the message."
-msgstr ""
-
-msgid "The connection stopped after an internal error."
-msgstr ""
-
-msgid "POP3 accounts do not keep drafts"
-msgstr ""
-
-#. What a crash leaves in the Outbox says why it is there; a failure
-#. that is reported replaces it.
-msgid "The app closed before the message was sent."
-msgstr ""
-
-msgid "no network connection"
-msgstr ""
-
-msgid "Cancelled: {subject}"
-msgstr ""
-
-msgid "Invitation: {subject}"
-msgstr ""
-
-msgid "The cancellation has been sent to {n} person."
-msgid_plural "The cancellation has been sent to {n} people."
-msgstr[0] ""
-msgstr[1] ""

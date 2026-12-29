@@ -14,6 +14,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Fold the sidebar"
+msgstr ""
+
+msgid "Everything else follows Settings → Sidebar."
+msgstr ""
+
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "Always notify about codes"
+msgstr ""
+
+msgid "Even with desktop notifications off."
+msgstr ""
+
+msgid "After copying from a notification"
+msgstr ""
+
+msgid "Leave as is"
+msgstr ""
+
+msgid "Ignore senders (addresses or domains)"
+msgstr ""
+
+msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Avatars and Tags"
+msgstr ""
+
+msgid "Search and Selection"
+msgstr ""
+
+msgid "Swipe Actions"
+msgstr ""
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "No telemetry is collected and no analytics are sent."
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
 msgid "Classic layout"
 msgstr ""
 
@@ -262,65 +322,4 @@ msgid "Book"
 msgstr ""
 
 msgid "Certificate"
-msgstr ""
-
-msgid "Package"
-msgstr ""
-
-msgid "Printer"
-msgstr ""
-
-msgid "Code"
-msgstr ""
-
-msgid "Terminal"
-msgstr ""
-
-msgid "Engineering"
-msgstr ""
-
-msgid "Science"
-msgstr ""
-
-msgid "Puzzle"
-msgstr ""
-
-msgid "Light bulb"
-msgstr ""
-
-msgid "Computer"
-msgstr ""
-
-msgid "Camera"
-msgstr ""
-
-msgid "Music note"
-msgstr ""
-
-msgid "Cloud"
-msgstr ""
-
-msgid "Sun"
-msgstr ""
-
-msgid "Moon"
-msgstr ""
-
-#. Signs.
-msgid "Shield"
-msgstr ""
-
-msgid "Lock"
-msgstr ""
-
-msgid "Verified"
-msgstr ""
-
-msgid "Check mark"
-msgstr ""
-
-msgid "Information"
-msgstr ""
-
-msgid "Warning"
 msgstr ""

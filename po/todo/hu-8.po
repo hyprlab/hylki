@@ -16,6 +16,30 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Reply-To address"
+msgstr ""
+
+msgid "Message body"
+msgstr ""
+
+msgid "Sender is in Contacts"
+msgstr ""
+
+msgid "Sender is not in Contacts"
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Searched on the server; nothing is downloaded."
+msgstr ""
+
+msgid "Looks in the system address books and the Hylki Address Book."
+msgstr ""
+
+msgid "Adds the folder’s unread mail to the tray icon’s count."
+msgstr ""
+
 msgid "Run only when you apply filters"
 msgstr ""
 
@@ -305,28 +329,4 @@ msgid "Mail kept on this computer is encrypted with a key stored in the keyring.
 msgstr ""
 
 msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
-msgstr ""
-
-msgid "Checking the copy"
-msgstr ""
-
-msgid "Encrypting Stored Mail"
-msgstr ""
-
-msgid "Decrypting Stored Mail"
-msgstr ""
-
-msgid "Store Unencrypted…"
-msgstr ""
-
-msgid "Reset Cache…"
-msgstr ""
-
-msgid "Keyring Unavailable"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
-msgstr ""
-
-msgid "Mail Cache Key Missing"
 msgstr ""

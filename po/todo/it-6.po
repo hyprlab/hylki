@@ -17,6 +17,68 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "Remove Link"
+msgstr ""
+
+msgid "Next due {date}"
+msgstr ""
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
+msgstr ""
+
+msgid "Setting up takes about a minute."
+msgstr ""
+
+msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
+msgstr ""
+
+msgid "A few popular choices. Everything can be changed later in Settings."
+msgstr ""
+
+msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
+msgstr ""
+
+msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
+msgstr ""
+
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
 

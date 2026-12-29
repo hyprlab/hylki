@@ -47,6 +47,30 @@ msgstr ""
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "This text is too long to send for translation."
 msgstr ""
 
@@ -303,28 +327,4 @@ msgid "The mail kept on this computer could not be converted, and was left as it
 msgstr ""
 
 msgid "Mail Cache Unreadable"
-msgstr ""
-
-msgid "The mail kept on this computer could not be read. Try again, or reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail that exists only on this computer is lost: a POP3 account’s mail, and unsent mail in the Outbox."
-msgstr ""
-
-msgid "Mail kept on this computer is deleted and downloaded again from the server."
-msgstr ""
-
-msgid "Reset the Mail Cache?"
-msgstr ""
-
-msgid "Reset"
-msgstr ""
-
-msgid "Anyone who can read your files, or a backup of them, can then read the mail kept on this computer, including mail that is end-to-end encrypted on the server."
-msgstr ""
-
-msgid "Encryption can be turned back on in Settings → Privacy."
-msgstr ""
-
-msgid "The encrypted cache cannot be opened without the keyring, so it is deleted and your mail is downloaded again."
 msgstr ""

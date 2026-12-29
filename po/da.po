@@ -3422,6 +3422,30 @@ msgstr ""
 "{reason} Hvis din organisation administrerer din konto, kan en administrator "
 "godkende Hylki for alle på {link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "Tjenestens svar kunne ikke læses."
 
@@ -4741,6 +4765,9 @@ msgstr "Begivenhed"
 msgid "Location"
 msgstr "Sted"
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr "Tidszone"
 
@@ -4957,6 +4984,21 @@ msgid ""
 msgstr ""
 
 msgid "Open Settings"
+msgstr ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -5198,6 +5240,30 @@ msgstr "Kalendere, der er konfigureret på denne computer, vises her."
 
 msgid "No events in the next 60 days."
 msgstr "Ingen begivenheder de næste 60 dage."
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "Forbundet som {who}."
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Venter på login i browseren…"
+
+msgid "Could not sign in: {e}"
+msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5499,9 +5565,6 @@ msgstr ""
 "Udviklingsstatus er tilstrækkelig. Lad feltet stå tomt for at bruge denne "
 "versions egen nøgle, hvis den har en."
 
-msgid "Connected as {who}."
-msgstr "Forbundet som {who}."
-
 msgid "Choose an online account first."
 msgstr "Vælg først en onlinekonto."
 
@@ -5510,9 +5573,6 @@ msgstr "Logger ind…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Indtast først appnøglen til en Dropbox-app."
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Venter på login i browseren…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr "Udfyld først serverens URL, mailadresse og adgangskode."

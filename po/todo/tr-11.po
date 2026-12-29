@@ -14,6 +14,68 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Drag buttons between the groups."
+msgstr ""
+
+msgid "Composer"
+msgstr ""
+
+msgid "Keep compose windows above the main window"
+msgstr ""
+
+msgid "Composer appearance"
+msgstr ""
+
+msgid "Formatting"
+msgstr ""
+
+msgid "Replies and Signatures"
+msgstr ""
+
+msgid "Ask before sending without a subject"
+msgstr ""
+
+msgid "Read Receipts"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
+msgid "Mark as read when moved to Trash"
+msgstr ""
+
+msgid "Scale wide messages to fit the reading pane"
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
 msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""
 

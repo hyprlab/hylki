@@ -17,6 +17,30 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
+msgid "Kept on the server; change it in your provider’s webmail."
+msgstr ""
+
 msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
 msgstr ""
 
@@ -252,6 +276,9 @@ msgstr ""
 msgid "{n} minutes after"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -278,6 +305,21 @@ msgstr ""
 msgid "Its events go from here. The published calendar is not changed."
 msgstr ""
 
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
+
 msgid "Now, until {time}"
 msgstr ""
 
@@ -285,46 +327,4 @@ msgid "{every} on day {days}"
 msgstr ""
 
 msgid "Set Alias…"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
-msgstr ""
-
-msgid "Show overdue tasks on today"
-msgstr ""
-
-msgid "Disabled when tasks are not shown in the calendar"
-msgstr ""
-
-msgid "Off removes it from the sidebar and stops its reminders."
-msgstr ""
-
-msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
-msgstr ""
-
-msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "The upload dialog can change them for one message."
-msgstr ""
-
-msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
 msgstr ""

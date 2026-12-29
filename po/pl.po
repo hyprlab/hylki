@@ -3372,6 +3372,30 @@ msgid ""
 "approve Hylki for everyone at {link}"
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr ""
 
@@ -4634,6 +4658,9 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -4850,6 +4877,21 @@ msgid ""
 msgstr ""
 
 msgid "Open Settings"
+msgstr ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -5102,6 +5144,30 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "Połączono jako {who}."
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Oczekiwanie na zalogowanie w przeglądarce…"
+
+msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -5378,9 +5444,6 @@ msgid ""
 "key, if it has one."
 msgstr ""
 
-msgid "Connected as {who}."
-msgstr "Połączono jako {who}."
-
 msgid "Choose an online account first."
 msgstr "Najpierw wybierz konto online."
 
@@ -5389,9 +5452,6 @@ msgstr "Logowanie…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Najpierw wprowadź klucz aplikacji Dropbox."
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Oczekiwanie na zalogowanie w przeglądarce…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""

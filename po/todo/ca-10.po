@@ -14,6 +14,68 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Send Now"
+msgstr ""
+
+msgid "Mail Merge…"
+msgstr ""
+
+msgid "Request a read receipt"
+msgstr ""
+
+msgid "Not every mail app sends one."
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
 msgid "Send options"
 msgstr ""
 
@@ -260,64 +322,4 @@ msgid "Open a message or mbox file"
 msgstr ""
 
 msgid "Turn conversation grouping on or off"
-msgstr ""
-
-msgid "Collapse or expand the sidebar"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Turn Focus Mode on or off"
-msgstr ""
-
-msgid "Turn fullscreen on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
-msgstr ""
-
-msgid "Show or hide the task panel"
-msgstr ""
-
-msgid "Zoom the message in"
-msgstr ""
-
-msgid "Zoom the message out"
-msgstr ""
-
-msgid "Reset the message zoom"
-msgstr ""
-
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr ""
-
-msgid "The number keys add and remove tags."
-msgstr ""
-
-msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr ""
-
-msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
-
-msgid "This key is not editable."
-msgstr ""
-
-msgid "Text fields and the composer need this key."
-msgstr ""
-
-msgid "Later today ({time})"
-msgstr ""
-
-msgid "Saturday morning ({time})"
-msgstr ""
-
-msgid "Unsnooze"
 msgstr ""

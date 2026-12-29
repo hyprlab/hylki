@@ -184,6 +184,30 @@ msgstr ""
 msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr ""
 
@@ -290,28 +314,4 @@ msgid "From address"
 msgstr ""
 
 msgid "To or Cc"
-msgstr ""
-
-msgid "Reply-To address"
-msgstr ""
-
-msgid "Message body"
-msgstr ""
-
-msgid "Sender is in Contacts"
-msgstr ""
-
-msgid "Sender is not in Contacts"
-msgstr ""
-
-msgid "only when you apply filters"
-msgstr ""
-
-msgid "Searched on the server; nothing is downloaded."
-msgstr ""
-
-msgid "Looks in the system address books and the Hylki Address Book."
-msgstr ""
-
-msgid "Adds the folder’s unread mail to the tray icon’s count."
 msgstr ""

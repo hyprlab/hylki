@@ -16,6 +16,66 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Off starts every launch folded up."
+msgstr ""
+
+msgid "Show the sidebar when hovering its button"
+msgstr ""
+
+msgid "Unread dots instead of counts on rail"
+msgstr ""
+
+msgid "Dragging a folder switches to Custom Order."
+msgstr ""
+
+msgid "Fold accounts with one click"
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
+msgid "Show message totals"
+msgstr ""
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "Highlight only new unread mail"
+msgstr ""
+
+msgid "A count turns gray once you have looked at the folder."
+msgstr ""
+
+msgid "Shown only with more than one account."
+msgstr ""
+
+msgid "Show unified section"
+msgstr ""
+
+msgid "Snoozed"
+msgstr ""
+
+msgid "Shown only while mail is snoozed."
+msgstr ""
+
+msgid "Favorites"
+msgstr ""
+
+msgid "Shown on the unified rows while they are folded up."
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr ""
+
 msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
@@ -262,65 +322,4 @@ msgid "Edit Smart Folder…"
 msgstr ""
 
 msgid "Delete Smart Folder…"
-msgstr ""
-
-msgid "Downloads"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Videos"
-msgstr ""
-
-msgid "Projects"
-msgstr ""
-
-msgid "Envelope"
-msgstr ""
-
-msgid "Paper plane"
-msgstr ""
-
-msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
-msgstr ""
-
-msgid "Bookmark"
-msgstr ""
-
-msgid "Conversation"
-msgstr ""
-
-#. People and places.
-msgid "Person"
-msgstr ""
-
-msgid "People"
-msgstr ""
-
-msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
-msgstr ""
-
-msgid "Food"
-msgstr ""
-
-msgid "Nature"
 msgstr ""

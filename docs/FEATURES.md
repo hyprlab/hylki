@@ -255,8 +255,10 @@ The full list. The [README](../README.md) carries a shorter one.
 - **Calendar:** day, week, month, year and list views of every calendar on
   the desktop, beside the mail. Events are made by dragging or by typing a
   sentence, moved and stretched by dragging, and repeat by any rule; an
-  invitation is answered, and sent, by mail from your own account. See
-  [Calendar](DOCUMENTATION.md#calendar).
+  invitation is answered, and sent, by mail from your own account. An event
+  can get a Zoom meeting that follows its changes. See
+  [Calendar](DOCUMENTATION.md#calendar) and
+  [Zoom meetings](DOCUMENTATION.md#zoom-meetings).
 - **Tasks:** Google Tasks, Microsoft To Do and CalDAV task lists in a panel
   beside the mail, grouped by when they are due. Tasks are added in a line,
   completed with a click, and changed or moved to another list. With a

@@ -3585,6 +3585,30 @@ msgstr ""
 "{reason} Αν ο οργανισμός σας διαχειρίζεται τον λογαριασμό σας, ένας "
 "διαχειριστής μπορεί να εγκρίνει το Hylki για όλους στη διεύθυνση {link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "Δεν ήταν δυνατή η ανάγνωση της απάντησης της υπηρεσίας."
 
@@ -4964,6 +4988,9 @@ msgstr "Συμβάν"
 msgid "Location"
 msgstr "Τοποθεσία"
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr "Ζώνη ώρας"
 
@@ -5186,6 +5213,21 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "Άνοιγμα ρυθμίσεων"
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
 
 msgid "Previous Day"
 msgstr "Προηγούμενη ημέρα"
@@ -5427,6 +5469,30 @@ msgstr ""
 
 msgid "No events in the next 60 days."
 msgstr "Δεν υπάρχουν συμβάντα για τις επόμενες 60 ημέρες."
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "Συνδέθηκε ως {who}."
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Αναμονή για τη σύνδεση στο πρόγραμμα περιήγησής σας…"
+
+msgid "Could not sign in: {e}"
+msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5749,9 +5815,6 @@ msgstr ""
 "δικό σας λογαριασμό. Αφήστε το πεδίο κενό για να χρησιμοποιήσετε το κλειδί "
 "εφαρμογής με το οποίο δημιουργήθηκε αυτή η έκδοση, όταν διαθέτει ένα."
 
-msgid "Connected as {who}."
-msgstr "Συνδέθηκε ως {who}."
-
 msgid "Choose an online account first."
 msgstr "Επιλέξτε πρώτα έναν διαδικτυακό λογαριασμό."
 
@@ -5760,9 +5823,6 @@ msgstr "Σύνδεση…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Εισαγάγετε πρώτα το κλειδί μιας εφαρμογής Dropbox."
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Αναμονή για τη σύνδεση στο πρόγραμμα περιήγησής σας…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""

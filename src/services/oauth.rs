@@ -17,7 +17,7 @@ use crate::config::OAuthSettings;
 mod flow;
 mod tokens;
 
-pub(crate) use flow::{microsoft_prompt, open_uri, run_flow, run_flow_as, Authorization};
+pub(crate) use flow::{microsoft_prompt, open_uri, run_flow, run_flow_as, run_flow_at, Authorization};
 pub(crate) use tokens::{
     exchange_code, microsoft_whoami, refresh_access_token, refresh_access_token_as, RefreshError,
 };
@@ -61,6 +61,15 @@ const MICROSOFT_CLIENT_SECRET: &str = "";
 // otherwise the user makes an app in the Dropbox App Console and types its
 // key into the account's settings.
 const DROPBOX_CLIENT_ID: &str = match option_env!("HYLKI_DROPBOX_CLIENT_ID") {
+    Some(v) => v,
+    None => "",
+};
+
+// Zoom (meetings for calendar events, #898): a public client with PKCE, so
+// its public client ID is enough. A build can bundle one via
+// `HYLKI_ZOOM_CLIENT_ID`; otherwise the user makes an app in the Zoom App
+// Marketplace and types its ID in Settings, Calendars.
+const ZOOM_CLIENT_ID: &str = match option_env!("HYLKI_ZOOM_CLIENT_ID") {
     Some(v) => v,
     None => "",
 };
@@ -293,6 +302,13 @@ pub(crate) fn provider_credentials(provider: &str) -> (String, String) {
             "",
             false,
         ),
+        "zoom" => (
+            "HYLKI_ZOOM_CLIENT_ID",
+            "HYLKI_ZOOM_CLIENT_SECRET",
+            ZOOM_CLIENT_ID,
+            "",
+            false,
+        ),
         _ => ("", "", "", "", true),
     };
 
@@ -323,6 +339,8 @@ struct OAuthFile {
     microsoft: Option<FileCreds>,
     #[serde(default)]
     dropbox: Option<FileCreds>,
+    #[serde(default)]
+    zoom: Option<FileCreds>,
 }
 
 #[derive(Deserialize, Default)]
@@ -339,6 +357,7 @@ fn creds_from_file(provider: &str) -> Option<(String, String)> {
         "google" => file.google,
         "microsoft" => file.microsoft,
         "dropbox" => file.dropbox,
+        "zoom" => file.zoom,
         _ => None,
     }?;
     Some((creds.client_id, creds.client_secret))

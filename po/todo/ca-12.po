@@ -14,6 +14,68 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Fetch Sender’s Key"
+msgstr ""
+
+msgid "Trust This Key…"
+msgstr ""
+
+msgid "A pass proves the address was not forged, not that the message is safe."
+msgstr ""
+
+#. The translation decides where the address sits; only the text around
+#. it is escaped, and the address goes in as a link of its own.
+msgid "via {sender}"
+msgstr ""
+
+msgid "Could not unsubscribe: {why}"
+msgstr ""
+
+msgid "Open Messages"
+msgstr ""
+
+msgid "Close Others"
+msgstr ""
+
+msgid "Clear All"
+msgstr ""
+
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
+msgid "Primary key"
+msgstr ""
+
 msgid "Subkey"
 msgstr ""
 
@@ -255,64 +317,4 @@ msgid "Remove Key"
 msgstr ""
 
 msgid "Replace"
-msgstr ""
-
-msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
-msgstr ""
-
-msgid "Restore the Default Shortcuts?"
-msgstr ""
-
-msgid "Every key changed here goes back to its default."
-msgstr ""
-
-msgid "Restore"
-msgstr ""
-
-msgid "MCP"
-msgstr ""
-
-msgid "Save the CalDAV Account?"
-msgstr ""
-
-msgid "See message lists"
-msgstr ""
-
-msgid "Senders, subjects, dates, previews and folders."
-msgstr ""
-
-msgid "Read message text"
-msgstr ""
-
-msgid "Search on the mail server"
-msgstr ""
-
-msgid "Finds mail not downloaded yet."
-msgstr ""
-
-msgid "Read attachments"
-msgstr ""
-
-msgid "Agents can also save copies, which are kept for a day."
-msgstr ""
-
-msgid "Prepare messages"
-msgstr ""
-
-msgid "Each opens in a window for you to check and send."
-msgstr ""
-
-msgid "Add and remove stars"
-msgstr ""
-
-msgid "Add and remove tags"
-msgstr ""
-
-msgid "Move and archive"
-msgstr ""
-
-msgid "See open conversation"
-msgstr ""
-
-msgid "The one you are reading, as you read it."
 msgstr ""

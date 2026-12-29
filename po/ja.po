@@ -3418,6 +3418,30 @@ msgstr ""
 "{reason} 組織で管理しているアカウントの場合、管理者は次のリンクから組織全体で"
 "のHylkiの利用を承認できます。{link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "サービスからの応答を読み取れませんでした。"
 
@@ -4748,6 +4772,9 @@ msgstr "予定"
 msgid "Location"
 msgstr "場所"
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr "タイムゾーン"
 
@@ -4968,6 +4995,21 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "設定を開く"
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
 
 msgid "Previous Day"
 msgstr "前の日"
@@ -5196,6 +5238,30 @@ msgstr "このコンピューターで設定したカレンダーがここに表
 
 msgid "No events in the next 60 days."
 msgstr "これから60日間の予定はありません。"
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "{who}として接続しました。"
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "ブラウザーでのサインインを待っています…"
+
+msgid "Could not sign in: {e}"
+msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5502,9 +5568,6 @@ msgstr ""
 "アプリは開発ステータスのままで利用できます。このビルドにキーが用意されている"
 "場合は、欄を空にしておくとそのキーを使います。"
 
-msgid "Connected as {who}."
-msgstr "{who}として接続しました。"
-
 msgid "Choose an online account first."
 msgstr "先にオンラインアカウントを選んでください。"
 
@@ -5513,9 +5576,6 @@ msgstr "サインイン中…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "先にDropboxアプリのアプリキーを入力してください。"
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "ブラウザーでのサインインを待っています…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr "先にサーバーURL、メールアドレス、パスワードを入力してください。"

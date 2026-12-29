@@ -16,6 +16,71 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid ""
+"Tags are stored on the server as IMAP keywords, so Thunderbird and other clients show them too.\n"
+"\n"
+"Drag to reorder. The first nine are mapped to the 1–9 keys."
+msgstr ""
+
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
+msgid "Version {n} of {total}"
+msgstr ""
+
+msgid "Its sign-in and its Calendar switch are in GNOME Settings."
+msgstr ""
+
+msgid "Set up under Contacts"
+msgstr ""
+
+msgid "Its sign-in and its Calendars switch are on its page there."
+msgstr ""
+
+msgid "Back to Accounts"
+msgstr ""
+
+msgid "Set up in Evolution"
+msgstr ""
+
+msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
+msgstr ""
+
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
+msgid "Add Account"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
 msgid "Add a CalDAV server"
 msgstr ""
 
@@ -256,64 +321,4 @@ msgid "A message’s text alone, without the sender’s layout, colors and fonts
 msgstr ""
 
 msgid "Show Reader View switch in message header"
-msgstr ""
-
-msgid "The header’s switch still changes the open message."
-msgstr ""
-
-msgid "Printing"
-msgstr ""
-
-msgid "Page numbers"
-msgstr ""
-
-msgid "Date printed"
-msgstr ""
-
-msgid "Wider left margin"
-msgstr ""
-
-msgid "25 mm, so punched holes miss the text."
-msgstr ""
-
-msgid "Renderer"
-msgstr ""
-
-msgid "Try OpenGL or Software on older graphics. Applies after a restart."
-msgstr ""
-
-msgid "Closing the window hides it. Quit from Background Apps."
-msgstr ""
-
-msgid "Starts hidden."
-msgstr ""
-
-msgid "Start fullscreen"
-msgstr ""
-
-msgid "To use on GNOME, install an AppIndicator extension."
-msgstr ""
-
-msgid "To use on GNOME, install a dock extension such as Dash to Dock."
-msgstr ""
-
-msgid "Press Ctrl+? to list all shortcuts."
-msgstr ""
-
-msgid "Gmail keys"
-msgstr ""
-
-msgid "Swaps the single-key shortcuts for Gmail equivalents."
-msgstr ""
-
-msgid "Status bar"
-msgstr ""
-
-msgid "Shows a console in the status bar."
-msgstr ""
-
-msgid "Check for updates"
-msgstr ""
-
-msgid "Asks the server this copy was installed from, once a day."
 msgstr ""

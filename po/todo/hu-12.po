@@ -16,6 +16,66 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Accept or reject the AI agent’s suggested changes first."
+msgstr ""
+
+msgid "Wait for the translation to come back, then accept the changes."
+msgstr ""
+
+msgid "Changes suggested by an AI agent"
+msgstr ""
+
+msgid "Nothing changes until you accept them."
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "To:"
+msgstr ""
+
+msgid "Cc:"
+msgstr ""
+
+msgid "Subject:"
+msgstr ""
+
+msgid "Accepting removes this text’s formatting, links and pictures."
+msgstr ""
+
+msgid "Taken out"
+msgstr ""
+
+msgid "Added in Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Added, outside your own domains"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Send Without an Attachment?"
+msgstr ""
+
+msgid "The message mentions “{word}”, but nothing is attached."
+msgstr ""
+
+msgid "Send Anyway"
+msgstr ""
+
+msgid "The file was moved or deleted. Attach it again from where it is now."
+msgstr ""
+
+msgid "Not found"
+msgstr ""
+
+msgid "Download password (leave empty to generate one)"
+msgstr ""
+
+msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
+msgstr ""
+
 msgid "HTML source"
 msgstr ""
 
@@ -256,66 +316,4 @@ msgid "Send options"
 msgstr ""
 
 msgid "Look in"
-msgstr ""
-
-msgid "All Mail"
-msgstr ""
-
-msgid "Import from Mail"
-msgstr ""
-
-msgid "Import into"
-msgstr ""
-
-msgid "Search names and addresses"
-msgstr ""
-
-msgid "{n} selected"
-msgid_plural "{n} selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Reading your mail…"
-msgstr ""
-
-msgid "No One New"
-msgstr ""
-
-msgid "Everyone in this mail is in Contacts already."
-msgstr ""
-
-msgid "No Results Found"
-msgstr ""
-
-msgid "Match a column to a name, an email address or a phone number."
-msgstr ""
-
-msgid "Import Contacts"
-msgstr ""
-
-msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
-msgid "Not imported"
-msgstr ""
-
-msgid "vCard files"
-msgstr ""
-
-msgid "The name used here and in Contacts. Left blank, it is {own}."
-msgstr ""
-
-msgid "The name used here and in Contacts; GNOME Contacts keeps its own. Left blank, it is {own}."
-msgstr ""
-
-msgid "Address books"
-msgstr ""
-
-msgid "Rename a book here, or switch it off to leave it out."
-msgstr ""
-
-msgid "Use this address book"
-msgstr ""
-
-msgid "Online calendars need Evolution Data Server."
 msgstr ""

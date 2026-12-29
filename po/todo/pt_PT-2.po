@@ -76,6 +76,30 @@ msgstr ""
 msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "only when you apply filters"
 msgstr ""
 
@@ -100,12 +124,48 @@ msgstr ""
 msgid "Invite People…"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
+
 msgid "Set Alias…"
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
@@ -265,19 +325,4 @@ msgid "Show Recently Read button"
 msgstr ""
 
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
-msgid "Could Not Print"
-msgstr ""
-
-msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Setting up takes about a minute."
-msgstr ""
-
-msgid "some of its messages could not be moved to Trash"
 msgstr ""

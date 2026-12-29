@@ -233,6 +233,30 @@ msgstr ""
 msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr ""
 
@@ -288,28 +312,4 @@ msgid "marked as read"
 msgstr ""
 
 msgid "deleted for good"
-msgstr ""
-
-msgid "Add Action"
-msgstr ""
-
-msgid "Remove action"
-msgstr ""
-
-msgid "Addresses, separated by commas"
-msgstr ""
-
-msgid "Permanently deletes the message."
-msgstr ""
-
-msgid "Kept on the server; change it in your provider’s webmail."
-msgstr ""
-
-msgid "Edit Alias"
-msgstr ""
-
-msgid "Add Alias"
-msgstr ""
-
-msgid "Default From address"
 msgstr ""

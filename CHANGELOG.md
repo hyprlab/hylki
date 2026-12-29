@@ -167,6 +167,12 @@
   the unread dot mark all of it too.
 - **Fixed: specks of old text in the message list** after switching folders or
   removing mail.
+- **Zoom meetings for calendar events** (#898, asked for by johanneskoester).
+  With a Zoom account connected in Settings → Calendars → Online Meetings, the
+  event editor has a **Zoom meeting** switch. It creates the meeting on Save and
+  puts the link and the passcode in the event, before the invitations go out.
+  The meeting is renamed, moved and deleted with its event. Events that repeat
+  keep one link.
 
 ## 2.3.2 — 2026-12-26
 

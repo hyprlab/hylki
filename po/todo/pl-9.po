@@ -14,6 +14,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "With no text, any label matches."
+msgstr ""
+
+msgid "The preview each message has in the list"
+msgstr ""
+
+msgid "The key is in your keyring now. Trust it under Settings → Encryption, once you have checked its fingerprint with its owner."
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Sort A to Z"
+msgstr ""
+
+msgid "Sort Z to A"
+msgstr ""
+
+msgid "Open “{name}”?"
+msgstr ""
+
+msgid "This attachment is a program or a script. Opening it can run it with your permissions. Open it only if you expected it and trust where it came from."
+msgstr ""
+
 msgid "Open Anyway"
 msgstr ""
 
@@ -318,28 +342,4 @@ msgid "Could not delete “{title}”: {calendar} kept it"
 msgstr ""
 
 msgid "{n} minutes after"
-msgstr ""
-
-msgid "Edit Event"
-msgstr ""
-
-msgid "Event"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "Time zone"
-msgstr ""
-
-msgid "Repeat"
-msgstr ""
-
-msgid "End repeat"
-msgstr ""
-
-msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
 msgstr ""

@@ -14,6 +14,66 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Collapse every message of the conversation"
+msgstr ""
+
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
+msgid "Go forward again"
+msgstr ""
+
+msgid "Switch to the message read before, and back"
+msgstr ""
+
+msgid "Reply in a window"
+msgstr ""
+
+msgid "Reply to all in a window"
+msgstr ""
+
+msgid "Forward in a window"
+msgstr ""
+
+msgid "Archive the conversation"
+msgstr ""
+
+msgid "Archive the conversation and open the older one"
+msgstr ""
+
+msgid "Archive the conversation and open the newer one"
+msgstr ""
+
+msgid "Delete permanently, without going to Trash"
+msgstr ""
+
+msgid "Star or remove star"
+msgstr ""
+
+msgid "Mark the conversation as read"
+msgstr ""
+
+msgid "Mark the conversation as unread and close it"
+msgstr ""
+
+msgid "Mark as unread from this message on and close it"
+msgstr ""
+
+msgid "Mark as unread from this message on"
+msgstr ""
+
+msgid "Select this row without opening it"
+msgstr ""
+
+msgid "Move to a folder"
+msgstr ""
+
 msgid "Undo the last action"
 msgstr ""
 
@@ -268,64 +328,4 @@ msgid "High Importance"
 msgstr ""
 
 msgid "Untagged"
-msgstr ""
-
-msgid "Select Group"
-msgstr ""
-
-msgid "Collapse All Groups"
-msgstr ""
-
-msgid "Expand All Groups"
-msgstr ""
-
-msgid "Customize Columns…"
-msgstr ""
-
-msgid "This account (except Trash and Junk)"
-msgstr ""
-
-msgid "All folders (except Trash and Junk)"
-msgstr ""
-
-msgid "Everywhere"
-msgstr ""
-
-msgid "This account"
-msgstr ""
-
-msgid "Every folder of this account, except Trash and Junk. A search started in Trash or Junk looks there too."
-msgstr ""
-
-msgid "Every folder of every account, except Trash and Junk. A search started in Trash or Junk looks there too."
-msgstr ""
-
-msgid "Every folder of every account, Trash and Junk included."
-msgstr ""
-
-msgid "Only the folder or view the list is showing."
-msgstr ""
-
-msgid "Every folder of this account, Trash and Junk included."
-msgstr ""
-
-msgid "me"
-msgstr ""
-
-msgid "Started by {name}"
-msgstr ""
-
-msgid "Drag to resize, double-click for the usual width"
-msgstr ""
-
-msgid "High importance"
-msgstr ""
-
-msgid "Low importance"
-msgstr ""
-
-msgid "Forwarded"
-msgstr ""
-
-msgid "Snoozed until {when}"
 msgstr ""

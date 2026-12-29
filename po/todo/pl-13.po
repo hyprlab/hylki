@@ -14,6 +14,69 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
+msgid "Show Original"
+msgstr ""
+
+msgid "Show Translation"
+msgstr ""
+
+msgid "{language} (the quoted message)"
+msgstr ""
+
+msgid "Other Languages"
+msgstr ""
+
+msgid "Translate into"
+msgstr ""
+
+msgid "Not Translated"
+msgstr ""
+
+msgid "This message is set to be encrypted, so its text is not sent for translation."
+msgstr ""
+
+msgid "Nothing to Translate Yet"
+msgstr ""
+
+msgid "Write something first, or select the text to translate."
+msgstr ""
+
+msgid "Could Not Translate"
+msgstr ""
+
+msgid "Save to Templates"
+msgstr ""
+
+msgid "More ways to save"
+msgstr ""
+
+msgid "Keep a copy in Templates to start new messages from"
+msgstr ""
+
 msgid "Save as Template"
 msgstr ""
 
@@ -258,70 +321,4 @@ msgid "Show the Reply-To sender"
 msgstr ""
 
 msgid "Show the address behind a Duck Address"
-msgstr ""
-
-msgid "Keep the search field open"
-msgstr ""
-
-msgid "Address Book"
-msgstr ""
-
-msgid "Looking for address books on {name}…"
-msgstr ""
-
-msgid "Read-only"
-msgstr ""
-
-msgid "Edit Group"
-msgstr ""
-
-msgid "Delete Group…"
-msgstr ""
-
-msgid "New Group"
-msgstr ""
-
-msgid "Rename…"
-msgstr ""
-
-msgid "Show or hide"
-msgstr ""
-
-msgid "Add contacts in the Contacts view to see them here."
-msgstr ""
-
-msgid "The name is used here only."
-msgstr ""
-
-msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
-msgstr ""
-
-msgid "Rename Address Book"
-msgstr ""
-
-msgid "Use Its Own Name"
-msgstr ""
-
-msgid "Move Contact?"
-msgstr ""
-
-msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
-msgstr ""
-
-msgid "Move {n} Contact?"
-msgid_plural "Move {n} Contacts?"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
-msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Move"
-msgstr ""
-
-msgid "Add message text"
 msgstr ""
