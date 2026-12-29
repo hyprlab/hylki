@@ -124,6 +124,7 @@ impl ContactsPage {
             .contacts
             .iter()
             .find(|c| c.is_group() && c.book_uid == *book && c.eds_uid == *uid)
+            .filter(|g| self.editable(g))
         else {
             return Flow::Break(());
         };

@@ -104,6 +104,9 @@ impl ContactsPage {
         let (Some(g), Some(p)) = (self.contacts.get(group), self.contacts.get(person)) else {
             return Flow::Break(());
         };
+        if self.read_only(&g.book_uid) {
+            return Flow::Break(());
+        }
         let Some(member) = member_for(g, p, true) else {
             return Flow::Break(());
         };

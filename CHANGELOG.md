@@ -102,7 +102,8 @@
 - **A padlock marks the address books you can't change** (#894), such as
   Nextcloud's "Recently contacted" and Microsoft 365's "Recent Contacts": in
   the sidebar of Contacts, on a contact's page and in Settings → Accounts.
-  Edit and Delete are greyed out for the contacts in them.
+  Edit and Delete are greyed out for the contacts in them, and Add to Group
+  and Remove from Group for their groups.
   Contacts, and everything that asks where to save one, no longer waits
   5 seconds on such a book.
 - **Fixed: the note of an event or a task made from a plain-text message was

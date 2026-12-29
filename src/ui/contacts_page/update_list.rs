@@ -401,21 +401,21 @@ impl ContactsPage {
         sender: ComponentSender<Self>,
         books: Vec<crate::contacts::Book>,
     ) -> Flow {
-        // What the open card and the selection allow hangs on the books.
-        let locked = |page: &Self| -> Vec<bool> {
-            let shown = page.selected.and_then(|i| page.entry(i));
-            shown
-                .into_iter()
-                .chain(page.chosen().into_iter().map(|i| &page.contacts[i]))
-                .map(|c| page.read_only(&c.book_uid))
+        // What the pane allows, and its groups take, hangs on the books.
+        let locked = |page: &Self| -> std::collections::HashSet<String> {
+            page.contacts
+                .iter()
+                .filter(|c| page.read_only(&c.book_uid))
+                .map(|c| c.book_uid.clone())
                 .collect()
         };
+        let shown = self.selected.is_some() || !self.multi.is_empty();
         let before = locked(self);
         self.books = books;
         self.books_read = true;
         self.refresh_book_filter();
         self.publish_tree(&sender);
-        if self.editor.is_none() && locked(self) != before {
+        if shown && self.editor.is_none() && locked(self) != before {
             self.render_detail(widgets, &sender);
         }
         Flow::Continue(())

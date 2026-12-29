@@ -419,14 +419,16 @@ impl ContactsPage {
                     MenuEntry::new(i18n("Remove from Group"), move || {
                         let _ = sr.send(ContactsPageInput::RemoveFromGroup(chosen.clone()));
                     })
-                    .icon("list-remove-symbolic"),
+                    .icon("list-remove-symbolic")
+                    .enabled(self.editable(g)),
                 );
             }
         }
         if !choices.groups.is_empty() {
             first.push(
                 MenuEntry::submenu(i18n("Add to Group"), vec![choices.group_entries(s)])
-                    .icon("system-users-symbolic"),
+                    .icon("system-users-symbolic")
+                    .enabled(choices.can_add()),
             );
         }
         let chosen = self.chosen();
@@ -488,6 +490,9 @@ impl ContactsPage {
                 .collect();
             groups.sort_by_key(|(_, name)| name.to_lowercase());
             if !groups.is_empty() {
+                // One in a read-only book is listed greyed out.
+                let takes = |g: usize| self.editable(&self.contacts[g]);
+                let any = groups.iter().any(|&(g, _)| takes(g));
                 let entries = groups
                     .into_iter()
                     .map(|(g, name)| {
@@ -499,11 +504,13 @@ impl ContactsPage {
                             });
                         })
                         .icon("system-users-symbolic")
+                        .enabled(takes(g))
                     })
                     .collect();
                 first.push(
                     MenuEntry::submenu(i18n("Add to Group"), vec![entries])
-                        .icon("system-users-symbolic"),
+                        .icon("system-users-symbolic")
+                        .enabled(any),
                 );
             }
         }
@@ -515,7 +522,8 @@ impl ContactsPage {
                     MenuEntry::new(i18n("Remove from Group"), move || {
                         let _ = sr.send(ContactsPageInput::RemoveFromGroup(vec![idx]));
                     })
-                    .icon("list-remove-symbolic"),
+                    .icon("list-remove-symbolic")
+                    .enabled(self.editable(g)),
                 );
             }
         }
@@ -555,15 +563,18 @@ impl ContactsPage {
     /// them can join, and the books any of them can move to.
     fn bulk_choices(&self) -> BulkChoices {
         let chosen = self.chosen();
-        let mut groups: Vec<(usize, String)> = (0..self.contacts.len())
+        let mut groups: Vec<(usize, String, bool)> = (0..self.contacts.len())
             .filter(|&g| {
                 chosen
                     .iter()
                     .any(|&p| member_for(&self.contacts[g], &self.contacts[p], false).is_some())
             })
-            .map(|g| (g, self.contacts[g].name.clone()))
+            .map(|g| {
+                let group = &self.contacts[g];
+                (g, group.name.clone(), self.editable(group))
+            })
             .collect();
-        groups.sort_by_key(|(_, name)| name.to_lowercase());
+        groups.sort_by_key(|(_, name, _)| name.to_lowercase());
         let can_move = self.can_move_any(&chosen);
         BulkChoices { groups, can_move }
     }
@@ -624,9 +635,10 @@ impl ContactsPage {
         if let Some(g) = self.scope_group().filter(|g| !groups && g.group_editable()) {
             let remove = pill(&i18n("Remove from Group"));
             remove.set_sensitive(
-                chosen
-                    .iter()
-                    .any(|&i| g.members.iter().any(|m| is_member(g, m, &self.contacts[i]))),
+                self.editable(g)
+                    && chosen
+                        .iter()
+                        .any(|&i| g.members.iter().any(|m| is_member(g, m, &self.contacts[i]))),
             );
             let (s, people) = (sender.input_sender().clone(), chosen.clone());
             remove.connect_clicked(move |_| {
@@ -636,7 +648,7 @@ impl ContactsPage {
         }
         if !groups {
             let add = pill(&i18n("Add to Group"));
-            add.set_sensitive(!choices.groups.is_empty());
+            add.set_sensitive(choices.can_add());
             let (c, s) = (choices.clone(), sender.input_sender().clone());
             add.connect_clicked(move |b| {
                 show_context_menu(

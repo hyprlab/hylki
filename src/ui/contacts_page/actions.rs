@@ -113,7 +113,7 @@ impl ContactsPage {
     /// Put these people (indexes into `contacts`) in the group at `g`,
     /// those it can take and does not have.
     pub(super) fn add_to_group(&self, sender: &ComponentSender<Self>, g: usize, people: &[usize]) {
-        let Some(group) = self.contacts.get(g) else {
+        let Some(group) = self.contacts.get(g).filter(|g| self.editable(g)) else {
             return;
         };
         let Some(format) = group.group else { return };
