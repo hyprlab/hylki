@@ -35,6 +35,7 @@ pub(crate) mod emoji;
 pub(crate) mod file_list;
 pub(crate) mod find_bar;
 mod fade_label;
+pub(crate) mod full_redraw;
 pub(crate) mod flat_calendar;
 pub(crate) mod folder_mark;
 pub(crate) mod folder_picker;

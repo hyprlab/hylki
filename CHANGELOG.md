@@ -158,6 +158,8 @@
   expand every group.
 - **Fixed: a collapsed date heading kept its old count and unread dot** when
   mail under it was removed or read, until the list was next refreshed.
+- **Fixed: specks of old text in the message list** after switching folders or
+  removing mail.
 
 ## 2.3.2 — 2026-12-26
 

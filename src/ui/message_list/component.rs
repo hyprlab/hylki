@@ -86,6 +86,10 @@ impl SimpleComponent for MessageList {
                     list_view -> gtk::ListView {},
                 },
 
+                // Rows that change leave no trace of the text they had.
+                #[name = "redraw_layer"]
+                add_overlay = &crate::ui::full_redraw::FullRedraw::new() -> crate::ui::full_redraw::FullRedraw {},
+
                 // At the bottom while the rest of the folder streams in.
                 add_overlay = &gtk::Box {
                     add_css_class: "list-loading",
@@ -340,6 +344,7 @@ impl SimpleComponent for MessageList {
         let headings_bar = model.headings_bar.clone();
         let widgets = view_output!();
         model.scroller = Some(widgets.scroller.clone());
+        model.shared.model.set_redraw_layer(&widgets.redraw_layer);
         link_heading_scroll(&widgets.scroller, &widgets.headings_scroller);
         watch_heading_menu(widgets.headings_area.upcast_ref(), &sender);
         watch_pane_width(&widgets.scroller, &sender);

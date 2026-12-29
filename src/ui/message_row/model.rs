@@ -105,6 +105,8 @@ mod model_imp {
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
 
+    use crate::ui::full_redraw::FullRedraw;
+
     #[derive(Default)]
     pub(crate) struct MessageModel {
         pub(crate) rows: RefCell<Vec<Rc<super::RowData>>>,
@@ -118,6 +120,9 @@ mod model_imp {
         /// for the length of one change (`super::MessageModel::changed`):
         /// the first row, how many, and the heading.
         pub(super) posing: RefCell<Option<(usize, usize, super::Section)>>,
+        /// The layer over the view, which has it all drawn again when the
+        /// rows change.
+        pub(super) layer: glib::WeakRef<FullRedraw>,
     }
 
     impl MessageModel {
@@ -461,6 +466,7 @@ impl MessageModel {
             moved = row.section != data.section;
             *row = data.clone();
         }
+        self.redraw();
         if moved {
             self.imp().touch();
         }
@@ -474,6 +480,17 @@ impl MessageModel {
             item.set_data(data);
         }
         moved
+    }
+
+    /// Rows changed: `layer`, over the view, has it drawn whole.
+    fn redraw(&self) {
+        if let Some(layer) = self.imp().layer.upgrade() {
+            layer.redraw();
+        }
+    }
+
+    pub(crate) fn set_redraw_layer(&self, layer: &crate::ui::full_redraw::FullRedraw) {
+        self.imp().layer.set(Some(layer));
     }
 
     /// Rows changed heading in place, which no `items-changed` says: the
@@ -499,6 +516,7 @@ impl MessageModel {
     /// 4.24 crash.
     fn changed(&self, start: usize, gone: &[Rc<RowData>], added: usize) {
         let imp = self.imp();
+        self.redraw();
         let pose = {
             let rows = imp.rows.borrow();
             start
@@ -559,6 +577,7 @@ impl MessageModel {
         }
         let old = imp.rows.replace(new[..kept].to_vec());
         imp.touch();
+        self.redraw();
         let moved_section = old
             .iter()
             .zip(&new)
