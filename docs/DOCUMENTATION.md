@@ -1483,9 +1483,9 @@ Zoom is sent the event's title, start and length, never its notes or guests.
 Connect the account under **Settings → Calendars → Online Meetings**: press
 **Connect…** and allow the access in your browser. The sign-in is kept in the
 keyring. **Disconnect** deletes it from there and leaves the meetings already
-created as they are. To take back the access at Zoom as well, remove Hylki in
-the [Zoom App Marketplace](https://marketplace.zoom.us/), under **Manage →
-Added Apps**.
+created as they are. To take back the access at Zoom as well, open **My
+library** in the [Zoom App Marketplace](https://marketplace.zoom.us/) and choose
+**Remove** from the **…** menu next to Hylki.
 
 To sign in with a Zoom app of your own instead:
 
