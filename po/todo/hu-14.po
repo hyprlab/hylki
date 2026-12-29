@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
+msgstr ""
+
 msgid "{n} contact leaves its address book, locally and on the server, and any group there that holds it."
 msgid_plural "{n} contacts leave their address books, locally and on the server, and any group there that holds them."
 msgstr[0] ""
@@ -329,7 +332,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Import Mail"
-msgstr ""
-
-msgid "Add Files…"
 msgstr ""

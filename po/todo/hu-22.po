@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
 msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
 msgstr ""
 
@@ -313,7 +316,4 @@ msgid "Adds “Send with Hylki” to the right-click menu in Files. Needs the na
 msgstr ""
 
 msgid "Install nautilus-python first"
-msgstr ""
-
-msgid "Closes every Files window, like “nautilus -q”."
 msgstr ""

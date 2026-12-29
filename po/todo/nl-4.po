@@ -262,6 +262,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Time zone"
 msgstr ""
 
 msgid "Repeat"
-msgstr ""
-
-msgid "End repeat"
 msgstr ""

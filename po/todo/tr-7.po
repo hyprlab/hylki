@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Off removes it from the sidebar."
+msgstr ""
+
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Could not unsubscribe: {why}"
 msgstr ""
 
 msgid "Open Messages"
-msgstr ""
-
-msgid "Close Others"
 msgstr ""

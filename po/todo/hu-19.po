@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
 msgid "Installed, but from another version"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Presentation"
 msgstr ""
 
 msgid "Pencil"
-msgstr ""
-
-msgid "Book"
 msgstr ""

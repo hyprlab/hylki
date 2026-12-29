@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Tells the sender you opened this message"
+msgstr ""
+
 msgid "Ignore"
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "What you write is sent to the server as you type."
 msgstr ""
 
 msgid "Username (LanguageTool Premium)"
-msgstr ""
-
-msgid "API key (LanguageTool Premium)"
 msgstr ""

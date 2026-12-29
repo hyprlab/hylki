@@ -274,6 +274,20 @@ fn set_people(node: &mut Node, draft: &Draft) {
     }
 }
 
+/// `node` as the notice to `gone`, taken off its attendee list, that they are
+/// no longer invited: only they are on it, and the event itself stands
+/// (RFC 5546 §3.2.5: no `STATUS:CANCELLED`).
+pub(crate) fn uninvited(node: &Node, organizer: &InvitePerson, gone: &[InvitePerson]) -> Node {
+    let mut node = node.clone();
+    node.remove("ATTENDEE");
+    node.remove("STATUS");
+    node.replace(person_line("ORGANIZER", organizer, false));
+    for p in gone {
+        node.push(person_line("ATTENDEE", p, true));
+    }
+    node
+}
+
 fn person_line(name: &str, p: &InvitePerson, attendee: bool) -> String {
     let mut line = name.to_string();
     if !p.name.trim().is_empty() {

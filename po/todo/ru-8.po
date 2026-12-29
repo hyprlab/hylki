@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "No messages"
+msgstr ""
+
 msgid "{n} folder"
 msgid_plural "{n} folders"
 msgstr[0] ""
@@ -327,7 +330,4 @@ msgid "Recent activity"
 msgstr ""
 
 msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
-msgstr ""
-
-msgid "Every folder but Trash and Junk."
 msgstr ""

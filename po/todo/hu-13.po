@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The server took too long to answer."
+msgstr ""
+
 msgid "Kept by Evolution Data Server"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "From Mail…"
 msgstr ""
 
 msgid "Contact files"
-msgstr ""
-
-msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
 msgstr ""

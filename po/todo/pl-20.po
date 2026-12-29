@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Delete “{task}”?"
+msgstr ""
+
 msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
 msgstr[0] ""
@@ -325,7 +328,4 @@ msgstr ""
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
 msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
-msgstr ""
-
-msgid "This account may not send from {address}. Your organization gives that right in Exchange."
 msgstr ""

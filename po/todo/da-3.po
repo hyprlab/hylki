@@ -150,6 +150,9 @@ msgstr ""
 msgid "Answer for only this event, this and the ones after it, or every event in the series."
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Mark as Not Completed"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Nothing on the server changes."
 msgstr ""
 
 msgid "The name is used here only."
-msgstr ""
-
-msgid "Add message text"
 msgstr ""

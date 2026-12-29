@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "End repeat"
+msgstr ""
+
 msgid "On date"
 msgstr ""
 
@@ -58,12 +61,6 @@ msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
 msgstr ""
 
 msgid "URL"
@@ -154,6 +151,12 @@ msgid "No answer yet"
 msgstr ""
 
 msgid "{name} (you)"
+msgstr ""
+
+msgid "Organizer"
+msgstr ""
+
+msgid "Add an address"
 msgstr ""
 
 msgid "Name and Color"
@@ -341,6 +344,3 @@ msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Subscriptions"
-msgstr ""

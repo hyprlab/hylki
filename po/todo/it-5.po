@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
 msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
 msgstr ""
 
@@ -320,8 +323,3 @@ msgid "Could not mark {len} message as not spam: {e}"
 msgid_plural "Could not mark {len} messages as not spam: {e}"
 msgstr[0] ""
 msgstr[1] ""
-
-#. Signed in through Hylki's own Microsoft app (#329) rather
-#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
-msgstr ""

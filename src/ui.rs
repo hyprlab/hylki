@@ -3,6 +3,7 @@
 //! and the small widgets they share.
 
 pub(crate) mod accounts;
+pub(crate) mod address_suggest;
 pub(crate) mod attachment_drawer;
 pub(crate) mod attachment_io;
 pub(crate) mod attachments_gallery;

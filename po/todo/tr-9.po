@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
 msgid "Show message totals"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "{email} (outgoing server): {e}"
 msgstr ""
 
 msgid "✓ {email} signed in and added"
-msgstr ""
-
-msgid "Setting up takes about a minute."
 msgstr ""

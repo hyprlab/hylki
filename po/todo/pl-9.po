@@ -239,6 +239,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Second alert"
 msgstr ""
 
 msgid "Show as"
-msgstr ""
-
-msgid "Busy"
 msgstr ""

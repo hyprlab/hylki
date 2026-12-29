@@ -78,6 +78,9 @@ msgstr ""
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
 msgstr[0] ""

@@ -16,6 +16,11 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "{n} contact was not copied: {e}"
+msgid_plural "{n} contacts were not copied: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] ""
@@ -318,7 +323,4 @@ msgid "Show its calendars"
 msgstr ""
 
 msgid "Show its calendars and task lists"
-msgstr ""
-
-msgid "A CardDAV account in Settings → Contacts"
 msgstr ""

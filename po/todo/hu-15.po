@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Add Files…"
+msgstr ""
+
 msgid ".eml, .msg and mbox files"
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "{name} asked for a read receipt, to be sent to {addr}."
 msgstr ""
 
 msgid "Send Receipt"
-msgstr ""
-
-msgid "Tells the sender you opened this message"
 msgstr ""

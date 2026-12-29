@@ -13,6 +13,8 @@ use crate::i18n::{i18n, i18n_f};
 #[derive(Debug, Clone)]
 pub(crate) enum Ask {
     Edit,
+    /// Edit, starting at the people invited (#899).
+    Invite,
     Delete,
     Duplicate,
     /// The user's answer to an invitation: ACCEPTED, TENTATIVE, DECLINED.
@@ -21,12 +23,14 @@ pub(crate) enum Ask {
     Email,
 }
 
-/// Show the popover for `occ` at `anchor`.
+/// Show the popover for `occ` at `anchor`. `can_invite`: people can be
+/// invited to it.
 pub(crate) fn show(
     ctx: &Shared,
     occ: &Occ,
     master: Option<&Comp>,
     cal: Option<&CalInfo>,
+    can_invite: bool,
     anchor: &Anchor,
     on: impl Fn(Ask) + 'static,
 ) -> gtk::Popover {
@@ -207,6 +211,16 @@ pub(crate) fn show(
             on2(Ask::Delete);
         });
         actions.append(&delete);
+    }
+    if can_invite {
+        let invite = gtk::Button::with_label(&i18n("Invite People…"));
+        let on2 = on.clone();
+        let p = pop.clone();
+        invite.connect_clicked(move |_| {
+            crate::ui::context_menu::popdown(&p);
+            on2(Ask::Invite);
+        });
+        actions.append(&invite);
     }
     let edit = gtk::Button::with_label(&if writable { i18n("Edit") } else { i18n("Details") });
     edit.add_css_class("suggested-action");

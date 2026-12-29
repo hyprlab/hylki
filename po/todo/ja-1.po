@@ -276,6 +276,9 @@ msgstr ""
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 

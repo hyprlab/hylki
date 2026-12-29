@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Setting up takes about a minute."
+msgstr ""
+
 msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Check for updates"
 msgstr ""
 
 msgid "Asks the server this copy was installed from, once a day."
-msgstr ""
-
-msgid "A GNOME-native email client built with Rust and libadwaita."
 msgstr ""

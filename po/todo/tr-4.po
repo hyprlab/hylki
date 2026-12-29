@@ -223,6 +223,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Confirmed"
 msgstr ""
 
 msgid "Tentative"
-msgstr ""
-
-msgid "Cancelled"
 msgstr ""

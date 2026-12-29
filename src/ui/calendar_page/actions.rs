@@ -20,7 +20,7 @@ use crate::calendar::answer;
 use crate::calendar::edit::{self, Change, Draft, Scope, Span};
 use crate::calendar::model::{Comp, Occ, OccKey};
 use crate::calendar::prefs::View;
-use crate::calendar::store::{self, Backend, CalInfo};
+use crate::calendar::store::{self, CalInfo};
 use crate::calendar::time::{local_unix, local_wall};
 use crate::i18n::{i18n, i18n_f};
 
@@ -42,7 +42,7 @@ impl CalendarPage {
                 self.close_popover();
                 self.ctx.borrow_mut().selected = Some(key.clone());
                 self.redraw();
-                self.edit(&key, sender);
+                self.edit(&key, false, sender);
             }
             Act::Create {
                 start,
@@ -135,7 +135,8 @@ impl CalendarPage {
         let master = self.master(key);
         let cal = self.cal(&key.calendar).cloned();
         let s = sender.input_sender().clone();
-        let pop = inspect::show(&self.ctx, &occ, master.as_deref(), cal.as_ref(), anchor, move |ask| {
+        let can_invite = self.can_invite(&occ);
+        let pop = inspect::show(&self.ctx, &occ, master.as_deref(), cal.as_ref(), can_invite, anchor, move |ask| {
             let _ = s.send(CalendarInput::Ask(ask));
         });
         self.popover = Some(pop);
@@ -149,7 +150,8 @@ impl CalendarPage {
             return;
         };
         match ask {
-            Ask::Edit => self.edit(&key, sender),
+            Ask::Edit => self.edit(&key, false, sender),
+            Ask::Invite => self.edit(&key, true, sender),
             Ask::Delete => self.delete(&key, sender),
             Ask::Duplicate => self.duplicate(&key, sender),
             Ask::Answer(status) => self.answer(&key, &status, sender),
@@ -209,7 +211,7 @@ impl CalendarPage {
     }
 
     /// An occurrence standing in for a span not yet an event, to word it.
-    fn preview(&self, span: &Span) -> Occ {
+    pub(super) fn preview(&self, span: &Span) -> Occ {
         let draft = Draft::new(span.clone());
         let node = edit::create(&draft);
         let comp = Arc::new(Comp::read(&node).unwrap_or_else(|| Comp::read(&crate::calendar::tree::Node::parse("BEGIN:VEVENT\nUID:x\nEND:VEVENT\n").unwrap_or_default()).expect("a bare event reads")));
@@ -251,7 +253,7 @@ impl CalendarPage {
             NewEvent::More { title, calendar } => {
                 let mut d = self.new_draft(span);
                 d.summary = title;
-                self.open_editor(d, &calendar, None, sender);
+                self.open_editor(d, &calendar, None, false, sender);
             }
         }
     }
@@ -281,7 +283,7 @@ impl CalendarPage {
         let text = i18n_f("Added “{title}”", &[("title", &draft.summary)]);
         self.done_toast(&text, sender);
         if attendees {
-            self.send_invites(calendar, &node, &draft, false, sender);
+            self.mail_new(calendar, &node, &draft, sender);
         }
     }
 
@@ -313,7 +315,7 @@ impl CalendarPage {
             end,
             tzid: None,
         });
-        self.open_editor(draft, &calendar, None, sender);
+        self.open_editor(draft, &calendar, None, false, sender);
     }
 
     pub(super) fn quick_add(&mut self, text: &str, sender: &ComponentSender<Self>) {
@@ -329,7 +331,7 @@ impl CalendarPage {
             });
             d.summary = text.trim().to_string();
             if let Some(c) = self.default_calendar() {
-                self.open_editor(d, &c, None, sender);
+                self.open_editor(d, &c, None, false, sender);
             }
             return;
         };
@@ -347,7 +349,7 @@ impl CalendarPage {
         self.save_new(d, &calendar, sender);
     }
 
-    fn open_editor(&mut self, draft: Draft, calendar: &str, existing: Option<(Occ, Option<Arc<Comp>>)>, sender: &ComponentSender<Self>) {
+    fn open_editor(&mut self, draft: Draft, calendar: &str, existing: Option<(Occ, Option<Arc<Comp>>)>, invite: bool, sender: &ComponentSender<Self>) {
         let writable = existing
             .as_ref()
             .is_none_or(|(o, _)| self.ctx.borrow().can_change(o));
@@ -369,6 +371,7 @@ impl CalendarPage {
             calendar,
             is_existing,
             writable,
+            invite,
             organizers,
             move |outcome| {
                 let _ = s.send(CalendarInput::EditorDone {
@@ -441,18 +444,10 @@ impl CalendarPage {
                 undo.push(Change::Remove { uid: n.text("UID") });
             }
         }
-        let organized = !draft.attendees.is_empty() && !occ.comp.invited(&self.ctx.borrow().me);
-        let sent = changes.iter().find_map(|c| match c {
-            Change::Replace(n) | Change::Create(n) => Some(n.clone()),
-            _ => None,
-        });
+        let mails = self.mails_for(&cal, occ, master.as_deref(), draft, &changes);
         self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);
         self.done_toast(&i18n("Event saved"), sender);
-        if organized {
-            if let Some(n) = sent {
-                self.send_invites(&cal, &n, draft, false, sender);
-            }
-        }
+        self.mail_all(&cal, mails, sender);
     }
 
     /// An edit that also moves the event to another calendar: the whole
@@ -464,6 +459,17 @@ impl CalendarPage {
         };
         let before = store::whole(&l.book, &occ.key.uid);
         let changed = edit::edit(occ, master.as_deref(), draft, Scope::All, &mut l.zones);
+        // The calendar alone is nothing to the people invited.
+        let people = |list: &[crate::models::InvitePerson]| {
+            let mut v: Vec<String> = list.iter().map(|p| p.email.to_lowercase()).collect();
+            v.sort_unstable();
+            v
+        };
+        let mails = if people(&draft.attendees) == people(&occ.comp.attendees) {
+            Vec::new()
+        } else {
+            self.mails_for(from, occ, master.as_deref(), draft, &changed)
+        };
         let mut nodes: Vec<crate::calendar::tree::Node> = before.clone();
         for c in changed {
             if let Change::Replace(n) | Change::Create(n) = c {
@@ -488,9 +494,11 @@ impl CalendarPage {
         );
         let name = self.cal(to).map(CalInfo::full_name).unwrap_or_default();
         self.toast(&i18n_f("Moved to {calendar}", &[("calendar", &name)]));
+        self.mail_all(to, mails, sender);
     }
 
-    fn edit(&mut self, key: &OccKey, sender: &ComponentSender<Self>) {
+    /// Open the editor on an event, at its invitees with `invite`.
+    fn edit(&mut self, key: &OccKey, invite: bool, sender: &ComponentSender<Self>) {
         let Some(occ) = self.occ(key) else {
             return;
         };
@@ -500,7 +508,7 @@ impl CalendarPage {
         };
         let draft = Draft::from_occ(&occ, master.as_deref(), &mut l.zones);
         let cal = key.calendar.clone();
-        self.open_editor(draft, &cal, Some((occ, master)), sender);
+        self.open_editor(draft, &cal, Some((occ, master)), invite, sender);
     }
 
     fn move_to(&mut self, key: &OccKey, start: i64, end: i64, sender: &ComponentSender<Self>) {
@@ -578,7 +586,7 @@ impl CalendarPage {
         if organized {
             if let Some(n) = before.first() {
                 let d = Draft::from_occ(occ, master.as_deref(), &mut crate::calendar::time::Zones::default());
-                self.send_invites(&cal, n, &d, true, sender);
+                self.mail_called_off(&cal, n, &d, sender);
             }
         }
     }
@@ -603,7 +611,7 @@ impl CalendarPage {
                 None => return,
             }
         };
-        self.open_editor(d, &cal, None, sender);
+        self.open_editor(d, &cal, None, false, sender);
     }
 
     /// The user's answer to an invitation: for a repeating one, which
@@ -652,71 +660,6 @@ impl CalendarPage {
             self.done_toast(&i18n_f("Answered up to {date}. Later dates keep your old answer.", &[("date", &date)]), sender);
         }
         self.mail_answer(occ, given, status, sender);
-    }
-
-    /// Mail the attendees of an event the user organizes in `calendar`:
-    /// the invitation, or with `cancel` the news that it's off. Not when
-    /// the calendar's server mails them itself (#814).
-    fn send_invites(
-        &self,
-        calendar: &str,
-        node: &crate::calendar::tree::Node,
-        draft: &Draft,
-        cancel: bool,
-        sender: &ComponentSender<Self>,
-    ) {
-        if self.backend == Backend::Eds && crate::calendar::server_invites(calendar) {
-            return;
-        }
-        let Some(org) = draft.organizer.clone().or_else(|| self.organizer(calendar)) else {
-            return;
-        };
-        let to: Vec<String> = draft
-            .attendees
-            .iter()
-            .filter(|a| !a.email.eq_ignore_ascii_case(&org.email))
-            .map(|a| a.email.clone())
-            .collect();
-        if to.is_empty() {
-            return;
-        }
-        let mut event = node.clone();
-        if cancel {
-            event.replace("STATUS:CANCELLED".into());
-            let seq: i64 = event.text("SEQUENCE").parse().unwrap_or(0);
-            event.replace(format!("SEQUENCE:{}", seq + 1));
-        }
-        let mut cal = crate::calendar::tree::Node::new("VCALENDAR");
-        cal.push(format!("PRODID:-//Hyprlab//{}//EN", crate::APP_NAME));
-        cal.push("VERSION:2.0".into());
-        cal.push(format!("METHOD:{}", if cancel { "CANCEL" } else { "REQUEST" }));
-        for line in event.props() {
-            if let Some(tz) = line.param("TZID") {
-                if !cal.children.iter().any(|c| c.text("TZID") == tz) {
-                    if let Some(z) = crate::calendar::time::vtimezone(tz) {
-                        cal.children.push(z);
-                    }
-                }
-            }
-        }
-        cal.children.push(event);
-        let occ = self.preview(&draft.span);
-        let when = super::inspect::when_text(&occ);
-        let mut body = format!("{}\n{when}", draft.summary);
-        if !draft.location.is_empty() {
-            body.push_str(&format!("\n{}", draft.location));
-        }
-        if !draft.description.is_empty() {
-            body.push_str(&format!("\n\n{}", draft.description));
-        }
-        let _ = sender.output(CalendarOutput::Invite {
-            ics: cal.write(),
-            to,
-            summary: draft.summary.clone(),
-            body,
-            from: org.email,
-            cancel,
-        });
     }
 
     /// Ask which occurrences of a repeating event a change covers.
@@ -778,8 +721,15 @@ impl CalendarPage {
                         ask(i18n("Decline"), Ask::Answer("DECLINED".into())),
                     ]);
                 }
+                let mut people = Vec::new();
+                if self.can_invite(&o) {
+                    people.push(ask(i18n("Invite People…"), Ask::Invite).icon("contact-new-symbolic"));
+                }
                 if !o.comp.attendees.is_empty() {
-                    groups.push(vec![ask(i18n("Email Attendees"), Ask::Email).icon("mail-send-symbolic")]);
+                    people.push(ask(i18n("Email Attendees"), Ask::Email).icon("mail-send-symbolic"));
+                }
+                if !people.is_empty() {
+                    groups.push(people);
                 }
             }
             if writable {

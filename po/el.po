@@ -4880,6 +4880,9 @@ msgstr "Ίσως"
 msgid "Decline"
 msgstr "Απόρριψη"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "Αποστολή email στους συμμετέχοντες"
 
@@ -4999,12 +5002,6 @@ msgstr ""
 msgid "Invitees"
 msgstr "Προσκεκλημένοι"
 
-msgid "Add an address"
-msgstr "Προσθήκη διεύθυνσης"
-
-msgid "Organizer"
-msgstr "Διοργανωτής"
-
 msgid "URL"
 msgstr "URL"
 
@@ -5109,6 +5106,12 @@ msgstr "Δεν έχει δοθεί ακόμη απάντηση"
 
 msgid "{name} (you)"
 msgstr "{name} (εσείς)"
+
+msgid "Organizer"
+msgstr "Διοργανωτής"
+
+msgid "Add an address"
+msgstr "Προσθήκη διεύθυνσης"
 
 msgid "Name and Color"
 msgstr "Όνομα και χρώμα"

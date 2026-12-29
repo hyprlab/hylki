@@ -4457,6 +4457,9 @@ msgstr "可能"
 msgid "Decline"
 msgstr "拒绝"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "给参加者发邮件"
 
@@ -4570,12 +4573,6 @@ msgstr "共享该日历的其他人只能看到你正忙。"
 msgid "Invitees"
 msgstr "受邀者"
 
-msgid "Add an address"
-msgstr "添加地址"
-
-msgid "Organizer"
-msgstr "组织者"
-
 msgid "URL"
 msgstr "URL"
 
@@ -4677,6 +4674,12 @@ msgstr "尚未回复"
 
 msgid "{name} (you)"
 msgstr "{name}（你）"
+
+msgid "Organizer"
+msgstr "组织者"
+
+msgid "Add an address"
+msgstr "添加地址"
 
 msgid "Name and Color"
 msgstr "名称和颜色"

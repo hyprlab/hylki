@@ -306,6 +306,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -328,7 +331,4 @@ msgid "Mark as Completed"
 msgstr ""
 
 msgid "Overdue"
-msgstr ""
-
-msgid "Loading the calendar list"
 msgstr ""

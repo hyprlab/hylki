@@ -4624,6 +4624,9 @@ msgstr "Belki"
 msgid "Decline"
 msgstr "Reddet"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -4738,12 +4741,6 @@ msgstr ""
 msgid "Invitees"
 msgstr ""
 
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
-msgstr ""
-
 msgid "URL"
 msgstr ""
 
@@ -4847,6 +4844,12 @@ msgid "No answer yet"
 msgstr ""
 
 msgid "{name} (you)"
+msgstr ""
+
+msgid "Organizer"
+msgstr ""
+
+msgid "Add an address"
 msgstr ""
 
 msgid "Name and Color"

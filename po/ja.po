@@ -4668,6 +4668,9 @@ msgstr "仮承諾"
 msgid "Decline"
 msgstr "辞退"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "参加者にメール"
 
@@ -4783,12 +4786,6 @@ msgstr ""
 msgid "Invitees"
 msgstr "招待する相手"
 
-msgid "Add an address"
-msgstr "アドレスを追加"
-
-msgid "Organizer"
-msgstr "主催者"
-
 msgid "URL"
 msgstr "URL"
 
@@ -4890,6 +4887,12 @@ msgstr "未回答"
 
 msgid "{name} (you)"
 msgstr "{name}（自分）"
+
+msgid "Organizer"
+msgstr "主催者"
+
+msgid "Add an address"
+msgstr "アドレスを追加"
 
 msgid "Name and Color"
 msgstr "名前と色"

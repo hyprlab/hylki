@@ -234,6 +234,9 @@ msgstr ""
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Could not delete “{title}”: {calendar} kept it"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Add a contact with the + button, or import vCard or CSV files. The addres
 msgstr ""
 
 msgid "One Color"
-msgstr ""
-
-msgid "Import All…"
 msgstr ""

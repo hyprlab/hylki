@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Import into"
+msgstr ""
+
 msgid "Search names and addresses"
 msgstr ""
 
@@ -322,7 +325,4 @@ msgid "Directory"
 msgstr ""
 
 msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Members"
 msgstr ""

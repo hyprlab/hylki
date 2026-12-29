@@ -35,6 +35,8 @@ mod grid_draw;
 mod guest;
 mod import;
 mod inspect;
+mod invitees;
+mod mailing;
 mod manage;
 pub(crate) use import::Incoming;
 mod month;

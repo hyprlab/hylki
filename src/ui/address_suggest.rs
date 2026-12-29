@@ -60,7 +60,20 @@ fn matches_for(all: &[Suggestion], text: &str) -> Vec<Suggestion> {
 
 /// Give `row` the composer's address suggestions. `own` are the accounts'
 /// (name, address) pairs, which the suggestions rank last.
-pub(super) fn attach(row: &adw::EntryRow, own: Vec<(String, String)>) {
+pub(crate) fn attach(row: &adw::EntryRow, own: Vec<(String, String)>) {
+    attach_with(row, own, |row, sug| {
+        row.set_text(&complete_text(&row.text(), &sug.email));
+        row.set_position(-1);
+    });
+}
+
+/// The same for a row that does something else with the suggestion chosen:
+/// `pick` gets it, and may rewrite the row's text.
+pub(crate) fn attach_with(
+    row: &adw::EntryRow,
+    own: Vec<(String, String)>,
+    pick: impl Fn(&adw::EntryRow, &Suggestion) + 'static,
+) {
     let all: Rc<RefCell<Vec<Suggestion>>> = Rc::default();
     {
         let all = all.clone();
@@ -91,10 +104,10 @@ pub(super) fn attach(row: &adw::EntryRow, own: Vec<(String, String)>) {
 
     let accept = {
         let (row, popover, busy) = (row.clone(), popover.clone(), busy.clone());
+        let pick = Rc::new(pick);
         move |sug: &Suggestion| {
             busy.set(true);
-            row.set_text(&complete_text(&row.text(), &sug.email));
-            row.set_position(-1);
+            pick(&row, sug);
             busy.set(false);
             popover.popdown();
         }

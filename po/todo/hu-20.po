@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Book"
+msgstr ""
+
 msgid "Certificate"
 msgstr ""
 
@@ -334,8 +337,3 @@ msgstr ""
 
 msgid "Could not rename the address book: {e}"
 msgstr ""
-
-msgid "{n} contact was not copied: {e}"
-msgid_plural "{n} contacts were not copied: {e}"
-msgstr[0] ""
-msgstr[1] ""

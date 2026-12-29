@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Add message text"
+msgstr ""
+
 msgid "S/MIME Certificates"
 msgstr ""
 
@@ -316,7 +319,4 @@ msgid "Click an action to give it a single key, or one held with Ctrl or Alt. Th
 msgstr ""
 
 msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-
-msgid "Press a key for “{action}”."
 msgstr ""

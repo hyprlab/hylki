@@ -4789,6 +4789,9 @@ msgstr "Quizás"
 msgid "Decline"
 msgstr "Rechazar"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "Asistentes por correo electrónico"
 
@@ -4903,12 +4906,6 @@ msgstr "Quienes comparten el calendario solo ven que está ocupado."
 msgid "Invitees"
 msgstr "Invitados"
 
-msgid "Add an address"
-msgstr "Añadir una dirección"
-
-msgid "Organizer"
-msgstr "Organizador"
-
 msgid "URL"
 msgstr "URL"
 
@@ -5013,6 +5010,12 @@ msgstr "Sin respuesta todavía"
 
 msgid "{name} (you)"
 msgstr "{name} (usted)"
+
+msgid "Organizer"
+msgstr "Organizador"
+
+msgid "Add an address"
+msgstr "Añadir una dirección"
 
 msgid "Name and Color"
 msgstr "Nombre y color"

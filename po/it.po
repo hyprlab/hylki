@@ -4636,6 +4636,9 @@ msgstr "Forse"
 msgid "Decline"
 msgstr "Rifiuta"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -4750,12 +4753,6 @@ msgstr ""
 msgid "Invitees"
 msgstr "Invitati"
 
-msgid "Add an address"
-msgstr "Aggiungi indirizzo"
-
-msgid "Organizer"
-msgstr "Organizzatore"
-
 msgid "URL"
 msgstr ""
 
@@ -4860,6 +4857,12 @@ msgstr "Nessuna risposta"
 
 msgid "{name} (you)"
 msgstr "{name} (tu)"
+
+msgid "Organizer"
+msgstr "Organizzatore"
+
+msgid "Add an address"
+msgstr "Aggiungi indirizzo"
 
 msgid "Name and Color"
 msgstr "Nome e Colore"

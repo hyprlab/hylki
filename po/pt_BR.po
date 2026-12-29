@@ -4784,6 +4784,9 @@ msgstr "Talvez"
 msgid "Decline"
 msgstr "Recusar"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "Enviar email aos participantes"
 
@@ -4900,12 +4903,6 @@ msgstr ""
 msgid "Invitees"
 msgstr "Convidados"
 
-msgid "Add an address"
-msgstr "Adicionar um endereço"
-
-msgid "Organizer"
-msgstr "Organizador"
-
 msgid "URL"
 msgstr "URL"
 
@@ -5010,6 +5007,12 @@ msgstr "Ainda sem resposta"
 
 msgid "{name} (you)"
 msgstr "{name} (eu)"
+
+msgid "Organizer"
+msgstr "Organizador"
+
+msgid "Add an address"
+msgstr "Adicionar um endereço"
 
 msgid "Name and Color"
 msgstr "Nome e cor"

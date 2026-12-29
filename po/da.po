@@ -4660,6 +4660,9 @@ msgstr "Måske"
 msgid "Decline"
 msgstr "Afvis"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "Send mail til deltagere"
 
@@ -4774,12 +4777,6 @@ msgstr "Andre, der deler kalenderen, kan kun se, at du er optaget."
 msgid "Invitees"
 msgstr "Inviterede"
 
-msgid "Add an address"
-msgstr "Tilføj en adresse"
-
-msgid "Organizer"
-msgstr "Arrangør"
-
 msgid "URL"
 msgstr "URL"
 
@@ -4884,6 +4881,12 @@ msgstr "Intet svar endnu"
 
 msgid "{name} (you)"
 msgstr "{name} (dig)"
+
+msgid "Organizer"
+msgstr "Arrangør"
+
+msgid "Add an address"
+msgstr "Tilføj en adresse"
 
 msgid "Name and Color"
 msgstr "Navn og farve"

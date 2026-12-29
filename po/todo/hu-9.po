@@ -171,6 +171,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -282,12 +285,6 @@ msgstr ""
 msgid "Invitees"
 msgstr ""
 
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
-msgstr ""
-
 msgid "URL"
 msgstr ""
 
@@ -325,4 +322,7 @@ msgid "fifth"
 msgstr ""
 
 msgid "Calendar color"
+msgstr ""
+
+msgid "Not supported by {provider}"
 msgstr ""

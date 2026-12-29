@@ -4767,6 +4767,9 @@ msgstr "Možná"
 msgid "Decline"
 msgstr "Odmítnout"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "Poslat e-mail účastníkům"
 
@@ -4882,12 +4885,6 @@ msgstr "Ostatní, se kterými kalendář sdílíte, uvidí pouze, že máte obsa
 msgid "Invitees"
 msgstr "Pozvaní"
 
-msgid "Add an address"
-msgstr "Přidat adresu"
-
-msgid "Organizer"
-msgstr "Organizátor"
-
 msgid "URL"
 msgstr "URL"
 
@@ -4995,6 +4992,12 @@ msgstr "Zatím bez odpovědi"
 
 msgid "{name} (you)"
 msgstr "{name} (vy)"
+
+msgid "Organizer"
+msgstr "Organizátor"
+
+msgid "Add an address"
+msgstr "Přidat adresu"
 
 msgid "Name and Color"
 msgstr "Název a barva"

@@ -262,7 +262,7 @@ impl ActionList {
         kind.add_suffix(&trash);
         let forward = adw::EntryRow::new();
         forward.set_title(&i18n("Addresses, separated by commas"));
-        super::address_suggest::attach(&forward, self.own.clone());
+        crate::ui::address_suggest::attach(&forward, self.own.clone());
         let move_to = MoveRows::new(&self.changed);
         let path = if init == ActionKind::Move { value } else { "" };
         move_to.fill(self.dests.borrow().clone(), email, path);

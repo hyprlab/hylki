@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Compose in a window"
+msgstr ""
+
 msgid "New message from a template"
 msgstr ""
 
@@ -332,6 +335,3 @@ msgid_plural "{n} messages selected"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "Verification code:"
-msgstr ""
