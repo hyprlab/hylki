@@ -52,9 +52,6 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -335,4 +332,7 @@ msgid "Sign with S/MIME"
 msgstr ""
 
 msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
 msgstr ""

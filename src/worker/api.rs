@@ -81,6 +81,19 @@ pub(crate) enum Stored {
     AlreadyThere,
 }
 
+/// Which messages of the Outbox to try.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum FlushWhat {
+    /// This one, whatever its time: the user asked, or its time has come.
+    One(u32),
+    /// Every one that is due: the user asked.
+    All,
+    /// Those that waited for a connection, now that there is one. One the
+    /// server refused is left until the user asks: it would be refused again
+    /// and reported at every return of the network (#896).
+    Waiting,
+}
+
 #[derive(Debug)]
 pub(crate) enum MailRequest {
     /// Load the message summaries for a folder.
@@ -265,8 +278,8 @@ pub(crate) enum MailRequest {
         /// send nobody is watching.
         ticket: u64,
     },
-    /// Try the Outbox again now (a queued message, or every one of them).
-    FlushOutbox { id: Option<u32> },
+    /// Try the Outbox again now.
+    FlushOutbox { what: FlushWhat },
     /// Load the Outbox for display.
     LoadOutbox,
     /// Discard a queued message without sending it.

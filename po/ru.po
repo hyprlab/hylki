@@ -5104,9 +5104,6 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -6412,6 +6409,9 @@ msgstr "Адресная книга"
 
 msgid "Looking for address books on {name}…"
 msgstr "Ищем адресные книги на {name}…"
+
+msgid "Read-only"
+msgstr ""
 
 msgid "Edit Group"
 msgstr "Редактировать группу"
@@ -10077,9 +10077,6 @@ msgstr ""
 
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Всё ещё не удаётся отправить «{subject}»: {e}"
 
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "

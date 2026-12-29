@@ -11,7 +11,7 @@ use crate::ui::message_list::MessageListInput;
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::notifications::NotifyInput;
 use crate::ui::sidebar::SidebarInput;
-use crate::worker::{self, MailRequest};
+use crate::worker::{self, FlushWhat, MailRequest};
 
 use super::demo::demo_mode;
 use super::folders::fit_to_account;
@@ -536,7 +536,7 @@ impl AppModel {
                     .map(|(id, _)| *id)
                     .collect();
                 for account_id in queued {
-                    self.send_to(account_id, MailRequest::FlushOutbox { id: None });
+                    self.send_to(account_id, MailRequest::FlushOutbox { what: FlushWhat::Waiting });
                 }
             }
 

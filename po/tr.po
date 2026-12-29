@@ -5045,9 +5045,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -6354,6 +6351,9 @@ msgstr "Adres Defteri"
 
 msgid "Looking for address books on {name}…"
 msgstr "{name} üzerinde adres defterleri aranıyor…"
+
+msgid "Read-only"
+msgstr ""
 
 msgid "Edit Group"
 msgstr "Grubu Düzenle"
@@ -9974,9 +9974,6 @@ msgstr ""
 
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "“{subject}” yine de gönderilemedi: {e}"
 
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "

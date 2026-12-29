@@ -15,7 +15,9 @@ use crate::worker::graph::index::GraphState;
 use crate::worker::graph::messages::{ICON_INDEX, LAST_VERB};
 use crate::worker::graph::ops::graph_patch_message;
 use crate::worker::outbox::{due_outbox_items, emit_outbox, note_answered, raw_in_reply_to};
-use crate::worker::{answered_copies, blocking, offline_text, OutgoingMessage, WorkerEvent};
+use crate::worker::{
+    answered_copies, blocking, offline_text, FlushWhat, OutgoingMessage, WorkerEvent,
+};
 
 /// Send over Graph: `sendMail` takes the same raw MIME `build_email` produces
 /// and files the Sent copy itself.
@@ -87,12 +89,12 @@ pub(super) async fn graph_flush_outbox(
     cache: Option<&Cache>,
     account_id: u32,
     account: &AccountConfig,
-    id: Option<u32>,
+    what: FlushWhat,
     state: &mut GraphState,
     emit: &impl Fn(WorkerEvent),
 ) {
     let Some(cache) = cache else { return };
-    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, what));
     if items.is_empty() {
         return;
     }

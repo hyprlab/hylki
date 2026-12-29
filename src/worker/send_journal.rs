@@ -124,7 +124,7 @@ mod tests {
 
     use crate::worker::outbox::{drop_superseded_outbox, due_outbox_items, send_failed};
     use crate::worker::test_support::{sample_account, sample_outgoing};
-    use crate::worker::WorkerEvent;
+    use crate::worker::{FlushWhat, WorkerEvent};
 
     /// Every test cache numbers its Outbox from 1, and what is in hand is
     /// the process's: these tests take turns.
@@ -163,12 +163,12 @@ mod tests {
         assert_eq!(cache.outbox_items(1).len(), 1);
         assert!(in_hand(id));
         assert!(listed(&cache).is_empty());
-        assert!(due_outbox_items(&cache, 1, None).is_empty());
-        assert!(due_outbox_items(&cache, 1, Some(id)).is_empty());
+        assert!(due_outbox_items(&cache, 1, FlushWhat::Waiting).is_empty());
+        assert!(due_outbox_items(&cache, 1, FlushWhat::One(id)).is_empty());
         // What a crash leaves: an ordinary queued message.
         release(id);
         assert_eq!(listed(&cache).len(), 1);
-        assert_eq!(due_outbox_items(&cache, 1, None).len(), 1);
+        assert_eq!(due_outbox_items(&cache, 1, FlushWhat::Waiting).len(), 1);
     }
 
     #[test]

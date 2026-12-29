@@ -342,5 +342,5 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Read-only"
+msgid "Subscriptions"
 msgstr ""

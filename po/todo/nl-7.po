@@ -14,9 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
 msgid "Rename a book here, or switch it off to leave it out."
 msgstr ""
 
@@ -57,6 +54,9 @@ msgid "Off removes it from the sidebar."
 msgstr ""
 
 msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "Read-only"
 msgstr ""
 
 msgid "The name is used here only."

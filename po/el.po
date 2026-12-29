@@ -5312,9 +5312,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] "Ημερολόγια: {n} κρυφά"
 msgstr[1] "Ημερολόγια: {n} κρυφά"
 
-msgid "Read-only"
-msgstr "Μόνο για ανάγνωση"
-
 msgid "Subscriptions"
 msgstr "Συνδρομές"
 
@@ -6705,6 +6702,9 @@ msgstr "Βιβλίο διευθύνσεων"
 
 msgid "Looking for address books on {name}…"
 msgstr "Αναζήτηση καταλόγων διευθύνσεων στο {name}…"
+
+msgid "Read-only"
+msgstr "Μόνο για ανάγνωση"
 
 msgid "Edit Group"
 msgstr "Επεξεργασία ομάδας"
@@ -10490,9 +10490,6 @@ msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
 "Δεν ήταν δυνατή η αποστολή του «{subject}»: {e}. Το μήνυμα βρίσκεται στα "
 "εξερχόμενα."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Εξακολουθεί να μην είναι δυνατή η αποστολή του «{subject}»: {e}"
 
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "

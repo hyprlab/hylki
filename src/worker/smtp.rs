@@ -8,6 +8,7 @@ use crate::config::AccountConfig;
 use crate::worker::auth::{fetch_oauth_token, oauth_user, sign_in_password};
 use crate::worker::compose::build::build_email;
 use crate::worker::compose::editable::with_bcc;
+use crate::worker::compose::recipients::each_once;
 use crate::worker::tls::is_loopback_host;
 use crate::worker::{offline_text, OutgoingMessage};
 
@@ -184,6 +185,8 @@ pub(super) async fn send_raw_smtp(
     if !crate::desktop::power::reaches(&host) {
         return Err(offline_text().into());
     }
+    let envelope =
+        &lettre::address::Envelope::new(envelope.from().cloned(), each_once(envelope.to()))?;
     let mailer = smtp_transport(account, alias).await?;
     // The SMTP leg for the console: size and recipient count, then the verdict.
     tracing::debug!(

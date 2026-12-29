@@ -9,6 +9,7 @@ use crate::i18n::i18n;
 use crate::worker::bcc_copies::flush_failed;
 use crate::worker::compose::build::build_email;
 use crate::worker::compose::editable::{queued_with_bcc, with_bcc};
+use crate::worker::compose::recipients::each_once;
 use crate::worker::jmap::index::JmapState;
 use crate::worker::jmap::messages::jmap_get_messages;
 use crate::worker::jmap::ops::{jmap_destroy_all, jmap_patch_message, IMPORT_REFUSED};
@@ -16,12 +17,14 @@ use crate::worker::jmap::wire::{
     args, call, jmap_call, jmap_upload, JmapSession, CAP_CORE, CAP_MAIL, CAP_SUBMISSION,
 };
 use crate::worker::outbox::{due_outbox_items, emit_outbox, note_answered, raw_in_reply_to};
-use crate::worker::{answered_copies, blocking, reply_copy_path, OutgoingMessage, WorkerEvent};
+use crate::worker::{
+    answered_copies, blocking, reply_copy_path, FlushWhat, OutgoingMessage, WorkerEvent,
+};
 
 /// How a refused EmailSubmission starts its error. Every `notCreated` type
 /// there (invalidRecipients, forbiddenToSend and the rest) is final, so the
 /// message goes back to the composer rather than to the Outbox (#368).
-pub(super) const SUBMISSION_REFUSED: &str = "the server refused to send it";
+pub(crate) const SUBMISSION_REFUSED: &str = "the server refused to send it";
 
 /// The account's sending identities, as the server lists them.
 pub(super) fn jmap_identities(s: &JmapSession) -> Result<Vec<serde_json::Value>, String> {
@@ -150,7 +153,7 @@ pub(super) fn jmap_submit(
     let email_id = jmap_import(s, &blob, sent_mailbox)?;
     let envelope = serde_json::json!({
         "mailFrom": { "email": from },
-        "rcptTo": rcpts.iter().map(|r| serde_json::json!({ "email": r })).collect::<Vec<_>>(),
+        "rcptTo": each_once(rcpts).iter().map(|r| serde_json::json!({ "email": r })).collect::<Vec<_>>(),
     });
     let submitted = jmap_call(
         s,
@@ -344,12 +347,12 @@ pub(super) async fn jmap_flush_outbox(
     cache: Option<&Cache>,
     account_id: u32,
     account: &AccountConfig,
-    id: Option<u32>,
+    what: FlushWhat,
     state: &mut JmapState,
     emit: &impl Fn(WorkerEvent),
 ) {
     let Some(cache) = cache else { return };
-    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, what));
     if items.is_empty() {
         return;
     }

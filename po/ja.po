@@ -5082,9 +5082,6 @@ msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
 msgstr[0] "カレンダー：{n}個を非表示"
 
-msgid "Read-only"
-msgstr "読み取り専用"
-
 msgid "Subscriptions"
 msgstr "購読中"
 
@@ -6409,6 +6406,9 @@ msgstr "アドレス帳"
 
 msgid "Looking for address books on {name}…"
 msgstr "{name} のアドレス帳を検索中…"
+
+msgid "Read-only"
+msgstr "読み取り専用"
 
 msgid "Edit Group"
 msgstr "グループを編集"
@@ -10054,9 +10054,6 @@ msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
 "「{subject}」を送信できませんでした（{e}）。メッセージは送信トレイにありま"
 "す。"
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "再試行しても「{subject}」を送信できませんでした：{e}"
 
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "

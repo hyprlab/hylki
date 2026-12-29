@@ -389,12 +389,12 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
             } => self.on_send(message, ticket).await,
             MailRequest::LoadOutbox => emit_outbox(cache.as_ref(), account_id, emit),
             MailRequest::DeleteOutbox { id } => delete_queued(cache.as_ref(), account_id, id, emit),
-            MailRequest::FlushOutbox { id } => {
+            MailRequest::FlushOutbox { what } => {
                 graph_flush_outbox(
                     cache.as_ref(),
                     account_id,
                     &self.account,
-                    id,
+                    what,
                     &mut self.state,
                     emit,
                 )

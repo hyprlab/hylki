@@ -24,7 +24,7 @@ use crate::worker::outbox::{
     raw_in_reply_to,
 };
 use crate::worker::smtp::{send_raw_smtp, smtp_refused};
-use crate::worker::{answered_copies, reply_copy_path, WorkerEvent};
+use crate::worker::{answered_copies, reply_copy_path, FlushWhat, WorkerEvent};
 
 /// Mark what a sent message answered (#454): `\Answered` on the original
 /// of a reply, `$Forwarded` on that of a forward. A mailbox that takes no
@@ -77,8 +77,7 @@ pub(super) async fn file_sent_copy(
         .map(|()| Some(path.to_string()))
 }
 
-/// Try the queue: one message when `id` is given, otherwise all of them, oldest
-/// first. A message that goes out is copied to Sent and dropped from the queue;
+/// Try the queue, or the part of it `what` says, oldest first. A message that goes out is copied to Sent and dropped from the queue;
 /// one that fails again keeps its place with the new reason recorded. `loud`
 /// reports failures to the UI — background sweeps stay quiet, since the user did
 /// not ask for anything and already knows the message is waiting.
@@ -86,7 +85,7 @@ pub(in crate::worker) async fn flush_outbox(
     cache: Option<&Cache>,
     account_id: u32,
     account: &AccountConfig,
-    id: Option<u32>,
+    what: FlushWhat,
     session: &mut Option<ImapSession>,
     use_envelope: &mut bool,
     emit: &impl Fn(WorkerEvent),
@@ -94,7 +93,7 @@ pub(in crate::worker) async fn flush_outbox(
 ) {
     let Some(cache) = cache else { return };
     file_pending_sent_copies(cache, account_id, account, session, use_envelope, emit).await;
-    let mut items = VecDeque::from(due_outbox_items(cache, account_id, id));
+    let mut items = VecDeque::from(due_outbox_items(cache, account_id, what));
     if items.is_empty() {
         return;
     }
@@ -521,7 +520,7 @@ mod tests {
                 Some(&cache),
                 1,
                 &account,
-                None,
+                FlushWhat::Waiting,
                 &mut session,
                 &mut use_envelope,
                 &|_| {},
@@ -535,7 +534,7 @@ mod tests {
                 Some(&cache),
                 1,
                 &account,
-                None,
+                FlushWhat::Waiting,
                 &mut session,
                 &mut use_envelope,
                 &|_| {},

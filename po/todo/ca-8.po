@@ -200,9 +200,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] ""
 msgstr[1] ""
 
-msgid "Read-only"
-msgstr ""
-
 msgid "Subscriptions"
 msgstr ""
 
@@ -344,4 +341,7 @@ msgid "Coming Up shows"
 msgstr ""
 
 msgid "First day of the week"
+msgstr ""
+
+msgid "As the system has it"
 msgstr ""

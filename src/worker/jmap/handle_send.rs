@@ -16,7 +16,7 @@ use crate::worker::jmap::wire::{jmap_base_url, jmap_session, JmapSession};
 use crate::worker::outbox::{
     drop_superseded_outbox, emit_outbox, schedule_send, send_failed, waits_for_network,
 };
-use crate::worker::{blocking, offline_text, OutgoingMessage, WorkerEvent};
+use crate::worker::{blocking, offline_text, FlushWhat, OutgoingMessage, WorkerEvent};
 
 /// Remove the draft a sent message was written in, if it is this account's,
 /// and list Drafts again.
@@ -231,7 +231,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                     cache.as_ref(),
                     account_id,
                     account,
-                    Some(id),
+                    FlushWhat::One(id),
                     state,
                     emit,
                 )
@@ -304,14 +304,14 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     }
 
     /// Try the Outbox now, one message or all of them.
-    pub(super) async fn on_flush_outbox(&mut self, id: Option<u32>) {
+    pub(super) async fn on_flush_outbox(&mut self, what: FlushWhat) {
         let account_id = self.account_id;
         let account = &self.account;
         let cache = &self.cache;
         let state = &mut self.state;
         let emit = &self.emit;
         if let Some(s) = jmap_session(account, state, emit).await {
-            jmap_flush_outbox(&s, cache.as_ref(), account_id, account, id, state, emit).await;
+            jmap_flush_outbox(&s, cache.as_ref(), account_id, account, what, state, emit).await;
         }
     }
 }

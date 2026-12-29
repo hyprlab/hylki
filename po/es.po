@@ -5215,9 +5215,6 @@ msgid_plural "Calendars: {n} hidden"
 msgstr[0] "Calendarios: {n} ocultos"
 msgstr[1] "Calendarios: {n} ocultos"
 
-msgid "Read-only"
-msgstr "Solo lectura"
-
 msgid "Subscriptions"
 msgstr "Suscripciones"
 
@@ -6571,6 +6568,9 @@ msgstr "Libreta de direcciones"
 
 msgid "Looking for address books on {name}…"
 msgstr "Buscando libretas de direcciones en {name}…"
+
+msgid "Read-only"
+msgstr "Solo lectura"
 
 msgid "Edit Group"
 msgstr "Editar grupo"
@@ -10294,9 +10294,6 @@ msgstr ""
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
 "No se pudo enviar «{subject}»: {e}. El mensaje está en la bandeja de salida."
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "Todavía no se pudo enviar «{subject}»: {e}"
 
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "

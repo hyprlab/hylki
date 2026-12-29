@@ -20,7 +20,7 @@ use crate::worker::imap::send::flush_outbox;
 use crate::worker::imap::stream::ImapIo;
 use crate::worker::imap::watch::{watch_folder, FolderWatch};
 use crate::worker::preempt::{reorder_reader_loads, superseded};
-use crate::worker::{MailRequest, WorkerEvent};
+use crate::worker::{FlushWhat, MailRequest, WorkerEvent};
 
 pub(super) mod backfill;
 mod bodies;
@@ -370,7 +370,7 @@ impl<E: Emit> ImapWorker<E> {
                     self.cache.as_ref(),
                     self.account_id,
                     &self.account,
-                    None,
+                    FlushWhat::Waiting,
                     &mut self.session,
                     &mut self.use_envelope,
                     &self.emit,

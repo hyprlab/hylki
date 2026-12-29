@@ -46,6 +46,20 @@ pub(crate) struct OutboxItem {
 }
 
 impl OutboxItem {
+    /// Whether the server turned the message itself down the last time, so
+    /// that sending it again as it is gets the same answer. Read from the
+    /// reason kept with it, which messages queued by an earlier Hylki have
+    /// too: an SMTP 5xx other than a failed sign-in (see `smtp_refused`), or
+    /// a JMAP submission refused.
+    pub(crate) fn refused(&self) -> bool {
+        self.last_error
+            .strip_prefix("permanent error (")
+            .is_some_and(|code| !code.starts_with("53"))
+            || self
+                .last_error
+                .starts_with(crate::worker::SUBMISSION_REFUSED)
+    }
+
     /// "Waiting since 10 minutes ago" — what the reader shows where a received
     /// message shows its date, since an unsent message has no send time yet.
     pub(crate) fn waiting_label(queued_at: i64) -> String {

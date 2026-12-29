@@ -4863,9 +4863,6 @@ msgid "Calendars: {n} hidden"
 msgid_plural "Calendars: {n} hidden"
 msgstr[0] "日历：已隐藏 {n} 个"
 
-msgid "Read-only"
-msgstr "只读"
-
 msgid "Subscriptions"
 msgstr "订阅"
 
@@ -6121,6 +6118,9 @@ msgstr "地址簿"
 
 msgid "Looking for address books on {name}…"
 msgstr "正在 {name} 上查找地址簿…"
+
+msgid "Read-only"
+msgstr "只读"
 
 msgid "Edit Group"
 msgstr "编辑群组"
@@ -9668,9 +9668,6 @@ msgstr "无法从密钥环读取 {email} 的密码（{e}）。下次连接时会
 
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr "无法发送“{subject}”：{e}。它已在发件箱中。"
-
-msgid "Still could not send “{subject}”: {e}"
-msgstr "仍无法发送“{subject}”：{e}"
 
 msgid ""
 "An encrypted message with Bcc recipients is sent from the Outbox, which "

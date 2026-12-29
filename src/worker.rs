@@ -56,7 +56,7 @@ pub(crate) use api::{
     begin_text_search, text_search_is_current, CalendarPart, FromFile, KeyringRead, MailFlag,
     MailRequest, OutgoingMessage, SeenMarks, Stored, WorkerEvent, TEXT_SEARCH_LIMIT,
 };
-pub(crate) use api::{ServerFound, ServerSearch};
+pub(crate) use api::{FlushWhat, ServerFound, ServerSearch};
 pub(crate) use auth::{forget_access_token, oauth_token_blocking};
 pub(crate) use compose::build::sent_body_preview;
 pub(crate) use compose::editable::{addr_list, decrypt_draft, editable_from_raw, EditableMessage};
@@ -73,6 +73,7 @@ pub(crate) use imap::fetch_mode::readable_error;
 pub(crate) use imap::gmail::has_gmail_labels;
 pub(crate) use imap::keywords::is_system_keyword;
 use imap::run_imap;
+pub(crate) use jmap::SUBMISSION_REFUSED;
 use lane::cache_lane;
 use mock::run_mock;
 pub(crate) use outbox::{answered_copies, keep_after_stop, park_for_next_launch, reply_copy_path};

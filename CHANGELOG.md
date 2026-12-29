@@ -108,6 +108,14 @@
   5 seconds on such a book.
 - **Fixed: the note of an event or a task made from a plain-text message was
   one long line**. It keeps the line breaks of the message.
+- **Fixed: a message to someone named twice could not be sent** with Yahoo
+  (#896, reported by DarkStarCrashes123). With the same address in both To and
+  Cc, or typed twice, Yahoo answered "Recipient already specified". Each
+  address is now given to the server once.
+- **A message the server refused is no longer tried again by itself** (#896).
+  It stays in the Outbox, but Hylki does not send it again and report the same
+  error each time the network comes back. Send it from the Outbox once you have
+  changed it, or delete it there.
 - **Hylki is now described as "A GNOME-native email client"** in the setup
   wizard, About, the app menu and the packages.
 
