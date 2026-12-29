@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.0-beta.4" date="2026-12-28" type="development">
+      <description>
+        <p>Big deletes on Yahoo and AOL reach Trash in full, and Delete Folder there no longer loses mail. Filters can move mail into another account, a message opens the complete contact form, and a padlock marks the address books you can't change. A signature that is only a picture is saved.</p>
+      </description>
+    </release>
     <release version="2.4.0-beta.3" date="2026-12-27" type="development">
       <description>
         <p>Contacts are synced again on Linux Mint once Evolution is gone, and Open Online Accounts opens there. The sidebar of a new install is whole, its text no longer flashes when an account reconnects, and View Source is in the View menu of a message.</p>
