@@ -75,7 +75,9 @@ fn add(group: &adw::PreferencesGroup, service: &'static dyn Service) {
             });
             return;
         }
-        let own = app.text().trim().to_string();
+        // The build's own app wins over an ID entered before it had one: the
+        // entry is hidden by then, so nobody could clear it.
+        let own = if service.client_id().is_empty() { app.text().trim().to_string() } else { String::new() };
         app.set_sensitive(false);
         row.set_subtitle(&i18n("Waiting for the sign-in in your browser…"));
         gtk::glib::spawn_future_local(async move {
