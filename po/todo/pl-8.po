@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "deleted for good"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
 msgid "Add Action"
 msgstr ""
 
@@ -24,6 +30,9 @@ msgid "Addresses, separated by commas"
 msgstr ""
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Kept on the server; change it in your provider’s webmail."
@@ -93,9 +102,6 @@ msgid "ends with"
 msgstr ""
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Searched on the server; nothing is downloaded."
@@ -309,10 +315,4 @@ msgid "does not end with"
 msgstr ""
 
 msgid "Edit Smart Folder"
-msgstr ""
-
-msgid "Add Smart Folder"
-msgstr ""
-
-msgid "“All accounts” means those in All Inboxes."
 msgstr ""

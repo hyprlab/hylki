@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Send Now"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
 msgid "Sign with S/MIME"
 msgstr ""
 
@@ -314,10 +320,4 @@ msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
-msgstr ""
-
-msgid "Untagged"
-msgstr ""
-
-msgid "Select Group"
 msgstr ""

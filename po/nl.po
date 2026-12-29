@@ -3484,6 +3484,9 @@ msgstr "Doorsturen naar"
 msgid "Move to"
 msgstr "Verplaats naar"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "doorsturen naar {to}"
 
@@ -3492,6 +3495,9 @@ msgstr "gemarkeerd als gelezen"
 
 msgid "deleted for good"
 msgstr "voorgoed verwijderd"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3510,6 +3516,9 @@ msgid "Addresses, separated by commas"
 msgstr "Adressen, gescheiden door komma's"
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Bring this folder back to the sidebar"
@@ -3711,9 +3720,6 @@ msgid ", tagged {tag}"
 msgstr ", getagd {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -10495,12 +10501,9 @@ msgid "Search filters"
 msgstr "Zoekfilters"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Bestand of tag inkomende e-mail automatisch. Filters worden in elke Inbox "
-"uitgevoerd terwijl deze wordt gesynchroniseerd; Nu toepassen voert ze uit "
-"via de e-mail die er al is."
 
 msgid "Add Filter…"
 msgstr "Filter toevoegen…"

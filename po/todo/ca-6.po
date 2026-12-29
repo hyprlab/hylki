@@ -83,6 +83,9 @@ msgstr ""
 msgid "Forward to"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr ""
 
@@ -90,6 +93,9 @@ msgid "marked as read"
 msgstr ""
 
 msgid "deleted for good"
+msgstr ""
+
+msgid "stops later filters"
 msgstr ""
 
 msgid "Add Action"
@@ -102,6 +108,9 @@ msgid "Addresses, separated by commas"
 msgstr ""
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Default From address"
@@ -120,9 +129,6 @@ msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME
 msgstr ""
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Searched on the server; nothing is downloaded."
@@ -321,10 +327,4 @@ msgid "Mail Cache Cannot Be Unlocked"
 msgstr ""
 
 msgid "The key in the keyring does not open the mail kept on this computer. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail Cache Not Converted"
-msgstr ""
-
-msgid "The mail kept on this computer could not be converted, and was left as it was. Check that the disk has free space, then try again."
 msgstr ""

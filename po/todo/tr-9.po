@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Below the message they came with."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
 msgid "While it is on, the message list and the reader follow this page in place of their own settings."
 msgstr ""
 
@@ -316,10 +322,4 @@ msgid "Spreadsheet"
 msgstr ""
 
 msgid "Presentation"
-msgstr ""
-
-msgid "Pencil"
-msgstr ""
-
-msgid "Book"
 msgstr ""

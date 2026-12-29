@@ -113,16 +113,22 @@ msgstr ""
 msgid "Use this account"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
 msgstr ""
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Searched on the server; nothing is downloaded."
@@ -322,10 +328,4 @@ msgid "Edit Event"
 msgstr ""
 
 msgid "Event"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "{service} meeting"
 msgstr ""

@@ -3481,6 +3481,9 @@ msgstr "Şuraya ilet"
 msgid "Move to"
 msgstr "Şuraya taşı"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "{to} adresine iletir"
 
@@ -3489,6 +3492,9 @@ msgstr "okundu olarak işaretlendi"
 
 msgid "deleted for good"
 msgstr "kalıcı olarak silindi"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3507,6 +3513,9 @@ msgid "Addresses, separated by commas"
 msgstr "Virgülle ayrılmış adresler"
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Bring this folder back to the sidebar"
@@ -3710,9 +3719,6 @@ msgid ", tagged {tag}"
 msgstr ", {tag} etiketi eklendi"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -10473,12 +10479,9 @@ msgid "Search filters"
 msgstr "Arama süzgeçleri"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Gelen postaları otomatik olarak dosyalayın veya etiketleyin. Süzgeçler "
-"eşitlenirken her Gelen Kutusu'nda çalışır; Şimdi Uygula mevcut postalar "
-"üzerinde çalıştırır."
 
 msgid "Add Filter…"
 msgstr "Süzgeç Ekle…"

@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Your password is kept in the system keyring, never in plain text."
+msgstr ""
+
+msgid "Blocked Senders"
+msgstr ""
+
 msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
 msgstr ""
 
@@ -315,10 +321,4 @@ msgid "Plain Text"
 msgstr ""
 
 msgid "Always display in plain text"
-msgstr ""
-
-msgid "Formatted messages are not affected."
-msgstr ""
-
-msgid "A message’s text alone, without the sender’s layout, colors and fonts."
 msgstr ""

@@ -36,7 +36,7 @@ impl FiltersPage {
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Filters"),
                     set_description: Some(
-                        i18n("File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there.").as_str()
+                        i18n("Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder.").as_str()
                     ),
                     // At the header's end, like the other
                     // panels' buttons.

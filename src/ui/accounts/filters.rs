@@ -169,9 +169,6 @@ impl AccountsWindow {
             row.set_subtitle_lines(if named { 0 } else { 1 });
             let handle = gtk::Image::from_icon_name("list-drag-handle-symbolic");
             handle.add_css_class("dim-label");
-            handle.set_tooltip_text(Some(&i18n(
-                "Drag to reorder: the first filter that moves or deletes a message wins",
-            )));
             row.add_prefix(&handle);
             add_reorder(&row, i, sender, |from, to| AccountsInput::MoveFilter {
                 from,
@@ -529,6 +526,7 @@ impl AccountsWindow {
                 forward_to: acts.forward_to,
                 mark_read: acts.mark_read,
                 delete: acts.delete,
+                stop: acts.stop,
                 manual_only: manual_row.is_active(),
             };
             // A rule needs something to match and something to do.

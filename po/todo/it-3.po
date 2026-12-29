@@ -38,6 +38,15 @@ msgstr ""
 msgid "Passcode: {code}"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
+msgid "Filters below this one skip the message."
+msgstr ""
+
 msgid "Kept on the server; change it in your provider’s webmail."
 msgstr ""
 
@@ -51,9 +60,6 @@ msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME
 msgstr ""
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Searched on the server; nothing is downloaded."
@@ -321,10 +327,4 @@ msgid "The event was not saved. Could not create the {service} meeting: {e}"
 msgstr ""
 
 msgid "its account is no longer connected"
-msgstr ""
-
-msgid "Now, until {time}"
-msgstr ""
-
-msgid "{every} on day {days}"
 msgstr ""

@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Now, until {time}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
 msgid "Set Alias…"
 msgstr ""
 
@@ -321,10 +327,4 @@ msgid "Star or remove star"
 msgstr ""
 
 msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
 msgstr ""

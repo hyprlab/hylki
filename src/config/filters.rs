@@ -76,6 +76,9 @@ pub(crate) struct FilterRule {
     /// (Apply Now, Apply Filters, the key) uses the rule.
     #[serde(default, skip_serializing_if = "is_false")]
     pub(crate) manual_only: bool,
+    /// The rules after this one leave a matching message alone (#895).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) stop: bool,
 }
 
 fn is_zero_i64(v: &i64) -> bool {
@@ -256,6 +259,8 @@ struct FilterRuleDisk {
     delete: bool,
     #[serde(default, skip_serializing_if = "is_false")]
     manual_only: bool,
+    #[serde(default, skip_serializing_if = "is_false")]
+    stop: bool,
 }
 
 impl From<FilterRuleDisk> for FilterRule {
@@ -296,6 +301,7 @@ impl From<FilterRuleDisk> for FilterRule {
             mark_read: d.mark_read,
             delete,
             manual_only: d.manual_only,
+            stop: d.stop,
         }
     }
 }
@@ -332,6 +338,7 @@ impl From<FilterRule> for FilterRuleDisk {
             mark_read: r.mark_read,
             delete: r.delete,
             manual_only: r.manual_only,
+            stop: r.stop,
         }
     }
 }
@@ -548,6 +555,7 @@ impl FilterRule {
             mark_read: false,
             delete: false,
             manual_only: false,
+            stop: false,
         };
         rule.set_conditions(conditions);
         rule
@@ -608,13 +616,14 @@ impl FilterRule {
     }
 
     /// Whether the rule does anything to a match: files it, tags it,
-    /// forwards it, marks it read or deletes it.
+    /// forwards it, marks it read, deletes it or keeps later rules from it.
     pub(crate) fn has_action(&self) -> bool {
         !self.dest_path.is_empty()
             || !self.tag.is_empty()
             || !self.forward_to.is_empty()
             || self.mark_read
             || self.delete
+            || self.stop
     }
 
     /// Whether any condition looks the sender up in the address books.

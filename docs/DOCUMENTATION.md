@@ -1200,6 +1200,17 @@ end of the list. When the folder of a filter no longer exists, a later filter
 can still move the message but not delete it. When the filter moves mail to
 another account that can't be reached, the message waits for it.
 
+**Stop Processing**, an action under **Then** in a filter's editor, keeps the
+filters below it away from the messages it matches: they do not tag, mark,
+forward, move or delete them. A filter with no other action makes an
+exception. One that matches your manager's address, at the top of the list,
+leaves that mail in the Inbox whatever the filters below say. The filter stops
+only the filters of its own account.
+
+A change to the filters or their order counts at once, also for the mail
+already in the Inbox. In `filters.toml` the action is `stop = true`. A version
+of Hylki from before this option ignores it and runs the later filters too.
+
 ### Running filters by hand
 
 Filters run on each Inbox as it syncs. To run them over mail that is already

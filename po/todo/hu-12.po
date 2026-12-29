@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "In Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Outside your own domains"
+msgstr ""
+
 msgid "Not now"
 msgstr ""
 
@@ -310,10 +316,4 @@ msgid "More ways to save"
 msgstr ""
 
 msgid "Keep a copy in Templates to start new messages from"
-msgstr ""
-
-msgid "Save as Template"
-msgstr ""
-
-msgid "Send options"
 msgstr ""

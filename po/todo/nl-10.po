@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
 #. People and places.
 msgid "Person"
 msgstr ""
@@ -282,6 +288,9 @@ msgstr ""
 msgid "Could not add it to the calendar: {e}"
 msgstr ""
 
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
 msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
 
@@ -325,13 +334,4 @@ msgid "SMTP port (default 587)"
 msgstr ""
 
 msgid "Delete signature"
-msgstr ""
-
-msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
-msgstr ""
-
-msgid "Older version"
-msgstr ""
-
-msgid "Newer version"
 msgstr ""

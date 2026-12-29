@@ -3621,6 +3621,9 @@ msgstr "Reenviar a"
 msgid "Move to"
 msgstr "Mover a"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "reenvía a {to}"
 
@@ -3629,6 +3632,9 @@ msgstr "marcado como leído"
 
 msgid "deleted for good"
 msgstr "eliminado permanentemente"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3648,6 +3654,9 @@ msgstr "Direcciones separadas por comas"
 
 msgid "Permanently deletes the message."
 msgstr "Elimina el mensaje de forma permanente."
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Volver a mostrar esta carpeta en la barra lateral"
@@ -3851,9 +3860,6 @@ msgid ", tagged {tag}"
 msgstr ", etiquetado con {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -10823,12 +10829,9 @@ msgid "Search filters"
 msgstr "Buscar filtros"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Archiva o etiqueta automáticamente el correo entrante. Los filtros se "
-"ejecutan en cada Bandeja de entrada al sincronizarse; «Aplicar ahora» los "
-"ejecuta sobre el correo existente."
 
 msgid "Add Filter…"
 msgstr "Añadir filtro…"

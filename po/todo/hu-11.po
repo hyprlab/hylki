@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Subscribe to Calendar…"
+msgstr ""
+
+msgid "Import Events…"
+msgstr ""
+
 msgid "Add CalDAV Account…"
 msgstr ""
 
@@ -329,10 +335,4 @@ msgid "It has no recipients yet."
 msgstr ""
 
 msgid "Bcc, hidden from the others:"
-msgstr ""
-
-msgid "In Bcc: the other recipients will not see this address"
-msgstr ""
-
-msgid "Outside your own domains"
 msgstr ""

@@ -145,10 +145,16 @@ msgstr ""
 msgid "Passcode: {code}"
 msgstr ""
 
-msgid "only when you apply filters"
+msgid "Stop Processing"
 msgstr ""
 
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgid "stops later filters"
+msgstr ""
+
+msgid "Filters below this one skip the message."
+msgstr ""
+
+msgid "only when you apply filters"
 msgstr ""
 
 msgid "Run only when you apply filters"
@@ -315,13 +321,3 @@ msgstr ""
 
 msgid "Show the day's hours"
 msgstr ""
-
-msgid "{n} week"
-msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day"
-msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""

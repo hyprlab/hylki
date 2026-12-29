@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
 msgid "Projects"
 msgstr ""
 
@@ -177,6 +183,9 @@ msgid "The S/MIME certificate for {address} has no private key. Import the certi
 msgstr ""
 
 msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 
 msgid "Encrypt when possible"

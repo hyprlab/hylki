@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
+msgstr ""
+
+msgid "OneDrive signs in through the online account above. No password needed."
+msgstr ""
+
 msgid "Link expiry and passwords need Microsoft 365 or OneDrive for Business. A free personal OneDrive refuses links with either set."
 msgstr ""
 
@@ -320,10 +326,4 @@ msgid "Encrypt with S/MIME"
 msgstr ""
 
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "The original was encrypted. This message will be sent unencrypted."
 msgstr ""

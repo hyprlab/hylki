@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Add Smart Folder"
+msgstr ""
+
+msgid "“All accounts” means those in All Inboxes."
+msgstr ""
+
 msgid "Any tag"
 msgstr ""
 
@@ -337,9 +343,3 @@ msgid_plural "Loading calendars: {names}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "Could not save the change to {calendar}: {e}"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""

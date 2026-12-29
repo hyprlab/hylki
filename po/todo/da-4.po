@@ -16,6 +16,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "{n} week"
+msgid_plural "{n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day"
+msgid_plural "{n} days"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Coming Up shows"
 msgstr ""
 
@@ -312,10 +322,4 @@ msgid "The fingerprints match."
 msgstr ""
 
 msgid "The fingerprints do not match. Do not trust this key."
-msgstr ""
-
-msgid "Primary key"
-msgstr ""
-
-msgid "Subkey"
 msgstr ""

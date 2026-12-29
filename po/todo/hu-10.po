@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Cancelled"
+msgstr ""
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
 #. Who is invited.
 msgid "Invitees"
 msgstr ""
@@ -339,10 +345,4 @@ msgid "Online"
 msgstr ""
 
 msgid "New Calendar…"
-msgstr ""
-
-msgid "Subscribe to Calendar…"
-msgstr ""
-
-msgid "Import Events…"
 msgstr ""

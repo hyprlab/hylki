@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Show or hide the New Message button"
+msgstr ""
+
+msgid "Turn the classic layout on or off"
+msgstr ""
+
 msgid "Show or hide the day panel"
 msgstr ""
 
@@ -314,10 +320,4 @@ msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
 
 msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
 msgstr ""

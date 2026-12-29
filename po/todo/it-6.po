@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Footer"
+msgstr ""
+
+msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
+msgstr ""
+
 msgid "With “Ask each time”, the desktop asks before each link."
 msgstr ""
 
@@ -154,6 +160,9 @@ msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""
 
 msgid "{folder} in {account}"
+msgstr ""
+
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 
 msgid "Run every filter over the mail already in your inboxes"

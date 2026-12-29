@@ -3509,6 +3509,9 @@ msgstr "転送先"
 msgid "Move to"
 msgstr "移動先"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "{to}に転送"
 
@@ -3517,6 +3520,9 @@ msgstr "既読にする"
 
 msgid "deleted for good"
 msgstr "完全に削除"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3536,6 +3542,9 @@ msgstr "アドレス（半角カンマ区切り）"
 
 msgid "Permanently deletes the message."
 msgstr "メッセージを完全に削除します。"
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "このフォルダーをサイドバーに戻す"
@@ -3740,9 +3749,6 @@ msgid ", tagged {tag}"
 msgstr "、タグ「{tag}」を付ける"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -10581,12 +10587,9 @@ msgid "Search filters"
 msgstr "フィルターを検索"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"受信メールを自動で振り分けたり、タグを付けたりします。フィルターは受信トレイ"
-"の同期時に実行されます。「今すぐ適用」を選ぶと、すでに届いているメールにも適"
-"用できます。"
 
 msgid "Add Filter…"
 msgstr "フィルターを追加…"

@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Group"
+msgstr ""
+
+msgid "Send as Bcc"
+msgstr ""
+
 msgid "Members do not see each other’s addresses."
 msgstr ""
 
@@ -330,10 +336,4 @@ msgid "Open a message or mbox file"
 msgstr ""
 
 msgid "Turn conversation grouping on or off"
-msgstr ""
-
-msgid "Collapse or expand the sidebar"
-msgstr ""
-
-msgid "Show or hide the New Message button"
 msgstr ""

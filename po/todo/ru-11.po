@@ -13,6 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Reading {n} message…"
+msgid_plural "Reading {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "The connection stopped after an internal error."
+msgstr ""
+
 msgid "POP3 accounts do not keep drafts"
 msgstr ""
 
@@ -49,6 +58,9 @@ msgid "Choose Thunderbird’s Profile Folder"
 msgstr ""
 
 msgid "{folder} in {account}"
+msgstr ""
+
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 
 msgid "Run every filter over the mail already in your inboxes"

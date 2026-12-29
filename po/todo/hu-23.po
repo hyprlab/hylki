@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Formatted messages are not affected."
+msgstr ""
+
+msgid "A message’s text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
 msgid "Show Reader View switch in message header"
 msgstr ""
 

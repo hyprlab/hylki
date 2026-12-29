@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Month"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
 msgid "Search events"
 msgstr ""
 
@@ -316,10 +322,4 @@ msgid "Nothing confirms that the keys for {addresses} belong to them. If one is 
 msgstr ""
 
 msgid "OpenPGP Key"
-msgstr ""
-
-msgid "In Sequoia’s key store"
-msgstr ""
-
-msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
 msgstr ""

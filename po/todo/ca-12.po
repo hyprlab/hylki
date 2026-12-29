@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Sends nothing and stops asking"
+msgstr ""
+
+msgid "The sender’s key was taken from the message."
+msgstr ""
+
 msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
 msgstr ""
 
@@ -311,10 +317,4 @@ msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""
 
 msgid "Press a key for “{action}”."
-msgstr ""
-
-msgid "Set Shortcut"
-msgstr ""
-
-msgid "Remove Key"
 msgstr ""

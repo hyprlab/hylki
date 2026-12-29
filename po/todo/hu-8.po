@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
+msgstr ""
+
+msgid "From address"
+msgstr ""
+
+msgid "To or Cc"
+msgstr ""
+
 msgid "Reply-To address"
 msgstr ""
 
@@ -29,9 +38,6 @@ msgid "Sender is not in Contacts"
 msgstr ""
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Searched on the server; nothing is downloaded."
@@ -323,10 +329,4 @@ msgid "File"
 msgstr ""
 
 msgid "Sort and filter attachments"
-msgstr ""
-
-msgid "Size"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
 msgstr ""

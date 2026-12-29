@@ -244,10 +244,16 @@ msgstr ""
 msgid "Passcode: {code}"
 msgstr ""
 
-msgid "only when you apply filters"
+msgid "Stop Processing"
 msgstr ""
 
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgid "stops later filters"
+msgstr ""
+
+msgid "Filters below this one skip the message."
+msgstr ""
+
+msgid "only when you apply filters"
 msgstr ""
 
 msgid "Run only when you apply filters"
@@ -317,10 +323,4 @@ msgid "Online Meetings"
 msgstr ""
 
 msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Disconnect"
 msgstr ""

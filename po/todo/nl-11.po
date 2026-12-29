@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
+msgstr ""
+
+msgid "Older version"
+msgstr ""
+
+msgid "Newer version"
+msgstr ""
+
 msgid "Version {n} of {total}"
 msgstr ""
 

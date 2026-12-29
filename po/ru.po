@@ -3517,6 +3517,9 @@ msgstr "Переслать"
 msgid "Move to"
 msgstr "Переместить в"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "пересылает на {to}"
 
@@ -3525,6 +3528,9 @@ msgstr "помечено как прочитанное"
 
 msgid "deleted for good"
 msgstr "удалил навсегда"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3543,6 +3549,9 @@ msgid "Addresses, separated by commas"
 msgstr "Адреса через запятую"
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Bring this folder back to the sidebar"
@@ -3745,9 +3754,6 @@ msgid ", tagged {tag}"
 msgstr ", с тегом {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -10589,12 +10595,9 @@ msgid "Search filters"
 msgstr "Поиск фильтров"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Автоматически сохраняйте или помечайте входящую почту. Фильтры запускаются в "
-"каждом почтовом ящике во время синхронизации; Apply Now запускает их по уже "
-"имеющейся почте."
 
 msgid "Add Filter…"
 msgstr "Добавить фильтр…"

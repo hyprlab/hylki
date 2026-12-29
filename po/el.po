@@ -3682,6 +3682,9 @@ msgstr "Προώθηση προς"
 msgid "Move to"
 msgstr "Μετακίνηση στο"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "προωθεί προς {to}"
 
@@ -3690,6 +3693,9 @@ msgstr "επισημάνθηκε ως αναγνωσμένο"
 
 msgid "deleted for good"
 msgstr "διαγράφηκε οριστικά"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3709,6 +3715,9 @@ msgstr "Διευθύνσεις χωρισμένες με κόμματα"
 
 msgid "Permanently deletes the message."
 msgstr "Διαγράφει οριστικά το μήνυμα."
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Επαναφορά αυτού του φακέλου στην πλευρική στήλη"
@@ -3915,9 +3924,6 @@ msgid ", tagged {tag}"
 msgstr ", με ετικέτα {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -11034,12 +11040,9 @@ msgid "Search filters"
 msgstr "Αναζήτηση φίλτρων"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Αυτόματη αρχειοθέτηση ή επισήμανση εισερχόμενης αλληλογραφίας. Τα φίλτρα "
-"εκτελούνται στα Εισερχόμενα κατά τον συγχρονισμό· η επιλογή «Εφαρμογή τώρα» "
-"τα εκτελεί και στα υπάρχοντα μηνύματα."
 
 msgid "Add Filter…"
 msgstr "Προσθήκη φίλτρου…"

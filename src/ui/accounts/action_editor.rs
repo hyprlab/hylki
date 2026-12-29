@@ -1,5 +1,5 @@
 //! The "Then" part of the filter editor: one row per action a rule takes
-//! (Forward, Mark as Read, Move, Delete), added and removed on the page.
+//! (Forward, Mark as Read, Move, Delete, Stop Processing), added and removed on the page.
 
 use std::cell::RefCell;
 use std::rc::Rc;
@@ -16,14 +16,16 @@ pub(super) enum ActionKind {
     MarkRead,
     Move,
     Delete,
+    Stop,
 }
 
 impl ActionKind {
-    const ALL: [ActionKind; 4] = [
+    const ALL: [ActionKind; 5] = [
         ActionKind::Forward,
         ActionKind::MarkRead,
         ActionKind::Move,
         ActionKind::Delete,
+        ActionKind::Stop,
     ];
 
     /// The menu entry for this kind.
@@ -33,6 +35,7 @@ impl ActionKind {
             ActionKind::MarkRead => i18n("Mark as Read"),
             ActionKind::Move => i18n("Move to"),
             ActionKind::Delete => i18n("Delete"),
+            ActionKind::Stop => i18n("Stop Processing"),
         }
     }
 }
@@ -52,6 +55,9 @@ pub(super) fn action_summary(rule: &FilterRule) -> Vec<String> {
     }
     if rule.delete {
         parts.push(i18n("deleted for good"));
+    }
+    if rule.stop {
+        parts.push(i18n("stops later filters"));
     }
     parts
 }
@@ -245,6 +251,9 @@ impl ActionList {
         if rule.delete {
             self.add(ActionKind::Delete, "", "");
         }
+        if rule.stop {
+            self.add(ActionKind::Stop, "", "");
+        }
     }
 
     /// Add a row set to `init` with its value: the addresses of a Forward,
@@ -281,10 +290,10 @@ impl ActionList {
                 let chosen = ActionKind::ALL[kind.selected() as usize % ActionKind::ALL.len()];
                 forward.set_visible(chosen == ActionKind::Forward);
                 move_to.show(chosen == ActionKind::Move);
-                kind.set_subtitle(&if chosen == ActionKind::Delete {
-                    i18n("Permanently deletes the message.")
-                } else {
-                    String::new()
+                kind.set_subtitle(&match chosen {
+                    ActionKind::Delete => i18n("Permanently deletes the message."),
+                    ActionKind::Stop => i18n("Filters below this one skip the message."),
+                    _ => String::new(),
                 });
             }
         };
@@ -351,6 +360,7 @@ impl ActionList {
                     None => valid = false,
                 },
                 ActionKind::Delete => out.delete = true,
+                ActionKind::Stop => out.stop = true,
             }
         }
         if out.delete && !out.dest_path.is_empty() {
@@ -369,6 +379,7 @@ pub(super) struct Actions {
     /// The account `dest_path` is on, when it is not the rule's own.
     pub(super) dest_account: String,
     pub(super) delete: bool,
+    pub(super) stop: bool,
 }
 
 #[cfg(test)]
@@ -391,12 +402,14 @@ mod tests {
         r.forward_to = vec!["a@x.org".into(), "b@x.org".into()];
         r.mark_read = true;
         r.delete = true;
+        r.stop = true;
         assert_eq!(
             action_summary(&r),
             vec![
                 "forwards to a@x.org, b@x.org".to_string(),
                 "marked as read".to_string(),
-                "deleted for good".to_string()
+                "deleted for good".to_string(),
+                "stops later filters".to_string()
             ]
         );
     }

@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show New Message button"
+msgstr ""
+
+msgid "Refresh button position"
+msgstr ""
+
 msgid "Show folders on long press in rail"
 msgstr ""
 
@@ -316,10 +322,4 @@ msgid "Delete Old Messages…"
 msgstr ""
 
 msgid "Show each smart folder"
-msgstr ""
-
-msgid "Show each address book"
-msgstr ""
-
-msgid "Edit Smart Folder…"
 msgstr ""

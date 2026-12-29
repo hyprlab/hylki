@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Size"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
+msgstr ""
+
 msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
 msgstr ""
 
@@ -318,10 +324,4 @@ msgid "Confirmed"
 msgstr ""
 
 msgid "Tentative"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Others who share the calendar see only that you are busy."
 msgstr ""

@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
 msgid "Games"
 msgstr ""
 
@@ -144,6 +150,9 @@ msgid "Could not update messages: {e}"
 msgstr ""
 
 msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 
 msgid "Keys are managed under Encryption in the sidebar."

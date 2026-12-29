@@ -305,11 +305,11 @@ msgstr ""
 msgid "Forward to"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr ""
 
 msgid "marked as read"
-msgstr ""
-
-msgid "deleted for good"
 msgstr ""

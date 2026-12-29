@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Key (if the server asks for one)"
+msgstr ""
+
+msgid "It works: “{sent}” came back as “{back}”."
+msgstr ""
+
 msgid "Sign In"
 msgstr ""
 
@@ -271,7 +277,7 @@ msgstr ""
 msgid "{folder} in {account}"
 msgstr ""
 
-msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 
 msgid "Run every filter over the mail already in your inboxes"
@@ -338,10 +344,4 @@ msgid "SMTP port (default 587)"
 msgstr ""
 
 msgid "Sign in with an API token"
-msgstr ""
-
-msgid "For servers, like Fastmail, that take a token instead of a password."
-msgstr ""
-
-msgid "Advanced"
 msgstr ""

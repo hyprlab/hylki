@@ -42,10 +42,16 @@ msgstr ""
 msgid "Passcode: {code}"
 msgstr ""
 
-msgid "only when you apply filters"
+msgid "Stop Processing"
 msgstr ""
 
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgid "stops later filters"
+msgstr ""
+
+msgid "Filters below this one skip the message."
+msgstr ""
+
+msgid "only when you apply filters"
 msgstr ""
 
 msgid "Run only when you apply filters"
@@ -217,4 +223,7 @@ msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""

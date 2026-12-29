@@ -256,6 +256,9 @@ msgstr ""
 msgid "Forward to"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr ""
 
@@ -263,6 +266,9 @@ msgid "marked as read"
 msgstr ""
 
 msgid "deleted for good"
+msgstr ""
+
+msgid "stops later filters"
 msgstr ""
 
 msgid "Add Action"
@@ -275,6 +281,9 @@ msgid "Addresses, separated by commas"
 msgstr ""
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Kept on the server; change it in your provider’s webmail."
@@ -305,13 +314,4 @@ msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME
 msgstr ""
 
 msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
-msgstr ""
-
-msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
-msgstr ""
-
-msgid "From address"
-msgstr ""
-
-msgid "To or Cc"
 msgstr ""

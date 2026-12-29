@@ -151,6 +151,7 @@ pub(super) fn demo_filters() -> Vec<config::FilterRule> {
         mark_read: false,
         delete: false,
         manual_only: false,
+        stop: false,
     };
     vec![
         mk(

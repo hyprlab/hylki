@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied"
+msgstr ""
+
 msgid "Download password (leave empty to generate one)"
 msgstr ""
 
@@ -312,10 +318,4 @@ msgid "This key is not editable."
 msgstr ""
 
 msgid "Text fields and the composer need this key."
-msgstr ""
-
-msgid "Keep Folders"
-msgstr ""
-
-msgid "Folders the account does not have are created."
 msgstr ""

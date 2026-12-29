@@ -3517,6 +3517,9 @@ msgstr "Videresend til"
 msgid "Move to"
 msgstr "Flyt til"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "videresender til {to}"
 
@@ -3525,6 +3528,9 @@ msgstr "markeret som læst"
 
 msgid "deleted for good"
 msgstr "slettet permanent"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3544,6 +3550,9 @@ msgstr "Adresser, adskilt med komma"
 
 msgid "Permanently deletes the message."
 msgstr "Sletter meddelelsen permanent."
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Vis denne mappe igen i sidepanelet"
@@ -3739,9 +3748,6 @@ msgid ", tagged {tag}"
 msgstr ", mærket {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -10568,12 +10574,9 @@ msgid "Search filters"
 msgstr "Søg i filtre"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Flyt eller mærk automatisk indgående mail. Filtre køres på hver indbakke "
-"under synkronisering. Anvend nu kører filtrene på den mail, der allerede "
-"ligger der."
 
 msgid "Add Filter…"
 msgstr "Tilføj filter…"

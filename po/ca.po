@@ -3431,6 +3431,9 @@ msgstr ""
 msgid "Move to"
 msgstr "Mou a"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr ""
 
@@ -3438,6 +3441,9 @@ msgid "marked as read"
 msgstr ""
 
 msgid "deleted for good"
+msgstr ""
+
+msgid "stops later filters"
 msgstr ""
 
 #. Mail and folders.
@@ -3457,6 +3463,9 @@ msgid "Addresses, separated by commas"
 msgstr ""
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Bring this folder back to the sidebar"
@@ -3653,9 +3662,6 @@ msgid ", tagged {tag}"
 msgstr ", etiquetat amb {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Remove filter"
@@ -10356,12 +10362,9 @@ msgid "Search filters"
 msgstr "Cerca filtres"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Arxiva o etiqueta el correu entrant automàticament. Els filtres s'executen a "
-"cada bústia d'entrada a mesura que es sincronitza; «Aplica ara» els executa "
-"sobre el correu que ja hi ha."
 
 msgid "Add Filter…"
 msgstr "Afegeix un filtre…"

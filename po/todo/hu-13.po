@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Save as Template"
+msgstr ""
+
+msgid "Send options"
+msgstr ""
+
 msgid "Look in"
 msgstr ""
 
@@ -317,10 +323,4 @@ msgid "Saving moves the group to this address book, with its people, and removes
 msgstr ""
 
 msgid "Groups here hold addresses, so people with no email address are left out."
-msgstr ""
-
-msgid "Group"
-msgstr ""
-
-msgid "Send as Bcc"
 msgstr ""

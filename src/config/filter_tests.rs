@@ -225,6 +225,7 @@ pub(super) fn rule(field: FilterField, matcher: FilterMatch, value: &str) -> Fil
         mark_read: false,
         delete: false,
         manual_only: false,
+        stop: false,
     }
 }
 
@@ -959,6 +960,23 @@ fn has_action_counts_every_kind() {
     let mut d = r.clone();
     d.delete = true;
     assert!(d.has_action());
+    let mut s = r.clone();
+    s.stop = true;
+    assert!(s.has_action());
+}
+
+/// #895: a rule that stops later ones says so on disk, and any other is
+/// written as before.
+#[test]
+fn stop_is_written_only_when_on() {
+    let mut r = rule(FilterField::Subject, FilterMatch::Contains, "boss");
+    let plain = toml::to_string(&r).unwrap();
+    assert!(!plain.contains("stop"), "{plain}");
+    assert!(!toml::from_str::<FilterRule>(&plain).unwrap().stop);
+    r.stop = true;
+    let text = toml::to_string(&r).unwrap();
+    assert!(text.contains("stop = true"), "{text}");
+    assert_eq!(toml::from_str::<FilterRule>(&text).unwrap(), r);
 }
 
 /// #888: a rule kept for manual runs says so on disk, and any other is

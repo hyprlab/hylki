@@ -160,16 +160,22 @@ msgstr ""
 msgid "Shared mailbox, opened with a GNOME Online Account"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
 msgstr ""
 
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Drag to reorder: the first filter that moves or deletes a message wins"
 msgstr ""
 
 msgid "Searched on the server; nothing is downloaded."
@@ -325,10 +331,4 @@ msgid "Delete only this event, this and the ones after it, or every event in the
 msgstr ""
 
 msgid "Answer a Repeating Event?"
-msgstr ""
-
-msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Only This Event"
 msgstr ""

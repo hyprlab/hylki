@@ -14,6 +14,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "all-day"
+msgstr ""
+
+msgid "{n} more"
+msgid_plural "{n} more"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Calendar files"
 msgstr ""
 
@@ -334,10 +342,4 @@ msgid "Day"
 msgstr ""
 
 msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "List"
 msgstr ""

@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show Message"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
 msgid "Always Allow Sender"
 msgstr ""
 
@@ -320,10 +326,4 @@ msgid "Also ask a keyserver"
 msgstr ""
 
 msgid "keys.openpgp.org learns who you write to."
-msgstr ""
-
-msgid "Search by name, address or key ID"
-msgstr ""
-
-msgid "Unchecked keys you encrypt to"
 msgstr ""

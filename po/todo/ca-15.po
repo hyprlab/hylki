@@ -14,6 +14,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "A few popular choices. Everything can be changed later in Settings."
+msgstr ""
+
+msgid ""
+"To report a problem or ask for a feature,\n"
+"open an issue on <a href=\"{url}\">GitHub</a>."
+msgstr ""
+
 msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
 msgstr ""
 
@@ -174,6 +182,9 @@ msgstr ""
 msgid "{folder} in {account}"
 msgstr ""
 
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
 msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
 
@@ -324,13 +335,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "CalDAV Server"
-msgstr ""
-
-msgid "Look again for calendars"
-msgstr ""
-
-msgid "Add a CalDAV server"
-msgstr ""
-
-msgid "No accounts with calendars"
 msgstr ""

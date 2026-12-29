@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Collapse or expand the sidebar"
+msgstr ""
+
+msgid "Show or hide the New Message button"
+msgstr ""
+
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr ""
 
@@ -323,10 +329,4 @@ msgid "Not sent:"
 msgstr ""
 
 msgid "The actions above the list apply to all of them."
-msgstr ""
-
-msgid "Show Message"
-msgstr ""
-
-msgid "Remote content is blocked to protect your privacy."
 msgstr ""

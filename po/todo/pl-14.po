@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Saved addresses show the contact’s name, not the mail’s."
+msgstr ""
+
+msgid "Show the Reply-To sender"
+msgstr ""
+
 msgid "Show the address behind a Duck Address"
 msgstr ""
 
@@ -345,10 +351,4 @@ msgid "Move down the list without opening"
 msgstr ""
 
 msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Open the message the cursor is on"
-msgstr ""
-
-msgid "Close the conversation, back to the list"
 msgstr ""

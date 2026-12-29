@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Show the keyboard shortcuts"
+msgstr ""
+
+msgid "Open a message or mbox file"
+msgstr ""
+
 msgid "Turn conversation grouping on or off"
 msgstr ""
 
@@ -325,10 +331,4 @@ msgid "Tells the sender you opened this message"
 msgstr ""
 
 msgid "Ignore"
-msgstr ""
-
-msgid "Sends nothing and stops asking"
-msgstr ""
-
-msgid "The sender’s key was taken from the message."
 msgstr ""

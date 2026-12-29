@@ -179,6 +179,9 @@
   **Settings → Filters**. The order matters when several filters match one
   message: all of them can tag it, mark it as read or forward it, but only the
   first one that moves or deletes a message does so.
+- **Filters can stop the ones below them** (#895, asked for by tledford4).
+  **Stop Processing**, an action in a filter's editor, keeps every later filter
+  away from the mail it matches. On its own it leaves that mail in the Inbox.
 - **A long list scrolls while you drag a row to its edge**: filters, tags and
   accounts, in Settings.
 

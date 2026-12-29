@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show each address book"
+msgstr ""
+
+msgid "Edit Smart Folder…"
+msgstr ""
+
 msgid "Delete Smart Folder…"
 msgstr ""
 
@@ -320,12 +326,4 @@ msgid "Could not update messages: {e}"
 msgstr ""
 
 msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
-msgstr ""
-
-msgid "Could not move {len} message: {e}"
-msgid_plural "Could not move {len} messages: {e}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "some of its messages could not be moved to Trash"
 msgstr ""

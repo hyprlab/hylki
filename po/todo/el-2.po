@@ -18,6 +18,12 @@ msgstr ""
 "X-Generator: Gtranslator 51.0\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgstr ""
+
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
@@ -94,4 +100,7 @@ msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""

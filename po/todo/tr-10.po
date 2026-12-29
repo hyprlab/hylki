@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
 msgid "Certificate"
 msgstr ""
 
@@ -223,6 +229,9 @@ msgstr ""
 msgid "Could not add it to the calendar: {e}"
 msgstr ""
 
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
 msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
 
@@ -325,13 +334,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "CalDAV Server"
-msgstr ""
-
-msgid "Look again for calendars"
-msgstr ""
-
-msgid "Add a CalDAV server"
-msgstr ""
-
-msgid "No accounts with calendars"
 msgstr ""
