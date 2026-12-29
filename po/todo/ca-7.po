@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Mail Cache Unreadable"
+msgstr ""
+
 msgid "The mail kept on this computer could not be read. Try again, or reset the cache to download your mail again."
 msgstr ""
 
@@ -323,6 +326,3 @@ msgid "{n} more"
 msgid_plural "{n} more"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Calendar files"
-msgstr ""

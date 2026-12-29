@@ -169,6 +169,9 @@ msgstr ""
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -328,7 +331,4 @@ msgid "Answer for only this event, this and the ones after it, or every event in
 msgstr ""
 
 msgid "Only This Event"
-msgstr ""
-
-msgid "This and Following"
 msgstr ""

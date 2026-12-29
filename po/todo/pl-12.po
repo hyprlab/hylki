@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Link expiry and passwords need Microsoft 365 or OneDrive for Business. A free personal OneDrive refuses links with either set."
+msgstr ""
+
 msgid "Days. 0 keeps links forever. Needs Microsoft 365 or OneDrive for Business."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Encrypted with S/MIME. The subject is not encrypted."
 msgstr ""
 
 msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
-
-msgid "Mail sent with OpenPGP is not signed with S/MIME."
 msgstr ""

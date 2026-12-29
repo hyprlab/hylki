@@ -122,6 +122,9 @@ msgstr ""
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Mail Cache Not Converted"
 msgstr ""
 
 msgid "The mail kept on this computer could not be converted, and was left as it was. Check that the disk has free space, then try again."
-msgstr ""
-
-msgid "Mail Cache Unreadable"
 msgstr ""

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Delete Smart Folder…"
+msgstr ""
+
 msgid "Downloads"
 msgstr ""
 
@@ -325,7 +328,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "some of its messages could not be moved to Trash"
-msgstr ""
-
-msgid "IMAP connection stopped making progress"
 msgstr ""

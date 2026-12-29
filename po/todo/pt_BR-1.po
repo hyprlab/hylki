@@ -313,11 +313,11 @@ msgstr ""
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Run only when you apply filters"
 msgstr ""
 
 msgid "Could Not Open Online Accounts"
-msgstr ""
-
-msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
 msgstr ""

@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Replace"
+msgstr ""
+
 msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
 msgstr ""
 
@@ -310,7 +313,4 @@ msgid "Shown only while mail is snoozed."
 msgstr ""
 
 msgid "Footer"
-msgstr ""
-
-msgid "Every account’s attachments in one place."
 msgstr ""

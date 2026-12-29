@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "{list} and {last}"
+msgstr ""
+
 msgid "Every day"
 msgid_plural "Every {n} days"
 msgstr[0] ""
@@ -348,7 +351,4 @@ msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Setting
 msgstr ""
 
 msgid "OneDrive signs in through the online account above. No password needed."
-msgstr ""
-
-msgid "Link expiry and passwords need Microsoft 365 or OneDrive for Business. A free personal OneDrive refuses links with either set."
 msgstr ""

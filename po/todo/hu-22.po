@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
+msgstr ""
+
 msgid ""
 "Tags are stored on the server as IMAP keywords, so Thunderbird and other clients show them too.\n"
 "\n"
@@ -318,7 +321,4 @@ msgid "Formatted messages are not affected."
 msgstr ""
 
 msgid "A message’s text alone, without the sender’s layout, colors and fonts."
-msgstr ""
-
-msgid "Show Reader View switch in message header"
 msgstr ""

@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
 msgid "Keep the search field open"
 msgstr ""
 
@@ -348,7 +351,4 @@ msgid "Open the message the cursor is on"
 msgstr ""
 
 msgid "Close the conversation, back to the list"
-msgstr ""
-
-msgid "Expand every message of the conversation"
 msgstr ""

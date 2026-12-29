@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Not now"
+msgstr ""
+
 msgid "Accept or reject the AI agent’s suggested changes first."
 msgstr ""
 
@@ -313,7 +316,4 @@ msgid "Save as Template"
 msgstr ""
 
 msgid "Send options"
-msgstr ""
-
-msgid "Look in"
 msgstr ""

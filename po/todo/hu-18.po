@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Drafts an agent prepared. You accept each edit."
+msgstr ""
+
 msgid "Include drafts you started"
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Show New Message button"
 msgstr ""
 
 msgid "Refresh button position"
-msgstr ""
-
-msgid "Show folders on long press in rail"
 msgstr ""

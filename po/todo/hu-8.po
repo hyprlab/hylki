@@ -31,6 +31,9 @@ msgstr ""
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -326,7 +329,4 @@ msgid "Size"
 msgstr ""
 
 msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
-msgstr ""
-
-msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
 msgstr ""

@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Set Alias…"
+msgstr ""
+
 msgid "Online Meetings"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Show or hide the New Message button"
 msgstr ""
 
 msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
 msgstr ""

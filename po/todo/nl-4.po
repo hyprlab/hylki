@@ -134,6 +134,9 @@ msgstr ""
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Try other words."
 msgstr ""
 
 msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
 msgstr ""

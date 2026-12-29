@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "With “Ask each time”, the desktop asks before each link."
+msgstr ""
+
 msgid "Installed. Needs nautilus-python and a restart of Files."
 msgstr ""
 

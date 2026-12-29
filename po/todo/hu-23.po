@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show Reader View switch in message header"
+msgstr ""
+
 msgid "The header’s switch still changes the open message."
 msgstr ""
 

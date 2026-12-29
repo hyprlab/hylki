@@ -18,6 +18,9 @@ msgstr ""
 "X-Generator: Gtranslator 51.0\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
 msgid "Invite People…"
 msgstr ""
 

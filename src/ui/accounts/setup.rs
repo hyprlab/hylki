@@ -7,6 +7,7 @@ use super::form::{
     age_labels, auto_empty_labels, left_justify_wrapping_labels, row_matches, wrap_subtitle,
     CLEAN_LISTS_DAYS,
 };
+use super::reorder::scroll_at_edges;
 use super::*;
 
 impl AccountsWindow {
@@ -130,6 +131,13 @@ impl AccountsWindow {
             senders_box.set_filter_func(move |row| row_matches(row, &q.borrow()));
             let q = self.senders_query.clone();
             blacklist_box.set_filter_func(move |row| row_matches(row, &q.borrow()));
+        }
+        for list in [
+            &widgets.filters.filters_list,
+            &widgets.tags.tags_list,
+            &widgets.accounts.accounts_list,
+        ] {
+            scroll_at_edges(list);
         }
         self.rebuild_filter_rows(sender);
         self.tags_list = Some(widgets.tags.tags_list.clone());

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "IMAP connection stopped making progress"
+msgstr ""
+
 msgid "On This Computer does not keep drafts: choose another From address"
 msgstr ""
 
@@ -325,7 +328,4 @@ msgid "Your password is kept in the system keyring, never in plain text."
 msgstr ""
 
 msgid "Blocked Senders"
-msgstr ""
-
-msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
 msgstr ""

@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
+msgstr ""
+
 msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
 msgstr ""
 
@@ -330,7 +333,4 @@ msgid "Add a CalDAV server"
 msgstr ""
 
 msgid "No accounts with calendars"
-msgstr ""
-
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""

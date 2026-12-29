@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "created {date}"
+msgstr ""
+
 msgid "Not valid"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Nature"
 msgstr ""
 
 msgid "Activities"
-msgstr ""
-
-msgid "Games"
 msgstr ""

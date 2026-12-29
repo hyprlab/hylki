@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Download password (leave empty to generate one)"
+msgstr ""
+
 msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "Keep Folders"
 msgstr ""
 
 msgid "Folders the account does not have are created."
-msgstr ""
-
-msgid "it could not be read"
 msgstr ""

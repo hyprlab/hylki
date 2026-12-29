@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "“{addr}” is a mail merge field. Send with Mail Merge…, in the menu beside Send."
+msgstr ""
+
 msgid "Send Now"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Show the keyboard shortcuts"
 msgstr ""
 
 msgid "Open a message or mbox file"
-msgstr ""
-
-msgid "Turn conversation grouping on or off"
 msgstr ""

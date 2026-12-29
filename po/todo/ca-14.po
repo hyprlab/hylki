@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Every account’s attachments in one place."
+msgstr ""
+
 msgid "Only used when Classic Layout is enabled."
 msgstr ""
 
@@ -322,7 +325,4 @@ msgstr ""
 msgid ""
 "To report a problem or ask for a feature,\n"
 "open an issue on <a href=\"{url}\">GitHub</a>."
-msgstr ""
-
-msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
 msgstr ""

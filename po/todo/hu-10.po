@@ -16,6 +16,10 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
 msgid "URL"
 msgstr ""
 
@@ -341,7 +345,4 @@ msgid "Subscribe to Calendar…"
 msgstr ""
 
 msgid "Import Events…"
-msgstr ""
-
-msgid "Add CalDAV Account…"
 msgstr ""

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr ""
+
 msgid "Turn the classic layout on or off"
 msgstr ""
 
@@ -326,7 +329,4 @@ msgid "Show Message"
 msgstr ""
 
 msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Always Allow Sender"
 msgstr ""

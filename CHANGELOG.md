@@ -175,6 +175,12 @@
   keep one link.
 - **Fixed: a browser sign-in could fail before you finished it** when the browser
   opened another connection to Hylki first.
+- **Filters can be reordered** (#895, asked for by tledford4). Drag them in
+  **Settings → Filters**. The order matters when several filters match one
+  message: all of them can tag it, mark it as read or forward it, but only the
+  first one that moves or deletes a message does so.
+- **A long list scrolls while you drag a row to its edge**: filters, tags and
+  accounts, in Settings.
 
 ## 2.3.2 — 2026-12-26
 

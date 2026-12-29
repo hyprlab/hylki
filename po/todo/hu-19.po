@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show folders on long press in rail"
+msgstr ""
+
 msgid "Disabled when sidebar is expanded"
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Show each address book"
 msgstr ""
 
 msgid "Edit Smart Folder…"
-msgstr ""
-
-msgid "Delete Smart Folder…"
 msgstr ""

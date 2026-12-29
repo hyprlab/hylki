@@ -14,6 +14,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#. People and places.
+msgid "Person"
+msgstr ""
+
 msgid "People"
 msgstr ""
 
@@ -330,7 +334,4 @@ msgid "Older version"
 msgstr ""
 
 msgid "Newer version"
-msgstr ""
-
-msgid "Version {n} of {total}"
 msgstr ""

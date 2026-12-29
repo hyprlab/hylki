@@ -3712,6 +3712,9 @@ msgstr ", {tag} etiketi eklendi"
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Süzgeci kaldır"
 

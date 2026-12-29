@@ -103,6 +103,9 @@ msgstr ""
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Run only when you apply filters"
 msgstr ""
 
@@ -322,7 +325,4 @@ msgid "While it is on, the message list and the reader follow this page in place
 msgstr ""
 
 msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
 msgstr ""

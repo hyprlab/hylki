@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Show or hide the day panel"
+msgstr ""
+
 msgid "Show or hide the task panel"
 msgstr ""
 
@@ -317,7 +320,4 @@ msgid "Footer"
 msgstr ""
 
 msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
 msgstr ""

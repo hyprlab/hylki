@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Mark as Not Completed"
+msgstr ""
+
 msgid "Mark as Completed"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Every 2 Weeks"
 msgstr ""
 
 msgid "Every Month"
-msgstr ""
-
-msgid "Every Year"
 msgstr ""

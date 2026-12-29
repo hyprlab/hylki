@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Send Anyway stopped the warning for these keys."
+msgstr ""
+
 msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
 msgstr ""
 
@@ -316,7 +319,4 @@ msgid "The one you are reading, as you read it."
 msgstr ""
 
 msgid "Read and edit open drafts"
-msgstr ""
-
-msgid "Drafts an agent prepared. You accept each edit."
 msgstr ""

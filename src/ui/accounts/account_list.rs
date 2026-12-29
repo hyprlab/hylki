@@ -3,6 +3,7 @@
 
 use super::form::display_name;
 use super::providers::{brand_for_account, provider_name};
+use super::reorder::{add_reorder, move_item};
 use super::*;
 
 /// GNOME Online Accounts mail accounts not (properly) configured in Hylki.
@@ -88,7 +89,10 @@ impl AccountsWindow {
 
             row.set_child(Some(&hbox));
 
-            add_reorder(&row, pos, sender);
+            add_reorder(&row, pos, sender, |from, to| AccountsInput::MoveRow {
+                from,
+                to,
+            });
 
             list.append(&row);
         }
@@ -190,10 +194,7 @@ impl AccountsWindow {
         widgets: &AccountsWindowWidgets,
         sender: ComponentSender<Self>,
     ) {
-        if from < self.accounts.len() {
-            let acc = self.accounts.remove(from);
-            let to = to.min(self.accounts.len());
-            self.accounts.insert(to, acc);
+        if move_item(&mut self.accounts, from, to) {
             self.rebuild_account_list(&widgets.accounts.accounts_list, &sender);
             let emails = self.accounts.iter().map(|a| a.email.clone()).collect();
             let _ = sender.output(AccountsOutput::Reordered(emails));
@@ -428,33 +429,6 @@ fn enable_switch(
         gtk::glib::Propagation::Proceed
     });
     toggle
-}
-
-/// Drag a row to reorder the accounts.
-fn add_reorder(row: &gtk::ListBoxRow, pos: usize, sender: &ComponentSender<AccountsWindow>) {
-    let drag = gtk::DragSource::new();
-    drag.set_actions(gtk::gdk::DragAction::MOVE);
-    let from = pos as u32;
-    drag.connect_prepare(move |_, _, _| {
-        Some(gtk::gdk::ContentProvider::for_value(&from.to_value()))
-    });
-    row.add_controller(drag);
-
-    let drop = gtk::DropTarget::new(gtk::glib::Type::U32, gtk::gdk::DragAction::MOVE);
-    let to = pos;
-    let input = sender.input_sender().clone();
-    drop.connect_drop(move |_, value, _, _| {
-        if let Ok(from) = value.get::<u32>() {
-            let _ = input.send(AccountsInput::MoveRow {
-                from: from as usize,
-                to,
-            });
-            true
-        } else {
-            false
-        }
-    });
-    row.add_controller(drop);
 }
 
 #[cfg(test)]

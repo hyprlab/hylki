@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "This and Following"
+msgstr ""
+
 msgid "All Events"
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "More Details…"
 msgstr ""
 
 msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
 msgstr ""

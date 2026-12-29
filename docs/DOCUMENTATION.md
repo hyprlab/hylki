@@ -1188,6 +1188,18 @@ group with nobody in it has nothing to keep it, so a new one needs at least
 one person. Send as Bcc is kept in Hylki, since a category cannot say it.
 Hylki knows a Nextcloud book by its address, which has `/remote.php/` in it.
 
+### The order of filters
+
+Every filter that matches a message tags it, marks it as read and forwards it.
+A message is moved or deleted only once: by the first filter in **Settings →
+Filters**, from the top, that does either. The filters below it can still tag
+the message, mark it as read or forward it.
+
+Drag a filter by its row to put it higher or lower. A new filter goes to the
+end of the list. When the folder of a filter no longer exists, a later filter
+can still move the message but not delete it. When the filter moves mail to
+another account that can't be reached, the message waits for it.
+
 ### Running filters by hand
 
 Filters run on each Inbox as it syncs. To run them over mail that is already

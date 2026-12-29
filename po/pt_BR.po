@@ -3849,6 +3849,9 @@ msgstr ", com a etiqueta {tag}"
 msgid "only when you apply filters"
 msgstr ""
 
+msgid "Drag to reorder: the first filter that moves or deletes a message wins"
+msgstr ""
+
 msgid "Remove filter"
 msgstr "Remover filtro"
 

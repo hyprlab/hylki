@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Always Allow Sender"
+msgstr ""
+
 msgid "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Search by name, address or key ID"
 msgstr ""
 
 msgid "Unchecked keys you encrypt to"
-msgstr ""
-
-msgid "Send Anyway stopped the warning for these keys."
 msgstr ""
