@@ -125,6 +125,36 @@ impl Draft {
             completed: c.status == Status::Completed,
         }
     }
+
+    /// Ask everyone but the organizer again: an answer was for the time the
+    /// event had.
+    pub(crate) fn ask_again(&mut self) {
+        let Some(organizer) = &self.organizer else {
+            return;
+        };
+        for p in &mut self.attendees {
+            if !p.email.eq_ignore_ascii_case(&organizer.email) {
+                p.status = "NEEDS-ACTION".into();
+                p.rsvp = true;
+            }
+        }
+    }
+}
+
+/// Whether `draft` puts `occ` at another time, or its series on other dates
+/// where `scope` covers more than the one. A series that only ends sooner or
+/// later has not moved.
+pub(crate) fn moves(occ: &Occ, master: Option<&Comp>, draft: &Draft, scope: Scope, zones: &mut Zones) -> bool {
+    let was = Draft::from_occ(occ, master, zones);
+    was.span != draft.span || (scope != Scope::This && dates(was.repeat.as_ref()) != dates(draft.repeat.as_ref()))
+}
+
+/// A rule without where it ends.
+fn dates(rule: Option<&Rule>) -> Option<Rule> {
+    let mut rule = rule.cloned()?;
+    rule.count = None;
+    rule.until = None;
+    Some(rule)
 }
 
 /// A new UID.
@@ -224,7 +254,9 @@ pub(crate) fn apply(node: &mut Node, draft: &Draft, was: Option<&Comp>) {
     let moved = was.is_some_and(|w| {
         let mut zones = Zones::default();
         let mut at = |s: Option<&Stamp>| s.map(|s| zones.unix(s));
-        at(w.anchor()) != at(Some(&start)) || (!w.task && at(w.end.as_ref()) != at(Some(&end)))
+        at(w.anchor()) != at(Some(&start))
+            || (!w.task && at(w.end.as_ref()) != at(Some(&end)))
+            || (node.prop("RECURRENCE-ID").is_none() && dates(w.rrule.as_ref()) != dates(draft.repeat.as_ref()))
     });
     if moved {
         let seq = was.map_or(0, |w| w.sequence) + 1;

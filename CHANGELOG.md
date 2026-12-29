@@ -132,6 +132,9 @@
 - **Answers to your invitations show on the event** (#899). Someone accepts or
   declines by mail and the event shows it once Hylki has read that mail. Only
   for calendars whose server does not do this itself.
+- **Moving a meeting asks everyone again** (#899). A new time, or other dates
+  for a repeating one, sets the people invited back to "No answer yet", and the
+  mail they get asks for an answer. A new title, place or note does not.
 - **Fixed: an invitee typed in the event editor was left out** when you saved
   without pressing Enter first, and no invitation went to them. Something that
   is not an address stays in the field, marked, until you correct it.

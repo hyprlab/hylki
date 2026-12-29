@@ -6,7 +6,7 @@ use relm4::prelude::*;
 
 use super::organizer::is_guest;
 use super::{CalendarOutput, CalendarPage};
-use crate::calendar::edit::{self, Change, Draft, Span};
+use crate::calendar::edit::{self, Change, Draft, Scope, Span};
 use crate::calendar::model::{Comp, Occ};
 use crate::calendar::store::Backend;
 use crate::calendar::time::{Stamp, Zones};
@@ -147,6 +147,24 @@ impl CalendarPage {
         body
     }
 
+    /// `draft`, the edit of `occ`, with everyone asked again when it moves a
+    /// meeting organized here (#899), and whether it moves it.
+    pub(super) fn asking_again(&mut self, occ: &Occ, master: Option<&Comp>, draft: &Draft, scope: Scope) -> (Draft, bool) {
+        let mut draft = draft.clone();
+        let cal = &occ.key.calendar;
+        if is_guest(&occ.comp, self.cal(cal), &self.ctx.borrow().me) {
+            return (draft, false);
+        }
+        let moved = self
+            .loaded
+            .get_mut(cal)
+            .is_some_and(|l| edit::moves(occ, master, &draft, scope, &mut l.zones));
+        if moved {
+            draft.ask_again();
+        }
+        (draft, moved)
+    }
+
     /// The mails `changes` to `occ`, in `calendar`, call for: none for a
     /// meeting someone else organizes.
     pub(super) fn mails_for(&self, calendar: &str, occ: &Occ, master: Option<&Comp>, draft: &Draft, changes: &[Change]) -> Vec<Mailing> {
@@ -218,7 +236,6 @@ impl CalendarPage {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::calendar::edit::Scope;
     use crate::calendar::model::Book;
 
     const SERIES: &str = "BEGIN:VEVENT\nUID:m\nSUMMARY:Sync\nSEQUENCE:2\nSTATUS:CONFIRMED\n\
@@ -264,6 +281,58 @@ mod tests {
         assert_eq!(text.matches("ATTENDEE").count(), 1, "{text}");
         assert!(text.contains("ORGANIZER") && !text.contains("STATUS:"), "{text}");
         assert!(text.contains("SEQUENCE:2") && !text.contains("RECURRENCE-ID"), "{text}");
+    }
+
+    /// The third occurrence changed over `scope`: whether it moved, and the
+    /// first node written.
+    fn moved(scope: Scope, change: impl Fn(&mut Draft)) -> (bool, String) {
+        let mut zones = Zones::default();
+        let book = Book::read(&[SERIES.to_string()], &mut zones);
+        let mut occs = book.occurrences("c", &mut zones, 1_793_500_000, 1_797_000_000);
+        occs.sort_by_key(|o| o.start);
+        let (occ, master) = (occs[2].clone(), book.comp("m", ""));
+        let mut draft = Draft::from_occ(&occ, master.as_deref(), &mut zones);
+        change(&mut draft);
+        let moved = edit::moves(&occ, master.as_deref(), &draft, scope, &mut zones);
+        if moved {
+            draft.ask_again();
+        }
+        let Change::Replace(node) = edit::edit(&occ, master.as_deref(), &draft, scope, &mut zones).remove(0) else {
+            panic!()
+        };
+        (moved, node.write().replace("\r\n ", ""))
+    }
+
+    fn an_hour_later(d: &mut Draft) {
+        if let Span::Timed { start, end, .. } = &mut d.span {
+            *start += chrono::Duration::hours(1);
+            *end += chrono::Duration::hours(1);
+        }
+    }
+
+    #[test]
+    fn a_meeting_that_moves_asks_everyone_again() {
+        for scope in [Scope::All, Scope::This] {
+            let (yes, text) = moved(scope, an_hour_later);
+            assert!(yes);
+            assert!(text.contains("PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:sam@x.org"), "{text}");
+            assert!(text.contains("PARTSTAT=ACCEPTED:mailto:me@x.org"), "{text}");
+            assert!(text.contains("SEQUENCE:3"), "{text}");
+        }
+        let (yes, text) = moved(Scope::All, |d| d.repeat.as_mut().unwrap().interval = 2);
+        assert!(yes && text.contains("SEQUENCE:3") && !text.contains("ACCEPTED:mailto:sam"), "{text}");
+    }
+
+    #[test]
+    fn a_meeting_that_stays_keeps_its_answers() {
+        let (yes, text) = moved(Scope::All, |d| {
+            d.summary = "Weekly sync".into();
+            d.location = "Room 2".into();
+            d.repeat.as_mut().unwrap().count = Some(8);
+        });
+        assert!(!yes);
+        assert!(text.contains("PARTSTAT=ACCEPTED:mailto:sam@x.org") && text.contains("SEQUENCE:2"), "{text}");
+        assert!(!moved(Scope::This, |d| d.repeat = None).0);
     }
 
     #[test]

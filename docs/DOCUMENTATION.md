@@ -1434,7 +1434,8 @@ Their answers show on the event. Google and the servers above keep the answers
 themselves, and the event shows what they have. For any other calendar, one on
 this computer included, Hylki puts an answer on the event when it reads the
 mail. It counts only from the address that was invited, for a meeting you
-organize, and not when the mail failed its sender check.
+organize, and not when the mail failed its sender check. A meeting you move to
+another time asks everyone again, and their old answers go.
 
 Search (Ctrl+F) looks through the titles, places, notes and attendees of a
 year back and two years ahead.

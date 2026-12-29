@@ -431,6 +431,7 @@ impl CalendarPage {
 
     fn apply_edit(&mut self, occ: &Occ, master: Option<Arc<Comp>>, draft: &Draft, scope: Scope, sender: &ComponentSender<Self>) {
         let cal = occ.key.calendar.clone();
+        let (draft, _) = &self.asking_again(occ, master.as_deref(), draft, scope);
         let Some(l) = self.loaded.get_mut(&cal) else {
             return;
         };
@@ -454,6 +455,7 @@ impl CalendarPage {
     /// series goes, its edit made, and leaves the first calendar.
     fn move_calendar(&mut self, occ: &Occ, draft: &Draft, from: &str, to: &str, sender: &ComponentSender<Self>) {
         let master = self.master(&occ.key);
+        let (draft, moved) = &self.asking_again(occ, master.as_deref(), draft, Scope::All);
         let Some(l) = self.loaded.get_mut(from) else {
             return;
         };
@@ -465,7 +467,7 @@ impl CalendarPage {
             v.sort_unstable();
             v
         };
-        let mails = if people(&draft.attendees) == people(&occ.comp.attendees) {
+        let mails = if !moved && people(&draft.attendees) == people(&occ.comp.attendees) {
             Vec::new()
         } else {
             self.mails_for(from, occ, master.as_deref(), draft, &changed)
