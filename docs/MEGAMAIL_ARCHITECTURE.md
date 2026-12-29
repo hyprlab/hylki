@@ -12,7 +12,7 @@ and the source-linked [research](research/README.md).
 
 The fork starts from Hylki commit
 `43f2d4665f01a1f0ef4474d719179b8e5b61471c`. `apps/megamail` is an independent
-GPUI Kit application with its own manifest and lockfile. It depends on
+GPUI Kit application with its own manifest and the workspace lockfile. It depends on
 `crates/mail-core`, which exposes the existing portable Hylki modules through
 Rust `#[path]` declarations into the root `src/` files. That shares real
 worker, cache, model, and protocol code; it does not create a second stub mail

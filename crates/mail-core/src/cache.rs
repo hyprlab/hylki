@@ -306,15 +306,38 @@ pub struct Cache {
     conn: Connection,
 }
 
-/// One row of [`Cache::subscription_senders`].
+/// One cached message belonging to a subscription group.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SubscriptionMessageRef {
+    pub folder_path: String,
+    pub uid: u32,
+    pub message_id: String,
+    pub subject: String,
+    pub preview: String,
+}
+
+/// One account- and List-ID-scoped row of [`Cache::subscription_senders`].
 #[derive(Debug, Clone)]
 pub struct SubscriptionSender {
     pub address: String,
     pub name: String,
     pub account_id: u32,
+    /// Lowercased `List-Id` when present; empty when keyed by sender address.
+    pub list_id: String,
     pub count: u32,
     pub last_ts: i64,
     pub unsubscribe: Option<String>,
+    /// Distinct folders containing messages for this `(account_id, list_key)`.
+    pub folders: Vec<String>,
+    /// Up to 3 recent distinct sample subjects for this subscription.
+    pub sample_subjects: Vec<String>,
+    /// Exact cached messages belonging to this `(account_id, list_key)`.
+    pub messages: Vec<SubscriptionMessageRef>,
+    /// Other inbound messages from the same `(account_id, address)` outside this list key,
+    /// used by the store/UI to surface protected receipts/invoices that stay untouched.
+    pub same_sender_other_messages: Vec<SubscriptionMessageRef>,
+    /// Most recent timestamp of a Sent message from this account addressed to this sender.
+    pub last_human_interaction_ts: Option<i64>,
 }
 
 /// The validated remote UID namespace for one account/folder. Generation zero
@@ -2772,37 +2795,339 @@ impl Cache {
         );
     }
 
-    /// Senders who mailed more than once since `since_ts` (inbox-like
-    /// folders only), most frequent first, with the newest unsubscribe handle
-    /// any of their read messages carried (JSON of [`crate::models::Unsubscribe`]).
+    /// Account- and `List-Id`-scoped mailing-list subscriptions since `since_ts`
+    /// (inbound folders only), keyed strictly by `(account_id, list_key)` so two
+    /// accounts or a newsletter and invoice from the same sender never merge.
     pub fn subscription_senders(&self, since_ts: i64) -> Vec<SubscriptionSender> {
-        let sql = "SELECT lower(m.from_addr), max(m.from_name), max(m.account_id), count(*), max(m.ts), \
-                   (SELECT sc.unsubscribe FROM sender_checks sc JOIN messages m2 \
-                      ON m2.account_id = sc.account_id AND m2.folder_path = sc.folder_path AND m2.uid = sc.uid \
-                    WHERE lower(m2.from_addr) = lower(m.from_addr) AND sc.unsubscribe NOT IN ('', 'null') \
-                    ORDER BY m2.ts DESC LIMIT 1) \
+        use std::collections::{BTreeMap, HashMap, HashSet};
+
+        struct GroupAcc {
+            account_id: u32,
+            address: String,
+            name: String,
+            list_id: String,
+            count: u32,
+            last_ts: i64,
+            unsubscribe: Option<String>,
+            unsubscribe_in_headers: bool,
+            has_route: bool,
+            folders: Vec<String>,
+            seen_folders: HashSet<String>,
+            sample_subjects: Vec<String>,
+            seen_subjects: HashSet<String>,
+            seen_msg_ids: HashSet<String>,
+            seen_folder_uids: HashSet<(String, u32)>,
+            messages: Vec<SubscriptionMessageRef>,
+        }
+
+        fn extract_emails_lower(raw: &str) -> Vec<String> {
+            raw.split(|c: char| {
+                c.is_whitespace() || matches!(c, ',' | ';' | '<' | '>' | '"' | '\'' | '(' | ')')
+            })
+            .filter(|tok| tok.contains('@') && tok.len() >= 3)
+            .map(|tok| tok.to_ascii_lowercase())
+            .collect()
+        }
+
+        let sql = "SELECT m.account_id, lower(m.from_addr), m.from_name, m.folder_path, m.uid, \
+                          m.message_id, m.subject, m.preview, m.ts, sc.unsubscribe \
                    FROM messages m \
+                   JOIN sender_checks sc \
+                     ON sc.account_id = m.account_id \
+                    AND sc.folder_path = m.folder_path \
+                    AND sc.uid = m.uid \
                    WHERE m.ts >= ?1 AND m.from_addr LIKE '%@%' \
+                     AND sc.unsubscribe NOT IN ('', 'null') \
                      AND lower(m.folder_path) NOT LIKE '%sent%' AND lower(m.folder_path) NOT LIKE '%draft%' \
                      AND lower(m.folder_path) NOT LIKE '%trash%' AND lower(m.folder_path) NOT LIKE '%spam%' \
                      AND lower(m.folder_path) NOT LIKE '%junk%' AND lower(m.folder_path) NOT LIKE '%outbox%' \
-                   GROUP BY lower(m.from_addr) HAVING count(*) >= 2 \
-                   ORDER BY count(*) DESC LIMIT 400";
+                   ORDER BY m.ts DESC \
+                   LIMIT 4000";
         let Ok(mut stmt) = self.conn.prepare(sql) else {
             return Vec::new();
         };
-        stmt.query_map([since_ts], |r| {
-            Ok(SubscriptionSender {
-                address: r.get(0)?,
-                name: r.get::<_, String>(1).unwrap_or_default(),
-                account_id: r.get(2)?,
-                count: r.get(3)?,
-                last_ts: r.get(4)?,
-                unsubscribe: r.get::<_, Option<String>>(5)?,
+        let rows: Vec<(
+            u32,
+            String,
+            String,
+            String,
+            u32,
+            String,
+            String,
+            String,
+            i64,
+            String,
+        )> = stmt
+            .query_map([since_ts], |r| {
+                Ok((
+                    r.get(0)?,
+                    r.get::<_, String>(1).unwrap_or_default(),
+                    r.get::<_, String>(2).unwrap_or_default(),
+                    r.get::<_, String>(3).unwrap_or_default(),
+                    r.get(4)?,
+                    r.get::<_, String>(5).unwrap_or_default(),
+                    r.get::<_, String>(6).unwrap_or_default(),
+                    r.get::<_, String>(7).unwrap_or_default(),
+                    r.get(8)?,
+                    r.get::<_, String>(9).unwrap_or_default(),
+                ))
             })
-        })
-        .map(|rows| rows.flatten().collect())
-        .unwrap_or_default()
+            .map(|it| it.flatten().collect())
+            .unwrap_or_default();
+
+        let mut groups: BTreeMap<(u32, String), GroupAcc> = BTreeMap::new();
+        let mut sender_keys: HashSet<(u32, String)> = HashSet::new();
+        let mut accounts: HashSet<u32> = HashSet::new();
+
+        for (
+            account_id,
+            address,
+            from_name,
+            folder_path,
+            uid,
+            message_id,
+            subject,
+            preview,
+            ts,
+            unsub_json,
+        ) in rows
+        {
+            let Ok(parsed) = serde_json::from_str::<crate::models::Unsubscribe>(&unsub_json) else {
+                continue;
+            };
+            let list_id = parsed.list_id.trim().to_ascii_lowercase();
+            let row_has_route = parsed.one_click.is_some()
+                || parsed.mailto.is_some()
+                || parsed.web.is_some()
+                || parsed.reply.is_some();
+            if list_id.is_empty() && !row_has_route {
+                continue;
+            }
+            let list_key = if list_id.is_empty() {
+                format!("from:{address}")
+            } else {
+                format!("list:{list_id}")
+            };
+
+            accounts.insert(account_id);
+            sender_keys.insert((account_id, address.clone()));
+
+            let entry = groups
+                .entry((account_id, list_key))
+                .or_insert_with(|| GroupAcc {
+                    account_id,
+                    address: address.clone(),
+                    name: String::new(),
+                    list_id: list_id.clone(),
+                    count: 0,
+                    last_ts: ts,
+                    unsubscribe: None,
+                    unsubscribe_in_headers: false,
+                    has_route: false,
+                    folders: Vec::new(),
+                    seen_folders: HashSet::new(),
+                    sample_subjects: Vec::new(),
+                    seen_subjects: HashSet::new(),
+                    seen_msg_ids: HashSet::new(),
+                    seen_folder_uids: HashSet::new(),
+                    messages: Vec::new(),
+                });
+
+            if ts > entry.last_ts {
+                entry.last_ts = ts;
+            }
+            if entry.name.is_empty() && !from_name.trim().is_empty() {
+                entry.name = from_name.trim().to_owned();
+            }
+            let replace_unsub = match (
+                &entry.unsubscribe,
+                parsed.in_headers,
+                entry.unsubscribe_in_headers,
+            ) {
+                (None, _, _) => true,
+                (Some(_), true, false) => true,
+                (Some(_), same_hdr, cur_hdr) if same_hdr == cur_hdr => {
+                    row_has_route && !entry.has_route
+                }
+                _ => false,
+            };
+            if replace_unsub {
+                entry.unsubscribe = Some(unsub_json);
+                entry.unsubscribe_in_headers = parsed.in_headers;
+                entry.has_route = row_has_route;
+            }
+
+            if entry.seen_folders.insert(folder_path.clone()) {
+                entry.folders.push(folder_path.clone());
+            }
+            let trimmed_subject = subject.trim();
+            if !trimmed_subject.is_empty()
+                && entry.sample_subjects.len() < 3
+                && entry
+                    .seen_subjects
+                    .insert(trimmed_subject.to_ascii_lowercase())
+            {
+                entry.sample_subjects.push(trimmed_subject.to_owned());
+            }
+
+            let is_new_copy = entry.seen_folder_uids.insert((folder_path.clone(), uid));
+            if is_new_copy {
+                let is_unique_msg = if message_id.trim().is_empty() {
+                    true
+                } else {
+                    entry
+                        .seen_msg_ids
+                        .insert(message_id.trim().to_ascii_lowercase())
+                };
+                if is_unique_msg {
+                    entry.count = entry.count.saturating_add(1);
+                }
+                entry.messages.push(SubscriptionMessageRef {
+                    folder_path,
+                    uid,
+                    message_id,
+                    subject,
+                    preview,
+                });
+            }
+        }
+
+        if groups.is_empty() {
+            return Vec::new();
+        }
+
+        // Collect other inbound messages from the same `(account_id, from_addr)` so
+        // callers can flag protected receipts/invoices that will not be touched.
+        let mut all_sender_msgs: HashMap<(u32, String), Vec<SubscriptionMessageRef>> =
+            HashMap::new();
+        let other_sql = "SELECT m.account_id, lower(m.from_addr), m.folder_path, m.uid, \
+                                m.message_id, m.subject, m.preview \
+                         FROM messages m \
+                         WHERE m.ts >= ?1 AND m.from_addr LIKE '%@%' \
+                           AND lower(m.folder_path) NOT LIKE '%sent%' AND lower(m.folder_path) NOT LIKE '%draft%' \
+                           AND lower(m.folder_path) NOT LIKE '%trash%' AND lower(m.folder_path) NOT LIKE '%spam%' \
+                           AND lower(m.folder_path) NOT LIKE '%junk%' AND lower(m.folder_path) NOT LIKE '%outbox%' \
+                         ORDER BY m.ts DESC \
+                         LIMIT 6000";
+        if let Ok(mut other_stmt) = self.conn.prepare(other_sql) {
+            if let Ok(iter) = other_stmt.query_map([since_ts], |r| {
+                Ok((
+                    r.get::<_, u32>(0)?,
+                    r.get::<_, String>(1).unwrap_or_default(),
+                    r.get::<_, String>(2).unwrap_or_default(),
+                    r.get::<_, u32>(3)?,
+                    r.get::<_, String>(4).unwrap_or_default(),
+                    r.get::<_, String>(5).unwrap_or_default(),
+                    r.get::<_, String>(6).unwrap_or_default(),
+                ))
+            }) {
+                for (account_id, addr, folder_path, uid, message_id, subject, preview) in
+                    iter.flatten()
+                {
+                    if !sender_keys.contains(&(account_id, addr.clone())) {
+                        continue;
+                    }
+                    let bucket = all_sender_msgs.entry((account_id, addr)).or_default();
+                    if bucket.len() < 64 {
+                        bucket.push(SubscriptionMessageRef {
+                            folder_path,
+                            uid,
+                            message_id,
+                            subject,
+                            preview,
+                        });
+                    }
+                }
+            }
+        }
+
+        // Compute last human interaction timestamp per `(account_id, sender_addr)` from Sent folders.
+        let mut last_sent_to: HashMap<(u32, String), i64> = HashMap::new();
+        let sent_sql = "SELECT account_id, recipients, cc, ts \
+                        FROM messages \
+                        WHERE lower(folder_path) LIKE '%sent%' \
+                        ORDER BY ts DESC \
+                        LIMIT 2000";
+        if let Ok(mut sent_stmt) = self.conn.prepare(sent_sql) {
+            if let Ok(iter) = sent_stmt.query_map([], |r| {
+                Ok((
+                    r.get::<_, u32>(0)?,
+                    r.get::<_, String>(1).unwrap_or_default(),
+                    r.get::<_, String>(2).unwrap_or_default(),
+                    r.get::<_, i64>(3)?,
+                ))
+            }) {
+                for (account_id, recipients, cc, ts) in iter.flatten() {
+                    if !accounts.contains(&account_id) {
+                        continue;
+                    }
+                    for addr in extract_emails_lower(&recipients)
+                        .into_iter()
+                        .chain(extract_emails_lower(&cc))
+                    {
+                        if sender_keys.contains(&(account_id, addr.clone())) {
+                            last_sent_to
+                                .entry((account_id, addr))
+                                .and_modify(|prev| {
+                                    if ts > *prev {
+                                        *prev = ts;
+                                    }
+                                })
+                                .or_insert(ts);
+                        }
+                    }
+                }
+            }
+        }
+
+        let mut ranked: Vec<(bool, SubscriptionSender)> = groups
+            .into_values()
+            .map(|g| {
+                let other_msgs = all_sender_msgs
+                    .get(&(g.account_id, g.address.clone()))
+                    .map(|list| {
+                        list.iter()
+                            .filter(|m| {
+                                !g.seen_folder_uids.contains(&(m.folder_path.clone(), m.uid))
+                            })
+                            .cloned()
+                            .collect()
+                    })
+                    .unwrap_or_default();
+                let last_human_interaction_ts = last_sent_to
+                    .get(&(g.account_id, g.address.clone()))
+                    .copied();
+                (
+                    g.has_route,
+                    SubscriptionSender {
+                        address: g.address,
+                        name: g.name,
+                        account_id: g.account_id,
+                        list_id: g.list_id,
+                        count: g.count,
+                        last_ts: g.last_ts,
+                        unsubscribe: g.unsubscribe,
+                        folders: g.folders,
+                        sample_subjects: g.sample_subjects,
+                        messages: g.messages,
+                        same_sender_other_messages: other_msgs,
+                        last_human_interaction_ts,
+                    },
+                )
+            })
+            .collect();
+
+        ranked.sort_by(|(a_route, a), (b_route, b)| {
+            b_route
+                .cmp(a_route)
+                .then(b.count.cmp(&a.count))
+                .then(b.last_ts.cmp(&a.last_ts))
+                .then(a.account_id.cmp(&b.account_id))
+                .then(a.list_id.cmp(&b.list_id))
+                .then(a.address.cmp(&b.address))
+        });
+        ranked.truncate(400);
+        ranked.into_iter().map(|(_, s)| s).collect()
     }
 
     /// Aggregate every address seen in stored mail (senders received +
@@ -5293,6 +5618,117 @@ mod tests {
         assert_eq!(batch[&620].trust, SenderTrust::Pass);
         assert_eq!(batch[&400].summary, "sibling-hit");
         assert!(c.get_sender_checks_batch(1, "INBOX", &[]).is_empty());
+    }
+
+    #[test]
+    fn subscription_senders_keys_by_account_and_list_id_excluding_invoices() {
+        use crate::models::{SenderCheck, SenderTrust, Unsubscribe};
+
+        let c = Cache::in_memory().unwrap();
+        let now = 1_700_000_000i64;
+
+        // Account 1: 2 newsletters (List-Id: weekly.acme.com) + 1 invoice from the same sender
+        let mut a1_news_1 = make_header_msg(10, 1, "updates@acme.com", "Acme Weekly #1", now - 200);
+        a1_news_1.message_id = "<a1-n1@acme.com>".into();
+        let mut a1_news_2 = make_header_msg(11, 1, "updates@acme.com", "Acme Weekly #2", now - 100);
+        a1_news_2.message_id = "<a1-n2@acme.com>".into();
+        let mut a1_inv = make_header_msg(
+            12,
+            1,
+            "updates@acme.com",
+            "Invoice #1042 - $299.00",
+            now - 50,
+        );
+        a1_inv.message_id = "<a1-inv@acme.com>".into();
+        c.save_messages(1, "INBOX", &[a1_news_1, a1_news_2, a1_inv]);
+
+        // Account 1: a Sent reply to updates@acme.com (human interaction)
+        let mut a1_sent = make_header_msg(50, 2, "me@acct1.test", "Re: Billing question", now - 40);
+        a1_sent.to = "Acme Billing <updates@acme.com>".into();
+        c.save_messages(1, "Sent", &[a1_sent]);
+
+        // Account 2: 1 newsletter from the exact same sender & List-Id + 1 different list from same sender
+        let mut a2_news = make_header_msg(20, 1, "updates@acme.com", "Acme Weekly #2", now - 90);
+        a2_news.message_id = "<a2-n1@acme.com>".into();
+        let mut a2_prod = make_header_msg(21, 1, "updates@acme.com", "Product Changelog", now - 80);
+        a2_prod.message_id = "<a2-p1@acme.com>".into();
+        c.save_messages(2, "INBOX", &[a2_news, a2_prod]);
+
+        let weekly_unsub = Unsubscribe {
+            one_click: Some("https://acme.com/unsub/weekly".into()),
+            mailto: None,
+            reply: None,
+            web: Some("https://acme.com/prefs".into()),
+            list_id: "weekly.acme.com".into(),
+            in_headers: true,
+        };
+        let prod_unsub = Unsubscribe {
+            one_click: None,
+            mailto: None,
+            reply: None,
+            web: Some("https://acme.com/unsub/product".into()),
+            list_id: "product.acme.com".into(),
+            in_headers: true,
+        };
+
+        for (acct, uid, unsub) in [
+            (1u32, 10u32, &weekly_unsub),
+            (1u32, 11u32, &weekly_unsub),
+            (2u32, 20u32, &weekly_unsub),
+            (2u32, 21u32, &prod_unsub),
+        ] {
+            c.save_sender_check(
+                acct,
+                "INBOX",
+                uid,
+                &SenderCheck {
+                    trust: SenderTrust::Pass,
+                    summary: String::new(),
+                    findings: vec![],
+                    pgp: None,
+                    unsubscribe: Some(unsub.clone()),
+                    invite: None,
+                },
+            );
+        }
+
+        let rows = c.subscription_senders(now - 10_000);
+        assert_eq!(rows.len(), 3, "must separate by (account_id, list_id)");
+
+        let a1_weekly = rows
+            .iter()
+            .find(|r| r.account_id == 1 && r.list_id == "weekly.acme.com")
+            .expect("account 1 weekly list");
+        assert_eq!(a1_weekly.count, 2);
+        assert_eq!(a1_weekly.messages.len(), 2);
+        assert!(
+            a1_weekly.messages.iter().all(|m| m.uid != 12),
+            "invoice without List-Id must not join weekly newsletter targets"
+        );
+        assert_eq!(a1_weekly.same_sender_other_messages.len(), 1);
+        assert_eq!(a1_weekly.same_sender_other_messages[0].uid, 12);
+        assert_eq!(a1_weekly.last_human_interaction_ts, Some(now - 40));
+        assert_eq!(a1_weekly.folders, vec!["INBOX".to_string()]);
+        assert_eq!(a1_weekly.sample_subjects.len(), 2);
+
+        let a2_weekly = rows
+            .iter()
+            .find(|r| r.account_id == 2 && r.list_id == "weekly.acme.com")
+            .expect("account 2 weekly list");
+        assert_eq!(a2_weekly.count, 1);
+        assert_eq!(a2_weekly.messages.len(), 1);
+        assert_eq!(a2_weekly.messages[0].uid, 20);
+        assert_eq!(
+            a2_weekly.last_human_interaction_ts, None,
+            "human interaction must stay scoped per account"
+        );
+
+        let a2_prod = rows
+            .iter()
+            .find(|r| r.account_id == 2 && r.list_id == "product.acme.com")
+            .expect("account 2 product list");
+        assert_eq!(a2_prod.count, 1);
+        assert_eq!(a2_prod.messages[0].uid, 21);
     }
 }
 

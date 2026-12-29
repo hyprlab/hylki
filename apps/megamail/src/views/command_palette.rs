@@ -1,6 +1,6 @@
 //! Spectrum 2 Command Palette (`Ctrl+K`) driven by a static [`CommandSpec`] catalog.
 
-use gpui_kit::component::IconName;
+use gpui_kit::assets::IconName;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
@@ -115,18 +115,18 @@ pub const STATIC_COMMANDS: &[CommandSpec] = {
     use ThemePreset as Th;
     use UiScale as Sc;
     &[
-        spec("compose", "Compose new message", "Open blank email composer", Some("C"), "Compose", I::Plus, C::Compose),
+        spec("compose", "Compose new message", "Open blank email composer", Some("C"), "Compose", I::SquarePen, C::Compose),
         spec("compose-mass", "New Mass Email / Mail-Merge Campaign", "Send individualized 1:1 emails", None, "Compose", I::ArrowUp, C::ComposeMass),
         spec("agent-queue", "Review Agent Draft Queue", "Review all staged drafts", None, "Compose", I::Asterisk, C::OpenAgentDraftQueue),
         spec("import-agent-drafts", "Import Agent Drafts to Mass Mail", "Create an individualized campaign", None, "Compose", I::ArrowUp, C::ImportAgentDraftsToMass),
         spec("agent-draft", "Open latest AI Agent Review Draft", "Review pending agent draft", None, "Compose", I::Asterisk, C::OpenFirstAgentDraft),
-        spec("reply", "Reply to sender", "Reply to active message", Some("R"), "Compose", I::Undo2, C::Reply),
-        spec("reply-all", "Reply all", "Reply to all participants", Some("A"), "Compose", I::Undo2, C::ReplyAll),
-        spec("forward", "Forward thread", "Forward active conversation", Some("F"), "Compose", I::Redo2, C::Forward),
-        spec("archive", "Archive thread", "Move thread(s) to Archive", Some("E"), "Triage", I::FolderClosed, C::Archive),
-        spec("trash", "Move to Trash", "Delete selected thread(s)", Some("#"), "Triage", I::Delete, C::Trash),
+        spec("reply", "Reply to sender", "Reply to active message", Some("R"), "Compose", I::Reply, C::Reply),
+        spec("reply-all", "Reply all", "Reply to all participants", Some("A"), "Compose", I::ReplyAll, C::ReplyAll),
+        spec("forward", "Forward thread", "Forward active conversation", Some("F"), "Compose", I::Forward, C::Forward),
+        spec("archive", "Archive thread", "Move thread(s) to Archive", Some("E"), "Triage", I::Archive, C::Archive),
+        spec("trash", "Move to Trash", "Delete selected thread(s)", Some("#"), "Triage", I::Trash, C::Trash),
         spec("star", "Toggle star", "Star or unstar thread", Some("S"), "Triage", I::Star, C::ToggleStar),
-        spec("pin", "Pin / Unpin thread to top", "Keep thread pinned in list", Some("P"), "Triage", I::Asterisk, C::TogglePin),
+        spec("pin", "Pin / Unpin thread to top", "Keep thread pinned in list", Some("P"), "Triage", I::Pin, C::TogglePin),
         spec("vip", "Toggle VIP priority for sender", "Prioritize messages from sender", None, "Triage", I::Star, C::ToggleVip),
         spec("read", "Toggle read / unread", "Mark thread read or unread", Some("U"), "Triage", I::Inbox, C::ToggleRead),
         spec("snooze-later", "Snooze: Later today", "Return to inbox later today", None, "Snooze", I::Calendar, C::Snooze(Sn::LaterToday)),
@@ -227,13 +227,13 @@ impl CommandPaletteView {
             let snooze = (
                 format!("Snooze thread until {nice}"),
                 "Smart Date",
-                icons::clock(),
+                IconName::Clock,
                 PaletteCommand::SnoozeNatural(needle.clone()),
             );
             let remind = (
                 format!("Remind if no reply by {nice}"),
                 "Smart Date",
-                icons::bell(),
+                IconName::Bell,
                 PaletteCommand::RemindNatural(needle.clone()),
             );
             if needle.starts_with("remind") {
@@ -385,7 +385,7 @@ impl Render for CommandPaletteView {
             .flex_row()
             .items_center()
             .gap(px(SP_8))
-            .child(icons::icon(icons::search(), 15.0, tokens.text_muted))
+            .child(icons::icon(IconName::Search, 15.0, tokens.text_muted))
             .child(
                 div().flex_1().min_w_0().child(
                     Input::new(&self.query_input)
@@ -421,7 +421,7 @@ impl Render for CommandPaletteView {
                     &tokens,
                     pos == self.selected_idx,
                     true,
-                    icon.clone(),
+                    *icon,
                     title.clone(),
                     group,
                     None,
@@ -441,7 +441,7 @@ impl Render for CommandPaletteView {
                     &tokens,
                     (pos + dyn_offset) == self.selected_idx,
                     false,
-                    item.icon.clone(),
+                    item.icon,
                     item.label,
                     item.category,
                     effective_shortcut,

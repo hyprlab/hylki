@@ -1,6 +1,7 @@
 //! Atomic GPUI Fast retained views for MegaMail (Adobe Spectrum 2 design system).
 
 pub mod blitz_pane;
+pub mod catch_up;
 pub mod command_palette;
 pub mod composer;
 pub mod files_view;

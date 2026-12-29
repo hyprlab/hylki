@@ -191,7 +191,7 @@ fn main() {
     // Run natively on Wayland (Hyprland/GNOME/KDE) with automatic X11 fallback.
     // Pure GPU-native GPUI Fast — no XWayland bridge, no GTK3/WebKitGTK focus grabs.
     gpui_kit::application()
-        .with_assets(gpui_kit::assets::Assets)
+        .with_assets(gpui_kit::assets::AllAssets)
         .with_http_client(Arc::new(UreqHttpClient::new()))
         .run(move |cx| {
             gpui_kit::init(cx);

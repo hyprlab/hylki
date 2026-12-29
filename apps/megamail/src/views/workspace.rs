@@ -2,15 +2,16 @@
 //! `ThreadReaderView`, `SubscriptionsView`, overlays, responsive pane collapse,
 //! unified `MailAction` dispatch, and `UndoToast`.
 
+use gpui_kit::assets::IconName;
 use std::time::Duration;
 
 use futures::{FutureExt as _, StreamExt as _};
 use gpui_kit::component::resizable::{ResizableState, h_resizable, resizable_panel, v_resizable};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
-    AnyElement, AppContext as _, Context, Entity, FocusHandle, Focusable, InteractiveElement as _,
-    IntoElement, KeyDownEvent, MouseButton, ParentElement as _, Render, Stateful, Styled as _,
-    Subscription, Task, Window, deferred, div, px,
+    AnyElement, AnyWindowHandle, AppContext as _, Context, Entity, FocusHandle, Focusable,
+    InteractiveElement as _, IntoElement, KeyDownEvent, ParentElement as _, Render, Stateful,
+    Styled as _, Subscription, Task, Window, WindowBounds, WindowOptions, deferred, div, px, size,
 };
 
 use crate::store::{
@@ -21,11 +22,12 @@ use crate::ui::atoms::{
     DialogAlign, DialogBodyMode, DialogConfig, DialogHeight, ToastActionCallback,
     delivery_notice_toast, dialog_shell, kbd_hint, kit_btn, surface, undo_toast,
 };
-use crate::ui::icons;
+
 use crate::ui::motion;
 use crate::ui::tokens::{
-    ButtonTone, RADIUS_MD, S2Tokens, SurfaceLayer, TYPE_DETAIL, TYPE_TITLE_M, WEIGHT_BOLD,
+    ButtonTone, S2Tokens, SurfaceLayer, TYPE_DETAIL, TYPE_TITLE_M, WEIGHT_BOLD,
 };
+use crate::views::catch_up::{CatchUpEvent, CatchUpView};
 use crate::views::command_palette::{CommandPaletteView, PaletteCommand, PaletteEvent};
 use crate::views::composer::{ComposerEvent, ComposerView, campaign_controls};
 use crate::views::files_view::{FilesEvent, FilesView};
@@ -45,9 +47,9 @@ use crate::views::{
 /// Viewport width below which the inline sender profile panel auto-collapses into a drawer.
 pub(crate) const SENDER_INLINE_BREAKPOINT_PX: f32 = 1080.0;
 /// Viewport width below which the navigation rail auto-collapses without mutating saved prefs.
-pub(crate) const NAV_AUTO_COLLAPSE_BREAKPOINT_PX: f32 = 860.0;
+pub(crate) const NAV_AUTO_COLLAPSE_BREAKPOINT_PX: f32 = 1050.0;
 /// Viewport width below which multi-pane layouts fall back to single-pane `LayoutMode::Full`.
-pub(crate) const FULL_LAYOUT_BREAKPOINT_PX: f32 = 680.0;
+pub(crate) const FULL_LAYOUT_BREAKPOINT_PX: f32 = 796.0;
 
 enum ActiveOverlay {
     Palette(Entity<CommandPaletteView>),
@@ -94,8 +96,8 @@ const NAV_RAIL_DEFAULT_PX: f32 = 200.0;
 const NAV_RAIL_MIN_PX: f32 = 160.0;
 const NAV_RAIL_MAX_PX: f32 = 320.0;
 const NAV_RAIL_COLLAPSED_PX: f32 = 56.0;
-const LIST_PANE_WIDTH_PX: f32 = 320.0;
-const LIST_PANE_MIN_WIDTH_PX: f32 = 200.0;
+const LIST_PANE_WIDTH_PX: f32 = 362.0;
+const LIST_PANE_MIN_WIDTH_PX: f32 = 270.0;
 const LIST_PANE_MAX_WIDTH_PX: f32 = 540.0;
 const LIST_PANE_HEIGHT_BELOW_PX: f32 = 280.0;
 const LIST_PANE_MIN_HEIGHT_BELOW_PX: f32 = 140.0;
@@ -133,13 +135,6 @@ impl FloatingComposerRect {
     }
 }
 
-#[derive(Clone, Copy)]
-struct ComposerDrag {
-    start: FloatingComposerRect,
-    pointer: (f32, f32),
-    resize: bool,
-}
-
 pub struct WorkspaceView {
     focus_handle: FocusHandle,
     shortcuts_focus: FocusHandle,
@@ -154,11 +149,13 @@ pub struct WorkspaceView {
     composer_above_split_state: Entity<ResizableState>,
     subscriptions_view: Option<Entity<SubscriptionsView>>,
     files_view: Option<Entity<FilesView>>,
+    catch_up_view: Option<Entity<CatchUpView>>,
     active_composer: Option<Entity<ComposerView>>,
     composer_dock_mode: ComposerDockMode,
-    rect: FloatingComposerRect,
-    maximized: bool,
-    drag: Option<ComposerDrag>,
+    popout: Option<AnyWindowHandle>,
+    popout_size: Option<gpui_kit::Size<gpui_kit::Pixels>>,
+    minimized: bool,
+    compose_request: u64,
     campaign_task: Option<Task<()>>,
     campaign_panel: bool,
     overlay: Option<ActiveOverlay>,
@@ -175,11 +172,16 @@ impl WorkspaceView {
 
         let nav_rail = cx.new(|cx| NavRailView::new(store.clone(), cx));
         let thread_list = cx.new(|cx| ThreadListView::new(store.clone(), window, cx));
-        let thread_reader = cx.new(|cx| ThreadReaderView::new(store.clone(), window, cx));
+        let thread_reader =
+            cx.new(|cx| ThreadReaderView::new(store.clone(), thread_list.clone(), cx));
 
         let revision = |s: &MailStore| (s.prefs_version(), s.status_version(), s.campaign_version);
         let mut previous = revision(store.read(cx));
         let subs = vec![
+            cx.observe_window_appearance(window, |_, window, cx| {
+                window.refresh();
+                cx.notify();
+            }),
             cx.observe(&store, move |this, store, cx| {
                 let next = revision(store.read(cx));
                 if previous == next {
@@ -196,6 +198,7 @@ impl WorkspaceView {
                 window,
                 |this, _, ev: &NavEvent, window, cx| match ev {
                     NavEvent::Compose => this.open_composer(None, false, false, window, cx),
+                    NavEvent::OpenCatchUp => this.open_catch_up(window, cx),
                     NavEvent::OpenAgentDraftQueue => {
                         this.run_palette_command(PaletteCommand::OpenAgentDraftQueue, window, cx)
                     }
@@ -212,8 +215,7 @@ impl WorkspaceView {
                         }
                     }
                     NavEvent::FolderSelected => {
-                        this.subscriptions_view = None;
-                        this.files_view = None;
+                        this.clear_secondary_views(cx);
                         this.full_showing_reader = false;
                         cx.notify();
                     }
@@ -247,7 +249,7 @@ impl WorkspaceView {
                     } => {
                         let tid = thread_id.clone();
                         this.update_store(cx, |s| s.select_thread(Some(tid)));
-                        let msg = this.latest_message(cx);
+                        let msg = this.primary_message(cx);
                         this.open_composer(msg.as_ref(), *reply_all, *forward, window, cx);
                     }
                 },
@@ -256,7 +258,11 @@ impl WorkspaceView {
                 &thread_reader,
                 window,
                 |this, _, ev: &ReaderEvent, window, cx| match ev {
+                    ReaderEvent::ToggleFocus => this.toggle_focus(cx),
                     ReaderEvent::BackToList => {
+                        if this.thread_reader.read(cx).focused_layout {
+                            this.toggle_focus(cx);
+                        }
                         this.full_showing_reader = false;
                         cx.notify();
                     }
@@ -318,6 +324,18 @@ impl WorkspaceView {
             }
         });
 
+        let workspace = cx.weak_entity();
+        window.on_window_should_close(cx, move |_, cx| {
+            workspace
+                .update(cx, |this, cx| {
+                    if !this.save_review(cx) {
+                        return false;
+                    }
+                    this.close_popout(cx);
+                    true
+                })
+                .unwrap_or(true)
+        });
         let initial_dock = store.read(cx).prefs().composer_dock_mode;
         Self {
             focus_handle,
@@ -333,11 +351,13 @@ impl WorkspaceView {
             composer_above_split_state: cx.new(|_| ResizableState::default()),
             subscriptions_view: None,
             files_view: None,
+            catch_up_view: None,
             active_composer: None,
             composer_dock_mode: initial_dock,
-            rect: FloatingComposerRect::default(),
-            maximized: false,
-            drag: None,
+            popout: None,
+            popout_size: None,
+            minimized: false,
+            compose_request: 0,
             campaign_task: None,
             campaign_panel: false,
             overlay: None,
@@ -345,6 +365,15 @@ impl WorkspaceView {
             _poll_task: poll_task,
             _subscriptions: subs,
         }
+    }
+
+    fn toggle_focus(&mut self, cx: &mut Context<Self>) {
+        self.thread_reader.update(cx, |reader, cx| {
+            reader.focused_layout = !reader.focused_layout;
+            cx.notify();
+        });
+        self.full_showing_reader = true;
+        cx.notify();
     }
 
     fn effective_layout(&self, window: &Window, cx: &Context<Self>) -> ResponsiveLayout {
@@ -410,10 +439,21 @@ impl WorkspaceView {
         }));
     }
 
+    fn undo(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        let pending_id = self.store.read(cx).pending_review_id().map(str::to_owned);
+        self.update_store(cx, MailStore::undo_last);
+        if self.active_composer.is_none()
+            && let Some(id) = pending_id
+            && let Some(draft) = self.store.update(cx, |s, _| s.open_agent_draft(&id))
+        {
+            self.open_compose_draft(draft, window, cx);
+        }
+    }
+
     fn save_review(&mut self, cx: &mut Context<Self>) -> bool {
         self.active_composer
             .as_ref()
-            .is_none_or(|c| c.update(cx, |view, cx| view.save_review(cx)))
+            .is_none_or(|c| c.update(cx, |view, cx| view.park_draft(cx)))
     }
 
     fn close_composer(&mut self, window: &mut Window, cx: &mut Context<Self>) {
@@ -424,7 +464,9 @@ impl WorkspaceView {
     }
 
     fn dismiss_composer(&mut self, window: &mut Window, cx: &mut Context<Self>) {
-        self.drag = None;
+        self.close_popout(cx);
+        self.minimized = false;
+        self.compose_request += 1;
         if self.active_composer.take().is_some() {
             window.focus(&self.focus_handle, cx);
             cx.notify();
@@ -472,10 +514,129 @@ impl WorkspaceView {
         window: &mut Window,
         cx: &mut Context<Self>,
     ) {
+        self.compose_request += 1;
+        if let Some(original) = reply_to {
+            if !original.body_loaded {
+                self.update_store(cx, |s| s.compose_error("Full original unavailable. Wait for loading to finish. Encrypted content cannot be quoted."));
+                return;
+            }
+            if let Some(html) = original.html.clone() {
+                let mut message = original.clone();
+                let request = self.compose_request;
+                let revision = self.store.read(cx).selection_version();
+                let bg = cx.background_executor().clone();
+                cx.spawn_in(window, async move |weak, cx| {
+                    message.text = bg
+                        .spawn(async move { crate::store::triage::plain_reader_text(&html) })
+                        .await;
+                    let _ = weak.update_in(cx, |this, window, cx| {
+                        if request != this.compose_request
+                            || this.store.read(cx).selection_version() != revision
+                        {
+                            return;
+                        }
+                        let draft = this.store.update(cx, |s, _| {
+                            s.start_compose(Some(&message), reply_all, forward)
+                        });
+                        this.open_compose_draft(draft, window, cx);
+                    });
+                })
+                .detach();
+                return;
+            }
+        }
         let draft = self
             .store
             .update(cx, |s, _| s.start_compose(reply_to, reply_all, forward));
         self.open_compose_draft(draft, window, cx);
+    }
+
+    fn close_popout(&mut self, cx: &mut Context<Self>) {
+        if let Some(handle) = self.popout.take() {
+            self.popout_size = handle
+                .update(cx, |_, window, _| {
+                    let size = window.viewport_size();
+                    window.remove_window();
+                    size
+                })
+                .ok();
+        }
+    }
+
+    fn pop_out(&mut self, cx: &mut Context<Self>) {
+        let Some(composer) = self.active_composer.clone() else {
+            return;
+        };
+        if self.popout.is_some() {
+            return;
+        }
+        let screen = cx
+            .primary_display()
+            .map(|d| d.bounds().size)
+            .unwrap_or(size(px(1280.), px(820.)));
+        let default =
+            FloatingComposerRect::initial(screen.width.into(), screen.height.into(), false);
+        let mut initial = self
+            .popout_size
+            .unwrap_or(size(px(default.width), px(default.height)));
+        initial.width = initial.width.min(screen.width);
+        initial.height = initial.height.min(screen.height);
+        let options = WindowOptions {
+            window_bounds: Some(WindowBounds::centered(None, initial, cx)),
+            window_min_size: Some(size(
+                px(380.).min(screen.width),
+                px(280.).min(screen.height),
+            )),
+            is_resizable: true,
+            ..Default::default()
+        };
+        let opening = gpui_kit::open_window(options, cx, move |window, cx| {
+            window.set_window_title("Compose · MegaMail");
+            let weak = composer.downgrade();
+            window.on_window_should_close(cx, move |_, cx| {
+                // Closing a detached window returns the same editor to the mailbox.
+                weak.update(cx, |_, cx| {
+                    cx.emit(ComposerEvent::SetDockMode(ComposerDockMode::DockedBelow))
+                })
+                .is_err()
+            });
+            composer.update(cx, |c, cx| c.focus_body(window, cx));
+            composer
+        });
+        let request = self.compose_request;
+        cx.spawn(async move |weak, cx| {
+            let result = opening.await;
+            let mut orphan = result.as_ref().ok().map(|(handle, _)| *handle);
+            let _ = weak.update(cx, |this, cx| {
+                if this.compose_request != request
+                    || this.composer_dock_mode != ComposerDockMode::Floating
+                {
+                    return;
+                }
+                match result {
+                    Ok((handle, _)) => {
+                        this.popout = Some(handle);
+                        orphan = None;
+                    }
+                    Err(err) => {
+                        this.composer_dock_mode = ComposerDockMode::DockedBelow;
+                        if let Some(view) = &this.active_composer {
+                            view.update(cx, |c, cx| {
+                                c.set_dock_mode(ComposerDockMode::DockedBelow, cx)
+                            });
+                        }
+                        this.update_store(cx, |s| {
+                            s.compose_error(format!("Could not open compose window: {err}"))
+                        });
+                    }
+                }
+                cx.notify();
+            });
+            if let Some(handle) = orphan {
+                let _ = handle.update(cx, |_, w, _| w.remove_window());
+            }
+        })
+        .detach();
     }
 
     fn open_compose_draft(
@@ -492,14 +653,9 @@ impl WorkspaceView {
             self.ensure_reader_visible_for_dock(window, cx);
         }
         self.composer_dock_mode = dock_mode;
-        let vp = window.viewport_size();
-        self.rect = FloatingComposerRect::initial(
-            vp.width.into(),
-            vp.height.into(),
-            !draft.mass_recipients.is_empty(),
-        );
-        self.maximized = false;
-        self.drag = None;
+        self.close_popout(cx);
+        self.compose_request += 1;
+        self.minimized = false;
         let composer =
             cx.new(|cx| ComposerView::new(draft, dock_mode, self.store.clone(), window, cx));
         cx.subscribe_in(
@@ -528,48 +684,65 @@ impl WorkspaceView {
                     this.dismiss_composer(window, cx);
                     this.run_palette_command(PaletteCommand::ImportAgentDraftsToMass, window, cx);
                 }
-                ComposerEvent::Maximize => {
-                    this.drag = None;
-                    this.maximized = !this.maximized;
-                    cx.notify();
+                ComposerEvent::Minimize => {
+                    if let Some(handle) = this.popout {
+                        let _ = handle.update(cx, |_, w, _| w.minimize_window());
+                    } else {
+                        this.minimized = !this.minimized;
+                        if let Some(view) = &this.active_composer {
+                            view.update(cx, |v, cx| v.set_minimized(this.minimized, cx));
+                        }
+                        cx.notify();
+                    }
                 }
-                ComposerEvent::Discard => this.close_composer(window, cx),
+                ComposerEvent::Close => this.close_composer(window, cx),
+                ComposerEvent::Discard => this.dismiss_composer(window, cx),
                 ComposerEvent::SetDockMode(mode) => {
                     this.composer_dock_mode = *mode;
-                    this.drag = None;
-                    this.maximized = false;
-                    if *mode != ComposerDockMode::Floating {
+                    if *mode == ComposerDockMode::Floating {
+                        if let Some(view) = &this.active_composer {
+                            view.update(cx, |v, cx| v.set_dock_mode(*mode, cx));
+                        }
+                        this.pop_out(cx);
+                    } else {
+                        this.close_popout(cx);
                         this.ensure_reader_visible_for_dock(window, cx);
+                        if let Some(view) = &this.active_composer {
+                            view.update(cx, |v, cx| {
+                                v.set_dock_mode(*mode, cx);
+                                v.focus_body(window, cx);
+                            });
+                        }
                     }
                     this.update_store(cx, |s| s.set_composer_dock_mode(*mode));
-                    cx.notify();
-                }
-                ComposerEvent::StartDrag(pos) => {
-                    if !this.maximized {
-                        this.drag = Some(ComposerDrag {
-                            pointer: (pos.x.into(), pos.y.into()),
-                            start: this.rect,
-                            resize: false,
-                        });
-                    }
                     cx.notify();
                 }
             },
         )
         .detach();
         self.active_composer = Some(composer);
+        if dock_mode == ComposerDockMode::Floating {
+            self.pop_out(cx);
+        }
         cx.notify();
     }
 
+    fn clear_secondary_views(&mut self, cx: &mut Context<Self>) -> bool {
+        let had = self.subscriptions_view.take().is_some()
+            | self.files_view.take().is_some()
+            | self.catch_up_view.take().is_some();
+        if had {
+            self.nav_rail.update(cx, |rail, cx| {
+                rail.set_subscriptions_active(false, cx);
+                rail.set_files_active(false, cx);
+                rail.set_catch_up_active(false, cx);
+            });
+        }
+        had
+    }
+
     fn ensure_reader_visible_for_dock(&mut self, window: &Window, cx: &mut Context<Self>) {
-        if self.subscriptions_view.take().is_some() {
-            self.nav_rail
-                .update(cx, |rail, cx| rail.set_subscriptions_active(false, cx));
-        }
-        if self.files_view.take().is_some() {
-            self.nav_rail
-                .update(cx, |rail, cx| rail.set_files_active(false, cx));
-        }
+        self.clear_secondary_views(cx);
         if self.effective_layout(window, cx).layout == LayoutMode::Full {
             self.full_showing_reader = true;
         }
@@ -580,8 +753,12 @@ impl WorkspaceView {
             && self.composer_dock_mode != ComposerDockMode::Floating
         {
             self.composer_dock_mode = ComposerDockMode::Floating;
-            self.drag = None;
-            composer.update(cx, |c, cx| c.set_dock_mode(ComposerDockMode::Floating, cx));
+            self.minimized = false;
+            composer.update(cx, |c, cx| {
+                c.set_minimized(false, cx);
+                c.set_dock_mode(ComposerDockMode::Floating, cx);
+            });
+            self.pop_out(cx);
         }
     }
 
@@ -619,9 +796,58 @@ impl WorkspaceView {
         cx.notify();
     }
 
+    fn open_catch_up(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        self.float_active_composer_if_docked(cx);
+        self.subscriptions_view = None;
+        self.files_view = None;
+        let cu = cx.new(|cx| CatchUpView::new(self.store.clone(), cx));
+        cx.subscribe_in(
+            &cu,
+            window,
+            |this, _, ev: &CatchUpEvent, window, cx| match ev {
+                CatchUpEvent::Close => {
+                    this.clear_secondary_views(cx);
+                    cx.notify();
+                }
+                CatchUpEvent::OpenThread(tid) => {
+                    let tid = tid.clone();
+                    this.clear_secondary_views(cx);
+                    this.update_store(cx, |s| s.open_thread_from_catch_up(&tid));
+                    if this.effective_layout(window, cx).layout == LayoutMode::Full {
+                        this.full_showing_reader = true;
+                    }
+                    cx.notify();
+                }
+                CatchUpEvent::OpenFolder(kind) => {
+                    let kind = kind.clone();
+                    this.clear_secondary_views(cx);
+                    this.full_showing_reader = false;
+                    this.update_store(cx, |s| s.select_folder(kind));
+                    cx.notify();
+                }
+                CatchUpEvent::OpenAgentDraft(id) => {
+                    if !this.save_review(cx) {
+                        return;
+                    }
+                    let id = id.clone();
+                    if let Some(draft) = this.store.update(cx, |s, _| s.open_agent_draft(&id)) {
+                        this.open_compose_draft(draft, window, cx);
+                    }
+                }
+                CatchUpEvent::OpenSubscriptions => this.open_subscriptions(window, cx),
+            },
+        )
+        .detach();
+        self.catch_up_view = Some(cu);
+        self.nav_rail
+            .update(cx, |rail, cx| rail.set_catch_up_active(true, cx));
+        cx.notify();
+    }
+
     fn open_subscriptions(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.float_active_composer_if_docked(cx);
         self.files_view = None;
+        self.catch_up_view = None;
         let subs_view = cx.new(|cx| SubscriptionsView::new(self.store.clone(), cx));
         cx.subscribe_in(
             &subs_view,
@@ -645,6 +871,7 @@ impl WorkspaceView {
     fn open_files(&mut self, window: &mut Window, cx: &mut Context<Self>) {
         self.float_active_composer_if_docked(cx);
         self.subscriptions_view = None;
+        self.catch_up_view = None;
         let fv = cx.new(|cx| FilesView::new(self.store.clone(), window, cx));
         cx.subscribe_in(
             &fv,
@@ -676,11 +903,11 @@ impl WorkspaceView {
         cx.notify();
     }
 
-    fn latest_message(&self, cx: &Context<Self>) -> Option<MessageItem> {
+    fn primary_message(&self, cx: &Context<Self>) -> Option<MessageItem> {
         self.store
             .read(cx)
             .active_detail()
-            .and_then(|d| d.messages.last().cloned())
+            .and_then(|d| d.messages.get(d.primary_index()?).cloned())
     }
 
     fn run_palette_command(
@@ -703,8 +930,6 @@ impl WorkspaceView {
                     .store
                     .update(cx, |s, _| s.start_compose(None, false, false));
                 self.open_compose_draft(draft, window, cx);
-                let vp = window.viewport_size();
-                self.rect = FloatingComposerRect::initial(vp.width.into(), vp.height.into(), true);
                 if let Some(c) = &self.active_composer {
                     c.update(cx, |view, cx| {
                         view.enable_mass(
@@ -724,7 +949,7 @@ impl WorkspaceView {
                     .read(cx)
                     .agent_drafts()
                     .iter()
-                    .find(|d| Some(d.id.as_str()) != self.store.read(cx).pending_review_id())
+                    .find(|d| !self.store.read(cx).draft_submitted(&d.id))
                     .map(|d| d.id.clone());
                 if let Some(id) = first_id
                     && let Some(draft) = self.store.update(cx, |s, _| s.open_agent_draft(&id))
@@ -733,15 +958,15 @@ impl WorkspaceView {
                 }
             }
             PaletteCommand::Reply => {
-                let m = self.latest_message(cx);
+                let m = self.primary_message(cx);
                 self.open_composer(m.as_ref(), false, false, window, cx);
             }
             PaletteCommand::ReplyAll => {
-                let m = self.latest_message(cx);
+                let m = self.primary_message(cx);
                 self.open_composer(m.as_ref(), true, false, window, cx);
             }
             PaletteCommand::Forward => {
-                let m = self.latest_message(cx);
+                let m = self.primary_message(cx);
                 self.open_composer(m.as_ref(), false, true, window, cx);
             }
             PaletteCommand::SnoozeNatural(expr) => self.update_store(cx, |s| {
@@ -769,13 +994,8 @@ impl WorkspaceView {
             }
             PaletteCommand::OpenFiles => self.open_files(window, cx),
             PaletteCommand::OpenFolder(kind) => {
-                self.subscriptions_view = None;
-                self.files_view = None;
+                self.clear_secondary_views(cx);
                 self.full_showing_reader = false;
-                self.nav_rail.update(cx, |rail, cx| {
-                    rail.set_subscriptions_active(false, cx);
-                    rail.set_files_active(false, cx);
-                });
                 self.update_store(cx, |s| s.select_folder(kind));
             }
             PaletteCommand::OpenSubscriptions => self.open_subscriptions(window, cx),
@@ -795,7 +1015,7 @@ impl WorkspaceView {
             PaletteCommand::RunAutoOrganize => {
                 self.update_store(cx, MailStore::run_auto_organize_now)
             }
-            PaletteCommand::Undo => self.update_store(cx, MailStore::undo_last),
+            PaletteCommand::Undo => self.undo(window, cx),
             PaletteCommand::ToggleShortcuts => self.open_shortcuts(window, cx),
             _ => {}
         }
@@ -859,14 +1079,10 @@ impl WorkspaceView {
             self.close_composer(window, cx);
         } else if self.store.read(cx).checked_count() > 0 {
             self.update_store(cx, MailStore::clear_checked);
-        } else if self.subscriptions_view.is_some() || self.files_view.is_some() {
-            self.subscriptions_view = None;
-            self.files_view = None;
-            self.nav_rail.update(cx, |rail, cx| {
-                rail.set_subscriptions_active(false, cx);
-                rail.set_files_active(false, cx);
-            });
+        } else if self.clear_secondary_views(cx) {
             cx.notify();
+        } else if self.thread_reader.read(cx).focused_layout {
+            self.toggle_focus(cx);
         } else if self.full_showing_reader {
             self.full_showing_reader = false;
             cx.notify();
@@ -911,7 +1127,7 @@ impl WorkspaceView {
                 kit_btn(
                     "shortcuts-close",
                     ButtonTone::Quiet,
-                    Some(icons::close()),
+                    Some(IconName::Close),
                     None,
                     Some("Close (Esc)"),
                 )
@@ -932,7 +1148,7 @@ impl WorkspaceView {
                     .w_full()
                     .px(px(tokens.gap_group()))
                     .py(px(tokens.gap_bond()))
-                    .rounded(px(RADIUS_MD))
+                    .rounded(px(tokens.radius_md()))
                     .bg(tokens.surface(SurfaceLayer::Layer1))
                     .flex()
                     .flex_row()
@@ -985,7 +1201,7 @@ impl Render for WorkspaceView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let viewport_w = f32::from(window.viewport_size().width);
         let viewport_h = f32::from(window.viewport_size().height);
-        let (tokens, reduced, responsive, undo_banner, delivery_notice) = {
+        let (tokens, reduced, mut responsive, undo_banner, delivery_notice) = {
             let store = self.store.read(cx);
             let prefs = store.prefs();
             (
@@ -996,41 +1212,58 @@ impl Render for WorkspaceView {
                 store.delivery_notice().cloned(),
             )
         };
+        if self.thread_reader.read(cx).focused_layout {
+            responsive.layout = LayoutMode::Full;
+        }
         tokens.sync_gpui_theme(window, cx);
 
         let reader_area: AnyElement = match (&self.active_composer, self.composer_dock_mode) {
-            (Some(composer), ComposerDockMode::DockedBelow) => {
-                v_resizable("workspace-reader-composer-below")
-                    .with_state(&self.composer_below_split_state)
-                    .child(resizable_panel().child(self.thread_reader.clone()))
-                    .child(
-                        resizable_panel()
-                            .size(px(COMPOSER_DOCK_DEFAULT_PX))
-                            .size_range(px(COMPOSER_DOCK_MIN_PX)..px(COMPOSER_DOCK_MAX_PX))
-                            .fixed()
-                            .flex_none()
-                            .child(composer.clone()),
-                    )
+            (Some(composer), mode) if mode != ComposerDockMode::Floating => {
+                if self.minimized {
+                    div()
+                        .size_full()
+                        .flex()
+                        .flex_col()
+                        .child(div().flex_1().min_h_0().child(self.thread_reader.clone()))
+                        .child(div().h(px(42.)).flex_shrink_0().child(composer.clone()))
+                        .into_any_element()
+                } else {
+                    let above = mode == ComposerDockMode::DockedAbove;
+                    let state = if above {
+                        &self.composer_above_split_state
+                    } else {
+                        &self.composer_below_split_state
+                    };
+                    let max = (viewport_h - 100.).clamp(COMPOSER_DOCK_MIN_PX, COMPOSER_DOCK_MAX_PX);
+                    let writer = resizable_panel()
+                        .size(px(COMPOSER_DOCK_DEFAULT_PX.min(max)))
+                        .size_range(px(COMPOSER_DOCK_MIN_PX)..px(max))
+                        .fixed()
+                        .flex_none()
+                        .child(composer.clone());
+                    let reader = resizable_panel().child(self.thread_reader.clone());
+                    let (first, second) = if above {
+                        (writer, reader)
+                    } else {
+                        (reader, writer)
+                    };
+                    v_resizable(if above {
+                        "workspace-reader-composer-above"
+                    } else {
+                        "workspace-reader-composer-below"
+                    })
+                    .with_state(state)
+                    .child(first)
+                    .child(second)
                     .into_any_element()
-            }
-            (Some(composer), ComposerDockMode::DockedAbove) => {
-                v_resizable("workspace-reader-composer-above")
-                    .with_state(&self.composer_above_split_state)
-                    .child(
-                        resizable_panel()
-                            .size(px(COMPOSER_DOCK_DEFAULT_PX))
-                            .size_range(px(COMPOSER_DOCK_MIN_PX)..px(COMPOSER_DOCK_MAX_PX))
-                            .fixed()
-                            .flex_none()
-                            .child(composer.clone()),
-                    )
-                    .child(resizable_panel().child(self.thread_reader.clone()))
-                    .into_any_element()
+                }
             }
             _ => self.thread_reader.clone().into_any_element(),
         };
 
-        let content_pane: AnyElement = if let Some(subs) = &self.subscriptions_view {
+        let content_pane: AnyElement = if let Some(cu) = &self.catch_up_view {
+            div().size_full().child(cu.clone()).into_any_element()
+        } else if let Some(subs) = &self.subscriptions_view {
             div().size_full().child(subs.clone()).into_any_element()
         } else if let Some(fv) = &self.files_view {
             div().size_full().child(fv.clone()).into_any_element()
@@ -1074,9 +1307,14 @@ impl Render for WorkspaceView {
             }
         };
 
-        // Responsive nav rail collapse (`< 860px` or user preference) without mutating
-        // saved `prefs.nav_collapsed` or `nav_split_state`.
-        let main_shell: AnyElement = if responsive.nav_collapsed {
+        // Focus and automatic collapse never mutate the saved pane widths.
+        let main_shell: AnyElement = if self.thread_reader.read(cx).focused_layout
+            && self.files_view.is_none()
+            && self.catch_up_view.is_none()
+            && self.subscriptions_view.is_none()
+        {
+            content_pane
+        } else if responsive.nav_collapsed {
             div()
                 .size_full()
                 .flex()
@@ -1114,61 +1352,6 @@ impl Render for WorkspaceView {
                 .into_any_element()
         };
 
-        self.rect = self.rect.clamped(viewport_w, viewport_h);
-        let rect = if self.maximized {
-            FloatingComposerRect {
-                x: 0.,
-                y: 0.,
-                width: viewport_w,
-                height: viewport_h,
-            }
-        } else {
-            self.rect
-        };
-        let floating_composer_el = self
-            .active_composer
-            .as_ref()
-            .filter(|_| self.composer_dock_mode == ComposerDockMode::Floating)
-            .map(|c| {
-                deferred(
-                    div()
-                        .absolute()
-                        .left(px(rect.x))
-                        .top(px(rect.y))
-                        .w(px(rect.width))
-                        .h(px(rect.height))
-                        .child(c.clone())
-                        .when(!self.maximized, |el| {
-                            el.child(
-                                div()
-                                    .absolute()
-                                    .right(px(0.))
-                                    .bottom(px(0.))
-                                    .size(px(20.))
-                                    .cursor(gpui_kit::CursorStyle::ResizeUpLeftDownRight)
-                                    .text_color(tokens.text_muted)
-                                    .child("◢")
-                                    .on_mouse_down(
-                                        MouseButton::Left,
-                                        cx.listener(
-                                            |this, ev: &gpui_kit::MouseDownEvent, _, cx| {
-                                                cx.stop_propagation();
-                                                this.drag = Some(ComposerDrag {
-                                                    pointer: (
-                                                        ev.position.x.into(),
-                                                        ev.position.y.into(),
-                                                    ),
-                                                    start: this.rect,
-                                                    resize: true,
-                                                });
-                                            },
-                                        ),
-                                    ),
-                            )
-                        }),
-                )
-                .with_priority(1)
-            });
         let campaign_bar = self
             .store
             .read(cx)
@@ -1192,7 +1375,7 @@ impl Render for WorkspaceView {
                     .bottom(px(10.))
                     .right(px(24.))
                     .p(px(4.))
-                    .rounded(px(RADIUS_MD))
+                    .rounded(px(tokens.radius_md()))
                     .flex()
                     .flex_col()
                     .child(
@@ -1227,7 +1410,7 @@ impl Render for WorkspaceView {
             None => None,
         };
 
-        let store_undo = self.store.clone();
+        let workspace_undo = cx.entity();
         let store_send_now = self.store.clone();
         let store_dismiss = self.store.clone();
         let store_notice_dismiss = self.store.clone();
@@ -1235,47 +1418,31 @@ impl Render for WorkspaceView {
 
         surface(&tokens, SurfaceLayer::Base)
             .id("megamail-workspace")
-            .key_context("Workspace")
+            .key_context(
+                if self.active_composer.is_some()
+                    && self.overlay.is_none()
+                    && !self.minimized
+                    && self.popout.is_none()
+                {
+                    "Composing"
+                } else {
+                    "Workspace"
+                },
+            )
             .size_full()
             .relative()
             .flex()
             .flex_row()
             .track_focus(&self.focus_handle)
-            .on_mouse_move(
-                cx.listener(|this, ev: &gpui_kit::MouseMoveEvent, window, cx| {
-                    if let Some(drag) = this.drag {
-                        if ev.pressed_button != Some(MouseButton::Left) {
-                            this.drag = None;
-                            return;
-                        }
-                        let vp = window.viewport_size();
-                        let (w, h) = (f32::from(vp.width), f32::from(vp.height));
-                        let dx = f32::from(ev.position.x) - drag.pointer.0;
-                        let dy = f32::from(ev.position.y) - drag.pointer.1;
-                        let mut rect = drag.start;
-                        if drag.resize {
-                            rect.width = (rect.width + dx).min(w - rect.x);
-                            rect.height = (rect.height + dy).min(h - rect.y);
-                        } else {
-                            rect.x += dx;
-                            rect.y += dy;
-                        }
-                        this.rect = rect.clamped(w, h);
-                        cx.notify();
-                    }
-                }),
-            )
-            .on_mouse_up(
-                MouseButton::Left,
-                cx.listener(|this, _, _, _| this.drag = None),
-            )
             .on_action(cx.listener(|this, _: &NextThread, _, cx| this.move_thread_selection(1, cx)))
             .on_action(
                 cx.listener(|this, _: &PrevThread, _, cx| this.move_thread_selection(-1, cx)),
             )
             .on_action(cx.listener(Self::on_open_thread))
             .on_action(cx.listener(|this, _: &BackToList, _, cx| {
-                if this.full_showing_reader {
+                if this.thread_reader.read(cx).focused_layout {
+                    this.toggle_focus(cx);
+                } else if this.full_showing_reader {
                     this.float_active_composer_if_docked(cx);
                     this.full_showing_reader = false;
                     cx.notify();
@@ -1312,19 +1479,19 @@ impl Render for WorkspaceView {
             }))
             .on_action(cx.listener(|this, _: &Reply, window, cx| {
                 if this.shortcuts_allowed() {
-                    let m = this.latest_message(cx);
+                    let m = this.primary_message(cx);
                     this.open_composer(m.as_ref(), false, false, window, cx);
                 }
             }))
             .on_action(cx.listener(|this, _: &ReplyAll, window, cx| {
                 if this.shortcuts_allowed() {
-                    let m = this.latest_message(cx);
+                    let m = this.primary_message(cx);
                     this.open_composer(m.as_ref(), true, false, window, cx);
                 }
             }))
             .on_action(cx.listener(|this, _: &Forward, window, cx| {
                 if this.shortcuts_allowed() {
-                    let m = this.latest_message(cx);
+                    let m = this.primary_message(cx);
                     this.open_composer(m.as_ref(), false, true, window, cx);
                 }
             }))
@@ -1361,9 +1528,9 @@ impl Render for WorkspaceView {
                         .update(cx, |list, cx| list.focus_search(window, cx));
                 }
             }))
-            .on_action(cx.listener(|this, _: &Undo, _, cx| {
+            .on_action(cx.listener(|this, _: &Undo, window, cx| {
                 if this.shortcuts_allowed() {
-                    this.update_store(cx, MailStore::undo_last);
+                    this.undo(window, cx);
                 }
             }))
             .on_action(cx.listener(|this, _: &ToggleShortcuts, window, cx| {
@@ -1377,7 +1544,6 @@ impl Render for WorkspaceView {
                 cx.listener(|this, _: &SyncNow, _, cx| this.update_store(cx, MailStore::sync_now)),
             )
             .child(main_shell)
-            .when_some(floating_composer_el, |el, comp| el.child(comp))
             .when_some(campaign_bar, |el, bar| el.child(bar))
             .when_some(undo_banner.clone(), |el, banner| {
                 let label = format!("{} ({}s)", banner.label, banner.seconds_left);
@@ -1405,11 +1571,8 @@ impl Render for WorkspaceView {
                                     &tokens,
                                     &label,
                                     primary,
-                                    move |_, cx| {
-                                        store_undo.update(cx, |s, cx| {
-                                            s.undo_last();
-                                            cx.notify();
-                                        });
+                                    move |window, cx| {
+                                        workspace_undo.update(cx, |this, cx| this.undo(window, cx))
                                     },
                                     move |_, cx| {
                                         store_dismiss.update(cx, |s, cx| {
@@ -1429,11 +1592,11 @@ impl Render for WorkspaceView {
                 el.when_some(delivery_notice, |el, notice| {
                     let toast_id = ("delivery-toast", notice.id);
                     let (icon, tone_color) = match notice.kind {
-                        DeliveryNoticeKind::Sending => (icons::send(), tokens.accent),
-                        DeliveryNoticeKind::Sent => (icons::shield_check(), tokens.positive),
-                        DeliveryNoticeKind::Queued => (icons::clock(), tokens.notice),
-                        DeliveryNoticeKind::Failed => (icons::error(), tokens.negative),
-                        DeliveryNoticeKind::Unconfirmed => (icons::warning(), tokens.notice),
+                        DeliveryNoticeKind::Sending => (IconName::Send, tokens.accent),
+                        DeliveryNoticeKind::Sent => (IconName::ShieldCheck, tokens.positive),
+                        DeliveryNoticeKind::Queued => (IconName::Clock, tokens.notice),
+                        DeliveryNoticeKind::Failed => (IconName::CircleX, tokens.negative),
+                        DeliveryNoticeKind::Unconfirmed => (IconName::TriangleAlert, tokens.notice),
                     };
                     let has_recovery = notice.recoverable_draft.is_some();
                     let action_label = has_recovery.then_some("Reopen draft");

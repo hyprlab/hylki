@@ -1,22 +1,18 @@
-//! Intrinsic, keyboard-native Spectrum 2 / Superhuman Elevated Email Composer:
-//! - Account "From" switcher, Cc/Bcc, Subject, Mass Mail-Merge (`{{first_name}}`)
-//! - Data-driven formatting toolbar (`FormatSpec`) with selection wrapping, caret
-//!   preservation, atomic undo, and `"More"` overflow on narrow viewports (< 760px)
-//! - Native file attachment picker with removable chips
-//! - Reusable Signatures + shared [`SignatureForm`] inline studio + live preview card
-//! - Intrinsic `flex_1().min_h_0()` writing & measured (`canvas`) off-thread Blitz HTML
-//!   preview panes, auto-collapsing `SplitLive` below 820px viewport width
-//! - Send Later presets & Remind-if-no-reply with natural-date parsing
-
-use std::cell::Cell;
+//! Retained editor, outbound proof and campaign review share one draft.
+mod formatting;
+use crate::store::ReaderMode;
+use crate::views::html_pane::HtmlPane;
+use formatting::{decorations, mark_at, toggle_mark};
+use gpui_kit::assets::IconName;
+use gpui_kit::component::input::{Editor, EditorState, TextDecorationCollection};
 use std::path::Path;
-use std::rc::Rc;
 use std::time::Duration;
 
 use crate::store::mass_mail::{
     MassCampaignRun, MassPacing, MassRecipient, MergeDiagnostics, RecipientSendState,
     ResolvedToken, VarSource, lint_campaign, parse_recipients_detailed,
 };
+use gpui_kit::component::Disableable as _;
 use gpui_kit::component::input::{Input, InputEvent, InputState, Textarea, TextareaState};
 use gpui_kit::component::menu::{DropdownMenu as _, PopupMenuItem};
 use gpui_kit::component::progress::Progress;
@@ -24,30 +20,25 @@ use gpui_kit::component::resizable::{ResizableState, h_resizable, resizable_pane
 use gpui_kit::component::scroll::ScrollableElement as _;
 use gpui_kit::component::tab::{Tab, TabBar};
 use gpui_kit::component::tag::Tag;
-use gpui_kit::component::{Disableable as _, IconName};
 use gpui_kit::component::{Selectable as _, Sizable as _};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     AppContext as _, Context, Entity, EventEmitter, FocusHandle, Focusable,
-    InteractiveElement as _, IntoElement, KeyDownEvent, MouseButton, ParentElement as _, Pixels,
-    Point, Render, StatefulInteractiveElement as _, Styled as _, Subscription, Task, Window,
-    canvas, div, px,
+    InteractiveElement as _, IntoElement, KeyDownEvent, MouseButton, ParentElement as _, Render,
+    StatefulInteractiveElement as _, Styled as _, Subscription, Task, Window, canvas, div, px,
 };
 
 use crate::store::{
     ComposeDraft, ComposeFont, ComposerDockMode, EmailSignature, MailStore, QuickSnippet,
-    RichComposeOptions, SendLaterPreset, TextAlign, compose_body_to_plain, compose_rich_to_html,
+    RichComposeOptions, SendLaterPreset, TextAlign, compose_rich_to_html,
 };
-use crate::ui::atoms::{
-    action_btn, hairline_h, hairline_v, input_shell, kit_btn, pill_tag, row_bond, row_peer,
-    surface, toolbar_bar,
-};
+use crate::ui::atoms::{hairline_h, input_shell, kit_btn, row_bond, row_peer, surface};
 use crate::ui::icons;
 use crate::ui::tokens::{
-    ButtonTone, RADIUS_CONTAINER, RADIUS_MD, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12,
-    SurfaceLayer, TYPE_BODY_S, TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM,
+    ButtonTone, RADIUS_PILL, S2Tokens, SP_2, SP_4, SP_6, SP_8, SP_12, SurfaceLayer, TYPE_BODY_S,
+    TYPE_DETAIL, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM,
 };
-use crate::views::blitz_pane::{RenderedTile, render_static_html_with_policy};
+
 use crate::views::format_bytes;
 use crate::views::signature_editor::{SignatureForm, make_timestamp_id};
 
@@ -57,14 +48,13 @@ pub enum ComposerEvent {
     Send(Box<ComposeDraft>, Option<String>),
     Review(Option<String>),
     OpenAll,
-    Maximize,
+    Minimize,
+    Close,
     Discard,
     SetDockMode(ComposerDockMode),
-    StartDrag(Point<Pixels>),
 }
 
 const SPLIT_MIN_VIEWPORT_W: f32 = 820.0;
-const TOOLBAR_FULL_MIN_W: f32 = 760.0;
 
 #[derive(Clone, Copy, Debug)]
 enum FormatAction {
@@ -89,7 +79,7 @@ struct FormatSpec {
     id: &'static str,
     label: &'static str,
     tooltip: &'static str,
-    icon: Option<fn() -> IconName>,
+    icon: Option<IconName>,
     secondary: bool,
     action: FormatAction,
 }
@@ -98,7 +88,7 @@ const fn fmt_spec(
     id: &'static str,
     label: &'static str,
     tooltip: &'static str,
-    icon: Option<fn() -> IconName>,
+    icon: Option<IconName>,
     secondary: bool,
     action: FormatAction,
 ) -> FormatSpec {
@@ -116,13 +106,13 @@ const fn fmt_spec(
 const FORMAT_SPECS: &[FormatSpec] = {
     use FormatAction as A;
     &[
-        fmt_spec("fmt-bold", "B", "Bold (**text**)", None, false, A::Wrap { prefix: "**", suffix: "**", placeholder: "bold" }),
-        fmt_spec("fmt-italic", "I", "Italic (*text*)", None, false, A::Wrap { prefix: "*", suffix: "*", placeholder: "italic" }),
-        fmt_spec("fmt-under", "U", "Underline (__text__)", None, false, A::Wrap { prefix: "__", suffix: "__", placeholder: "underlined" }),
+        fmt_spec("fmt-bold", "B", "Bold · Ctrl+B", None, false, A::Wrap { prefix: "**", suffix: "**", placeholder: "bold" }),
+        fmt_spec("fmt-italic", "I", "Italic · Ctrl+I", None, false, A::Wrap { prefix: "*", suffix: "*", placeholder: "italic" }),
+        fmt_spec("fmt-under", "U", "Underline · Ctrl+U", None, false, A::Wrap { prefix: "__", suffix: "__", placeholder: "underlined" }),
         fmt_spec("fmt-h2", "H", "Heading (## )", None, false, A::LinePrefix { prefix: "## ", placeholder: "Heading" }),
         fmt_spec("fmt-code", "</>", "Inline code (`code`)", None, false, A::Wrap { prefix: "`", suffix: "`", placeholder: "code" }),
         fmt_spec("fmt-list", "•", "Bulleted list", None, false, A::LinePrefix { prefix: "- ", placeholder: "" }),
-        fmt_spec("fmt-link", "Link", "Insert link", Some(icons::external_link), false, A::Wrap { prefix: "[", suffix: "](https://)", placeholder: "link" }),
+        fmt_spec("fmt-link", "Link", "Insert link", Some(IconName::Link), false, A::Wrap { prefix: "[", suffix: "](https://)", placeholder: "link" }),
         fmt_spec("fmt-numlist", "1.", "Numbered list", None, true, A::LinePrefix { prefix: "1. ", placeholder: "" }),
         fmt_spec("fmt-quote", "❝", "Block quote", None, true, A::LinePrefix { prefix: "> ", placeholder: "" }),
         fmt_spec("fmt-cta", "CTA", "Insert styled CTA button", None, true, A::Block { open: "[btn: ", close: "](https://example.com)", placeholder: "View Details" }),
@@ -139,26 +129,6 @@ enum ComposerViewMode {
     Preview,
 }
 
-impl ComposerViewMode {
-    fn index(self, allow_split: bool) -> usize {
-        match (self, allow_split) {
-            (Self::Write, _) => 0,
-            (Self::SplitLive, true) => 1,
-            (Self::SplitLive, false) => 0,
-            (Self::Preview, true) => 2,
-            (Self::Preview, false) => 1,
-        }
-    }
-
-    fn from_index(idx: usize, allow_split: bool) -> Self {
-        match (idx, allow_split) {
-            (1, true) => Self::SplitLive,
-            (2, true) | (1, false) => Self::Preview,
-            _ => Self::Write,
-        }
-    }
-}
-
 #[derive(Clone, Copy)]
 enum Field {
     Subject,
@@ -171,10 +141,6 @@ struct PreviewKey {
     index: usize,
     email: Option<String>,
     mode: ComposerViewMode,
-    width: f32,
-    scale: f32,
-    dark: bool,
-    theme: crate::ui::tokens::BlitzThemeColors,
     signature: Option<String>,
     options: RichComposeOptions,
     store: u64,
@@ -209,6 +175,20 @@ fn recipient_seed(rows: &[MassRecipient]) -> String {
     csv
 }
 
+fn can_import_draft(
+    draft: &crate::store::agent_drafts::AgentDraft,
+    store: &MailStore,
+    account: &str,
+) -> bool {
+    !draft.id.starts_with("local-")
+        && draft.context.source.is_none()
+        && draft.context.reply_target.is_none()
+        && draft.context.in_reply_to.is_none()
+        && !store.draft_submitted(&draft.id)
+        && !account.is_empty()
+        && draft.sender_id(store.accounts()) == account
+}
+
 pub(super) fn campaign_controls(
     run: &MassCampaignRun,
     store: &Entity<MailStore>,
@@ -220,7 +200,11 @@ pub(super) fn campaign_controls(
     let mut row = row_bond(t)
         .flex_wrap()
         .child(run.summary())
-        .child(format!("{}s", run.started_at.elapsed().as_secs()));
+        .child(format!(
+            "{}s",
+            (crate::store::triage::unix_now() - run.started_at).max(0)
+        ))
+        .child(format!("{} · {}", run.sender, run.draft.subject));
     type CampaignAction = (&'static str, fn(&mut MailStore));
     let mut actions: Vec<CampaignAction> = Vec::new();
     if run.statuses.contains(&Queued) {
@@ -257,9 +241,14 @@ pub(super) fn campaign_controls(
         .max_h(px(90.))
         .flex()
         .flex_col();
-    for (r, state) in run.draft.mass_recipients.iter().zip(&run.statuses) {
-        if let Failed(reason) | Unconfirmed(reason) = state {
-            detail = detail.child(format!("{} · {reason}", r.email));
+    for (idx, state) in run.statuses.iter().enumerate() {
+        let email = &run.draft.mass_recipients[idx].email;
+        match state {
+            Unconfirmed(reason) => {
+                detail = detail.child(format!("{email} · {reason} · {}", run.message_id(idx)));
+            }
+            Failed(reason) => detail = detail.child(format!("{email} · {reason}")),
+            _ => {}
         }
     }
     div()
@@ -272,8 +261,55 @@ pub(super) fn campaign_controls(
         .child(detail.overflow_y_scrollbar())
 }
 
+struct PendingSend {
+    draft: ComposeDraft,
+    signature: Option<EmailSignature>,
+    next: bool,
+    missing_confirmed: bool,
+}
+
+fn writing_input(
+    body: String,
+    placeholder: &'static str,
+    window: &mut Window,
+    cx: &mut Context<ComposerView>,
+) -> (Entity<EditorState>, TextDecorationCollection) {
+    let editor = cx.new(|cx| {
+        EditorState::new(window, cx)
+            .placeholder(placeholder)
+            .line_number(false)
+            .folding(false)
+            .auto_close(false)
+            .smart_indent(false)
+            .indent_with_tab(false)
+            .soft_wrap(true)
+            .default_value(body)
+    });
+    let styles = editor.update(cx, |editor, cx| {
+        editor.create_decorations_collection(Vec::new(), cx)
+    });
+    (editor, styles)
+}
+
 pub struct ComposerView {
     saved: Option<ComposeDraft>,
+    references: String,
+    source: Option<crate::store::MessageSource>,
+    reply_target: Option<String>,
+    reply_warning: Option<String>,
+    original_addresses: [String; 3],
+    quote: Option<String>,
+    include_quote: bool,
+    pending_send: Option<PendingSend>,
+    minimized: bool,
+    show_addresses: bool,
+    show_source: bool,
+    message_signature: Option<EmailSignature>,
+    body_styles: TextDecorationCollection,
+    override_styles: TextDecorationCollection,
+    preview: Entity<HtmlPane>,
+    preview_ready: bool,
+    style_key: Option<(u64, usize, bool, bool, gpui_kit::Hsla)>,
     recipients: Vec<MassRecipient>,
     parsing: bool,
     last_paste: String,
@@ -286,7 +322,7 @@ pub struct ComposerView {
     drawer: bool,
     show_note: bool,
     note_input: Entity<InputState>,
-    override_input: Entity<TextareaState>,
+    override_input: Entity<EditorState>,
     override_subject: Entity<InputState>,
     last_focused_field: Field,
     pacing: MassPacing,
@@ -309,7 +345,7 @@ pub struct ComposerView {
     cc_input: Entity<InputState>,
     bcc_input: Entity<InputState>,
     subject_input: Entity<InputState>,
-    body_input: Entity<TextareaState>,
+    body_input: Entity<EditorState>,
     mass_mode: bool,
     mass_recipients_input: Entity<TextareaState>,
     show_cc_bcc: bool,
@@ -321,22 +357,18 @@ pub struct ComposerView {
     attachments: Vec<String>,
     attachment_sizes: std::collections::HashMap<String, String>,
     signature_id: Option<String>,
-    sig_footer_dark: bool,
     show_sig_studio: bool,
     sig_form: SignatureForm,
     show_tpl_save: bool,
     tpl_save_name_input: Entity<InputState>,
     tpl_save_default: bool,
     send_later: Option<SendLaterPreset>,
-    show_send_later_menu: bool,
+    show_reminder: bool,
     remind_if_no_reply: bool,
     remind_custom_input: Entity<InputState>,
     remind_preset_label: Option<String>,
     remind_at_ts: Option<i64>,
     error_message: Option<String>,
-    preview_measured_w: Rc<Cell<f32>>,
-
-    preview_tiles: Vec<RenderedTile>,
     _preview_task: Option<Task<()>>,
     _obs: Vec<Subscription>,
 }
@@ -372,13 +404,26 @@ impl ComposerView {
                 .placeholder("Subject")
                 .default_value(draft.subject.clone())
         });
-        let body_input = cx.new(|cx| {
-            TextareaState::new(window, cx)
-                .placeholder("Write your message… (Markdown supported: **bold**, *italic*, - list, [link](url))")
-                .soft_wrap(true)
-                .default_value(draft.body.clone())
-        });
-
+        // Keep the potentially very long original out of editor layout, undo and templates.
+        let (answer, quote) = if draft.reply_target.is_some()
+            || draft.in_reply_to.is_some()
+            || draft.reply_warning.is_some()
+        {
+            crate::store::reply::split_quote(&draft.body)
+        } else {
+            (draft.body.as_str(), None)
+        };
+        let quote = quote.map(str::to_owned);
+        let (body_input, body_styles) = writing_input(
+            answer.to_owned(),
+            if quote.is_some() {
+                "Write your reply…"
+            } else {
+                "Write your message…"
+            },
+            window,
+            cx,
+        );
         let initial_sig = store
             .read(cx)
             .signatures()
@@ -412,18 +457,16 @@ impl ComposerView {
                         .unwrap_or_default(),
                 )
         });
-        let override_input = cx.new(|cx| {
-            TextareaState::new(window, cx)
-                .soft_wrap(true)
-                .placeholder("Custom body for this recipient")
-                .default_value(
-                    draft
-                        .mass_recipients
-                        .first()
-                        .and_then(|r| r.body_override.clone())
-                        .unwrap_or_default(),
-                )
-        });
+        let (override_input, override_styles) = writing_input(
+            draft
+                .mass_recipients
+                .first()
+                .and_then(|r| r.body_override.clone())
+                .unwrap_or_default(),
+            "Custom body for this recipient",
+            window,
+            cx,
+        );
         let mass_recipients_input = cx.new(|cx| {
             TextareaState::new(window, cx)
                 .placeholder("Paste Sheets, CSV, or Name <email> rows")
@@ -463,7 +506,7 @@ impl ComposerView {
 
         let versions = |s: &MailStore| (s.composer_version(), s.campaign_version);
         let mut last = versions(store.read(cx));
-        let obs = vec![
+        let mut obs = vec![
             cx.observe(&store, move |this, store, cx| {
                 let next = versions(store.read(cx));
                 if next.0 != last.0 || (this.mass_mode && next.1 != last.1) {
@@ -510,10 +553,48 @@ impl ComposerView {
                 _ => {}
             }),
         ];
+        for input in [&to_input, &cc_input, &bcc_input] {
+            obs.push(cx.subscribe(input, |this, _, ev: &InputEvent, cx| {
+                if matches!(ev, InputEvent::Change) {
+                    this.edited(cx);
+                }
+            }));
+        }
+        for input in [&body_input, &override_input] {
+            let mut selection = input.read(cx).selected_range();
+            obs.push(cx.observe(input, move |_, input, cx| {
+                let next = input.read(cx).selected_range();
+                if next != selection {
+                    selection = next;
+                    cx.notify();
+                }
+            }));
+        }
+        sig_form.observe_changes(&mut obs, cx);
         Self::measure_attachments(&draft.attachments, cx);
-        let prefer_split = mass_mode || dock_mode == ComposerDockMode::Floating;
+        let prefer_split = mass_mode;
+        let show_addresses =
+            draft.to.is_empty() || (draft.in_reply_to.is_none() && draft.reply_target.is_none());
+        let show_source = draft.body.trim_start().starts_with('<');
         Self {
-            saved: draft.agent_draft_id.as_ref().map(|_| draft.clone()),
+            saved: Some(draft.clone()),
+            original_addresses: [draft.to, draft.cc, draft.bcc],
+            quote,
+            include_quote: true,
+            references: draft.references,
+            source: draft.source,
+            reply_target: draft.reply_target,
+            reply_warning: draft.reply_warning,
+            body_styles,
+            override_styles,
+            show_addresses,
+            show_source,
+            minimized: false,
+            pending_send: None,
+            message_signature: draft.message_signature,
+            preview: cx.new(HtmlPane::new),
+            preview_ready: false,
+            style_key: None,
             recipients: draft.mass_recipients,
             last_paste: mass_seed,
             parsing: false,
@@ -565,22 +646,19 @@ impl ComposerView {
             attachments: draft.attachments,
             attachment_sizes: Default::default(),
             signature_id: draft.signature_id,
-            sig_footer_dark: false,
+
             show_sig_studio: false,
             sig_form,
             show_tpl_save: false,
             tpl_save_name_input,
             tpl_save_default: false,
             send_later: draft.send_later,
-            show_send_later_menu: false,
+            show_reminder: false,
             remind_if_no_reply: draft.remind_if_no_reply,
             remind_custom_input,
             remind_preset_label: draft.remind_if_no_reply.then(|| "3d".into()),
             remind_at_ts: draft.remind_at_ts,
             error_message: None,
-            preview_measured_w: Rc::new(Cell::new(0.0)),
-
-            preview_tiles: Vec::new(),
             _preview_task: None,
             _obs: obs,
         }
@@ -593,22 +671,34 @@ impl ComposerView {
     pub fn set_dock_mode(&mut self, mode: ComposerDockMode, cx: &mut Context<Self>) {
         if self.dock_mode != mode {
             self.dock_mode = mode;
+            self.minimized = false;
             cx.notify();
         }
     }
 
-    fn active_signature(&self, cx: &Context<Self>) -> Option<EmailSignature> {
-        let id = self.signature_id.as_deref()?;
-        self.store
-            .read(cx)
-            .signatures()
-            .iter()
-            .find(|s| s.id == id)
-            .cloned()
+    pub fn set_minimized(&mut self, minimized: bool, cx: &mut Context<Self>) {
+        self.minimized = minimized;
+        cx.notify();
+    }
+    pub fn focus_body(&self, window: &mut Window, cx: &mut Context<Self>) {
+        if self.view_mode == ComposerViewMode::Preview
+            || self.pending_send.is_some()
+            || self.show_sig_studio
+        {
+            self.focus_handle.focus(window, cx);
+        } else {
+            self.body_editor().update(cx, |s, cx| s.focus(window, cx));
+        }
+    }
+    fn active_signature<'a>(&'a self, cx: &'a Context<Self>) -> Option<&'a EmailSignature> {
+        self.message_signature.as_ref().or_else(|| {
+            let id = self.signature_id.as_deref()?;
+            self.store.read(cx).signatures().iter().find(|s| s.id == id)
+        })
     }
 
     /// Apply a [`FormatAction`] around the current selection (or insert a selected placeholder)
-    /// via [`TextareaState::replace`] so caret position and atomic undo history are preserved.
+    /// via [`EditorState::replace`] so caret position and atomic undo history are preserved.
     fn apply_format(&mut self, action: FormatAction, window: &mut Window, cx: &mut Context<Self>) {
         self.body_editor().update(cx, |ta, cx| {
             let sel = ta.selected_range();
@@ -617,6 +707,11 @@ impl ComposerView {
             let need_nl = sel.start > 0 && full.as_bytes().get(sel.start - 1) != Some(&b'\n');
 
             let (replacement, inner_range) = match action {
+                FormatAction::Wrap { prefix, suffix, .. } if prefix == suffix => {
+                    let (range, text, selection) = toggle_mark(&full, sel, prefix);
+                    ta.set_selected_range(range, cx);
+                    (text, selection)
+                }
                 FormatAction::Wrap {
                     prefix,
                     suffix,
@@ -746,7 +841,7 @@ impl ComposerView {
                             this.attachments.push(p);
                         }
                     }
-                    cx.notify();
+                    this.edited(cx);
                 });
             }
         })
@@ -762,9 +857,22 @@ impl ComposerView {
         }
     }
 
-    fn build_draft(&self, archive_after_send: bool, cx: &Context<Self>) -> ComposeDraft {
-        let raw_body = self.body_input.read(cx).value().to_string();
+    fn outgoing_body(&self, cx: &Context<Self>) -> String {
+        let mut body = self.body_input.read(cx).value().to_string();
+        if self.include_quote
+            && !self.mass_mode
+            && let Some(quote) = &self.quote
+        {
+            body.push_str("\n\n");
+            body.push_str(quote);
+        }
+        body
+    }
+
+    pub fn build_draft(&self, archive_after_send: bool, cx: &Context<Self>) -> ComposeDraft {
+        let raw_body = self.outgoing_body(cx);
         ComposeDraft {
+            message_signature: self.message_signature.clone(),
             id: self.draft_id.clone(),
             account_id: self.account_id.clone(),
             to: self.to_input.read(cx).value().to_string(),
@@ -788,6 +896,10 @@ impl ComposerView {
             archive_after_send,
             attachments: self.attachments.clone(),
             in_reply_to: self.in_reply_to.clone(),
+            references: self.references.clone(),
+            source: self.source.clone(),
+            reply_target: self.reply_target.clone(),
+            reply_warning: self.reply_warning.clone(),
             send_later: self.send_later,
             remind_if_no_reply: self.remind_if_no_reply,
             remind_at_ts: self.remind_at_ts,
@@ -811,7 +923,7 @@ impl ComposerView {
         }
     }
 
-    fn body_editor(&self) -> &Entity<TextareaState> {
+    fn body_editor(&self) -> &Entity<EditorState> {
         if self.selected().is_some_and(|r| r.body_override.is_some()) {
             &self.override_input
         } else {
@@ -837,6 +949,7 @@ impl ComposerView {
 
     fn edited(&mut self, cx: &mut Context<Self>) {
         self.revision += 1;
+        self.pending_send = None;
         self.confirm_missing = None;
         self.error_message = None;
         cx.notify();
@@ -917,6 +1030,13 @@ impl ComposerView {
     }
 
     pub fn enable_mass(&mut self, import: bool, window: &mut Window, cx: &mut Context<Self>) {
+        if self.is_reply() || self.source.is_some() {
+            self.notice = Some(
+                "Start a new message to send a campaign. Replies and forwards stay private.".into(),
+            );
+            cx.notify();
+            return;
+        }
         self.mass_mode = true;
         self.drawer = true;
         self.view_mode = ComposerViewMode::SplitLive;
@@ -928,8 +1048,9 @@ impl ComposerView {
                 .map(|r| r.email.to_lowercase())
                 .collect();
             let mut skipped = 0;
-            for ad in self.store.read(cx).agent_drafts() {
-                if Some(ad.id.as_str()) == self.store.read(cx).pending_review_id() {
+            let store = self.store.read(cx);
+            for ad in store.agent_drafts() {
+                if !can_import_draft(ad, store, &self.account_id) {
                     skipped += 1;
                     continue;
                 }
@@ -988,21 +1109,23 @@ impl ComposerView {
             .map(|n| {
                 &drafts[(i as isize + step * n as isize).rem_euclid(drafts.len() as isize) as usize]
             })
-            .find(|d| Some(d.id.as_str()) != store.pending_review_id())
+            .find(|d| !store.draft_submitted(&d.id))
             .map(|d| d.id.clone())
     }
 
-    pub fn save_review(&mut self, cx: &mut Context<Self>) -> bool {
-        if self.agent_draft_id.is_none() {
-            return true;
-        }
+    fn save_review(&mut self, cx: &mut Context<Self>) -> bool {
+        self.agent_draft_id.is_none() || self.park_draft(cx)
+    }
+
+    pub fn park_draft(&mut self, cx: &mut Context<Self>) -> bool {
         if self.mass_mode && (self.parsing || !self.paste_diag.invalid_lines.is_empty()) {
             self.error_message =
                 Some("Wait for recipient checks or correct invalid rows before leaving.".into());
             cx.notify();
             return false;
         }
-        let draft = self.build_draft(false, cx);
+        let mut draft = self.build_draft(false, cx);
+        draft.reply_warning = self.recipient_warning(cx);
         if self.saved.as_ref() == Some(&draft) {
             return true;
         }
@@ -1011,10 +1134,16 @@ impl ComposerView {
             cx.notify();
             result
         });
-        if let Err(e) = result {
-            self.error_message = Some(e);
-            cx.notify();
-            return false;
+        match result {
+            Err(e) => {
+                self.error_message = Some(e);
+                cx.notify();
+                return false;
+            }
+            Ok(id) => {
+                self.agent_draft_id = Some(id.clone());
+                draft.agent_draft_id = Some(id);
+            }
         }
         self.saved = Some(draft);
         true
@@ -1046,11 +1175,69 @@ impl ComposerView {
         self.send(archive, false, false, cx);
     }
 
+    fn is_reply(&self) -> bool {
+        self.in_reply_to.is_some() || self.reply_target.is_some() || self.reply_warning.is_some()
+    }
+    fn recipient_warning(&self, cx: &Context<Self>) -> Option<String> {
+        let changed = self.is_reply()
+            && (self.mass_mode
+                || [&self.to_input, &self.cc_input, &self.bcc_input]
+                    .iter()
+                    .zip(&self.original_addresses)
+                    .any(|(input, before)| input.read(cx).value().trim() != before.trim()));
+        match (&self.reply_warning, changed) {
+            (Some(warning), true) => Some(format!("Recipients changed. {warning}")),
+            (Some(warning), false) => Some(warning.clone()),
+            (None, true) => {
+                Some("Reply recipients changed. Check who will see the original message.".into())
+            }
+            (None, false) => None,
+        }
+    }
+
     fn send(&mut self, archive: bool, next: bool, confirmed: bool, cx: &mut Context<Self>) {
+        self.send_checked(archive, next, confirmed, None, cx);
+    }
+
+    fn send_checked(
+        &mut self,
+        archive: bool,
+        next: bool,
+        confirmed: bool,
+        approval: Option<PendingSend>,
+        cx: &mut Context<Self>,
+    ) {
         let mut draft = self.build_draft(archive, cx);
         let next_after_mass = self.review_neighbor(1, cx);
         let result = (|| -> Result<(), String> {
             self.store.read(cx).validate_sender(&draft)?;
+            if self.is_reply()
+                && self
+                    .body_input
+                    .read(cx)
+                    .value()
+                    .trim_matches(|c: char| c.is_whitespace() || matches!(c, '*' | '_' | '`'))
+                    .is_empty()
+            {
+                return Err("Write a reply above the quoted message.".into());
+            }
+            if self.recipient_warning(cx).is_some() {
+                let signature = self.active_signature(cx).cloned();
+                if !approval.is_some_and(|p| {
+                    p.draft == draft
+                        && p.signature == signature
+                        && p.next == next
+                        && p.missing_confirmed == confirmed
+                }) {
+                    self.pending_send = Some(PendingSend {
+                        draft,
+                        signature,
+                        next,
+                        missing_confirmed: confirmed,
+                    });
+                    return Ok(());
+                }
+            }
             if self.mass_mode {
                 if self.parsing || !self.paste_diag.invalid_lines.is_empty() {
                     return Err("Finish correcting invalid recipients before sending.".into());
@@ -1078,22 +1265,30 @@ impl ComposerView {
                     cx.notify();
                     result
                 })?;
-                self.agent_draft_id = None;
-                self.confirm_missing = None;
-                if next {
-                    cx.emit(ComposerEvent::Review(next_after_mass));
-                }
+                // The journal now owns the source. Dismiss without parking a second,
+                // sendable copy in Review. Progress remains in the workspace.
+                cx.emit(ComposerEvent::Review(if next {
+                    next_after_mass
+                } else {
+                    None
+                }));
             } else {
                 if draft.to.trim().is_empty() {
                     return Err("Add at least one recipient in To.".into());
                 }
-                if !self.save_review(cx) {
-                    return Err(self.error_message.clone().unwrap_or_default());
-                }
+                // Persist the editable source before the window closes. Undo and
+                // retry must never re-parse a rendered, already signed envelope.
+                draft.reply_warning = self.recipient_warning(cx);
+                let id = self.store.update(cx, |s, cx| {
+                    let result = s.update_agent_draft_from_compose(&draft);
+                    cx.notify();
+                    result
+                })?;
+                self.agent_draft_id = Some(id.clone());
+                draft.agent_draft_id = Some(id);
                 let sig = self.active_signature(cx);
-                draft.html_body =
-                    compose_rich_to_html(&draft.body, &self.rich_options(), sig.as_ref());
-                draft.body = compose_body_to_plain(&draft.body, sig.as_ref());
+                draft.html_body = compose_rich_to_html(&draft.body, &self.rich_options(), sig);
+                draft.message_signature = sig.cloned();
                 cx.emit(ComposerEvent::Send(
                     Box::new(draft),
                     if next {
@@ -1109,40 +1304,18 @@ impl ComposerView {
         cx.notify();
     }
 
-    fn schedule_preview(
-        &mut self,
-        mode: ComposerViewMode,
-        width: f32,
-        tokens: &S2Tokens,
-        window: &Window,
-        cx: &mut Context<Self>,
-    ) {
-        let signature_only = mode == ComposerViewMode::Write;
-        let w = if signature_only {
-            (width - 64.).clamp(180., 760.)
-        } else if self.preview_measured_w.get() > 120. {
-            self.preview_measured_w.get()
-        } else if mode == ComposerViewMode::SplitLive {
-            (width - 48.) * 0.5
-        } else {
-            width - 32.
-        };
+    fn schedule_preview(&mut self, mode: ComposerViewMode, cx: &mut Context<Self>) {
+        if mode == ComposerViewMode::Write && !self.mass_mode {
+            self.preview_key = None;
+            self._preview_task = None;
+            self.preview_ready = false;
+            return;
+        }
         let key = PreviewKey {
-            revision: if signature_only && !self.mass_mode {
-                0
-            } else {
-                self.revision
-            },
+            revision: self.revision,
             index: self.preview_idx,
-            email: self
-                .recipients
-                .get(self.preview_idx)
-                .map(|r| r.email.clone()),
+            email: self.selected().map(|r| r.email.clone()),
             mode,
-            width: w.clamp(180., 1200.).floor(),
-            scale: window.scale_factor(),
-            dark: signature_only && self.sig_footer_dark,
-            theme: tokens.blitz_theme(),
             signature: self.signature_id.clone(),
             options: self.rich_options(),
             store: self.store.read(cx).composer_version().1,
@@ -1155,14 +1328,7 @@ impl ComposerView {
         if !key.mass {
             self.lint_revision = None;
         }
-        if self.preview_key.as_ref().is_some_and(|prev| {
-            prev.index != key.index
-                || prev.email != key.email
-                || prev.mode != key.mode
-                || prev.mass != key.mass
-        }) {
-            self.preview_tiles.clear();
-        }
+        self.preview_ready = false;
         self.preview_key = Some(key.clone());
         self.preview_tokens.clear();
         self.preview_subject.clear();
@@ -1171,9 +1337,9 @@ impl ComposerView {
             bg.timer(Duration::from_millis(85)).await;
             let Ok((signature, subject, body, recipient, rows)) = entity.update(cx, |this, cx| {
                 (
-                    this.active_signature(cx),
+                    this.active_signature(cx).cloned(),
                     this.subject_input.read(cx).value(),
-                    this.body_input.read(cx).value(),
+                    this.outgoing_body(cx),
                     if key.mass {
                         this.recipients.get(key.index).cloned()
                     } else {
@@ -1185,7 +1351,7 @@ impl ComposerView {
                 return;
             };
             let job = key.clone();
-            let (diag, subject, tokens, tiles) = bg
+            let (diag, subject, tokens, html) = bg
                 .spawn(async move {
                     let diag = rows.map(|rows| lint_campaign(&subject, &body, &rows));
                     let mut tokens = Vec::new();
@@ -1195,26 +1361,30 @@ impl ComposerView {
                         tokens.extend(b.tokens);
                         (s.text.replace(['\r', '\n'], " "), b.text)
                     } else {
-                        (subject.to_string(), body.to_string())
+                        (subject.to_string(), body)
                     };
-                    let html = if signature_only {
-                        signature.map(|s| s.to_html()).unwrap_or_default()
-                    } else {
-                        compose_rich_to_html(&raw, &job.options, signature.as_ref())
-                    };
-                    let tiles = if html.is_empty() {
-                        Vec::new()
-                    } else {
-                        render_static_html_with_policy(
-                            &html, job.width, job.scale, job.dark, job.theme, false, None,
-                        )
-                    };
-                    (diag, subject, tokens, tiles)
+                    let html = (job.mode != ComposerViewMode::Write)
+                        .then(|| compose_rich_to_html(&raw, &job.options, signature.as_ref()));
+                    (diag, subject, tokens, html)
                 })
                 .await;
             let _ = entity.update(cx, |this, cx| {
                 if this.preview_key.as_ref() == Some(&key) {
-                    this.preview_tiles = tiles;
+                    if let Some(html) = html {
+                        let prefs = this.store.read(cx).prefs().clone();
+                        this.preview.update(cx, |pane, cx| {
+                            pane.set_content(
+                                Some(html),
+                                String::new(),
+                                String::new(),
+                                ReaderMode::Original,
+                                false,
+                                prefs,
+                                cx,
+                            )
+                        });
+                        this.preview_ready = true;
+                    }
                     this.preview_tokens = tokens;
                     this.preview_subject = subject;
                     if let Some(diag) = diag {
@@ -1235,17 +1405,24 @@ impl ComposerView {
         let mut row = row_bond(t)
             .px(px(SP_8))
             .flex_wrap()
-            .child(format!("Agent Draft {pos} / {}", drafts.len()));
+            .child(format!("Draft {pos} / {}", drafts.len()));
+        let local = self
+            .agent_draft_id
+            .as_deref()
+            .is_some_and(|id| id.starts_with("local-"));
         for (i, label) in [
-            "Prev (Alt+[)",
-            "Next (Alt+])",
+            "Previous",
+            "Next",
             "Send & Next",
             "Discard & Next",
-            "Open All as Mass",
+            "Import eligible drafts",
         ]
         .into_iter()
         .enumerate()
         {
+            if local && i >= 2 || i == 4 && (self.is_reply() || self.source.is_some()) {
+                continue;
+            }
             row = row.child(
                 kit_btn(
                     ("review", i),
@@ -1268,7 +1445,7 @@ impl ComposerView {
                 })),
             );
         }
-        row.when(self.agent_note.is_some(), |r| {
+        row.when(!local && self.agent_note.is_some(), |r| {
             r.child(
                 kit_btn(
                     "review-note",
@@ -1290,7 +1467,12 @@ impl ComposerView {
     fn drawer(&self, t: &S2Tokens, cx: &mut Context<Self>) -> gpui_kit::Div {
         let total = self.recipients.len();
         let active = self.recipients.iter().filter(|r| !r.excluded).count();
-        let n = self.store.read(cx).agent_drafts().len();
+        let store = self.store.read(cx);
+        let n = store
+            .agent_drafts()
+            .iter()
+            .filter(|draft| can_import_draft(draft, store, &self.account_id))
+            .count();
         let invalid = self.paste_diag.invalid_lines.len() + self.diagnostics.invalid_lines.len();
         let missing = self.diagnostics.unresolved_tokens.len();
         let duplicates =
@@ -1735,7 +1917,110 @@ impl ComposerView {
             })),
         )
     }
-    fn on_key_down(&mut self, ev: &KeyDownEvent, _window: &mut Window, cx: &mut Context<Self>) {
+
+    fn capture_shortcuts(
+        &mut self,
+        ev: &KeyDownEvent,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let key = &ev.keystroke;
+        if self.show_tpl_save
+            || self.show_reminder
+            || self.minimized
+            || self.show_sig_studio
+            || self.pending_send.is_some()
+            || key.modifiers.alt
+        {
+            return;
+        }
+        let command = key.modifiers.control || key.modifiers.platform;
+        if command && key.key == "enter" && !ev.prefer_character_input {
+            cx.stop_propagation();
+            if !ev.is_held {
+                self.submit(key.modifiers.shift, cx);
+            }
+            return;
+        }
+        let proof = self.view_mode == ComposerViewMode::Preview
+            && self.preview_ready
+            && self.focus_handle.is_focused(window);
+        if proof && command && key.key == "c" {
+            if let Some(text) = self.preview.read(cx).selected_text() {
+                cx.write_to_clipboard(gpui_kit::ClipboardItem::new_string(text));
+                cx.stop_propagation();
+            }
+            return;
+        }
+        if self.show_source || ev.prefer_character_input {
+            return;
+        }
+        let format = match (command, key.key.as_str()) {
+            (true, "b") => Some(0),
+            (true, "i") => Some(1),
+            (true, "u") => Some(2),
+            _ => None,
+        };
+        if proof && !self.mass_mode {
+            let typed = key
+                .key_char
+                .as_deref()
+                .filter(|s| !command && !s.is_empty() && !s.contains(char::is_control));
+            if format.is_none() && typed.is_none() {
+                return;
+            }
+            cx.stop_propagation();
+            // Blitz displays the whole envelope. Only map an unambiguous body
+            // selection back to the editor. Never rewrite the signature or quote.
+            let body = self.body_input.read(cx).value();
+            let range = if let Some(text) = self.preview.read(cx).selected_text() {
+                let signature = self
+                    .active_signature(cx)
+                    .map(|s| s.to_plain_text())
+                    .unwrap_or_default();
+                let Some(start) = body.find(&text).filter(|i| {
+                    body.rfind(&text) == Some(*i)
+                        && !signature.contains(&text)
+                        && !self
+                            .quote
+                            .as_ref()
+                            .is_some_and(|quote| quote.contains(&text))
+                }) else {
+                    self.notice = Some("Select the text in Edit to change it. Quoted and repeated text stays protected.".into());
+                    cx.notify();
+                    return;
+                };
+                start..start + text.len()
+            } else {
+                let caret = self.body_input.read(cx).selected_range().end;
+                caret..caret
+            };
+            self.change_mode(ComposerViewMode::Write, window, cx);
+            self.body_input.update(cx, |editor, cx| {
+                editor.set_selected_range(range, cx);
+                if let Some(text) = typed {
+                    editor.replace(text.to_owned(), window, cx);
+                }
+            });
+            if typed.is_some() {
+                self.editor_changed(cx);
+            }
+        } else if !self
+            .body_editor()
+            .read(cx)
+            .focus_handle(cx)
+            .is_focused(window)
+        {
+            return;
+        }
+        if let Some(i) = format {
+            cx.stop_propagation();
+            if !ev.is_held {
+                self.apply_format(FORMAT_SPECS[i].action, window, cx);
+            }
+        }
+    }
+    fn on_key_down(&mut self, ev: &KeyDownEvent, window: &mut Window, cx: &mut Context<Self>) {
         if self.agent_draft_id.is_some()
             && ev.keystroke.modifiers.alt
             && matches!(ev.keystroke.key.as_str(), "[" | "]")
@@ -1744,20 +2029,320 @@ impl ComposerView {
             self.review(if ev.keystroke.key == "[" { -1 } else { 1 }, false, cx);
         } else if ev.keystroke.key == "escape" {
             cx.stop_propagation();
-            if self.show_sig_studio {
+
+            if self.pending_send.take().is_some() {
+                self.change_mode(ComposerViewMode::Write, window, cx);
+            } else if self.show_sig_studio || self.show_tpl_save || self.show_reminder {
                 self.show_sig_studio = false;
+                self.show_tpl_save = false;
+                self.show_reminder = false;
+                cx.notify();
+            } else if self.view_mode == ComposerViewMode::Preview {
+                self.view_mode = ComposerViewMode::Write;
+                self.focus_body(window, cx);
                 cx.notify();
             } else {
-                cx.emit(ComposerEvent::Discard);
+                cx.emit(ComposerEvent::Close);
             }
-        } else if ev.keystroke.key == "enter"
-            && (ev.keystroke.modifiers.control || ev.keystroke.modifiers.platform)
+        }
+    }
+
+    fn change_mode(&mut self, mode: ComposerViewMode, window: &mut Window, cx: &mut Context<Self>) {
+        self.notice = None;
+        self.view_mode = mode;
+        self.focus_body(window, cx);
+        cx.notify();
+    }
+
+    fn template_form(&self, tokens: &S2Tokens, cx: &mut Context<Self>) -> gpui_kit::Div {
+        row_bond(tokens)
+            .w_full()
+            .flex_wrap()
+            .px(px(SP_8))
+            .py(px(SP_6))
+            .child(input_shell(
+                tokens,
+                Input::new(&self.tpl_save_name_input)
+                    .appearance(false)
+                    .bordered(false),
+            ))
+            .child(
+                kit_btn(
+                    "tpl-save-default-toggle",
+                    ButtonTone::Secondary,
+                    None,
+                    Some("Auto-fill on compose"),
+                    Some("Use this template for new messages from this account"),
+                )
+                .xsmall()
+                .selected(self.tpl_save_default)
+                .toggled(self.tpl_save_default)
+                .on_click(cx.listener(|this, _, _, cx| {
+                    this.tpl_save_default = !this.tpl_save_default;
+                    cx.notify();
+                })),
+            )
+            .child(
+                kit_btn(
+                    "tpl-save-commit",
+                    ButtonTone::Accent,
+                    Some(IconName::Check),
+                    Some("Save template"),
+                    None,
+                )
+                .xsmall()
+                .on_click(cx.listener(|this, _, window, cx| {
+                    let name = this.tpl_save_name_input.read(cx).value();
+                    let template = QuickSnippet {
+                        id: make_timestamp_id("tpl"),
+                        name: if name.trim().is_empty() {
+                            "Reusable Body".into()
+                        } else {
+                            name.trim().to_owned()
+                        },
+                        subject: this.subject_editor().read(cx).value().to_string(),
+                        body: this.body_editor().read(cx).value().to_string(),
+                        align: this.align,
+                        font: this.font,
+                        font_size_px: this.font_size_px,
+                        text_color_hex: this.text_color_hex.clone(),
+                    };
+                    let account = this.tpl_save_default.then_some(this.account_id.as_str());
+                    let result = this.store.update(cx, |store, cx| {
+                        store.save_snippet(template, account)?;
+                        cx.notify();
+                        Ok(())
+                    });
+                    this.error_message = result.err();
+                    if this.error_message.is_some() {
+                        cx.notify();
+                        return;
+                    }
+                    this.tpl_save_name_input
+                        .update(cx, |s, cx| s.set_value("", window, cx));
+                    this.show_tpl_save = false;
+                    this.tpl_save_default = false;
+                    cx.notify();
+                })),
+            )
+            .child(
+                kit_btn(
+                    "tpl-save-cancel",
+                    ButtonTone::Quiet,
+                    Some(IconName::Close),
+                    None,
+                    Some("Cancel"),
+                )
+                .xsmall()
+                .on_click(cx.listener(|this, _, _, cx| {
+                    this.show_tpl_save = false;
+                    this.tpl_save_default = false;
+                    cx.notify();
+                })),
+            )
+    }
+
+    fn signature_actions(&self, t: &S2Tokens, cx: &mut Context<Self>) -> gpui_kit::Div {
+        let saved = self.sig_form.sig_edit_id.as_ref().is_some_and(|id| {
+            self.store
+                .read(cx)
+                .signatures()
+                .iter()
+                .any(|sig| sig.id == *id)
+        });
+        row_bond(t)
+            .flex_wrap()
+            .when(!self.mass_mode, |row| {
+                row.child(
+                    kit_btn(
+                        "sig-message",
+                        ButtonTone::Accent,
+                        None,
+                        Some("This message"),
+                        Some("Use these edits only in this email"),
+                    )
+                    .xsmall()
+                    .on_click(cx.listener(|this, _, _, cx| {
+                        this.message_signature = Some(this.sig_form.to_signature(cx));
+                        this.signature_id = None;
+                        this.show_sig_studio = false;
+                        this.edited(cx);
+                    })),
+                )
+            })
+            .children(
+                [
+                    "Save as new",
+                    "Save changes",
+                    "Make account default",
+                    "Delete",
+                ]
+                .into_iter()
+                .enumerate()
+                .filter(|(i, _)| saved || *i == 0)
+                .map(|(i, label)| {
+                    kit_btn(
+                        ("sig-action", i),
+                        if i == 3 {
+                            ButtonTone::Negative
+                        } else {
+                            ButtonTone::Secondary
+                        },
+                        None,
+                        Some(label),
+                        None,
+                    )
+                    .xsmall()
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        let mut sig = this.sig_form.to_signature(cx);
+                        if i == 0 {
+                            sig.id = make_timestamp_id("sig");
+                        }
+                        let id = sig.id.clone();
+                        this.store.update(cx, |store, cx| {
+                            if i == 3 {
+                                store.delete_signature(&id);
+                            } else {
+                                store.save_signature(sig);
+                                if i == 2 {
+                                    store.set_default_signature(&this.account_id, Some(id.clone()));
+                                }
+                            }
+                            cx.notify();
+                        });
+                        this.signature_id = (i != 3).then_some(id);
+                        this.message_signature = None;
+                        this.show_sig_studio = false;
+                        this.edited(cx);
+                    }))
+                }),
+            )
+    }
+
+    fn send_options(&self, cx: &mut Context<Self>) -> impl IntoElement {
+        let e = cx.entity();
+        let reply = self.is_reply() && !self.mass_mode;
+        let mass = self.mass_mode;
+        let schedule = self.send_later;
+        let remind = self.remind_if_no_reply;
+        let local = self
+            .agent_draft_id
+            .as_deref()
+            .is_some_and(|id| id.starts_with("local-"));
+        let discard_label = if self.agent_draft_id.is_some() && !local {
+            "Discard changes"
+        } else {
+            "Discard draft"
+        };
+        kit_btn(
+            "send-options",
+            ButtonTone::Accent,
+            Some(IconName::ChevronDown),
+            None,
+            Some("Send options"),
+        )
+        .dropdown_caret(false)
+        .dropdown_menu(move |mut menu, window, cx| {
+            if reply {
+                let e = e.clone();
+                menu = menu.item(
+                    PopupMenuItem::new("Send & archive")
+                        .icon(IconName::Archive)
+                        .on_click(move |_, _, cx| e.update(cx, |this, cx| this.submit(true, cx))),
+                );
+            }
+            let later = e.clone();
+            menu = menu.submenu("Send later", window, cx, move |mut menu, _, _| {
+                for preset in
+                    std::iter::once(None).chain(SendLaterPreset::ALL.into_iter().map(Some))
+                {
+                    let e = later.clone();
+                    menu = menu.item(
+                        PopupMenuItem::new(preset.map_or("Send now", |p| p.label()))
+                            .checked(schedule == preset)
+                            .on_click(move |_, _, cx| {
+                                e.update(cx, |this, cx| {
+                                    this.send_later = preset;
+                                    this.edited(cx);
+                                });
+                            }),
+                    );
+                }
+                menu
+            });
+            if !mass {
+                let rem = e.clone();
+                menu = menu.submenu("Remind if no reply", window, cx, move |mut menu, _, _| {
+                    for (label, expr) in [
+                        ("In 1 day", "in 1 day"),
+                        ("In 3 days", "in 3 days"),
+                        ("In 1 week", "in 1 week"),
+                        ("Tomorrow 9am", "tomorrow 9am"),
+                        ("Next Monday 9am", "next monday 9am"),
+                    ] {
+                        let e = rem.clone();
+                        menu = menu.item(PopupMenuItem::new(label).on_click(move |_, _, cx| {
+                            e.update(cx, |this, cx| this.set_reminder(expr, cx))
+                        }));
+                    }
+                    let custom = rem.clone();
+                    let off = rem.clone();
+                    menu.item(
+                        PopupMenuItem::new("Custom time…").on_click(move |_, window, cx| {
+                            custom.update(cx, |this, cx| {
+                                this.show_reminder = true;
+                                this.remind_custom_input
+                                    .update(cx, |s, cx| s.focus(window, cx));
+                                cx.notify();
+                            })
+                        }),
+                    )
+                    .item(
+                        PopupMenuItem::new("Off")
+                            .checked(!remind)
+                            .on_click(move |_, _, cx| {
+                                off.update(cx, |this, cx| {
+                                    this.remind_if_no_reply = false;
+                                    this.remind_at_ts = None;
+                                    this.remind_preset_label = None;
+                                    this.show_reminder = false;
+                                    this.edited(cx);
+                                })
+                            }),
+                    )
+                });
+            }
+            let discard = e.clone();
+            menu.separator().item(
+                PopupMenuItem::new(discard_label)
+                    .icon(IconName::Trash)
+                    .on_click(move |_, _, cx| {
+                        discard.update(cx, |this, cx| {
+                            if local {
+                                this.review(1, true, cx);
+                            } else {
+                                cx.emit(ComposerEvent::Discard);
+                            }
+                        })
+                    }),
+            )
+        })
+    }
+    fn set_reminder(&mut self, expr: &str, cx: &mut Context<Self>) {
+        if let Some((ts, label)) =
+            crate::store::triage::parse_natural_datetime(expr, crate::store::triage::unix_now())
         {
-            self.submit(ev.keystroke.modifiers.shift, cx);
+            self.remind_if_no_reply = true;
+            self.remind_at_ts = Some(ts);
+            self.remind_preset_label = Some(label);
+            self.show_reminder = false;
+            self.edited(cx);
+        } else {
+            self.error_message = Some("Try tomorrow 8am or in 2 days.".into());
+            cx.notify();
         }
     }
 }
-
 impl Focusable for ComposerView {
     fn focus_handle(&self, _cx: &gpui_kit::App) -> FocusHandle {
         self.focus_handle.clone()
@@ -1814,124 +2399,6 @@ fn field_row(tokens: &S2Tokens, label: &str, input: &Entity<InputState>) -> gpui
         )
 }
 
-fn render_signature_preview(
-    tokens: &S2Tokens,
-    sig: &EmailSignature,
-    tiles: &[RenderedTile],
-    dark_preview: bool,
-    entity: Entity<ComposerView>,
-) -> gpui_kit::Div {
-    let e_edit = entity.clone();
-    let e_dark = entity.clone();
-
-    let header_bar = div()
-        .w_full()
-        .flex()
-        .flex_row()
-        .items_center()
-        .justify_between()
-        .gap(px(SP_8))
-        .child(
-            row_bond(tokens)
-                .child(
-                    div()
-                        .text_size(px(tokens.text(TYPE_DETAIL)))
-                        .font_weight(WEIGHT_MEDIUM)
-                        .text_color(tokens.text_muted)
-                        .child("FOOTER"),
-                )
-                .child(pill_tag(
-                    tokens,
-                    tokens.gray_100,
-                    tokens.text_secondary,
-                    sig.name.clone(),
-                )),
-        )
-        .child(
-            row_bond(tokens)
-                .child(
-                    kit_btn(
-                        "sig-preview-paper-toggle",
-                        ButtonTone::Quiet,
-                        None,
-                        Some(if dark_preview { "Dark" } else { "Light" }),
-                        Some("Toggle light vs dark email paper preview for footer"),
-                    )
-                    .xsmall()
-                    .on_click(move |_, _, cx| {
-                        e_dark.update(cx, |this, cx| {
-                            this.sig_footer_dark = !this.sig_footer_dark;
-                            cx.notify();
-                        });
-                    }),
-                )
-                .child(
-                    kit_btn(
-                        "sig-preview-edit",
-                        ButtonTone::Quiet,
-                        Some(icons::sliders()),
-                        Some("Edit"),
-                        Some("Customize signature in live studio"),
-                    )
-                    .xsmall()
-                    .on_click(move |_, window, cx| {
-                        e_edit.update(cx, |this, cx| {
-                            if let Some(s) = this.active_signature(cx) {
-                                this.sig_form.load(&s, window, cx);
-                            }
-                            this.show_sig_studio = true;
-                            cx.notify();
-                        });
-                    }),
-                )
-                .child(
-                    kit_btn(
-                        "sig-preview-off",
-                        ButtonTone::Quiet,
-                        Some(icons::close()),
-                        None,
-                        Some("Remove signature from this email"),
-                    )
-                    .xsmall()
-                    .on_click(move |_, _, cx| {
-                        entity.update(cx, |this, cx| {
-                            this.signature_id = None;
-                            cx.notify();
-                        });
-                    }),
-                ),
-        );
-
-    let live_surface = div()
-        .id("write-signature")
-        .max_h(px(140.))
-        .w_full()
-        .flex()
-        .flex_col()
-        .children(tiles.iter().map(|tile| {
-            gpui_kit::img(tile.image.clone())
-                .flex_shrink_0()
-                .w(px(tile.css_w))
-                .h(px(tile.css_h))
-        }))
-        .overflow_scrollbar();
-
-    div()
-        .w_full()
-        .flex_shrink_0()
-        .px(px(SP_8))
-        .py(px(SP_6))
-        .rounded(px(RADIUS_MD))
-        .bg(tokens.surface(SurfaceLayer::Layer1))
-        .border_1()
-        .border_color(tokens.border)
-        .flex()
-        .flex_col()
-        .gap(px(SP_6))
-        .child(header_bar)
-        .child(live_surface)
-}
-
 impl Render for ComposerView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let store = self.store.read(cx);
@@ -1943,16 +2410,40 @@ impl Render for ComposerView {
         } else {
             self.view_mode
         };
-        let compact_toolbar = dialog_w < TOOLBAR_FULL_MIN_W;
+
+        let compact_toolbar = dialog_w < 820.;
         let entity = cx.entity();
-        self.schedule_preview(effective_mode, dialog_w, &tokens, window, cx);
+        let is_floating = self.dock_mode == ComposerDockMode::Floating;
+        self.schedule_preview(effective_mode, cx);
+        let custom = self.selected().is_some_and(|r| r.body_override.is_some());
+        let key = (
+            self.revision,
+            self.preview_idx,
+            custom,
+            self.show_source,
+            tokens.text_primary,
+        );
+        if self.style_key != Some(key) {
+            let collection = if custom {
+                &self.override_styles
+            } else {
+                &self.body_styles
+            };
+            let spans = if self.show_source {
+                Vec::new()
+            } else {
+                decorations(&self.body_editor().read(cx).value(), &tokens)
+            };
+            collection.set(spans, cx);
+            self.style_key = Some(key);
+        }
+        let sig_btn_label = self
+            .active_signature(cx)
+            .map(|s| s.name.clone())
+            .unwrap_or_else(|| "No signature".into());
         let store = self.store.read(cx);
         let accounts = store.accounts();
         let has_accounts = !accounts.is_empty();
-        let active_sig = store
-            .signatures()
-            .iter()
-            .find(|s| Some(&s.id) == self.signature_id.as_ref());
         let active_count = self.recipients.iter().filter(|r| !r.excluded).count();
 
         let active_account_label = accounts
@@ -1979,358 +2470,362 @@ impl Render for ComposerView {
             }
         };
 
-        let title = if self.agent_draft_id.is_some() {
+        let review = self.agent_draft_id.as_deref().is_some_and(|id| {
+            !id.starts_with("local-") || self.store.read(cx).agent_drafts().len() > 1
+        });
+        let title = if review {
             "Agent Draft Review"
         } else if self.mass_mode {
             "Mass Campaign"
-        } else if self.in_reply_to.is_some() {
+        } else if self.is_reply() {
             "Reply"
         } else {
             "New Message"
         };
 
-        // Data-driven formatting toolbar (secondary tools collapse into "More" below 760px)
-        let mut fmt_left = row_bond(&tokens).flex_wrap();
-        for spec in FORMAT_SPECS.iter().filter(|s| !s.secondary) {
-            let e = entity.clone();
-            let act = spec.action;
-            let icon = spec.icon.map(|f| f());
-            let label = icon.is_none().then_some(spec.label);
-            fmt_left = fmt_left.child(
-                kit_btn(spec.id, ButtonTone::Quiet, icon, label, Some(spec.tooltip))
-                    .xsmall()
-                    .on_click(move |_, window, cx| {
-                        e.update(cx, |this, cx| this.apply_format(act, window, cx));
-                    }),
-            );
-        }
-
-        fmt_left = fmt_left
-            .child(hairline_v(&tokens))
-            .children(TextAlign::ALL.into_iter().map(|al| {
-                let e = entity.clone();
-                let active = self.align == al;
-                kit_btn(
-                    ("fmt-align", al as usize),
-                    if active {
-                        ButtonTone::Secondary
-                    } else {
-                        ButtonTone::Quiet
-                    },
-                    None,
-                    Some(al.short()),
-                    Some(&format!("Align {}", al.label())),
-                )
-                .xsmall()
-                .on_click(move |_, _, cx| {
-                    e.update(cx, |this, cx| {
-                        this.align = al;
-                        cx.notify();
-                    });
-                })
-            }))
-            .child(hairline_v(&tokens))
-            .child({
-                let e = entity.clone();
-                let next_font = match self.font {
-                    ComposeFont::Sans => ComposeFont::Serif,
-                    ComposeFont::Serif => ComposeFont::Mono,
-                    ComposeFont::Mono => ComposeFont::Sans,
-                };
-                kit_btn(
-                    "fmt-font",
-                    ButtonTone::Quiet,
-                    None,
-                    Some(self.font.label()),
-                    Some("Cycle font (Sans / Serif / Mono)"),
-                )
-                .xsmall()
-                .on_click(move |_, _, cx| {
-                    e.update(cx, |this, cx| {
-                        this.font = next_font;
-                        cx.notify();
-                    });
-                })
-            })
-            .child({
-                let e = entity.clone();
-                let next_sz = match self.font_size_px {
-                    ..=13 => 15,
-                    14..=15 => 17,
-                    _ => 13,
-                };
-                let sz_label = format!("{}px", self.font_size_px);
-                kit_btn(
-                    "fmt-size",
-                    ButtonTone::Quiet,
-                    None,
-                    Some(&sz_label),
-                    Some("Cycle font size (13 / 15 / 17px)"),
-                )
-                .xsmall()
-                .on_click(move |_, _, cx| {
-                    e.update(cx, |this, cx| {
-                        this.font_size_px = next_sz;
-                        cx.notify();
-                    });
-                })
-            })
-            .child(hairline_v(&tokens));
-
-        if compact_toolbar {
-            let e_more = entity.clone();
-            fmt_left = fmt_left.child(
-                kit_btn(
-                    "fmt-more",
-                    ButtonTone::Quiet,
-                    Some(icons::more()),
-                    Some("More"),
-                    Some("More formatting blocks"),
-                )
-                .xsmall()
-                .dropdown_caret(true)
-                .dropdown_menu(move |mut menu, _window, _cx| {
-                    for spec in FORMAT_SPECS.iter().filter(|s| s.secondary) {
-                        let e_item = e_more.clone();
-                        let act = spec.action;
-                        menu = menu.item(
-                            PopupMenuItem::new(format!("{} — {}", spec.label, spec.tooltip))
-                                .on_click(move |_, window, cx| {
-                                    e_item
-                                        .update(cx, |this, cx| this.apply_format(act, window, cx));
-                                }),
-                        );
-                    }
-                    menu
-                }),
-            );
+        let previewing = effective_mode == ComposerViewMode::Preview;
+        let recipient = self.to_input.read(cx).value();
+        let summary = if self.mass_mode || recipient.trim().is_empty() {
+            title.to_owned()
         } else {
-            for spec in FORMAT_SPECS.iter().filter(|s| s.secondary) {
-                let e = entity.clone();
-                let act = spec.action;
-                fmt_left = fmt_left.child(
-                    kit_btn(
-                        spec.id,
-                        ButtonTone::Quiet,
-                        None,
-                        Some(spec.label),
-                        Some(spec.tooltip),
-                    )
-                    .xsmall()
-                    .on_click(move |_, window, cx| {
-                        e.update(cx, |this, cx| this.apply_format(act, window, cx));
-                    }),
-                );
-            }
-        }
-
-        let format_toolbar = toolbar_bar(&tokens)
-            .min_h(px(tokens.toolbar_height()))
-            .h_auto()
-            .py(px(SP_4))
-            .flex_wrap()
-            .flex_shrink_0()
-            .bg(tokens.surface(SurfaceLayer::Layer1))
-            .child(
-                fmt_left
-                    .child({
-                        let source = self.store.clone();
-                        let e_sn = entity.clone();
-                        let e_save_open = entity.clone();
-                        kit_btn(
-                            "fmt-snippets",
-                            ButtonTone::Quiet,
-                            None,
-                            Some("Templates"),
-                            Some("Insert or save reusable email body template"),
-                        )
-                        .xsmall()
-                        .dropdown_caret(true)
-                        .dropdown_menu(move |mut menu, _window, _cx| {
-                            for sn in source.read(_cx).snippets() {
-                                let sn_clone = sn.clone();
-                                let e_p = e_sn.clone();
-                                menu = menu.item(PopupMenuItem::new(sn.name.clone()).on_click(
-                                    move |_, window, cx| {
-                                        let sn_c = sn_clone.clone();
-                                        e_p.update(cx, |this, cx| {
-                                            if this
-                                                .subject_editor()
-                                                .read(cx)
-                                                .value()
-                                                .trim()
-                                                .is_empty()
-                                                && !sn_c.subject.trim().is_empty()
-                                            {
-                                                let subj = sn_c.subject.clone();
-                                                this.subject_editor().update(cx, |i, cx| {
-                                                    i.set_value(subj, window, cx);
-                                                });
-                                            }
-                                            this.align = sn_c.align;
-                                            this.font = sn_c.font;
-                                            if sn_c.font_size_px >= 11 {
-                                                this.font_size_px = sn_c.font_size_px.clamp(12, 22);
-                                            }
-                                            if sn_c.body.trim_start().starts_with('<')
-                                                && this
-                                                    .body_editor()
-                                                    .read(cx)
-                                                    .value()
-                                                    .trim()
-                                                    .is_empty()
-                                            {
-                                                let b = sn_c.body.clone();
-                                                this.body_editor().update(cx, |i, cx| {
-                                                    i.set_value(b, window, cx);
-                                                });
-                                                this.view_mode = ComposerViewMode::SplitLive;
-                                                this.editor_changed(cx);
-                                            } else {
-                                                this.insert_snippet(&sn_c.body, window, cx);
-                                            }
-                                        });
-                                    },
-                                ));
-                            }
-                            let e_so = e_save_open.clone();
-                            menu.separator().item(
-                                PopupMenuItem::new("Save current body as Template…")
-                                    .icon(icons::compose())
-                                    .on_click(move |_, _, cx| {
-                                        e_so.update(cx, |this, cx| {
-                                            this.show_tpl_save = !this.show_tpl_save;
-                                            cx.notify();
-                                        });
-                                    }),
-                            )
-                        })
-                    })
-                    .child(hairline_v(&tokens))
-                    .child({
-                        let e = entity.clone();
-                        kit_btn(
-                            "fmt-attach",
-                            ButtonTone::Quiet,
-                            Some(icons::attachment()),
-                            Some("Attach"),
-                            Some("Attach file(s)"),
-                        )
-                        .xsmall()
-                        .on_click(move |_, _, cx| {
-                            e.update(cx, |this, cx| this.pick_attachments(cx))
-                        })
-                    }),
+            format!(
+                "To   {recipient}{}",
+                if !self.cc_input.read(cx).value().is_empty()
+                    || !self.bcc_input.read(cx).value().is_empty()
+                {
+                    "  + Cc/Bcc"
+                } else {
+                    ""
+                }
             )
+        };
+        let header = row_bond(&tokens)
+            .w_full()
+            .flex_shrink_0()
+            .h(px(36.))
+            .px(px(SP_8))
             .child(
-                row_peer(&tokens)
-                    .child({
-                        let source = self.store.clone();
-                        let active_sig_id = self.signature_id.clone();
-                        let e_sig = entity.clone();
-                        let sig_btn_label = active_sig
-                            .as_ref()
-                            .map(|s| s.name.clone())
-                            .unwrap_or_else(|| "No signature".into());
-                        kit_btn(
-                            "composer-sig-menu",
-                            ButtonTone::Secondary,
-                            Some(icons::sparkles()),
-                            Some(&sig_btn_label),
-                            Some("Choose or edit fancy email signature"),
-                        )
-                        .xsmall()
-                        .dropdown_caret(true)
-                        .dropdown_menu(move |mut menu, _window, _cx| {
-                            let e_none = e_sig.clone();
+                div()
+                    .id("recipient-summary")
+                    .flex_1()
+                    .min_w_0()
+                    .flex()
+                    .items_center()
+                    .gap(px(SP_6))
+                    .cursor_pointer()
+                    .on_click(cx.listener(|this, _, window, cx| {
+                        if this.minimized {
+                            cx.emit(ComposerEvent::Minimize);
+                            return;
+                        }
+                        this.show_addresses = !this.show_addresses;
+                        if this.show_addresses && !this.mass_mode {
+                            this.to_input.update(cx, |s, cx| s.focus(window, cx));
+                        } else {
+                            this.focus_body(window, cx);
+                        }
+                        cx.notify();
+                    }))
+                    .child(icons::icon(
+                        if self.is_reply() {
+                            IconName::Reply
+                        } else {
+                            IconName::SquarePen
+                        },
+                        14.,
+                        tokens.text_secondary,
+                    ))
+                    .child(
+                        div()
+                            .min_w_0()
+                            .truncate()
+                            .text_size(px(tokens.text(TYPE_TITLE_S)))
+                            .text_color(tokens.text_primary)
+                            .font_weight(WEIGHT_MEDIUM)
+                            .child(summary),
+                    )
+                    .child(icons::icon(
+                        if self.show_addresses {
+                            IconName::ChevronUp
+                        } else {
+                            IconName::ChevronDown
+                        },
+                        12.,
+                        tokens.text_muted,
+                    )),
+            )
+            .when(has_accounts && !self.minimized, |el| {
+                let source = self.store.clone();
+                let cur_id = self.account_id.clone();
+                let e_acc = entity.clone();
+                el.child(
+                    kit_btn(
+                        "composer-from-picker",
+                        ButtonTone::Quiet,
+                        Some(IconName::User),
+                        (!compact_toolbar && active_account_label.chars().count() < 35)
+                            .then_some(active_account_label.as_str()),
+                        Some(&active_account_label),
+                    )
+                    .dropdown_caret(!compact_toolbar)
+                    .dropdown_menu(move |mut menu, _window, _cx| {
+                        for acct in source.read(_cx).accounts() {
+                            let aid = acct.id.clone();
+                            let checked = cur_id == acct.id;
+                            let e_set = e_acc.clone();
                             menu = menu.item(
-                                PopupMenuItem::new("No signature")
-                                    .checked(active_sig_id.is_none())
+                                PopupMenuItem::new(format!("{} · {}", acct.label, acct.email))
+                                    .checked(checked)
                                     .on_click(move |_, _, cx| {
-                                        e_none.update(cx, |this, cx| {
-                                            this.signature_id = None;
-                                            cx.notify();
+                                        let id = aid.clone();
+                                        e_set.update(cx, |this, cx| {
+                                            if this.account_id == id {
+                                                return;
+                                            }
+                                            this.account_id = id.clone();
+                                            this.message_signature = None;
+                                            let store_r = this.store.read(cx);
+                                            this.signature_id = store_r
+                                                .default_signature_for(&id)
+                                                .map(|s| s.id.clone());
+                                            let default_tpl =
+                                                store_r.default_snippet_for(&id).cloned();
+                                            let _ = store_r;
+                                            if this.body_input.read(cx).value().trim().is_empty()
+                                                && let Some(tpl) = default_tpl
+                                            {
+                                                this.align = tpl.align;
+                                                this.font = tpl.font;
+                                                if tpl.font_size_px >= 11 {
+                                                    this.font_size_px =
+                                                        tpl.font_size_px.clamp(12, 22);
+                                                }
+                                            }
+                                            this.edited(cx);
                                         });
                                     }),
                             );
-                            let sigs = source.read(_cx).signatures();
-                            for sig in sigs {
-                                let sid = sig.id.clone();
-                                let checked = active_sig_id.as_deref() == Some(sig.id.as_str());
-                                let e_pick = e_sig.clone();
-                                menu = menu.item(
-                                    PopupMenuItem::new(format!(
-                                        "{} · {}",
-                                        sig.name,
-                                        sig.style.label()
-                                    ))
-                                    .icon(icons::sparkles())
-                                    .checked(checked)
-                                    .on_click(
-                                        move |_, _, cx| {
-                                            let id = sid.clone();
-                                            e_pick.update(cx, |this, cx| {
-                                                this.signature_id = Some(id);
-                                                cx.notify();
-                                            });
-                                        },
-                                    ),
-                                );
-                            }
-                            let e_studio = e_sig.clone();
-                            let first_sig = sigs.first().cloned();
-                            menu.separator().item(
-                                PopupMenuItem::new("Signature Studio…")
-                                    .icon(icons::sliders())
-                                    .on_click(move |_, window, cx| {
-                                        let fallback = first_sig.clone();
-                                        e_studio.update(cx, |this, cx| {
-                                            if let Some(s) = this.active_signature(cx).or(fallback)
-                                            {
-                                                this.sig_form.load(&s, window, cx);
-                                            }
-                                            this.show_sig_studio = !this.show_sig_studio;
-                                            cx.notify();
-                                        });
-                                    }),
-                            )
-                        })
-                    })
-                    .child({
-                        let e = entity.clone();
-                        let tabs = if allow_split {
-                            vec![
-                                Tab::new().label("Write"),
-                                Tab::new().label("Split"),
-                                Tab::new().label("Preview"),
-                            ]
-                        } else {
-                            vec![Tab::new().label("Write"), Tab::new().label("Preview")]
-                        };
-                        TabBar::new("composer-mode-tabs")
-                            .segmented()
-                            .xsmall()
-                            .selected_index(effective_mode.index(allow_split))
-                            .on_click(move |&idx, _, cx| {
-                                e.update(cx, |this, cx| {
-                                    this.view_mode = ComposerViewMode::from_index(idx, allow_split);
-                                    cx.notify();
-                                });
-                            })
-                            .children(tabs)
+                        }
+                        menu
                     }),
+                )
+            })
+            .when(
+                !self.minimized && !self.show_sig_studio && self.pending_send.is_none(),
+                |el| {
+                    el.child(
+                        kit_btn(
+                            "composer-proof",
+                            ButtonTone::Quiet,
+                            Some(if previewing {
+                                IconName::SquarePen
+                            } else {
+                                IconName::Eye
+                            }),
+                            if previewing {
+                                Some("Edit")
+                            } else {
+                                (dialog_w >= 615.).then_some("Recipient view")
+                            },
+                            Some(if previewing {
+                                "Return to editing"
+                            } else {
+                                "Recipient view"
+                            }),
+                        )
+                        .selected(previewing)
+                        .on_click(cx.listener(
+                            move |this, _, window, cx| {
+                                this.change_mode(
+                                    if previewing {
+                                        ComposerViewMode::Write
+                                    } else {
+                                        ComposerViewMode::Preview
+                                    },
+                                    window,
+                                    cx,
+                                )
+                            },
+                        )),
+                    )
+                },
+            )
+            .child(
+                kit_btn(
+                    "composer-dock",
+                    ButtonTone::Quiet,
+                    Some(if is_floating {
+                        IconName::ArrowDown
+                    } else {
+                        IconName::ExternalLink
+                    }),
+                    (dialog_w >= 505.).then_some(if is_floating { "Dock" } else { "Pop out" }),
+                    Some(if is_floating {
+                        "Dock below message"
+                    } else {
+                        "Pop out into a window"
+                    }),
+                )
+                .on_click(cx.listener(move |_, _, _, cx| {
+                    cx.emit(ComposerEvent::SetDockMode(if is_floating {
+                        ComposerDockMode::DockedBelow
+                    } else {
+                        ComposerDockMode::Floating
+                    }))
+                })),
+            )
+            .child(
+                kit_btn(
+                    "composer-minimize",
+                    ButtonTone::Quiet,
+                    None,
+                    Some(if self.minimized { "Restore" } else { "−" }),
+                    Some(if self.minimized {
+                        "Restore draft"
+                    } else {
+                        "Minimize draft"
+                    }),
+                )
+                .on_click(cx.listener(|_, _, _, cx| cx.emit(ComposerEvent::Minimize))),
+            )
+            .child(
+                kit_btn(
+                    "composer-close",
+                    ButtonTone::Quiet,
+                    Some(IconName::Close),
+                    None,
+                    Some("Close draft (Esc)"),
+                )
+                .on_click(cx.listener(|_, _, _, cx| cx.emit(ComposerEvent::Close))),
             );
+        let entity_probe = cx.entity();
+        let bounds_probe = canvas(
+            move |bounds, window, cx| {
+                let size = (
+                    f32::from(bounds.size.width).floor(),
+                    f32::from(bounds.size.height).floor(),
+                );
+                if entity_probe.read(cx).bounds != size {
+                    let e = entity_probe.clone();
+                    window.defer(cx, move |_, cx| {
+                        e.update(cx, |this, cx| {
+                            this.bounds = size;
+                            cx.notify();
+                        })
+                    });
+                }
+            },
+            |_, _, _, _| {},
+        )
+        .absolute()
+        .size_full();
 
-        // Inline Signature Studio powered by shared SignatureForm
-        let sig_studio = self.show_sig_studio.then(|| {
+        let container = surface(&tokens, SurfaceLayer::Layer2)
+            .id(if is_floating {
+                "composer-floating"
+            } else {
+                "composer-docked"
+            })
+            .size_full()
+            .overflow_hidden()
+            .flex()
+            .flex_col()
+            .track_focus(&self.focus_handle)
+            .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
+            .on_mouse_down(MouseButton::Right, |_, _, cx| cx.stop_propagation())
+            .on_click(|_, _, cx| cx.stop_propagation())
+            .capture_key_down(cx.listener(Self::capture_shortcuts))
+            .on_key_down(cx.listener(Self::on_key_down))
+            .relative()
+            .child(bounds_probe)
+            .child(header)
+            .child(hairline_h(&tokens));
+        if self.minimized {
+            return container;
+        }
+        if let Some(pending) = &self.pending_send {
+            let draft = &pending.draft;
+            let action = if self.mass_mode {
+                "Confirm campaign"
+            } else if draft.send_later.is_some() {
+                "Confirm schedule"
+            } else if draft.archive_after_send {
+                "Confirm send & archive"
+            } else if pending.next {
+                "Confirm send & next"
+            } else {
+                "Confirm send"
+            };
+            let mut addresses = div()
+                .id("review-recipients")
+                .flex_1()
+                .min_h_0()
+                .overflow_y_scroll()
+                .p(px(SP_12))
+                .text_size(px(tokens.text(TYPE_BODY_S)))
+                .text_color(tokens.text_primary)
+                .child(
+                    div()
+                        .font_weight(WEIGHT_BOLD)
+                        .text_color(tokens.notice)
+                        .child(
+                            self.recipient_warning(cx)
+                                .unwrap_or_else(|| "Review recipients before sending".into()),
+                        ),
+                )
+                .child(div().child(format!("From   {active_account_label}")));
+            if self.mass_mode {
+                for r in draft.mass_recipients.iter().filter(|r| !r.excluded) {
+                    addresses = addresses.child(div().child(r.email.clone()));
+                }
+            } else {
+                for (label, value) in [("To", &draft.to), ("Cc", &draft.cc), ("Bcc", &draft.bcc)] {
+                    if !value.is_empty() {
+                        addresses = addresses.child(div().child(format!("{label}   {value}")));
+                    }
+                }
+            }
+            return container.child(addresses).child(
+                row_bond(&tokens)
+                    .p(px(SP_8))
+                    .flex_shrink_0()
+                    .child(
+                        kit_btn(
+                            "back-to-edit",
+                            ButtonTone::Secondary,
+                            None,
+                            Some("Edit"),
+                            None,
+                        )
+                        .on_click(cx.listener(|this, _, window, cx| {
+                            this.pending_send = None;
+                            this.change_mode(ComposerViewMode::Write, window, cx);
+                        })),
+                    )
+                    .child(
+                        kit_btn("confirm-send", ButtonTone::Accent, None, Some(action), None)
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                if let Some(p) = this.pending_send.take() {
+                                    this.send_checked(
+                                        p.draft.archive_after_send,
+                                        p.next,
+                                        p.missing_confirmed,
+                                        Some(p),
+                                        cx,
+                                    );
+                                }
+                            })),
+                    ),
+            );
+        }
+
+        if self.show_sig_studio {
             let e_st = entity.clone();
             let e_col = entity.clone();
             let e_new = entity.clone();
-            let e_save = entity.clone();
-            let e_del = entity.clone();
             let e_close = entity.clone();
 
-            div()
+            let studio = div()
                 .w_full()
                 .flex_shrink_0()
                 .px(px(SP_12))
@@ -2351,13 +2846,13 @@ impl Render for ComposerView {
                         .child(
                             row_peer(&tokens)
                                 .flex_wrap()
-                                .child(icons::icon(icons::sparkles(), 14.0, tokens.accent))
+                                .child(icons::icon(IconName::Sparkles, 14.0, tokens.accent))
                                 .child(
                                     div()
                                         .text_size(px(tokens.text(TYPE_TITLE_S)))
                                         .font_weight(WEIGHT_BOLD)
                                         .text_color(tokens.text_primary)
-                                        .child("Signature Studio"),
+                                        .child("Edit signature"),
                                 )
                                 .child(self.sig_form.render_style_picker(
                                     "sig-style",
@@ -2365,6 +2860,8 @@ impl Render for ComposerView {
                                     move |st, cx| {
                                         e_st.update(cx, |this, cx| {
                                             this.sig_form.style = st;
+                                            this.sig_form.show_html_code =
+                                                st == crate::store::SignatureStyle::CustomHtml;
                                             cx.notify();
                                         });
                                     },
@@ -2376,7 +2873,7 @@ impl Render for ComposerView {
                                     kit_btn(
                                         "sig-studio-new",
                                         ButtonTone::Secondary,
-                                        Some(icons::compose()),
+                                        Some(IconName::SquarePen),
                                         Some("New"),
                                         Some("Create a fresh signature preset"),
                                     )
@@ -2394,7 +2891,7 @@ impl Render for ComposerView {
                                     kit_btn(
                                         "sig-studio-close",
                                         ButtonTone::Quiet,
-                                        Some(icons::close()),
+                                        Some(IconName::Close),
                                         None,
                                         Some("Close Signature Studio"),
                                     )
@@ -2418,7 +2915,7 @@ impl Render for ComposerView {
                         &tokens,
                         window,
                         cx,
-                        (dialog_w - 64.0).clamp(360.0, 720.0),
+                        (dialog_w - 64.0).clamp(180.0, 720.0),
                         110.0,
                         move |cx| {
                             e_dk.update(cx, |this, cx| {
@@ -2453,74 +2950,18 @@ impl Render for ComposerView {
                                 });
                             },
                         ))
-                        .child(
-                            row_bond(&tokens)
-                                .child(
-                                    kit_btn(
-                                        "sig-studio-delete",
-                                        ButtonTone::Negative,
-                                        Some(icons::trash()),
-                                        Some("Delete"),
-                                        Some("Delete this signature"),
-                                    )
-                                    .xsmall()
-                                    .on_click(
-                                        move |_, _, cx| {
-                                            e_del.update(cx, |this, cx| {
-                                                if let Some(id) = this.sig_form.sig_edit_id.clone()
-                                                {
-                                                    this.store.update(cx, |s, cx| {
-                                                        s.delete_signature(&id);
-                                                        cx.notify();
-                                                    });
-                                                    if this.signature_id.as_deref()
-                                                        == Some(id.as_str())
-                                                    {
-                                                        this.signature_id = this
-                                                            .store
-                                                            .read(cx)
-                                                            .signatures()
-                                                            .first()
-                                                            .map(|s| s.id.clone());
-                                                    }
-                                                }
-                                                this.show_sig_studio = false;
-                                                cx.notify();
-                                            });
-                                        },
-                                    ),
-                                )
-                                .child(
-                                    kit_btn(
-                                        "sig-studio-save",
-                                        ButtonTone::Accent,
-                                        Some(icons::check()),
-                                        Some("Save & Use"),
-                                        Some("Save signature and set default for this account"),
-                                    )
-                                    .xsmall()
-                                    .on_click(
-                                        move |_, _, cx| {
-                                            e_save.update(cx, |this, cx| {
-                                                let sig = this.sig_form.to_signature(cx);
-                                                let id = sig.id.clone();
-                                                let acc = this.account_id.clone();
-                                                this.store.update(cx, |s, cx| {
-                                                    s.save_signature(sig);
-                                                    s.set_default_signature(&acc, Some(id.clone()));
-                                                    cx.notify();
-                                                });
-                                                this.signature_id = Some(id);
-                                                this.show_sig_studio = false;
-                                                cx.notify();
-                                            });
-                                        },
-                                    ),
-                                ),
-                        ),
-                )
-        });
-
+                        .child(self.signature_actions(&tokens, cx)),
+                );
+            return container.child(
+                div()
+                    .id("composer-signature-sheet")
+                    .w_full()
+                    .flex_1()
+                    .min_h_0()
+                    .overflow_y_scroll()
+                    .child(studio),
+            );
+        }
         // Attachment chip strip
         let attachment_strip = (!self.attachments.is_empty()).then(|| {
             let mut strip = div()
@@ -2558,7 +2999,7 @@ impl Render for ComposerView {
                         .flex_row()
                         .items_center()
                         .gap(px(SP_4))
-                        .child(icons::icon(icons::attachment(), 12.0, tokens.text_muted))
+                        .child(icons::icon(IconName::Paperclip, 12.0, tokens.text_muted))
                         .child(
                             div()
                                 .text_size(px(tokens.text(TYPE_DETAIL)))
@@ -2578,7 +3019,7 @@ impl Render for ComposerView {
                             kit_btn(
                                 ("att-rm", idx),
                                 ButtonTone::Quiet,
-                                Some(icons::close()),
+                                Some(IconName::Close),
                                 None,
                                 Some("Remove attachment"),
                             )
@@ -2587,7 +3028,7 @@ impl Render for ComposerView {
                                 let p = p_rm.clone();
                                 e_rm.update(cx, |this, cx| {
                                     this.attachments.retain(|x| x != &p);
-                                    cx.notify();
+                                    this.edited(cx);
                                 });
                             }),
                         ),
@@ -2596,496 +3037,199 @@ impl Render for ComposerView {
             strip
         });
 
-        let preview_pane = |this: &Self, cx: &mut Context<Self>| {
-            let width_cell = this.preview_measured_w.clone();
-            let entity_probe = cx.entity();
-            let width_probe = canvas(
-                move |bounds, window, cx| {
-                    let w = f32::from(bounds.size.width).floor();
-                    if w >= 120.0 && (w - width_cell.get()).abs() >= 4.0 {
-                        width_cell.set(w);
-                        let ent = entity_probe.clone();
-                        window.defer(cx, move |_, cx| {
-                            ent.update(cx, |_, cx| cx.notify());
-                        });
+        let edit = div().size_full().px(px(SP_8)).py(px(SP_4)).child(
+            Editor::new(self.body_editor())
+                .appearance(false)
+                .bordered(false)
+                .aria_label(if self.show_source {
+                    "Message source"
+                } else {
+                    "Write message"
+                })
+                .size_full()
+                .when(!self.show_source, |el| {
+                    el.font_family(match self.font {
+                        ComposeFont::Sans => "sans-serif",
+                        ComposeFont::Serif => "serif",
+                        ComposeFont::Mono => "monospace",
+                    })
+                    .text_size(px(tokens.text(self.font_size_px as f32)))
+                    .line_height(gpui_kit::relative(1.5))
+                }),
+        );
+        let proof = div()
+            .id("composer-proof-scroll")
+            .on_mouse_down(
+                MouseButton::Left,
+                cx.listener(|this, _, window, cx| {
+                    if this.view_mode == ComposerViewMode::Preview {
+                        this.focus_handle.focus(window, cx);
                     }
-                },
-                |_, _, _, _| {},
+                }),
             )
-            .w_full()
-            .h(px(0.0));
-
-            // The measurable viewport must be independent of the rendered tile and
-            // token widths, otherwise a long email can cause repeated resize renders.
-            let content = div()
-                .id("composer-preview-scroll")
-                .flex_1()
-                .min_h_0()
-                .w_full()
-                .flex()
-                .flex_col()
-                .when(this.mass_mode, |el| el.child(this.scrubber(&tokens, cx)))
-                .child(div().flex().flex_col().flex_shrink_0().w_full().children(
-                    this.preview_tiles.iter().map(|tile| {
-                        gpui_kit::img(tile.image.clone())
-                            .flex_shrink_0()
-                            .w(px(tile.css_w))
-                            .h(px(tile.css_h))
-                    }),
-                ))
-                .overflow_scrollbar();
+            .size_full()
+            .overflow_y_scroll()
+            .when(self.mass_mode, |el| el.child(self.scrubber(&tokens, cx)))
+            .when(self.preview_ready, |el| el.child(self.preview.clone()))
+            .when(!self.preview_ready, |el| {
+                el.child(
+                    div()
+                        .p(px(SP_12))
+                        .text_size(px(TYPE_BODY_S))
+                        .text_color(tokens.text_secondary)
+                        .child("Preparing recipient view…"),
+                )
+            });
+        let editor_area =
             div()
                 .flex_1()
                 .min_h_0()
-                .min_w_0()
                 .w_full()
-                .p(px(SP_12))
-                .flex()
-                .flex_col()
-                .child(width_probe)
-                .child(content)
-        };
-        let editor_area = match effective_mode {
-            ComposerViewMode::Preview => div()
-                .id("preview-pane")
-                .flex_1()
-                .w_full()
-                .min_h_0()
-                .flex()
-                .flex_col()
-                .child(preview_pane(self, cx)),
-            ComposerViewMode::SplitLive => div()
-                .id("composer-split-live")
-                .flex_1()
-                .min_h_0()
-                .w_full()
-                .child(
-                    h_resizable("compose-split")
+                .overflow_hidden()
+                .child(match effective_mode {
+                    ComposerViewMode::Write => edit.into_any_element(),
+                    ComposerViewMode::Preview => proof.into_any_element(),
+                    ComposerViewMode::SplitLive => h_resizable("compose-split")
                         .with_state(&self.split_state)
                         .child(
                             resizable_panel()
                                 .size(px(dialog_w * 0.5))
                                 .size_range(px(240.)..px(4000.))
-                                .child(
-                                    div().size_full().p(px(SP_8)).child(
-                                        Textarea::new(self.body_editor())
-                                            .appearance(false)
-                                            .bordered(false)
-                                            .size_full(),
-                                    ),
-                                ),
+                                .child(edit),
                         )
                         .child(
-                            resizable_panel().size_range(px(240.)..px(4000.)).child(
-                                div()
-                                    .size_full()
-                                    .flex()
-                                    .flex_col()
-                                    .child(preview_pane(self, cx)),
-                            ),
-                        ),
-                ),
-            ComposerViewMode::Write => {
-                let sig_card = active_sig.filter(|_| self.bounds.1 >= 570.).map(|sig| {
-                    render_signature_preview(
-                        &tokens,
-                        sig,
-                        &self.preview_tiles,
-                        self.sig_footer_dark,
-                        entity.clone(),
-                    )
+                            resizable_panel()
+                                .size_range(px(240.)..px(4000.))
+                                .child(proof),
+                        )
+                        .into_any_element(),
                 });
-                div()
-                    .id("composer-write-pane")
-                    .flex_1()
-                    .min_h_0()
-                    .w_full()
-                    .px(px(tokens.pad_x() + 4.0))
-                    .py(px(SP_8))
-                    .flex()
-                    .flex_col()
-                    .gap(px(SP_8))
-                    .child(
-                        div().flex_1().min_h_0().w_full().flex().flex_col().child(
-                            Textarea::new(self.body_editor())
-                                .appearance(false)
-                                .bordered(false)
-                                .flex_1()
-                                .w_full()
-                                .h_full(),
-                        ),
-                    )
-                    .when_some(sig_card, |el, card| el.child(card))
-            }
-        };
-
-        let is_floating = self.dock_mode == ComposerDockMode::Floating;
-        let dock_mode_now = self.dock_mode;
-        let e_drag = entity.clone();
-
-        let header = toolbar_bar(&tokens)
-            .when(is_floating, |el| {
-                el.cursor_grab()
-                    .on_mouse_down(MouseButton::Left, move |ev, _, cx| {
-                        cx.stop_propagation();
-                        e_drag.update(cx, |_, cx| {
-                            cx.emit(ComposerEvent::StartDrag(ev.position));
-                        });
-                    })
+        let metadata = div()
+            .flex()
+            .flex_col()
+            .w_full()
+            .text_size(px(TYPE_BODY_S))
+            .when(review, |el| el.child(self.queue_header(&tokens, cx)))
+            .when(self.show_note, |el| {
+                el.when_some(self.agent_note.clone(), |el, note| {
+                    el.child(div().px(px(SP_8)).bg(tokens.accent_soft).child(note))
+                })
             })
-            .child(
-                row_peer(&tokens)
-                    .child(
-                        div()
-                            .text_size(px(tokens.text(TYPE_TITLE_M)))
-                            .font_weight(WEIGHT_BOLD)
-                            .text_color(tokens.text_primary)
-                            .child(title),
-                    )
-                    .when(is_floating && dialog_w > 960., |el| {
-                        el.child(
-                            div()
-                                .text_size(px(tokens.text(TYPE_DETAIL)))
-                                .text_color(tokens.text_muted)
-                                .child("Drag to move"),
-                        )
-                    })
-                    .when(has_accounts, |el| {
-                        let source = self.store.clone();
-                        let cur_id = self.account_id.clone();
-                        let e_acc = entity.clone();
-                        el.child(
-                            kit_btn(
-                                "composer-from-picker",
-                                ButtonTone::Secondary,
-                                Some(icons::user()),
-                                (!compact_toolbar).then_some(active_account_label.as_str()),
-                                Some(&active_account_label),
-                            )
-                            .xsmall()
-                            .dropdown_caret(true)
-                            .dropdown_menu(
-                                move |mut menu, _window, _cx| {
-                                    for acct in source.read(_cx).accounts() {
-                                        let aid = acct.id.clone();
-                                        let checked = cur_id == acct.id;
-                                        let e_set = e_acc.clone();
-                                        menu = menu.item(
-                                            PopupMenuItem::new(format!(
-                                                "{} · {}",
-                                                acct.label, acct.email
-                                            ))
-                                            .checked(checked)
-                                            .on_click(move |_, _, cx| {
-                                                let id = aid.clone();
-                                                e_set.update(cx, |this, cx| {
-                                                    this.account_id = id.clone();
-                                                    let store_r = this.store.read(cx);
-                                                    this.signature_id = store_r
-                                                        .default_signature_for(&id)
-                                                        .map(|s| s.id.clone());
-                                                    let default_tpl =
-                                                        store_r.default_snippet_for(&id).cloned();
-                                                    let _ = store_r;
-                                                    if this
-                                                        .body_input
-                                                        .read(cx)
-                                                        .value()
-                                                        .trim()
-                                                        .is_empty()
-                                                        && let Some(tpl) = default_tpl
-                                                    {
-                                                        this.align = tpl.align;
-                                                        this.font = tpl.font;
-                                                        if tpl.font_size_px >= 11 {
-                                                            this.font_size_px =
-                                                                tpl.font_size_px.clamp(12, 22);
-                                                        }
-                                                    }
-                                                    cx.notify();
-                                                });
-                                            }),
-                                        );
-                                    }
-                                    menu
-                                },
-                            ),
-                        )
-                    }),
-            )
-            .child(
-                row_bond(&tokens)
-                    .when(!self.mass_mode, |r| {
-                        r.child({
-                            let e = entity.clone();
-                            kit_btn(
-                                "composer-cc-toggle",
-                                ButtonTone::Quiet,
-                                None,
-                                Some(if self.show_cc_bcc {
-                                    "Hide Cc"
-                                } else {
-                                    "Cc / Bcc"
-                                }),
-                                Some("Toggle Cc and Bcc fields"),
-                            )
-                            .xsmall()
-                            .selected(self.show_cc_bcc)
-                            .on_click(move |_, _, cx| {
-                                e.update(cx, |this, cx| {
+            .when(!self.mass_mode && self.show_addresses, |el| {
+                el.child(
+                    row_bond(&tokens)
+                        .w_full()
+                        .child(div().flex_1().min_w_0().child(field_row(
+                            &tokens,
+                            "To",
+                            &self.to_input,
+                        )))
+                        .child(
+                            kit_btn("cc-bcc", ButtonTone::Quiet, None, Some("Cc / Bcc"), None)
+                                .xsmall()
+                                .selected(self.show_cc_bcc)
+                                .on_click(cx.listener(|this, _, _, cx| {
                                     this.show_cc_bcc = !this.show_cc_bcc;
                                     cx.notify();
-                                });
-                            })
-                        })
-                    })
-                    .child({
-                        let e = entity.clone();
-                        let mass = self.mass_mode;
-                        kit_btn(
-                            "composer-mass-toggle",
-                            ButtonTone::Secondary,
-                            Some(icons::send()),
-                            Some(if mass { "Mass Send ✓" } else { "Mass Send" }),
-                            Some("Individualized 1:1 mail-merge with {{first_name}}"),
-                        )
-                        .xsmall()
-                        .selected(mass)
-                        .on_click(move |_, _, cx| {
-                            e.update(cx, |this, cx| {
-                                this.mass_mode = !this.mass_mode;
-                                this.drawer = this.mass_mode;
-                                if this.mass_mode {
-                                    this.view_mode = ComposerViewMode::SplitLive;
-                                }
-                                cx.notify();
-                            });
-                        })
-                    })
-                    .child({
-                        let e_dock = entity.clone();
-                        let dock_icon = match dock_mode_now {
-                            ComposerDockMode::DockedBelow => icons::arrow_down(),
-                            ComposerDockMode::DockedAbove => icons::arrow_up(),
-                            ComposerDockMode::Floating => icons::external_link(),
-                        };
-                        kit_btn(
-                            "composer-dock-menu",
-                            ButtonTone::Quiet,
-                            Some(dock_icon),
-                            (!compact_toolbar).then_some(dock_mode_now.label()),
-                            Some("Move composer: Below email, Above email, or Draggable floating"),
-                        )
-                        .xsmall()
-                        .dropdown_caret(true)
-                        .dropdown_menu(move |menu, _window, _cx| {
-                            let e1 = e_dock.clone();
-                            let e2 = e_dock.clone();
-                            let e3 = e_dock.clone();
-                            menu.item(
-                                PopupMenuItem::new("Dock below email")
-                                    .icon(icons::arrow_down())
-                                    .checked(dock_mode_now == ComposerDockMode::DockedBelow)
-                                    .on_click(move |_, _, cx| {
-                                        e1.update(cx, |this, cx| {
-                                            this.dock_mode = ComposerDockMode::DockedBelow;
-                                            cx.emit(ComposerEvent::SetDockMode(
-                                                ComposerDockMode::DockedBelow,
-                                            ));
-                                            cx.notify();
-                                        });
-                                    }),
-                            )
-                            .item(
-                                PopupMenuItem::new("Dock above email")
-                                    .icon(icons::arrow_up())
-                                    .checked(dock_mode_now == ComposerDockMode::DockedAbove)
-                                    .on_click(move |_, _, cx| {
-                                        e2.update(cx, |this, cx| {
-                                            this.dock_mode = ComposerDockMode::DockedAbove;
-                                            cx.emit(ComposerEvent::SetDockMode(
-                                                ComposerDockMode::DockedAbove,
-                                            ));
-                                            cx.notify();
-                                        });
-                                    }),
-                            )
-                            .item(
-                                PopupMenuItem::new("Pop out (Draggable)")
-                                    .icon(icons::external_link())
-                                    .checked(dock_mode_now == ComposerDockMode::Floating)
-                                    .on_click(move |_, _, cx| {
-                                        e3.update(cx, |this, cx| {
-                                            this.dock_mode = ComposerDockMode::Floating;
-                                            cx.emit(ComposerEvent::SetDockMode(
-                                                ComposerDockMode::Floating,
-                                            ));
-                                            cx.notify();
-                                        });
-                                    }),
-                            )
-                        })
-                    })
-                    .when(is_floating, |el| {
-                        el.child(
-                            kit_btn(
-                                "maximize",
-                                ButtonTone::Quiet,
-                                None,
-                                Some("⛶"),
-                                Some("Maximize / Restore"),
-                            )
-                            .xsmall()
-                            .on_click(cx.listener(|_, _, _, cx| cx.emit(ComposerEvent::Maximize))),
-                        )
-                    })
-                    .child({
-                        let e = entity.clone();
-                        kit_btn(
-                            "composer-close",
-                            ButtonTone::Quiet,
-                            Some(icons::close()),
-                            None,
-                            Some("Close (Esc)"),
-                        )
-                        .xsmall()
-                        .on_click(move |_, _, cx| {
-                            e.update(cx, |_, cx| cx.emit(ComposerEvent::Discard))
-                        })
-                    }),
-            );
-
-        let metadata = div().flex().flex_col().w_full().text_size(px(TYPE_BODY_S))
-            .when(self.agent_draft_id.is_some(),|el| el.child(self.queue_header(&tokens,cx)))
-            .when(self.show_note,|el|el.when_some(self.agent_note.clone(),|el,note|el.child(div().px(px(SP_8)).bg(tokens.accent_soft).child(note))))
-            .when(!self.mass_mode, |el| {
-                el.child(field_row(&tokens, "To", &self.to_input))
-                    .child(hairline_h(&tokens))
-            })
-            .when(self.mass_mode, |el|el.child(self.drawer(&tokens,cx)).child(hairline_h(&tokens)))
-            .when(self.show_cc_bcc && !self.mass_mode, |el| {
-                el.child(field_row(&tokens, "Cc", &self.cc_input))
-                    .child(hairline_h(&tokens))
-                    .child(field_row(&tokens, "Bcc", &self.bcc_input))
-                    .child(hairline_h(&tokens))
-            })
-            .child(field_row(&tokens, "Subject", self.subject_editor()))
-            .child(hairline_h(&tokens))
-            .when(self.mass_mode,|el|el.child(self.variable_strip(&tokens,cx)))
-            .child(format_toolbar)
-            .child(hairline_h(&tokens))
-            .when_some(sig_studio, |el, panel| {
-                el.child(panel).child(hairline_h(&tokens))
-            })
-            .when(self.show_tpl_save, |el| {
-                let e_def = entity.clone();
-                let e_save_tpl = entity.clone();
-                let e_cancel_tpl = entity.clone();
-                let make_def = self.tpl_save_default;
-                el.child(
-                    div()
-                        .w_full()
-                        .flex_shrink_0()
-                        .px(px(SP_12))
-                        .py(px(SP_8))
-                        .bg(tokens.surface(SurfaceLayer::Layer1))
-                        .flex()
-                        .flex_row()
-                        .flex_wrap()
-                        .items_center()
-                        .gap(px(SP_8))
-                        .child(
-                            div()
-                                .text_size(px(tokens.text(TYPE_DETAIL)))
-                                .font_weight(WEIGHT_BOLD)
-                                .text_color(tokens.text_primary)
-                                .child("Save Reusable Body:"),
-                        )
-                        .child(input_shell(
-                            &tokens,
-                            Input::new(&self.tpl_save_name_input).appearance(false).bordered(false),
-                        ))
-                        .child(action_btn(
-                            "tpl-save-default-toggle",
-                            &tokens,
-                            ButtonTone::Secondary,
-                            None,
-                            Some(if make_def { "Auto-fill for this account ✓" } else { "Auto-fill on Compose" }),
-                            Some("Automatically pre-fill this body every time you compose from this account"),
-                            make_def,
-                            move |_, cx| {
-                                e_def.update(cx, |this, cx| {
-                                    this.tpl_save_default = !this.tpl_save_default;
-                                    cx.notify();
-                                });
-                            },
-                        ))
-                        .child(
-                            kit_btn("tpl-save-commit", ButtonTone::Accent, Some(icons::check()), Some("Save Template"), Some("Save current body + formatting as reusable template"))
-                                .xsmall()
-                                .on_click(move |_, window, cx| {
-                                    e_save_tpl.update(cx, |this, cx| {
-                                        let raw_name = this.tpl_save_name_input.read(cx).value().trim().to_owned();
-                                        let id = make_timestamp_id("tpl");
-                                        let tpl = QuickSnippet {
-                                            id: id.clone(),
-                                            name: if raw_name.is_empty() { "Reusable Body".into() } else { raw_name },
-                                            subject: this.subject_editor().read(cx).value().to_string(),
-                                            body: this.body_editor().read(cx).value().to_string(),
-                                            align: this.align,
-                                            font: this.font,
-                                            font_size_px: this.font_size_px,
-                                            text_color_hex: this.text_color_hex.clone(),
-                                        };
-                                        let acc = this.account_id.clone();
-                                        let set_def = this.tpl_save_default;
-                                        this.store.update(cx, |s, cx| {
-                                            s.save_snippet(tpl);
-                                            if set_def {
-                                                s.set_default_snippet(&acc, Some(id));
-                                            }
-                                            cx.notify();
-                                        });
-                                        this.tpl_save_name_input.update(cx, |i, cx| i.set_value("", window, cx));
-                                        this.show_tpl_save = false;
-                                        this.tpl_save_default = false;
-                                        cx.notify();
-                                    });
-                                }),
-                        )
-                        .child(
-                            kit_btn("tpl-save-cancel", ButtonTone::Quiet, Some(icons::close()), None, Some("Cancel"))
-                                .xsmall()
-                                .on_click(move |_, _, cx| {
-                                    e_cancel_tpl.update(cx, |this, cx| {
-                                        this.show_tpl_save = false;
-                                        cx.notify();
-                                    });
-                                }),
+                                })),
                         ),
                 )
                 .child(hairline_h(&tokens))
+                .when(self.show_cc_bcc, |el| {
+                    el.child(field_row(&tokens, "Cc", &self.cc_input))
+                        .child(hairline_h(&tokens))
+                        .child(field_row(&tokens, "Bcc", &self.bcc_input))
+                        .child(hairline_h(&tokens))
+                })
+            })
+            .when(self.mass_mode, |el| {
+                el.child(self.drawer(&tokens, cx))
+                    .child(hairline_h(&tokens))
+            })
+            .when(self.show_addresses || self.mass_mode, |el| {
+                el.child(field_row(&tokens, "Subject", self.subject_editor()))
+                    .child(hairline_h(&tokens))
+            })
+            .when(self.mass_mode, |el| {
+                el.child(self.variable_strip(&tokens, cx))
+            });
+        let mut metadata = metadata
+            .when(self.show_tpl_save, |el| {
+                el.child(self.template_form(&tokens, cx))
+                    .child(hairline_h(&tokens))
             })
             .when_some(attachment_strip, |el, strip| {
                 el.child(strip).child(hairline_h(&tokens))
-            })
-            ;
-        let metadata = div()
-            .id("compose-metadata")
-            .w_full()
-            .max_h(px((self.bounds.1 - 190.).max(44.)))
-            .min_h_0()
-            .h_auto()
-            .child(metadata)
-            .overflow_y_scroll();
+            });
+
+        if self.show_reminder {
+            metadata = metadata.child(
+                row_bond(&tokens)
+                    .px(px(SP_8))
+                    .child(
+                        div()
+                            .flex_1()
+                            .child(Input::new(&self.remind_custom_input).xsmall()),
+                    )
+                    .child(
+                        kit_btn(
+                            "apply-reminder",
+                            ButtonTone::Secondary,
+                            None,
+                            Some("Set reminder"),
+                            None,
+                        )
+                        .xsmall()
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            let expr = this.remind_custom_input.read(cx).value();
+                            this.set_reminder(&expr, cx);
+                        })),
+                    ),
+            );
+        }
+        let container = container.when_some(self.recipient_warning(cx), |el, msg| {
+            el.child(
+                row_bond(&tokens)
+                    .bg(tokens.notice_soft)
+                    .px(px(SP_8))
+                    .py(px(SP_4))
+                    .flex_shrink_0()
+                    .child(icons::icon(IconName::ShieldAlert, 14., tokens.notice))
+                    .child(
+                        div()
+                            .text_size(px(tokens.text(TYPE_BODY_S)))
+                            .text_color(tokens.text_primary)
+                            .min_w_0()
+                            .truncate()
+                            .child(msg),
+                    ),
+            )
+        });
         let body = div()
             .flex_1()
             .min_h_0()
-            .w_full()
             .flex()
             .flex_col()
-            .child(metadata)
-            .child(editor_area.min_h(px(60.)))
+            .when(
+                self.show_addresses
+                    || review
+                    || self.mass_mode
+                    || !self.attachments.is_empty()
+                    || self.show_tpl_save
+                    || self.show_reminder,
+                |el| {
+                    el.child(
+                        div()
+                            .id("compose-details")
+                            .max_h(px((self.bounds.1 - 155.).max(42.)))
+                            .min_h_0()
+                            .w_full()
+                            .overflow_y_scroll()
+                            .child(metadata),
+                    )
+                },
+            )
+            .child(editor_area)
             .when_some(self.notice.clone(), |el, msg| {
                 el.child(
                     div()
@@ -3103,238 +3247,428 @@ impl Render for ComposerView {
                         .mb(px(SP_6))
                         .px(px(SP_12))
                         .py(px(SP_6))
-                        .rounded(px(RADIUS_MD))
+                        .rounded(px(tokens.radius_md()))
                         .bg(tokens.negative_soft)
                         .text_color(tokens.negative)
                         .text_size(px(tokens.text(TYPE_BODY_S)))
                         .child(msg.clone()),
                 )
-            })
-            .when(self.show_send_later_menu, |el| {
-                let mut strip = div()
-                    .w_full()
-                    .flex_shrink_0()
-                    .px(px(SP_12))
-                    .py(px(SP_6))
-                    .bg(tokens.surface(SurfaceLayer::Layer1))
-                    .flex()
-                    .flex_row()
-                    .flex_wrap()
-                    .items_center()
-                    .gap(px(SP_6))
-                    .child(
-                        div()
-                            .text_size(px(tokens.text(TYPE_DETAIL)))
-                            .font_weight(WEIGHT_MEDIUM)
-                            .text_color(tokens.text_muted)
-                            .child("Send later:"),
-                    )
-                    .child({
-                        let e_now = entity.clone();
-                        action_btn(
-                            "send-later-now",
-                            &tokens,
-                            ButtonTone::Secondary,
-                            None,
-                            Some("Send now"),
-                            None,
-                            self.send_later.is_none(),
-                            move |_, cx| {
-                                e_now.update(cx, |this, cx| {
-                                    this.send_later = None;
-                                    this.show_send_later_menu = false;
-                                    cx.notify();
-                                });
-                            },
-                        )
-                    });
-                for preset in SendLaterPreset::ALL {
-                    let e_p = entity.clone();
-                    strip = strip.child(action_btn(
-                        ("send-later-preset", preset as usize),
-                        &tokens,
-                        ButtonTone::Secondary,
-                        None,
-                        Some(preset.label()),
-                        None,
-                        self.send_later == Some(preset),
-                        move |_, cx| {
-                            e_p.update(cx, |this, cx| {
-                                this.send_later = Some(preset);
-                                this.show_send_later_menu = false;
-                                cx.notify();
-                            });
-                        },
-                    ));
-                }
-                el.child(hairline_h(&tokens))
-                    .child(strip.max_h(px(56.)).overflow_y_scrollbar())
             });
 
-        let footer = div()
-            .w_full()
-            .px(px(SP_12))
-            .py(px(SP_8))
-            .flex()
-            .flex_row()
-            .flex_wrap()
-            .items_center()
-            .justify_between()
-            .gap(px(SP_8))
-            .child(
-                row_peer(&tokens)
-                    .flex_wrap()
-                    .child({
-                        let e = entity.clone();
-                        action_btn(
-                            "composer-send",
-                            &tokens,
-                            ButtonTone::Accent,
-                            Some(icons::send()),
-                            Some(&send_label),
-                            Some("Ctrl+Enter"),
-                            false,
-                            move |_, cx| e.update(cx, |this, cx| this.submit(false, cx)),
-                        )
-                    })
-                    .when(self.mass_mode,|el|el.child(self.mass_actions(&tokens,cx)))
-                    .when(!self.mass_mode && self.in_reply_to.is_some(), |row| {
-                        let e = entity.clone();
-                        row.child(action_btn(
-                            "composer-send-archive",
-                            &tokens,
-                            ButtonTone::Secondary,
-                            Some(icons::archive()),
-                            Some("Send & Archive"),
-                            Some("Ctrl+Shift+Enter"),
-                            false,
-                            move |_, cx| e.update(cx, |this, cx| this.submit(true, cx)),
-                        ))
-                    })
-                    .child({
-                        let e = entity.clone();
-                        action_btn(
-                            "composer-send-later",
-                            &tokens,
-                            ButtonTone::Secondary,
-                            Some(icons::clock()),
-                            Some("Send Later"),
-                            None,
-                            self.send_later.is_some() || self.show_send_later_menu,
-                            move |_, cx| {
+        let full = dialog_w >= 820.;
+        let visible = move |s: &FormatSpec| {
+            !s.secondary
+                && match s.id {
+                    "fmt-bold" | "fmt-italic" | "fmt-under" => dialog_w >= 390.,
+                    "fmt-list" => dialog_w >= 450.,
+                    "fmt-link" => dialog_w >= 540.,
+                    _ => full,
+                }
+        };
+        let mut tools = row_bond(&tokens).gap(px(SP_2));
+        if !previewing {
+            let editor = self.body_editor().read(cx);
+            let value = editor.value();
+            let selection = editor.selected_range();
+            for spec in FORMAT_SPECS.iter().filter(|s| visible(s)) {
+                let active = matches!(
+                    spec.action, FormatAction::Wrap {prefix, suffix, ..}
+                    if prefix==suffix && mark_at(&value, &selection, prefix).is_some()
+                );
+                let icon = spec.icon;
+                let label = icon.is_none().then_some(spec.label);
+                tools = tools.child(
+                    kit_btn(spec.id, ButtonTone::Quiet, icon, label, Some(spec.tooltip))
+                        .accessibility_label(spec.tooltip)
+                        .when(spec.id == "fmt-bold", |el| el.font_weight(WEIGHT_BOLD))
+                        .when(spec.id == "fmt-italic", |el| el.italic())
+                        .when(spec.id == "fmt-under", |el| el.underline())
+                        .toggled(active)
+                        .selected(active)
+                        .on_click(cx.listener(move |this, _, window, cx| {
+                            this.apply_format(spec.action, window, cx)
+                        })),
+                );
+            }
+        }
+        let more = entity.clone();
+        let mass = self.mass_mode;
+        let source = self.show_source;
+        let align = self.align;
+        let font = self.font;
+        let size = self.font_size_px;
+        let dock = self.dock_mode;
+        tools = tools.child(
+            kit_btn(
+                "fmt-more",
+                ButtonTone::Quiet,
+                Some(IconName::Ellipsis),
+                None,
+                Some("Formatting and message options"),
+            )
+            .dropdown_caret(false)
+            .dropdown_menu(move |mut menu, window, cx| {
+                let edit = more.clone();
+                menu = menu.item(PopupMenuItem::new("Raw source").checked(source).on_click(
+                    move |_, win, cx| {
+                        edit.update(cx, |this, cx| {
+                            this.show_source = !this.show_source;
+                            this.change_mode(ComposerViewMode::Write, win, cx);
+                        })
+                    },
+                ));
+                if allow_split {
+                    let e = more.clone();
+                    menu = menu.item(
+                        PopupMenuItem::new("Split recipient view")
+                            .checked(effective_mode == ComposerViewMode::SplitLive)
+                            .on_click(move |_, win, cx| {
                                 e.update(cx, |this, cx| {
-                                    this.show_send_later_menu = !this.show_send_later_menu;
-                                    cx.notify();
-                                });
+                                    this.change_mode(
+                                        if effective_mode == ComposerViewMode::SplitLive {
+                                            ComposerViewMode::Write
+                                        } else {
+                                            ComposerViewMode::SplitLive
+                                        },
+                                        win,
+                                        cx,
+                                    )
+                                })
+                            }),
+                    );
+                }
+                if !previewing {
+                    for spec in FORMAT_SPECS
+                        .iter()
+                        .filter(|s| !visible(s) && !matches!(s.action, FormatAction::Block { .. }))
+                    {
+                        let e = more.clone();
+                        menu = menu.item(PopupMenuItem::new(spec.tooltip).on_click(
+                            move |_, w, cx| {
+                                e.update(cx, |this, cx| this.apply_format(spec.action, w, cx))
                             },
-                        )
-                    })
-                    .when(!self.mass_mode, |row|row.child({
-                        let e = entity.clone();
-                        let active = self.remind_if_no_reply;
-                        let label = if let Some(lbl) = &self.remind_preset_label && active {
-                            format!("Remind ({lbl})")
-                        } else if active {
-                            "Remind (3d)".into()
-                        } else {
-                            "Remind if no reply".into()
-                        };
-                        kit_btn("composer-remind-pill", ButtonTone::Secondary, Some(icons::bell()), Some(&label), Some("Auto-bump to Inbox if no reply arrives"))
-                            .selected(active)
-                            .dropdown_caret(true)
-                            .dropdown_menu(move |mut menu, _window, _cx| {
-                                for (title, expr) in [
-                                    ("In 1 day", "in 1 day"),
-                                    ("In 3 days", "in 3 days"),
-                                    ("In 1 week", "in 1 week"),
-                                    ("Tomorrow 9am", "tomorrow 9am"),
-                                    ("Next Monday 9am", "next monday 9am"),
-                                ] {
-                                    let e_p = e.clone();
-                                    let expr_s = expr.to_owned();
-                                    let title_s = title.to_owned();
-                                    menu = menu.item(
-                                        PopupMenuItem::new(title)
-                                            .icon(icons::bell())
-                                            .on_click(move |_, _, cx| {
-                                                let now = crate::store::triage::unix_now();
-                                                let parsed = crate::store::triage::parse_natural_datetime(&expr_s, now);
-                                                e_p.update(cx, |this, cx| {
-                                                    this.remind_if_no_reply = true;
-                                                    this.remind_at_ts = parsed.map(|(ts, _)| ts);
-                                                    this.remind_preset_label = Some(title_s.clone());
-                                                    cx.notify();
-                                                });
-                                            }),
-                                    );
-                                }
-                                let e_off = e.clone();
-                                menu.separator().item(
-                                    PopupMenuItem::new("Turn off reminder")
-                                        .icon(icons::close())
-                                        .on_click(move |_, _, cx| {
-                                            e_off.update(cx, |this, cx| {
-                                                this.remind_if_no_reply = false;
-                                                this.remind_at_ts = None;
-                                                this.remind_preset_label = None;
-                                                cx.notify();
-                                            });
-                                        }),
-                                )
-                            })
-                    }))
-                    .when(!self.mass_mode && self.remind_if_no_reply, |el| {
-                        let e = entity.clone();
-                        let custom_in = self.remind_custom_input.clone();
-                        el.child(
-                            div().w(px(155.0)).child(
-                                Input::new(&self.remind_custom_input)
-                                    .xsmall()
-                                    .appearance(true)
-                                    .bordered(true),
-                            ),
-                        )
-                        .child(
-                            kit_btn("composer-remind-apply", ButtonTone::Quiet, Some(icons::check()), None, Some("Parse natural date (e.g. 'next tuesday 9am')"))
-                                .xsmall()
-                                .on_click(move |_, _, cx| {
-                                    let raw = custom_in.read(cx).value().to_string();
-                                    let now = crate::store::triage::unix_now();
-                                    if let Some((ts, nice)) = crate::store::triage::parse_natural_datetime(&raw, now) {
+                        ));
+                    }
+                }
+                let advanced = more.clone();
+                menu = menu.submenu(
+                    "Typography and blocks",
+                    window,
+                    cx,
+                    move |mut menu, _, _| {
+                        for a in TextAlign::ALL {
+                            let e = advanced.clone();
+                            menu = menu.item(
+                                PopupMenuItem::new(format!("Align {}", a.label()))
+                                    .checked(align == a)
+                                    .on_click(move |_, _, cx| {
                                         e.update(cx, |this, cx| {
-                                            this.remind_if_no_reply = true;
-                                            this.remind_at_ts = Some(ts);
-                                            this.remind_preset_label = Some(nice);
-                                            this.error_message = None;
-                                            cx.notify();
-                                        });
+                                            this.align = a;
+                                            this.edited(cx);
+                                        })
+                                    }),
+                            );
+                        }
+                        for f in [ComposeFont::Sans, ComposeFont::Serif, ComposeFont::Mono] {
+                            let e = advanced.clone();
+                            menu = menu.item(
+                                PopupMenuItem::new(f.label()).checked(font == f).on_click(
+                                    move |_, _, cx| {
+                                        e.update(cx, |this, cx| {
+                                            this.font = f;
+                                            this.edited(cx);
+                                        })
+                                    },
+                                ),
+                            );
+                        }
+                        for n in [13, 15, 17] {
+                            let e = advanced.clone();
+                            menu = menu.item(
+                                PopupMenuItem::new(format!("{n} px"))
+                                    .checked(size == n)
+                                    .on_click(move |_, _, cx| {
+                                        e.update(cx, |this, cx| {
+                                            this.font_size_px = n;
+                                            this.edited(cx);
+                                        })
+                                    }),
+                            );
+                        }
+                        if !previewing {
+                            for spec in FORMAT_SPECS
+                                .iter()
+                                .filter(|s| matches!(s.action, FormatAction::Block { .. }))
+                            {
+                                let e = advanced.clone();
+                                menu = menu.item(PopupMenuItem::new(spec.tooltip).on_click(
+                                    move |_, w, cx| {
+                                        e.update(cx, |this, cx| {
+                                            this.apply_format(spec.action, w, cx)
+                                        })
+                                    },
+                                ));
+                            }
+                        }
+                        menu
+                    },
+                );
+                let e = more.clone();
+                menu =
+                    menu.separator()
+                        .item(PopupMenuItem::new("Mass send").checked(mass).on_click(
+                            move |_, win, cx| {
+                                e.update(cx, |this, cx| {
+                                    if this.mass_mode {
+                                        this.mass_mode = false;
+                                        this.drawer = false;
+                                        this.edited(cx);
                                     } else {
-                                        e.update(cx, |this, cx| {
-                                            this.error_message = Some(
-                                                "Try e.g. 'next tuesday 9am', 'in 2 days', or 'tomorrow 8am'".into(),
-                                            );
-                                            cx.notify();
+                                        this.enable_mass(false, win, cx);
+                                    }
+                                })
+                            },
+                        ));
+                for placement in [ComposerDockMode::DockedBelow, ComposerDockMode::DockedAbove] {
+                    let e = more.clone();
+                    menu = menu.item(
+                        PopupMenuItem::new(placement.label())
+                            .checked(dock == placement)
+                            .on_click(move |_, _, cx| {
+                                e.update(cx, |_, cx| cx.emit(ComposerEvent::SetDockMode(placement)))
+                            }),
+                    );
+                }
+                menu
+            }),
+        );
+        if !previewing {
+            tools = tools.child({
+                let source = self.store.clone();
+                let e_sn = entity.clone();
+                let e_save_open = entity.clone();
+                kit_btn(
+                    "fmt-snippets",
+                    ButtonTone::Quiet,
+                    Some(IconName::FileText),
+                    (dialog_w >= 580.).then_some("Templates"),
+                    Some("Insert or save reusable email body template"),
+                )
+                .dropdown_caret(false)
+                .dropdown_menu(move |mut menu, _window, _cx| {
+                    for sn in source.read(_cx).snippets() {
+                        let sn_clone = sn.clone();
+                        let e_p = e_sn.clone();
+                        menu = menu.item(PopupMenuItem::new(sn.name.clone()).on_click(
+                            move |_, window, cx| {
+                                let sn_c = sn_clone.clone();
+                                e_p.update(cx, |this, cx| {
+                                    if this.subject_editor().read(cx).value().trim().is_empty()
+                                        && !sn_c.subject.trim().is_empty()
+                                    {
+                                        let subj = sn_c.subject.clone();
+                                        this.subject_editor().update(cx, |i, cx| {
+                                            i.set_value(subj, window, cx);
                                         });
                                     }
-                                }),
-                        )
-                    }),
+                                    this.align = sn_c.align;
+                                    this.font = sn_c.font;
+                                    if sn_c.font_size_px >= 11 {
+                                        this.font_size_px = sn_c.font_size_px.clamp(12, 22);
+                                    }
+                                    if sn_c.body.trim_start().starts_with('<')
+                                        && this.body_editor().read(cx).value().trim().is_empty()
+                                    {
+                                        let b = sn_c.body.clone();
+                                        this.body_editor().update(cx, |i, cx| {
+                                            i.set_value(b, window, cx);
+                                        });
+                                        this.show_source = true;
+                                        this.view_mode = if this.bounds.0 >= SPLIT_MIN_VIEWPORT_W {
+                                            ComposerViewMode::SplitLive
+                                        } else {
+                                            ComposerViewMode::Preview
+                                        };
+                                        this.editor_changed(cx);
+                                    } else {
+                                        this.insert_snippet(&sn_c.body, window, cx);
+                                    }
+                                });
+                            },
+                        ));
+                    }
+                    let e_so = e_save_open.clone();
+                    menu.separator().item(
+                        PopupMenuItem::new("Save current body as Template…")
+                            .icon(IconName::SquarePen)
+                            .on_click(move |_, _, cx| {
+                                e_so.update(cx, |this, cx| {
+                                    this.show_tpl_save = !this.show_tpl_save;
+                                    cx.notify();
+                                });
+                            }),
+                    )
+                })
+            });
+        }
+        tools = tools.child({
+            let e = entity.clone();
+            kit_btn(
+                "fmt-attach",
+                ButtonTone::Quiet,
+                Some(IconName::Paperclip),
+                full.then_some("Attach"),
+                Some("Attach file(s)"),
             )
-            .child({
-                let e = entity;
-                action_btn(
-                    "composer-discard",
-                    &tokens,
-                    ButtonTone::Quiet,
-                    Some(icons::trash()),
-                    Some(if self.agent_draft_id.is_some() {"Close"}else{"Discard"}),
-                    None,
-                    false,
-                    move |_, cx| e.update(cx, |_, cx| cx.emit(ComposerEvent::Discard)),
+            .on_click(move |_, _, cx| e.update(cx, |this, cx| this.pick_attachments(cx)))
+        });
+        let with_quote = self.quote.is_some() && !self.mass_mode;
+        let signature = row_bond(&tokens).child({
+            let source = self.store.clone();
+            let active_sig_id = self.signature_id.clone();
+            let one_off = self.message_signature.is_some();
+            let e_sig = entity.clone();
+            kit_btn(
+                "composer-sig-menu",
+                ButtonTone::Quiet,
+                Some(IconName::Signature),
+                if with_quote && dialog_w >= 340. {
+                    Some(if sig_btn_label.chars().count() <= 19 {
+                        sig_btn_label.as_str()
+                    } else {
+                        "Signature"
+                    })
+                } else {
+                    (dialog_w >= 665. && sig_btn_label.chars().count() <= 19)
+                        .then_some(sig_btn_label.as_str())
+                },
+                Some(&format!("Signature · {sig_btn_label}")),
+            )
+            .dropdown_caret(false)
+            .dropdown_menu(move |mut menu, _window, _cx| {
+                let e_none = e_sig.clone();
+                menu = menu.item(
+                    PopupMenuItem::new("No signature")
+                        .checked(!one_off && active_sig_id.is_none())
+                        .on_click(move |_, _, cx| {
+                            e_none.update(cx, |this, cx| {
+                                this.signature_id = None;
+                                this.message_signature = None;
+                                this.edited(cx);
+                            });
+                        }),
+                );
+                let sigs = source.read(_cx).signatures();
+                for sig in sigs {
+                    let sid = sig.id.clone();
+                    let checked = active_sig_id.as_deref() == Some(sig.id.as_str());
+                    let e_pick = e_sig.clone();
+                    menu = menu.item(
+                        PopupMenuItem::new(format!("{} · {}", sig.name, sig.style.label()))
+                            .icon(IconName::Sparkles)
+                            .checked(checked)
+                            .on_click(move |_, _, cx| {
+                                let id = sid.clone();
+                                e_pick.update(cx, |this, cx| {
+                                    this.signature_id = Some(id);
+                                    this.message_signature = None;
+                                    this.edited(cx);
+                                });
+                            }),
+                    );
+                }
+                let e_studio = e_sig.clone();
+
+                menu.separator().item(
+                    PopupMenuItem::new("Edit signature…")
+                        .icon(IconName::SlidersHorizontal)
+                        .on_click(move |_, window, cx| {
+                            e_studio.update(cx, |this, cx| {
+                                if let Some(s) = this.active_signature(cx).cloned() {
+                                    this.sig_form.load(&s, window, cx);
+                                } else {
+                                    this.sig_form.start_new(window, cx);
+                                }
+                                this.show_sig_studio = !this.show_sig_studio;
+                                cx.notify();
+                            });
+                        }),
                 )
             })
-            .into_any_element();
+        });
 
+        let body = if with_quote {
+            body.child(
+                row_bond(&tokens)
+                    .flex_shrink_0()
+                    .px(px(SP_8))
+                    .py(px(SP_2))
+                    .child(signature)
+                    .child(
+                        kit_btn(
+                            "include-quote",
+                            ButtonTone::Quiet,
+                            Some(IconName::Reply),
+                            Some(if self.include_quote {
+                                "Original included"
+                            } else {
+                                "Add original"
+                            }),
+                            Some("Include the original message below your reply"),
+                        )
+                        .selected(self.include_quote)
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.include_quote = !this.include_quote;
+                            this.edited(cx);
+                        })),
+                    ),
+            )
+        } else {
+            tools = tools.child(signature);
+            body
+        };
+        let footer = row_bond(&tokens)
+            .w_full()
+            .justify_between()
+            .px(px(SP_8))
+            .py(px(SP_6))
+            .child(tools)
+            .child(
+                row_bond(&tokens)
+                    .gap(px(SP_2))
+                    .when(self.remind_if_no_reply, |el| {
+                        el.child(
+                            kit_btn(
+                                "reminder",
+                                ButtonTone::Quiet,
+                                Some(IconName::Bell),
+                                None,
+                                self.remind_preset_label.as_deref(),
+                            )
+                            .selected(true)
+                            .on_click(cx.listener(|this, _, _, cx| {
+                                this.show_reminder = !this.show_reminder;
+                                cx.notify();
+                            })),
+                        )
+                    })
+                    .child(
+                        kit_btn(
+                            "composer-send",
+                            ButtonTone::Accent,
+                            Some(IconName::Send),
+                            Some(if dialog_w < 490. && self.send_later.is_some() {
+                                "Schedule"
+                            } else {
+                                &send_label
+                            }),
+                            Some(&format!("{send_label} · Ctrl+Enter")),
+                        )
+                        .on_click(cx.listener(|this, _, _, cx| this.submit(false, cx))),
+                    )
+                    .child(self.send_options(cx)),
+            )
+            .into_any_element();
         let footer = if let Some(run) = self
             .store
             .read(cx)
@@ -3346,88 +3680,28 @@ impl Render for ComposerView {
         } else {
             footer
         };
-        let footer = div()
-            .id("composer-footer")
-            .w_full()
-            .max_h(px((self.bounds.1 * 0.3).clamp(48., 130.)))
-            .h_auto()
-            .child(footer)
-            .overflow_y_scroll();
-        let entity_probe = cx.entity();
-        let bounds_probe = canvas(
-            move |bounds, window, cx| {
-                let size = (
-                    f32::from(bounds.size.width).floor(),
-                    f32::from(bounds.size.height).floor(),
-                );
-                if entity_probe.read(cx).bounds != size {
-                    let e = entity_probe.clone();
-                    window.defer(cx, move |_, cx| {
-                        e.update(cx, |this, cx| {
-                            this.bounds = size;
-                            cx.notify();
-                        })
-                    });
-                }
-            },
-            |_, _, _, _| {},
-        )
-        .absolute()
-        .size_full();
-        if is_floating {
-            surface(&tokens, SurfaceLayer::Elevated)
-                .id("composer-floating")
-                .size_full()
-                .rounded(px(RADIUS_CONTAINER))
-                .overflow_hidden()
-                .flex()
-                .flex_col()
-                .track_focus(&self.focus_handle)
-                .on_mouse_down(MouseButton::Left, |_, _, cx| cx.stop_propagation())
-                .on_mouse_down(MouseButton::Right, |_, _, cx| cx.stop_propagation())
-                .on_click(|_, _, cx| cx.stop_propagation())
-                .on_key_down(cx.listener(Self::on_key_down))
-                .relative()
-                .child(bounds_probe)
-                .child(div().w_full().flex_shrink_0().child(header))
-                .child(hairline_h(&tokens))
-                .child(
-                    div()
-                        .flex_1()
-                        .min_h_0()
-                        .w_full()
-                        .overflow_hidden()
-                        .flex()
-                        .flex_col()
-                        .child(body),
-                )
-                .child(hairline_h(&tokens))
-                .child(div().w_full().flex_shrink_0().child(footer))
-        } else {
-            surface(&tokens, SurfaceLayer::Layer1)
-                .id("composer-docked")
-                .size_full()
-                .overflow_hidden()
-                .flex()
-                .flex_col()
-                .track_focus(&self.focus_handle)
-                .on_key_down(cx.listener(Self::on_key_down))
-                .relative()
-                .child(bounds_probe)
-                .child(div().w_full().flex_shrink_0().child(header))
-                .child(hairline_h(&tokens))
-                .child(
-                    div()
-                        .flex_1()
-                        .min_h_0()
-                        .w_full()
-                        .overflow_hidden()
-                        .flex()
-                        .flex_col()
-                        .child(body),
-                )
-                .child(hairline_h(&tokens))
-                .child(div().w_full().flex_shrink_0().child(footer))
-        }
+
+        container
+            .child(body)
+            .child(hairline_h(&tokens))
+            .when(
+                self.mass_mode
+                    && self
+                        .store
+                        .read(cx)
+                        .active_campaign
+                        .as_ref()
+                        .is_none_or(|r| r.draft.id != self.draft_id),
+                |el| {
+                    el.child(
+                        div()
+                            .id("campaign-actions")
+                            .max_h(px(75.))
+                            .overflow_y_scroll()
+                            .child(self.mass_actions(&tokens, cx)),
+                    )
+                },
+            )
+            .child(div().flex_shrink_0().w_full().child(footer))
     }
 }

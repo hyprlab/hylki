@@ -2,12 +2,15 @@
 
 #![allow(dead_code)]
 
-use gpui_kit::component::{Theme, ThemeMode as GpuiThemeMode};
+use gpui_kit::component::{Theme, ThemeColor, ThemeMode as GpuiThemeMode};
 use gpui_kit::{
     App, BoxShadow, FontWeight, Hsla, Pixels, Window, WindowAppearance, hsla, point, px, rgb, rgba,
 };
 
-use crate::store::{CustomThemeColors, Density, ThemePreset, UiScale, UserPrefs};
+use crate::store::{
+    CustomThemeColors, DEFAULT_CORNER_RADIUS, Density, ThemePreset, UiScale, UserPrefs,
+    clamp_corner_radius,
+};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum ThemeMode {
@@ -91,13 +94,14 @@ fn hex_alpha(value: u32, alpha: u8) -> Hsla {
 }
 
 /// Complete resolved Adobe Spectrum 2 / Superhuman token set for a theme preset, mode,
-/// density, and UI scale.
+/// density, UI scale, and corner rounding.
 #[derive(Clone, Copy, Debug)]
 pub struct S2Tokens {
     pub mode: ThemeMode,
     pub preset: ThemePreset,
     pub density: Density,
     pub ui_scale: UiScale,
+    pub corner_radius: f32,
     pub gray_25: Hsla,
     pub gray_50: Hsla,
     pub gray_75: Hsla,
@@ -261,6 +265,7 @@ impl S2Tokens {
             preset,
             density,
             ui_scale,
+            corner_radius: RADIUS_MD,
             gray_25: g[0],
             gray_50: g[1],
             gray_75: g[2],
@@ -296,107 +301,89 @@ impl S2Tokens {
         }
     }
 
-    pub fn from_window(window: &Window, override_dark: Option<bool>) -> Self {
-        let is_dark = override_dark.unwrap_or_else(|| {
-            matches!(
-                window.appearance(),
-                WindowAppearance::Dark | WindowAppearance::VibrantDark
-            )
-        });
-        Self::for_mode(if is_dark {
-            ThemeMode::Dark
-        } else {
-            ThemeMode::Light
-        })
-    }
-
     /// Build a custom Spectrum 2 token palette from user-chosen hex colors with automatic
     /// luminance-derived surface ladder, accessible accent text, and subtle hover/active overlays.
     pub fn from_custom(custom: &CustomThemeColors, density: Density, ui_scale: UiScale) -> Self {
+        Self::from_custom_with_radius(custom, DEFAULT_CORNER_RADIUS, density, ui_scale)
+    }
+
+    /// Build a custom Spectrum 2 token palette with an explicit corner radius (`0..=24` px).
+    pub fn from_custom_with_radius(
+        custom: &CustomThemeColors,
+        corner_radius: u8,
+        density: Density,
+        ui_scale: UiScale,
+    ) -> Self {
         let canvas = parse_css_color(&custom.bg_canvas).unwrap_or_else(|| hex(0x14161F));
         let surface = parse_css_color(&custom.bg_surface).unwrap_or_else(|| hex(0x1C1F2B));
         let accent = parse_css_color(&custom.accent).unwrap_or_else(|| hex(0x7C6FFF));
         let ink = parse_css_color(&custom.text_primary).unwrap_or_else(|| hex(0xF3F4F8));
         let border = parse_css_color(&custom.border).unwrap_or_else(|| hex(0x2E3347));
 
-        let is_dark = hs_luma(surface) < 0.45;
+        let is_dark = relative_luminance(surface) < 0.42;
         let mode = if is_dark {
             ThemeMode::Dark
         } else {
             ThemeMode::Light
         };
         let mut t = Self::for_preset(mode, ThemePreset::Custom, density, ui_scale);
+        t.corner_radius = f32::from(clamp_corner_radius(corner_radius));
 
-        let mix = |a: Hsla, b: Hsla, w: f32| -> Hsla {
-            let ar = a.to_rgb();
-            let br = b.to_rgb();
-            let t = w.clamp(0.0, 1.0);
-            gpui_kit::Rgba {
-                r: ar.r + (br.r - ar.r) * t,
-                g: ar.g + (br.g - ar.g) * t,
-                b: ar.b + (br.b - ar.b) * t,
-                a: 1.0,
-            }
-            .into()
+        let selected_bg = mix_hsla(surface, ink, if is_dark { 0.11 } else { 0.08 });
+        let secondary_text = adaptive_text_mix(surface, canvas, selected_bg, ink, 0.84, 4.5);
+        let muted_text = adaptive_text_mix(surface, canvas, selected_bg, ink, 0.68, 4.5);
+        let extreme = if is_dark {
+            hex(0xFFFFFF)
+        } else {
+            hex(0x000000)
         };
 
+        t.gray_50 = canvas;
+        t.gray_200 = border;
+        t.gray_300 = mix_hsla(border, ink, 0.12);
+        t.gray_400 = mix_hsla(border, ink, 0.25);
+        t.gray_500 = mix_hsla(surface, ink, 0.45);
+        t.gray_600 = muted_text;
+        t.gray_700 = secondary_text;
+        t.gray_800 = ink;
+        t.gray_900 = mix_hsla(ink, extreme, 0.35);
         if is_dark {
-            t.gray_25 = mix(canvas, hex(0x000000), 0.25);
-            t.gray_50 = canvas;
+            t.gray_25 = mix_hsla(canvas, hex(0x000000), 0.25);
             t.gray_75 = surface;
-            t.gray_100 = mix(surface, border, 0.48);
-            t.gray_200 = border;
-            t.gray_300 = mix(border, ink, 0.12);
-            t.gray_400 = mix(border, ink, 0.24);
-            t.gray_500 = mix(surface, ink, 0.45);
-            t.gray_600 = mix(surface, ink, 0.62);
-            t.gray_700 = mix(surface, ink, 0.80);
-            t.gray_800 = ink;
-            t.gray_900 = mix(ink, hex(0xFFFFFF), 0.35);
+            t.gray_100 = mix_hsla(surface, border, 0.48);
             t.hover_bg = ink.opacity(0.07);
-            t.active_bg = hex(0x000000).opacity(0.45);
+            t.active_bg = hex(0x000000).opacity(0.42);
         } else {
             t.gray_25 = surface;
-            t.gray_50 = canvas;
-            t.gray_75 = mix(canvas, border, 0.35);
-            t.gray_100 = mix(canvas, border, 0.65);
-            t.gray_200 = border;
-            t.gray_300 = mix(border, ink, 0.12);
-            t.gray_400 = mix(border, ink, 0.25);
-            t.gray_500 = mix(surface, ink, 0.45);
-            t.gray_600 = mix(surface, ink, 0.62);
-            t.gray_700 = mix(surface, ink, 0.78);
-            t.gray_800 = ink;
-            t.gray_900 = mix(ink, hex(0x000000), 0.35);
+            t.gray_75 = mix_hsla(canvas, border, 0.35);
+            t.gray_100 = mix_hsla(canvas, border, 0.65);
             t.hover_bg = ink.opacity(0.06);
-            t.active_bg = hex(0x000000).opacity(0.28);
+            t.active_bg = hex(0x000000).opacity(0.24);
         }
 
         t.accent = accent;
-        t.accent_hover = if is_dark {
-            mix(accent, hex(0xFFFFFF), 0.16)
-        } else {
-            mix(accent, hex(0x000000), 0.14)
-        };
+        t.accent_hover = mix_hsla(accent, extreme, 0.14);
         t.accent_soft = accent.opacity(if is_dark { 0.18 } else { 0.14 });
-        t.on_accent = if hs_luma(accent) > 0.52 {
-            hex(0x0D1017)
-        } else {
-            hex(0xFFFFFF)
-        };
+        t.on_accent = pick_on_accent(accent);
         t.border = border;
         t.border_strong = t.gray_400;
         t.text_primary = t.gray_800;
         t.text_secondary = t.gray_700;
         t.text_muted = t.gray_600;
-        t.selected_bg = accent.opacity(if is_dark { 0.22 } else { 0.14 });
+        t.selected_bg = selected_bg;
         t.selected_fg = t.gray_900;
         t
     }
 
     pub fn from_prefs(window: &Window, prefs: &UserPrefs) -> Self {
+        let radius = clamp_corner_radius(prefs.corner_radius);
         if prefs.theme_preset == ThemePreset::Custom {
-            return Self::from_custom(&prefs.custom_theme, prefs.density, prefs.ui_scale);
+            return Self::from_custom_with_radius(
+                &prefs.custom_theme,
+                radius,
+                prefs.density,
+                prefs.ui_scale,
+            );
         }
         let is_dark = prefs.dark_mode.unwrap_or_else(|| {
             matches!(
@@ -404,7 +391,7 @@ impl S2Tokens {
                 WindowAppearance::Dark | WindowAppearance::VibrantDark
             )
         });
-        Self::for_preset(
+        let mut t = Self::for_preset(
             if is_dark {
                 ThemeMode::Dark
             } else {
@@ -413,7 +400,79 @@ impl S2Tokens {
             prefs.theme_preset,
             prefs.density,
             prefs.ui_scale,
-        )
+        );
+        t.corner_radius = f32::from(radius);
+        t
+    }
+
+    /// Snapshot this resolved token palette as editable [`CustomThemeColors`].
+    pub fn to_custom_colors(&self) -> CustomThemeColors {
+        CustomThemeColors {
+            bg_canvas: hsla_to_hex_upper(self.surface(SurfaceLayer::Layer1)),
+            bg_surface: hsla_to_hex_upper(self.surface(SurfaceLayer::Layer2)),
+            accent: hsla_to_hex_upper(self.accent),
+            text_primary: hsla_to_hex_upper(self.text_primary),
+            border: hsla_to_hex_upper(self.border),
+        }
+    }
+
+    #[inline]
+    fn scaled_radius(&self, mult: f32, min_nz: f32, max: f32) -> f32 {
+        let r = self.corner_radius.clamp(0.0, 24.0);
+        if r <= 0.0 {
+            0.0
+        } else {
+            (r * mult).clamp(min_nz, max).round()
+        }
+    }
+
+    /// Small control corner radius derived from [`Self::corner_radius`] (`4px` at default `8px`).
+    #[inline]
+    pub fn radius_sm(&self) -> f32 {
+        self.scaled_radius(0.5, 2.0, 12.0)
+    }
+
+    /// Standard control/button/input corner radius (`8px` at default `8px`).
+    #[inline]
+    pub fn radius_md(&self) -> f32 {
+        self.corner_radius.clamp(0.0, 24.0).round()
+    }
+
+    /// Container/popover/modal corner radius (`12px` at default `8px`).
+    #[inline]
+    pub fn radius_container(&self) -> f32 {
+        self.scaled_radius(1.5, 2.0, 24.0)
+    }
+
+    /// Large card corner radius (`16px` at default `8px`).
+    #[inline]
+    pub fn radius_card(&self) -> f32 {
+        self.scaled_radius(2.0, 4.0, 28.0)
+    }
+
+    /// Evaluate WCAG AA contrast across text, muted text, hover, selection, accent, and focus.
+    pub fn validate_contrast(&self) -> ThemeContrastReport {
+        let layer1 = self.surface(SurfaceLayer::Layer1);
+        let layer2 = self.surface(SurfaceLayer::Layer2);
+        let hover_bg = composite_over(self.hover_bg, layer2);
+        let sel_bg = composite_over(self.selected_bg, layer2);
+        let pairs = [
+            ("Text on surface", self.text_primary, layer2, 4.5),
+            ("Text on sidebar", self.text_primary, layer1, 4.5),
+            ("Muted on surface", self.text_muted, layer2, 4.5),
+            ("Muted on sidebar", self.text_muted, layer1, 4.5),
+            ("Text on hover", self.text_primary, hover_bg, 4.5),
+            ("Text on selection", self.selected_fg, sel_bg, 4.5),
+            ("Muted on selection", self.text_muted, sel_bg, 4.5),
+            ("Button on accent", self.on_accent, self.accent, 4.5),
+            ("Accent & focus", self.accent, layer2, 3.0),
+        ];
+        ThemeContrastReport {
+            checks: pairs
+                .into_iter()
+                .map(|(role, fg, bg, req)| ContrastCheck::new(role, contrast_ratio(fg, bg), req))
+                .collect(),
+        }
     }
 
     /// Preview swatch `(surface_bg, elevated_bg, accent)` for a theme preset card in Settings.
@@ -427,16 +486,6 @@ impl S2Tokens {
         } else {
             Self::for_preset(mode, preset, Density::Comfortable, UiScale::Default)
         };
-        (
-            t.surface(SurfaceLayer::Layer1),
-            t.surface(SurfaceLayer::Layer2),
-            t.accent,
-        )
-    }
-
-    /// Preview swatch `(surface_bg, accent)` for a theme preset card in Settings.
-    pub fn preset_swatch(mode: ThemeMode, preset: ThemePreset) -> (Hsla, Hsla, Hsla) {
-        let t = Self::for_preset(mode, preset, Density::Comfortable, UiScale::Default);
         (
             t.surface(SurfaceLayer::Layer1),
             t.surface(SurfaceLayer::Layer2),
@@ -484,12 +533,6 @@ impl S2Tokens {
     #[inline]
     pub fn gap_section(&self) -> f32 {
         self.sp(16.0)
-    }
-
-    /// Compatibility alias for [`Self::gap_group`].
-    #[inline]
-    pub fn gap_item(&self) -> f32 {
-        self.gap_group()
     }
 
     /// Normalized horizontal cell/bar padding (tighter Superhuman-grade rhythm).
@@ -612,91 +655,208 @@ impl S2Tokens {
         ]
     }
 
-    /// Synchronize `gpui_kit::component::Theme` with this Spectrum 2 palette without looping.
-    pub fn sync_gpui_theme(&self, _window: &mut Window, cx: &mut App) {
-        let target_mode = match self.mode {
+    /// Map every semantic token role onto GPUI Kit's [`ThemeColor`] in one shared adapter.
+    pub fn apply_colors_to_gpui(&self, c: &mut ThemeColor) {
+        let t = *self;
+        let canvas = t.surface(SurfaceLayer::Layer2);
+        let sidebar = t.surface(SurfaceLayer::Layer1);
+        let elevated = t.surface(SurfaceLayer::Elevated);
+        let danger_fg = pick_on_accent(t.negative);
+        let warning_fg = pick_on_accent(t.notice);
+        let success_fg = pick_on_accent(t.positive);
+        let info_fg = pick_on_accent(t.informative);
+        let danger_hover = mix_hsla(
+            t.negative,
+            if t.mode == ThemeMode::Dark {
+                hex(0xFFFFFF)
+            } else {
+                hex(0x000000)
+            },
+            0.12,
+        );
+        let switch_thumb = if t.mode == ThemeMode::Dark {
+            t.gray_900
+        } else {
+            t.gray_25
+        };
+
+        c.background = canvas;
+        c.foreground = t.text_primary;
+        c.border = t.border;
+        c.input = t.border_strong;
+        c.ring = t.accent;
+        c.caret = t.accent;
+        c.drag_border = t.accent;
+        c.drop_target = t.accent_soft;
+        c.overlay = t.active_bg;
+        c.accordion = canvas;
+        c.group_box = sidebar;
+        c.group_box_foreground = t.text_primary;
+        c.title_bar = sidebar;
+        c.title_bar_border = t.border;
+        c.status_bar = sidebar;
+        c.status_bar_border = t.border;
+
+        c.link = t.accent;
+        c.link_hover = t.accent_hover;
+        c.link_active = t.accent_hover;
+        c.primary = t.accent;
+        c.primary_hover = t.accent_hover;
+        c.primary_active = t.accent_hover;
+        c.primary_foreground = t.on_accent;
+
+        c.button = canvas;
+        c.button_foreground = t.text_primary;
+        c.button_hover = t.hover_bg;
+        c.button_active = t.active_bg;
+        c.button_primary = t.accent;
+        c.button_primary_hover = t.accent_hover;
+        c.button_primary_active = t.accent_hover;
+        c.button_primary_foreground = t.on_accent;
+        c.secondary = t.gray_100;
+        c.secondary_hover = t.gray_200;
+        c.secondary_active = t.gray_300;
+        c.secondary_foreground = t.text_primary;
+        c.button_secondary = t.gray_100;
+        c.button_secondary_hover = t.gray_200;
+        c.button_secondary_active = t.gray_300;
+        c.button_secondary_foreground = t.text_primary;
+
+        c.muted = t.gray_100;
+        c.muted_foreground = t.text_muted;
+        c.accent = t.selected_bg;
+        c.accent_foreground = t.selected_fg;
+        c.popover = elevated;
+        c.popover_foreground = t.text_primary;
+
+        c.sidebar = sidebar;
+        c.sidebar_foreground = t.text_primary;
+        c.sidebar_border = t.border;
+        c.sidebar_accent = t.selected_bg;
+        c.sidebar_accent_foreground = t.selected_fg;
+        c.sidebar_primary = t.accent;
+        c.sidebar_primary_foreground = t.on_accent;
+
+        c.tab = sidebar;
+        c.tab_bar = sidebar;
+        c.tab_bar_segmented = t.gray_100;
+        c.tab_active = t.selected_bg;
+        c.tab_active_foreground = t.selected_fg;
+        c.tab_foreground = t.text_secondary;
+
+        c.list = canvas;
+        c.list_even = sidebar;
+        c.list_head = sidebar;
+        c.list_hover = t.hover_bg;
+        c.list_active = t.selected_bg;
+        c.list_active_border = t.border_strong;
+        c.list_highlight_foreground = t.accent;
+
+        c.table = canvas;
+        c.table_even = sidebar;
+        c.table_head = sidebar;
+        c.table_head_foreground = t.text_secondary;
+        c.table_foot = sidebar;
+        c.table_foot_foreground = t.text_secondary;
+        c.table_hover = t.hover_bg;
+        c.table_active = t.selected_bg;
+        c.table_active_border = t.border_strong;
+        c.table_row_border = t.border;
+
+        c.switch = t.gray_200;
+        c.switch_thumb = switch_thumb;
+        c.slider_bar = t.accent;
+        c.slider_thumb = switch_thumb;
+        c.progress_bar = t.accent;
+        c.skeleton = t.gray_100;
+        c.selection = t.accent_soft;
+
+        c.danger = t.negative;
+        c.danger_hover = danger_hover;
+        c.danger_active = danger_hover;
+        c.danger_foreground = danger_fg;
+        c.button_danger = t.negative;
+        c.button_danger_hover = danger_hover;
+        c.button_danger_active = danger_hover;
+        c.button_danger_foreground = danger_fg;
+
+        c.warning = t.notice;
+        c.warning_hover = t.notice;
+        c.warning_active = t.notice;
+        c.warning_foreground = warning_fg;
+        c.button_warning = t.notice;
+        c.button_warning_hover = t.notice;
+        c.button_warning_active = t.notice;
+        c.button_warning_foreground = warning_fg;
+
+        c.success = t.positive;
+        c.success_hover = t.positive;
+        c.success_active = t.positive;
+        c.success_foreground = success_fg;
+        c.button_success = t.positive;
+        c.button_success_hover = t.positive;
+        c.button_success_active = t.positive;
+        c.button_success_foreground = success_fg;
+
+        c.info = t.informative;
+        c.info_hover = t.informative;
+        c.info_active = t.informative;
+        c.info_foreground = info_fg;
+        c.button_info = t.informative;
+        c.button_info_hover = t.informative;
+        c.button_info_active = t.informative;
+        c.button_info_foreground = info_fg;
+
+        c.scrollbar = sidebar;
+        c.scrollbar_thumb = t.gray_400;
+        c.scrollbar_thumb_hover = t.gray_500;
+    }
+
+    fn gpui_mode(&self) -> GpuiThemeMode {
+        match self.mode {
             ThemeMode::Light => GpuiThemeMode::Light,
             ThemeMode::Dark => GpuiThemeMode::Dark,
-        };
-        let canvas = self.surface(SurfaceLayer::Layer2);
-        let sidebar = self.surface(SurfaceLayer::Layer1);
-        if cx.has_global::<Theme>() {
-            let current = Theme::global(cx);
-            if current.mode == target_mode
-                && current.colors.background == canvas
-                && current.colors.sidebar == sidebar
-                && current.colors.button_primary == self.accent
-            {
-                return;
-            }
         }
-        Theme::change(target_mode, None, cx);
-        let t = *self;
-        Theme::update(cx, |theme| {
-            theme.radius = px(RADIUS_MD);
-            theme.radius_lg = px(RADIUS_CONTAINER);
-            let c = &mut theme.colors;
-            c.background = canvas;
-            c.foreground = t.text_primary;
-            c.border = t.border;
-            c.input = t.border_strong;
-            c.ring = t.accent;
-            c.link = t.accent;
-            c.link_hover = t.accent_hover;
-            c.link_active = t.accent_hover;
-            c.primary = t.accent;
-            c.primary_hover = t.accent_hover;
-            c.primary_active = t.accent_hover;
-            c.primary_foreground = t.on_accent;
-            c.button_primary = t.accent;
-            c.button_primary_hover = t.accent_hover;
-            c.button_primary_active = t.accent_hover;
-            c.button_primary_foreground = t.on_accent;
-            c.secondary = t.gray_100;
-            c.secondary_hover = t.gray_200;
-            c.secondary_active = t.gray_300;
-            c.secondary_foreground = t.text_primary;
-            c.button_secondary = t.gray_100;
-            c.button_secondary_hover = t.gray_200;
-            c.button_secondary_active = t.gray_300;
-            c.button_secondary_foreground = t.text_primary;
-            c.button_foreground = t.text_primary;
-            c.button_hover = t.hover_bg;
-            c.button_active = t.active_bg;
-            c.muted = t.gray_100;
-            c.muted_foreground = t.text_muted;
-            c.accent = t.selected_bg;
-            c.accent_foreground = t.selected_fg;
-            c.popover = t.surface(SurfaceLayer::Elevated);
-            c.popover_foreground = t.text_primary;
-            c.sidebar = t.surface(SurfaceLayer::Layer1);
-            c.sidebar_foreground = t.text_primary;
-            c.sidebar_border = t.border;
-            c.sidebar_accent = t.selected_bg;
-            c.sidebar_accent_foreground = t.selected_fg;
-            c.tab_bar = t.surface(SurfaceLayer::Layer1);
-            c.tab_bar_segmented = t.gray_100;
-            c.tab_active = t.selected_bg;
-            c.tab_active_foreground = t.selected_fg;
-            c.tab_foreground = t.text_secondary;
-            c.list = canvas;
-            c.list_hover = t.hover_bg;
-            c.list_active = t.selected_bg;
-            c.list_active_border = t.border_strong;
-            c.selection = t.accent_soft;
-            c.danger = t.negative;
-            c.danger_foreground = t.on_accent;
-            c.button_danger = t.negative;
-            c.button_danger_hover = t.negative;
-            c.button_danger_active = t.negative;
-            c.button_danger_foreground = t.on_accent;
-            c.warning = t.notice;
-            c.success = t.positive;
-            c.info = t.informative;
-            c.scrollbar = t.surface(SurfaceLayer::Layer1);
-            c.scrollbar_thumb = t.gray_400;
-            c.scrollbar_thumb_hover = t.gray_500;
-        });
+    }
+
+    /// Apply mode, rounding, typography scale, and full color roles to a GPUI Kit [`Theme`].
+    pub fn apply_to_gpui_theme(&self, theme: &mut Theme) {
+        theme.mode = self.gpui_mode();
+        theme.radius = px(self.radius_md());
+        theme.radius_lg = px(self.radius_container());
+        theme.font_size = px(self.text(TYPE_BODY));
+        theme.mono_font_size = px(self.text(TYPE_BODY_S));
+        self.apply_colors_to_gpui(&mut theme.colors);
+    }
+
+    /// Return `true` if ANY synced GPUI Kit theme property (mode, radius, scale, or any mapped
+    /// color including text-only or border-only edits) differs from `current`.
+    pub fn gpui_theme_needs_sync(&self, current: &Theme) -> bool {
+        let target_mode = self.gpui_mode();
+        if current.mode != target_mode
+            || current.radius != px(self.radius_md())
+            || current.radius_lg != px(self.radius_container())
+            || current.font_size != px(self.text(TYPE_BODY))
+            || current.mono_font_size != px(self.text(TYPE_BODY_S))
+        {
+            return true;
+        }
+        let mut expected = current.colors;
+        self.apply_colors_to_gpui(&mut expected);
+        current.colors != expected
+    }
+
+    /// Synchronize `gpui_kit::component::Theme` with this Spectrum 2 palette without skipping
+    /// single-token edits or causing redundant redraw loops.
+    pub fn sync_gpui_theme(&self, _window: &mut Window, cx: &mut App) {
+        let target_mode = self.gpui_mode();
+        if cx.has_global::<Theme>() && !self.gpui_theme_needs_sync(Theme::global(cx)) {
+            return;
+        }
+        if !cx.has_global::<Theme>() || Theme::global(cx).mode != target_mode {
+            Theme::change(target_mode, None, cx);
+        }
+        Theme::update(cx, |theme| self.apply_to_gpui_theme(theme));
     }
 }
 
@@ -706,6 +866,264 @@ impl S2Tokens {
 pub fn rgba_u8(r: u8, g: u8, b: u8, a: u8) -> Hsla {
     let val = (u32::from(r) << 24) | (u32::from(g) << 16) | (u32::from(b) << 8) | u32::from(a);
     rgba(val).into()
+}
+
+/// Single WCAG contrast verification entry.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ContrastCheck {
+    pub role: &'static str,
+    pub ratio: f32,
+    pub required: f32,
+}
+
+impl ContrastCheck {
+    pub fn new(role: &'static str, ratio: f32, required: f32) -> Self {
+        Self {
+            role,
+            ratio,
+            required,
+        }
+    }
+
+    #[inline]
+    pub fn passes(&self) -> bool {
+        self.ratio >= self.required
+    }
+}
+
+/// Complete WCAG AA contrast validation report for a resolved theme palette.
+#[derive(Clone, Debug, PartialEq)]
+pub struct ThemeContrastReport {
+    pub checks: Vec<ContrastCheck>,
+}
+
+impl ThemeContrastReport {
+    #[inline]
+    pub fn is_valid(&self) -> bool {
+        self.checks.iter().all(ContrastCheck::passes)
+    }
+
+    /// Lowest WCAG contrast ratio across text roles (`required >= 4.5`).
+    pub fn min_text_ratio(&self) -> f32 {
+        self.checks
+            .iter()
+            .filter(|c| c.required >= 4.5)
+            .map(|c| c.ratio)
+            .fold(f32::INFINITY, f32::min)
+    }
+
+    pub fn summary(&self) -> String {
+        let mut failing = self.checks.iter().filter(|check| !check.passes());
+        let Some(first) = failing.next() else {
+            return format!(
+                "Minimum text contrast {:.1}:1 · Passes WCAG AA",
+                self.min_text_ratio()
+            );
+        };
+        let mut message = format!(
+            "Low contrast: {} {:.1}:1 (needs {:.1}:1)",
+            first.role, first.ratio, first.required
+        );
+        let extra = failing.count();
+        if extra > 0 {
+            message.push_str(&format!(" + {extra} more"));
+        }
+        message
+    }
+}
+
+/// Validate a custom theme configuration against WCAG AA contrast requirements.
+pub fn validate_custom_theme(
+    colors: &CustomThemeColors,
+    corner_radius: u8,
+    density: Density,
+    ui_scale: UiScale,
+) -> ThemeContrastReport {
+    S2Tokens::from_custom_with_radius(colors, corner_radius, density, ui_scale).validate_contrast()
+}
+
+/// Minimally adjust a custom theme's colors so all text, hover, selection, accent, and focus
+/// contrast checks satisfy WCAG AA (`validate_custom_theme(...).is_valid()`).
+pub fn auto_fix_custom_theme(colors: &CustomThemeColors) -> CustomThemeColors {
+    let mut canvas = parse_css_color(&colors.bg_canvas).unwrap_or_else(|| hex(0x14161F));
+    let mut surface = parse_css_color(&colors.bg_surface).unwrap_or_else(|| hex(0x1C1F2B));
+    let mut accent = parse_css_color(&colors.accent).unwrap_or_else(|| hex(0x7C6FFF));
+    let mut ink = parse_css_color(&colors.text_primary).unwrap_or_else(|| hex(0xF3F4F8));
+    let mut border = parse_css_color(&colors.border).unwrap_or_else(|| hex(0x2E3347));
+
+    let is_dark = relative_luminance(surface) < 0.42;
+    let ideal_ink = if is_dark {
+        hex(0xF8FAFC)
+    } else {
+        hex(0x111827)
+    };
+    let ideal_surface_target = if is_dark {
+        hex(0x14161F)
+    } else {
+        hex(0xFFFFFF)
+    };
+
+    // Ensure surface can achieve comfortable text contrast (handles mid-gray surfaces).
+    for _ in 0..16 {
+        if contrast_ratio(ideal_ink, surface) >= 7.5 {
+            break;
+        }
+        surface = mix_hsla(surface, ideal_surface_target, 0.25);
+    }
+
+    // Keep sidebar canvas in the same polarity as surface and readable under one ink ladder.
+    if (relative_luminance(canvas) < 0.42) != is_dark || contrast_ratio(ideal_ink, canvas) < 7.0 {
+        canvas = mix_hsla(
+            surface,
+            if is_dark {
+                hex(0x000000)
+            } else {
+                hex(0x0F172A)
+            },
+            if is_dark { 0.22 } else { 0.05 },
+        );
+    }
+
+    // Step ink toward high-contrast foreground until primary + derived muted/selection clear AA.
+    for step in 0..=20 {
+        let candidate = mix_hsla(ink, ideal_ink, step as f32 / 20.0);
+        if contrast_ratio(candidate, surface) >= 7.5 && contrast_ratio(candidate, canvas) >= 7.5 {
+            ink = candidate;
+            break;
+        }
+        if step == 20 {
+            ink = ideal_ink;
+        }
+    }
+
+    // Adjust accent lightness to clear both focus/UI (>= 3.5 on surface) and on_accent (>= 4.6).
+    let accent_ok = |cand: Hsla| {
+        contrast_ratio(cand, surface) >= 3.5 && contrast_ratio(pick_on_accent(cand), cand) >= 4.6
+    };
+    if !accent_ok(accent) {
+        let (h, s, orig_l) = rgb8_to_hsl(hsla_to_rgb8(accent));
+        let sat = s.max(0.55);
+        let mut best: Option<(f32, Hsla)> = None;
+        for i in 1..=99 {
+            let l = i as f32 / 100.0;
+            let [r, g, b] = hsl_to_rgb8(h, sat, l);
+            let cand = rgba_u8(r, g, b, 255);
+            if accent_ok(cand) {
+                let dist = (l - orig_l).abs();
+                if best.is_none_or(|(d, _)| dist < d) {
+                    best = Some((dist, cand));
+                }
+            }
+        }
+        accent = best.map(|(_, c)| c).unwrap_or_else(|| {
+            if is_dark {
+                hex(0x4F92FF)
+            } else {
+                hex(0x1473E6)
+            }
+        });
+    }
+
+    // Ensure border has gentle separation from surface without dominating content.
+    if contrast_ratio(border, surface) < 1.18 {
+        border = mix_hsla(surface, ink, if is_dark { 0.16 } else { 0.14 });
+    }
+
+    CustomThemeColors {
+        bg_canvas: hsla_to_hex_upper(canvas),
+        bg_surface: hsla_to_hex_upper(surface),
+        accent: hsla_to_hex_upper(accent),
+        text_primary: hsla_to_hex_upper(ink),
+        border: hsla_to_hex_upper(border),
+    }
+}
+
+/// Linearly interpolate two opaque colors in sRGB space.
+#[inline]
+fn mix_hsla(a: Hsla, b: Hsla, w: f32) -> Hsla {
+    let ar = a.to_rgb();
+    let br = b.to_rgb();
+    let t = w.clamp(0.0, 1.0);
+    gpui_kit::Rgba {
+        r: ar.r + (br.r - ar.r) * t,
+        g: ar.g + (br.g - ar.g) * t,
+        b: ar.b + (br.b - ar.b) * t,
+        a: 1.0,
+    }
+    .into()
+}
+
+/// Composite a possibly translucent `fg` over an opaque `bg` using Porter-Duff `source-over`.
+#[inline]
+pub fn composite_over(fg: Hsla, bg: Hsla) -> Hsla {
+    let a = fg.a.clamp(0.0, 1.0);
+    if a >= 0.999 {
+        return fg;
+    }
+    let fr = fg.to_rgb();
+    let br = bg.to_rgb();
+    gpui_kit::Rgba {
+        r: fr.r * a + br.r * (1.0 - a),
+        g: fr.g * a + br.g * (1.0 - a),
+        b: fr.b * a + br.b * (1.0 - a),
+        a: 1.0,
+    }
+    .into()
+}
+
+/// Compute WCAG 2.1 contrast ratio (`1.0..=21.0`) between `fg` (composited over `bg` if translucent)
+/// and opaque `bg`.
+#[inline]
+pub fn contrast_ratio(fg: Hsla, bg: Hsla) -> f32 {
+    let resolved_fg = composite_over(fg, bg);
+    let la = relative_luminance(resolved_fg);
+    let lb = relative_luminance(bg);
+    let (hi, lo) = if la >= lb { (la, lb) } else { (lb, la) };
+    (hi + 0.05) / (lo + 0.05)
+}
+
+#[inline]
+fn pick_on_accent(accent: Hsla) -> Hsla {
+    let dark = hex(0x0D1017);
+    let light = hex(0xFFFFFF);
+    if contrast_ratio(dark, accent) >= contrast_ratio(light, accent) {
+        dark
+    } else {
+        light
+    }
+}
+
+/// Blend `surface` toward `ink` starting at `base_weight`, nudging toward `ink` when needed so
+/// derived secondary/muted text preserves `target` WCAG contrast whenever `ink` itself passes.
+fn adaptive_text_mix(
+    surface: Hsla,
+    canvas: Hsla,
+    selected_bg: Hsla,
+    ink: Hsla,
+    base_weight: f32,
+    target: f32,
+) -> Hsla {
+    let check_surface = contrast_ratio(ink, surface) >= target;
+    let check_canvas = contrast_ratio(ink, canvas) >= target;
+    let check_selected = contrast_ratio(ink, selected_bg) >= target;
+    let mut w = base_weight.clamp(0.0, 1.0);
+    for _ in 0..16 {
+        let cand = mix_hsla(surface, ink, w);
+        let ok_s = !check_surface || contrast_ratio(cand, surface) >= target;
+        let ok_c = !check_canvas || contrast_ratio(cand, canvas) >= target;
+        let ok_sel = !check_selected || contrast_ratio(cand, selected_bg) >= target;
+        if ok_s && ok_c && ok_sel {
+            return cand;
+        }
+        w = (w + 0.04).min(1.0);
+    }
+    mix_hsla(surface, ink, w)
+}
+
+/// Convert `Hsla` to uppercase `#RRGGBB` hex string.
+pub fn hsla_to_hex_upper(c: Hsla) -> String {
+    let [r, g, b] = hsla_to_rgb8(c);
+    format!("#{r:02X}{g:02X}{b:02X}")
 }
 
 /// Compute WCAG relative luminance `[0.0, 1.0]` of an `Hsla` color.
@@ -720,15 +1138,6 @@ pub fn relative_luminance(col: Hsla) -> f32 {
     }
     let r = col.to_rgb();
     0.2126 * lin(r.r) + 0.7152 * lin(r.g) + 0.0722 * lin(r.b)
-}
-
-/// Pick dark or light ink with strong contrast against an authored HTML background color.
-pub fn contrast_ink_for_bg(bg: Hsla) -> Hsla {
-    if relative_luminance(bg) > 0.36 {
-        hex(0x18181B)
-    } else {
-        hex(0xF8FAFC)
-    }
 }
 
 /// Parse common CSS color notations (`#rgb`, `#rrggbb`, `#rrggbbaa`, `rgb(...)`, `rgba(...)`,
@@ -914,11 +1323,6 @@ pub fn blend_rgb8(fg: [u8; 3], alpha: f32, bg: [u8; 3]) -> [u8; 3] {
     ]
 }
 
-fn hs_luma(c: Hsla) -> f32 {
-    let r = c.to_rgb();
-    0.2126 * r.r + 0.7152 * r.g + 0.0722 * r.b
-}
-
 pub fn rgb8_luminance(c: [u8; 3]) -> f32 {
     let lin = |v: u8| {
         let s = v as f32 / 255.0;
@@ -936,23 +1340,6 @@ pub fn rgb8_contrast(a: [u8; 3], b: [u8; 3]) -> f32 {
     let lb = rgb8_luminance(b);
     let (hi, lo) = if la > lb { (la, lb) } else { (lb, la) };
     (hi + 0.05) / (lo + 0.05)
-}
-
-pub fn adapt_light_surface_to_dark(c: [u8; 3], theme: BlitzThemeColors) -> [u8; 3] {
-    let (h, s, l) = rgb8_to_hsl(c);
-    if s < 0.16 {
-        let t = ((1.0 - l) / 0.45).clamp(0.0, 1.0);
-        let a = theme.canvas;
-        let b = theme.surface_elevated;
-        let f = (t * 0.85 + 0.15).clamp(0.0, 1.0);
-        [
-            (a[0] as f32 + (b[0] as f32 - a[0] as f32) * f).round() as u8,
-            (a[1] as f32 + (b[1] as f32 - a[1] as f32) * f).round() as u8,
-            (a[2] as f32 + (b[2] as f32 - a[2] as f32) * f).round() as u8,
-        ]
-    } else {
-        hsl_to_rgb8(h, (s * 0.65).clamp(0.18, 0.55), 0.18 + (1.0 - l) * 0.10)
-    }
 }
 
 pub fn adapt_accent_ink_for_dark(c: [u8; 3], theme: BlitzThemeColors) -> [u8; 3] {
@@ -1025,4 +1412,140 @@ fn hsl_to_rgb8(h: f32, s: f32, l: f32) -> [u8; 3] {
         (ch(h).clamp(0.0, 1.0) * 255.0).round() as u8,
         (ch(h - 1.0 / 3.0).clamp(0.0, 1.0) * 255.0).round() as u8,
     ]
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shape_scale_matches_defaults_and_scales_monotonically() {
+        let def = S2Tokens::for_mode(ThemeMode::Light);
+        assert_eq!(
+            (
+                def.radius_sm(),
+                def.radius_md(),
+                def.radius_container(),
+                def.radius_card()
+            ),
+            (RADIUS_SM, RADIUS_MD, RADIUS_CONTAINER, RADIUS_CARD)
+        );
+        let sharp = S2Tokens::from_custom_with_radius(
+            &CustomThemeColors::default(),
+            0,
+            Density::Comfortable,
+            UiScale::Default,
+        );
+        assert_eq!(
+            (
+                sharp.radius_sm(),
+                sharp.radius_md(),
+                sharp.radius_container(),
+                sharp.radius_card()
+            ),
+            (0.0, 0.0, 0.0, 0.0)
+        );
+        let soft = S2Tokens::from_custom_with_radius(
+            &CustomThemeColors::default(),
+            20,
+            Density::Comfortable,
+            UiScale::Default,
+        );
+        assert!(
+            soft.radius_sm() < soft.radius_md()
+                && soft.radius_md() <= soft.radius_container()
+                && soft.radius_container() <= soft.radius_card()
+        );
+    }
+
+    #[test]
+    fn gpui_theme_sync_invalidates_on_every_single_token_change() {
+        let base_c = CustomThemeColors::default();
+        let make = |c: &CustomThemeColors, r: u8, s: UiScale| {
+            S2Tokens::from_custom_with_radius(c, r, Density::Comfortable, s)
+        };
+        let base = make(&base_c, DEFAULT_CORNER_RADIUS, UiScale::Default);
+        let mut theme = Theme::default();
+        base.apply_to_gpui_theme(&mut theme);
+        assert!(!base.gpui_theme_needs_sync(&theme));
+
+        for (label, mutate) in [
+            (
+                "text-only",
+                (|c: &mut CustomThemeColors| c.text_primary = "#E2E8F0".into())
+                    as fn(&mut CustomThemeColors),
+            ),
+            ("border-only", |c: &mut CustomThemeColors| {
+                c.border = "#475569".into()
+            }),
+            ("accent-only", |c: &mut CustomThemeColors| {
+                c.accent = "#10B981".into()
+            }),
+            ("canvas-only", |c: &mut CustomThemeColors| {
+                c.bg_canvas = "#0F121A".into()
+            }),
+            ("surface-only", |c: &mut CustomThemeColors| {
+                c.bg_surface = "#202432".into()
+            }),
+        ] {
+            let mut next = base_c.clone();
+            mutate(&mut next);
+            assert!(
+                make(&next, DEFAULT_CORNER_RADIUS, UiScale::Default).gpui_theme_needs_sync(&theme),
+                "{label} change must invalidate GPUI Theme"
+            );
+        }
+
+        let r16 = make(&base_c, 16, UiScale::Default);
+        assert!(r16.gpui_theme_needs_sync(&theme));
+        r16.apply_to_gpui_theme(&mut theme);
+        assert_eq!((theme.radius, theme.radius_lg), (px(16.0), px(24.0)));
+        assert!(!r16.gpui_theme_needs_sync(&theme));
+        assert!(make(&base_c, 16, UiScale::Large).gpui_theme_needs_sync(&theme));
+    }
+
+    #[test]
+    fn contrast_validation_accepts_presets_rejects_unreadable_and_auto_fixes() {
+        for preset in ThemePreset::ALL {
+            for mode in [ThemeMode::Light, ThemeMode::Dark] {
+                let r = S2Tokens::for_preset(mode, preset, Density::Comfortable, UiScale::Default)
+                    .validate_contrast();
+                assert!(r.is_valid(), "{preset:?}/{mode:?}: {}", r.summary());
+            }
+        }
+        assert!(
+            validate_custom_theme(
+                &CustomThemeColors::default(),
+                DEFAULT_CORNER_RADIUS,
+                Density::Comfortable,
+                UiScale::Default
+            )
+            .is_valid()
+        );
+
+        let broken = CustomThemeColors {
+            bg_canvas: "#FFFFFF".into(),
+            bg_surface: "#222222".into(),
+            accent: "#282828".into(),
+            text_primary: "#444444".into(),
+            border: "#222222".into(),
+        };
+        assert!(
+            !validate_custom_theme(
+                &broken,
+                DEFAULT_CORNER_RADIUS,
+                Density::Comfortable,
+                UiScale::Default
+            )
+            .is_valid()
+        );
+        let fixed = auto_fix_custom_theme(&broken);
+        let report = validate_custom_theme(
+            &fixed,
+            DEFAULT_CORNER_RADIUS,
+            Density::Comfortable,
+            UiScale::Default,
+        );
+        assert!(report.is_valid(), "{} ({fixed:?})", report.summary());
+    }
 }

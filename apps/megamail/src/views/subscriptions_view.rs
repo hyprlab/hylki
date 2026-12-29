@@ -1,12 +1,18 @@
-//! Mass Unsubscriber screen (`Layer2`) for bulk and single-sender newsletter cleanup.
+//! Account- and List-ID-scoped Subscriptions screen (`Layer2`) with separated
+//! unsubscribe requests, truthful per-route outcomes, and frozen cleanup review.
 
+use gpui_kit::assets::IconName;
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
-    Context, Entity, EventEmitter, InteractiveElement as _, IntoElement, ParentElement as _,
+    Context, Entity, EventEmitter, Hsla, InteractiveElement as _, IntoElement, ParentElement as _,
     Render, StatefulInteractiveElement as _, Styled as _, Subscription, Window, div, px,
 };
 
-use crate::store::{MailStore, SubscriptionItem};
+use crate::store::triage::unix_now;
+use crate::store::{
+    CleanupAction, MailStore, SubscriptionCleanupPlan, SubscriptionItem,
+    SubscriptionRequestOutcome, SubscriptionRoute,
+};
 use crate::ui::atoms::{action_btn, empty_state, hairline_h, sender_avatar, surface};
 use crate::ui::icons;
 use crate::ui::tokens::{
@@ -23,6 +29,7 @@ pub enum SubscriptionsEvent {
 pub struct SubscriptionsView {
     store: Entity<MailStore>,
     feedback: Option<String>,
+    review_plan: Option<SubscriptionCleanupPlan>,
     _obs: Subscription,
 }
 
@@ -34,20 +41,15 @@ impl SubscriptionsView {
         Self {
             store,
             feedback: None,
+            review_plan: None,
             _obs: obs,
         }
     }
 }
 
-fn method_badge(tokens: &S2Tokens, item: &SubscriptionItem) -> gpui_kit::Div {
-    let (label, bg, fg) = if item.one_click_url.is_some() {
-        ("One-click", tokens.positive_soft, tokens.positive)
-    } else if item.mailto.is_some() {
-        ("Email", tokens.accent_soft, tokens.informative)
-    } else {
-        ("Web", tokens.gray_100, tokens.text_secondary)
-    };
+fn pill(bg: Hsla, fg: Hsla, text: impl Into<String>) -> gpui_kit::Div {
     div()
+        .flex_shrink_0()
         .px(px(SP_8))
         .py(px(2.0))
         .rounded(px(RADIUS_PILL))
@@ -55,7 +57,297 @@ fn method_badge(tokens: &S2Tokens, item: &SubscriptionItem) -> gpui_kit::Div {
         .text_color(fg)
         .text_size(px(TYPE_DETAIL))
         .font_weight(WEIGHT_MEDIUM)
-        .child(label)
+        .child(text.into())
+}
+
+fn banner_strip(tokens: &S2Tokens, fg: Hsla, size: f32, py_px: f32, text: String) -> gpui_kit::Div {
+    div()
+        .w_full()
+        .px(px(SP_16))
+        .py(px(py_px))
+        .bg(tokens.gray_75)
+        .text_color(fg)
+        .text_size(px(size))
+        .font_weight(WEIGHT_MEDIUM)
+        .child(text)
+}
+
+fn route_badge(tokens: &S2Tokens, route: SubscriptionRoute) -> gpui_kit::Div {
+    match route {
+        SubscriptionRoute::OneClickPost => {
+            pill(tokens.positive_soft, tokens.positive, "One-click POST")
+        }
+        SubscriptionRoute::Mailto => pill(tokens.accent_soft, tokens.informative, "Mailto"),
+        SubscriptionRoute::WebPage => pill(tokens.notice_soft, tokens.notice, "Web page"),
+        SubscriptionRoute::None => pill(tokens.gray_100, tokens.text_muted, "No route"),
+    }
+}
+
+fn outcome_badge(tokens: &S2Tokens, outcome: &SubscriptionRequestOutcome) -> Option<gpui_kit::Div> {
+    match outcome {
+        SubscriptionRequestOutcome::Idle => None,
+        SubscriptionRequestOutcome::InFlight { route } => Some(pill(
+            tokens.accent_soft,
+            tokens.informative,
+            format!("Sending ({route})…"),
+        )),
+        SubscriptionRequestOutcome::Accepted { route, .. } => Some(pill(
+            tokens.positive_soft,
+            tokens.positive,
+            format!("Accepted ({route})"),
+        )),
+        SubscriptionRequestOutcome::RequestQueued { route, .. } => Some(pill(
+            tokens.accent_soft,
+            tokens.informative,
+            format!("Queued ({route})"),
+        )),
+        SubscriptionRequestOutcome::WebOpened { .. } => Some(pill(
+            tokens.notice_soft,
+            tokens.notice,
+            "Web opened · unconfirmed",
+        )),
+        SubscriptionRequestOutcome::Failed { .. } => {
+            Some(pill(tokens.negative_soft, tokens.negative, "Failed"))
+        }
+    }
+}
+
+fn format_human_reply(ts: Option<i64>, now: i64) -> String {
+    let Some(at) = ts else {
+        return "No replies".into();
+    };
+    match (now - at).max(0) / 86_400 {
+        0 => "Replied today".into(),
+        1 => "Replied 1d ago".into(),
+        days => format!("Replied {days}d ago"),
+    }
+}
+
+fn outcome_summary_line(items: &[SubscriptionItem]) -> Option<String> {
+    let (mut in_flight, mut accepted, mut queued, mut web_opened, mut failed) = (0, 0, 0, 0, 0);
+    for item in items {
+        match item.outcome {
+            SubscriptionRequestOutcome::Idle => {}
+            SubscriptionRequestOutcome::InFlight { .. } => in_flight += 1,
+            SubscriptionRequestOutcome::Accepted { .. } => accepted += 1,
+            SubscriptionRequestOutcome::RequestQueued { .. } => queued += 1,
+            SubscriptionRequestOutcome::WebOpened { .. } => web_opened += 1,
+            SubscriptionRequestOutcome::Failed { .. } => failed += 1,
+        }
+    }
+    let mut parts = Vec::new();
+    if in_flight > 0 {
+        parts.push(format!("{in_flight} in flight"));
+    }
+    if accepted > 0 {
+        parts.push(format!("{accepted} accepted"));
+    }
+    if queued > 0 {
+        parts.push(format!("{queued} queued"));
+    }
+    if web_opened > 0 {
+        parts.push(format!("{web_opened} web opened (unconfirmed)"));
+    }
+    if failed > 0 {
+        parts.push(format!("{failed} failed"));
+    }
+    (!parts.is_empty()).then(|| parts.join(" · "))
+}
+
+fn render_review_panel(
+    tokens: &S2Tokens,
+    plan: &SubscriptionCleanupPlan,
+    store_handle: Entity<MailStore>,
+    view: Entity<SubscriptionsView>,
+) -> gpui_kit::Div {
+    let is_trash = plan.action == CleanupAction::Trash;
+    let action_name = if is_trash { "Trash" } else { "Archive" };
+    let title = format!(
+        "Review {action_name} — {} thread(s) ({} msg)",
+        plan.total_threads, plan.total_messages
+    );
+    let confirm_label = format!("Confirm {action_name} ({})", plan.total_threads);
+
+    let mut panel = div()
+        .w_full()
+        .px(px(SP_16))
+        .py(px(SP_12))
+        .bg(tokens.gray_75)
+        .flex()
+        .flex_col()
+        .gap(px(SP_8))
+        .child(
+            div()
+                .flex()
+                .flex_row()
+                .items_center()
+                .justify_between()
+                .gap(px(SP_8))
+                .child(
+                    div()
+                        .flex()
+                        .flex_col()
+                        .gap(px(2.0))
+                        .child(div().text_size(px(TYPE_TITLE_S)).font_weight(WEIGHT_BOLD).text_color(tokens.text_primary).child(title))
+                        .child(div().text_size(px(TYPE_DETAIL)).text_color(tokens.text_muted).child("Nothing has moved yet. Only the exact frozen targets listed below will move.")),
+                )
+                .child(
+                    div()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .gap(px(SP_6))
+                        .child({
+                            let v = view.clone();
+                            action_btn("subs-review-cancel", tokens, ButtonTone::Quiet, Some(IconName::Close), Some("Cancel"), None, false, move |_, cx| {
+                                v.update(cx, |this, cx| {
+                                    this.review_plan = None;
+                                    cx.notify();
+                                });
+                            })
+                        })
+                        .when(plan.total_threads > 0, |el| {
+                            let sh = store_handle.clone();
+                            let v = view.clone();
+                            let frozen = plan.clone();
+                            el.child(action_btn(
+                                "subs-review-confirm",
+                                tokens,
+                                if is_trash { ButtonTone::Negative } else { ButtonTone::Primary },
+                                Some(if is_trash { IconName::Trash } else { IconName::Archive }),
+                                Some(&confirm_label),
+                                None,
+                                false,
+                                move |_, cx| {
+                                    let msg = sh.update(cx, |s, cx| {
+                                        let out = s.execute_subscription_cleanup_plan(&frozen);
+                                        cx.notify();
+                                        out
+                                    });
+                                    v.update(cx, |this, cx| {
+                                        this.review_plan = None;
+                                        this.feedback = Some(msg);
+                                        cx.notify();
+                                    });
+                                },
+                            ))
+                        }),
+                ),
+        );
+
+    for (sidx, scope) in plan.scopes.iter().enumerate() {
+        let list_label = scope
+            .list_id
+            .as_deref()
+            .map(|l| format!("list:{l}"))
+            .unwrap_or_else(|| "sender-scoped".into());
+        let folder_label = if scope.folders.is_empty() {
+            "none".into()
+        } else {
+            scope.folders.join(", ")
+        };
+        let uid_preview: String = scope
+            .target_threads
+            .iter()
+            .take(5)
+            .map(|t| {
+                format!(
+                    "{}:#{}",
+                    t.folder_path,
+                    t.uids.first().copied().unwrap_or(0)
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(", ");
+
+        panel = panel.child(
+            div()
+                .id(("subs-review-scope", sidx))
+                .w_full()
+                .px(px(SP_12))
+                .py(px(SP_8))
+                .rounded(px(RADIUS_MD))
+                .border_1()
+                .border_color(tokens.border)
+                .bg(tokens.gray_25)
+                .flex()
+                .flex_col()
+                .gap(px(SP_4))
+                .child(
+                    div()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .flex_wrap()
+                        .gap(px(SP_6))
+                        .child(pill(
+                            tokens.accent_soft,
+                            tokens.informative,
+                            scope.account_label.clone(),
+                        ))
+                        .child(
+                            div()
+                                .text_size(px(TYPE_BODY_S))
+                                .font_weight(WEIGHT_BOLD)
+                                .text_color(tokens.text_primary)
+                                .child(format!("{} <{}>", scope.sender_name, scope.sender_email)),
+                        )
+                        .child(pill(tokens.gray_100, tokens.text_secondary, list_label))
+                        .child(pill(
+                            tokens.gray_100,
+                            tokens.text_primary,
+                            format!("{} thread(s) · {folder_label}", scope.target_threads.len()),
+                        ))
+                        .when(scope.excluded_protected_receipts > 0, |el| {
+                            el.child(pill(
+                                tokens.notice_soft,
+                                tokens.notice,
+                                format!(
+                                    "{} receipt(s) protected",
+                                    scope.excluded_protected_receipts
+                                ),
+                            ))
+                        })
+                        .when(scope.excluded_other_accounts > 0, |el| {
+                            el.child(pill(
+                                tokens.gray_100,
+                                tokens.text_muted,
+                                format!(
+                                    "{} in other account(s) untouched",
+                                    scope.excluded_other_accounts
+                                ),
+                            ))
+                        })
+                        .when(scope.excluded_unmatched_list > 0, |el| {
+                            el.child(pill(
+                                tokens.gray_100,
+                                tokens.text_muted,
+                                format!("{} non-list untouched", scope.excluded_unmatched_list),
+                            ))
+                        }),
+                )
+                .when(!scope.sample_subjects.is_empty(), |el| {
+                    el.child(
+                        div()
+                            .text_size(px(TYPE_DETAIL))
+                            .text_color(tokens.text_secondary)
+                            .truncate()
+                            .child(format!("Subjects: {}", scope.sample_subjects.join(" · "))),
+                    )
+                })
+                .when(!uid_preview.is_empty(), |el| {
+                    el.child(
+                        div()
+                            .text_size(px(TYPE_DETAIL))
+                            .text_color(tokens.text_muted)
+                            .truncate()
+                            .child(format!("Frozen IDs: {uid_preview}")),
+                    )
+                }),
+        );
+    }
+
+    panel
 }
 
 impl Render for SubscriptionsView {
@@ -63,17 +355,21 @@ impl Render for SubscriptionsView {
         let store = self.store.read(cx);
         let tokens = S2Tokens::from_prefs(window, store.prefs());
         let items: Vec<SubscriptionItem> = store.subscriptions().to_vec();
-        let selected_count = items
+        let now = unix_now();
+
+        let selected_count = items.iter().filter(|i| i.selected).count();
+        let selected_actionable = items
             .iter()
-            .filter(|i| i.selected && !i.unsubscribed)
+            .filter(|i| i.selected && !i.outcome.is_accepted() && !i.outcome.is_in_flight())
             .count();
         let active_count = items.iter().filter(|i| !i.unsubscribed).count();
+        let all_selected = !items.is_empty() && selected_count == items.len();
+        let outcome_summary = outcome_summary_line(&items);
 
         let store_handle = self.store.clone();
         let view = cx.entity();
-
-        let all_selected = active_count > 0 && selected_count == active_count;
-        let bulk_label = format!("Unsubscribe ({selected_count})");
+        let unsub_label = format!("Unsubscribe ({selected_actionable})");
+        let archive_label = format!("Review archive ({selected_count})");
 
         let header = div()
             .w_full()
@@ -96,7 +392,7 @@ impl Render for SubscriptionsView {
                             "subs-back",
                             &tokens,
                             ButtonTone::Quiet,
-                            Some(icons::back()),
+                            Some(IconName::ArrowLeft),
                             Some("Inbox"),
                             None,
                             false,
@@ -112,16 +408,11 @@ impl Render for SubscriptionsView {
                             .text_color(tokens.text_primary)
                             .child("Subscriptions"),
                     )
-                    .child(
-                        div()
-                            .px(px(SP_8))
-                            .py(px(2.0))
-                            .rounded(px(RADIUS_PILL))
-                            .bg(tokens.gray_100)
-                            .text_size(px(TYPE_DETAIL))
-                            .text_color(tokens.text_muted)
-                            .child(format!("{active_count} active")),
-                    ),
+                    .child(pill(
+                        tokens.gray_100,
+                        tokens.text_muted,
+                        format!("{active_count} active"),
+                    )),
             )
             .child(
                 div()
@@ -129,14 +420,14 @@ impl Render for SubscriptionsView {
                     .flex_row()
                     .items_center()
                     .gap(px(SP_6))
-                    .when(active_count > 0, |el| {
+                    .when(!items.is_empty(), |el| {
                         let sh = store_handle.clone();
                         let next_sel = !all_selected;
                         el.child(action_btn(
                             "subs-select-all",
                             &tokens,
                             ButtonTone::Quiet,
-                            Some(icons::check()),
+                            Some(IconName::Check),
                             Some(if all_selected { "Clear" } else { "Select All" }),
                             None,
                             false,
@@ -148,69 +439,65 @@ impl Render for SubscriptionsView {
                             },
                         ))
                     })
-                    .when(selected_count > 0, |el| {
-                        let sh_u = store_handle.clone();
-                        let v_u = view.clone();
-                        let sh_a = store_handle.clone();
-                        let v_a = view.clone();
-                        let sh_t = store_handle.clone();
-                        let v_t = view.clone();
+                    .when(selected_actionable > 0, |el| {
+                        let sh = store_handle.clone();
+                        let v = view.clone();
                         el.child(action_btn(
                             "subs-bulk-unsub",
                             &tokens,
-                            ButtonTone::Secondary,
-                            Some(icons::bell()),
-                            Some(&bulk_label),
+                            ButtonTone::Primary,
+                            Some(IconName::Bell),
+                            Some(&unsub_label),
                             None,
                             false,
                             move |_, cx| {
-                                let msg = sh_u.update(cx, |s, cx| {
+                                let msg = sh.update(cx, |s, cx| {
                                     let out = s.unsubscribe_selected_subscriptions();
                                     cx.notify();
                                     out
                                 });
-                                v_u.update(cx, |this, cx| {
+                                v.update(cx, |this, cx| {
                                     this.feedback = Some(msg);
                                     cx.notify();
                                 });
                             },
                         ))
-                        .child(action_btn(
-                            "subs-bulk-archive",
+                    })
+                    .when(selected_count > 0, |el| {
+                        let (sh_a, v_a) = (store_handle.clone(), view.clone());
+                        let (sh_t, v_t) = (store_handle.clone(), view.clone());
+                        el.child(action_btn(
+                            "subs-review-archive",
                             &tokens,
-                            ButtonTone::Primary,
-                            Some(icons::archive()),
-                            Some("Unsub & Archive"),
+                            ButtonTone::Secondary,
+                            Some(IconName::Archive),
+                            Some(&archive_label),
                             None,
                             false,
                             move |_, cx| {
-                                let msg = sh_a.update(cx, |s, cx| {
-                                    let out = s.unsubscribe_and_cleanup_selected(false);
-                                    cx.notify();
-                                    out
-                                });
+                                let plan = sh_a
+                                    .read(cx)
+                                    .prepare_selected_subscription_cleanup(CleanupAction::Archive);
                                 v_a.update(cx, |this, cx| {
-                                    this.feedback = Some(msg);
+                                    this.review_plan = Some(plan);
                                     cx.notify();
                                 });
                             },
                         ))
                         .child(action_btn(
-                            "subs-bulk-trash",
+                            "subs-review-trash",
                             &tokens,
-                            ButtonTone::Negative,
-                            Some(icons::trash()),
-                            Some("Unsub & Trash"),
+                            ButtonTone::Quiet,
+                            Some(IconName::Trash),
+                            Some("Review trash"),
                             None,
                             false,
                             move |_, cx| {
-                                let msg = sh_t.update(cx, |s, cx| {
-                                    let out = s.unsubscribe_and_cleanup_selected(true);
-                                    cx.notify();
-                                    out
-                                });
+                                let plan = sh_t
+                                    .read(cx)
+                                    .prepare_selected_subscription_cleanup(CleanupAction::Trash);
                                 v_t.update(cx, |this, cx| {
-                                    this.feedback = Some(msg);
+                                    this.review_plan = Some(plan);
                                     cx.notify();
                                 });
                             },
@@ -221,9 +508,9 @@ impl Render for SubscriptionsView {
         let body: gpui_kit::AnyElement = if items.is_empty() {
             empty_state(
                 &tokens,
-                icons::bell(),
+                IconName::Bell,
                 "No newsletter subscriptions found",
-                "Mailing lists with List-Unsubscribe headers will appear here automatically.",
+                "Mailing lists with List-Id or List-Unsubscribe headers appear here per account.",
             )
             .into_any_element()
         } else {
@@ -241,10 +528,59 @@ impl Render for SubscriptionsView {
 
             for (idx, item) in items.iter().enumerate() {
                 let sh_sel = store_handle.clone();
-                let sh_row = store_handle.clone();
-                let v_row = view.clone();
-                let can_direct = item.one_click_url.is_some() || item.mailto.is_some();
+                let (sh_unsub, v_unsub) = (store_handle.clone(), view.clone());
+                let (sh_clean, v_clean) = (store_handle.clone(), view.clone());
+                let route = item.primary_route();
                 let hover_bg = tokens.hover_bg;
+
+                let folder_str = if item.folders.is_empty() {
+                    "INBOX".to_owned()
+                } else {
+                    item.folders.join(", ")
+                };
+                let meta_line = format!(
+                    "{} · {} msg · {} · {}",
+                    item.sender_email,
+                    item.count,
+                    folder_str,
+                    format_human_reply(item.last_human_interaction_ts, now),
+                );
+                let sample_line = match &item.outcome {
+                    SubscriptionRequestOutcome::Failed { error, .. } => {
+                        Some((tokens.negative, format!("Error: {error}")))
+                    }
+                    _ if !item.sample_subjects.is_empty() => Some((
+                        tokens.text_muted,
+                        format!(
+                            "Samples: {}",
+                            item.sample_subjects
+                                .iter()
+                                .take(2)
+                                .cloned()
+                                .collect::<Vec<_>>()
+                                .join(" · ")
+                        ),
+                    )),
+                    _ => None,
+                };
+                let unsub_btn = if item.outcome.is_accepted() || item.outcome.is_in_flight() {
+                    None
+                } else {
+                    match (&item.outcome, route) {
+                        (
+                            SubscriptionRequestOutcome::WebOpened { .. },
+                            SubscriptionRoute::WebPage,
+                        ) => Some(("Reopen page", IconName::ExternalLink)),
+                        (_, SubscriptionRoute::OneClickPost) => {
+                            Some(("Unsubscribe", IconName::Bell))
+                        }
+                        (_, SubscriptionRoute::Mailto) => Some(("Send request", IconName::Bell)),
+                        (_, SubscriptionRoute::WebPage) => {
+                            Some(("Open page", IconName::ExternalLink))
+                        }
+                        (_, SubscriptionRoute::None) => None,
+                    }
+                };
 
                 list = list.child(
                     div()
@@ -258,42 +594,42 @@ impl Render for SubscriptionsView {
                         .bg(if item.selected {
                             tokens.selected_bg
                         } else {
-                            tokens.surface(SurfaceLayer::Layer2)
+                            tokens.gray_25
                         })
+                        .hover(move |s| s.bg(hover_bg))
                         .flex()
                         .flex_row()
                         .items_center()
                         .gap(px(SP_12))
-                        // Checkbox
                         .child(
                             div()
                                 .id(("sub-check", idx))
-                                .size(px(18.0))
+                                .w(px(18.0))
+                                .h(px(18.0))
                                 .rounded(px(RADIUS_SM))
                                 .border_1()
                                 .border_color(if item.selected {
-                                    tokens.gray_800
+                                    tokens.accent
                                 } else {
                                     tokens.border_strong
                                 })
                                 .bg(if item.selected {
-                                    tokens.gray_800
+                                    tokens.accent
                                 } else {
-                                    tokens.surface(SurfaceLayer::Layer2)
+                                    tokens.gray_25
                                 })
                                 .flex()
                                 .items_center()
                                 .justify_center()
                                 .cursor_pointer()
-                                .hover(move |s| s.bg(hover_bg))
+                                .when(item.selected, |el| {
+                                    el.child(icons::icon(IconName::Check, 12.0, tokens.on_accent))
+                                })
                                 .on_click(move |_, _, cx| {
                                     sh_sel.update(cx, |s, cx| {
                                         s.toggle_subscription_select(idx);
                                         cx.notify();
                                     });
-                                })
-                                .when(item.selected, |el| {
-                                    el.child(icons::icon(icons::check(), 12.0, tokens.gray_25))
                                 }),
                         )
                         .child(sender_avatar(
@@ -301,7 +637,7 @@ impl Render for SubscriptionsView {
                             &item.sender_name,
                             &item.sender_email,
                             None,
-                            30.0,
+                            32.0,
                         ))
                         .child(
                             div()
@@ -309,72 +645,115 @@ impl Render for SubscriptionsView {
                                 .min_w_0()
                                 .flex()
                                 .flex_col()
+                                .gap(px(2.0))
                                 .child(
                                     div()
-                                        .text_size(px(TYPE_TITLE_S))
-                                        .font_weight(WEIGHT_BOLD)
-                                        .text_color(tokens.text_primary)
-                                        .truncate()
-                                        .child(if item.sender_name.is_empty() {
-                                            item.sender_email.clone()
-                                        } else {
-                                            item.sender_name.clone()
+                                        .flex()
+                                        .flex_row()
+                                        .items_center()
+                                        .flex_wrap()
+                                        .gap(px(SP_6))
+                                        .child(
+                                            div()
+                                                .text_size(px(TYPE_TITLE_S))
+                                                .font_weight(WEIGHT_BOLD)
+                                                .text_color(tokens.text_primary)
+                                                .truncate()
+                                                .child(item.sender_name.clone()),
+                                        )
+                                        .child(pill(
+                                            tokens.accent_soft,
+                                            tokens.informative,
+                                            item.account_label.clone(),
+                                        ))
+                                        .when_some(item.list_id.as_ref(), |el, lid| {
+                                            el.child(pill(
+                                                tokens.gray_100,
+                                                tokens.text_secondary,
+                                                format!("list:{lid}"),
+                                            ))
+                                        })
+                                        .child(route_badge(&tokens, route))
+                                        .when(item.protected_receipt_count > 0, |el| {
+                                            el.child(pill(
+                                                tokens.notice_soft,
+                                                tokens.notice,
+                                                format!(
+                                                    "{} receipt(s) protected",
+                                                    item.protected_receipt_count
+                                                ),
+                                            ))
                                         }),
                                 )
                                 .child(
                                     div()
                                         .text_size(px(TYPE_DETAIL))
-                                        .text_color(tokens.text_muted)
+                                        .text_color(tokens.text_secondary)
                                         .truncate()
-                                        .child(format!(
-                                            "{} · {} messages",
-                                            item.sender_email, item.count
-                                        )),
-                                ),
+                                        .child(meta_line),
+                                )
+                                .when_some(sample_line, |el, (color, text)| {
+                                    el.child(
+                                        div()
+                                            .text_size(px(TYPE_DETAIL))
+                                            .text_color(color)
+                                            .truncate()
+                                            .child(text),
+                                    )
+                                }),
                         )
-                        .child(method_badge(&tokens, item))
-                        .child(if item.unsubscribed {
+                        .child(
                             div()
-                                .px(px(SP_8))
-                                .py(px(SP_4))
-                                .rounded(px(RADIUS_PILL))
-                                .bg(tokens.positive_soft)
-                                .text_color(tokens.positive)
-                                .text_size(px(TYPE_DETAIL))
-                                .font_weight(WEIGHT_MEDIUM)
-                                .child("Unsubscribed")
-                                .into_any_element()
-                        } else {
-                            action_btn(
-                                ("sub-unsub-one", idx),
-                                &tokens,
-                                ButtonTone::Secondary,
-                                Some(if can_direct {
-                                    icons::bell()
-                                } else {
-                                    icons::external_link()
-                                }),
-                                Some(if can_direct {
-                                    "Unsubscribe"
-                                } else {
-                                    "Open page"
-                                }),
-                                None,
-                                false,
-                                move |_, cx| {
-                                    let msg = sh_row.update(cx, |s, cx| {
-                                        let res = s.unsubscribe_single_subscription(idx);
-                                        cx.notify();
-                                        res
-                                    });
-                                    v_row.update(cx, |this, cx| {
-                                        this.feedback = Some(msg);
-                                        cx.notify();
-                                    });
-                                },
-                            )
-                            .into_any_element()
-                        }),
+                                .flex()
+                                .flex_row()
+                                .items_center()
+                                .gap(px(SP_6))
+                                .when_some(outcome_badge(&tokens, &item.outcome), |el, badge| {
+                                    el.child(badge)
+                                })
+                                .when_some(unsub_btn, |el, (lbl, ico)| {
+                                    el.child(action_btn(
+                                        ("sub-unsub-one", idx),
+                                        &tokens,
+                                        ButtonTone::Secondary,
+                                        Some(ico),
+                                        Some(lbl),
+                                        None,
+                                        false,
+                                        move |_, cx| {
+                                            let msg = sh_unsub.update(cx, |s, cx| {
+                                                let res = s.unsubscribe_single_subscription(idx);
+                                                cx.notify();
+                                                res
+                                            });
+                                            v_unsub.update(cx, |this, cx| {
+                                                this.feedback = Some(msg);
+                                                cx.notify();
+                                            });
+                                        },
+                                    ))
+                                })
+                                .child(action_btn(
+                                    ("sub-review-one", idx),
+                                    &tokens,
+                                    ButtonTone::Quiet,
+                                    Some(IconName::Archive),
+                                    Some("Archive…"),
+                                    None,
+                                    false,
+                                    move |_, cx| {
+                                        let plan =
+                                            sh_clean.read(cx).prepare_subscription_cleanup_plan(
+                                                &[idx],
+                                                CleanupAction::Archive,
+                                            );
+                                        v_clean.update(cx, |this, cx| {
+                                            this.review_plan = Some(plan);
+                                            cx.notify();
+                                        });
+                                    },
+                                )),
+                        ),
                 );
             }
             list.into_any_element()
@@ -386,18 +765,33 @@ impl Render for SubscriptionsView {
             .flex_col()
             .child(header)
             .child(hairline_h(&tokens))
+            .when_some(outcome_summary, |el, summary| {
+                el.child(banner_strip(
+                    &tokens,
+                    tokens.text_secondary,
+                    TYPE_DETAIL,
+                    SP_6,
+                    summary,
+                ))
+                .child(hairline_h(&tokens))
+            })
             .when_some(self.feedback.as_ref(), |el, msg| {
-                el.child(
-                    div()
-                        .w_full()
-                        .px(px(SP_16))
-                        .py(px(SP_8))
-                        .bg(tokens.positive_soft)
-                        .text_color(tokens.positive)
-                        .text_size(px(TYPE_BODY_S))
-                        .font_weight(WEIGHT_MEDIUM)
-                        .child(msg.clone()),
-                )
+                el.child(banner_strip(
+                    &tokens,
+                    tokens.text_primary,
+                    TYPE_BODY_S,
+                    SP_8,
+                    msg.clone(),
+                ))
+                .child(hairline_h(&tokens))
+            })
+            .when_some(self.review_plan.as_ref(), |el, plan| {
+                el.child(render_review_panel(
+                    &tokens,
+                    plan,
+                    store_handle.clone(),
+                    view.clone(),
+                ))
                 .child(hairline_h(&tokens))
             })
             .child(body)

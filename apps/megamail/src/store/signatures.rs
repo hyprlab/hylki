@@ -175,7 +175,6 @@ impl SnippetStore {
             let mut raw = String::new();
             if file.take(MAX_BYTES).read_to_string(&mut raw).is_ok()
                 && let Ok(parsed) = serde_json::from_str::<Self>(&raw)
-                && !parsed.snippets.is_empty()
             {
                 return parsed;
             }
@@ -224,6 +223,9 @@ impl SnippetStore {
     pub fn save_to(&self, path: &Path) -> Result<(), String> {
         let json = serde_json::to_string_pretty(self)
             .map_err(|e| format!("Could not encode templates: {e}"))?;
+        if json.len() as u64 > MAX_BYTES {
+            return Err("Template library exceeds 2 MiB.".into());
+        }
         megamail_core::config::write_private_file(path, &json)
             .map_err(|e| format!("Could not save templates: {e}"))
     }
@@ -572,6 +574,20 @@ pub fn compose_rich_to_html(
     opts: &RichComposeOptions,
     signature: Option<&EmailSignature>,
 ) -> String {
+    let (body, quote) = super::reply::split_quote(body);
+    let mut tail = signature.map(EmailSignature::to_html).unwrap_or_default();
+    if let Some(quote) = quote {
+        tail.push_str(
+            r#"<blockquote style="margin:16px 0;padding-left:12px;border-left:2px solid #9ca3af">"#,
+        );
+        for (i, line) in quote.lines().enumerate() {
+            if i > 0 {
+                tail.push_str("<br>");
+            }
+            tail.push_str(&escape_html(line.strip_prefix("> ").unwrap_or(line)));
+        }
+        tail.push_str("</blockquote>");
+    }
     let trimmed_body = body.trim();
     let lower_start = trimmed_body
         .get(..16)
@@ -585,13 +601,13 @@ pub fn compose_rich_to_html(
     if is_raw_html_doc {
         let mut out = String::with_capacity(trimmed_body.len() + 512);
         out.push_str(trimmed_body);
-        if let Some(sig) = signature {
+        if !tail.is_empty() {
             let lower = trimmed_body.to_ascii_lowercase();
             let pos = lower
                 .rfind("</body>")
                 .or_else(|| lower.rfind("</html>"))
                 .unwrap_or(out.len());
-            out.insert_str(pos, &sig.to_html());
+            out.insert_str(pos, &tail);
         }
         return out;
     }
@@ -857,9 +873,7 @@ pub fn compose_rich_to_html(
         html.push_str("</div>");
     }
 
-    if let Some(sig) = signature {
-        html.push_str(&sig.to_html());
-    }
+    html.push_str(&tail);
     html.push_str("</div>");
     html
 }
@@ -944,18 +958,14 @@ fn strip_numbered_list_prefix(trimmed: &str) -> Option<&str> {
 
 /// Compose final `text/plain` body appending plain signature when present.
 pub fn compose_body_to_plain(body: &str, signature: Option<&EmailSignature>) -> String {
-    let trimmed = body.trim_end();
-    match signature {
-        Some(sig) => {
-            let sig_txt = sig.to_plain_text();
-            if trimmed.is_empty() {
-                sig_txt
-            } else {
-                format!("{trimmed}\n\n{sig_txt}")
-            }
-        }
-        None => trimmed.to_owned(),
-    }
+    let (text, quote) = super::reply::split_quote(body);
+    let signature = signature.map(EmailSignature::to_plain_text);
+    [Some(text.trim_end()), signature.as_deref(), quote]
+        .into_iter()
+        .flatten()
+        .filter(|s| !s.is_empty())
+        .collect::<Vec<_>>()
+        .join("\n\n")
 }
 
 fn render_inline_md(raw: &str) -> String {

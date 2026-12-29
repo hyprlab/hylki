@@ -332,8 +332,12 @@ impl HtmlPane {
         (local.0 * ratio, local.1 * ratio)
     }
 
+    pub(super) fn selected_text(&self) -> Option<String> {
+        self.blitz.as_ref()?.selected_text()
+    }
+
     fn copy_selected_text(&self, cx: &mut Context<Self>) -> bool {
-        if let Some(text) = self.blitz.as_ref().and_then(|b| b.selected_text()) {
+        if let Some(text) = self.selected_text() {
             cx.write_to_clipboard(ClipboardItem::new_string(text));
             return true;
         }
@@ -885,7 +889,7 @@ impl Render for HtmlPane {
 
                     let measured_surface = div()
                         .w_full()
-                        .on_children_prepainted(move |children_bounds, _, cx| {
+                        .on_children_prepainted(move |children_bounds, window, _| {
                             if let Some(first) = children_bounds.first() {
                                 let w = f32::from(first.size.width);
                                 if w >= 64.0 {
@@ -895,7 +899,11 @@ impl Render for HtmlPane {
                                     };
                                     if changed {
                                         width_cell.set(Some(w));
-                                        entity_resize.update(cx, |_, cx| cx.notify());
+                                        // Invalidate after paint, once the new pane belongs to its window.
+                                        let pane = entity_resize.clone();
+                                        window.on_next_frame(move |_, cx| {
+                                            pane.update(cx, |_, cx| cx.notify())
+                                        });
                                     }
                                 }
                             }

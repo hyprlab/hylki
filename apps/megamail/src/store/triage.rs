@@ -11,7 +11,8 @@ use megamail_core::models::Unsubscribe;
 use serde::{Deserialize, Serialize};
 
 use crate::store::types::{
-    DmarcStatus, SendLaterPreset, SnoozePreset, SplitKind, SubscriptionItem, TimeRange,
+    DmarcStatus, SendLaterPreset, SnoozePreset, SplitKind, SubscriptionItem,
+    SubscriptionMessageTarget, SubscriptionRequestOutcome, TimeRange,
 };
 
 const FILE: &str = "triage.json";
@@ -172,17 +173,44 @@ fn matches_word(local: &str, words: &[&str]) -> bool {
     })
 }
 
+/// Persisted follow-up / Waiting commitment attached to a thread.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct FollowUpCommitment {
+    /// Outgoing message ID that started the wait, when known.
+    pub sent_message_id: Option<String>,
+    /// Unix timestamp of the sent message or commitment creation; older synced
+    /// messages at or before this timestamp never clear Waiting.
+    pub sent_at_ts: i64,
+    /// Optional concrete due deadline (Unix seconds).
+    pub due_at_ts: Option<i64>,
+    /// Optional owner label responsible for follow-up.
+    pub owner: Option<String>,
+    /// True while waiting for an external human response.
+    pub waiting: bool,
+    /// Explicit Catch-up resolution (distinct from marking mail read).
+    pub resolved: bool,
+}
+
 /// Persisted triage state: screener decisions, image trust, snoozes, reminders,
-/// and subscription choices.
+/// follow-up commitments, Paper Trail review/paid status, and subscription choices.
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct TriageState {
+    #[serde(skip)]
+    pub load_error: Option<String>,
     pub allowed: HashSet<String>,
     pub blocked: HashSet<String>,
     pub trusted_images: HashSet<String>,
     pub snoozed: HashMap<String, i64>,
     pub reminders: HashMap<String, i64>,
+    pub commitments: HashMap<String, FollowUpCommitment>,
+    pub paper_trail_reviewed: HashSet<String>,
+    pub paper_trail_paid: HashSet<String>,
     pub unsubscribed: HashMap<String, i64>,
+    /// Account- and List-ID-scoped subscription request outcomes keyed by
+    /// [`subscription_storage_key`].
+    pub subscription_outcomes: HashMap<String, SubscriptionRequestOutcome>,
     pub kept_subscriptions: HashSet<String>,
     pub pinned_threads: HashSet<String>,
     pub vip_senders: HashSet<String>,
@@ -205,19 +233,36 @@ impl TriageState {
     }
 
     pub fn load_from(path: &Path) -> Self {
-        let mut bytes = Vec::new();
-        let ok = std::fs::File::open(path)
-            .and_then(|file| file.take(MAX_BYTES).read_to_end(&mut bytes))
-            .is_ok();
-        if !ok {
-            return Self::default();
-        }
-        serde_json::from_slice(&bytes).unwrap_or_default()
+        let read = || -> Result<Self, String> {
+            let file = match std::fs::File::open(path) {
+                Ok(file) => file,
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Self::default()),
+                Err(e) => return Err(format!("Cannot open triage state: {e}")),
+            };
+            let mut bytes = Vec::new();
+            file.take(MAX_BYTES + 1)
+                .read_to_end(&mut bytes)
+                .map_err(|e| e.to_string())?;
+            if bytes.len() as u64 > MAX_BYTES {
+                return Err("Triage file exceeds 2 MiB. Original preserved.".into());
+            }
+            serde_json::from_slice(&bytes).map_err(|e| format!("Cannot read triage state: {e}"))
+        };
+        read().unwrap_or_else(|e| Self {
+            load_error: Some(e),
+            ..Self::default()
+        })
     }
 
     pub fn save_to(&self, path: &Path) -> Result<(), String> {
+        if let Some(e) = &self.load_error {
+            return Err(e.clone());
+        }
         let json = serde_json::to_string_pretty(self)
             .map_err(|e| format!("Could not encode triage state: {e}"))?;
+        if json.len() as u64 > MAX_BYTES {
+            return Err("Triage changes exceed 2 MiB. Changes not saved.".into());
+        }
         megamail_core::config::write_private_file(path, &json)
             .map_err(|e| format!("Could not save triage state: {e}"))
     }
@@ -360,7 +405,128 @@ impl TriageState {
     pub fn on_inbound_reply(&mut self, thread_id: &str) -> bool {
         let cleared_snooze = self.snoozed.remove(thread_id).is_some();
         let cleared_reminder = self.reminders.remove(thread_id).is_some();
-        cleared_snooze || cleared_reminder
+        let cleared_waiting = self.commitments.get_mut(thread_id).is_some_and(|c| {
+            let changed = c.waiting || c.resolved;
+            c.waiting = false;
+            c.resolved = false;
+            changed
+        });
+        cleared_snooze || cleared_reminder || cleared_waiting
+    }
+
+    /// Strict inbound message hook for Waiting/reminders: ignores out-of-office /
+    /// auto-replies, bounces, self-authored copies, and older messages synced after
+    /// restart (`msg_ts <= commitment.sent_at_ts`). Only a genuine later external
+    /// response clears Waiting.
+    pub fn on_inbound_message(
+        &mut self,
+        thread_id: &str,
+        sender_email: &str,
+        subject: &str,
+        snippet: &str,
+        msg_ts: i64,
+        self_emails: &[String],
+    ) -> bool {
+        let sender_l = normalize_email(sender_email);
+        if sender_l.is_empty()
+            || self_emails
+                .iter()
+                .any(|own| normalize_email(own) == sender_l)
+        {
+            return false;
+        }
+        let subject_l = subject.to_ascii_lowercase();
+        let snippet_l = snippet.to_ascii_lowercase();
+        if is_auto_reply_message(&sender_l, &subject_l, &snippet_l) {
+            return false;
+        }
+        if let Some(c) = self.commitments.get(thread_id)
+            && c.sent_at_ts > 0
+            && msg_ts <= c.sent_at_ts
+        {
+            return false;
+        }
+        self.on_inbound_reply(thread_id)
+    }
+
+    pub fn commitment(&self, thread_id: &str) -> Option<&FollowUpCommitment> {
+        self.commitments.get(thread_id)
+    }
+
+    /// Record an outbound follow-up commitment (Waiting on external reply).
+    pub fn mark_waiting(
+        &mut self,
+        thread_id: &str,
+        sent_message_id: Option<String>,
+        sent_at_ts: i64,
+        due_at_ts: Option<i64>,
+    ) {
+        let entry = self.commitments.entry(thread_id.to_owned()).or_default();
+        entry.sent_message_id = sent_message_id.filter(|s| !s.trim().is_empty());
+        entry.sent_at_ts = sent_at_ts;
+        entry.due_at_ts = due_at_ts;
+        entry.waiting = true;
+        entry.resolved = false;
+        if let Some(due) = due_at_ts {
+            self.reminders.insert(thread_id.to_owned(), due);
+        }
+    }
+
+    pub fn set_commitment_due(&mut self, thread_id: &str, due_at_ts: Option<i64>) {
+        let entry = self.commitments.entry(thread_id.to_owned()).or_default();
+        entry.due_at_ts = due_at_ts;
+        match due_at_ts {
+            Some(due) if entry.waiting => {
+                self.reminders.insert(thread_id.to_owned(), due);
+            }
+            None => {
+                self.reminders.remove(thread_id);
+            }
+            Some(_) => {}
+        }
+    }
+
+    pub fn set_commitment_owner(&mut self, thread_id: &str, owner: Option<String>) {
+        let cleaned = owner.map(|o| o.trim().to_owned()).filter(|o| !o.is_empty());
+        let entry = self.commitments.entry(thread_id.to_owned()).or_default();
+        entry.owner = cleaned;
+    }
+
+    pub fn set_commitment_resolved(&mut self, thread_id: &str, resolved: bool) {
+        let entry = self.commitments.entry(thread_id.to_owned()).or_default();
+        entry.resolved = resolved;
+        if resolved {
+            entry.waiting = false;
+            self.reminders.remove(thread_id);
+        }
+    }
+
+    /// Toggle Paper Trail `Reviewed` status (strictly distinct from `Paid`).
+    pub fn toggle_paper_trail_reviewed(&mut self, key: &str) -> bool {
+        if !self.paper_trail_reviewed.remove(key) {
+            self.paper_trail_reviewed.insert(key.to_owned());
+            true
+        } else {
+            false
+        }
+    }
+
+    pub fn is_paper_trail_reviewed(&self, key: &str) -> bool {
+        self.paper_trail_reviewed.contains(key)
+    }
+
+    /// Toggle Paper Trail `Paid` status (strictly distinct from `Reviewed`).
+    pub fn toggle_paper_trail_paid(&mut self, key: &str) -> bool {
+        if !self.paper_trail_paid.remove(key) {
+            self.paper_trail_paid.insert(key.to_owned());
+            true
+        } else {
+            false
+        }
+    }
+
+    pub fn is_paper_trail_paid(&self, key: &str) -> bool {
+        self.paper_trail_paid.contains(key)
     }
 
     pub fn due_reminders(&self, now_ts: i64) -> Vec<String> {
@@ -370,16 +536,23 @@ impl TriageState {
             .collect()
     }
 
-    pub fn mark_unsubscribed(&mut self, sender_email: &str, at_ts: i64) {
-        let key = normalize_email(sender_email);
-        if !key.is_empty() {
-            self.unsubscribed.insert(key, at_ts);
+    pub fn subscription_outcome(&self, storage_key: &str) -> Option<&SubscriptionRequestOutcome> {
+        self.subscription_outcomes.get(storage_key)
+    }
+
+    pub fn set_subscription_outcome(
+        &mut self,
+        storage_key: &str,
+        outcome: SubscriptionRequestOutcome,
+    ) {
+        if !storage_key.is_empty() {
+            self.subscription_outcomes
+                .insert(storage_key.to_owned(), outcome);
         }
     }
 
-    pub fn is_unsubscribed(&self, sender_email: &str) -> bool {
-        self.unsubscribed
-            .contains_key(&normalize_email(sender_email))
+    pub fn is_subscription_kept(&self, storage_key: &str) -> bool {
+        self.kept_subscriptions.contains(storage_key)
     }
 
     pub fn toggle_pin(&mut self, thread_id: &str) -> bool {
@@ -665,75 +838,649 @@ fn parse_time_tokens(tokens: &[&str]) -> Option<(u32, u32)> {
     None
 }
 
+/// Detect automated out-of-office / vacation responders and mail-delivery bounces
+/// so they never falsely clear a `Waiting` follow-up commitment.
+pub fn is_auto_reply_message(
+    sender_email_lower: &str,
+    subject_lower: &str,
+    snippet_lower: &str,
+) -> bool {
+    const BOUNCE_SENDERS: &[&str] = &[
+        "mailer-daemon",
+        "postmaster@",
+        "auto-reply@",
+        "autoreply@",
+        "outofoffice@",
+        "vacation@",
+    ];
+    if BOUNCE_SENDERS
+        .iter()
+        .any(|s| sender_email_lower.contains(s))
+    {
+        return true;
+    }
+    const AUTO_SUBJECT: &[&str] = &[
+        "out of office",
+        "out of the office",
+        "automatic reply",
+        "auto-reply",
+        "autoreply",
+        "auto:",
+        "ooo:",
+        "[ooo]",
+        "away from the office",
+        "vacation reply",
+        "undeliverable",
+        "delivery status notification",
+        "mail delivery failed",
+        "returned mail",
+    ];
+    if AUTO_SUBJECT.iter().any(|h| subject_lower.contains(h)) {
+        return true;
+    }
+    const AUTO_SNIPPET: &[&str] = &[
+        "i am currently out of the office",
+        "i am out of office",
+        "i'm out of office",
+        "i'm currently out of the office",
+        "away from my desk",
+        "this is an automated response",
+        "this is an automatic reply",
+        "with limited access to email",
+        "will return on",
+        "address not found",
+        "message could not be delivered",
+    ];
+    AUTO_SNIPPET.iter().any(|h| snippet_lower.contains(h))
+}
+
+/// Financial / transactional document class for Paper Trail indexing.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash)]
+pub enum PaperTrailKind {
+    FailedCharge,
+    Invoice,
+    Receipt,
+    Refund,
+    Statement,
+    Order,
+    Tax,
+}
+
+impl PaperTrailKind {
+    pub fn label(self) -> &'static str {
+        match self {
+            PaperTrailKind::FailedCharge => "Failed charge",
+            PaperTrailKind::Invoice => "Invoice",
+            PaperTrailKind::Receipt => "Receipt",
+            PaperTrailKind::Refund => "Refund",
+            PaperTrailKind::Statement => "Statement",
+            PaperTrailKind::Order => "Order",
+            PaperTrailKind::Tax => "Tax",
+        }
+    }
+}
+
+/// Structured Paper Trail evidence extracted from an email message.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PaperTrailEvidence {
+    pub kind: PaperTrailKind,
+    pub vendor: String,
+    pub currency: Option<String>,
+    pub amount_minor: Option<i64>,
+    pub document_ref: Option<String>,
+    pub due_ts: Option<i64>,
+    pub due_label: Option<String>,
+    pub failed_charge: bool,
+    pub refund: bool,
+    pub missing_receipt: bool,
+    pub summary: String,
+}
+
+const PAPER_TRAIL_SENDER_HINTS: &[&str] = &[
+    "receipt",
+    "receipts",
+    "invoice",
+    "invoices",
+    "billing",
+    "orders",
+    "order",
+    "shipping",
+    "shipment",
+    "payments",
+    "payment",
+    "stripe.com",
+    "paypal.com",
+    "paddle.com",
+    "polar.sh",
+    "mercury.com",
+    "doola.com",
+    "wise.com",
+    "btl.gov.il",
+    "taxes.gov.il",
+    "zohobooks.com",
+    "fourthwall.com",
+    "gumroad.com",
+    "tello.com",
+    "aliexpress.com",
+    "postil.co.il",
+    "wolt.com",
+    "fedex.com",
+    "ups.com",
+    "usps.com",
+    "dhl.com",
+    "amazon.",
+];
+
+const PAPER_TRAIL_SUBJECT_HINTS: &[&str] = &[
+    "receipt",
+    "invoice",
+    "order #",
+    "order confirmation",
+    "your order",
+    "has shipped",
+    "out for delivery",
+    "tracking number",
+    "payment received",
+    "payment confirmation",
+    "payment failed",
+    "payment declined",
+    "card declined",
+    "charge failed",
+    "past due",
+    "statement ready",
+    "monthly statement",
+    "tax document",
+    "1099",
+    "w-8ben",
+    "booking confirmation",
+    "boarding pass",
+    "itinerary",
+    "payout",
+    "wire transfer",
+    "refund",
+    "credit note",
+];
+
+const PROMO_HINTS: &[&str] = &[
+    "% off",
+    "flash sale",
+    "black friday",
+    "cyber monday",
+    "limited time offer",
+    "promo code",
+    "coupon code",
+    "special offer",
+    "newsletter",
+    "weekly digest",
+    "monthly digest",
+    "new arrivals",
+    "shop now",
+    "upgrade today",
+    "save up to",
+    "early access",
+];
+
+const FAILED_CHARGE_HINTS: &[&str] = &[
+    "payment failed",
+    "payment declined",
+    "card declined",
+    "charge failed",
+    "unsuccessful payment",
+    "couldn't process your payment",
+    "could not process your payment",
+    "unable to charge",
+    "payment unsuccessful",
+    "action required: payment",
+    "billing failure",
+    "past due",
+];
+
+fn is_promotional_mail(subject_lower: &str, snippet_lower: &str) -> bool {
+    let promo = PROMO_HINTS
+        .iter()
+        .any(|h| subject_lower.contains(h) || snippet_lower.contains(h));
+    if !promo {
+        return false;
+    }
+    !PAPER_TRAIL_SUBJECT_HINTS
+        .iter()
+        .any(|h| subject_lower.contains(h) || snippet_lower.contains(h))
+}
+
 /// Hey-style "Paper Trail" detector: identifies receipts, invoices, order confirmations,
-/// shipping/tracking notices, billing statements, and tax/banking documents.
+/// shipping/tracking notices, billing statements, failed charges, and tax/banking documents
+/// while filtering out promotional newsletters from commerce vendors.
 pub fn is_paper_trail_email(
     sender_email_lower: &str,
     subject_lower: &str,
     snippet_lower: &str,
 ) -> bool {
-    const SENDER_HINTS: &[&str] = &[
-        "receipt",
-        "receipts",
-        "invoice",
-        "invoices",
-        "billing",
-        "orders",
-        "order",
-        "shipping",
-        "shipment",
-        "payments",
-        "payment",
-        "stripe.com",
-        "paypal.com",
-        "paddle.com",
-        "polar.sh",
-        "mercury.com",
-        "doola.com",
-        "wise.com",
-        "btl.gov.il",
-        "taxes.gov.il",
-        "zohobooks.com",
-        "fourthwall.com",
-        "gumroad.com",
-        "tello.com",
-        "aliexpress.com",
-        "postil.co.il",
-        "wolt.com",
-        "fedex.com",
-        "ups.com",
-        "usps.com",
-        "dhl.com",
-        "amazon.",
-    ];
-    if SENDER_HINTS.iter().any(|h| sender_email_lower.contains(h)) {
-        return true;
+    if is_promotional_mail(subject_lower, snippet_lower) {
+        return false;
     }
-    const SUBJECT_HINTS: &[&str] = &[
-        "receipt",
-        "invoice",
-        "order #",
-        "order confirmation",
-        "your order",
-        "has shipped",
-        "out for delivery",
-        "tracking number",
-        "payment received",
-        "payment confirmation",
-        "statement ready",
-        "tax document",
-        "1099",
-        "w-8ben",
-        "booking confirmation",
-        "boarding pass",
-        "itinerary",
-        "payout",
-        "wire transfer",
-        "refund",
-    ];
-    SUBJECT_HINTS
+    if PAPER_TRAIL_SUBJECT_HINTS
         .iter()
         .any(|h| subject_lower.contains(h) || snippet_lower.contains(h))
+    {
+        return true;
+    }
+    PAPER_TRAIL_SENDER_HINTS
+        .iter()
+        .any(|h| sender_email_lower.contains(h))
+}
+
+/// Format an integer minor-unit monetary value (e.g. cents) for a single currency.
+pub fn format_currency_amount(currency: &str, amount_minor: i64) -> String {
+    let neg = amount_minor < 0;
+    let abs = amount_minor.unsigned_abs();
+    let sign = if neg { "-" } else { "" };
+    if currency == "JPY" {
+        return format!("{sign}¥{}", format_thousands(abs));
+    }
+    let whole = abs / 100;
+    let frac = abs % 100;
+    let whole_str = format_thousands(whole);
+    match currency {
+        "USD" => format!("{sign}${whole_str}.{frac:02}"),
+        "EUR" => format!("{sign}€{whole_str}.{frac:02}"),
+        "GBP" => format!("{sign}£{whole_str}.{frac:02}"),
+        "ILS" => format!("{sign}₪{whole_str}.{frac:02}"),
+        other => format!("{sign}{other} {whole_str}.{frac:02}"),
+    }
+}
+
+fn format_thousands(n: u64) -> String {
+    let s = n.to_string();
+    let bytes = s.as_bytes();
+    let mut out = String::with_capacity(s.len() + s.len() / 3);
+    for (i, &b) in bytes.iter().enumerate() {
+        if i > 0 && (bytes.len() - i) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(b as char);
+    }
+    out
+}
+
+fn parse_amount_number(raw: &str, zero_decimal: bool) -> Option<i64> {
+    let trimmed = raw.trim_matches(|c: char| !c.is_ascii_digit() && c != '.' && c != ',');
+    if trimmed.is_empty() || !trimmed.chars().any(|c| c.is_ascii_digit()) {
+        return None;
+    }
+    let cleaned = if trimmed.contains('.') && trimmed.contains(',') {
+        trimmed.replace(',', "")
+    } else if let Some(pos) = trimmed.rfind(',') {
+        let after = &trimmed[pos + 1..];
+        if after.len() == 2 && after.chars().all(|c| c.is_ascii_digit()) {
+            format!("{}.{}", trimmed[..pos].replace(',', ""), after)
+        } else {
+            trimmed.replace(',', "")
+        }
+    } else {
+        trimmed.to_owned()
+    };
+    let mut parts = cleaned.split('.');
+    let whole: i64 = parts.next()?.parse().ok()?;
+    let frac_part = parts.next();
+    if parts.next().is_some() {
+        return None;
+    }
+    if zero_decimal {
+        return Some(whole);
+    }
+    let cents: i64 = match frac_part {
+        None => 0,
+        Some(f) if f.len() == 1 => f.parse::<i64>().ok()? * 10,
+        Some(f) if f.len() == 2 => f.parse::<i64>().ok()?,
+        Some(_) => return None,
+    };
+    whole.checked_mul(100)?.checked_add(cents)
+}
+
+/// Extract the first clear `(currency_code, minor_units)` pair from text.
+pub fn extract_currency_amount(text: &str) -> Option<(String, i64)> {
+    let tokens: Vec<&str> = text.split_whitespace().collect();
+    for (idx, raw) in tokens.iter().enumerate() {
+        let tok = raw.trim_matches(|c: char| matches!(c, '(' | ')' | '[' | ']' | ';' | ':' | ','));
+        let sym_pair: Option<(&str, &str)> = if let Some(rest) = tok.strip_prefix('$') {
+            Some(("USD", rest))
+        } else if let Some(rest) = tok.strip_prefix('€') {
+            Some(("EUR", rest))
+        } else if let Some(rest) = tok.strip_prefix('£') {
+            Some(("GBP", rest))
+        } else if let Some(rest) = tok.strip_prefix('₪') {
+            Some(("ILS", rest))
+        } else if let Some(rest) = tok.strip_prefix('¥') {
+            Some(("JPY", rest))
+        } else {
+            None
+        };
+        if let Some((code, rest)) = sym_pair {
+            let candidate = if rest.is_empty() {
+                tokens.get(idx + 1).copied().unwrap_or("")
+            } else {
+                rest
+            };
+            if let Some(minor) = parse_amount_number(candidate, code == "JPY")
+                && minor > 0
+            {
+                return Some((code.to_owned(), minor));
+            }
+        }
+        let upper = tok.to_ascii_uppercase();
+        if matches!(
+            upper.as_str(),
+            "USD" | "EUR" | "GBP" | "ILS" | "CAD" | "AUD" | "CHF" | "JPY"
+        ) {
+            if let Some(next) = tokens.get(idx + 1)
+                && let Some(minor) = parse_amount_number(next, upper == "JPY")
+                && minor > 0
+            {
+                return Some((upper, minor));
+            }
+            if idx > 0
+                && let Some(prev) = tokens.get(idx - 1)
+                && let Some(minor) = parse_amount_number(prev, upper == "JPY")
+                && minor > 0
+            {
+                return Some((upper, minor));
+            }
+        }
+    }
+    None
+}
+
+fn extract_document_ref(subject: &str, text: &str) -> Option<String> {
+    let combined = format!("{subject} {text}");
+    let tokens: Vec<&str> = combined.split_whitespace().collect();
+    for (idx, raw) in tokens.iter().enumerate() {
+        let clean = raw.trim_matches(|c: char| matches!(c, ',' | '.' | ';' | ':' | '(' | ')'));
+        let upper = clean.to_ascii_uppercase();
+        if (upper.starts_with("INV-") || upper.starts_with("REC-") || upper.starts_with("ORD-"))
+            && clean.chars().any(|c| c.is_ascii_digit())
+        {
+            return Some(clean.to_owned());
+        }
+        let lower = clean.to_ascii_lowercase();
+        if matches!(
+            lower.as_str(),
+            "invoice" | "receipt" | "order" | "statement" | "ref"
+        ) && let Some(next) = tokens.get(idx + 1)
+        {
+            let next_clean =
+                next.trim_matches(|c: char| matches!(c, ',' | '.' | ';' | ':' | '(' | ')'));
+            let stripped = next_clean.trim_start_matches('#');
+            if !stripped.is_empty()
+                && stripped.len() <= 18
+                && stripped.chars().any(|c| c.is_ascii_digit())
+                && stripped
+                    .chars()
+                    .all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
+            {
+                let prefix = match lower.as_str() {
+                    "invoice" => "Invoice",
+                    "receipt" => "Receipt",
+                    "order" => "Order",
+                    "statement" => "Statement",
+                    _ => "Ref",
+                };
+                return Some(format!("{prefix} #{stripped}"));
+            }
+        }
+    }
+    None
+}
+
+/// Extract a concrete deadline `(unix_ts, human_label)` from subject/snippet cues such as
+/// `"due on 8 January"`, `"due Friday"`, `"before Friday"`, `"by Jan 15"`, `"due 2026-01-08"`.
+pub fn extract_deadline_from_text(
+    subject: &str,
+    text: &str,
+    reference_ts: i64,
+) -> Option<(i64, String)> {
+    let combined = format!("{subject} . {text}");
+    let lower = combined.to_ascii_lowercase();
+    const CUES: &[&str] = &[
+        "payment is due on ",
+        "payment due on ",
+        "payment due by ",
+        "payment due ",
+        "due on ",
+        "due by ",
+        "due date: ",
+        "due date ",
+        "deadline: ",
+        "deadline ",
+        "expires on ",
+        "expires ",
+        "before ",
+        "due ",
+        "by ",
+    ];
+    for cue in CUES {
+        let mut search_from = 0;
+        while let Some(rel) = lower[search_from..].find(cue) {
+            let start = search_from + rel + cue.len();
+            let tail = &combined[start..];
+            let candidate_words: Vec<&str> = tail
+                .split(|c: char| matches!(c, '.' | ',' | ';' | '!' | '?' | '\n' | '\r' | ')'))
+                .next()
+                .unwrap_or("")
+                .split_whitespace()
+                .take(4)
+                .collect();
+            for take_n in (1..=candidate_words.len()).rev() {
+                let phrase = candidate_words[..take_n].join(" ");
+                if let Some((ts, label)) = parse_deadline_phrase(&phrase, reference_ts) {
+                    return Some((ts, label));
+                }
+            }
+            search_from = start;
+        }
+    }
+    None
+}
+
+fn parse_deadline_phrase(phrase: &str, reference_ts: i64) -> Option<(i64, String)> {
+    let trimmed = phrase.trim().trim_matches(|c: char| matches!(c, ':' | '-'));
+    if trimmed.is_empty() {
+        return None;
+    }
+    let words: Vec<&str> = trimmed.split_whitespace().collect();
+    // Handle "8 January" / "8 Jan 2027" (day-before-month) as well as "Jan 8" / ISO dates.
+    if words.len() >= 2
+        && let Ok(day) = words[0]
+            .trim_end_matches("st")
+            .trim_end_matches("nd")
+            .trim_end_matches("rd")
+            .trim_end_matches("th")
+            .parse::<u32>()
+        && (1..=31).contains(&day)
+        && let Some(month) = parse_month_name(&words[1].to_ascii_lowercase())
+    {
+        let ref_dt = Local.timestamp_opt(reference_ts, 0).single()?;
+        let explicit_year = words.get(2).and_then(|y| y.parse::<i32>().ok());
+        let mut year = explicit_year.unwrap_or(ref_dt.year());
+        let mut date = chrono::NaiveDate::from_ymd_opt(year, month, day)?;
+        if explicit_year.is_none() && date < ref_dt.date_naive() - Duration::days(30) {
+            year += 1;
+            if let Some(next_year_date) = chrono::NaiveDate::from_ymd_opt(year, month, day) {
+                date = next_year_date;
+            }
+        }
+        let dt = Local
+            .from_local_datetime(&date.and_hms_opt(17, 0, 0)?)
+            .earliest()?;
+        return Some((dt.timestamp(), dt.format("%-d %b").to_string()));
+    }
+    if let Some(ts) = parse_date_range_bound(trimmed, reference_ts, true) {
+        let label = Local
+            .timestamp_opt(ts, 0)
+            .single()
+            .map(|dt| dt.format("%-d %b").to_string())
+            .unwrap_or_else(|| trimmed.to_owned());
+        return Some((ts, label));
+    }
+    if let Some((ts, _nice)) = parse_natural_datetime(trimmed, reference_ts) {
+        let label = Local
+            .timestamp_opt(ts, 0)
+            .single()
+            .map(|dt| dt.format("%a %-d %b").to_string())
+            .unwrap_or_else(|| trimmed.to_owned());
+        return Some((ts, label));
+    }
+    None
+}
+
+fn clean_vendor_name(sender_name: &str, sender_email: &str) -> String {
+    let trimmed = sender_name.trim().trim_matches('"');
+    if !trimmed.is_empty() && !trimmed.contains('@') {
+        return trimmed.to_owned();
+    }
+    let dom = domain_of(sender_email);
+    let root = dom
+        .trim_start_matches("mail.")
+        .trim_start_matches("billing.")
+        .trim_start_matches("notifications.")
+        .split('.')
+        .next()
+        .unwrap_or(&dom);
+    let mut chars = root.chars();
+    match chars.next() {
+        Some(first) => format!("{}{}", first.to_ascii_uppercase(), chars.as_str()),
+        None => sender_email.trim().to_owned(),
+    }
+}
+
+/// Extract structured Paper Trail evidence from a single message (or thread summary).
+/// Returns `None` for non-financial messages and vendor marketing promotions.
+pub fn extract_paper_trail_evidence(
+    sender_name: &str,
+    sender_email: &str,
+    subject: &str,
+    text: &str,
+    attachment_names: &[String],
+    has_attachment: bool,
+    msg_ts: i64,
+) -> Option<PaperTrailEvidence> {
+    let sender_l = normalize_email(sender_email);
+    let subject_l = subject.to_ascii_lowercase();
+    let text_l = text.to_ascii_lowercase();
+    let att_l = attachment_names.join(" ").to_ascii_lowercase();
+    let combined_text = format!("{text_l} {att_l}");
+
+    let att_is_finance = [
+        "invoice",
+        "receipt",
+        "statement",
+        "bill",
+        "tax",
+        "1099",
+        "w-8",
+        "credit",
+    ]
+    .iter()
+    .any(|h| att_l.contains(h));
+
+    if !att_is_finance && !is_paper_trail_email(&sender_l, &subject_l, &text_l) {
+        return None;
+    }
+    if is_promotional_mail(&subject_l, &text_l) && !att_is_finance {
+        return None;
+    }
+
+    let failed_charge = FAILED_CHARGE_HINTS
+        .iter()
+        .any(|h| subject_l.contains(h) || combined_text.contains(h));
+    let refund = subject_l.contains("refund")
+        || combined_text.contains("refund")
+        || subject_l.contains("credit note");
+    let is_tax = ["tax document", "1099", "w-8ben", "vat return", "taxes.gov"]
+        .iter()
+        .any(|h| subject_l.contains(h) || combined_text.contains(h) || sender_l.contains(h));
+    let is_invoice = subject_l.contains("invoice")
+        || att_l.contains("invoice")
+        || combined_text.contains("invoice #")
+        || combined_text.contains("payment is due");
+    let is_receipt = subject_l.contains("receipt")
+        || att_l.contains("receipt")
+        || combined_text.contains("payment received")
+        || combined_text.contains("we received your payment")
+        || combined_text.contains("payment confirmation");
+    let is_statement = subject_l.contains("statement") || att_l.contains("statement");
+
+    let kind = if failed_charge {
+        PaperTrailKind::FailedCharge
+    } else if refund {
+        PaperTrailKind::Refund
+    } else if is_tax {
+        PaperTrailKind::Tax
+    } else if is_invoice {
+        PaperTrailKind::Invoice
+    } else if is_receipt {
+        PaperTrailKind::Receipt
+    } else if is_statement {
+        PaperTrailKind::Statement
+    } else {
+        PaperTrailKind::Order
+    };
+
+    let amount_pair = extract_currency_amount(subject).or_else(|| extract_currency_amount(text));
+    let (currency, amount_minor) = match amount_pair {
+        Some((c, m)) => (Some(c), Some(m)),
+        None => (None, None),
+    };
+    let document_ref = extract_document_ref(subject, text);
+    let (due_ts, due_label) = match extract_deadline_from_text(subject, text, msg_ts) {
+        Some((ts, lbl)) => (Some(ts), Some(lbl)),
+        None => (None, None),
+    };
+    let has_any_att = has_attachment || !attachment_names.is_empty();
+    let missing_receipt = matches!(
+        kind,
+        PaperTrailKind::Invoice | PaperTrailKind::Receipt | PaperTrailKind::Tax
+    ) && !has_any_att
+        && (combined_text.contains("missing receipt")
+            || combined_text.contains("attach")
+            || matches!(kind, PaperTrailKind::Invoice | PaperTrailKind::Tax));
+
+    let vendor = clean_vendor_name(sender_name, sender_email);
+    let mut parts: Vec<String> = Vec::with_capacity(4);
+    parts.push(
+        document_ref
+            .clone()
+            .unwrap_or_else(|| kind.label().to_owned()),
+    );
+    if let (Some(curr), Some(amt)) = (&currency, amount_minor) {
+        parts.push(format_currency_amount(curr, amt));
+    }
+    if let Some(due) = &due_label {
+        parts.push(format!("Due {due}"));
+    }
+    if has_any_att {
+        let count = attachment_names.len().max(1);
+        parts.push(if count == 1 {
+            "Attachment".to_owned()
+        } else {
+            format!("{count} attachments")
+        });
+    } else if missing_receipt {
+        parts.push("No receipt attachment".to_owned());
+    }
+
+    Some(PaperTrailEvidence {
+        kind,
+        vendor,
+        currency,
+        amount_minor,
+        document_ref,
+        due_ts,
+        due_label,
+        failed_charge,
+        refund,
+        missing_receipt,
+        summary: parts.join(" · "),
+    })
 }
 
 pub fn snooze_until_ts(preset: SnoozePreset, now_ts: i64) -> i64 {
@@ -785,24 +1532,51 @@ pub fn send_later_ts(preset: SendLaterPreset, now_ts: i64) -> i64 {
     }
 }
 
-/// Convert a `megamail_core::cache::SubscriptionSender` list into sorted
-/// `SubscriptionItem` entries (unsubscribable first, then loudest).
+/// Canonical list identity within an account: `list:<list-id>` when a `List-Id`
+/// header is present, otherwise `from:<normalized-sender-email>`.
+pub fn subscription_list_key(list_id: Option<&str>, sender_email: &str) -> String {
+    let lid = list_id.map(str::trim).unwrap_or("");
+    if !lid.is_empty() {
+        format!("list:{}", lid.to_ascii_lowercase())
+    } else {
+        format!("from:{}", normalize_email(sender_email))
+    }
+}
+
+/// Persistent account- and List-ID-scoped subscription key (`acct:<id>:<list_key>`).
+pub fn subscription_storage_key(account_id: u32, list_key: &str) -> String {
+    format!("acct:{account_id}:{list_key}")
+}
+
+/// Convert account- and List-ID-scoped `megamail_core::cache::SubscriptionSender` rows into
+/// sorted `SubscriptionItem` entries (explicit routes first, then loudest).
 pub fn subscriptions_from_cache(
     rows: Vec<megamail_core::cache::SubscriptionSender>,
     triage: &TriageState,
+    account_labels: &HashMap<u32, String>,
 ) -> Vec<SubscriptionItem> {
     let mut items: Vec<SubscriptionItem> = rows
         .into_iter()
-        .filter(|row| {
-            !triage
-                .kept_subscriptions
-                .contains(&normalize_email(&row.address))
-        })
-        .map(|row| {
+        .filter_map(|row| {
             let route: Option<Unsubscribe> = row
                 .unsubscribe
                 .as_deref()
                 .and_then(|json| serde_json::from_str(json).ok());
+            let list_id_str = if !row.list_id.trim().is_empty() {
+                row.list_id.trim().to_ascii_lowercase()
+            } else {
+                route
+                    .as_ref()
+                    .map(|r| r.list_id.trim().to_ascii_lowercase())
+                    .unwrap_or_default()
+            };
+            let list_id = (!list_id_str.is_empty()).then_some(list_id_str);
+            let list_key = subscription_list_key(list_id.as_deref(), &row.address);
+            let storage_key = subscription_storage_key(row.account_id, &list_key);
+            if triage.is_subscription_kept(&storage_key) {
+                return None;
+            }
+
             let one_click_url = route
                 .as_ref()
                 .and_then(|r| {
@@ -811,13 +1585,70 @@ pub fn subscriptions_from_cache(
                         .filter(|u| r.in_headers && u.starts_with("https://") && safe_web_url(u))
                 })
                 .map(str::to_owned);
-            let mailto = route.as_ref().and_then(|r| r.mailto.clone());
+            let mailto = route
+                .as_ref()
+                .and_then(|r| r.mailto.as_deref().filter(|u| safe_mailto_url(u)))
+                .map(str::to_owned);
             let web_url = route
                 .as_ref()
                 .and_then(|r| r.web.as_deref().filter(|u| safe_web_url(u)))
                 .map(str::to_owned);
-            let unsubscribed = triage.is_unsubscribed(&row.address);
-            SubscriptionItem {
+
+            let sender_lower = normalize_email(&row.address);
+            let mut protected_receipt_count = 0usize;
+            let mut message_targets = Vec::with_capacity(row.messages.len());
+            let mut sample_subjects: Vec<String> = Vec::new();
+            let mut seen_subjects: HashSet<String> = HashSet::new();
+
+            for msg in row.messages {
+                let subj_lower = msg.subject.to_ascii_lowercase();
+                let prev_lower = msg.preview.to_ascii_lowercase();
+                let is_receipt = is_paper_trail_email(&sender_lower, &subj_lower, &prev_lower);
+                if is_receipt {
+                    protected_receipt_count += 1;
+                } else {
+                    let trimmed = msg.subject.trim();
+                    if !trimmed.is_empty()
+                        && sample_subjects.len() < 3
+                        && seen_subjects.insert(trimmed.to_ascii_lowercase())
+                    {
+                        sample_subjects.push(trimmed.to_owned());
+                    }
+                }
+                message_targets.push(SubscriptionMessageTarget {
+                    folder_path: msg.folder_path,
+                    uid: msg.uid,
+                    message_id: msg.message_id,
+                    is_protected_receipt: is_receipt,
+                });
+            }
+            for other in row.same_sender_other_messages {
+                let subj_lower = other.subject.to_ascii_lowercase();
+                let prev_lower = other.preview.to_ascii_lowercase();
+                if is_paper_trail_email(&sender_lower, &subj_lower, &prev_lower) {
+                    protected_receipt_count += 1;
+                }
+            }
+            if sample_subjects.is_empty() {
+                sample_subjects = row.sample_subjects;
+            }
+
+            let outcome = match triage.subscription_outcome(&storage_key).cloned() {
+                Some(SubscriptionRequestOutcome::InFlight { .. }) | None => {
+                    SubscriptionRequestOutcome::Idle
+                }
+                Some(saved) => saved,
+            };
+            let unsubscribed = outcome.is_accepted();
+            let account_label = account_labels
+                .get(&row.account_id)
+                .cloned()
+                .unwrap_or_else(|| format!("Account {}", row.account_id));
+
+            Some(SubscriptionItem {
+                key: storage_key,
+                account_id: row.account_id,
+                account_label,
                 domain: domain_of(&row.address),
                 sender_name: if row.name.trim().is_empty() {
                     row.address.clone()
@@ -825,19 +1656,30 @@ pub fn subscriptions_from_cache(
                     row.name
                 },
                 sender_email: row.address,
+                list_id,
                 count: row.count as usize,
+                folders: row.folders,
+                sample_subjects,
+                protected_receipt_count,
+                last_human_interaction_ts: row.last_human_interaction_ts,
+                last_message_ts: row.last_ts,
                 one_click_url,
                 mailto,
                 web_url,
+                message_targets,
                 selected: false,
                 unsubscribed,
-            }
+                outcome,
+            })
         })
         .collect();
     items.sort_by(|a, b| {
-        let a_has = a.one_click_url.is_some() || a.mailto.is_some() || a.web_url.is_some();
-        let b_has = b.one_click_url.is_some() || b.mailto.is_some() || b.web_url.is_some();
-        b_has.cmp(&a_has).then(b.count.cmp(&a.count))
+        b.has_route()
+            .cmp(&a.has_route())
+            .then(b.count.cmp(&a.count))
+            .then(b.last_message_ts.cmp(&a.last_message_ts))
+            .then(a.account_id.cmp(&b.account_id))
+            .then(a.key.cmp(&b.key))
     });
     items
 }
@@ -852,35 +1694,34 @@ pub fn safe_mailto_url(url: &str) -> bool {
         && megamail_core::unsubscribe::parse_mailto(url).is_some()
 }
 
-/// Execute unsubscribe for a single item in live mode:
-/// RFC 8058 one-click HTTPS POST -> real mailto callback -> safe web fallback.
-pub fn unsubscribe_one_live(
+/// Validated unsubscribe mechanism selected for a single subscription target.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum SelectedUnsubscribeRoute {
+    /// RFC 8058 HTTPS one-click POST (must execute off the UI thread).
+    OneClickPost(String),
+    /// `mailto:` unsubscribe request (must send strictly from the owning account).
+    Mailto(String),
+    /// Safe HTTPS/HTTP web page (opens browser; never marks subscription confirmed stopped).
+    WebPage(String),
+}
+
+/// Select the safest validated unsubscribe route in priority order:
+/// RFC 8058 HTTPS one-click POST -> validated `mailto:` -> safe web URL.
+pub fn select_unsubscribe_route(
     one_click_url: Option<&str>,
     mailto: Option<&str>,
     web_url: Option<&str>,
-    web_opened: &mut usize,
-    mut send_mailto: impl FnMut(&str) -> Result<&'static str, String>,
-) -> Result<&'static str, String> {
+) -> Option<SelectedUnsubscribeRoute> {
     if let Some(url) = one_click_url.filter(|u| u.starts_with("https://") && safe_web_url(u)) {
-        megamail_core::unsubscribe::one_click_post(url)?;
-        return Ok("one-click");
+        return Some(SelectedUnsubscribeRoute::OneClickPost(url.to_owned()));
     }
-    if let Some(uri) = mailto
-        && megamail_core::unsubscribe::parse_mailto(uri).is_some()
-    {
-        return send_mailto(uri);
+    if let Some(uri) = mailto.filter(|u| safe_mailto_url(u)) {
+        return Some(SelectedUnsubscribeRoute::Mailto(uri.to_owned()));
     }
     if let Some(url) = web_url.filter(|u| safe_web_url(u)) {
-        if *web_opened >= MAX_WEB_OPEN_BATCH {
-            return Err(format!(
-                "Stopped after {MAX_WEB_OPEN_BATCH} browser tabs; unsubscribe the remaining web senders next."
-            ));
-        }
-        open_external_url(url)?;
-        *web_opened += 1;
-        return Ok("web");
+        return Some(SelectedUnsubscribeRoute::WebPage(url.to_owned()));
     }
-    Err("No supported unsubscribe method found for this sender.".into())
+    None
 }
 
 pub fn open_external_url(url: &str) -> Result<(), String> {
@@ -1772,6 +2613,13 @@ mod tests {
         assert!(loaded.allowed.contains("friend@example.com"));
         assert!(loaded.trusted_images.contains("shop@example.com"));
         assert_eq!(loaded.snoozed.get("thread-9"), Some(&1_900_000_000));
+        let before = std::fs::read(&path).unwrap();
+        t.pinned_threads.insert("x".repeat(MAX_BYTES as usize));
+        assert!(t.save_to(&path).is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), before);
+        std::fs::write(&path, b"{").unwrap();
+        assert!(TriageState::load_from(&path).save_to(&path).is_err());
+        assert_eq!(std::fs::read(&path).unwrap(), b"{");
         let _ = std::fs::remove_dir_all(&dir);
     }
 
@@ -1910,5 +2758,259 @@ mod tests {
         assert!(to >= now);
         assert!(parse_date_range_bound("7d", now, false).is_some());
         assert!(parse_date_range_bound("Dec 20", now, false).is_some());
+    }
+
+    #[test]
+    fn waiting_ignores_ooo_and_old_sync_and_clears_on_real_reply() {
+        let mut triage = TriageState::default();
+        let sent_ts = 1_767_000_000;
+        let self_emails = vec!["support@matari-audio.com".to_owned()];
+        triage.mark_waiting(
+            "t-quote",
+            Some("<msg-1@matari-audio.com>".into()),
+            sent_ts,
+            Some(sent_ts + 86_400),
+        );
+
+        // Older synced message after restart must NOT clear Waiting.
+        assert!(!triage.on_inbound_message(
+            "t-quote",
+            "lena@example.org",
+            "Re: Studio license",
+            "Earlier message",
+            sent_ts - 600,
+            &self_emails,
+        ));
+        assert!(triage.commitment("t-quote").is_some_and(|c| c.waiting));
+
+        // Out-of-office / auto-reply must NOT clear Waiting.
+        assert!(!triage.on_inbound_message(
+            "t-quote",
+            "lena@example.org",
+            "Automatic reply: Out of office",
+            "I am currently out of the office until Monday.",
+            sent_ts + 1200,
+            &self_emails,
+        ));
+        assert!(triage.commitment("t-quote").is_some_and(|c| c.waiting));
+
+        // Self copy must NOT clear Waiting.
+        assert!(!triage.on_inbound_message(
+            "t-quote",
+            "support@matari-audio.com",
+            "Re: Studio license",
+            "Sent copy",
+            sent_ts + 1500,
+            &self_emails,
+        ));
+        assert!(triage.commitment("t-quote").is_some_and(|c| c.waiting));
+
+        // Later genuine customer response clears Waiting and reminder.
+        assert!(triage.on_inbound_message(
+            "t-quote",
+            "lena@example.org",
+            "Re: Studio license",
+            "Approved for six seats!",
+            sent_ts + 3600,
+            &self_emails,
+        ));
+        assert!(triage.commitment("t-quote").is_some_and(|c| !c.waiting));
+        assert!(!triage.reminders.contains_key("t-quote"));
+    }
+
+    #[test]
+    fn paper_trail_extracts_currency_due_rejects_promos_and_separates_reviewed_paid() {
+        let now = Local
+            .with_ymd_and_hms(2026, 12, 29, 9, 0, 0)
+            .single()
+            .unwrap()
+            .timestamp();
+
+        // Same vendor's promotion must NOT be treated as Paper Trail.
+        assert!(!is_paper_trail_email(
+            "billing@stripe.com",
+            "Black Friday: 50% off new tools",
+            "Limited time offer, shop now"
+        ));
+        assert!(
+            extract_paper_trail_evidence(
+                "Stripe",
+                "billing@stripe.com",
+                "Black Friday: 50% off new tools",
+                "Limited time offer, shop now",
+                &[],
+                false,
+                now
+            )
+            .is_none()
+        );
+
+        // Invoice with Euro amount and due date extracts exact minor units & deadline.
+        let ev = extract_paper_trail_evidence(
+            "Northwind",
+            "billing@example.org",
+            "December invoice #1204 · €240",
+            "Your invoice is ready. Payment is due on 8 January.",
+            &["northwind-1204.pdf".into()],
+            true,
+            now,
+        )
+        .expect("invoice evidence");
+        assert_eq!(ev.kind, PaperTrailKind::Invoice);
+        assert_eq!(ev.currency.as_deref(), Some("EUR"));
+        assert_eq!(ev.amount_minor, Some(24_000));
+        assert_eq!(ev.document_ref.as_deref(), Some("Invoice #1204"));
+        assert!(ev.due_ts.is_some());
+        assert!(!ev.missing_receipt);
+
+        // Reviewed and Paid states are strictly distinct.
+        let mut triage = TriageState::default();
+        assert!(triage.toggle_paper_trail_reviewed("t-inv"));
+        assert!(triage.is_paper_trail_reviewed("t-inv"));
+        assert!(!triage.is_paper_trail_paid("t-inv"));
+        assert!(triage.toggle_paper_trail_paid("t-inv"));
+        assert!(triage.is_paper_trail_paid("t-inv"));
+        assert!(!triage.toggle_paper_trail_reviewed("t-inv"));
+        assert!(!triage.is_paper_trail_reviewed("t-inv"));
+        assert!(triage.is_paper_trail_paid("t-inv"));
+    }
+
+    #[test]
+    fn subscriptions_from_cache_scopes_by_account_list_and_truthful_outcomes() {
+        use megamail_core::cache::{SubscriptionMessageRef, SubscriptionSender};
+
+        let unsub_json = serde_json::to_string(&Unsubscribe {
+            one_click: Some("https://acme.com/unsub/weekly".into()),
+            mailto: None,
+            reply: None,
+            web: Some("https://acme.com/prefs".into()),
+            list_id: "weekly.acme.com".into(),
+            in_headers: true,
+        })
+        .unwrap();
+
+        let rows = vec![
+            SubscriptionSender {
+                address: "updates@acme.com".into(),
+                name: "Acme Updates".into(),
+                account_id: 1,
+                list_id: "weekly.acme.com".into(),
+                count: 2,
+                last_ts: 1_700_000_200,
+                unsubscribe: Some(unsub_json.clone()),
+                folders: vec!["INBOX".into()],
+                sample_subjects: vec!["Weekly Digest #1".into()],
+                messages: vec![SubscriptionMessageRef {
+                    folder_path: "INBOX".into(),
+                    uid: 10,
+                    message_id: "<w1@acme.com>".into(),
+                    subject: "Weekly Digest #1".into(),
+                    preview: "Top stories".into(),
+                }],
+                same_sender_other_messages: vec![SubscriptionMessageRef {
+                    folder_path: "INBOX".into(),
+                    uid: 11,
+                    message_id: "<inv1@acme.com>".into(),
+                    subject: "Invoice #1042 - $299.00".into(),
+                    preview: "Payment receipt attached".into(),
+                }],
+                last_human_interaction_ts: Some(1_700_000_180),
+            },
+            SubscriptionSender {
+                address: "updates@acme.com".into(),
+                name: "Acme Updates".into(),
+                account_id: 2,
+                list_id: "weekly.acme.com".into(),
+                count: 1,
+                last_ts: 1_700_000_100,
+                unsubscribe: Some(unsub_json),
+                folders: vec!["INBOX".into()],
+                sample_subjects: vec!["Weekly Digest #1".into()],
+                messages: vec![SubscriptionMessageRef {
+                    folder_path: "INBOX".into(),
+                    uid: 20,
+                    message_id: "<w2@acme.com>".into(),
+                    subject: "Weekly Digest #1".into(),
+                    preview: "Top stories".into(),
+                }],
+                same_sender_other_messages: vec![],
+                last_human_interaction_ts: None,
+            },
+        ];
+
+        let mut triage = TriageState::default();
+        let k1 = subscription_storage_key(
+            1,
+            &subscription_list_key(Some("weekly.acme.com"), "updates@acme.com"),
+        );
+        let k2 = subscription_storage_key(
+            2,
+            &subscription_list_key(Some("weekly.acme.com"), "updates@acme.com"),
+        );
+        triage.set_subscription_outcome(
+            &k1,
+            SubscriptionRequestOutcome::WebOpened {
+                url: "https://acme.com/prefs".into(),
+                at_ts: 1_700_000_250,
+            },
+        );
+        triage.set_subscription_outcome(
+            &k2,
+            SubscriptionRequestOutcome::Accepted {
+                route: "one-click".into(),
+                at_ts: 1_700_000_260,
+            },
+        );
+
+        let labels = HashMap::from([(1, "Support".into()), (2, "Personal".into())]);
+        let items = subscriptions_from_cache(rows, &triage, &labels);
+        assert_eq!(items.len(), 2);
+
+        let a1 = items.iter().find(|i| i.account_id == 1).expect("acct 1");
+        assert_eq!(a1.key, k1);
+        assert_eq!(a1.account_label, "Support");
+        assert_eq!(a1.protected_receipt_count, 1);
+        assert_eq!(a1.last_human_interaction_ts, Some(1_700_000_180));
+        assert!(
+            !a1.unsubscribed,
+            "WebOpened must never mark a subscription as unsubscribed"
+        );
+        assert!(matches!(
+            a1.outcome,
+            SubscriptionRequestOutcome::WebOpened { .. }
+        ));
+
+        let a2 = items.iter().find(|i| i.account_id == 2).expect("acct 2");
+        assert_eq!(a2.key, k2);
+        assert_eq!(a2.account_label, "Personal");
+        assert_eq!(a2.protected_receipt_count, 0);
+        assert!(
+            a2.unsubscribed,
+            "Accepted outcome marks subscription unsubscribed"
+        );
+    }
+
+    #[test]
+    fn select_unsubscribe_route_enforces_safe_schemes_and_priority() {
+        assert_eq!(
+            select_unsubscribe_route(
+                Some("http://insecure.example/unsub"),
+                Some("mailto:leave@example.com?subject=unsubscribe"),
+                Some("https://example.com/prefs"),
+            ),
+            Some(SelectedUnsubscribeRoute::Mailto(
+                "mailto:leave@example.com?subject=unsubscribe".into()
+            )),
+            "one-click POST must require https://"
+        );
+        assert_eq!(
+            select_unsubscribe_route(
+                None,
+                Some("mailto:not-an-address"),
+                Some("javascript:alert(1)")
+            ),
+            None,
+            "unsafe or malformed routes must resolve to None"
+        );
     }
 }

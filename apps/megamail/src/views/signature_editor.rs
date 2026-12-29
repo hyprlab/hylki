@@ -7,14 +7,15 @@ use std::collections::VecDeque;
 use std::collections::hash_map::DefaultHasher;
 use std::hash::{Hash as _, Hasher as _};
 use std::rc::Rc;
+use std::time::Duration;
 
 use gpui_kit::component::Sizable as _;
 use gpui_kit::component::clipboard::Clipboard;
-use gpui_kit::component::input::{Input, InputState, Textarea, TextareaState};
+use gpui_kit::component::input::{Input, InputEvent, InputState, Textarea, TextareaState};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
-    App, AppContext as _, Div, Entity, InteractiveElement as _, ParentElement as _,
-    StatefulInteractiveElement as _, Styled as _, Window, div, img, px,
+    App, AppContext as _, Context, Div, Entity, InteractiveElement as _, ParentElement as _,
+    StatefulInteractiveElement as _, Styled as _, Subscription, Task, Window, div, img, px,
 };
 
 use crate::store::{ComposeFont, EmailSignature, QuickSnippet, SignatureStyle, TextAlign};
@@ -138,13 +139,13 @@ pub const SIG_ACCENT_HEXES: [&str; 6] = [
     "#18181B", // Obsidian Ink
 ];
 
-/// Generate a monotonic Unix-timestamp identifier with a domain prefix (`sig-` / `tpl-`).
+/// Include subsecond precision so consecutive Save as new actions cannot overwrite a preset.
 pub fn make_timestamp_id(prefix: &str) -> String {
-    let secs = std::time::SystemTime::now()
+    let timestamp = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
+        .map(|d| d.as_nanos())
         .unwrap_or(1);
-    format!("{prefix}-{secs}")
+    format!("{prefix}-{timestamp}")
 }
 
 /// Build a compact single-line summary for a saved [`EmailSignature`] card.
@@ -163,21 +164,19 @@ pub fn signature_subtitle(sig: &EmailSignature) -> String {
     }
 }
 
-/// Render a real pixel-accurate Blitz HTML/CSS preview of an [`EmailSignature`]
-/// (including embedded PNG/SVG logos, brand colors, tables, and borders) inside a
-/// scrollable paper-light or auto-dark card. Caches rendered tiles by signature content
-/// hash and quantized width so unchanged frames skip HTML generation & Blitz layout/paint.
-pub fn render_live_signature_surface(
-    sig: &EmailSignature,
+#[derive(Default)]
+struct SignatureProof {
+    request: Option<(u64, f32, f32, bool, BlitzThemeColors)>,
+    task: Option<Task<()>>,
+    tiles: Vec<RenderedTile>,
+}
+
+fn render_live_signature_surface(
+    tiles: &[RenderedTile],
     tokens: &S2Tokens,
-    css_width: f32,
-    scale: f32,
     dark_preview: bool,
     max_height_px: f32,
 ) -> Div {
-    let (sig_hash, tiles) =
-        cached_signature_preview_tiles(sig, css_width, scale, dark_preview, tokens.blitz_theme());
-
     let paper_bg = if dark_preview {
         tokens.surface(SurfaceLayer::Layer2)
     } else {
@@ -194,7 +193,7 @@ pub fn render_live_signature_surface(
         let w = tile.css_w;
         let h = tile.css_h;
         tile_col = tile_col.child(
-            img(tile.image)
+            img(tile.image.clone())
                 .w(px(w))
                 .h(px(h))
                 .max_w_full()
@@ -210,7 +209,7 @@ pub fn render_live_signature_surface(
         .border_color(tokens.border)
         .child(
             div()
-                .id(("sig-live-preview-scroll", sig_hash))
+                .id("sig-live-preview-scroll")
                 .w_full()
                 .min_h(px(min_h))
                 .max_h(px(max_h))
@@ -222,6 +221,7 @@ pub fn render_live_signature_surface(
 
 /// Shared form controller for creating and editing structured or custom HTML signatures.
 pub struct SignatureForm {
+    proof: Rc<RefCell<SignatureProof>>,
     pub sig_edit_id: Option<String>,
     pub style: SignatureStyle,
     pub accent_hex: String,
@@ -250,6 +250,7 @@ impl SignatureForm {
         });
 
         Self {
+            proof: Default::default(),
             sig_edit_id: None,
             style: SignatureStyle::AccentBar,
             accent_hex: SIG_ACCENT_HEXES[0].to_owned(),
@@ -265,11 +266,37 @@ impl SignatureForm {
         }
     }
 
+    pub(super) fn observe_changes<T: 'static>(
+        &self,
+        subscriptions: &mut Vec<Subscription>,
+        cx: &mut Context<T>,
+    ) {
+        for input in [
+            &self.name,
+            &self.full_name,
+            &self.role,
+            &self.company,
+            &self.website,
+            &self.tagline,
+        ] {
+            subscriptions.push(cx.subscribe(input, |_, _, ev: &InputEvent, cx| {
+                if matches!(ev, InputEvent::Change) {
+                    cx.notify();
+                }
+            }));
+        }
+        subscriptions.push(cx.subscribe(&self.raw_html, |_, _, ev: &InputEvent, cx| {
+            if matches!(ev, InputEvent::Change) {
+                cx.notify();
+            }
+        }));
+    }
+
     /// Populate all fields from an existing [`EmailSignature`].
     pub fn load(&mut self, sig: &EmailSignature, window: &mut Window, cx: &mut App) {
         self.sig_edit_id = Some(sig.id.clone());
         self.style = sig.style;
-        self.show_html_code = sig.style == SignatureStyle::CustomHtml;
+        self.show_html_code = false;
         self.accent_hex = sig.accent_hex.clone();
         let (n, f, r, c, w, t, h) = (
             sig.name.clone(),
@@ -332,7 +359,7 @@ impl SignatureForm {
         on_pick: impl Fn(SignatureStyle, &mut App) + 'static,
     ) -> Div {
         let cb = Rc::new(on_pick);
-        let mut row = row_bond(tokens);
+        let mut row = row_bond(tokens).flex_wrap();
         for st in SignatureStyle::ALL {
             let cb_st = cb.clone();
             row = row.child(action_btn(
@@ -393,12 +420,12 @@ impl SignatureForm {
     /// Render live Blitz visual preview card (with Light/Dark + Show HTML code toggles)
     /// directly ABOVE structured fields & HTML/CSS source editor.
     #[allow(clippy::too_many_arguments)]
-    pub fn render_live_studio(
+    pub fn render_live_studio<T: 'static>(
         &self,
         id_prefix: &'static str,
         tokens: &S2Tokens,
         window: &Window,
-        cx: &App,
+        cx: &mut Context<T>,
         preview_width: f32,
         html_editor_h: f32,
         on_toggle_dark: impl Fn(&mut App) + 'static,
@@ -407,9 +434,10 @@ impl SignatureForm {
         let live_sig = self.to_signature(cx);
         let scale = window.scale_factor();
         let dark = self.preview_dark;
-        let show_code = self.show_html_code || self.style == SignatureStyle::CustomHtml;
+        let show_code = self.show_html_code;
 
         let preview_header = div()
+            .flex_wrap()
             .w_full()
             .flex()
             .flex_row()
@@ -421,7 +449,7 @@ impl SignatureForm {
                     .text_size(px(tokens.text(TYPE_DETAIL)))
                     .font_weight(WEIGHT_MEDIUM)
                     .text_color(tokens.text_secondary)
-                    .child("LIVE EMAIL PREVIEW"),
+                    .child("Preview"),
             )
             .child(
                 row_bond(tokens)
@@ -430,7 +458,7 @@ impl SignatureForm {
                         tokens,
                         ButtonTone::Quiet,
                         None,
-                        Some(if dark { "Dark Paper" } else { "Light Paper" }),
+                        Some(if dark { "Dark" } else { "Light" }),
                         Some("Preview how signature looks on light vs dark email clients"),
                         dark,
                         move |_, cx| on_toggle_dark(cx),
@@ -440,15 +468,48 @@ impl SignatureForm {
                         tokens,
                         ButtonTone::Quiet,
                         None,
-                        Some(if show_code { "Hide HTML" } else { "HTML Code" }),
+                        Some(if show_code { "Hide source" } else { "Source" }),
                         Some("Show or edit raw HTML/CSS signature code"),
                         show_code,
                         move |_, cx| on_toggle_code(cx),
                     )),
             );
 
+        let mode = if dark {
+            ThemeMode::Dark
+        } else {
+            ThemeMode::Light
+        };
+        let paper = S2Tokens::for_mode(mode);
+        let theme = paper.blitz_theme();
+        let width = quantize_blitz_width(preview_width);
+        let key = (signature_content_hash(&live_sig), width, scale, dark, theme);
+        if self.proof.borrow().request != Some(key) {
+            let weak = Rc::downgrade(&self.proof);
+            let sig = live_sig.clone();
+            let bg = cx.background_executor().clone();
+            let mut proof = self.proof.borrow_mut();
+            proof.request = Some(key);
+            proof.tiles.clear();
+            proof.task = Some(cx.spawn(async move |owner, cx| {
+                bg.timer(Duration::from_millis(90)).await;
+                let (_, tiles) = bg
+                    .spawn(async move {
+                        cached_signature_preview_tiles(&sig, width, scale, dark, theme)
+                    })
+                    .await;
+                if let Some(proof) = weak.upgrade() {
+                    let mut proof = proof.borrow_mut();
+                    if proof.request == Some(key) {
+                        proof.tiles = tiles;
+                        drop(proof);
+                        let _ = owner.update(cx, |_, cx| cx.notify());
+                    }
+                }
+            }));
+        }
         let preview_card =
-            render_live_signature_surface(&live_sig, tokens, preview_width, scale, dark, 320.0);
+            render_live_signature_surface(&self.proof.borrow().tiles, &paper, dark, 320.);
 
         let mut col = div()
             .w_full()
@@ -490,9 +551,7 @@ impl SignatureForm {
                                 div()
                                     .text_size(px(tokens.text(TYPE_DETAIL)))
                                     .text_color(tokens.text_muted)
-                                    .child(
-                                        "Generated HTML/CSS (switch style to Custom HTML to hand-edit):",
-                                    ),
+                                    .child("Generated HTML · Choose Custom HTML to edit"),
                             )
                             .child(
                                 Clipboard::new("sig-copy-generated-html")
@@ -504,8 +563,9 @@ impl SignatureForm {
                     .child(
                         div()
                             .w_full()
+                            .id("signature-generated-source")
                             .max_h(px(120.0))
-                            .overflow_hidden()
+                            .overflow_y_scroll()
                             .px(px(SP_12))
                             .py(px(SP_8))
                             .rounded(px(RADIUS_MD))
@@ -525,19 +585,43 @@ impl SignatureForm {
     /// Render all structured fields plus the conditional `CustomHtml` source editor.
     pub fn render_fields(&self, tokens: &S2Tokens, html_editor_h: f32) -> Div {
         let inputs = [
-            &self.name,
-            &self.full_name,
-            &self.role,
-            &self.company,
-            &self.website,
-            &self.tagline,
+            ("Signature name", &self.name),
+            ("Full name", &self.full_name),
+            ("Role", &self.role),
+            ("Company", &self.company),
+            ("Website", &self.website),
+            ("Tagline", &self.tagline),
         ];
         let mut grid = div().w_full().flex().flex_row().flex_wrap().gap(px(SP_6));
-        for input in inputs {
-            grid = grid.child(input_shell(
-                tokens,
-                Input::new(input).appearance(false).bordered(false),
-            ));
+        for (label, input) in inputs {
+            if self.style == SignatureStyle::CustomHtml && input != &self.name {
+                continue;
+            }
+            grid = grid.child(
+                div()
+                    .flex_1()
+                    .min_w(px(160.))
+                    .flex()
+                    .flex_col()
+                    .gap(px(SP_4))
+                    .child(
+                        div()
+                            .text_size(px(tokens.text(TYPE_DETAIL)))
+                            .text_color(tokens.text_secondary)
+                            .child(label),
+                    )
+                    .child(
+                        input_shell(
+                            tokens,
+                            Input::new(input)
+                                .aria_label(label)
+                                .appearance(false)
+                                .bordered(false),
+                        )
+                        .flex_none()
+                        .w_full(),
+                    ),
+            );
         }
 
         div()
@@ -546,33 +630,36 @@ impl SignatureForm {
             .flex_col()
             .gap(px(SP_6))
             .child(grid)
-            .when(self.style == SignatureStyle::CustomHtml, |el| {
-                el.child(
-                    div()
-                        .w_full()
-                        .flex()
-                        .flex_col()
-                        .gap(px(SP_4))
-                        .child(
-                            div()
-                                .text_size(px(tokens.text(TYPE_DETAIL)))
-                                .text_color(tokens.text_muted)
-                                .child("Custom HTML/CSS Footer Source (supports inline CSS, tables, images & data-URI logos):"),
-                        )
-                        .child(
-                            input_shell(
-                                tokens,
-                                Textarea::new(&self.raw_html)
-                                    .appearance(false)
-                                    .bordered(false)
-                                    .h(px(html_editor_h)),
-                            )
+            .when(
+                self.style == SignatureStyle::CustomHtml && self.show_html_code,
+                |el| {
+                    el.child(
+                        div()
                             .w_full()
-                            .min_w_0()
-                            .p_0(),
-                        ),
-                )
-            })
+                            .flex()
+                            .flex_col()
+                            .gap(px(SP_4))
+                            .child(
+                                div()
+                                    .text_size(px(tokens.text(TYPE_DETAIL)))
+                                    .text_color(tokens.text_muted)
+                                    .child("Custom HTML and inline CSS"),
+                            )
+                            .child(
+                                input_shell(
+                                    tokens,
+                                    Textarea::new(&self.raw_html)
+                                        .appearance(false)
+                                        .bordered(false)
+                                        .h(px(html_editor_h)),
+                                )
+                                .w_full()
+                                .min_w_0()
+                                .p_0(),
+                            ),
+                    )
+                },
+            )
     }
 }
 

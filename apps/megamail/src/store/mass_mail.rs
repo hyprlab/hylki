@@ -1,10 +1,13 @@
 //! Personalized one-to-one mail. Preview, preflight and delivery use the same renderer.
 use std::collections::{BTreeMap, BTreeSet, HashSet};
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 
 use super::{ComposeDraft, EmailSignature, avatars};
+
+mod journal;
+pub(crate) use journal::{CampaignJournal, Progress};
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -536,7 +539,7 @@ pub fn parse_mass_recipients(raw: &str) -> Vec<MassRecipient> {
     parse_recipients_detailed(raw).recipients
 }
 
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum MassPacing {
     Instant,
     #[default]
@@ -559,7 +562,7 @@ impl MassPacing {
     }
 }
 
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum RecipientSendState {
     Queued,
     Sending {
@@ -573,7 +576,11 @@ pub enum RecipientSendState {
     Unconfirmed(String),
 }
 
+#[derive(Serialize, Deserialize)]
 pub struct MassCampaignRun {
+    pub nonce: String,
+    pub started_at: i64,
+    pub sender: String,
     pub id: u64,
     pub account_id: u32,
     pub draft: ComposeDraft,
@@ -581,11 +588,20 @@ pub struct MassCampaignRun {
     pub statuses: Vec<RecipientSendState>,
     pub paused: bool,
     pub cancelled: bool,
+    #[serde(skip)]
     pub next_idx: usize,
-    pub started_at: Instant,
 }
 
 impl MassCampaignRun {
+    // Stable across restarts and explicit retries, including before any row is sent.
+    pub fn message_id(&self, idx: usize) -> String {
+        let host = self
+            .sender
+            .rsplit_once('@')
+            .map_or("localhost", |(_, host)| host);
+        format!("megamail-campaign-{}-{idx}@{host}", self.nonce)
+    }
+
     pub fn pending(&self) -> bool {
         self.statuses.iter().any(|s| {
             matches!(

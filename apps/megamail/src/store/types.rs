@@ -119,22 +119,6 @@ pub enum SortMode {
     GroupBySender,
 }
 
-impl SortMode {
-    pub const ALL: [SortMode; 3] = [
-        SortMode::Newest,
-        SortMode::UnreadFirst,
-        SortMode::GroupBySender,
-    ];
-
-    pub fn label(&self) -> &'static str {
-        match self {
-            SortMode::Newest => "Newest first",
-            SortMode::UnreadFirst => "Unread first",
-            SortMode::GroupBySender => "Group by sender",
-        }
-    }
-}
-
 /// Semantic email-type bundling mode for the thread list.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum GroupMode {
@@ -142,34 +126,6 @@ pub enum GroupMode {
     None,
     ByTypeNewest,
     ByTypeCount,
-}
-
-impl GroupMode {
-    pub const ALL: [GroupMode; 3] = [
-        GroupMode::None,
-        GroupMode::ByTypeNewest,
-        GroupMode::ByTypeCount,
-    ];
-
-    pub fn label(&self) -> &'static str {
-        match self {
-            GroupMode::None => "No grouping",
-            GroupMode::ByTypeNewest => "Group by type (Newest)",
-            GroupMode::ByTypeCount => "Group by type (Count)",
-        }
-    }
-
-    pub fn short_label(&self) -> &'static str {
-        match self {
-            GroupMode::None => "Group",
-            GroupMode::ByTypeNewest => "By type",
-            GroupMode::ByTypeCount => "By count",
-        }
-    }
-
-    pub fn is_bundled(self) -> bool {
-        !matches!(self, GroupMode::None)
-    }
 }
 
 /// Time-range filter for visible threads and bundle totals.
@@ -323,6 +279,19 @@ impl ThemePreset {
     }
 }
 
+/// Minimum allowed UI corner radius (sharp corners, px).
+pub const MIN_CORNER_RADIUS: u8 = 0;
+/// Maximum allowed UI corner radius (soft rounded corners, px).
+pub const MAX_CORNER_RADIUS: u8 = 24;
+/// Default UI corner radius matching Spectrum 2 `RADIUS_MD` (`8px`).
+pub const DEFAULT_CORNER_RADIUS: u8 = 8;
+
+/// Clamp a user-supplied corner radius into `[MIN_CORNER_RADIUS, MAX_CORNER_RADIUS]`.
+#[inline]
+pub fn clamp_corner_radius(radius: u8) -> u8 {
+    radius.clamp(MIN_CORNER_RADIUS, MAX_CORNER_RADIUS)
+}
+
 /// User-defined hex color palette used when [`ThemePreset::Custom`] is active.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
@@ -342,6 +311,76 @@ impl Default for CustomThemeColors {
             accent: "#7C6FFF".into(),
             text_primary: "#F3F4F8".into(),
             border: "#2E3347".into(),
+        }
+    }
+}
+
+/// Named, versioned appearance entry stored in the user's local theme library.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct NamedTheme {
+    pub version: u8,
+    pub id: String,
+    pub name: String,
+    pub colors: CustomThemeColors,
+    pub corner_radius: u8,
+    pub density: Density,
+    pub ui_scale: UiScale,
+}
+
+impl Default for NamedTheme {
+    fn default() -> Self {
+        Self {
+            version: 1,
+            id: String::new(),
+            name: String::new(),
+            colors: CustomThemeColors::default(),
+            corner_radius: DEFAULT_CORNER_RADIUS,
+            density: Density::Comfortable,
+            ui_scale: UiScale::Default,
+        }
+    }
+}
+
+impl NamedTheme {
+    /// Build a versioned [`NamedTheme`] with a normalized slug ID derived from `name`.
+    pub fn new(
+        id: String,
+        name: String,
+        colors: CustomThemeColors,
+        corner_radius: u8,
+        density: Density,
+        ui_scale: UiScale,
+    ) -> Self {
+        Self {
+            version: 1,
+            id,
+            name,
+            colors,
+            corner_radius: clamp_corner_radius(corner_radius),
+            density,
+            ui_scale,
+        }
+    }
+
+    /// Generate a stable ASCII slug prefix for a theme display name.
+    pub fn slug_for_name(name: &str) -> String {
+        let mut slug = String::new();
+        let mut prev_dash = false;
+        for ch in name.trim().chars() {
+            if ch.is_ascii_alphanumeric() {
+                slug.push(ch.to_ascii_lowercase());
+                prev_dash = false;
+            } else if !prev_dash && !slug.is_empty() {
+                slug.push('-');
+                prev_dash = true;
+            }
+        }
+        let trimmed = slug.trim_end_matches('-');
+        if trimmed.is_empty() {
+            "theme".to_owned()
+        } else {
+            trimmed.to_owned()
         }
     }
 }
@@ -505,7 +544,7 @@ impl SnoozePreset {
     }
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SendLaterPreset {
     InOneHour,
     TomorrowMorning,
@@ -540,6 +579,7 @@ pub enum DmarcStatus {
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 pub struct AccountSummary {
+    pub aliases: Vec<String>,
     pub id: String,
     pub label: String,
     pub email: String,
@@ -685,9 +725,20 @@ pub struct AttachmentMeta {
     pub size_bytes: usize,
 }
 
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MessageSource {
+    pub account_id: u32,
+    pub folder: String,
+    pub uid: u32,
+}
+
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 pub struct MessageItem {
+    pub source: Option<MessageSource>,
+    pub reply_to: String,
+    pub references: String,
+    pub body_loaded: bool,
     pub uid: u32,
     pub message_id: String,
     pub sender_name: String,
@@ -728,9 +779,24 @@ pub struct ThreadDetail {
     pub avatar_path: Option<std::path::PathBuf>,
 }
 
+impl ThreadDetail {
+    pub fn primary_index(&self) -> Option<usize> {
+        self.messages
+            .iter()
+            .rposition(|m| !m.collapsed)
+            .or_else(|| self.messages.len().checked_sub(1))
+    }
+}
+
 #[allow(dead_code)]
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ComposeDraft {
+    #[serde(default)]
+    pub source: Option<MessageSource>,
+    pub message_signature: Option<super::EmailSignature>,
+    pub references: String,
+    pub reply_target: Option<String>,
+    pub reply_warning: Option<String>,
     pub id: String,
     pub account_id: String,
     pub to: String,
@@ -756,18 +822,149 @@ pub struct ComposeDraft {
     pub remind_at_ts: Option<i64>,
 }
 
+/// Explicit primary unsubscribe route for a subscription.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SubscriptionRoute {
+    OneClickPost,
+    Mailto,
+    WebPage,
+    None,
+}
+
+/// Truthful outcome of an unsubscribe request for one account- and List-ID-scoped subscription.
+/// Never conflates opening a web page or queuing a `mailto:` request with server acceptance.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum SubscriptionRequestOutcome {
+    #[default]
+    Idle,
+    InFlight {
+        route: String,
+    },
+    WebOpened {
+        url: String,
+        at_ts: i64,
+    },
+    RequestQueued {
+        route: String,
+        at_ts: i64,
+    },
+    Accepted {
+        route: String,
+        at_ts: i64,
+    },
+    Failed {
+        error: String,
+        at_ts: i64,
+    },
+}
+
+impl SubscriptionRequestOutcome {
+    pub fn is_accepted(&self) -> bool {
+        matches!(self, Self::Accepted { .. })
+    }
+
+    pub fn is_in_flight(&self) -> bool {
+        matches!(self, Self::InFlight { .. } | Self::RequestQueued { .. })
+    }
+}
+
+/// One frozen message identity belonging to a subscription in a single account.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SubscriptionMessageTarget {
+    pub folder_path: String,
+    pub uid: u32,
+    pub message_id: String,
+    pub is_protected_receipt: bool,
+}
+
 #[allow(dead_code)]
 #[derive(Clone, Debug)]
 pub struct SubscriptionItem {
+    /// Persistent account- and list-scoped key (`acct:<id>:list:<id>` or `acct:<id>:from:<addr>`).
+    pub key: String,
+    pub account_id: u32,
+    pub account_label: String,
     pub sender_email: String,
     pub sender_name: String,
     pub domain: String,
+    /// Lowercased `List-Id` when declared by the list; `None` when keyed by sender address.
+    pub list_id: Option<String>,
     pub count: usize,
+    pub folders: Vec<String>,
+    pub sample_subjects: Vec<String>,
+    /// Receipts/invoices from this subscription or same sender in this account kept protected from cleanup.
+    pub protected_receipt_count: usize,
+    /// Timestamp of most recent Sent message from this account to this sender.
+    pub last_human_interaction_ts: Option<i64>,
+    pub last_message_ts: i64,
     pub one_click_url: Option<String>,
     pub mailto: Option<String>,
     pub web_url: Option<String>,
+    /// Frozen cached message identities belonging to this `(account_id, list_key)`.
+    pub message_targets: Vec<SubscriptionMessageTarget>,
     pub selected: bool,
+    /// True ONLY when an unsubscribe request was genuinely confirmed accepted.
     pub unsubscribed: bool,
+    pub outcome: SubscriptionRequestOutcome,
+}
+
+impl SubscriptionItem {
+    pub fn primary_route(&self) -> SubscriptionRoute {
+        if self.one_click_url.is_some() {
+            SubscriptionRoute::OneClickPost
+        } else if self.mailto.is_some() {
+            SubscriptionRoute::Mailto
+        } else if self.web_url.is_some() {
+            SubscriptionRoute::WebPage
+        } else {
+            SubscriptionRoute::None
+        }
+    }
+
+    pub fn has_route(&self) -> bool {
+        self.primary_route() != SubscriptionRoute::None
+    }
+}
+
+/// Action chosen for a reviewed, frozen subscription cleanup plan.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum CleanupAction {
+    Archive,
+    Trash,
+}
+
+/// One exact thread target frozen inside a subscription cleanup review plan.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CleanupTargetThread {
+    pub thread_id: String,
+    pub account_id: u32,
+    pub folder_path: String,
+    pub uids: Vec<u32>,
+}
+
+/// One frozen account- and List-ID-scoped target summary inside a cleanup plan.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct CleanupScopeSummary {
+    pub account_id: u32,
+    pub account_label: String,
+    pub sender_email: String,
+    pub sender_name: String,
+    pub list_id: Option<String>,
+    pub folders: Vec<String>,
+    pub sample_subjects: Vec<String>,
+    pub target_threads: Vec<CleanupTargetThread>,
+    pub excluded_protected_receipts: usize,
+    pub excluded_other_accounts: usize,
+    pub excluded_unmatched_list: usize,
+}
+
+/// Frozen snapshot of exact targets to inspect before any archive/trash move executes.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SubscriptionCleanupPlan {
+    pub action: CleanupAction,
+    pub scopes: Vec<CleanupScopeSummary>,
+    pub total_threads: usize,
+    pub total_messages: usize,
 }
 
 #[allow(dead_code)]
@@ -808,6 +1005,9 @@ pub struct UserPrefs {
     pub dark_mode: Option<bool>,
     pub theme_preset: ThemePreset,
     pub custom_theme: CustomThemeColors,
+    pub corner_radius: u8,
+    pub saved_themes: Vec<NamedTheme>,
+    pub active_theme_id: Option<String>,
     /// User overrides mapping action/command ID (e.g. `"archive"`, `"compose"`) -> GPUI keystroke
     /// string (e.g. `"e"`, `"ctrl-k"`, `"shift-d"`).
     pub custom_keybinds: std::collections::BTreeMap<String, String>,
@@ -830,6 +1030,9 @@ impl Default for UserPrefs {
             dark_mode: None,
             theme_preset: ThemePreset::Spectrum,
             custom_theme: CustomThemeColors::default(),
+            corner_radius: DEFAULT_CORNER_RADIUS,
+            saved_themes: Vec::new(),
+            active_theme_id: None,
             custom_keybinds: std::collections::BTreeMap::new(),
             density: Density::Comfortable,
             ui_scale: UiScale::Default,

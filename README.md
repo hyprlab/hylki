@@ -96,17 +96,48 @@ command palette listing every command with its key.
 
 Ctrl+N, Ctrl+R, Ctrl+Shift+R, Ctrl+F, Ctrl+Shift+L and F5 keep working.
 
+### Grouping, replies and Catch-up
+
+Choose **Group** and **Latest** to order senders or email types by their latest
+matching conversation. Click a group to read its newest member. Use the
+chevron to expand the list or the arrows in the reader to browse the group.
+**Focus** hides the list.
+
+Reply follows the expanded message and its Reply-To header. Verify unexpected
+addresses before sending. **Original included** controls the quoted message.
+Use Ctrl+B, Ctrl+I and Ctrl+U in the editor, **Recipient view** to inspect the
+rendered message, and **Pop out** for a resizable window. In Recipient view,
+select a unique phrase from your reply and type or format to continue in the
+editor. For repeated text, raw HTML and campaign previews, use **Edit**.
+Closing an edited
+draft parks it in **Review Queue**. Undo during the countdown restores it.
+The queue is local and holds up to 50 drafts or 2 MiB in total.
+
+**Catch-up** organizes actions, deadlines, waiting and finance from loaded mail.
+Check amounts against source documents before relying on the totals. Reviewed
+and Paid are independent. Subscription requests and moving existing mail
+are separate actions. A queued request still awaits delivery.
+
 ### Agents (MCP)
 
 `megamail mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io)
-server on stdio. It uses the same saved accounts, keyring credentials, cache
-and mail workers as the app, so agents see every mailbox MegaMail sees without
-a second copy of any password. Tools: `list_accounts`, `list_folders`,
-`list_messages` (omit the account for a unified inbox), `search_messages`,
-`read_message`, `send_message`, `reply`, `forward`, `save_draft` (pass
-`draft_uid` to edit an existing draft) and `update_messages` (read, unread,
-star, archive, trash, spam, move). `megamail mcp --read-only` hides every tool
-that changes mail.
+server on stdio using the desktop accounts and cache. Use `--read-only` to
+disable mail changes. Restart the MCP process after upgrading the binary.
+
+- Use `peek_message` to inspect without marking read. Search with
+  `search_messages`, specifying `folder`, `all_folders` or `local_cache` as
+  the scope. Check coverage and follow the returned cursor. Missing cached
+  bodies or inaccessible folders can leave gaps. Enable `allow_typos` for
+  ordinary words. Addresses, IDs and quoted phrases stay exact.
+- Use `prepare_reply` to open a quoted reply in the local review queue.
+  **Behavior change** — `reply` now saves to Drafts by default. Set
+  `draft=false` only for an authorized send. A redirected or unverified
+  recipient requires `confirm_to`. Reply All with copies requires `confirm_cc`.
+- Use `save_template`, `render_template` and `stage_template_draft` for
+  reusable messages. `replay_draft_automation` previews matches by default.
+  Setting `apply=true` creates review drafts and sends nothing.
+- Interrupted campaigns reopen paused. Reconcile unconfirmed deliveries
+  against Sent and the outbox before contacting those recipients again.
 
 ```sh
 claude mcp add megamail -s user -- megamail mcp

@@ -3,7 +3,8 @@
 use crate::store::triage::{clean_markdown_from_html, date_group_label, unix_now};
 use crate::store::types::{
     AccountSummary, AttachmentMeta, DmarcStatus, FolderKind, MessageItem, SplitKind,
-    SubscriptionItem, ThreadDetail, ThreadRow,
+    SubscriptionItem, SubscriptionMessageTarget, SubscriptionRequestOutcome, ThreadDetail,
+    ThreadRow,
 };
 
 #[derive(Clone, Debug)]
@@ -18,6 +19,7 @@ pub struct DemoThread {
 pub fn demo_accounts() -> Vec<AccountSummary> {
     vec![
         AccountSummary {
+            aliases: vec![],
             id: "personal".into(),
             label: "Personal".into(),
             email: "alex@dolmen.studio".into(),
@@ -26,6 +28,7 @@ pub fn demo_accounts() -> Vec<AccountSummary> {
             syncing: false,
         },
         AccountSummary {
+            aliases: vec![],
             id: "studio".into(),
             label: "Studio".into(),
             email: "alex@matari.audio".into(),
@@ -64,6 +67,10 @@ fn msg(
     collapsed: bool,
 ) -> MessageItem {
     MessageItem {
+        source: None,
+        reply_to: String::new(),
+        references: String::new(),
+        body_loaded: true,
         uid,
         message_id: id.into(),
         sender_name: name.into(),
@@ -933,39 +940,88 @@ pub fn demo_threads() -> Vec<DemoThread> {
 }
 
 pub fn demo_subscriptions() -> Vec<SubscriptionItem> {
+    let now = unix_now();
     vec![
         SubscriptionItem {
+            key: "acct:1:list:weekly.densediscovery.com".into(),
+            account_id: 1,
+            account_label: "Personal".into(),
             sender_email: "newsletter@densediscovery.com".into(),
             sender_name: "Dense Discovery".into(),
             domain: "densediscovery.com".into(),
+            list_id: Some("weekly.densediscovery.com".into()),
             count: 12,
+            folders: vec!["inbox".into()],
+            sample_subjects: vec!["Issue #312 — Calm tools & native craft".into()],
+            protected_receipt_count: 0,
+            last_human_interaction_ts: None,
+            last_message_ts: now - 3600,
             one_click_url: Some("https://densediscovery.com/unsubscribe/demo".into()),
             mailto: Some("mailto:unsubscribe@densediscovery.com?subject=unsubscribe".into()),
             web_url: Some("https://densediscovery.com/manage".into()),
+            message_targets: vec![SubscriptionMessageTarget {
+                folder_path: "inbox".into(),
+                uid: 102,
+                message_id: "demo-2-m1@densediscovery.com".into(),
+                is_protected_receipt: false,
+            }],
             selected: false,
             unsubscribed: false,
+            outcome: SubscriptionRequestOutcome::Idle,
         },
         SubscriptionItem {
+            key: "acct:1:list:digest.this-week-in-rust.org".into(),
+            account_id: 1,
+            account_label: "Personal".into(),
             sender_email: "digest@this-week-in-rust.org".into(),
             sender_name: "This Week in Rust".into(),
             domain: "this-week-in-rust.org".into(),
+            list_id: Some("digest.this-week-in-rust.org".into()),
             count: 10,
+            folders: vec!["inbox".into()],
+            sample_subjects: vec!["This Week in Rust #620".into()],
+            protected_receipt_count: 0,
+            last_human_interaction_ts: None,
+            last_message_ts: now - 4 * 86_400,
             one_click_url: None,
             mailto: Some("mailto:unsubscribe@this-week-in-rust.org?subject=unsubscribe".into()),
             web_url: Some("https://this-week-in-rust.org/unsubscribe".into()),
+            message_targets: vec![SubscriptionMessageTarget {
+                folder_path: "inbox".into(),
+                uid: 108,
+                message_id: "demo-8-m1@this-week-in-rust.org".into(),
+                is_protected_receipt: false,
+            }],
             selected: false,
             unsubscribed: false,
+            outcome: SubscriptionRequestOutcome::Idle,
         },
         SubscriptionItem {
+            key: "acct:2:list:notifications.github.com".into(),
+            account_id: 2,
+            account_label: "Studio".into(),
             sender_email: "notifications@github.com".into(),
             sender_name: "GitHub".into(),
             domain: "github.com".into(),
+            list_id: Some("notifications.github.com".into()),
             count: 42,
+            folders: vec!["inbox".into()],
+            sample_subjects: vec!["[matari/gpui-shell] PR #418 ready for review".into()],
+            protected_receipt_count: 0,
+            last_human_interaction_ts: None,
+            last_message_ts: now - 2 * 86_400,
             one_click_url: None,
             mailto: None,
             web_url: Some("https://github.com/settings/notifications".into()),
+            message_targets: vec![SubscriptionMessageTarget {
+                folder_path: "inbox".into(),
+                uid: 106,
+                message_id: "demo-6-m1@github.com".into(),
+                is_protected_receipt: false,
+            }],
             selected: false,
             unsubscribed: false,
+            outcome: SubscriptionRequestOutcome::Idle,
         },
     ]
 }

@@ -1,5 +1,6 @@
 //! Spectrum 2 Add Account modal (`Elevated`) for Email + App Password onboarding.
 
+use gpui_kit::assets::IconName;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
@@ -170,7 +171,7 @@ impl Render for SetupModal {
                     .flex_row()
                     .items_center()
                     .gap(px(SP_8))
-                    .child(icons::icon(icons::user(), 16.0, tokens.text_primary))
+                    .child(icons::icon(IconName::User, 16.0, tokens.text_primary))
                     .child(
                         div()
                             .text_size(px(tokens.text(TYPE_TITLE_M)))
@@ -185,7 +186,7 @@ impl Render for SetupModal {
                     "setup-close",
                     &tokens,
                     ButtonTone::Quiet,
-                    Some(icons::close()),
+                    Some(IconName::Close),
                     None,
                     Some("Esc"),
                     false,
@@ -265,7 +266,7 @@ impl Render for SetupModal {
                     "setup-submit",
                     &tokens,
                     ButtonTone::Accent,
-                    Some(icons::check()),
+                    Some(IconName::Check),
                     Some("Connect Account"),
                     None,
                     false,

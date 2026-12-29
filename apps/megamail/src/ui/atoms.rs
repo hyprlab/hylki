@@ -1,5 +1,6 @@
 //! Adobe Spectrum 2 atomic UI primitives built on GPUI Kit.
 
+use gpui_kit::assets::IconName;
 use std::path::Path;
 use std::rc::Rc;
 
@@ -11,7 +12,7 @@ use gpui_kit::component::empty::{
 use gpui_kit::component::kbd::Kbd;
 use gpui_kit::component::menu::{DropdownMenu as _, PopupMenuItem};
 use gpui_kit::component::tag::Tag;
-use gpui_kit::component::{IconName, Sizable as _, Size};
+use gpui_kit::component::{Selectable as _, Sizable as _, Size};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     AnyElement, App, ClickEvent, Div, ElementId, FocusHandle, Hsla, ImageSource,
@@ -19,12 +20,12 @@ use gpui_kit::{
     StatefulInteractiveElement as _, Styled as _, Window, div, hsla, px,
 };
 
-use crate::ui::icons::{self, icon as render_icon};
+use crate::ui::icons::icon as render_icon;
 use crate::ui::motion;
 use crate::ui::tokens::{
-    ButtonTone, RADIUS_CONTAINER, RADIUS_MD, RADIUS_PILL, RADIUS_SM, S2Tokens, SP_4, SP_6, SP_8,
-    SP_12, SP_16, SP_24, SurfaceLayer, TYPE_BODY_S, TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S,
-    WEIGHT_BOLD, WEIGHT_MEDIUM, WEIGHT_REGULAR,
+    ButtonTone, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12, SP_16, SP_24, SurfaceLayer,
+    TYPE_BODY_S, TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM,
+    WEIGHT_REGULAR,
 };
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -52,7 +53,7 @@ pub fn surface(tokens: &S2Tokens, layer: SurfaceLayer) -> Div {
 /// Rounded surface card for grouped panels, popovers, or elevated containers.
 pub fn container_card(tokens: &S2Tokens, layer: SurfaceLayer) -> Div {
     let card = surface(tokens, layer)
-        .rounded(px(RADIUS_CONTAINER))
+        .rounded(px(tokens.radius_container()))
         .p(px(SP_12));
     match layer {
         SurfaceLayer::Elevated => card,
@@ -118,7 +119,8 @@ pub fn pill_tag(tokens: &S2Tokens, bg: Hsla, fg: Hsla, label: impl Into<SharedSt
     )
 }
 
-/// Spectrum 2 action button enforcing neutral-by-default attention hierarchy.
+/// Spectrum 2 action button backed by [`kit_btn`] so every button across MegaMail shares
+/// one GPUI Kit implementation, dynamic corner radius, focus ring, and state styling.
 #[allow(clippy::too_many_arguments)]
 pub fn action_btn(
     id: impl Into<ElementId>,
@@ -129,83 +131,11 @@ pub fn action_btn(
     kbd: Option<&str>,
     active: bool,
     on_click: impl Fn(&mut Window, &mut App) + 'static,
-) -> Stateful<Div> {
-    let clear = hsla(0.0, 0.0, 0.0, 0.0);
-    let (bg, fg, border, hover_bg, active_bg) = match tone {
-        ButtonTone::Quiet if active => (
-            tokens.selected_bg,
-            tokens.selected_fg,
-            clear,
-            tokens.hover_bg,
-            tokens.active_bg,
-        ),
-        ButtonTone::Quiet => (
-            clear,
-            tokens.text_primary,
-            clear,
-            tokens.hover_bg,
-            tokens.active_bg,
-        ),
-        ButtonTone::Secondary if active => (
-            tokens.selected_bg,
-            tokens.selected_fg,
-            tokens.border_strong,
-            tokens.gray_200,
-            tokens.gray_300,
-        ),
-        ButtonTone::Secondary => (
-            tokens.gray_100,
-            tokens.text_primary,
-            tokens.border,
-            tokens.gray_200,
-            tokens.gray_300,
-        ),
-        ButtonTone::Primary => (
-            tokens.gray_800,
-            tokens.gray_25,
-            tokens.gray_800,
-            tokens.gray_900,
-            tokens.gray_700,
-        ),
-        ButtonTone::Accent => (
-            tokens.accent,
-            tokens.on_accent,
-            tokens.accent,
-            tokens.accent_hover,
-            tokens.accent_hover,
-        ),
-        ButtonTone::Negative => (
-            tokens.negative_soft,
-            tokens.negative,
-            tokens.negative,
-            tokens.hover_bg,
-            tokens.active_bg,
-        ),
-    };
-    let has_border = !matches!(tone, ButtonTone::Quiet);
-    let pad_x = if label.is_some() { SP_12 } else { SP_6 };
-
-    div()
-        .id(id)
-        .h(px(30.0))
-        .px(px(pad_x))
-        .flex()
-        .flex_row()
-        .items_center()
-        .justify_center()
-        .gap(px(SP_6))
-        .rounded(px(RADIUS_MD))
-        .bg(bg)
-        .text_color(fg)
-        .text_size(px(TYPE_BODY_S))
-        .font_weight(WEIGHT_MEDIUM)
-        .cursor_pointer()
-        .when(has_border, |el| el.border_1().border_color(border))
-        .hover(move |s| s.bg(hover_bg))
-        .active(move |s| s.bg(active_bg))
-        .when_some(icon, |el, ic| el.child(render_icon(ic, 14.0, fg)))
-        .when_some(label, |el, text| el.child(text.to_owned()))
-        .when_some(kbd, |el, keys| el.child(kbd_hint(tokens, keys)))
+) -> Button {
+    kit_btn(id, tone, icon, label, None)
+        .rounded(px(tokens.radius_md()))
+        .selected(active)
+        .when_some(kbd, |b, keys| b.child(kbd_hint(tokens, keys)))
         .on_click(move |_ev, window, cx| {
             cx.stop_propagation();
             on_click(window, cx);
@@ -227,7 +157,7 @@ pub fn kit_btn(
     let styled = match tone {
         ButtonTone::Quiet => base.ghost(),
         ButtonTone::Secondary => base.outline(),
-        ButtonTone::Primary => base.outline(),
+        ButtonTone::Primary => base.secondary(),
         ButtonTone::Accent => base.primary(),
         ButtonTone::Negative => base.danger(),
     };
@@ -270,7 +200,7 @@ pub fn nav_item(
         .when(collapsed, |el| el.justify_center())
         .when(!collapsed, |el| el.justify_between())
         .gap(px(tokens.sp(SP_8)))
-        .rounded(px(RADIUS_MD))
+        .rounded(px(tokens.radius_md()))
         .bg(bg)
         .text_color(fg)
         .text_size(px(tokens.text(TYPE_TITLE_S)))
@@ -426,7 +356,7 @@ pub fn kbd_hint(tokens: &S2Tokens, keys: &str) -> Div {
         Kbd::label(keys.to_owned())
             .px(px(SP_4))
             .py(px(1.0))
-            .rounded(px(RADIUS_SM))
+            .rounded(px(tokens.radius_sm()))
             .bg(tokens.gray_100)
             .border_1()
             .border_color(tokens.border)
@@ -463,7 +393,7 @@ pub fn empty_state(tokens: &S2Tokens, icon: IconName, title: &str, subtitle: &st
                         EmptyMedia::new()
                             .with_variant(EmptyMediaVariant::Icon)
                             .bg(tokens.gray_100)
-                            .rounded(px(RADIUS_CONTAINER))
+                            .rounded(px(tokens.radius_container()))
                             .child(render_icon(icon, 20.0, tokens.text_muted)),
                     )
                     .title(
@@ -496,10 +426,11 @@ pub fn undo_toast(
     on_undo: impl Fn(&mut Window, &mut App) + 'static,
     on_dismiss: impl Fn(&mut Window, &mut App) + 'static,
 ) -> Div {
+    let dismissible = primary_action.is_none();
     surface(tokens, SurfaceLayer::Elevated)
         .px(px(SP_16))
         .py(px(SP_8))
-        .rounded(px(RADIUS_CONTAINER))
+        .rounded(px(tokens.radius_container()))
         .flex()
         .flex_row()
         .items_center()
@@ -516,7 +447,7 @@ pub fn undo_toast(
                 "s2-toast-primary",
                 tokens,
                 ButtonTone::Accent,
-                Some(icons::send()),
+                Some(IconName::Send),
                 Some(label),
                 None,
                 false,
@@ -533,16 +464,18 @@ pub fn undo_toast(
             false,
             on_undo,
         ))
-        .child(action_btn(
-            "s2-toast-dismiss",
-            tokens,
-            ButtonTone::Quiet,
-            Some(IconName::Close),
-            None,
-            None,
-            false,
-            on_dismiss,
-        ))
+        .when(dismissible, |el| {
+            el.child(action_btn(
+                "s2-toast-dismiss",
+                tokens,
+                ButtonTone::Quiet,
+                Some(IconName::Close),
+                None,
+                None,
+                false,
+                on_dismiss,
+            ))
+        })
 }
 
 /// Elevated Spectrum 2 delivery status toast (Sending / Sent / Queued / Failed / Unconfirmed)
@@ -560,7 +493,7 @@ pub fn delivery_notice_toast(
     surface(tokens, SurfaceLayer::Elevated)
         .px(px(SP_16))
         .py(px(SP_8))
-        .rounded(px(RADIUS_CONTAINER))
+        .rounded(px(tokens.radius_container()))
         .border_1()
         .border_color(tone_color)
         .flex()
@@ -580,7 +513,7 @@ pub fn delivery_notice_toast(
                 "s2-delivery-action",
                 tokens,
                 ButtonTone::Secondary,
-                Some(icons::compose()),
+                Some(IconName::SquarePen),
                 Some(label),
                 None,
                 false,
@@ -768,7 +701,7 @@ pub fn input_shell(tokens: &S2Tokens, child: impl IntoElement) -> Div {
         .min_w(px(160.0))
         .px(px(SP_8))
         .py(px(2.0))
-        .rounded(px(RADIUS_MD))
+        .rounded(px(tokens.radius_md()))
         .bg(tokens.surface(SurfaceLayer::Layer2))
         .border_1()
         .border_color(tokens.border)
@@ -931,7 +864,7 @@ pub fn library_item_card(
         .id((id_prefix, idx * 3))
         .w_full()
         .p(px(SP_8))
-        .rounded(px(RADIUS_MD))
+        .rounded(px(tokens.radius_md()))
         .bg(tokens.surface(SurfaceLayer::Layer1))
         .border_1()
         .border_color(tokens.border)
@@ -958,7 +891,7 @@ pub fn library_item_card(
                     kit_btn(
                         (id_prefix, idx * 3 + 2),
                         ButtonTone::Quiet,
-                        Some(icons::trash()),
+                        Some(IconName::Trash),
                         None,
                         Some(delete_tooltip),
                     )
@@ -973,35 +906,10 @@ mod tests {
     use std::fs;
     use std::path::{Path, PathBuf};
 
-    use gpui_kit::Hsla;
-
     use crate::ui::tokens::{
         RADIUS_CARD, RADIUS_CONTAINER, RADIUS_MD, S2Tokens, SP_4, SurfaceLayer, ThemeMode,
-        nested_radius,
+        contrast_ratio, nested_radius,
     };
-
-    fn channel_linear(c: f32) -> f64 {
-        let c = f64::from(c.clamp(0.0, 1.0));
-        if c <= 0.04045 {
-            c / 12.92
-        } else {
-            ((c + 0.055) / 1.055).powf(2.4)
-        }
-    }
-
-    fn contrast_ratio(fg: Hsla, bg: Hsla) -> f64 {
-        let lum = |col: Hsla| {
-            let r = col.to_rgb();
-            0.2126 * channel_linear(r.r)
-                + 0.7152 * channel_linear(r.g)
-                + 0.0722 * channel_linear(r.b)
-        };
-        let (hi, lo) = {
-            let (a, b) = (lum(fg), lum(bg));
-            if a >= b { (a, b) } else { (b, a) }
-        };
-        (hi + 0.05) / (lo + 0.05)
-    }
 
     #[test]
     fn text_contrast_meets_wcag_aa_on_all_layers() {

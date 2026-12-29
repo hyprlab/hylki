@@ -1,6 +1,7 @@
 //! Cross-mailbox `Files` Attachment Gallery (`Layer2`) with live search, file-type
 //! category filter pills (PDFs / Images / Docs / Audio / Other), and 1-click thread jump.
 
+use gpui_kit::assets::IconName;
 use gpui_kit::component::Selectable as _;
 use gpui_kit::component::input::{Input, InputEvent, InputState};
 use gpui_kit::{
@@ -11,7 +12,7 @@ use gpui_kit::{
 
 use crate::store::{FileCategory, FileGalleryItem, MailStore};
 use crate::ui::atoms::{action_btn, empty_state, hairline_h, kit_btn, pill_tag, surface};
-use crate::ui::icons;
+
 use crate::ui::tokens::{
     ButtonTone, RADIUS_MD, RADIUS_PILL, S2Tokens, SP_6, SP_8, SP_12, SP_16, SurfaceLayer,
     TYPE_BODY_S, TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM,
@@ -30,6 +31,7 @@ pub struct FilesView {
     search_input: Entity<InputState>,
     query: String,
     category: FileCategory,
+    gallery: Vec<FileGalleryItem>,
     _subs: Vec<Subscription>,
 }
 
@@ -50,8 +52,18 @@ impl FilesView {
                 }
             },
         );
-        let sub_store = cx.observe(&store, |_, _, cx| cx.notify());
+        let revision = |s: &MailStore| (s.list_version(), s.detail_version());
+        let mut previous = revision(store.read(cx));
+        let sub_store = cx.observe(&store, move |this, store, cx| {
+            let s = store.read(cx);
+            if previous != revision(s) {
+                previous = revision(s);
+                this.gallery = s.attachment_gallery();
+            }
+            cx.notify();
+        });
         Self {
+            gallery: store.read(cx).attachment_gallery(),
             store,
             search_input,
             query: String::new(),
@@ -76,7 +88,7 @@ impl Render for FilesView {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
         let store = self.store.read(cx);
         let tokens = S2Tokens::from_prefs(window, store.prefs());
-        let all_files: Vec<FileGalleryItem> = store.attachment_gallery();
+        let all_files = &self.gallery;
         let needle = self.query.trim().to_ascii_lowercase();
         let filtered: Vec<&FileGalleryItem> = all_files
             .iter()
@@ -113,7 +125,7 @@ impl Render for FilesView {
                             "files-back",
                             &tokens,
                             ButtonTone::Quiet,
-                            Some(icons::back()),
+                            Some(IconName::ArrowLeft),
                             Some("Inbox"),
                             None,
                             false,
@@ -180,7 +192,7 @@ impl Render for FilesView {
         let body: gpui_kit::AnyElement = if filtered.is_empty() {
             empty_state(
                 &tokens,
-                icons::attachment(),
+                IconName::Paperclip,
                 "No attachments match",
                 "Attachments from your loaded conversations appear here automatically.",
             )

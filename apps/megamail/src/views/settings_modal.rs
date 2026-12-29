@@ -3,22 +3,25 @@
 //! footers), and Reusable Email Body Templates — backed by shared [`dialog_shell`],
 //! [`SignatureForm`], [`TemplateForm`], and [`STATIC_COMMANDS`].
 
+use gpui_kit::assets::IconName;
 use gpui_kit::component::Sizable as _;
 use gpui_kit::component::color_picker::{ColorPickerEvent, ColorPickerState, ColorSelect};
 use gpui_kit::component::input::{Input, InputState};
+use gpui_kit::component::slider::{Slider, SliderEvent, SliderState};
 use gpui_kit::component::spinner::Spinner;
 use gpui_kit::component::switch::Switch;
 use gpui_kit::component::tab::{Tab, TabBar};
 use gpui_kit::prelude::FluentBuilder as _;
 use gpui_kit::{
     App, AppContext as _, Context, Div, Entity, EventEmitter, FocusHandle, Focusable, Hsla,
-    InteractiveElement as _, IntoElement, KeyDownEvent, ParentElement as _, Render, Rgba,
+    InteractiveElement as _, IntoElement, KeyDownEvent, ParentElement as _, Render,
     StatefulInteractiveElement as _, Styled as _, Subscription, Window, div, px,
 };
 
+use crate::store::preferences::ThemeEdit;
 use crate::store::{
-    AutoRule, AutoRuleAction, CustomThemeColors, Density, LayoutMode, MailStore, ReaderMode,
-    ThemePreset, UiScale,
+    AutoRule, AutoRuleAction, CustomThemeColors, DEFAULT_CORNER_RADIUS, Density, LayoutMode,
+    MAX_CORNER_RADIUS, MIN_CORNER_RADIUS, MailStore, ReaderMode, ThemePreset, UiScale,
 };
 use crate::ui::atoms::{
     DialogAlign, DialogBodyMode, DialogConfig, DialogHeight, account_default_row, action_btn,
@@ -28,9 +31,9 @@ use crate::ui::atoms::{
 use crate::ui::icons;
 use crate::ui::motion;
 use crate::ui::tokens::{
-    ButtonTone, RADIUS_MD, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12, SP_16, SurfaceLayer,
-    TYPE_BODY_S, TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM,
-    parse_css_color,
+    ButtonTone, RADIUS_PILL, S2Tokens, SP_4, SP_6, SP_8, SP_12, SP_16, SurfaceLayer, TYPE_BODY_S,
+    TYPE_DETAIL, TYPE_TITLE_M, TYPE_TITLE_S, WEIGHT_BOLD, WEIGHT_MEDIUM, auto_fix_custom_theme,
+    hsla_to_hex_upper, parse_css_color,
 };
 use crate::views::signature_editor::{SignatureForm, TemplateForm, signature_subtitle};
 use crate::views::{
@@ -140,16 +143,23 @@ fn studio_featured_colors() -> Vec<Hsla> {
     .collect()
 }
 
-fn hsla_to_hex(color: Hsla) -> String {
-    let rgba = Rgba::from(color);
-    let ch = |v: f32| (v.clamp(0.0, 1.0) * 255.0).round() as u8;
-    format!("#{:02X}{:02X}{:02X}", ch(rgba.r), ch(rgba.g), ch(rgba.b))
-}
-
 fn color_or_fallback(hex: &str, fallback_hex: &str) -> Hsla {
     parse_css_color(hex)
         .or_else(|| parse_css_color(fallback_hex))
         .unwrap_or_else(gpui_kit::black)
+}
+
+fn swatch_dots(tokens: &S2Tokens, c1: Hsla, c2: Hsla, c3: Hsla) -> Div {
+    row_bond(tokens)
+        .flex_shrink_0()
+        .children([c1, c2, c3].map(|color| {
+            div()
+                .size(px(14.0))
+                .rounded(px(RADIUS_PILL))
+                .bg(color)
+                .border_1()
+                .border_color(tokens.border_strong)
+        }))
 }
 
 pub struct SettingsModal {
@@ -163,6 +173,9 @@ pub struct SettingsModal {
     theme_accent_picker: Entity<ColorPickerState>,
     theme_text_picker: Entity<ColorPickerState>,
     theme_border_picker: Entity<ColorPickerState>,
+    theme_name_input: Entity<InputState>,
+    corner_radius_slider: Entity<SliderState>,
+    feedback: Option<(bool, String)>,
     recording_keybind_id: Option<&'static str>,
     show_new_rule: bool,
     rule_name_input: Entity<InputState>,
@@ -182,29 +195,30 @@ impl SettingsModal {
         let obs = cx.observe(&store, |_, _, cx| cx.notify());
         let sig_form = SignatureForm::new(window, cx);
         let tpl_form = TemplateForm::new(window, cx);
-        let ct = store.read(cx).prefs().custom_theme.clone();
+        let (ct, init_radius) = {
+            let p = store.read(cx).prefs();
+            (p.custom_theme.clone(), p.corner_radius)
+        };
         let def = CustomThemeColors::default();
-        let theme_canvas_picker = cx.new(|cx| {
-            ColorPickerState::new(window, cx)
-                .default_value(color_or_fallback(&ct.bg_canvas, &def.bg_canvas))
+        let mut make_picker = |raw: &str, fb: &str, cx: &mut Context<Self>| {
+            let col = color_or_fallback(raw, fb);
+            cx.new(|cx| ColorPickerState::new(window, cx).default_value(col))
+        };
+        let theme_canvas_picker = make_picker(&ct.bg_canvas, &def.bg_canvas, cx);
+        let theme_surface_picker = make_picker(&ct.bg_surface, &def.bg_surface, cx);
+        let theme_accent_picker = make_picker(&ct.accent, &def.accent, cx);
+        let theme_text_picker = make_picker(&ct.text_primary, &def.text_primary, cx);
+        let theme_border_picker = make_picker(&ct.border, &def.border, cx);
+        let theme_name_input =
+            cx.new(|cx| InputState::new(window, cx).placeholder("Theme name (e.g. Night Studio)"));
+        let corner_radius_slider = cx.new(|_| {
+            SliderState::new()
+                .min(f32::from(MIN_CORNER_RADIUS))
+                .max(f32::from(MAX_CORNER_RADIUS))
+                .step(1.0)
+                .default_value(f32::from(init_radius))
         });
-        let theme_surface_picker = cx.new(|cx| {
-            ColorPickerState::new(window, cx)
-                .default_value(color_or_fallback(&ct.bg_surface, &def.bg_surface))
-        });
-        let theme_accent_picker = cx.new(|cx| {
-            ColorPickerState::new(window, cx)
-                .default_value(color_or_fallback(&ct.accent, &def.accent))
-        });
-        let theme_text_picker = cx.new(|cx| {
-            ColorPickerState::new(window, cx)
-                .default_value(color_or_fallback(&ct.text_primary, &def.text_primary))
-        });
-        let theme_border_picker = cx.new(|cx| {
-            ColorPickerState::new(window, cx)
-                .default_value(color_or_fallback(&ct.border, &def.border))
-        });
-        let _picker_subs = [
+        let mut _picker_subs: Vec<Subscription> = [
             &theme_canvas_picker,
             &theme_surface_picker,
             &theme_accent_picker,
@@ -217,10 +231,20 @@ impl SettingsModal {
                 let ColorPickerEvent::Change(Some(_)) = ev else {
                     return;
                 };
-                this.apply_custom_theme_from_pickers(cx);
+                let colors = this.picker_colors(cx);
+                this.edit_theme(ThemeEdit::Custom(colors, this.radius(cx)), cx);
             })
         })
         .collect();
+        _picker_subs.push(
+            cx.subscribe(&corner_radius_slider, |this, _, ev: &SliderEvent, cx| {
+                if let SliderEvent::Release(val) = ev {
+                    this.edit_theme(ThemeEdit::Radius(val.end().round() as u8), cx);
+                } else {
+                    cx.notify();
+                }
+            }),
+        );
         let rule_name_input =
             cx.new(|cx| InputState::new(window, cx).placeholder("Rule name (e.g. Mute CI Bots)"));
         let rule_patterns_input = cx.new(|cx| {
@@ -242,6 +266,9 @@ impl SettingsModal {
             theme_accent_picker,
             theme_text_picker,
             theme_border_picker,
+            theme_name_input,
+            corner_radius_slider,
+            feedback: None,
             recording_keybind_id: None,
             show_new_rule: false,
             rule_name_input,
@@ -253,44 +280,74 @@ impl SettingsModal {
         }
     }
 
-    fn apply_custom_theme_from_pickers(&mut self, cx: &mut Context<Self>) {
-        let current = self.store.read(cx).prefs().custom_theme.clone();
-        let colors = CustomThemeColors {
-            bg_canvas: self
-                .theme_canvas_picker
-                .read(cx)
-                .value()
-                .map(hsla_to_hex)
-                .unwrap_or(current.bg_canvas),
-            bg_surface: self
-                .theme_surface_picker
-                .read(cx)
-                .value()
-                .map(hsla_to_hex)
-                .unwrap_or(current.bg_surface),
-            accent: self
-                .theme_accent_picker
-                .read(cx)
-                .value()
-                .map(hsla_to_hex)
-                .unwrap_or(current.accent),
-            text_primary: self
-                .theme_text_picker
-                .read(cx)
-                .value()
-                .map(hsla_to_hex)
-                .unwrap_or(current.text_primary),
-            border: self
-                .theme_border_picker
-                .read(cx)
-                .value()
-                .map(hsla_to_hex)
-                .unwrap_or(current.border),
-        };
-        self.store.update(cx, |s, cx| {
-            s.set_custom_theme(colors);
+    fn save_change(
+        &mut self,
+        cx: &mut Context<Self>,
+        edit: impl FnOnce(&mut MailStore) -> Result<(), String>,
+    ) -> bool {
+        let result = self.store.update(cx, |store, cx| {
+            edit(store)?;
             cx.notify();
+            Ok(())
         });
+        self.feedback = result.err().map(|error| (true, error));
+        cx.notify();
+        self.feedback.is_none()
+    }
+
+    fn edit_theme(&mut self, edit: ThemeEdit<'_>, cx: &mut Context<Self>) -> bool {
+        self.save_change(cx, |store| store.edit_theme(edit))
+    }
+
+    fn radius(&self, cx: &App) -> u8 {
+        self.corner_radius_slider.read(cx).value().end().round() as u8
+    }
+
+    fn picker_colors(&self, cx: &App) -> CustomThemeColors {
+        let cur = self.store.read(cx).prefs().custom_theme.clone();
+        let pick = |p: &Entity<ColorPickerState>, fb: String| {
+            p.read(cx).value().map(hsla_to_hex_upper).unwrap_or(fb)
+        };
+        CustomThemeColors {
+            bg_canvas: pick(&self.theme_canvas_picker, cur.bg_canvas),
+            bg_surface: pick(&self.theme_surface_picker, cur.bg_surface),
+            accent: pick(&self.theme_accent_picker, cur.accent),
+            text_primary: pick(&self.theme_text_picker, cur.text_primary),
+            border: pick(&self.theme_border_picker, cur.border),
+        }
+    }
+
+    fn set_palette(
+        &mut self,
+        colors: CustomThemeColors,
+        radius: u8,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.edit_theme(ThemeEdit::Custom(colors.clone(), radius), cx) {
+            self.load_custom_theme_pickers(&colors, window, cx);
+            self.sync_radius_slider(radius, window, cx);
+        }
+    }
+
+    fn apply_saved_theme(&mut self, id: &str, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.edit_theme(ThemeEdit::Apply(id), cx) {
+            return;
+        }
+        let prefs = self.store.read(cx).prefs();
+        let colors = prefs.custom_theme.clone();
+        let radius = prefs.corner_radius;
+        let name = prefs
+            .saved_themes
+            .iter()
+            .find(|t| t.id == id)
+            .map(|t| t.name.clone());
+        self.load_custom_theme_pickers(&colors, window, cx);
+        self.sync_radius_slider(radius, window, cx);
+        if let Some(name) = name {
+            self.theme_name_input
+                .update(cx, |i, cx| i.set_value(name, window, cx));
+        }
     }
 
     fn load_custom_theme_pickers(
@@ -300,21 +357,29 @@ impl SettingsModal {
         cx: &mut Context<Self>,
     ) {
         let def = CustomThemeColors::default();
-        let canvas = color_or_fallback(&colors.bg_canvas, &def.bg_canvas);
-        let surface = color_or_fallback(&colors.bg_surface, &def.bg_surface);
-        let accent = color_or_fallback(&colors.accent, &def.accent);
-        let text = color_or_fallback(&colors.text_primary, &def.text_primary);
-        let border = color_or_fallback(&colors.border, &def.border);
-        self.theme_canvas_picker
-            .update(cx, |p, cx| p.set_value(canvas, window, cx));
-        self.theme_surface_picker
-            .update(cx, |p, cx| p.set_value(surface, window, cx));
-        self.theme_accent_picker
-            .update(cx, |p, cx| p.set_value(accent, window, cx));
-        self.theme_text_picker
-            .update(cx, |p, cx| p.set_value(text, window, cx));
-        self.theme_border_picker
-            .update(cx, |p, cx| p.set_value(border, window, cx));
+        for (picker, raw, fb) in [
+            (&self.theme_canvas_picker, &colors.bg_canvas, &def.bg_canvas),
+            (
+                &self.theme_surface_picker,
+                &colors.bg_surface,
+                &def.bg_surface,
+            ),
+            (&self.theme_accent_picker, &colors.accent, &def.accent),
+            (
+                &self.theme_text_picker,
+                &colors.text_primary,
+                &def.text_primary,
+            ),
+            (&self.theme_border_picker, &colors.border, &def.border),
+        ] {
+            let col = color_or_fallback(raw, fb);
+            picker.update(cx, |p, cx| p.set_value(col, window, cx));
+        }
+    }
+
+    fn sync_radius_slider(&mut self, radius: u8, window: &mut Window, cx: &mut Context<Self>) {
+        self.corner_radius_slider
+            .update(cx, |s, cx| s.set_value(f32::from(radius), window, cx));
     }
 
     fn on_key_down(&mut self, ev: &KeyDownEvent, _window: &mut Window, cx: &mut Context<Self>) {
@@ -389,12 +454,14 @@ fn library_header(
         .flex_row()
         .items_center()
         .justify_between()
+        .flex_wrap()
+        .gap(px(SP_6))
         .child(section_header(tokens, title))
         .child(
             kit_btn(
                 btn_id,
                 ButtonTone::Accent,
-                Some(icons::compose()),
+                Some(IconName::SquarePen),
                 Some(btn_label),
                 Some(btn_tooltip),
             )
@@ -426,7 +493,7 @@ fn inline_editor_card(
             kit_btn(
                 save_id,
                 ButtonTone::Accent,
-                Some(icons::check()),
+                Some(IconName::Check),
                 Some(save_label),
                 None,
             )
@@ -437,7 +504,7 @@ fn inline_editor_card(
     div()
         .w_full()
         .p(px(SP_12))
-        .rounded(px(RADIUS_MD))
+        .rounded(px(tokens.radius_md()))
         .bg(tokens.surface(SurfaceLayer::Layer1))
         .border_1()
         .border_color(tokens.accent)
@@ -507,7 +574,9 @@ impl Render for SettingsModal {
             .collect();
         let _ = store_r;
 
-        let tokens = S2Tokens::from_prefs(window, &prefs);
+        let mut tokens = S2Tokens::from_prefs(window, &prefs);
+        // Preview while dragging. Only the release writes preferences.
+        tokens.corner_radius = f32::from(self.radius(cx));
         let store_handle = self.store.clone();
         let modal = cx.entity();
         let reduced = motion::prefers_reduced(prefs.reduced_motion, cx);
@@ -515,7 +584,7 @@ impl Render for SettingsModal {
 
         let tab_body = match active_tab {
             SettingsTab::General => {
-                // Theme Preset swatch cards (Spectrum / Superhuman / Paper / Midnight)
+                let radius = self.radius(cx);
                 let mut theme_cards = div()
                     .w_full()
                     .py(px(SP_6))
@@ -527,7 +596,7 @@ impl Render for SettingsModal {
                     let active = prefs.theme_preset == preset;
                     let (l1, l2, acc) =
                         S2Tokens::preset_swatch_for(tokens.mode, preset, &prefs.custom_theme);
-                    let sh = store_handle.clone();
+                    let sh = modal.clone();
                     let hover_bg = tokens.hover_bg;
                     theme_cards = theme_cards.child(
                         div()
@@ -535,7 +604,7 @@ impl Render for SettingsModal {
                             .flex_1()
                             .min_w(px(130.0))
                             .p(px(SP_8))
-                            .rounded(px(RADIUS_MD))
+                            .rounded(px(tokens.radius_md()))
                             .border_1()
                             .border_color(if active { tokens.accent } else { tokens.border })
                             .bg(if active {
@@ -546,9 +615,8 @@ impl Render for SettingsModal {
                             .cursor_pointer()
                             .hover(move |s| s.bg(hover_bg))
                             .on_click(move |_, _, cx| {
-                                sh.update(cx, |s, cx| {
-                                    s.set_theme_preset(preset);
-                                    cx.notify();
+                                sh.update(cx, |this, cx| {
+                                    this.edit_theme(ThemeEdit::Preset(preset), cx);
                                 });
                             })
                             .flex()
@@ -561,36 +629,9 @@ impl Render for SettingsModal {
                                     .flex_row()
                                     .items_center()
                                     .justify_between()
-                                    .child(
-                                        row_bond(&tokens)
-                                            .child(
-                                                div()
-                                                    .w(px(14.0))
-                                                    .h(px(14.0))
-                                                    .rounded(px(RADIUS_PILL))
-                                                    .bg(l1)
-                                                    .border_1()
-                                                    .border_color(tokens.border_strong),
-                                            )
-                                            .child(
-                                                div()
-                                                    .w(px(14.0))
-                                                    .h(px(14.0))
-                                                    .rounded(px(RADIUS_PILL))
-                                                    .bg(l2)
-                                                    .border_1()
-                                                    .border_color(tokens.border_strong),
-                                            )
-                                            .child(
-                                                div()
-                                                    .w(px(14.0))
-                                                    .h(px(14.0))
-                                                    .rounded(px(RADIUS_PILL))
-                                                    .bg(acc),
-                                            ),
-                                    )
+                                    .child(swatch_dots(&tokens, l1, l2, acc))
                                     .when(active, |el| {
-                                        el.child(icons::icon(icons::check(), 13.0, tokens.accent))
+                                        el.child(icons::icon(IconName::Check, 13.0, tokens.accent))
                                     }),
                             )
                             .child(
@@ -615,7 +656,7 @@ impl Render for SettingsModal {
                     );
                 }
 
-                let sh_mode = store_handle.clone();
+                let sh_mode = modal.clone();
                 let appearance_control = segmented_pills(
                     "settings-theme",
                     &tokens,
@@ -626,13 +667,12 @@ impl Render for SettingsModal {
                         ("Dark", Some(true)),
                     ],
                     move |target, cx| {
-                        sh_mode.update(cx, |s, cx| {
-                            s.set_dark_mode(target);
-                            cx.notify();
+                        sh_mode.update(cx, |this, cx| {
+                            this.edit_theme(ThemeEdit::Mode(target), cx);
                         });
                     },
                 );
-                let sh_den = store_handle.clone();
+                let sh_den = modal.clone();
                 let density_control = segmented_pills(
                     "settings-density",
                     &tokens,
@@ -643,13 +683,12 @@ impl Render for SettingsModal {
                         (Density::Spacious.label(), Density::Spacious),
                     ],
                     move |d, cx| {
-                        sh_den.update(cx, |s, cx| {
-                            s.set_density(d);
-                            cx.notify();
+                        sh_den.update(cx, |this, cx| {
+                            this.edit_theme(ThemeEdit::Density(d), cx);
                         });
                     },
                 );
-                let sh_sc = store_handle.clone();
+                let sh_sc = modal.clone();
                 let scale_control = segmented_pills(
                     "settings-scale",
                     &tokens,
@@ -660,9 +699,8 @@ impl Render for SettingsModal {
                         (UiScale::Large.short_label(), UiScale::Large),
                     ],
                     move |sc, cx| {
-                        sh_sc.update(cx, |s, cx| {
-                            s.set_ui_scale(sc);
-                            cx.notify();
+                        sh_sc.update(cx, |this, cx| {
+                            this.edit_theme(ThemeEdit::Scale(sc), cx);
                         });
                     },
                 );
@@ -701,64 +739,123 @@ impl Render for SettingsModal {
                     },
                 );
 
+                let m_rst_r = modal.clone();
+                let radius_control = row_peer(&tokens)
+                    .flex_wrap()
+                    .child(
+                        div().w(px(140.0)).child(
+                            Slider::new(&self.corner_radius_slider)
+                                .accessibility_label("Corner radius"),
+                        ),
+                    )
+                    .child(
+                        div()
+                            .min_w(px(36.0))
+                            .text_size(px(tokens.text(TYPE_DETAIL)))
+                            .font_weight(WEIGHT_MEDIUM)
+                            .text_color(tokens.text_secondary)
+                            .child(format!("{radius} px")),
+                    )
+                    .when(radius != DEFAULT_CORNER_RADIUS, |el| {
+                        el.child(
+                            kit_btn(
+                                "settings-radius-reset",
+                                ButtonTone::Quiet,
+                                None,
+                                Some("Reset"),
+                                Some("Reset corner radius to 8 px"),
+                            )
+                            .xsmall()
+                            .on_click(move |_, window, cx| {
+                                m_rst_r.update(cx, |this, cx| {
+                                    if this.edit_theme(ThemeEdit::Radius(DEFAULT_CORNER_RADIUS), cx)
+                                    {
+                                        this.sync_radius_slider(DEFAULT_CORNER_RADIUS, window, cx);
+                                    }
+                                });
+                            }),
+                        )
+                    });
+
                 let sh_img = store_handle.clone();
                 let sh_pnl = store_handle.clone();
                 let sh_mot = store_handle.clone();
 
+                let m_customize = modal.clone();
+                let preset_colors_seed = tokens.to_custom_colors();
+                let theme_header = div()
+                    .flex_wrap()
+                    .gap(px(SP_6))
+                    .w_full()
+                    .flex()
+                    .flex_row()
+                    .items_center()
+                    .justify_between()
+                    .child(section_header(&tokens, "Theme & Palette"))
+                    .when(prefs.theme_preset != ThemePreset::Custom, |el| {
+                        el.child(
+                            kit_btn(
+                                "settings-theme-customize",
+                                ButtonTone::Secondary,
+                                Some(IconName::Palette),
+                                Some("Customize"),
+                                Some("Copy this palette into Custom"),
+                            )
+                            .xsmall()
+                            .on_click(move |_, window, cx| {
+                                m_customize.update(cx, |this, cx| {
+                                    this.set_palette(
+                                        preset_colors_seed.clone(),
+                                        radius,
+                                        window,
+                                        cx,
+                                    );
+                                });
+                            }),
+                        )
+                    });
+
                 let m_reset_theme = modal.clone();
+                let m_fix_contrast = modal.clone();
+                let m_save_theme = modal.clone();
                 let custom_theme_panel = (prefs.theme_preset == ThemePreset::Custom).then(|| {
                     let featured = studio_featured_colors();
+                    let current_custom = self.picker_colors(cx);
+                    let contrast = crate::ui::tokens::validate_custom_theme(
+                        &current_custom,
+                        radius,
+                        prefs.density,
+                        prefs.ui_scale,
+                    );
+                    let contrast_ok = contrast.is_valid();
+                    let contrast_summary = contrast.summary();
+
                     let mut starters = div().w_full().flex().flex_row().flex_wrap().gap(px(SP_6));
                     for (idx, &(label, c, s, a, t_col, b)) in
                         CUSTOM_THEME_STARTERS.iter().enumerate()
                     {
                         let m_st = modal.clone();
-                        let col_dot = parse_css_color(a).unwrap_or(tokens.accent);
                         starters = starters.child(
-                            div()
-                                .id(("custom-theme-starter", idx))
-                                .px(px(SP_8))
-                                .py(px(4.0))
-                                .rounded(px(RADIUS_PILL))
-                                .bg(tokens.surface(SurfaceLayer::Layer2))
-                                .border_1()
-                                .border_color(tokens.border)
-                                .cursor_pointer()
-                                .hover(|st| st.bg(tokens.hover_bg))
-                                .flex()
-                                .flex_row()
-                                .items_center()
-                                .gap(px(SP_6))
-                                .on_click(move |_, window, cx| {
-                                    let colors = CustomThemeColors {
-                                        bg_canvas: c.to_owned(),
-                                        bg_surface: s.to_owned(),
-                                        accent: a.to_owned(),
-                                        text_primary: t_col.to_owned(),
-                                        border: b.to_owned(),
-                                    };
-                                    m_st.update(cx, |this, cx| {
-                                        this.load_custom_theme_pickers(&colors, window, cx);
-                                        this.store.update(cx, |st, cx| {
-                                            st.set_custom_theme(colors);
-                                            cx.notify();
-                                        });
-                                        cx.notify();
-                                    });
-                                })
-                                .child(
-                                    div()
-                                        .w(px(10.0))
-                                        .h(px(10.0))
-                                        .rounded(px(RADIUS_PILL))
-                                        .bg(col_dot),
-                                )
-                                .child(
-                                    div()
-                                        .text_size(px(tokens.text(TYPE_DETAIL)))
-                                        .text_color(tokens.text_primary)
-                                        .child(label),
-                                ),
+                            kit_btn(
+                                ("custom-theme-starter", idx),
+                                ButtonTone::Secondary,
+                                Some(IconName::Palette),
+                                Some(label),
+                                Some("Load starter palette"),
+                            )
+                            .xsmall()
+                            .on_click(move |_, window, cx| {
+                                let colors = CustomThemeColors {
+                                    bg_canvas: c.to_owned(),
+                                    bg_surface: s.to_owned(),
+                                    accent: a.to_owned(),
+                                    text_primary: t_col.to_owned(),
+                                    border: b.to_owned(),
+                                };
+                                m_st.update(cx, |this, cx| {
+                                    this.set_palette(colors, radius, window, cx);
+                                });
+                            }),
                         );
                     }
 
@@ -795,10 +892,113 @@ impl Render for SettingsModal {
                         );
                     }
 
+                    let contrast_bar = div()
+                        .w_full()
+                        .px(px(SP_8))
+                        .py(px(SP_6))
+                        .rounded(px(tokens.radius_md()))
+                        .bg(if contrast_ok {
+                            tokens.positive_soft
+                        } else {
+                            tokens.negative_soft
+                        })
+                        .border_1()
+                        .border_color(if contrast_ok {
+                            tokens.positive
+                        } else {
+                            tokens.negative
+                        })
+                        .flex()
+                        .flex_row()
+                        .flex_wrap()
+                        .items_center()
+                        .justify_between()
+                        .gap(px(SP_8))
+                        .child(
+                            row_bond(&tokens)
+                                .max_w_full()
+                                .min_w_0()
+                                .child(icons::icon(
+                                    if contrast_ok {
+                                        IconName::ShieldCheck
+                                    } else {
+                                        IconName::TriangleAlert
+                                    },
+                                    14.0,
+                                    if contrast_ok {
+                                        tokens.positive
+                                    } else {
+                                        tokens.negative
+                                    },
+                                ))
+                                .child(
+                                    div()
+                                        .text_size(px(tokens.text(TYPE_DETAIL)))
+                                        .font_weight(WEIGHT_MEDIUM)
+                                        .text_color(tokens.text_primary)
+                                        .child(contrast_summary),
+                                ),
+                        )
+                        .when(!contrast_ok, |el| {
+                            el.child(
+                                kit_btn(
+                                    "custom-theme-autofix",
+                                    ButtonTone::Secondary,
+                                    Some(IconName::Sparkles),
+                                    Some("Auto-fix contrast"),
+                                    Some("Adjust colors minimally to pass WCAG AA"),
+                                )
+                                .xsmall()
+                                .on_click(move |_, window, cx| {
+                                    let fixed = auto_fix_custom_theme(&current_custom);
+                                    m_fix_contrast.update(cx, |this, cx| {
+                                        this.set_palette(fixed, radius, window, cx);
+                                    });
+                                }),
+                            )
+                        });
+
+                    let save_row = div()
+                        .w_full()
+                        .flex()
+                        .flex_row()
+                        .flex_wrap()
+                        .items_center()
+                        .gap(px(SP_8))
+                        .child(input_shell(
+                            &tokens,
+                            Input::new(&self.theme_name_input)
+                                .appearance(false)
+                                .bordered(false),
+                        ))
+                        .child(
+                            kit_btn(
+                                "custom-theme-save",
+                                ButtonTone::Accent,
+                                Some(IconName::Check),
+                                Some("Save Theme"),
+                                Some("Save colors, rounding, density, and scale as a named theme"),
+                            )
+                            .xsmall()
+                            .on_click(move |_, _, cx| {
+                                m_save_theme.update(cx, |this, cx| {
+                                    let name = this.theme_name_input.read(cx).value();
+                                    let edit = ThemeEdit::Save(
+                                        &name,
+                                        this.picker_colors(cx),
+                                        this.radius(cx),
+                                    );
+                                    if this.edit_theme(edit, cx) {
+                                        this.feedback = Some((false, "Theme saved.".into()));
+                                    }
+                                });
+                            }),
+                        );
+
                     div()
                         .w_full()
                         .p(px(SP_12))
-                        .rounded(px(RADIUS_MD))
+                        .rounded(px(tokens.radius_md()))
                         .bg(tokens.surface(SurfaceLayer::Layer1))
                         .border_1()
                         .border_color(tokens.border)
@@ -813,20 +1013,11 @@ impl Render for SettingsModal {
                                 .items_center()
                                 .justify_between()
                                 .child(
-                                    row_bond(&tokens)
-                                        .child(
-                                            div()
-                                                .text_size(px(tokens.text(TYPE_BODY_S)))
-                                                .font_weight(WEIGHT_BOLD)
-                                                .text_color(tokens.text_primary)
-                                                .child("Custom Theme Studio"),
-                                        )
-                                        .child(pill_tag(
-                                            &tokens,
-                                            tokens.accent_soft,
-                                            tokens.accent,
-                                            "Live Preview",
-                                        )),
+                                    div()
+                                        .text_size(px(tokens.text(TYPE_BODY_S)))
+                                        .font_weight(WEIGHT_BOLD)
+                                        .text_color(tokens.text_primary)
+                                        .child("Custom Theme"),
                                 )
                                 .child(
                                     kit_btn(
@@ -834,19 +1025,18 @@ impl Render for SettingsModal {
                                         ButtonTone::Quiet,
                                         None,
                                         Some("Reset"),
-                                        Some("Reset custom colors to default palette"),
+                                        Some("Reset custom colors and corner radius to defaults"),
                                     )
                                     .xsmall()
                                     .on_click(
                                         move |_, window, cx| {
-                                            let def = CustomThemeColors::default();
                                             m_reset_theme.update(cx, |this, cx| {
-                                                this.load_custom_theme_pickers(&def, window, cx);
-                                                this.store.update(cx, |s, cx| {
-                                                    s.set_custom_theme(def);
-                                                    cx.notify();
-                                                });
-                                                cx.notify();
+                                                this.set_palette(
+                                                    CustomThemeColors::default(),
+                                                    DEFAULT_CORNER_RADIUS,
+                                                    window,
+                                                    cx,
+                                                );
                                             });
                                         },
                                     ),
@@ -854,15 +1044,148 @@ impl Render for SettingsModal {
                         )
                         .child(starters)
                         .child(picker_grid)
+                        .child(contrast_bar)
+                        .child(save_row)
+                });
+
+                let saved_themes_panel = (!prefs.saved_themes.is_empty()).then(|| {
+                    let mut list =
+                        div()
+                            .w_full()
+                            .flex()
+                            .flex_col()
+                            .gap(px(SP_6))
+                            .child(section_header(
+                                &tokens,
+                                &format!("Saved Themes ({})", prefs.saved_themes.len()),
+                            ));
+                    for (idx, theme) in prefs.saved_themes.iter().enumerate() {
+                        let is_active = prefs.theme_preset == ThemePreset::Custom
+                            && prefs.active_theme_id.as_deref() == Some(theme.id.as_str());
+                        let (l1, l2, acc) = S2Tokens::preset_swatch_for(
+                            tokens.mode,
+                            ThemePreset::Custom,
+                            &theme.colors,
+                        );
+                        let m_apply = modal.clone();
+                        let sh_del = modal.clone();
+                        let apply_id = theme.id.clone();
+                        let del_id = theme.id.clone();
+                        list = list.child(
+                            div()
+                                .id(("saved-theme-card", idx))
+                                .w_full()
+                                .p(px(SP_8))
+                                .rounded(px(tokens.radius_md()))
+                                .bg(if is_active {
+                                    tokens.selected_bg
+                                } else {
+                                    tokens.surface(SurfaceLayer::Layer1)
+                                })
+                                .border_1()
+                                .border_color(if is_active {
+                                    tokens.accent
+                                } else {
+                                    tokens.border
+                                })
+                                .flex()
+                                .flex_row()
+                                .flex_wrap()
+                                .items_center()
+                                .justify_between()
+                                .gap(px(SP_8))
+                                .child(
+                                    row_peer(&tokens)
+                                        .flex_1()
+                                        .min_w(px(180.0))
+                                        .child(swatch_dots(&tokens, l1, l2, acc))
+                                        .child(
+                                            div()
+                                                .flex_1()
+                                                .min_w_0()
+                                                .flex()
+                                                .flex_col()
+                                                .gap(px(1.0))
+                                                .child(
+                                                    div()
+                                                        .truncate()
+                                                        .text_size(px(tokens.text(TYPE_BODY_S)))
+                                                        .font_weight(WEIGHT_BOLD)
+                                                        .text_color(tokens.text_primary)
+                                                        .child(theme.name.clone()),
+                                                )
+                                                .child(
+                                                    div()
+                                                        .text_size(px(tokens.text(TYPE_DETAIL)))
+                                                        .text_color(tokens.text_muted)
+                                                        .child(format!(
+                                                            "{}px radius · {} · {}",
+                                                            theme.corner_radius,
+                                                            theme.density.label(),
+                                                            theme.ui_scale.short_label(),
+                                                        )),
+                                                ),
+                                        ),
+                                )
+                                .child(
+                                    row_bond(&tokens)
+                                        .child(
+                                            kit_btn(
+                                                ("saved-theme-apply", idx),
+                                                if is_active {
+                                                    ButtonTone::Quiet
+                                                } else {
+                                                    ButtonTone::Secondary
+                                                },
+                                                None,
+                                                Some(if is_active { "Applied" } else { "Apply" }),
+                                                Some("Apply saved theme"),
+                                            )
+                                            .xsmall()
+                                            .on_click(
+                                                move |_, window, cx| {
+                                                    m_apply.update(cx, |this, cx| {
+                                                        this.apply_saved_theme(
+                                                            &apply_id, window, cx,
+                                                        );
+                                                    });
+                                                },
+                                            ),
+                                        )
+                                        .child(
+                                            kit_btn(
+                                                ("saved-theme-delete", idx),
+                                                ButtonTone::Quiet,
+                                                Some(IconName::Trash),
+                                                None,
+                                                Some("Delete saved theme"),
+                                            )
+                                            .xsmall()
+                                            .on_click(
+                                                move |_, _, cx| {
+                                                    sh_del.update(cx, |this, cx| {
+                                                        this.edit_theme(
+                                                            ThemeEdit::Delete(&del_id),
+                                                            cx,
+                                                        );
+                                                    });
+                                                },
+                                            ),
+                                        ),
+                                ),
+                        );
+                    }
+                    list
                 });
 
                 div()
                     .flex()
                     .flex_col()
                     .gap(px(SP_4))
-                    .child(section_header(&tokens, "Theme & Palette"))
+                    .child(theme_header)
                     .child(theme_cards)
                     .when_some(custom_theme_panel, |el, panel| el.child(panel))
+                    .when_some(saved_themes_panel, |el, panel| el.child(panel))
                     .child(setting_row(
                         &tokens,
                         "Color mode",
@@ -871,6 +1194,12 @@ impl Render for SettingsModal {
                     ))
                     .child(hairline_h(&tokens))
                     .child(section_header(&tokens, "Density, Sizing & Layout"))
+                    .child(setting_row(
+                        &tokens,
+                        "Corner radius",
+                        "Adjust control and container rounding (0 px sharp to 24 px soft).",
+                        radius_control,
+                    ))
                     .child(setting_row(
                         &tokens,
                         "Information density",
@@ -981,7 +1310,7 @@ impl Render for SettingsModal {
                         &tokens,
                         &acct.email,
                         subtitle,
-                        Some(icons::sparkles()),
+                        Some(IconName::Sparkles),
                         "No signature",
                         "Swap default signature for this account",
                         assigned,
@@ -1150,7 +1479,7 @@ impl Render for SettingsModal {
                         .find(|(aid, _)| aid == &acct.id)
                         .and_then(|(_, tid)| tid.clone());
                     let aid = acct.id.clone();
-                    let sh = store_handle.clone();
+                    let sh = modal.clone();
                     let subtitle = if acct.label.is_empty() {
                         "Auto-filled on new Compose"
                     } else {
@@ -1167,10 +1496,10 @@ impl Render for SettingsModal {
                         assigned,
                         tpl_options.clone(),
                         move |picked, cx| {
-                            let a = aid.clone();
-                            sh.update(cx, |s, cx| {
-                                s.set_default_snippet(&a, picked);
-                                cx.notify();
+                            sh.update(cx, |this, cx| {
+                                this.save_change(cx, |store| {
+                                    store.set_default_snippet(&aid, picked)
+                                });
                             });
                         },
                     ));
@@ -1223,18 +1552,16 @@ impl Render for SettingsModal {
                         move |_, cx| {
                             m_cancel.update(cx, |this, cx| {
                                 this.tpl_form.tpl_edit_id = None;
+                                this.feedback = None;
                                 cx.notify();
                             });
                         },
                         move |_, cx| {
                             m_save.update(cx, |this, cx| {
                                 let tpl = this.tpl_form.to_snippet(cx);
-                                this.store.update(cx, |s, cx| {
-                                    s.save_snippet(tpl);
-                                    cx.notify();
-                                });
-                                this.tpl_form.tpl_edit_id = None;
-                                cx.notify();
+                                if this.save_change(cx, |store| store.save_snippet(tpl, None)) {
+                                    this.tpl_form.tpl_edit_id = None;
+                                }
                             });
                         },
                     ));
@@ -1243,7 +1570,7 @@ impl Render for SettingsModal {
                 for (idx, tpl) in snippets.iter().enumerate() {
                     let tpl_edit = tpl.clone();
                     let m_edit = modal.clone();
-                    let sh_del = store_handle.clone();
+                    let sh_del = modal.clone();
                     let del_id = tpl.id.clone();
                     let preview_line: String = tpl
                         .body
@@ -1276,10 +1603,8 @@ impl Render for SettingsModal {
                             });
                         },
                         move |_, cx| {
-                            let id = del_id.clone();
-                            sh_del.update(cx, |s, cx| {
-                                s.delete_snippet(&id);
-                                cx.notify();
+                            sh_del.update(cx, |this, cx| {
+                                this.save_change(cx, |store| store.delete_snippet(&del_id));
                             });
                         },
                     ));
@@ -1370,7 +1695,7 @@ impl Render for SettingsModal {
                                 .w_full()
                                 .px(px(SP_8))
                                 .py(px(SP_6))
-                                .rounded(px(RADIUS_MD))
+                                .rounded(px(tokens.radius_md()))
                                 .bg(if is_recording {
                                     tokens.accent_soft
                                 } else {
@@ -1440,7 +1765,7 @@ impl Render for SettingsModal {
                                                     div()
                                                         .px(px(SP_8))
                                                         .py(px(3.0))
-                                                        .rounded(px(RADIUS_MD))
+                                                        .rounded(px(tokens.radius_md()))
                                                         .bg(tokens.accent)
                                                         .text_color(tokens.on_accent)
                                                         .text_size(px(tokens.text(TYPE_DETAIL)))
@@ -1480,7 +1805,7 @@ impl Render for SettingsModal {
                                         kit_btn(
                                             "settings-rule-new-btn",
                                             ButtonTone::Secondary,
-                                            Some(icons::compose()),
+                                            Some(IconName::SquarePen),
                                             Some(if self.show_new_rule {
                                                 "Hide Form"
                                             } else {
@@ -1512,7 +1837,7 @@ impl Render for SettingsModal {
                                         kit_btn(
                                             "settings-rules-run-now",
                                             ButtonTone::Accent,
-                                            Some(icons::sparkles()),
+                                            Some(IconName::Sparkles),
                                             Some(if organizing {
                                                 "Organizing…"
                                             } else {
@@ -1702,7 +2027,7 @@ impl Render for SettingsModal {
                             .id(("settings-rule-card", idx))
                             .w_full()
                             .p(px(SP_8))
-                            .rounded(px(RADIUS_MD))
+                            .rounded(px(tokens.radius_md()))
                             .bg(tokens.surface(SurfaceLayer::Layer1))
                             .border_1()
                             .border_color(if rule.enabled {
@@ -1770,7 +2095,7 @@ impl Render for SettingsModal {
                                         kit_btn(
                                             ("rule-delete", idx),
                                             ButtonTone::Quiet,
-                                            Some(icons::trash()),
+                                            Some(IconName::Trash),
                                             None,
                                             Some("Delete rule"),
                                         )
@@ -1811,7 +2136,7 @@ impl Render for SettingsModal {
                     .flex_row()
                     .items_center()
                     .gap(px(SP_8))
-                    .child(icons::icon(icons::settings(), 16.0, tokens.text_primary))
+                    .child(icons::icon(IconName::Settings, 16.0, tokens.text_primary))
                     .child(
                         div()
                             .text_size(px(tokens.text(TYPE_TITLE_M)))
@@ -1822,12 +2147,15 @@ impl Render for SettingsModal {
             )
             .child(
                 TabBar::new("settings-tabs")
+                    .max_w_full()
+                    .min_w_0()
                     .segmented()
                     .xsmall()
                     .selected_index(active_tab.index())
                     .on_click(move |&idx, _, cx| {
                         m_tabs.update(cx, |this, cx| {
                             this.tab = SettingsTab::from_index(idx);
+                            this.feedback = None;
                             cx.notify();
                         });
                     })
@@ -1843,12 +2171,25 @@ impl Render for SettingsModal {
                 "settings-close",
                 &tokens,
                 ButtonTone::Quiet,
-                Some(icons::close()),
+                Some(IconName::Close),
                 None,
                 Some("Esc"),
                 false,
                 move |_, cx| m_close.update(cx, |_, cx| cx.emit(SettingsEvent::Close)),
-            ));
+            ))
+            .when_some(self.feedback.as_ref(), |el, (is_error, message)| {
+                el.child(
+                    div()
+                        .w_full()
+                        .text_size(px(tokens.text(TYPE_BODY_S)))
+                        .text_color(if *is_error {
+                            tokens.negative
+                        } else {
+                            tokens.positive
+                        })
+                        .child(message.clone()),
+                )
+            });
 
         dialog_shell(
             &tokens,
