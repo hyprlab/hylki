@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Tells the organizer you will not be there"
+msgstr ""
+
+msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
+msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
+msgstr ""
+
 msgid "Fetch Sender’s Key"
 msgstr ""
 
@@ -306,13 +315,4 @@ msgid "No telemetry is collected and no analytics are sent."
 msgstr ""
 
 msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
-msgstr ""
-
-msgid "Classic layout"
-msgstr ""
-
-msgid "Show accounts"
-msgstr ""
-
-msgid "Show New Message button"
 msgstr ""

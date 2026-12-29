@@ -236,6 +236,35 @@ impl MessageList {
         Section::People(std::sync::Arc::new(heading(&people, &names)))
     }
 
+    /// Every message under `section`: its conversations whole, as their rows
+    /// stand for them, wherever they are in the list and folded or not. Empty
+    /// while a large list's conversations are still being worked out.
+    pub(super) fn messages_under(&self, section: &Section) -> Vec<Message> {
+        if self.threading && self.threads_pending() {
+            return Vec::new();
+        }
+        let mut matches = self.source_matches();
+        self.sort_matches(&mut matches);
+        let threads = self.threading.then(|| self.source_threads());
+        let source = self.active_source();
+        let mut out = Vec::new();
+        for ((key, msgs), _) in self
+            .arrange(matches, false)
+            .into_iter()
+            .filter(|(_, s)| s == section)
+        {
+            match threads.as_ref().and_then(|t| t.members.get(&key)) {
+                Some(members) => out.extend(
+                    members
+                        .iter()
+                        .filter_map(|&i| source.get(i))
+                        .map(|m| Message::clone(m)),
+                ),
+                None => out.extend(msgs.iter().map(|m| Message::clone(m))),
+            }
+        }
+        out
+    }
 }
 
 #[cfg(test)]

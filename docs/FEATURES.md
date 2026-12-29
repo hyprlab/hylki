@@ -67,7 +67,8 @@ The full list. The [README](../README.md) carries a shorter one.
   your contacts, high importance, tagged, untagged, today and a range of dates,
   combined, in one popover above the list with the sort orders. See [Message list layout](DOCUMENTATION.md#message-list-layout).
 - **Grouping:** the list under headings by date, sender or everyone in the
-  conversation, chosen for each folder.
+  conversation, chosen for each folder; a heading's menu acts on all the mail
+  under it.
 - **Browse by the year:** the list's scrollbar spans the whole folder, and
   dragging it names the month and year it is passing.
 - **Smart folders:** saved searches across accounts and folders, on

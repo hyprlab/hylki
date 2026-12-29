@@ -254,6 +254,15 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Started by {name}"
 msgstr ""
 
@@ -317,13 +326,4 @@ msgid "Tells the organizer you will be there"
 msgstr ""
 
 msgid "Tells the organizer you might be there"
-msgstr ""
-
-msgid "Tells the organizer you will not be there"
-msgstr ""
-
-msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
-msgstr ""
-
-msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
 msgstr ""

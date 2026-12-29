@@ -183,6 +183,15 @@ msgstr ""
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Fold replies"
 msgstr ""
 
@@ -309,13 +318,4 @@ msgid "in Sequoia’s key store"
 msgstr ""
 
 msgid "Each account chooses its key and whether it signs and encrypts by default."
-msgstr ""
-
-msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
-msgstr ""
-
-msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
-msgstr ""
-
-msgid "Off leaves only the unified section."
 msgstr ""

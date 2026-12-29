@@ -162,6 +162,15 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr ""
 
@@ -328,13 +337,4 @@ msgid "Encrypted messages are not sent for translation."
 msgstr ""
 
 msgid "The message has not loaded yet."
-msgstr ""
-
-msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
-msgstr ""
-
-msgid "From:"
-msgstr ""
-
-msgid "Bcc:"
 msgstr ""

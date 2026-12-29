@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Checker"
+msgstr ""
+
+msgid "Harper"
+msgstr ""
+
+msgid "LanguageTool"
+msgstr ""
+
 msgid "LanguageTool server"
 msgstr ""
 
@@ -310,13 +319,4 @@ msgid "Show replies as a tree"
 msgstr ""
 
 msgid "In the one-line list, under the message each one answers."
-msgstr ""
-
-msgid "Move conversations up when you reply"
-msgstr ""
-
-msgid "Only when sorted newest first."
-msgstr ""
-
-msgid "Show all senders"
 msgstr ""

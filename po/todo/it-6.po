@@ -17,6 +17,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr ""
+
+msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
+msgstr ""
+
+msgid "The draft is not an encrypted message."
+msgstr ""
+
 msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
 msgstr ""
 

@@ -138,8 +138,28 @@ fn on_click(bx: &gtk::Box, fire: impl Fn() + 'static) {
     bx.add_controller(click);
 }
 
+/// Ask for the menu of `section`'s heading, `(x, y)` a point of `widget`.
+pub(super) fn ask_menu(
+    shared: &RowShared,
+    widget: &impl IsA<gtk::Widget>,
+    section: &Section,
+    x: f64,
+    y: f64,
+) {
+    let at = shared.view.upgrade().and_then(|view| {
+        widget.compute_point(&view, &gtk::graphene::Point::new(x as f32, y as f32))
+    });
+    if let Some(at) = at {
+        let _ = shared.input.send(MessageListInput::SectionMenu {
+            section: section.clone(),
+            x: at.x() as f64,
+            y: at.y() as f64,
+        });
+    }
+}
+
 /// The heading over an open section, for the view's header factory: a click
-/// on it folds the section.
+/// on it folds the section, and a right-click or a hold opens its menu.
 pub(super) fn header_heading(header: &gtk::ListHeader, shared: &Rc<RowShared>) -> gtk::Box {
     let h = FoldHeading::new();
     let (weak, of) = (header.downgrade(), Rc::downgrade(shared));
@@ -147,15 +167,26 @@ pub(super) fn header_heading(header: &gtk::ListHeader, shared: &Rc<RowShared>) -
         let data = of.upgrade()?.row_under(&weak.upgrade()?)?;
         Some(data.section.clone()).filter(|s| !s.is_none())
     };
-    let input = shared.input.clone();
+    let (of, input) = (section.clone(), shared.input.clone());
     on_click(&h.bx, move || {
-        if let Some(section) = section() {
+        if let Some(section) = of() {
             let _ = input.send(MessageListInput::FoldSection {
                 section,
                 fold: true,
             });
         }
     });
+    let menu = gtk::GestureClick::new();
+    menu.set_button(gtk::gdk::BUTTON_SECONDARY);
+    let weak = Rc::downgrade(shared);
+    menu.connect_pressed(move |g, _, x, y| {
+        g.set_state(gtk::EventSequenceState::Claimed);
+        if let (Some(shared), Some(bx), Some(section)) = (weak.upgrade(), g.widget(), section()) {
+            ask_menu(&shared, &bx, &section, x, y);
+        }
+    });
+    crate::ui::context_menu::hold_for_menu(&h.bx, &menu);
+    h.bx.add_controller(menu);
     h.bx
 }
 

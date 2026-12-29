@@ -131,6 +131,15 @@ msgstr ""
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Fold replies"
 msgstr ""
 
@@ -312,13 +321,4 @@ msgstr ""
 
 #. Work and things.
 msgid "Document"
-msgstr ""
-
-msgid "Spreadsheet"
-msgstr ""
-
-msgid "Presentation"
-msgstr ""
-
-msgid "Pencil"
 msgstr ""

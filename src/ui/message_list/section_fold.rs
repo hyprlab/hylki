@@ -9,6 +9,7 @@ use super::MessageList;
 use crate::models::Message;
 use crate::ui::message_row::{fold_stub, is_fold_stub, DaySection, RowData, RowMeta, Section};
 use gtk::glib;
+use gtk::prelude::SelectionModelExt;
 use relm4::prelude::*;
 use std::collections::BTreeSet;
 use std::rc::Rc;
@@ -172,6 +173,19 @@ impl MessageList {
         }
     }
 
+    /// Fold every section, or open them all, from `section`'s heading.
+    pub(super) fn on_fold_all(
+        &mut self,
+        section: Section,
+        fold: bool,
+        sender: &ComponentSender<Self>,
+    ) {
+        self.folds.set_all(&section, fold);
+        let _ = sender.output(MessageListOutput::Folded(self.folds.clone()));
+        self.rebuild();
+        self.focus_section(&section);
+    }
+
     /// Put the keyboard on `section`'s first row, growing the window to it.
     fn focus_section(&mut self, section: &Section) {
         if let Some(at) = self.tail.iter().position(|r| r.section == *section) {
@@ -190,6 +204,33 @@ impl MessageList {
             .find(|r| r.section == *section)
             .first()
             .map(|(at, _)| *at)
+    }
+
+    /// Select every conversation under `section` (#900), opening it first:
+    /// checked, as Select All checks them, so nothing opens in the reader.
+    pub(super) fn on_select_section(&mut self, section: Section, sender: &ComponentSender<Self>) {
+        if self.set_folded(&section, false, sender) {
+            self.rebuild();
+        }
+        self.show_whole_list();
+        let picked = gtk::Bitset::new_empty();
+        for (at, _) in self
+            .shared
+            .model
+            .find(|r| r.section == section && !r.meta.is_child && r.meta.folded.is_none())
+        {
+            picked.add(at as u32);
+        }
+        if picked.is_empty() {
+            return;
+        }
+        let first = picked.minimum();
+        self.checking = true;
+        self.selected_id = None;
+        let all = gtk::Bitset::new_range(0, self.shown.len() as u32);
+        self.shared.selection.set_selection(&picked, &all);
+        self.focus_row(first as usize);
+        sender.input(MessageListInput::SelectionChanged);
     }
 
     /// Record `section` as folded or open, and say whether that changed.

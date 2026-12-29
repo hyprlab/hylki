@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Could not save template: {e}"
+msgstr ""
+
+msgid "Saving template…"
+msgstr ""
+
+msgid "unknown folder"
+msgstr ""
+
 msgid "Could not mark {len} message as not spam: {e}"
 msgid_plural "Could not mark {len} messages as not spam: {e}"
 msgstr[0] ""
@@ -333,13 +342,4 @@ msgid "Leaves out Trash, Junk and Drafts."
 msgstr ""
 
 msgid "Include attachments"
-msgstr ""
-
-msgid "Can consume a lot of hard drive space."
-msgstr ""
-
-msgid "Copy mail to On This Computer"
-msgstr ""
-
-msgid "Mail already here is not imported again."
 msgstr ""

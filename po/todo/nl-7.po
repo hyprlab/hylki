@@ -295,6 +295,15 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Started by {name}"
 msgstr ""
 
@@ -311,13 +320,4 @@ msgid "Puts the code on the clipboard"
 msgstr ""
 
 msgid "Not sent:"
-msgstr ""
-
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Always Allow Sender"
-msgstr ""
-
-msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
 msgstr ""

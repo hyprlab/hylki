@@ -7320,6 +7320,15 @@ msgstr "重要度：高"
 msgid "Untagged"
 msgstr "タグなし"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr "列をカスタマイズ…"
 

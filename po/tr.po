@@ -7297,6 +7297,15 @@ msgstr "Yüksek Önem"
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr "Sütunları Özelleştir…"
 

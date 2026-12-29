@@ -7337,6 +7337,15 @@ msgstr "Høj prioritet"
 msgid "Untagged"
 msgstr "Uden mærkat"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr "Tilpas kolonner…"
 

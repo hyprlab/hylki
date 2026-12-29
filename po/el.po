@@ -7675,6 +7675,15 @@ msgstr "Υψηλή προτεραιότητα"
 msgid "Untagged"
 msgstr "Χωρίς ετικέτα"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr "Προσαρμογή στηλών…"
 

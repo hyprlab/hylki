@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
+msgstr ""
+
+msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
+msgstr ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
 msgid "Top of the sidebar"
 msgstr ""
 
@@ -314,14 +323,4 @@ msgid "Cloud"
 msgstr ""
 
 msgid "Sun"
-msgstr ""
-
-msgid "Moon"
-msgstr ""
-
-#. Signs.
-msgid "Shield"
-msgstr ""
-
-msgid "Lock"
 msgstr ""

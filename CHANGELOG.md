@@ -152,6 +152,10 @@
   under the person who started it, or under everyone who wrote in it. Your own
   addresses are left out. The default for every folder is in Settings →
   Message List, where Group by date was a switch.
+- **A menu on the headings of the message list** (#900), date headings too.
+  Right-click one, or hold it on a touchscreen, to mark everything under it as
+  spam, move, copy, archive, delete, tag or select it, or to collapse and
+  expand every group.
 - **Fixed: a collapsed date heading kept its old count and unread dot** when
   mail under it was removed or read, until the list was next refreshed.
 

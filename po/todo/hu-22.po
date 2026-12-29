@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
 msgid "From Your Mail Accounts"
 msgstr ""
 
@@ -307,13 +316,4 @@ msgid "Check for updates"
 msgstr ""
 
 msgid "Asks the server this copy was installed from, once a day."
-msgstr ""
-
-msgid "For bug reports. Addresses are cut to their domain for privacy."
-msgstr ""
-
-msgid "Downloaded mail"
-msgstr ""
-
-msgid "Remove…"
 msgstr ""

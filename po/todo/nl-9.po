@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
 msgid "Mail is read on this computer. Nothing is sent anywhere."
 msgstr ""
 
@@ -313,13 +322,4 @@ msgid "Package"
 msgstr ""
 
 msgid "Printer"
-msgstr ""
-
-msgid "Code"
-msgstr ""
-
-msgid "Terminal"
-msgstr ""
-
-msgid "Engineering"
 msgstr ""

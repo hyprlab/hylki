@@ -3698,6 +3698,12 @@ was sent to. People are told apart by address, which the heading's tooltip
 shows. An address that writes under many names, as GitHub's does, is named by
 the address. Which people are folded is remembered until Hylki is closed.
 
+A right-click on a heading, or a touch held on it, opens a menu for everything
+under it, folded or not: mark it as spam, move, copy, archive, snooze, delete,
+mark as read or tag it. **Select Group** selects its messages instead, and
+**Collapse All Groups** and **Expand All Groups** fold and open every heading.
+While a search or a filter is on, the menu acts on what the list shows.
+
 **Settings → Message List → Tint tagged messages** washes the row of a
 tagged message with its tag's color, in both layouts. A message with more
 than one tag takes the color of the one listed first in **Settings → Tags**.

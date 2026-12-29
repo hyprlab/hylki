@@ -270,6 +270,15 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr ""
 
@@ -319,13 +328,4 @@ msgid "Forwarded"
 msgstr ""
 
 msgid "Snoozed until {when}"
-msgstr ""
-
-msgid "Fold replies"
-msgstr ""
-
-msgid "Show replies"
-msgstr ""
-
-msgid "In {folder}"
 msgstr ""

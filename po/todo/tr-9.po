@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Classic layout"
+msgstr ""
+
+msgid "Show accounts"
+msgstr ""
+
+msgid "Show New Message button"
+msgstr ""
+
 msgid "Refresh button position"
 msgstr ""
 
@@ -314,13 +323,4 @@ msgid "Information"
 msgstr ""
 
 msgid "Warning"
-msgstr ""
-
-msgid "Question"
-msgstr ""
-
-msgid "Symbols"
-msgstr ""
-
-msgid "App language ({language})"
 msgstr ""

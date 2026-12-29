@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "For bug reports. Addresses are cut to their domain for privacy."
+msgstr ""
+
+msgid "Downloaded mail"
+msgstr ""
+
+msgid "Remove…"
+msgstr ""
+
 msgid "Keep downloaded mail"
 msgstr ""
 

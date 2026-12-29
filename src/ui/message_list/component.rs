@@ -460,6 +460,13 @@ impl SimpleComponent for MessageList {
             MessageListInput::FoldSection { section, fold } => {
                 self.on_fold_section(section, fold, &sender)
             }
+            MessageListInput::FoldAll { section, fold } => {
+                self.on_fold_all(section, fold, &sender)
+            }
+            MessageListInput::SelectSection(section) => self.on_select_section(section, &sender),
+            MessageListInput::SectionMenu { section, x, y } => {
+                self.on_section_menu(section, x, y, &sender)
+            }
             MessageListInput::SetFolds(folds) => self.on_set_folds(folds),
             MessageListInput::SetRestorable(on) => self.restorable = on,
             MessageListInput::SetSnoozeOffer(offer) => self.snooze_offer = offer,

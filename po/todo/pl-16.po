@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
+msgid "In {folder}"
+msgstr ""
+
 msgid "Last 7 days"
 msgstr ""
 
@@ -323,13 +332,4 @@ msgid "gpgsm {version} found."
 msgstr ""
 
 msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
-msgstr ""
-
-msgid "No certificate of your own"
-msgstr ""
-
-msgid "Import one with gpgsm --import."
-msgstr ""
-
-msgid "Other People’s Certificates"
 msgstr ""

@@ -20,6 +20,7 @@ mod component;
 mod conversations;
 mod filters;
 mod grouping;
+mod heading_menu;
 mod init;
 mod layout;
 mod menus;

@@ -23,6 +23,15 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "This account (except Trash and Junk)"
 msgstr ""
 
@@ -311,13 +320,4 @@ msgid "Offline: there is no network connection. Mail syncs again once the networ
 msgstr ""
 
 msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
-msgstr ""
-
-msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr ""
-
-msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
-msgstr ""
-
-msgid "The draft is not an encrypted message."
 msgstr ""

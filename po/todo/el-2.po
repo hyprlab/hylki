@@ -18,6 +18,15 @@ msgstr ""
 "X-Generator: Gtranslator 51.0\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Setting up takes about a minute."
 msgstr ""
 

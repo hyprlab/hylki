@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Task completed"
+msgstr ""
+
+msgid "Task moved"
+msgstr ""
+
+msgid "Task deleted"
+msgstr ""
+
 msgid "Task Lists"
 msgstr ""
 
@@ -320,14 +329,3 @@ msgstr ""
 
 msgid "Could not tag messages: {e}"
 msgstr ""
-
-msgid "Could not update messages: {e}"
-msgstr ""
-
-msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
-msgstr ""
-
-msgid "Could not move {len} message: {e}"
-msgid_plural "Could not move {len} messages: {e}"
-msgstr[0] ""
-msgstr[1] ""

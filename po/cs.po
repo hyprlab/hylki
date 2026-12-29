@@ -7510,6 +7510,15 @@ msgstr "Vysoká důležitost"
 msgid "Untagged"
 msgstr "Bez štítku"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr "Upravit sloupce…"
 

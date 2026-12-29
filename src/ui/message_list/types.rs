@@ -177,6 +177,20 @@ pub(crate) enum MessageListInput {
         section: Section,
         fold: bool,
     },
+    /// Fold every section or open them all (#900), from the menu of
+    /// `section`'s heading.
+    FoldAll {
+        section: Section,
+        fold: bool,
+    },
+    /// Select every conversation under a heading (#900).
+    SelectSection(Section),
+    /// A heading was right-clicked or held (#900), at a point of the list.
+    SectionMenu {
+        section: Section,
+        x: f64,
+        y: f64,
+    },
     /// The sections the view being opened keeps folded.
     SetFolds(ListFolds),
     /// Show or hide the colored avatars (#29).

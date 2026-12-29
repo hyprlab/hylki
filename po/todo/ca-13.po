@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Read and edit open drafts"
+msgstr ""
+
+msgid "Drafts an agent prepared. You accept each edit."
+msgstr ""
+
+msgid "Include drafts you started"
+msgstr ""
+
 msgid "What you are writing, unsaved text too."
 msgstr ""
 
@@ -308,13 +317,4 @@ msgid "All Tasks"
 msgstr ""
 
 msgid "Next due {date}"
-msgstr ""
-
-msgid "Task completed"
-msgstr ""
-
-msgid "Task moved"
-msgstr ""
-
-msgid "Task deleted"
 msgstr ""

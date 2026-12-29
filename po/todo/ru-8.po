@@ -58,6 +58,15 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Started by {name}"
 msgstr ""
 
@@ -321,13 +330,4 @@ msgid "{key} is already the key for “{action}”. Press Return to replace it, 
 msgstr ""
 
 msgid "Restore the Default Shortcuts?"
-msgstr ""
-
-msgid "Every key changed here goes back to its default."
-msgstr ""
-
-msgid "Restore"
-msgstr ""
-
-msgid "Save the CalDAV Account?"
 msgstr ""

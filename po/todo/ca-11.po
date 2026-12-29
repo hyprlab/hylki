@@ -148,6 +148,15 @@ msgstr ""
 msgid "Untagged"
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "This account (except Trash and Junk)"
 msgstr ""
 
@@ -324,13 +333,4 @@ msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
 msgid "Primary key"
-msgstr ""
-
-msgid "Subkey"
-msgstr ""
-
-msgid "created {date}"
-msgstr ""
-
-msgid "Not valid"
 msgstr ""

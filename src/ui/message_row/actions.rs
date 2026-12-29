@@ -25,6 +25,7 @@ impl Row {
             return;
         };
         if data.meta.folded.is_some() {
+            super::fold::ask_menu(&shared, &self.w.host, &data.section, x, y);
             return;
         }
         let Some(view) = shared.view.upgrade() else {

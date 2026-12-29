@@ -7528,6 +7528,15 @@ msgstr "Importância alta"
 msgid "Untagged"
 msgstr "Sem etiqueta"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr "Personalizar colunas…"
 

@@ -7022,6 +7022,15 @@ msgstr "高重要性"
 msgid "Untagged"
 msgstr "未加标签"
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Customize Columns…"
 msgstr "自定义列…"
 

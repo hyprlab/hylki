@@ -104,6 +104,15 @@ msgstr ""
 msgid "Text fields and the composer need this key."
 msgstr ""
 
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Message zoom. Click to go back to the default."
 msgstr ""
 
