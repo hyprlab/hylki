@@ -238,6 +238,9 @@ msgid_plural "Could not move {len} messages: {e}"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "IMAP connection stopped making progress"
 msgstr ""
 
@@ -334,10 +337,5 @@ msgstr ""
 
 msgid "{n} contact was not copied: {e}"
 msgid_plural "{n} contacts were not copied: {e}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} contact was not moved: {e}"
-msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] ""
 msgstr[1] ""

@@ -3,7 +3,7 @@
 use std::time::Instant;
 
 use crate::worker::imap::connect::connect;
-use crate::worker::imap::mutate::{move_messages, store_flags};
+use crate::worker::imap::mutate::{delete_folder, move_messages, purge_messages, store_flags};
 use crate::worker::imap::wire::{search_uids, sel};
 use crate::worker::test_support::sample_account;
 
@@ -65,6 +65,83 @@ fn live_a_sweep_marks_a_big_folder_in_chunks() {
             let left = search_uids(&mut sess, "UNSEEN").await.expect("search");
             assert_eq!(left.len(), if on { 0 } else { unread.len() });
         }
+    });
+}
+
+/// With `IMAP_LIVE` as above and two folders of your own that hold a few hundred
+/// messages between them, `IMAP_LIVE_FOLDER` and `IMAP_LIVE_TRASH`: all of it
+/// is moved to the first, moved back by deleting that folder, and then
+/// deleted for good. On Yahoo a move stopped after 200 and said OK (#896).
+/// BOTH ARE EMPTIED.
+#[test]
+#[ignore]
+fn live_nothing_is_left_behind_in_a_big_folder() {
+    let var = |name: &str| std::env::var(name).expect(name);
+    let (spec, folder, trash) = (
+        var("IMAP_LIVE"),
+        var("IMAP_LIVE_FOLDER"),
+        var("IMAP_LIVE_TRASH"),
+    );
+    let p: Vec<&str> = spec.splitn(4, ',').collect();
+    let account = crate::config::AccountConfig {
+        email: p[2].into(),
+        imap_host: p[0].into(),
+        imap_port: p[1].parse().expect("port"),
+        username: p[2].into(),
+        password: p[3].into(),
+        security: Some(crate::config::ServerSecurity {
+            imap_starttls: false,
+            ..Default::default()
+        }),
+        ..sample_account()
+    };
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        let mut sess = connect(&account).await.expect("connect");
+        // A move shows in the folder a few seconds after its OK on Yahoo.
+        let settle = || tokio::time::sleep(std::time::Duration::from_secs(8));
+        let total = sel(&mut sess, &folder).await.expect("folder").exists
+            + sel(&mut sess, &trash).await.expect("trash").exists;
+        let start = Instant::now();
+        let mut uids: Vec<u32> = search_uids(&mut sess, "ALL")
+            .await
+            .expect("search")
+            .into_iter()
+            .collect();
+        uids.sort_unstable();
+        move_messages(&mut sess, &trash, &uids, &folder)
+            .await
+            .expect("moved");
+        eprintln!("moved {} in {:?}", uids.len(), start.elapsed());
+        settle().await;
+        assert_eq!(sel(&mut sess, &trash).await.expect("trash").exists, 0);
+        assert_eq!(sel(&mut sess, &folder).await.expect("folder").exists, total);
+
+        let start = Instant::now();
+        delete_folder(&mut sess, &folder, Some(&trash))
+            .await
+            .expect("deleted");
+        eprintln!("folder deleted in {:?}", start.elapsed());
+        settle().await;
+        assert!(sel(&mut sess, &folder).await.is_err());
+        assert_eq!(sel(&mut sess, &trash).await.expect("trash").exists, total);
+
+        let start = Instant::now();
+        let mut uids: Vec<u32> = search_uids(&mut sess, "ALL")
+            .await
+            .expect("search")
+            .into_iter()
+            .collect();
+        uids.sort_unstable();
+        purge_messages(&mut sess, &trash, &uids)
+            .await
+            .expect("purged");
+        eprintln!("purged {} in {:?}", uids.len(), start.elapsed());
+        settle().await;
+        assert_eq!(sel(&mut sess, &trash).await.expect("trash").exists, 0);
     });
 }
 

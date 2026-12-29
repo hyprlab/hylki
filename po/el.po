@@ -10743,6 +10743,9 @@ msgstr "Δεν ήταν δυνατή η οριστική διαγραφή: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Δεν ήταν δυνατή η μετακίνηση φακέλου: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Λήψη συνημμένων… απομένει {n}"

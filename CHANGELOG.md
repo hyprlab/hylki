@@ -122,6 +122,10 @@
 - **Fixed: a big move or delete counted "0 of 1700" for a minute** (#896) and
   could then fail, on servers that take only a few messages a second. Hylki now
   sends as many at a time as the server handles in a few seconds.
+- **Fixed: part of a big delete or move came back on Yahoo** (#896). Yahoo moves
+  no more than 200 messages at a time and reports success for all of them, and
+  Hylki sent 300. **Delete Folder** put only 200 in Trash and deleted the rest
+  with the folder; it now makes sure the folder is empty first.
 - **Hylki is now described as "A GNOME-native email client"** in the setup
   wizard, About, the app menu and the packages.
 

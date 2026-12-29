@@ -9910,6 +9910,9 @@ msgstr "Nem törölhető véglegesen: {e}"
 msgid "Could not move folder: {e}"
 msgstr "A mappa nem helyezhető át: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Mellékletek letöltése… még {n} van hátra"

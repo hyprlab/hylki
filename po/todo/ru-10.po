@@ -223,6 +223,9 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "On This Computer does not keep drafts: choose another From address"
 msgstr ""
 
@@ -334,7 +337,4 @@ msgid "Version {n} of {total}"
 msgstr ""
 
 msgid "Its sign-in and its Calendar switch are in GNOME Settings."
-msgstr ""
-
-msgid "Set up under Contacts"
 msgstr ""

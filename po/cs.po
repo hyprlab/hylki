@@ -10486,6 +10486,9 @@ msgstr "Nepodařilo se trvale smazat: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Nepodařilo se přesunout složku: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Stahování příloh… zbývá {n}"

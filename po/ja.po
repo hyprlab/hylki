@@ -10298,6 +10298,9 @@ msgstr "完全に削除できませんでした：{e}"
 msgid "Could not move folder: {e}"
 msgstr "フォルダーを移動できませんでした：{e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "添付ファイルをダウンロード中… 残り {n} 件"

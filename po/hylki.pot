@@ -9811,6 +9811,9 @@ msgstr ""
 msgid "Could not move folder: {e}"
 msgstr ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] ""

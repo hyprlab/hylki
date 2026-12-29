@@ -10076,6 +10076,9 @@ msgstr "No s'ha pogut suprimir permanentment: {e}"
 msgid "Could not move folder: {e}"
 msgstr "No s'ha pogut moure la carpeta: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "S'estan baixant els adjunts… en queden {n}"

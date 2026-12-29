@@ -84,6 +84,9 @@ msgstr ""
 msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
 msgstr ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Encrypt when possible"
 msgstr ""
 

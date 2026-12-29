@@ -9896,6 +9896,9 @@ msgstr "无法永久删除：{e}"
 msgid "Could not move folder: {e}"
 msgstr "无法移动文件夹：{e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "正在下载附件… 剩余 {n}"

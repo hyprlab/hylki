@@ -10520,6 +10520,9 @@ msgstr "Não foi possível eliminar permanentemente: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Não foi possível mover a pasta: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "A transferir anexos… falta {n}"

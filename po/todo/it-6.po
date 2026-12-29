@@ -35,6 +35,9 @@ msgstr ""
 msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
 msgstr ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "On This Computer does not keep drafts: choose another From address"
 msgstr ""
 

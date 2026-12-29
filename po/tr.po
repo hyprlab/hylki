@@ -10196,6 +10196,9 @@ msgstr "Kalıcı olarak silinemedi: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Klasör taşınamadı: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Ekler indiriliyor… {n} tane kaldı"

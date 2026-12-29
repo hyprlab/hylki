@@ -312,6 +312,9 @@ msgid_plural "Could not move {len} messages: {e}"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "On This Computer does not keep drafts: choose another From address"
 msgstr ""
 
@@ -325,7 +328,4 @@ msgid "A folder by that name already exists"
 msgstr ""
 
 msgid "The folder still holds mail"
-msgstr ""
-
-msgid "That is not a folder name"
 msgstr ""

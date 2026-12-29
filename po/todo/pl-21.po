@@ -50,6 +50,9 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "IMAP connection stopped making progress"
 msgstr ""
 
@@ -331,7 +334,4 @@ msgid "Thunderbird’s folders and other mbox files."
 msgstr ""
 
 msgid "Microsoft 365"
-msgstr ""
-
-msgid "Search the organization directory"
 msgstr ""

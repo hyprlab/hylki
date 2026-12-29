@@ -91,6 +91,9 @@ msgid_plural "Could not move {len} messages: {e}"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "On This Computer does not keep drafts: choose another From address"
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Asks the server this copy was installed from, once a day."
 msgstr ""
 
 msgid "A GNOME-native email client built with Rust and libadwaita."
-msgstr ""
-
-msgid "Email;Mail;IMAP;Calendar;CalDAV;"
 msgstr ""

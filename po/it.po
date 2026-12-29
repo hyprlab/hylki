@@ -10204,6 +10204,9 @@ msgstr "Impossibile eliminare definitivamente: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Impossibile spostare la cartella: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Download allegati in corso… {n} rimanenti"

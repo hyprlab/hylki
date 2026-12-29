@@ -6,10 +6,11 @@ use std::time::Instant;
 use async_imap::types::{Fetch, Flag};
 use futures::TryStreamExt;
 
+use crate::i18n::i18n;
 use crate::worker::imap::wire::{
     copy_uids, create_box, delete_box, expunge_all, expunge_uids, has_capability, imap_unquote,
-    mv_uids, quote_mailbox, rename_box, sel, select_for_write, store_uids, subscribe_box, uid_set,
-    unsubscribe_box, wire,
+    limits_messages, mv_uids, quote_mailbox, rename_box, search_uids, sel, select_for_write,
+    store_uids, subscribe_box, uid_set, unsubscribe_box, wire,
 };
 use crate::worker::imap::ImapSession;
 use crate::worker::pace::Pace;
@@ -258,7 +259,10 @@ pub(super) async fn move_messages(
     select_for_write(session, path).await?;
     let mut created = false;
     let mut ensured_dest = false;
-    let mut pace = Pace::up_to(300);
+    // Yahoo moves 200 messages of a command at most and says OK all the same,
+    // so the rest came back at the next sync (#896).
+    let limited = limits_messages(session).await;
+    let mut pace = Pace::up_to(if limited { 100 } else { 300 });
     let mut left = uids;
     while !left.is_empty() {
         let (chunk, rest) = left.split_at(pace.size().min(left.len()));
@@ -340,6 +344,30 @@ pub(super) async fn rename_folder(
     Ok(())
 }
 
+/// Move all of a mailbox to `trash`, creating that if needed, and make sure:
+/// what is still there when the mailbox is deleted is gone for good. A single
+/// `UID MOVE 1:*` took only 200 of them on Yahoo and said OK (#896).
+async fn empty_into(
+    session: &mut ImapSession,
+    path: &str,
+    trash: &str,
+) -> Result<(), async_imap::error::Error> {
+    for _ in 0..3 {
+        if sel(session, path).await?.exists == 0 {
+            return Ok(());
+        }
+        let mut uids: Vec<u32> = search_uids(session, "ALL").await?.into_iter().collect();
+        uids.sort_unstable();
+        move_messages(session, path, &uids, trash).await?;
+    }
+    match sel(session, path).await?.exists {
+        0 => Ok(()),
+        _ => Err(async_imap::error::Error::No(i18n(
+            "some of its messages could not be moved to Trash",
+        ))),
+    }
+}
+
 /// Delete a mailbox after moving all of its messages to `trash` (creating the
 /// trash mailbox if needed). With no trash target the contents are discarded.
 pub(super) async fn delete_folder(
@@ -347,19 +375,8 @@ pub(super) async fn delete_folder(
     path: &str,
     trash: Option<&str>,
 ) -> Result<(), async_imap::error::Error> {
-    let mailbox = sel(session, path).await?;
-    if mailbox.exists > 0 {
-        if let Some(trash) = trash {
-            if !trash.eq_ignore_ascii_case(path) {
-                // Move everything to Trash; create it first if the move fails.
-                if uid_move(session, "1:*", trash).await.is_err() {
-                    let _ = create_box(session, trash).await;
-                    let _ = subscribe_box(session, trash).await;
-                    sel(session, path).await?;
-                    uid_move(session, "1:*", trash).await?;
-                }
-            }
-        }
+    if let Some(trash) = trash.filter(|t| !t.eq_ignore_ascii_case(path)) {
+        empty_into(session, path, trash).await?;
     }
     // A mailbox can't be deleted while selected — close it first.
     let _ = session.close().await;

@@ -10285,6 +10285,9 @@ msgstr "Kunne ikke slette permanent: {e}"
 msgid "Could not move folder: {e}"
 msgstr "Kunne ikke flytte mappen: {e}"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
 msgstr[0] "Henter vedhæftede filer… {n} tilbage"

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
 msgid "Looking for calendars…"
 msgstr ""
 
@@ -313,7 +316,4 @@ msgid "Install nautilus-python first"
 msgstr ""
 
 msgid "Closes every Files window, like “nautilus -q”."
-msgstr ""
-
-msgid "Without a cloud storage account, files are attached."
 msgstr ""
