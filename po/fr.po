@@ -6,7 +6,7 @@ msgstr ""
 "Project-Id-Version: hylki\n"
 "Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2026-12-22 10:33+0100\n"
+"PO-Revision-Date: 2026-12-29 18:00+0100\n"
 "Last-Translator: cartes <cartes341@free.fr>\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -17,7 +17,7 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 msgid "A GNOME-native email client"
-msgstr ""
+msgstr "Un client de messagerie natif pour GNOME"
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -211,7 +211,7 @@ msgid "Read an attachment"
 msgstr "Pièce jointe lue"
 
 msgid "Saved an attachment"
-msgstr ""
+msgstr "Pièce jointe enregistrée"
 
 msgid "Looked up contacts"
 msgstr "Contacts consultés"
@@ -284,7 +284,7 @@ msgid "Open Message File…"
 msgstr "Ouvrir un fichier de message…"
 
 msgid "Import Mail…"
-msgstr ""
+msgstr "Importer des messages…"
 
 msgid "Print Preview…"
 msgstr "Aperçu avant impression…"
@@ -470,7 +470,7 @@ msgid "There is no data folder to keep calendars in."
 msgstr "Il n’y a pas de dossier de données pour conserver les agendas."
 
 msgid "Google did not take the color ({e})"
-msgstr ""
+msgstr "Google n’a pas accepté la couleur ({e})"
 
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
@@ -604,94 +604,108 @@ msgid "Enter the password to sign in."
 msgstr "Indiquez le mot de passe pour vous connecter."
 
 msgid "The system keyring did not answer."
-msgstr ""
+msgstr "Le trousseau de clés du système n’a pas répondu."
 
 msgid ""
 "GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
 msgstr ""
+"Les Comptes en ligne de GNOME n’ont pas pu se connecter. Vérifiez le compte "
+"dans les Paramètres de GNOME."
 
 msgid "No address books were found at this address."
-msgstr ""
+msgstr "Aucun carnet d’adresses n’a été trouvé à cette adresse."
 
 msgid "The server did not take it."
-msgstr ""
+msgstr "Le serveur ne l’a pas accepté."
 
 msgid "This account does not let Hylki use its contacts."
-msgstr ""
+msgstr "Ce compte ne permet pas à Hylki d’utiliser ses contacts."
 
 msgid "The contact was saved, but Microsoft 365 did not take its photo."
 msgstr ""
+"Le contact a été enregistré, mais Microsoft 365 n’a pas accepté sa photo."
 
 msgid "The server is not available right now."
-msgstr ""
+msgstr "Le serveur n’est pas disponible pour le moment."
 
 #. Changing all the while on the server: the next round tries again.
 msgid "It was changed somewhere else."
-msgstr ""
+msgstr "Il a été modifié ailleurs."
 
 msgid "It is not on the server any more."
-msgstr ""
+msgstr "Il n’est plus sur le serveur."
 
 msgid "The server did not accept the user name or password."
 msgstr "Le serveur n’a pas accepté le nom d’utilisateur ou le mot de passe."
 
 msgid "The server sent Hylki on to {address}, which is not secure."
-msgstr ""
+msgstr "Le serveur a redirigé Hylki vers {address}, qui n’est pas sécurisé."
 
 msgid "The server did not accept the sign-in of GNOME Online Accounts."
-msgstr ""
+msgstr "Le serveur n’a pas accepté la connexion des Comptes en ligne de GNOME."
 
 msgid "The server redirects without end."
-msgstr ""
+msgstr "Le serveur redirige sans fin."
 
 msgid "The server’s certificate could not be verified."
 msgstr "Le certificat du serveur n’a pas pu être vérifié."
 
 msgid "Could not connect to {server}."
-msgstr ""
+msgstr "Impossible de se connecter à {server}."
 
 msgid "The server answered {status}: {message}"
-msgstr ""
+msgstr "Le serveur a répondu {status} : {message}"
 
 msgid "The server answered {status}."
-msgstr ""
+msgstr "Le serveur a répondu {status}."
 
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 msgid "It was changed somewhere else, so it was kept."
-msgstr ""
+msgstr "Il a été modifié ailleurs ; il a donc été conservé."
 
 msgid "It was changed somewhere else too, so both versions were kept."
 msgstr ""
+"Il a aussi été modifié ailleurs ; les deux versions ont donc été conservées."
 
 msgid ""
 "{name} could not be saved on the server and is now in the Hylki Address "
 "Book. {reason}"
 msgstr ""
+"{name} n’a pas pu être enregistré sur le serveur et se trouve maintenant "
+"dans le carnet d’adresses Hylki. {reason}"
 
 msgid ""
 "{name} was never sent to its server and is now in the Hylki Address Book."
 msgstr ""
+"{name} n’a jamais été envoyé à son serveur et se trouve maintenant dans le "
+"carnet d’adresses Hylki."
 
 msgid "This contact is no longer in the address book."
-msgstr ""
+msgstr "Ce contact n’est plus dans le carnet d’adresses."
 
 msgid ""
 "Microsoft 365 does not let a contact’s photo be removed, so it was kept."
 msgstr ""
+"Microsoft 365 ne permet pas de supprimer la photo d’un contact ; elle a donc "
+"été conservée."
 
 msgid "{name}: It was changed somewhere else too, so both versions were kept."
 msgstr ""
+"{name} : il a aussi été modifié ailleurs ; les deux versions ont donc été "
+"conservées."
 
 msgid "This address book is no longer there."
-msgstr ""
+msgstr "Ce carnet d’adresses n’existe plus."
 
 msgid "This address book cannot be changed."
-msgstr ""
+msgstr "Ce carnet d’adresses ne peut pas être modifié."
 
 msgid "The change is kept here until {account} can sign in. {reason}"
 msgstr ""
+"La modification est conservée ici jusqu’à ce que {account} puisse se "
+"connecter. {reason}"
 
 msgid "On This Computer"
 msgstr "Sur cet ordinateur"
@@ -932,13 +946,13 @@ msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Le transfert du filtre {rule} est en attente dans la Boîte d’envoi"
 
 msgid "Select the messages to apply filters to."
-msgstr ""
+msgstr "Sélectionnez les messages auxquels appliquer les filtres."
 
 msgid "Filters cannot be applied in this folder."
-msgstr ""
+msgstr "Les filtres ne peuvent pas être appliqués dans ce dossier."
 
 msgid "Filters are still being applied."
-msgstr ""
+msgstr "Les filtres sont encore en cours d’application."
 
 msgid "No filters to apply here yet"
 msgstr "Aucun filtre à appliquer ici pour l’instant"
@@ -1209,7 +1223,7 @@ msgid "Search Messages"
 msgstr "Rechercher des messages"
 
 msgid "Recently Read (Ctrl+H)"
-msgstr ""
+msgstr "Lus récemment (Ctrl+H)"
 
 msgid "Recently Read"
 msgstr "Lus récemment"
@@ -1346,47 +1360,51 @@ msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
 msgstr ""
+"Aucun compte ici n’accepte le courrier importé. Ajoutez « Sur cet "
+"ordinateur » dans Paramètres → Comptes."
 
 msgid "That mail is already there"
-msgstr ""
+msgstr "Ce message est déjà présent"
 
 msgid "Imported one message"
 msgid_plural "Imported {n} messages"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Un message importé"
+msgstr[1] "{n} messages importés"
 
 msgid "Imported one message, {held} already there"
 msgid_plural "Imported {n} messages, {held} already there"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Un message importé, {held} déjà présent"
+msgstr[1] "{n} messages importés, {held} déjà présents"
 
 msgid "Inbox"
 msgstr "Boîte de réception"
 
 msgid "Mail Is Being Imported"
-msgstr ""
+msgstr "Importation du courrier en cours"
 
 msgid ""
 "{done} of {total} messages are done. What is imported already stays if you "
 "stop."
 msgstr ""
+"{done} messages sur {total} sont traités. Ce qui est déjà importé est "
+"conservé si vous arrêtez."
 
 msgid "Keep Importing"
-msgstr ""
+msgstr "Continuer l’importation"
 
 msgid "Stop Import"
-msgstr ""
+msgstr "Arrêter l’importation"
 
 msgid "Importing {n} messages to {account}…"
-msgstr ""
+msgstr "Importation de {n} messages vers {account}…"
 
 msgid "Importing {done} of {total} messages…"
 msgstr "Importation de {done} messages sur {total}…"
 
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Un message n’a pas pu être importé vers {account} : {error}"
+msgstr[1] "{n} messages n’ont pas pu être importés vers {account} : {error}"
 
 msgid "the connection to the server was restarted"
 msgstr "la connexion au serveur a été relancée"
@@ -1451,10 +1469,10 @@ msgstr[0] "Copie d’un message vers « Sur cet ordinateur »…"
 msgstr[1] "Copie de {n} messages vers « Sur cet ordinateur »…"
 
 msgid "Old messages will stay in this folder."
-msgstr ""
+msgstr "Les anciens messages resteront dans ce dossier."
 
 msgid "Turn Off"
-msgstr ""
+msgstr "Désactiver"
 
 msgid "Save"
 msgstr "Enregistrer"
@@ -1475,18 +1493,18 @@ msgid "Years"
 msgstr "Années"
 
 msgid "Counting messages…"
-msgstr ""
+msgstr "Comptage des messages…"
 
 msgid "No messages are that old yet."
-msgstr ""
+msgstr "Aucun message n’est encore aussi ancien."
 
 msgid "{count} message will be moved now."
 msgid_plural "{count} messages will be moved now."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{count} message sera déplacé maintenant."
+msgstr[1] "{count} messages seront déplacés maintenant."
 
 msgid "The messages could not be counted."
-msgstr ""
+msgstr "Les messages n’ont pas pu être comptés."
 
 msgid "No {v1} folder available"
 msgstr "Aucun dossier {v1} disponible"
@@ -1494,24 +1512,28 @@ msgstr "Aucun dossier {v1} disponible"
 msgid ""
 "Messages in “{name}” older than this move to Trash. Starred messages stay."
 msgstr ""
+"Les messages de « {name} » plus anciens que cette limite sont déplacés vers "
+"la Corbeille. Les messages favoris restent."
 
 msgid "On Gmail they lose their other labels too."
-msgstr ""
+msgstr "Sur Gmail, ils perdent aussi leurs autres libellés."
 
 msgid "Delete Old Messages"
-msgstr ""
+msgstr "Supprimer les anciens messages"
 
 msgid "Delete automatically"
-msgstr ""
+msgstr "Supprimer automatiquement"
 
 msgid "Keeps checking this folder for old messages"
-msgstr ""
+msgstr "Vérifie régulièrement ce dossier à la recherche d’anciens messages"
 
 msgid "The old messages could not be moved now. They will be at a later check."
 msgstr ""
+"Les anciens messages n’ont pas pu être déplacés maintenant. Ils le seront "
+"lors d’une prochaine vérification."
 
 msgid "The old messages could not be moved."
-msgstr ""
+msgstr "Les anciens messages n’ont pas pu être déplacés."
 
 msgid "This message is encrypted. Edit it to read it."
 msgstr "Ce message est chiffré. Modifiez-le pour le lire."
@@ -1565,7 +1587,7 @@ msgstr ""
 "écrivez"
 
 msgid "Redo it (Ctrl+Y does the same while you are writing)"
-msgstr ""
+msgstr "Rétablir (Ctrl+Y fait de même pendant la rédaction)"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Rechercher dans la fenêtre des Paramètres, lorsqu’elle est ouverte"
@@ -1738,64 +1760,64 @@ msgid "Console"
 msgstr "Console"
 
 msgid "Next Message"
-msgstr ""
+msgstr "Message suivant"
 
 msgid "Previous Message"
-msgstr ""
+msgstr "Message précédent"
 
 msgid "Open the Selected Message"
-msgstr ""
+msgstr "Ouvrir le message sélectionné"
 
 msgid "Back to the Message List"
-msgstr ""
+msgstr "Retour à la liste des messages"
 
 msgid "Next Message in the Conversation"
-msgstr ""
+msgstr "Message suivant de la conversation"
 
 msgid "Previous Message in the Conversation"
-msgstr ""
+msgstr "Message précédent de la conversation"
 
 msgid "Expand Every Message of the Conversation"
-msgstr ""
+msgstr "Déplier tous les messages de la conversation"
 
 msgid "Collapse Every Message of the Conversation"
-msgstr ""
+msgstr "Replier tous les messages de la conversation"
 
 msgid "Open Every Conversation in the List"
-msgstr ""
+msgstr "Ouvrir toutes les conversations de la liste"
 
 msgid "Fold Every Conversation in the List"
-msgstr ""
+msgstr "Replier toutes les conversations de la liste"
 
 msgid "Switch to the Message Read Before"
-msgstr ""
+msgstr "Passer au message lu avant"
 
 msgid "New Message in a Window"
-msgstr ""
+msgstr "Nouveau message dans une fenêtre"
 
 msgid "Reply in a Window"
-msgstr ""
+msgstr "Répondre dans une fenêtre"
 
 msgid "Reply to All in a Window"
-msgstr ""
+msgstr "Répondre à tous dans une fenêtre"
 
 msgid "Forward in a Window"
-msgstr ""
+msgstr "Transférer dans une fenêtre"
 
 msgid "Archive and Open the Older Conversation"
-msgstr ""
+msgstr "Archiver et ouvrir la conversation plus ancienne"
 
 msgid "Archive and Open the Newer Conversation"
-msgstr ""
+msgstr "Archiver et ouvrir la conversation plus récente"
 
 msgid "Mark as Unread from This Message On"
-msgstr ""
+msgstr "Marquer comme non lu à partir de ce message"
 
 msgid "Remove Every Tag"
-msgstr ""
+msgstr "Retirer tous les tags"
 
 msgid "Select This Row"
-msgstr ""
+msgstr "Sélectionner cette ligne"
 
 msgid "Select All"
 msgstr "Tout sélectionner"
@@ -1804,64 +1826,64 @@ msgid "Select None"
 msgstr "Tout désélectionner"
 
 msgid "Select Read Conversations"
-msgstr ""
+msgstr "Sélectionner les conversations lues"
 
 msgid "Select Unread Conversations"
-msgstr ""
+msgstr "Sélectionner les conversations non lues"
 
 msgid "Select Starred Conversations"
-msgstr ""
+msgstr "Sélectionner les conversations avec favori"
 
 msgid "Select Unstarred Conversations"
-msgstr ""
+msgstr "Sélectionner les conversations sans favori"
 
 msgid "Show Plain or Formatted Text"
-msgstr ""
+msgstr "Afficher le texte brut ou mis en forme"
 
 msgid "Load Remote Content"
-msgstr ""
+msgstr "Charger le contenu distant"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Zoom avant"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Zoom arrière"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Réinitialiser le zoom"
 
 msgid "Show or Hide the Accounts"
-msgstr ""
+msgstr "Afficher ou masquer les comptes"
 
 msgid "Show or Hide the New Message Button"
-msgstr ""
+msgstr "Afficher ou masquer le bouton Nouveau message"
 
 msgid "Show or Hide the Status Bar"
-msgstr ""
+msgstr "Afficher ou masquer la barre d’état"
 
 msgid "Turn the Classic Layout On or Off"
-msgstr ""
+msgstr "Activer ou désactiver la disposition classique"
 
 msgid "Turn Fullscreen On or Off"
-msgstr ""
+msgstr "Activer ou désactiver le plein écran"
 
 msgid "Add or Remove Tag: {name}"
-msgstr ""
+msgstr "Ajouter ou retirer le tag : {name}"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Fermer la fenêtre"
 
 msgid "Attach Files"
 msgstr "Joindre des fichiers"
 
 msgid "Go to To"
-msgstr ""
+msgstr "Aller à À"
 
 msgid "Go to Cc"
-msgstr ""
+msgstr "Aller à Cc"
 
 msgid "Go to Bcc"
-msgstr ""
+msgstr "Aller à Cci"
 
 msgid "Bold"
 msgstr "Gras"
@@ -1876,19 +1898,19 @@ msgid "Insert Emoji"
 msgstr "Insérer un émoji"
 
 msgid "Insert Merge Field"
-msgstr ""
+msgstr "Insérer un champ de fusion"
 
 msgid "Paste as Plain Text"
 msgstr "Coller comme texte brut"
 
 msgid "Find in the Text"
-msgstr ""
+msgstr "Rechercher dans le texte"
 
 msgid "Send"
 msgstr "Envoyer"
 
 msgid "Cancel This Message"
-msgstr ""
+msgstr "Annuler ce message"
 
 msgid "New Event"
 msgstr "Nouvel événement"
@@ -1903,28 +1925,28 @@ msgid "Next"
 msgstr "Suivant"
 
 msgid "Day View"
-msgstr ""
+msgstr "Vue Jour"
 
 msgid "Week View"
-msgstr ""
+msgstr "Vue Semaine"
 
 msgid "Month View"
-msgstr ""
+msgstr "Vue Mois"
 
 msgid "Year View"
-msgstr ""
+msgstr "Vue Année"
 
 msgid "List View"
-msgstr ""
+msgstr "Vue Liste"
 
 msgid "Search Events"
-msgstr ""
+msgstr "Rechercher des événements"
 
 msgid "Refresh Calendars"
-msgstr ""
+msgstr "Actualiser les agendas"
 
 msgid "Open the Selected Event"
-msgstr ""
+msgstr "Ouvrir l’événement sélectionné"
 
 msgid "Delete Event"
 msgstr "Supprimer l’événement"
@@ -2707,9 +2729,13 @@ msgid ""
 "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry "
 "in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
+"gpg-agent n’a pas pu demander la phrase de passe, et no-allow-loopback-"
+"pinentry dans gpg-agent.conf empêche de la demander ici."
 
 msgid "The passphrase prompt was canceled, so the message was not signed."
 msgstr ""
+"La saisie de la phrase de passe a été annulée ; le message n’a donc pas été "
+"signé."
 
 msgid ""
 "This copy of Hylki is FlatPark’s repackage, which makes ~/.gnupg read-only, "
@@ -2784,7 +2810,7 @@ msgstr ""
 
 #. gpg counts it as a missing key too.
 msgid "Wrong passphrase, so the message was not decrypted."
-msgstr ""
+msgstr "Phrase de passe incorrecte ; le message n’a donc pas été déchiffré."
 
 msgid "Encrypted to key {id}, which is not in your keyring."
 msgstr ""
@@ -2974,12 +3000,14 @@ msgstr ""
 "déchiffré."
 
 msgid "Wrong passphrase for the S/MIME certificate for {address}."
-msgstr ""
+msgstr "Phrase de passe incorrecte pour le certificat S/MIME de {address}."
 
 msgid ""
 "The S/MIME certificate for {address} could not decrypt this message: "
 "{reason}."
 msgstr ""
+"Le certificat S/MIME de {address} n’a pas pu déchiffrer ce message : "
+"{reason}."
 
 msgid "Encrypted to a certificate you do not have."
 msgstr "Chiffré pour un certificat que vous n’avez pas."
@@ -3813,7 +3841,7 @@ msgid ", tagged {tag}"
 msgstr ", marqué {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
+msgstr "uniquement lorsque vous appliquez les filtres"
 
 msgid "Remove filter"
 msgstr "Supprimer le filtre"
@@ -3859,7 +3887,7 @@ msgstr ""
 "notification."
 
 msgid "Run only when you apply filters"
-msgstr ""
+msgstr "Exécuter uniquement lorsque vous appliquez les filtres"
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -3909,12 +3937,14 @@ msgid "Import Maildir Folders"
 msgstr "Importer des dossiers Maildir"
 
 msgid "Could Not Open Online Accounts"
-msgstr ""
+msgstr "Impossible d’ouvrir les Comptes en ligne"
 
 msgid ""
 "Open Online Accounts from your apps. If it is not there, install the gnome-"
 "online-accounts-gtk package."
 msgstr ""
+"Ouvrez Comptes en ligne depuis vos applications. S’il n’y figure pas, "
+"installez le paquet gnome-online-accounts-gtk."
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Connecté en tant que {address}, et non {email}."
@@ -4659,10 +4689,11 @@ msgid "Store Unencrypted"
 msgstr "Stocker sans chiffrement"
 
 msgid "Set Alias"
-msgstr ""
+msgstr "Définir l’alias"
 
 msgid "Shown here instead of “{name}”. Leave it empty to use that name."
 msgstr ""
+"Affiché ici à la place de « {name} ». Laissez vide pour utiliser ce nom."
 
 msgid "Edit Task"
 msgstr "Modifier la tâche"
@@ -4743,6 +4774,8 @@ msgstr "« {title} » supprimé"
 
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
+"Réponse valable jusqu’au {date}. Les dates ultérieures conservent votre "
+"ancienne réponse."
 
 msgid "Change a Repeating Event?"
 msgstr "Modifier un événement récurrent ?"
@@ -4987,8 +5020,8 @@ msgstr "Le fichier ne contient aucun événement."
 
 msgid "Import {n} Event"
 msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "Importer {n} événement"
+msgstr[1] "Importer {n} événements"
 
 msgid "Import"
 msgstr "Importer"
@@ -5256,7 +5289,7 @@ msgid "Color…"
 msgstr "Couleur…"
 
 msgid "Set Alias…"
-msgstr ""
+msgstr "Définir l’alias…"
 
 msgid "Refresh"
 msgstr "Actualiser"
@@ -5994,6 +6027,8 @@ msgstr ""
 
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
 msgstr ""
+"Clé OpenPGP tirée de ses messages (Autocrypt), pas encore confirmée comme "
+"étant la sienne."
 
 msgid ""
 "OpenPGP key from older mail: their recent mail came without it, so they may "
@@ -6355,7 +6390,7 @@ msgid "Server"
 msgstr "Serveur"
 
 msgid "Online calendars need Evolution Data Server."
-msgstr ""
+msgstr "Les agendas en ligne nécessitent Evolution Data Server."
 
 msgid "Its calendars show in Calendar."
 msgstr "Ses agendas apparaissent dans Agenda."
@@ -6441,6 +6476,8 @@ msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
 msgstr ""
+"Les annuaires LDAP nécessitent le paquet evolution-data-server, qui n’est "
+"pas installé."
 
 msgid "Added in GNOME Online Accounts"
 msgstr "Ajouté dans Comptes en ligne de GNOME"
@@ -6484,7 +6521,7 @@ msgstr ""
 "GNOME"
 
 msgid "Nothing on the server changes."
-msgstr ""
+msgstr "Rien ne change sur le serveur."
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6612,7 +6649,7 @@ msgid "Add contacts in the Contacts view to see them here."
 msgstr "Ajoutez des contacts dans la vue Contacts pour les voir ici."
 
 msgid "The name is used here only."
-msgstr ""
+msgstr "Le nom n’est utilisé qu’ici."
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
@@ -6667,7 +6704,7 @@ msgid "Could not update contact: {e}"
 msgstr "Impossible de mettre à jour le contact : {e}"
 
 msgid "Add message text"
-msgstr ""
+msgstr "Ajouter le texte du message"
 
 #. ---- identity fields ----
 msgid "Identity"
@@ -6975,6 +7012,8 @@ msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of your online accounts are listed here too."
 msgstr ""
+"Ajoutez un contact avec le bouton +, ou importez des fichiers vCard ou CSV. "
+"Les carnets d’adresses de vos comptes en ligne figurent aussi ici."
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "Rechercher des contacts (Ctrl+F)"
@@ -7061,7 +7100,7 @@ msgstr[0] "Un message"
 msgstr[1] "{n} messages"
 
 msgid "Import All…"
-msgstr ""
+msgstr "Tout importer…"
 
 msgid "Search senders and subjects"
 msgstr "Rechercher parmi les expéditeurs et les objets"
@@ -7154,10 +7193,10 @@ msgid "Fold every conversation in the list"
 msgstr "Replier toutes les conversations de la liste"
 
 msgid "Go back to the message read before"
-msgstr ""
+msgstr "Revenir au message lu avant"
 
 msgid "Go forward again"
-msgstr ""
+msgstr "Avancer à nouveau"
 
 msgid "Switch to the message read before, and back"
 msgstr "Passer au message lu avant, et revenir"
@@ -7232,7 +7271,7 @@ msgid "Load remote content"
 msgstr "Charger le contenu distant"
 
 msgid "Apply filters to the folder or the selected messages"
-msgstr ""
+msgstr "Appliquer les filtres au dossier ou aux messages sélectionnés"
 
 msgid "Print the message you are reading"
 msgstr "Imprimer le message en cours de lecture"
@@ -7275,14 +7314,14 @@ msgid "Show or hide the accounts in the sidebar"
 msgstr "Afficher ou masquer les comptes dans la barre latérale"
 
 msgid "Show or hide the New Message button"
-msgstr ""
+msgstr "Afficher ou masquer le bouton Nouveau message"
 
 msgid "Show the console (when Console mode is on in Settings)"
 msgstr ""
 "Afficher la console (lorsque le mode Console est activé dans les paramètres)"
 
 msgid "Turn the classic layout on or off"
-msgstr ""
+msgstr "Activer ou désactiver la disposition classique"
 
 msgid "Turn Focus Mode on or off"
 msgstr "Activer ou désactiver le mode Focus"
@@ -7291,16 +7330,16 @@ msgid "Turn fullscreen on or off"
 msgstr "Activer ou désactiver le plein écran"
 
 msgid "Show or hide the day panel"
-msgstr ""
+msgstr "Afficher ou masquer le panneau du jour"
 
 msgid "Show or hide the task panel"
-msgstr ""
+msgstr "Afficher ou masquer le panneau des tâches"
 
 msgid "Zoom the message in"
-msgstr ""
+msgstr "Agrandir le message"
 
 msgid "Zoom the message out"
-msgstr ""
+msgstr "Réduire le message"
 
 msgid "Reset the message zoom"
 msgstr "Réinitialiser le zoom du message"
@@ -7319,10 +7358,10 @@ msgstr ""
 "Seule une lettre ou un symbole peut servir de raccourci à touche unique."
 
 msgid "This key is not editable."
-msgstr ""
+msgstr "Cette touche n’est pas modifiable."
 
 msgid "Text fields and the composer need this key."
-msgstr ""
+msgstr "Les champs de texte et l’éditeur ont besoin de cette touche."
 
 msgid "Later today ({time})"
 msgstr "Plus tard aujourd’hui ({time})"
@@ -7362,45 +7401,47 @@ msgstr ""
 "l’ouverture directe des liens"
 
 msgid "Keep Folders"
-msgstr ""
+msgstr "Conserver les dossiers"
 
 msgid "Folders the account does not have are created."
-msgstr ""
+msgstr "Les dossiers que le compte n’a pas sont créés."
 
 msgid "it could not be read"
-msgstr ""
+msgstr "il n’a pas pu être lu"
 
 msgid "Add Mail Files"
-msgstr ""
+msgstr "Ajouter des fichiers de messages"
 
 msgid "Add Mail Folders"
-msgstr ""
+msgstr "Ajouter des dossiers de messages"
 
 msgid "No messages"
-msgstr ""
+msgstr "Aucun message"
 
 msgid "{n} folder"
 msgid_plural "{n} folders"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} dossier"
+msgstr[1] "{n} dossiers"
 
 msgid "Import Mail"
-msgstr ""
+msgstr "Importer des messages"
 
 msgid "Add Files…"
-msgstr ""
+msgstr "Ajouter des fichiers…"
 
 msgid ".eml, .msg and mbox files"
-msgstr ""
+msgstr "Fichiers .eml, .msg et mbox"
 
 msgid "Add Folders…"
-msgstr ""
+msgstr "Ajouter des dossiers…"
 
 msgid "Maildir folders, or folders of mail files"
-msgstr ""
+msgstr "Dossiers Maildir, ou dossiers de fichiers de messages"
 
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""
+"Les comptes Microsoft 365 et POP3 ne peuvent pas recevoir de courrier "
+"importé."
 
 msgid "To needs the field that holds the address, such as {{Email}}."
 msgstr ""
@@ -7714,7 +7755,7 @@ msgstr ""
 "défaut."
 
 msgid "Message zoom. Click to go back to the default."
-msgstr ""
+msgstr "Zoom du message. Cliquez pour revenir à la valeur par défaut."
 
 msgid "Show quoted text"
 msgstr "Afficher le texte cité"
@@ -8053,28 +8094,29 @@ msgid "Status bar ({n})"
 msgstr "Barre d’état ({n})"
 
 msgid "Wrong passphrase. Try again."
-msgstr ""
+msgstr "Phrase de passe incorrecte. Réessayez."
 
 msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
+msgstr "Saisissez la phrase de passe de votre clé pour déchiffrer ce message."
 
 msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
+msgstr "Saisissez la phrase de passe de votre clé pour signer ce message."
 
 msgid "Passphrase Needed"
-msgstr ""
+msgstr "Phrase de passe requise"
 
 msgid "Unlock"
-msgstr ""
+msgstr "Déverrouiller"
 
 msgid "Passphrase"
 msgstr "Phrase de passe"
 
 msgid "Remember passphrase"
-msgstr ""
+msgstr "Mémoriser la phrase de passe"
 
 msgid "In the keyring. Whoever can unlock that can use the key."
 msgstr ""
+"Dans le trousseau. Quiconque peut le déverrouiller peut utiliser la clé."
 
 msgid "issued by {issuer}"
 msgstr "émis par {issuer}"
@@ -8144,7 +8186,7 @@ msgid "Key Details"
 msgstr "Détails de la clé"
 
 msgid "Forget Passphrase"
-msgstr ""
+msgstr "Oublier la phrase de passe"
 
 msgid "gpgsm {version} found."
 msgstr "gpgsm {version} détecté."
@@ -8680,7 +8722,7 @@ msgstr ""
 "ou le menu principal."
 
 msgid "Off leaves only the unified section."
-msgstr ""
+msgstr "Désactivé, seule la section unifiée reste."
 
 msgid "Top of the sidebar"
 msgstr "Haut de la barre latérale"
@@ -8786,15 +8828,19 @@ msgid ""
 "arrow keys, the number keys for tags and the composer’s keys are not "
 "editable."
 msgstr ""
+"Cliquez sur une action pour lui attribuer une touche seule, ou une touche "
+"combinée avec Ctrl ou Alt. Les flèches, les touches numériques des tags et "
+"les touches de l’éditeur ne sont pas modifiables."
 
 msgid "Restore Default"
 msgstr "Restaurer la valeur par défaut"
 
 msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""
+"Appuyez sur une touche pour « {action} ». Retour arrière supprime {key}."
 
 msgid "Press a key for “{action}”."
-msgstr ""
+msgstr "Appuyez sur une touche pour « {action} »."
 
 msgid "Set Shortcut"
 msgstr "Définir le raccourci"
@@ -8903,6 +8949,7 @@ msgstr "Lire les pièces jointes"
 
 msgid "Agents can also save copies, which are kept for a day."
 msgstr ""
+"Les agents peuvent aussi enregistrer des copies, conservées pendant un jour."
 
 msgid "Prepare messages"
 msgstr "Préparer des messages"
@@ -9104,6 +9151,8 @@ msgid ""
 "While it is on, the message list and the reader follow this page in place of "
 "their own settings."
 msgstr ""
+"Tant qu’il est activé, la liste des messages et le lecteur suivent cette "
+"page à la place de leurs propres paramètres."
 
 msgid "Start in Focus Mode"
 msgstr "Démarrer en mode Focus"
@@ -9249,7 +9298,7 @@ msgid "Group by date"
 msgstr "Grouper par date"
 
 msgid "Show Recently Read button"
-msgstr ""
+msgstr "Afficher le bouton Lus récemment"
 
 msgid "Avatars and Tags"
 msgstr "Avatars et tags"
@@ -9560,6 +9609,8 @@ msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
 "no longer be on the server."
 msgstr ""
+"Les messages des dossiers d’un compte POP3, autres que la boîte de "
+"réception, sont conservés : ils ne sont peut-être plus sur le serveur."
 
 msgid "Remove Downloaded Mail?"
 msgstr "Supprimer le courrier téléchargé ?"
@@ -9604,10 +9655,10 @@ msgid "Forget this word"
 msgstr "Oublier ce mot"
 
 msgid "The picture could not be read."
-msgstr ""
+msgstr "L’image n’a pas pu être lue."
 
 msgid "Could Not Print"
-msgstr ""
+msgstr "Impossible d’imprimer"
 
 msgid "Print Message"
 msgstr "Imprimer le message"
@@ -9859,7 +9910,7 @@ msgid "Edit Filter…"
 msgstr "Modifier le filtre…"
 
 msgid "Delete Old Messages…"
-msgstr ""
+msgstr "Supprimer les anciens messages…"
 
 msgid "Rename Folder…"
 msgstr "Renommer le dossier…"
@@ -10156,7 +10207,7 @@ msgid "✓ {email} signed in and added"
 msgstr "✓ {email} authentifié et ajouté"
 
 msgid "Setting up takes about a minute."
-msgstr ""
+msgstr "La configuration prend environ une minute."
 
 msgid "Language"
 msgstr "Langue"
@@ -10559,7 +10610,7 @@ msgid "Could not move folder: {e}"
 msgstr "Impossible de déplacer le dossier : {e}"
 
 msgid "some of its messages could not be moved to Trash"
-msgstr ""
+msgstr "certains de ses messages n’ont pas pu être déplacés vers la Corbeille"
 
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
