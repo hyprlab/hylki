@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, but the signature does not match: the message may have been altered"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
 msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
 
@@ -299,19 +314,4 @@ msgid "Looks in the system address books and the Hylki Address Book."
 msgstr ""
 
 msgid "Adds the folder’s unread mail to the tray icon’s count."
-msgstr ""
-
-msgid "Run only when you apply filters"
-msgstr ""
-
-msgid "Any folder, the Inbox included. Applies only to mail sent from here, starting now."
-msgstr ""
-
-msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
-msgstr ""
-
-msgid "API Token"
-msgstr ""
-
-msgid "Incoming server"
 msgstr ""

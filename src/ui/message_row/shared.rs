@@ -164,7 +164,7 @@ pub(crate) struct RowShared {
     /// The row a key moved to and which way, until the list has scrolled the
     /// next ones into view (PR #864); no row for the one with the keyboard.
     pub(crate) ahead: Cell<Option<(Option<usize>, i32)>>,
-    /// The date headings the view has made (#435).
+    /// The headings the view has made (#435).
     headers: RefCell<Vec<glib::WeakRef<gtk::ListHeader>>>,
 }
 
@@ -213,15 +213,41 @@ impl RowShared {
             .filter(|&h| h > 0)
     }
 
-    /// Name every date heading on screen again. A heading is bound to the
+    /// Name every heading on screen again. A heading is bound to the
     /// first row of its section, which can stay the first row while the
     /// section becomes another (the day turning over): the view does not
-    /// bind it again for that.
+    /// bind it again for that. Nor does it when the first row goes and the
+    /// heading comes to stand over the next section.
     pub(crate) fn refresh_headers(&self) {
         self.headers.borrow_mut().retain(|h| h.upgrade().is_some());
         for header in self.headers.borrow().iter().filter_map(|h| h.upgrade()) {
-            super::fold::fill_header(&header);
+            super::fold::fill_header(&header, self.row_under(&header));
         }
+    }
+
+    /// The row a heading stands over. By the widget below it: GTK 4.22 can
+    /// leave a heading its old item and position after the rows change. By
+    /// the item where no row is drawn below yet.
+    ///
+    /// Never from the factory's bind: GTK binds a new heading before it puts
+    /// it in the view, and asking for a widget's floating parent there takes
+    /// GTK's only reference to it, which frees it under GTK.
+    pub(super) fn row_under(&self, header: &gtk::ListHeader) -> Option<Rc<RowData>> {
+        let below = header
+            .child()
+            .filter(|bx| bx.root().is_some())
+            .and_then(|bx| bx.parent())
+            .and_then(|w| w.next_sibling())
+            .and_then(|w| w.first_child());
+        below
+            .and_then(|host| {
+                self.rows
+                    .borrow()
+                    .values()
+                    .find(|r| *r.w.host.upcast_ref::<gtk::Widget>() == host)
+                    .and_then(|r| r.data())
+            })
+            .or_else(|| item_of(header))
     }
 
     /// The rows showing a message right now.
@@ -427,9 +453,14 @@ pub(crate) fn factory(shared: &Rc<RowShared>) -> gtk::SignalListItemFactory {
     factory
 }
 
-/// The view's factory for the date headings (#435): a dim heading over each
-/// section, not a row, so it is never selected or focused. Its chevron folds
-/// the section (#659).
+/// The row GTK says a heading stands over.
+fn item_of(header: &gtk::ListHeader) -> Option<Rc<RowData>> {
+    header.item().and_downcast::<RowItem>().map(|i| i.data())
+}
+
+/// The view's factory for the headings (#435, #900): a dim heading over each
+/// section, not a row, so it is never selected or focused. A click on
+/// it folds the section (#659).
 pub(crate) fn header_factory(shared: &Rc<RowShared>) -> gtk::SignalListItemFactory {
     let factory = gtk::SignalListItemFactory::new();
     let weak = Rc::downgrade(shared);
@@ -440,13 +471,13 @@ pub(crate) fn header_factory(shared: &Rc<RowShared>) -> gtk::SignalListItemFacto
         let Some(shared) = weak.upgrade() else {
             return;
         };
-        let heading = super::fold::header_heading(header, shared.input.clone());
+        let heading = super::fold::header_heading(header, &shared);
         header.set_child(Some(&heading));
         shared.headers.borrow_mut().push(header.downgrade());
     });
-    factory.connect_bind(|_, obj| {
+    factory.connect_bind(move |_, obj| {
         if let Some(header) = obj.downcast_ref::<gtk::ListHeader>() {
-            super::fold::fill_header(header);
+            super::fold::fill_header(header, item_of(header));
         }
     });
     factory

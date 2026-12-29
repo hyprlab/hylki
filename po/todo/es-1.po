@@ -114,6 +114,9 @@ msgstr ""
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Old messages will stay in this folder."
 msgstr ""
 
@@ -305,14 +308,14 @@ msgstr ""
 msgid "Open the Selected Event"
 msgstr ""
 
-msgid "only when you apply filters"
+msgctxt "group by"
+msgid "None"
 msgstr ""
 
-msgid "Run only when you apply filters"
+msgctxt "group by"
+msgid "Date"
 msgstr ""
 
-msgid "Could Not Open Online Accounts"
-msgstr ""
-
-msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgctxt "group by"
+msgid "Sender"
 msgstr ""

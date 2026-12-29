@@ -17,6 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "Add message text"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
 msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 

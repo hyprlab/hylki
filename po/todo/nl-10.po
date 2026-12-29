@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
 msgid "Music note"
 msgstr ""
 
@@ -319,21 +334,4 @@ msgid "Show its calendars"
 msgstr ""
 
 msgid "Show its calendars and task lists"
-msgstr ""
-
-msgid "A CardDAV account in Settings → Contacts"
-msgstr ""
-
-msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
-msgstr ""
-
-msgid "Looking for calendars…"
-msgstr ""
-
-msgid "{n} calendar"
-msgid_plural "{n} calendars"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Drag buttons between the groups."
 msgstr ""

@@ -2,7 +2,7 @@
 //! bars and swipes.
 
 use super::layout::{schedule_midnight_refresh, BULK_BAR_ROOM};
-use super::sort::{column_sort, SortOrder};
+use super::sort::{column_sort, SortOrder, ViewOrder};
 use super::types::{MessageListInput, MessageListOutput};
 use super::MessageList;
 use adw::prelude::*;
@@ -205,10 +205,9 @@ impl MessageList {
         let _ = sender.output(MessageListOutput::SortChanged(self.sort.key(), reversed));
     }
 
-    pub(super) fn on_apply_sort(&mut self, order: SortOrder, reversed: bool) {
-        if self.sort != order || self.sort_reversed != reversed {
-            self.sort = order;
-            self.sort_reversed = reversed;
+    pub(super) fn on_apply_order(&mut self, order: ViewOrder) {
+        if self.order() != order {
+            self.set_order(order);
             self.queue_rebuild(false);
             self.sync_headings();
         }
@@ -304,13 +303,6 @@ impl MessageList {
             if before.is_some_and(|b| b != (self.fitted_widths(), self.actions_fitted())) {
                 self.sync_look();
             }
-        }
-    }
-
-    pub(super) fn on_set_group_by_date(&mut self, on: bool) {
-        if self.group_by_date != on {
-            self.group_by_date = on;
-            self.queue_rebuild(true);
         }
     }
 

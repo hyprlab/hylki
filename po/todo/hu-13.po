@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "Enter the user name."
+msgstr ""
+
+msgid "Enter the password."
+msgstr ""
+
+msgid "Recipients are looked up here as you type, and Contacts searches it too."
+msgstr ""
+
+msgid "Leave empty for a directory that needs no sign-in."
+msgstr ""
+
 msgid "The server took too long to answer."
 msgstr ""
 
@@ -312,19 +327,4 @@ msgid "Add a person by name or address"
 msgstr ""
 
 msgid "No email address · {book}"
-msgstr ""
-
-msgid "Sort and filter contacts"
-msgstr ""
-
-msgid "From Files…"
-msgstr ""
-
-msgid "From Thunderbird…"
-msgstr ""
-
-msgid "From Mail…"
-msgstr ""
-
-msgid "Contact files"
 msgstr ""

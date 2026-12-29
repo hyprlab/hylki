@@ -120,6 +120,9 @@ msgstr ""
 msgid "Recently Read"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
 msgstr ""
 
@@ -322,7 +325,4 @@ msgid "Turn the Classic Layout On or Off"
 msgstr ""
 
 msgid "Turn Fullscreen On or Off"
-msgstr ""
-
-msgid "Add or Remove Tag: {name}"
 msgstr ""

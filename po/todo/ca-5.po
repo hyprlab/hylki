@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{uid} ({id}, Sequoia)"
+msgstr ""
+
+msgid "No key of yours in Sequoia’s key store opened the message."
+msgstr ""
+
+msgid "Key {id} cannot encrypt."
+msgstr ""
+
+msgid "There is no home directory."
+msgstr ""
+
+msgid "Sequoia’s key store has no signing key for this key."
+msgstr ""
+
 msgid ""
 "Enter the password of your OpenPGP key in Sequoia’s key store:\n"
 "{uid}\n"
@@ -306,19 +321,4 @@ msgid "The server refused the request (error {code})."
 msgstr ""
 
 msgid "LanguageTool is not available for this computer."
-msgstr ""
-
-msgid "LanguageTool stopped unexpectedly."
-msgstr ""
-
-msgid "LanguageTool is not downloaded. Download it in Settings → Composing."
-msgstr ""
-
-msgid "LanguageTool could not be started: {e}"
-msgstr ""
-
-msgid "LanguageTool could not be started."
-msgstr ""
-
-msgid "LanguageTool took too long to start."
 msgstr ""

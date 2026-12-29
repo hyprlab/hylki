@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
 msgid "Add message text"
 msgstr ""
 
@@ -303,20 +318,4 @@ msgid "{uid} will be removed from Sequoia’s key store, secret half included, s
 msgstr ""
 
 msgid "Off leaves only the unified section."
-msgstr ""
-
-msgid "Top of the sidebar"
-msgstr ""
-
-msgid "Bottom of the sidebar"
-msgstr ""
-
-msgid "Under the text"
-msgstr ""
-
-#. Above every group, as it is about them all.
-msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
-msgstr ""
-
-msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""

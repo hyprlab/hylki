@@ -16,6 +16,19 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
 msgid "Book"
 msgstr ""
 
@@ -324,16 +337,4 @@ msgid "Added to {calendar}"
 msgstr ""
 
 msgid "Could not add it to the calendar: {e}"
-msgstr ""
-
-msgid "No contacts were found in the selected files"
-msgstr ""
-
-msgid "Contacts imported: {added} new, {updated} updated, {skipped} skipped, {errors} damaged"
-msgstr ""
-
-msgid "Contacts imported: {added} new, {updated} updated"
-msgstr ""
-
-msgid "Could not rename the address book: {e}"
 msgstr ""

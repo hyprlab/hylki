@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Last day"
+msgstr ""
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Second alert"
+msgstr ""
+
+msgid "Show as"
+msgstr ""
+
 msgid "Busy"
 msgstr ""
 
@@ -340,22 +355,4 @@ msgid "{rule}, until {date}"
 msgstr ""
 
 msgid "Show All"
-msgstr ""
-
-msgid "Add Calendar"
-msgstr ""
-
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Subscriptions"
-msgstr ""
-
-msgid "Online"
-msgstr ""
-
-msgid "New Calendar…"
 msgstr ""

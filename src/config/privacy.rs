@@ -8,7 +8,7 @@ use std::path::PathBuf;
 use super::hover_actions::{default_hover_actions, ActionsPlace};
 use super::keys::KeyChanges;
 use super::look::{
-    default_list_columns, default_text_scale, AppTheme, ClockStyle, DateStyle, ListLayout,
+    default_list_columns, default_text_scale, AppTheme, ClockStyle, DateStyle, ListGrouping, ListLayout,
     MessageTheme, ReadingPane, TrayIcon,
 };
 use super::mail_age::MailAge;
@@ -523,8 +523,17 @@ pub(crate) struct PrivacyFile {
     /// A list sorted by date is divided under Today, Yesterday, Last 7 days,
     /// Last 14 days and Older (#435). On by default since 1.44, for
     /// existing installs too (see `date_groups_default_applied`).
+    /// `list_group` overrides it, and it is kept for older versions.
     #[serde(default = "default_on")]
     pub(crate) list_group_by_date: bool,
+    /// What the list is grouped by, by `ListGrouping`'s key (#900). Empty is
+    /// whatever `list_group_by_date` says.
+    #[serde(default)]
+    pub(crate) list_group: String,
+    /// The grouping a view keeps for itself, by the view's name as in
+    /// `list_sorts`.
+    #[serde(default)]
+    pub(crate) list_groups: std::collections::BTreeMap<String, String>,
     /// A card's tags and Gmail labels go on a line of their own under its
     /// text, instead of at the end of the subject (#374).
     #[serde(default)]
@@ -840,6 +849,17 @@ fn default_preview_lines() -> u32 {
     1
 }
 
+impl PrivacyFile {
+    /// What the list is grouped by where a view has no choice of its own.
+    pub(crate) fn list_grouping(&self) -> ListGrouping {
+        ListGrouping::from_key(&self.list_group).unwrap_or(if self.list_group_by_date {
+            ListGrouping::Date
+        } else {
+            ListGrouping::None
+        })
+    }
+}
+
 impl Default for PrivacyFile {
     fn default() -> Self {
         Self {
@@ -996,6 +1016,8 @@ impl Default for PrivacyFile {
             list_headings: false,
             list_column_scroll: false,
             list_group_by_date: true,
+            list_group: String::new(),
+            list_groups: Default::default(),
             list_pills_below: false,
             list_follows_window: false,
             list_sort: String::new(),

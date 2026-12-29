@@ -83,6 +83,9 @@ impl MessageList {
             *row = Rc::new(data);
         }
         self.refresh_thread_heads(&set);
+        if flag == RowFlag::Read {
+            self.queue_unread_recount();
+        }
     }
 
     /// Many rows' keywords and labels at once (a tag put on thousands), in

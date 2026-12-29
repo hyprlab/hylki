@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Keep downloaded mail"
+msgstr ""
+
+msgid "Mail inside an account’s offline period is kept."
+msgstr ""
+
+msgid "Adds “Send with Hylki” to the right-click menu in Files. Needs the nautilus-python package and a restart of Files."
+msgstr ""
+
+msgid "Install nautilus-python first"
+msgstr ""
+
 msgid "Closes every Files window, like “nautilus -q”."
 msgstr ""
 

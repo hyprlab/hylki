@@ -128,6 +128,9 @@ msgstr ""
 msgid "Recipients"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr ""
 
@@ -339,7 +342,4 @@ msgid "New paragraph (Return starts a new line, unless Settings swaps them)"
 msgstr ""
 
 msgid "Bold, italic, underline"
-msgstr ""
-
-msgid "Redo it (Ctrl+Y does the same while you are writing)"
 msgstr ""

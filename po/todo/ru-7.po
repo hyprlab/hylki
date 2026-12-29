@@ -13,6 +13,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
 msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
 msgstr ""
 
@@ -308,19 +323,4 @@ msgid "This key is not editable."
 msgstr ""
 
 msgid "Text fields and the composer need this key."
-msgstr ""
-
-msgid "Keep Folders"
-msgstr ""
-
-msgid "Folders the account does not have are created."
-msgstr ""
-
-msgid "it could not be read"
-msgstr ""
-
-msgid "Add Mail Files"
-msgstr ""
-
-msgid "Add Mail Folders"
 msgstr ""

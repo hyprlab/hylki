@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Sort and filter contacts"
+msgstr ""
+
+msgid "From Files…"
+msgstr ""
+
+msgid "From Thunderbird…"
+msgstr ""
+
+msgid "From Mail…"
+msgstr ""
+
+msgid "Contact files"
+msgstr ""
+
 msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
 msgstr ""
 
@@ -315,21 +330,4 @@ msgid "Folders the account does not have are created."
 msgstr ""
 
 msgid "it could not be read"
-msgstr ""
-
-msgid "Add Mail Files"
-msgstr ""
-
-msgid "Add Mail Folders"
-msgstr ""
-
-msgid "No messages"
-msgstr ""
-
-msgid "{n} folder"
-msgid_plural "{n} folders"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Import Mail"
 msgstr ""

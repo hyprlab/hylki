@@ -1312,6 +1312,9 @@ msgstr "Příjemci"
 msgid "Sort by"
 msgstr "Seřadit podle"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Použít pro všechny složky"
 
@@ -2585,6 +2588,22 @@ msgstr "Přečtené/nepřečtené"
 
 msgid "Spam"
 msgstr "Nevyžádaná pošta"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Odpovězeno"
@@ -9196,9 +9215,6 @@ msgstr ""
 
 msgid "Off also stops downloading previews."
 msgstr "Při vypnutí se také přestanou stahovat náhledy."
-
-msgid "Group by date"
-msgstr "Seskupit podle data"
 
 msgid "Show Recently Read button"
 msgstr ""

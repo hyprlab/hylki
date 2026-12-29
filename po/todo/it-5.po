@@ -17,6 +17,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
+msgid "Untagged"
+msgstr ""
+
+msgid "This account (except Trash and Junk)"
+msgstr ""
+
+msgid "All folders (except Trash and Junk)"
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
 msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 
@@ -306,20 +321,3 @@ msgstr ""
 
 msgid "The draft is not an encrypted message."
 msgstr ""
-
-msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
-msgstr ""
-
-msgid "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid "Could not mark {len} message as not spam: {e}"
-msgid_plural "Could not mark {len} messages as not spam: {e}"
-msgstr[0] ""
-msgstr[1] ""

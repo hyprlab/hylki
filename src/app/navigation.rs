@@ -332,12 +332,12 @@ impl AppModel {
             self.message_list.emit(MessageListInput::SetLoading);
         } else {
             let fp = self.unified_fp();
-            let sort = self.view_sort();
-            let kept = self.message_list.model().has_view(key, fp, sort);
+            let order = self.view_order();
+            let kept = self.message_list.model().has_view(key, fp, order);
             if !kept {
                 tracing::debug!(
                     "unified: not kept by the list ({})",
-                    self.message_list.model().view_miss(key, fp, sort)
+                    self.message_list.model().view_miss(key, fp, order)
                 );
             }
             self.message_list.emit(MessageListInput::SetView {

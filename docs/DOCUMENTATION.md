@@ -3663,10 +3663,15 @@ headings with it.
 A right-click on the headings offers **Customize Columns…**, which opens
 Settings at **Message List → Columns**.
 
-**Settings → Message List → Group by date**, on by default, divides the
-list under headings: **Today**, **Yesterday**, **Last 7 days**, **Last 14
-days** and **Older**, counted in calendar days on this computer's clock. The headings
-show only while the list is sorted by date, newest or oldest first, and move
+**Group by**, in the list's sort and filter popover, divides the list under
+headings. Each folder, unified row, tag and smart folder keeps its own choice,
+as it keeps its sort. **Settings → Message List → Group by** is the choice of
+every other view, and **Use for All Folders** in the popover makes the open
+view's sort and grouping that of all of them.
+
+**Date**, the default, has the headings **Today**, **Yesterday**, **Last 7
+days**, **Last 14 days** and **Older**, counted in calendar days on this
+computer's clock. The headings show only while the list is sorted by date, newest or oldest first, and move
 on at midnight. A conversation goes under the heading of the message that
 places it in the sort, the newest for newest first and the oldest for oldest
 first, and its replies stay with it when it is opened out. The headings work
@@ -3681,6 +3686,17 @@ folded heading opens it; the arrow keys stop on a folded heading, which
 opens nothing in the reader. Each folder, unified row, tag and smart folder
 keeps the sections folded in it, as it keeps its sort. A message opened from
 elsewhere, such as a notification, opens the section it is in.
+
+**Sender** has a heading for each person, whichever sort is chosen. The sort
+orders the messages under a heading, and the headings by their first message:
+newest first, whoever wrote last is at the top. A conversation goes under the
+person who started it, so a reply never moves it. **Participants** puts it
+under everyone who wrote in it, "Ann, Bob" say, so it moves to another heading
+when somebody new joins in. Only messages in the folder on show count. Your
+own addresses are left out, and mail only you wrote goes under the people it
+was sent to. People are told apart by address, which the heading's tooltip
+shows. An address that writes under many names, as GitHub's does, is named by
+the address. Which people are folded is remembered until Hylki is closed.
 
 **Settings → Message List → Tint tagged messages** washes the row of a
 tagged message with its tag's color, in both layouts. A message with more
@@ -3798,9 +3814,11 @@ too. **Sort by** orders the list by date, newest or oldest first, by
 sender or subject, or puts unread or starred mail first. The order chosen
 there or by a column heading is kept for the open folder, from one launch to
 the next, and each folder, unified row, tag and smart folder has its own.
-One where none was chosen uses the default, newest first. **Use for All
-Folders** makes the open folder's order the default and drops the orders the
-others kept. **Show only** holds the quick filters:
+One where none was chosen uses the default, newest first. **Group by**
+divides the list under headings by date, sender or participants (see
+[Message list layout](#message-list-layout)) and is kept the same way. **Use
+for All Folders** makes the open folder's order and grouping the default and
+drops those the others kept. **Show only** holds the quick filters:
 
 - **Unread** and **Starred**
 - **Has Attachments**
@@ -3826,8 +3844,8 @@ and several filters can be set at once; together the filters show only the
 mail that matches all of them. While any is on the button is in the accent
 color and its tooltip names them, with the dates. **Clear Filters** turns
 them all off. They apply to whichever folder or search is shown, and last
-until Hylki is closed. In Focus Mode they are under **Filter** and **Sort**
-in the list's ⋯ menu; the dates are set in the popover only.
+until Hylki is closed. In Focus Mode they are under **Filter**, **Sort**
+and **Group by** in the list's ⋯ menu; the dates are set in the popover only.
 
 Clicking the unread dot on a row marks that message read without selecting
 or opening it. A conversation's dot that is lit only for an unread reply

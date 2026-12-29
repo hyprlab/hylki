@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "CalDAV and CardDAV Server"
+msgstr ""
+
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
 msgid "Off removes it from the sidebar."
 msgstr ""
 
@@ -311,19 +326,4 @@ msgid "Generate a key of your own first (Settings → Encryption): trusting a ke
 msgstr ""
 
 msgid "Remote content is not loaded: nothing shows that the message was not altered on its way."
-msgstr ""
-
-msgid "Fetch Sender’s Key"
-msgstr ""
-
-msgid "Trust This Key…"
-msgstr ""
-
-msgid "A pass proves the address was not forged, not that the message is safe."
-msgstr ""
-
-msgid "Could not unsubscribe: {why}"
-msgstr ""
-
-msgid "Open Messages"
 msgstr ""

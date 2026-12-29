@@ -194,7 +194,7 @@ impl MessageList {
             .shared
             .model
             .row(head_pos)
-            .map(|r| r.section)
+            .map(|r| r.section.clone())
             .unwrap_or_default();
         let children: Vec<Rc<Message>> = replies.iter().map(|r| r.msg.clone()).collect();
         let rows = reply_row_data(replies, section, true, |_| true);

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Show or Hide the Accounts"
+msgstr ""
+
 msgid "Show or Hide the New Message Button"
 msgstr ""
 
@@ -225,6 +228,22 @@ msgstr ""
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
@@ -329,19 +348,4 @@ msgid "The S/MIME certificate for {address} could not decrypt this message: {rea
 msgstr ""
 
 msgid "Encrypted to a certificate you do not have."
-msgstr ""
-
-msgid "The encrypted message is damaged."
-msgstr ""
-
-msgid "gpgsm could not check the signature."
-msgstr ""
-
-msgid "gpgsm is not installed, so the signature cannot be checked."
-msgstr ""
-
-msgid "Issued by {name}."
-msgstr ""
-
-msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
 msgstr ""

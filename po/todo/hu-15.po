@@ -16,6 +16,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Add Mail Files"
+msgstr ""
+
+msgid "Add Mail Folders"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import Mail"
+msgstr ""
+
 msgid "Add Files…"
 msgstr ""
 
@@ -320,19 +337,4 @@ msgid "From:"
 msgstr ""
 
 msgid "Bcc:"
-msgstr ""
-
-msgid "Date:"
-msgstr ""
-
-msgid "Message"
-msgstr ""
-
-msgid "{name} asked for a read receipt."
-msgstr ""
-
-msgid "{name} asked for a read receipt, to be sent to {addr}."
-msgstr ""
-
-msgid "Send Receipt"
 msgstr ""

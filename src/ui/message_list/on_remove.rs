@@ -47,6 +47,7 @@ impl MessageList {
         self.all.retain(|m| m.id != id);
         self.drop_threads();
         self.tail.retain(|r| r.msg.id != id);
+        self.recount_stubs();
         let removed_idx = self.shown.iter().position(|m| m.id == id);
         // Was the row about to go the one holding keyboard focus? If
         // so, and it isn't the viewed row handled below, focus is
@@ -59,6 +60,7 @@ impl MessageList {
             self.shared.model.splice(idx, 1, Vec::new());
             // No rebuild follows — keep the header count honest.
             self.total_matches = self.total_matches.saturating_sub(1);
+            self.shared.refresh_headers();
         }
         if self.checking {
             self.selection_count = self.selected_ids.len();
@@ -75,7 +77,7 @@ impl MessageList {
                 // list, the one above it when moving up (Apple Mail's
                 // behaviour). Selecting it fires SelectionChanged,
                 // which loads it in the reader.
-                Some(idx) if !self.shown.is_empty() => {
+                Some(idx) if self.any_mail_shown() => {
                     let next = self.advance_index(idx);
                     self.select_and_focus(next);
                 }
@@ -195,6 +197,7 @@ impl MessageList {
         self.all.retain(|m| !set.contains(&m.id));
         self.drop_threads();
         self.tail.retain(|r| !set.contains(&r.msg.id));
+        self.recount_stubs();
         // Where the first removed row sat, so we can re-select in its place.
         let first_removed = self.shown.iter().position(|m| set.contains(&m.id));
         let had_focus = self
@@ -218,6 +221,7 @@ impl MessageList {
             self.shown.drain(idx..end);
             self.shared.model.splice(idx, end - idx, Vec::new());
         }
+        self.shared.refresh_headers();
         self.selection_count = self.selected_ids.len();
         if self.checking {
             let _ = sender.output(MessageListOutput::SelectionKeys(
@@ -248,7 +252,7 @@ impl MessageList {
             }
         } else if was_viewed {
             match first_removed {
-                Some(idx) if !self.shown.is_empty() => {
+                Some(idx) if self.any_mail_shown() => {
                     let next = self.advance_index(idx);
                     self.select_and_focus(next);
                 }

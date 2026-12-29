@@ -14,6 +14,24 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Add Calendar"
+msgstr ""
+
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "New Calendar…"
+msgstr ""
+
 msgid "Subscribe to Calendar…"
 msgstr ""
 
@@ -323,19 +341,4 @@ msgid "Bcc, hidden from the others:"
 msgstr ""
 
 msgid "In Bcc: the other recipients will not see this address"
-msgstr ""
-
-msgid "Outside your own domains"
-msgstr ""
-
-msgid "Not now"
-msgstr ""
-
-msgid "Accept or reject the AI agent’s suggested changes first."
-msgstr ""
-
-msgid "Wait for the translation to come back, then accept the changes."
-msgstr ""
-
-msgid "Changes suggested by an AI agent"
 msgstr ""

@@ -101,10 +101,10 @@ impl MessageList {
     }
 
     /// A `scroll_to` the first row lines it up with the top, leaving the
-    /// date heading over it out of sight (#435): the list goes back to its
+    /// heading over it out of sight (#435): the list goes back to its
     /// very top once laid out.
     pub(super) fn reveal_first_heading(&self, idx: usize) {
-        if let (0, true, Some(s)) = (idx, self.day_headings, &self.scroller) {
+        if let (0, true, Some(s)) = (idx, self.headed, &self.scroller) {
             hold_top(&s.vadjustment(), &self.shared);
         }
     }
@@ -122,7 +122,7 @@ impl MessageList {
     /// The row `delta` conversations away from `from`, clamped to the list:
     /// the replies of a conversation opened out in the list are stepped
     /// over, as Gmail's j and k move between conversations (#392), and so
-    /// are folded date headings (#659). From no row, the first step lands on
+    /// are folded headings (#659). From no row, the first step lands on
     /// the top or the bottom one.
     pub(super) fn conversation_step(&self, from: Option<usize>, delta: i32) -> usize {
         let pos = self.conversation_step_any(from, delta);
@@ -174,6 +174,11 @@ impl MessageList {
         pos
     }
 
+    /// Whether any row is mail: with every section folded, none is.
+    pub(super) fn any_mail_shown(&self) -> bool {
+        self.mail_row_from(0, 1).is_some_and(|p| p < self.shown.len())
+    }
+
     /// Where deletion advances to, once the row at `idx` is gone: the row now
     /// occupying that slot when the user was moving down the list, the row
     /// above it when they were moving up. Clamped to the list either way.
@@ -184,7 +189,7 @@ impl MessageList {
             idx
         };
         let next = next.min(self.shown.len().saturating_sub(1));
-        // Not onto a folded date heading (#659): the next message past it.
+        // Not onto a folded heading (#659): the next message past it.
         let step = if self.nav_direction < 0 { -1 } else { 1 };
         self.mail_row_from(next, step)
             .or_else(|| self.mail_row_from(next, -step))

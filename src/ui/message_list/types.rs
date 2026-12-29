@@ -2,11 +2,12 @@
 
 use super::filters::{CheckFilter, QuickFilters};
 use super::search::{HitSet, PoolFolder, SearchScope, ServerScope};
-use super::sort::SortOrder;
+use super::section_fold::ListFolds;
+use super::sort::{SortOrder, ViewOrder};
 use super::threading::{thread_slot, SourceThreads};
 use super::RowAction;
 use crate::models::{Message, ThreadSummary};
-use crate::ui::message_row::Slot;
+use crate::ui::message_row::{Section, Slot};
 use adw::prelude::*;
 use relm4::prelude::*;
 
@@ -67,7 +68,7 @@ pub(crate) enum MessageListInput {
     Prebuild {
         key: u64,
         fp: u64,
-        sort: (SortOrder, bool),
+        order: ViewOrder,
         messages: Vec<Message>,
     },
     /// The conversations of the view being built ahead.
@@ -170,14 +171,14 @@ pub(crate) enum MessageListInput {
     /// The open folder is (or stopped being) a Sent folder — rows name the
     /// recipient there instead of the sender (#27).
     SetShowRecipient(bool),
-    /// Fold a date section of the list or open it (#659): its heading's
-    /// chevron, a double click on it, or the arrow keys.
-    FoldDay {
-        section: crate::ui::message_row::DaySection,
+    /// Fold a section of the list or open it (#659): a click on its heading,
+    /// or the arrow keys.
+    FoldSection {
+        section: Section,
         fold: bool,
     },
-    /// The date sections the view being opened keeps folded, by their keys.
-    SetFoldedDays(Vec<String>),
+    /// The sections the view being opened keeps folded.
+    SetFolds(ListFolds),
     /// Show or hide the colored avatars (#29).
     SetAvatars(bool),
     /// The avatars and preview lines together, as the settings and Focus
@@ -204,8 +205,6 @@ pub(crate) enum MessageListInput {
     SetColumns(Vec<crate::config::ListColumn>),
     /// Show the column headings over a single-line list, or not (#334).
     SetHeadings(bool),
-    /// Divide a list sorted by date under Today, Yesterday and so on (#435).
-    SetGroupByDate(bool),
     /// Put a card's tags and labels on a line under its text (#374).
     SetPillsBelow(bool),
     /// A column's heading was clicked: sort by it, or the other way (#334).
@@ -377,13 +376,10 @@ pub(crate) enum MessageListInput {
         order: SortOrder,
         reversed: bool,
     },
-    /// The sort of the view being opened: not a choice, so not reported
-    /// back, and the view's own rows are drawn with it rather than the old
-    /// view's being sorted first.
-    ApplySort {
-        order: SortOrder,
-        reversed: bool,
-    },
+    /// The sort and grouping of the view being opened: not a choice, so not
+    /// reported back, and the view's own rows are drawn with it rather than
+    /// the old view's being sorted first.
+    ApplyOrder(ViewOrder),
     /// A message was read. Messages are named by their slot (account,
     /// folder, UID) here: a UID repeats from folder to folder and, in the
     /// unified view, from account to account (#333).
@@ -484,6 +480,8 @@ pub(crate) enum MessageListInput {
     SetIndexComplete(bool),
     /// Run the rebuild queued by [`MessageList::queue_rebuild`].
     RunQueuedRebuild,
+    /// Bring the folded headings' unread dots up to date.
+    RecountUnread,
     /// The list was scrolled to (or away from) its bottom.
     AtBottom(bool),
     /// Scrolled near the end of the rows on screen: add the next window.
@@ -536,9 +534,9 @@ pub(crate) enum MessageListOutput {
     OpenedByKey { already_open: bool },
     /// The header-bar count changed — app/list_header.rs shows it.
     CountChanged(String),
-    /// The date sections folded in the view on show changed, by their keys
-    /// (#659): the app keeps them for the view.
-    FoldedDays(Vec<String>),
+    /// The sections folded in the view on show changed (#659): the app keeps
+    /// them for the view.
+    Folded(ListFolds),
     /// A row was double-clicked: open it in its own window. `thread` is the
     /// whole conversation when the row heads one (same shape as `Selected`),
     /// so the window shows every card — otherwise just `[message]`.

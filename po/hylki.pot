@@ -1211,6 +1211,9 @@ msgstr ""
 msgid "Sort by"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr ""
 
@@ -2385,6 +2388,22 @@ msgid "Read/Unread"
 msgstr ""
 
 msgid "Spam"
+msgstr ""
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
 msgstr ""
 
 msgid "Replied"
@@ -8584,9 +8603,6 @@ msgid "Off, it keeps its width and the reader resizes."
 msgstr ""
 
 msgid "Off also stops downloading previews."
-msgstr ""
-
-msgid "Group by date"
 msgstr ""
 
 msgid "Show Recently Read button"

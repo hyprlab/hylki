@@ -14,6 +14,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Task Lists"
+msgstr ""
+
+msgid "Show Only This List"
+msgstr ""
+
+msgid "Task Lists: {n} hidden"
+msgid_plural "Task Lists: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "This Week"
+msgstr ""
+
+msgid "Completed ({n})"
+msgstr ""
+
 msgid "Add to {list}"
 msgstr ""
 
@@ -314,18 +331,3 @@ msgid "Could not move {len} message: {e}"
 msgid_plural "Could not move {len} messages: {e}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "some of its messages could not be moved to Trash"
-msgstr ""
-
-msgid "On This Computer does not keep drafts: choose another From address"
-msgstr ""
-
-msgid "Mail is not sent from On This Computer: choose another From address"
-msgstr ""
-
-msgid "Could not import {path}: {e}"
-msgstr ""
-
-msgid "A folder by that name already exists"
-msgstr ""

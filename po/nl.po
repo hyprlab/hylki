@@ -1264,6 +1264,9 @@ msgstr "Ontvangers"
 msgid "Sort by"
 msgstr "Sorteren op"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Gebruik voor alle mappen"
 
@@ -2479,6 +2482,22 @@ msgstr "Gelezen/ongelezen"
 
 msgid "Spam"
 msgstr "Spam"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Beantwoord"
@@ -8960,9 +8979,6 @@ msgstr "Uit, het behoudt zijn breedte en de leesweergave past het formaat aan."
 
 msgid "Off also stops downloading previews."
 msgstr "Uit stopt ook met het downloaden van voorbeelden."
-
-msgid "Group by date"
-msgstr "Groepeer op datum"
 
 msgid "Show Recently Read button"
 msgstr ""

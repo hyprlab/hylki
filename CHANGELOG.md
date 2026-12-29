@@ -145,6 +145,15 @@
 - **Fixed: inviting someone to a repeating event from one date on** sent them
   the dates before it. Inviting someone while moving the event to another
   calendar sent nothing.
+- **Group the message list by sender or participants** (#900, asked for by
+  johanneskoester). **Group by**, in the list's sort and filter popover,
+  offers None, Date, Sender and Participants, and each folder keeps its own.
+  Whoever's mail comes first in the sort is at the top. A conversation goes
+  under the person who started it, or under everyone who wrote in it. Your own
+  addresses are left out. The default for every folder is in Settings →
+  Message List, where Group by date was a switch.
+- **Fixed: a collapsed date heading kept its old count and unread dot** when
+  mail under it was removed or read, until the list was next refreshed.
 
 ## 2.3.2 — 2026-12-26
 

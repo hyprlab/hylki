@@ -14,6 +14,26 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Could not mark {len} message as not spam: {e}"
+msgid_plural "Could not mark {len} messages as not spam: {e}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "the folder it goes in is gone"
+msgstr ""
+
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
+msgstr ""
+
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
+msgstr ""
+
 msgid "This account may not send from {address}. Your organization gives that right in Exchange."
 msgstr ""
 
@@ -322,16 +342,4 @@ msgid "Copy mail to On This Computer"
 msgstr ""
 
 msgid "Mail already here is not imported again."
-msgstr ""
-
-msgid "Maildir folders"
-msgstr ""
-
-msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
-msgstr ""
-
-msgid "Mbox files"
-msgstr ""
-
-msgid "Thunderbird’s folders and other mbox files."
 msgstr ""

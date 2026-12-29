@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Send options"
+msgstr ""
+
+msgid "Look in"
+msgstr ""
+
+msgid "All Mail"
+msgstr ""
+
+msgid "Import from Mail"
+msgstr ""
+
+msgid "Import into"
+msgstr ""
+
 msgid "Search names and addresses"
 msgstr ""
 
@@ -305,19 +320,4 @@ msgid "Saturday morning ({time})"
 msgstr ""
 
 msgid "Unsnooze"
-msgstr ""
-
-msgid "Keep Folders"
-msgstr ""
-
-msgid "Folders the account does not have are created."
-msgstr ""
-
-msgid "it could not be read"
-msgstr ""
-
-msgid "Add Mail Files"
-msgstr ""
-
-msgid "Add Mail Folders"
 msgstr ""

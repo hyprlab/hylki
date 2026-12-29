@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Off shows only who wrote last."
+msgstr ""
+
+msgid "In the reading pane."
+msgstr ""
+
+msgid "Fold earlier messages"
+msgstr ""
+
+msgid "The newest always opens."
+msgstr ""
+
+msgid "Reply editor position"
+msgstr ""
+
 msgid "Following the reading order puts it where the conversation ends."
 msgstr ""
 
@@ -119,9 +134,6 @@ msgid "Off, it keeps its width and the reader resizes."
 msgstr ""
 
 msgid "Off also stops downloading previews."
-msgstr ""
-
-msgid "Group by date"
 msgstr ""
 
 msgid "Show Recently Read button"
@@ -303,16 +315,4 @@ msgid "The items below start folded up in the rail. Long-press to open one."
 msgstr ""
 
 msgid "Disabled when classic layout is enabled"
-msgstr ""
-
-msgid "Disabled when standard layout is enabled"
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
-msgstr ""
-
-msgid "Installed, but nautilus-python is missing"
 msgstr ""

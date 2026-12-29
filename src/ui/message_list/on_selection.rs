@@ -171,7 +171,7 @@ impl MessageList {
                 self.shown.len() as i64
             });
         let next = (current + delta as i64).clamp(0, self.shown.len() as i64 - 1) as usize;
-        // A folded date heading is no message to open: the next one past it.
+        // A folded heading is no message to open: the next one past it.
         let Some(next) = self.mail_row_from(next, delta) else {
             return;
         };
@@ -404,15 +404,15 @@ impl MessageList {
     }
 
     pub(super) fn on_row_activated(&mut self, index: i32, sender: &ComponentSender<Self>) {
-        // A folded date heading opens (#659).
+        // A folded heading opens (#659).
         if let Some(r) = self
             .shared
             .model
             .row(index as usize)
             .filter(|r| r.meta.folded.is_some())
         {
-            sender.input(MessageListInput::FoldDay {
-                section: r.section,
+            sender.input(MessageListInput::FoldSection {
+                section: r.section.clone(),
                 fold: false,
             });
             return;
@@ -518,7 +518,7 @@ impl MessageList {
                 ahead,
             });
         } else if self.unfold_for(&[asked], sender) {
-            // Hidden in a folded date section (#659), which is now open.
+            // Hidden in a folded section (#659), which is now open.
             self.on_select_and_load(asked, sender);
         } else {
             // Not listed yet: mail that has only just arrived, whose

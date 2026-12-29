@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Date:"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "{name} asked for a read receipt."
+msgstr ""
+
+msgid "{name} asked for a read receipt, to be sent to {addr}."
+msgstr ""
+
+msgid "Send Receipt"
+msgstr ""
+
 msgid "Tells the sender you opened this message"
 msgstr ""
 
@@ -303,19 +318,4 @@ msgid "Harper"
 msgstr ""
 
 msgid "LanguageTool"
-msgstr ""
-
-msgid "LanguageTool server"
-msgstr ""
-
-msgid "English only. Nothing leaves this computer."
-msgstr ""
-
-msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
-msgstr ""
-
-msgid "What you write is sent to the server as you type."
-msgstr ""
-
-msgid "Username (LanguageTool Premium)"
 msgstr ""

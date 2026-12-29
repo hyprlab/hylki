@@ -232,7 +232,7 @@ These work with or without single-key shortcuts too, and most can be
 | <kbd>Delete</kbd> | Delete the selected messages, or the message you are reading, in the main window or its own |
 | <kbd>Backspace</kbd> | Delete the selected messages, with the list focused |
 | <kbd>→</kbd> <kbd>←</kbd> | Open a conversation out in the list, or fold it back up, with the list focused; <kbd>←</kbd> works from any of its replies. In a [reply tree](DOCUMENTATION.md#message-list-layout) they open and fold a reply's own replies, and <kbd>←</kbd> on a reply with none open folds the branch it is in |
-| <kbd>←</kbd> <kbd>→</kbd> | Fold the date section of a message whose conversation is folded or that stands alone, and open a folded section from its heading, with the list grouped by date |
+| <kbd>←</kbd> <kbd>→</kbd> | Fold the group of a message whose conversation is folded or that stands alone, and open a folded group from its heading, with the list grouped |
 | <kbd>Shift+Delete</kbd> | Delete the selected messages permanently, without going to Trash, after asking |
 | <kbd>Ctrl+F</kbd> | Search the message list, or find in the message when it has the focus; in the message source, find in the source |
 | <kbd>Ctrl+I</kbd> | Load the blocked remote content of the message you are reading, as the bar's **Load** does, in the main window or a message's own |

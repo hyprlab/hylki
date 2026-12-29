@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
 msgid "A CardDAV account in Settings → Contacts"
 msgstr ""
 
@@ -304,16 +316,4 @@ msgid "Downloaded mail"
 msgstr ""
 
 msgid "Remove…"
-msgstr ""
-
-msgid "Keep downloaded mail"
-msgstr ""
-
-msgid "Mail inside an account’s offline period is kept."
-msgstr ""
-
-msgid "Adds “Send with Hylki” to the right-click menu in Files. Needs the nautilus-python package and a restart of Files."
-msgstr ""
-
-msgid "Install nautilus-python first"
 msgstr ""

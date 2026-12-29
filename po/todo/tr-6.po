@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Color…"
+msgstr ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "Delete Calendar…"
+msgstr ""
+
+msgid "Overdue since {date}"
+msgstr ""
+
+msgid "Due {date}"
+msgstr ""
+
 msgid "Due Today"
 msgstr ""
 
@@ -309,19 +324,4 @@ msgid "Kept in the app’s own data folder. Works without GNOME."
 msgstr ""
 
 msgid "Importing a file again updates its contacts."
-msgstr ""
-
-msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "CalDAV and CardDAV Server"
-msgstr ""
-
-msgid "The server’s address is usually enough. Two-step verification needs an app password."
-msgstr ""
-
-msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
-msgstr ""
-
-msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
 msgstr ""

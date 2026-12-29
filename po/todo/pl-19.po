@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Off, a narrow list scrolls sideways."
+msgstr ""
+
+msgid "No telemetry is collected and no analytics are sent."
+msgstr ""
+
+msgid "Pre-load remote content for the next messages"
+msgstr ""
+
+msgid "Remove trackers from links"
+msgstr ""
+
 msgid "Off hides the banner. Remote content stays blocked."
 msgstr ""
 
@@ -308,16 +320,4 @@ msgid "Add to {list}"
 msgstr ""
 
 msgid "A day in the text sets the due date: “Pay rent on Friday”."
-msgstr ""
-
-msgid "No Task Lists"
-msgstr ""
-
-msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
-msgstr ""
-
-msgid "Every Task List Hidden"
-msgstr ""
-
-msgid "No Tasks"
 msgstr ""

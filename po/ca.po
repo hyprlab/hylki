@@ -1244,6 +1244,9 @@ msgstr "Destinataris"
 msgid "Sort by"
 msgstr "Ordena per"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr ""
 
@@ -2441,6 +2444,22 @@ msgstr "Llegit/No llegit"
 
 msgid "Spam"
 msgstr "Brossa"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Respost"
@@ -8824,9 +8843,6 @@ msgstr ""
 
 msgid "Off also stops downloading previews."
 msgstr "Desactivat també atura la baixada de previsualitzacions."
-
-msgid "Group by date"
-msgstr "Agrupa per data"
 
 msgid "Show Recently Read button"
 msgstr ""

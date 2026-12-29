@@ -1310,6 +1310,9 @@ msgstr "Παραλήπτες"
 msgid "Sort by"
 msgstr "Ταξινόμηση κατά"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Χρήση για όλους τους φακέλους"
 
@@ -2576,6 +2579,22 @@ msgstr "Αναγνωσμένο/Μη αναγνωσμένο"
 
 msgid "Spam"
 msgstr "Ανεπιθύμητα"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Απαντήθηκε"
@@ -9411,9 +9430,6 @@ msgstr ""
 
 msgid "Off also stops downloading previews."
 msgstr "Ανενεργό: σταματά επίσης τη λήψη προεπισκοπήσεων."
-
-msgid "Group by date"
-msgstr "Ομαδοποίηση κατά ημερομηνία"
 
 msgid "Show Recently Read button"
 msgstr "Εμφάνιση κουμπιού «Πρόσφατα αναγνωσμένα»"

@@ -11,7 +11,6 @@ use std::collections::HashMap;
 use std::rc::Rc;
 
 use crate::config::ListColumn;
-use crate::i18n::i18n;
 use crate::models::Message;
 
 mod actions;
@@ -25,6 +24,7 @@ mod model;
 mod name_fit;
 mod refresh;
 mod row;
+mod section;
 mod shared;
 mod strip_bin;
 mod swipe;
@@ -34,6 +34,7 @@ pub(crate) use fold::{fold_stub, is_fold_stub};
 pub(crate) use headings::{fill_headings, pill_label, tag_menu_entries};
 pub(crate) use hover::{at_start, line_actions_room, line_strip_px};
 pub(crate) use model::{MessageModel, RowItem};
+pub(crate) use section::{DaySection, PeopleHeading, Section};
 pub(crate) use shared::{
     factory, header_factory, make_spare_rows, RowLook, RowShared, SnoozedRows,
 };
@@ -225,7 +226,7 @@ pub(crate) struct RowMeta {
     /// conversation maps need, by this key: the rest is worked out when it
     /// comes on screen (a large folder holds tens of thousands).
     pub(super) pending: Option<(u32, String)>,
-    /// A folded date heading standing in for its section (#659): how many
+    /// A folded heading standing in for its section (#659): how many
     /// conversations it holds, and how many of those are unread.
     pub(super) folded: Option<(usize, usize)>,
 }
@@ -242,84 +243,25 @@ pub(crate) struct Writer {
     pub(crate) unread: bool,
 }
 
-/// The date heading a row sits under while the list is grouped by date
-/// (#435). `None` everywhere when it is not: one section, and no heading.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
-pub(crate) enum DaySection {
-    #[default]
-    None,
-    Today,
-    Yesterday,
-    LastWeek,
-    LastFortnight,
-    Older,
-}
-
-impl DaySection {
-    /// The section `ts` falls in, given the local midnights that start
-    /// today, yesterday, the last 7 days and the last 14 days
-    /// (`crate::datefmt::day_starts`). Mail dated ahead of the clock counts
-    /// as today's.
-    pub(crate) fn of(ts: i64, starts: &[i64; 4]) -> Self {
-        let [today, yesterday, week, fortnight] = *starts;
-        if ts >= today {
-            DaySection::Today
-        } else if ts >= yesterday {
-            DaySection::Yesterday
-        } else if ts >= week {
-            DaySection::LastWeek
-        } else if ts >= fortnight {
-            DaySection::LastFortnight
-        } else {
-            DaySection::Older
-        }
-    }
-
-    pub(crate) fn label(self) -> String {
-        match self {
-            DaySection::None => String::new(),
-            DaySection::Today => i18n("Today"),
-            DaySection::Yesterday => i18n("Yesterday"),
-            DaySection::LastWeek => i18n("Last 7 days"),
-            DaySection::LastFortnight => i18n("Last 14 days"),
-            DaySection::Older => i18n("Older"),
-        }
-    }
-
-    /// The section's name in the settings, where a view keeps the ones it
-    /// has folded (#659).
-    pub(crate) fn key(self) -> &'static str {
-        match self {
-            DaySection::None => "",
-            DaySection::Today => "today",
-            DaySection::Yesterday => "yesterday",
-            DaySection::LastWeek => "week",
-            DaySection::LastFortnight => "fortnight",
-            DaySection::Older => "older",
-        }
-    }
-
-    pub(crate) fn from_key(key: &str) -> Option<Self> {
-        [
-            DaySection::Today,
-            DaySection::Yesterday,
-            DaySection::LastWeek,
-            DaySection::LastFortnight,
-            DaySection::Older,
-        ]
-        .into_iter()
-        .find(|s| s.key() == key)
-    }
-}
-
 /// One row's worth of the list: the message and what the row says about it.
-#[derive(Clone, Debug, PartialEq)]
+#[derive(Clone, Debug)]
 pub(crate) struct RowData {
     pub(super) msg: Rc<Message>,
     pub(super) meta: RowMeta,
-    /// The date heading it sits under (#435): a conversation's replies share
+    /// The heading it sits under (#435, #900): a conversation's replies share
     /// their head's.
-    pub(super) section: DaySection,
+    pub(super) section: Section,
+}
+
+/// Whether a row says the same, its heading's text included: sections alone
+/// compare by who they hold, whatever name the heading goes by.
+impl PartialEq for RowData {
+    fn eq(&self, other: &Self) -> bool {
+        self.msg == other.msg
+            && self.meta == other.meta
+            && self.section == other.section
+            && self.section.same_text(&other.section)
+    }
 }
 
 impl RowData {

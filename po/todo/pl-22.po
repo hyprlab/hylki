@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Maildir folders"
+msgstr ""
+
+msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
+msgstr ""
+
+msgid "Mbox files"
+msgstr ""
+
+msgid "Thunderbird’s folders and other mbox files."
+msgstr ""
+
 msgid "Microsoft 365"
 msgstr ""
 
@@ -309,16 +321,4 @@ msgid "Conversations mark each message as it comes into view."
 msgstr ""
 
 msgid "Mark as read when moved to Trash"
-msgstr ""
-
-msgid "Scale wide messages to fit the reading pane"
-msgstr ""
-
-msgid "Off fills the pane edge to edge."
-msgstr ""
-
-msgid "Open messages in one window"
-msgstr ""
-
-msgid "A sidebar switches between them. Off opens a window for each."
 msgstr ""

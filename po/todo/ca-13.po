@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "What you are writing, unsaved text too."
+msgstr ""
+
+msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
+msgstr ""
+
+msgid "Allow AI agent access"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
 msgid "Command for the agent"
 msgstr ""
 
@@ -302,21 +317,4 @@ msgid "Task moved"
 msgstr ""
 
 msgid "Task deleted"
-msgstr ""
-
-msgid "Task Lists"
-msgstr ""
-
-msgid "Show Only This List"
-msgstr ""
-
-msgid "Task Lists: {n} hidden"
-msgid_plural "Task Lists: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "This Week"
-msgstr ""
-
-msgid "Completed ({n})"
 msgstr ""

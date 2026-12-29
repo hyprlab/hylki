@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The dock and the app’s own windows keep the old icon until it restarts."
+msgstr ""
+
 msgid "Could not restart automatically. Quit and reopen Hylki to finish switching the icon."
 msgstr ""
 
@@ -102,6 +105,22 @@ msgid "Could Not Update"
 msgstr ""
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
 msgstr ""
 
 #. First, where a banner cut short still shows it. Hidden with the
@@ -303,25 +322,4 @@ msgid "Nothing here proves this came from {from}, or that it did not."
 msgstr ""
 
 msgid "The sender’s name says “{claimed}” but the address is {from}"
-msgstr ""
-
-msgid "{n} minute ago"
-msgid_plural "{n} minutes ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} hour ago"
-msgid_plural "{n} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day ago"
-msgid_plural "{n} days ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Queued {ago}"
-msgstr ""
-
-msgid "(no recipients)"
 msgstr ""

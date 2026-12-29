@@ -1278,6 +1278,9 @@ msgstr "Получатели"
 msgid "Sort by"
 msgstr "Сортировать по"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Использовать для всех папок"
 
@@ -2518,6 +2521,22 @@ msgstr "Прочитано/Непрочитано"
 
 msgid "Spam"
 msgstr "Спам"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Ответил"
@@ -9044,9 +9063,6 @@ msgstr "Если выключено, список сохраняет ширин�
 
 msgid "Off also stops downloading previews."
 msgstr "Выкл. также останавливает загрузку превью."
-
-msgid "Group by date"
-msgstr "Группировать по дате"
 
 msgid "Show Recently Read button"
 msgstr ""

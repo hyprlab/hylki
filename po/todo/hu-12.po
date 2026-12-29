@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "HTML source"
+msgstr ""
+
+msgid "Format as you type; it is sent as HTML"
+msgstr ""
+
+msgid "Zoom of the text on screen, not of the message sent. A click here, or Ctrl+0, puts it back to 100%."
+msgstr ""
+
+msgid "Show the editor in light or dark mode. The message sent is not affected."
+msgstr ""
+
+msgid "Light / Dark Mode"
+msgstr ""
+
 msgid "Switch to Plain Text?"
 msgstr ""
 
@@ -303,19 +318,4 @@ msgid "Use this address book"
 msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
-msgstr ""
-
-msgid "Its calendars show in Calendar."
-msgstr ""
-
-msgid "Enter the user name."
-msgstr ""
-
-msgid "Enter the password."
-msgstr ""
-
-msgid "Recipients are looked up here as you type, and Contacts searches it too."
-msgstr ""
-
-msgid "Leave empty for a directory that needs no sign-in."
 msgstr ""

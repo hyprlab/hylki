@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "On This Computer does not keep drafts: choose another From address"
+msgstr ""
+
+msgid "Mail is not sent from On This Computer: choose another From address"
+msgstr ""
+
+msgid "Could not import {path}: {e}"
+msgstr ""
+
+msgid "A folder by that name already exists"
+msgstr ""
+
 msgid "The folder still holds mail"
 msgstr ""
 
@@ -311,19 +326,4 @@ msgid "Line above the quoted message"
 msgstr ""
 
 msgid "Undo after Discard"
-msgstr ""
-
-msgid "A notice offers the message back. Ctrl+Z works either way."
-msgstr ""
-
-msgid "Ask before sending without a subject"
-msgstr ""
-
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid "Send asks first when the message mentions one of these words and nothing is attached."
-msgstr ""
-
-msgid "Words, separated by commas"
 msgstr ""

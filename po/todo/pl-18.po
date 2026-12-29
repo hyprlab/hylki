@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Save the CalDAV Account?"
+msgstr ""
+
+msgid "See message lists"
+msgstr ""
+
+msgid "Senders, subjects, dates, previews and folders."
+msgstr ""
+
+msgid "Read message text"
+msgstr ""
+
+msgid "Search on the mail server"
+msgstr ""
+
 msgid "Finds mail not downloaded yet."
 msgstr ""
 
@@ -239,9 +254,6 @@ msgstr ""
 msgid "Off also stops downloading previews."
 msgstr ""
 
-msgid "Group by date"
-msgstr ""
-
 msgid "Show Recently Read button"
 msgstr ""
 
@@ -300,16 +312,4 @@ msgid "For the single-line layout. Drag columns to reorder them or out to remove
 msgstr ""
 
 msgid "Fit columns to the list"
-msgstr ""
-
-msgid "Off, a narrow list scrolls sideways."
-msgstr ""
-
-msgid "No telemetry is collected and no analytics are sent."
-msgstr ""
-
-msgid "Pre-load remote content for the next messages"
-msgstr ""
-
-msgid "Remove trackers from links"
 msgstr ""

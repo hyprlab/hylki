@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Counting messages…"
+msgstr ""
+
 msgid "No messages are that old yet."
 msgstr ""
 
@@ -339,12 +342,6 @@ msgstr[2] ""
 
 msgid "Adding the tag {tag} to one message…"
 msgid_plural "Adding the tag {tag} to messages: {done} of {n}…"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Removing the tag {tag} from one message…"
-msgid_plural "Removing the tag {tag} from messages: {done} of {n}…"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""

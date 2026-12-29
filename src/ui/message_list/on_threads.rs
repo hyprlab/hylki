@@ -141,7 +141,8 @@ impl MessageList {
     pub(super) fn on_set_own_addresses(&mut self, addresses: std::collections::HashSet<String>) {
         if self.own_addresses != addresses {
             self.own_addresses = addresses;
-            if self.threading && self.thread_expansion && !self.thread_row_newest {
+            let nested = self.threading && self.thread_expansion && !self.thread_row_newest;
+            if nested || self.grouping.by_people() {
                 self.queue_rebuild(true);
             }
         }

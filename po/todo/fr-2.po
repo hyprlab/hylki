@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.10\n"
 
+msgid "Cancel This Message"
+msgstr ""
+
 msgid "Day View"
 msgstr ""
 
@@ -38,6 +41,22 @@ msgid "Refresh Calendars"
 msgstr ""
 
 msgid "Open the Selected Event"
+msgstr ""
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
 msgstr ""
 
 msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."

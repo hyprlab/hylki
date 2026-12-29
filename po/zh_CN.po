@@ -1227,6 +1227,9 @@ msgstr "收件人"
 msgid "Sort by"
 msgstr "排序方式"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "应用到所有文件夹"
 
@@ -2378,6 +2381,22 @@ msgstr "已读/未读"
 
 msgid "Spam"
 msgstr "垃圾邮件"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "已回复"
@@ -8647,9 +8666,6 @@ msgstr "关闭时，列表保持其宽度，阅读窗格随之调整。"
 
 msgid "Off also stops downloading previews."
 msgstr "关闭后也会停止下载预览。"
-
-msgid "Group by date"
-msgstr "按日期分组"
 
 msgid "Show Recently Read button"
 msgstr ""

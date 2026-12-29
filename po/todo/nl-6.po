@@ -14,6 +14,25 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{rule}, until {date}"
+msgstr ""
+
+msgid "Show All"
+msgstr ""
+
+msgid "Add Calendar"
+msgstr ""
+
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Subscriptions"
 msgstr ""
 
@@ -307,21 +326,4 @@ msgid "This message is encrypted with OpenPGP."
 msgstr ""
 
 msgid "The subject is not encrypted."
-msgstr ""
-
-msgid "Cannot Encrypt With S/MIME"
-msgstr ""
-
-msgid "Remove Recipient"
-msgid_plural "Remove Recipients"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Send Unencrypted"
-msgstr ""
-
-msgid "Send Without a Subject?"
-msgstr ""
-
-msgid "The message has no subject."
 msgstr ""

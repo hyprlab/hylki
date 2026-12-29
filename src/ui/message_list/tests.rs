@@ -10,8 +10,8 @@ use super::threading::{
 use super::writers::{face_of_other, thread_writers};
 use crate::models::Message;
 use crate::ui::message_row::{
-    row_edits, swap_wanted, swipe_progress_px, writers_lines, writers_tip, DaySection, RowData,
-    RowEdit, SWIPE_ARM, SWIPE_MAX,
+    row_edits, swap_wanted, swipe_progress_px, writers_lines, writers_tip, DaySection, RowData, RowEdit,
+    Section, SWIPE_ARM, SWIPE_MAX,
 };
 use std::rc::Rc;
 
@@ -773,7 +773,7 @@ fn sections_are_the_runs_of_one_heading() {
         })
     };
     assert_eq!(section_starts(&[]), vec![0]);
-    let plain: Vec<_> = (0..5).map(|i| row(i, DaySection::None)).collect();
+    let plain: Vec<_> = (0..5).map(|i| row(i, Section::None)).collect();
     assert_eq!(section_starts(&plain), vec![0]);
     let days = [
         DaySection::Today,
@@ -786,7 +786,7 @@ fn sections_are_the_runs_of_one_heading() {
     let rows: Vec<_> = days
         .iter()
         .enumerate()
-        .map(|(i, s)| row(i as u32, *s))
+        .map(|(i, s)| row(i as u32, Section::Day(*s)))
         .collect();
     assert_eq!(section_starts(&rows), vec![0, 2, 3]);
 }

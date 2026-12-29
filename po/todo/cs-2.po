@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "Add or Remove Tag: {name}"
+msgstr ""
+
 msgid "Close Window"
 msgstr ""
 
@@ -60,6 +63,22 @@ msgid "Open the Selected Event"
 msgstr ""
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
 msgstr ""
 
 msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
@@ -307,19 +326,4 @@ msgid "LDAP directories need the evolution-data-server package, which is not ins
 msgstr ""
 
 msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "The name is used here only."
-msgstr ""
-
-msgid "Add message text"
-msgstr ""
-
-msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "One Color"
 msgstr ""

@@ -8,7 +8,7 @@ use std::rc::Rc;
 
 use crate::config;
 use crate::i18n::{i18n, i18n_c, i18n_f, i18n_noop};
-use crate::ui::message_list::{DateBound, MessageListInput, QuickFilter, QuickFilters};
+use crate::ui::message_list::{DateBound, MessageListInput, QuickFilter, QuickFilters, ViewOrder};
 use crate::ui::message_view::MessageViewInput;
 
 use super::model::AppModel;
@@ -34,27 +34,63 @@ pub(super) struct ListHeaderWidgets {
 }
 
 impl ListHeaderWidgets {
-    /// Show the open view's sort. Setting the action's state moves the
-    /// radios without activating it, so nothing is sorted again.
-    pub(super) fn show_sort(&self, key: &str, any_kept: bool) {
-        self.sort.set_state(&key.to_variant());
+    /// Show the open view's sort and grouping. Setting the action's state
+    /// moves the radios without activating it, so nothing is sorted again.
+    pub(super) fn show_order(&self, order: ViewOrder, any_kept: bool) {
+        self.sort.set_state(&order.sort.key().to_variant());
+        let at = config::ListGrouping::ALL
+            .iter()
+            .position(|g| *g == order.grouping);
+        self.filter.groups.show(at.unwrap_or(0));
         self.filter.sort_for_all.set_sensitive(any_kept);
     }
 
     /// Show whether the open view names the sender or the recipients,
     /// without taking the move for a choice.
     pub(super) fn show_names(&self, recipients: bool) {
-        let names = &self.filter.names;
-        names.quiet.set(true);
-        names.radios[usize::from(recipients)].set_active(true);
-        names.quiet.set(false);
+        self.filter.names.show(usize::from(recipients));
     }
 }
 
-/// The popover's Sender and Recipients radios (#657), in that order.
-struct NamesRadios {
-    radios: [gtk::CheckButton; 2],
+/// A set of the popover's radios: whom the rows name (#657), or what they
+/// are grouped by (#900).
+struct Radios {
+    radios: Vec<gtk::CheckButton>,
+    /// Set while one is moved to show the choice in force, so the move is
+    /// not taken for a choice.
     quiet: Rc<Cell<bool>>,
+}
+
+impl Radios {
+    /// One radio for each of `labels`, put in `col`; `chosen` runs with the
+    /// place of the one picked.
+    fn new(col: &gtk::Box, labels: Vec<String>, chosen: impl Fn(usize) + 'static) -> Self {
+        let quiet = Rc::new(Cell::new(false));
+        let chosen = Rc::new(chosen);
+        let radios: Vec<gtk::CheckButton> = labels
+            .iter()
+            .map(|l| gtk::CheckButton::with_label(l))
+            .collect();
+        for (i, radio) in radios.iter().enumerate() {
+            if i > 0 {
+                radio.set_group(Some(&radios[0]));
+            }
+            let (chosen, quiet) = (chosen.clone(), quiet.clone());
+            radio.connect_toggled(move |r| {
+                if r.is_active() && !quiet.get() {
+                    chosen(i);
+                }
+            });
+            col.append(radio);
+        }
+        Self { radios, quiet }
+    }
+
+    fn show(&self, at: usize) {
+        self.quiet.set(true);
+        self.radios[at].set_active(true);
+        self.quiet.set(false);
+    }
 }
 
 /// The orders the list header offers, by their keys in `SortOrder`. The
@@ -68,13 +104,14 @@ const SORT_ORDERS: [(&str, &str); 6] = [
     (i18n_noop("Starred First"), "flagged"),
 ];
 
-/// The list header's sort and filter button (#441): the sort orders in one
-/// column of its popover, the quick filters in the next, the date range in
+/// The list header's sort and filter button (#441): the sort orders and
+/// groupings in one column of its popover, the quick filters in the next, the date range in
 /// the last.
 struct SortFilterPopover {
     button: gtk::MenuButton,
     sort_for_all: gtk::Button,
-    names: NamesRadios,
+    names: Radios,
+    groups: Radios,
     filters: Vec<(QuickFilter, gtk::CheckButton)>,
     dates: Rc<DateRange>,
     clear: gtk::Button,
@@ -367,25 +404,21 @@ impl SortFilterPopover {
         // Whom the rows name heads the first column: a folder of mail you
         // sent that is not your Sent folder reads better by recipient (#657).
         let sort_col = column(&i18n("Show"));
-        let quiet = Rc::new(Cell::new(false));
-        let radios = [i18n("Sender"), i18n("Recipients")].map(|l| gtk::CheckButton::with_label(&l));
-        radios[1].set_group(Some(&radios[0]));
-        for (recipients, radio) in [false, true].into_iter().zip(&radios) {
-            let (s, quiet) = (sender.clone(), quiet.clone());
-            radio.connect_toggled(move |r| {
-                if r.is_active() && !quiet.get() {
-                    s.emit(AppMsg::ListShowRecipients(recipients));
-                }
-            });
-            sort_col.append(radio);
-        }
-        let names = NamesRadios { radios, quiet };
-        let caption = gtk::Label::new(Some(&i18n("Sort by")));
-        caption.set_xalign(0.0);
-        caption.add_css_class("dim-label");
-        caption.add_css_class("caption-heading");
-        caption.add_css_class("sort-filter-caption-next");
-        sort_col.append(&caption);
+        let s = sender.clone();
+        let names = Radios::new(
+            &sort_col,
+            vec![i18n("Sender"), i18n("Recipients")],
+            move |at| s.emit(AppMsg::ListShowRecipients(at == 1)),
+        );
+        let caption_next = |title: &str| {
+            let caption = gtk::Label::new(Some(title));
+            caption.set_xalign(0.0);
+            caption.add_css_class("dim-label");
+            caption.add_css_class("caption-heading");
+            caption.add_css_class("sort-filter-caption-next");
+            sort_col.append(&caption);
+        };
+        caption_next(&i18n("Sort by"));
         let mut radios: Vec<(&'static str, gtk::CheckButton)> = Vec::new();
         for (label, key) in SORT_ORDERS {
             let radio = gtk::CheckButton::with_label(&i18n(label));
@@ -415,6 +448,14 @@ impl SortFilterPopover {
         sort.connect_state_notify(move |a| {
             show_sort(a.state().and_then(|v| v.str().map(String::from)))
         });
+        caption_next(&i18n("Group by"));
+        let s = sender.clone();
+        let groupings = config::ListGrouping::ALL;
+        let groups = Radios::new(
+            &sort_col,
+            groupings.iter().map(|g| g.label()).collect(),
+            move |at| s.emit(AppMsg::ListGroupBy(groupings[at])),
+        );
         let sort_for_all = gtk::Button::with_label(&i18n("Use for All Folders"));
         sort_for_all.add_css_class("flat");
         sort_for_all.set_halign(gtk::Align::Start);
@@ -476,6 +517,7 @@ impl SortFilterPopover {
             button,
             sort_for_all,
             names,
+            groups,
             filters,
             dates: range,
             clear,
@@ -578,6 +620,17 @@ impl AppModel {
             .collect();
         let sort =
             MenuEntry::submenu(i18n("Sort"), vec![orders]).icon("view-sort-descending-symbolic");
+        let grouping = self.view_order().grouping;
+        let groups: Vec<MenuEntry> = config::ListGrouping::ALL
+            .into_iter()
+            .map(|g| {
+                let s = sender.input_sender().clone();
+                MenuEntry::new(g.label(), move || s.emit(AppMsg::ListGroupBy(g)))
+                    .selected(grouping == g)
+            })
+            .collect();
+        let group =
+            MenuEntry::submenu(i18n("Group by"), vec![groups]).icon("view-list-bullet-symbolic");
         let shown = self.view_names_recipients();
         let names: Vec<MenuEntry> = [(i18n("Sender"), false), (i18n("Recipients"), true)]
             .into_iter()
@@ -595,7 +648,7 @@ impl AppModel {
                     .icon("document-open-recent-symbolic"),
             );
         }
-        let sections = vec![first, vec![filter, sort, names]];
+        let sections = vec![first, vec![filter, sort, group, names]];
         // The message count heads the menu, where the header showed it.
         let header = (!self.list_count.is_empty()).then(|| self.list_count.clone());
         let btn = lh.overflow.clone();
@@ -743,7 +796,8 @@ impl AppModel {
             AppMsg::ListSortChanged(key, reversed) => self.keep_view_sort(key, reversed),
             AppMsg::ListSortForAll => self.use_view_sort_for_all(),
             AppMsg::ListShowRecipients(on) => self.keep_view_names(on),
-            AppMsg::ListFoldedDays(days) => self.keep_view_folds(days),
+            AppMsg::ListGroupBy(grouping) => self.keep_view_group(grouping),
+            AppMsg::ListFolded(folds) => self.keep_view_folds(folds),
             _ => unreachable!("not routed to on_list_header"),
         }
     }
@@ -760,7 +814,7 @@ impl AppModel {
         let sort_action = gtk::gio::SimpleAction::new_stateful(
             "order",
             Some(gtk::glib::VariantTy::STRING),
-            &self.view_sort().0.key().to_variant(),
+            &self.view_order().sort.key().to_variant(),
         );
         let list = self.message_list.sender().clone();
         sort_action.connect_activate(move |action, param| {

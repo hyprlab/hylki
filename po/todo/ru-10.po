@@ -13,6 +13,22 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
 msgid "Globe"
 msgstr ""
 
@@ -322,19 +338,4 @@ msgid "SMTP server (optional)"
 msgstr ""
 
 msgid "SMTP port (default 587)"
-msgstr ""
-
-msgid "Delete signature"
-msgstr ""
-
-msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
-msgstr ""
-
-msgid "Older version"
-msgstr ""
-
-msgid "Newer version"
-msgstr ""
-
-msgid "Version {n} of {total}"
 msgstr ""

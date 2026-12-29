@@ -16,6 +16,23 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Folder of the original, not the Inbox"
+msgstr ""
+
+#. First, where a banner cut short still shows it. Hidden with the
+#. rest of the content: GNOME draws notifications on the lock screen.
+msgid "Verification code: {code}"
+msgstr ""
+
+msgid "Copy Code"
+msgstr ""
+
+msgid "Message ready"
+msgstr ""
+
+msgid "An AI agent prepared a message. Check it, then send it."
+msgstr ""
+
 msgid "On {date} at {time}, {name} wrote:"
 msgstr ""
 
@@ -309,19 +326,4 @@ msgid "Read by {count} of {total}"
 msgstr ""
 
 msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Encrypted, but the signature does not match: the message may have been altered"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with an expired certificate"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer} with a revoked certificate"
-msgstr ""
-
-msgid "Encrypted with S/MIME"
 msgstr ""

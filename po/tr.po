@@ -1263,6 +1263,9 @@ msgstr "Alıcılar"
 msgid "Sort by"
 msgstr "Sıralama ölçütü"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Tüm Klasörlerde Kullan"
 
@@ -2475,6 +2478,22 @@ msgstr "Okundu/Okunmadı"
 
 msgid "Spam"
 msgstr "İstenmeyen"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Yanıtlandı"
@@ -8951,9 +8970,6 @@ msgstr "Kapalıyken genişliğini korur ve okuyucu yeniden boyutlanır."
 
 msgid "Off also stops downloading previews."
 msgstr "Kapalıyken önizlemelerin indirilmesi de durur."
-
-msgid "Group by date"
-msgstr "Tarihe göre grupla"
 
 msgid "Show Recently Read button"
 msgstr ""

@@ -14,6 +14,23 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Send Without a Subject?"
+msgstr ""
+
+msgid "The message has no subject."
+msgstr ""
+
 msgid "This book has no groups. Group names stay on each contact."
 msgstr ""
 
@@ -304,24 +321,3 @@ msgstr ""
 
 msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
 msgstr ""
-
-msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
-msgstr ""
-
-msgid "Message zoom. Click to go back to the default."
-msgstr ""
-
-msgid "Repeats every {n} day"
-msgid_plural "Repeats every {n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Repeats every {n} week"
-msgid_plural "Repeats every {n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Repeats every {n} month"
-msgid_plural "Repeats every {n} months"
-msgstr[0] ""
-msgstr[1] ""

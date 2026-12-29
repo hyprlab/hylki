@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Search Events (Ctrl+F)"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
 msgid "List"
 msgstr ""
 
@@ -320,19 +335,4 @@ msgid "Download password (leave empty to generate one)"
 msgstr ""
 
 msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
-msgstr ""
-
-msgid "HTML source"
-msgstr ""
-
-msgid "Format as you type; it is sent as HTML"
-msgstr ""
-
-msgid "Zoom of the text on screen, not of the message sent. A click here, or Ctrl+0, puts it back to 100%."
-msgstr ""
-
-msgid "Show the editor in light or dark mode. The message sent is not affected."
-msgstr ""
-
-msgid "Light / Dark Mode"
 msgstr ""

@@ -1302,6 +1302,9 @@ msgstr "Destinatarios"
 msgid "Sort by"
 msgstr "Ordenar por"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Aplicar a todas las carpetas"
 
@@ -2556,6 +2559,22 @@ msgstr "Leído/No leído"
 
 msgid "Spam"
 msgstr "Correo no deseado"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Respondido"
@@ -9234,9 +9253,6 @@ msgstr "Desactivado, mantiene su anchura y el lector se redimensiona."
 
 msgid "Off also stops downloading previews."
 msgstr "Al desactivarlo, también deja de descargar vistas previas."
-
-msgid "Group by date"
-msgstr "Agrupar por fecha"
 
 msgid "Show Recently Read button"
 msgstr ""

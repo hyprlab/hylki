@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "LanguageTool stopped unexpectedly."
+msgstr ""
+
+msgid "LanguageTool is not downloaded. Download it in Settings → Composing."
+msgstr ""
+
+msgid "LanguageTool could not be started: {e}"
+msgstr ""
+
+msgid "LanguageTool could not be started."
+msgstr ""
+
+msgid "LanguageTool took too long to start."
+msgstr ""
+
 msgid "Enter the LanguageTool server’s address in Settings → Composing."
 msgstr ""
 
@@ -312,19 +327,4 @@ msgid "Encryption can be turned back on in Settings → Privacy."
 msgstr ""
 
 msgid "The encrypted cache cannot be opened without the keyring, so it is deleted and your mail is downloaded again."
-msgstr ""
-
-msgid "Store Mail Unencrypted?"
-msgstr ""
-
-msgid "Store Unencrypted"
-msgstr ""
-
-msgid "Set Alias"
-msgstr ""
-
-msgid "Shown here instead of “{name}”. Leave it empty to use that name."
-msgstr ""
-
-msgid "Edit Task"
 msgstr ""

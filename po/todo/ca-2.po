@@ -248,6 +248,9 @@ msgstr ""
 msgid "Until {date}"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr ""
 
@@ -346,7 +349,4 @@ msgid "Days"
 msgstr ""
 
 msgid "Weeks"
-msgstr ""
-
-msgid "Months"
 msgstr ""

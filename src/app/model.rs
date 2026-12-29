@@ -580,8 +580,10 @@ pub(crate) struct AppModel {
     /// A single line too wide for the pane scrolls rather than fitting its
     /// columns (#443).
     pub(super) list_column_scroll: bool,
-    /// Date headings over a list sorted by date (#435).
-    pub(super) list_group_by_date: bool,
+    /// What headings divide the list by (#435, #900), kept, and the groupings
+    /// views keep for themselves, by `list_view_name`.
+    pub(super) list_group: config::ListGrouping,
+    pub(super) list_groups: std::collections::BTreeMap<String, String>,
     /// A card's pills on a line under its text (#374).
     pub(super) list_pills_below: bool,
     /// The list's sort key and whether it is reversed, kept (#574).
@@ -594,6 +596,10 @@ pub(crate) struct AppModel {
     pub(super) list_recipients: std::collections::BTreeMap<String, bool>,
     /// The date sections each view keeps folded, by `list_view_name` (#659).
     pub(super) list_folded_days: std::collections::BTreeMap<String, Vec<String>>,
+    /// The people whose groups each view keeps folded (#900), until Hylki is
+    /// closed: in the settings, they would be a list of your correspondents.
+    pub(super) list_folded_people:
+        std::collections::HashMap<String, crate::ui::message_list::PeopleFolds>,
     /// The list's search field stays open (#446).
     pub(super) list_search_open: bool,
     /// The list header has a Recently Read button (#824).

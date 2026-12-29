@@ -3,7 +3,7 @@
 //! opened.
 
 use super::rows::LIST_WINDOW;
-use super::sort::SortOrder;
+use super::sort::ViewOrder;
 use super::threading::{SourceThreads, THREADS_OFF_MAIN};
 use super::MessageList;
 use crate::models::Message;
@@ -12,11 +12,10 @@ use gtk::glib;
 use relm4::prelude::*;
 use std::rc::Rc;
 
-/// What `compute_rows` hands the view: the window's rows, whether they go
-/// under date headings, and whether a conversation is opened out.
+/// What `compute_rows` hands the view: the window's rows, and whether a
+/// conversation is opened out.
 pub(super) struct Built {
     pub(super) rows: Vec<Rc<RowData>>,
-    pub(super) by_date: bool,
     pub(super) any_expanded: bool,
 }
 
@@ -60,6 +59,21 @@ pub(super) fn later_drop<T: 'static>(held: T) {
 }
 
 impl MessageList {
+    /// How the view on show is laid out.
+    pub(super) fn order(&self) -> ViewOrder {
+        ViewOrder {
+            sort: self.sort,
+            reversed: self.sort_reversed,
+            grouping: self.grouping,
+        }
+    }
+
+    pub(super) fn set_order(&mut self, order: ViewOrder) {
+        self.sort = order.sort;
+        self.sort_reversed = order.reversed;
+        self.grouping = order.grouping;
+    }
+
     /// What the list holds in RAM, for the memory section of an export: the
     /// folder's index, the rows listed from it, and the whole-mailbox search
     /// pool (empty unless a search is open), each as (messages, bytes). The
@@ -125,10 +139,10 @@ impl MessageList {
     /// What a rebuild reads besides the messages, as one number: a kept view
     /// is shown again only under the settings it was built with.
     fn rows_signature(&self) -> u64 {
-        self.signature_under((self.sort, self.sort_reversed))
+        self.signature_under(self.order())
     }
 
-    fn signature_under(&self, (sort, reversed): (SortOrder, bool)) -> u64 {
+    fn signature_under(&self, order: ViewOrder) -> u64 {
         use std::hash::{Hash, Hasher};
         let mut h = std::collections::hash_map::DefaultHasher::new();
         let mut expanded: Vec<&(u32, String)> = self.expanded_threads.iter().collect();
@@ -140,14 +154,12 @@ impl MessageList {
         let mut folded: Vec<&(u32, u32)> = self.folded_branches.iter().collect();
         folded.sort();
         format!(
-            "{:?}{}{}{}{}{}{:?}{:?}{:?}{}{}{}{}{:?}{:?}{:?}{:?}{}",
-            sort,
-            reversed,
+            "{:?}{}{}{}{:?}{:?}{:?}{}{}{}{}{:?}{:?}{:?}{:?}{}",
+            order,
             self.threading,
             self.thread_expansion,
             self.default_expanded,
-            self.group_by_date,
-            self.folded_days,
+            self.folds,
             self.columns,
             self.quick,
             self.thread_row_newest,
@@ -221,23 +233,23 @@ impl MessageList {
     }
 
     /// Whether the view `key` is kept with this content, under the
-    /// settings the list has now and the sort it opens with: the app shows
+    /// settings the list has now and the order it opens with: the app shows
     /// it with `SetView { restore }` rather than sending its messages. The
-    /// sort is passed as the view's own, as the list has not been told it
+    /// order is passed as the view's own, as the list has not been told it
     /// when the app asks.
-    pub(crate) fn has_view(&self, key: u64, fp: u64, sort: (SortOrder, bool)) -> bool {
-        let sig = self.signature_under(sort);
+    pub(crate) fn has_view(&self, key: u64, fp: u64, order: ViewOrder) -> bool {
+        let sig = self.signature_under(order);
         self.views
             .iter()
             .any(|v| v.key == key && v.fp == fp && v.sig == sig)
     }
 
     /// Why `has_view` said no, for the log.
-    pub(crate) fn view_miss(&self, key: u64, fp: u64, sort: (SortOrder, bool)) -> &'static str {
+    pub(crate) fn view_miss(&self, key: u64, fp: u64, order: ViewOrder) -> &'static str {
         match self.views.iter().find(|v| v.key == key) {
             None => "never kept",
             Some(v) if v.fp != fp => "its mail changed",
-            Some(v) if v.sig != self.signature_under(sort) => "the list's settings changed",
+            Some(v) if v.sig != self.signature_under(order) => "the list's settings changed",
             Some(_) => "kept",
         }
     }
@@ -289,9 +301,7 @@ impl MessageList {
         if !self.shared.model.replace(snap.rows, stale) && stale {
             self.shared.refresh_all();
         }
-        let by_date = self.group_by_date
-            && matches!(self.sort, SortOrder::DateNewest | SortOrder::DateOldest);
-        self.show_headings(by_date);
+        self.show_headings();
         self.select_current();
         let any_expanded = self
             .shared
@@ -315,7 +325,7 @@ impl MessageList {
         &mut self,
         key: u64,
         fp: u64,
-        sort: (SortOrder, bool),
+        order: ViewOrder,
         all: Vec<Rc<Message>>,
         threads: Option<Rc<SourceThreads>>,
     ) {
@@ -339,8 +349,8 @@ impl MessageList {
         let window = std::mem::replace(&mut self.window, LIST_WINDOW);
         let selected_ids = std::mem::take(&mut self.selected_ids);
         let selected_id = self.selected_id.take();
-        let sort_on_show = (self.sort, self.sort_reversed);
-        (self.sort, self.sort_reversed) = sort;
+        let on_show = self.order();
+        self.set_order(order);
 
         let built = self.compute_rows(true);
         let snap = ViewSnapshot {
@@ -361,7 +371,7 @@ impl MessageList {
             thread_drag: std::mem::replace(&mut *self.shared.thread_drag.borrow_mut(), thread_drag),
             window: std::mem::replace(&mut self.window, window),
         };
-        (self.sort, self.sort_reversed) = sort_on_show;
+        self.set_order(on_show);
         *self.source_threads.borrow_mut() = source_threads;
         self.selected_ids = selected_ids;
         self.selected_id = selected_id;

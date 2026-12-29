@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Store Mail Unencrypted?"
+msgstr ""
+
+msgid "Store Unencrypted"
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Edit Task"
+msgstr ""
+
 msgid "New Task"
 msgstr ""
 
@@ -314,19 +329,4 @@ msgid "Join Meeting"
 msgstr ""
 
 msgid "{n} invited, {yes} going"
-msgstr ""
-
-msgid "Going"
-msgstr ""
-
-msgid "Not going"
-msgstr ""
-
-msgid "No answer yet"
-msgstr ""
-
-msgid "{name} (you)"
-msgstr ""
-
-msgid "Organizer"
 msgstr ""

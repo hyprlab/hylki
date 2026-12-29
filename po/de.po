@@ -1308,6 +1308,9 @@ msgstr "Empfänger"
 msgid "Sort by"
 msgstr "Sortieren nach"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Auf alle Ordner anwenden"
 
@@ -2569,6 +2572,22 @@ msgstr "Gelesen/Ungelesen"
 
 msgid "Spam"
 msgstr "Spam"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Replied"
@@ -9336,9 +9355,6 @@ msgstr ""
 
 msgid "Off also stops downloading previews."
 msgstr "Bei Deaktivierung werden keine Vorschauen mehr heruntergeladen."
-
-msgid "Group by date"
-msgstr "Nach Datum gruppieren"
 
 msgid "Show Recently Read button"
 msgstr "Schaltfläche »Zuletzt gelesen« anzeigen"

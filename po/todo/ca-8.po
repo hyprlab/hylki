@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Going"
+msgstr ""
+
+msgid "Not going"
+msgstr ""
+
+msgid "No answer yet"
+msgstr ""
+
+msgid "{name} (you)"
+msgstr ""
+
+msgid "Organizer"
+msgstr ""
+
 msgid "Add an address"
 msgstr ""
 
@@ -325,23 +340,4 @@ msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
 msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
-msgstr ""
-
-msgid "{n} week"
-msgid_plural "{n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day"
-msgid_plural "{n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Coming Up shows"
-msgstr ""
-
-msgid "First day of the week"
 msgstr ""

@@ -11,7 +11,7 @@ use super::reply_tree::{branch, reply_tree};
 use super::types::MessageListInput;
 use super::MessageList;
 use crate::models::Message;
-use crate::ui::message_row::{DaySection, RowData, RowMeta};
+use crate::ui::message_row::{RowData, RowMeta, Section};
 use relm4::prelude::*;
 use std::rc::Rc;
 
@@ -27,7 +27,7 @@ pub(super) struct ReplyRow {
 impl ReplyRow {
     /// Its row: `last` ends the conversation's rail; `revealed` false is a
     /// reply sliding shut, `appear` one sliding open.
-    fn row(self, section: DaySection, last: bool, revealed: bool, appear: bool) -> Rc<RowData> {
+    fn row(self, section: Section, last: bool, revealed: bool, appear: bool) -> Rc<RowData> {
         Rc::new(RowData {
             msg: self.msg,
             meta: RowMeta {
@@ -48,7 +48,7 @@ impl ReplyRow {
 /// `replies` as rows under one conversation's row.
 pub(super) fn reply_row_data(
     replies: Vec<ReplyRow>,
-    section: DaySection,
+    section: Section,
     revealed: bool,
     appearing: impl Fn(&Message) -> bool,
 ) -> Vec<Rc<RowData>> {
@@ -58,7 +58,7 @@ pub(super) fn reply_row_data(
         .enumerate()
         .map(|(j, r)| {
             let appear = appearing(&r.msg);
-            r.row(section, j + 1 == n, revealed, appear)
+            r.row(section.clone(), j + 1 == n, revealed, appear)
         })
         .collect()
 }
@@ -255,7 +255,7 @@ impl MessageList {
             .skip(at + 1)
             .take_while(|r| r.depth > depth)
             .collect();
-        let section = self.shared.model.row(pos).map(|r| r.section).unwrap_or_default();
+        let section = self.shared.model.row(pos).map(|r| r.section.clone()).unwrap_or_default();
         let shown: Vec<Rc<Message>> = under.iter().map(|r| r.msg.clone()).collect();
         let added = reply_row_data(under, section, true, |_| true);
         self.shared.model.splice(pos + 1, 0, added);

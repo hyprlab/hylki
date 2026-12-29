@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "The name is used here only."
+msgstr ""
+
+msgid "Add message text"
+msgstr ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
 msgid "Import All…"
 msgstr ""
 
@@ -306,19 +321,4 @@ msgid "Presentation"
 msgstr ""
 
 msgid "Pencil"
-msgstr ""
-
-msgid "Book"
-msgstr ""
-
-msgid "Certificate"
-msgstr ""
-
-msgid "Package"
-msgstr ""
-
-msgid "Printer"
-msgstr ""
-
-msgid "Code"
 msgstr ""

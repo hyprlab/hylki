@@ -40,7 +40,7 @@ fn message_list_output_msg(out: MessageListOutput) -> AppMsg {
         MessageListOutput::Checked(count) => AppMsg::ListChecked(count),
         MessageListOutput::ViewMissed => AppMsg::EmitUnifiedNow,
         MessageListOutput::Tapped => AppMsg::PhonePage { reading: true },
-        MessageListOutput::FoldedDays(keys) => AppMsg::ListFoldedDays(keys),
+        MessageListOutput::Folded(folds) => AppMsg::ListFolded(folds),
         MessageListOutput::MoveMessages {
             account_id,
             dest,

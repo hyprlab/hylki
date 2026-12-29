@@ -108,6 +108,9 @@ msgstr ""
 msgid "Filters are still being applied."
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Redo it (Ctrl+Y does the same while you are writing)"
 msgstr ""
 
@@ -261,6 +264,22 @@ msgstr ""
 msgid "Open the Selected Event"
 msgstr ""
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "only when you apply filters"
 msgstr ""
 
@@ -298,10 +317,4 @@ msgid "Add a contact with the + button, or import vCard or CSV files. The addres
 msgstr ""
 
 msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Setting up takes about a minute."
-msgstr ""
-
-msgid "some of its messages could not be moved to Trash"
 msgstr ""

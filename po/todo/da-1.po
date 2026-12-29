@@ -128,6 +128,9 @@ msgstr ""
 msgid "Task Panel (Ctrl+Shift+O)"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Zoom Out"
 msgstr ""
 
 msgid "Reset Zoom"
-msgstr ""
-
-msgid "Show or Hide the Accounts"
 msgstr ""

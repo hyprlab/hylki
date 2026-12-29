@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "The encrypted message is damaged."
+msgstr ""
+
+msgid "gpgsm could not check the signature."
+msgstr ""
+
+msgid "gpgsm is not installed, so the signature cannot be checked."
+msgstr ""
+
+msgid "Issued by {name}."
+msgstr ""
+
+msgid "The certificate is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
 msgid "The certificate expired on {expired}. The signature gives its date as {signed}, before that."
 msgstr ""
 
@@ -312,18 +327,3 @@ msgid "Remove Recipient"
 msgid_plural "Remove Recipients"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Send Unencrypted"
-msgstr ""
-
-msgid "Online calendars need Evolution Data Server."
-msgstr ""
-
-msgid "LDAP directories need the evolution-data-server package, which is not installed."
-msgstr ""
-
-msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "The name is used here only."
-msgstr ""

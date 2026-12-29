@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Could not load the formatted message."
+msgstr ""
+
 msgid "Forwarded message"
 msgstr ""
 
@@ -335,6 +338,22 @@ msgstr ""
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr ""
 
@@ -360,19 +379,4 @@ msgid "Last week"
 msgstr ""
 
 msgid "Last month"
-msgstr ""
-
-msgid "Last year"
-msgstr ""
-
-msgid "All mail"
-msgstr ""
-
-msgid "With sent mail"
-msgstr ""
-
-msgid "Folder of the original"
-msgstr ""
-
-msgid "Folder of the original, not the Inbox"
 msgstr ""

@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Undo the last action"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Preview before printing"
+msgstr ""
+
 msgid "Compose in a window"
 msgstr ""
 
@@ -314,24 +329,3 @@ msgstr ""
 
 msgid "In {folder}"
 msgstr ""
-
-msgid "Last 7 days"
-msgstr ""
-
-msgid "Last 14 days"
-msgstr ""
-
-msgid "Older"
-msgstr ""
-
-msgid "{n} conversation selected"
-msgid_plural "{n} conversations selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{n} message selected"
-msgid_plural "{n} messages selected"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""

@@ -1264,6 +1264,9 @@ msgstr "宛先"
 msgid "Sort by"
 msgstr "並べ替え"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "すべてのフォルダーに適用"
 
@@ -2467,6 +2470,22 @@ msgstr "既読・未読"
 
 msgid "Spam"
 msgstr "迷惑メール"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "返信済み"
@@ -9002,9 +9021,6 @@ msgstr "オフにすると一覧の幅は固定され、閲覧ペインの幅が
 
 msgid "Off also stops downloading previews."
 msgstr "オフにするとプレビューもダウンロードしません。"
-
-msgid "Group by date"
-msgstr "日付別にまとめる"
 
 msgid "Show Recently Read button"
 msgstr "「最近読んだメッセージ」ボタンを表示する"

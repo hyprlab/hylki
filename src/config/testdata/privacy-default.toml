@@ -123,6 +123,7 @@ list_columns = [
 list_headings = false
 list_column_scroll = false
 list_group_by_date = true
+list_group = ""
 list_pills_below = false
 list_follows_window = false
 list_sort = ""
@@ -204,6 +205,8 @@ trash = true
 snoozed = true
 filtered = true
 tags = true
+
+[list_groups]
 
 [list_sorts]
 

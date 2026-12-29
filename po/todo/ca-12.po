@@ -14,6 +14,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "secret key available"
+msgstr ""
+
+msgid "Fingerprint"
+msgstr ""
+
+msgid "Copy Fingerprint"
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "Sequoia’s key store"
+msgstr ""
+
 msgid "Sequoia’s certificate store"
 msgstr ""
 
@@ -300,19 +315,4 @@ msgid "Drafts an agent prepared. You accept each edit."
 msgstr ""
 
 msgid "Include drafts you started"
-msgstr ""
-
-msgid "What you are writing, unsaved text too."
-msgstr ""
-
-msgid "No AI agent is built in. Outside agents can reach your mail through MCP (Model Context Protocol)."
-msgstr ""
-
-msgid "Allow AI agent access"
-msgstr ""
-
-msgid "Recent activity"
-msgstr ""
-
-msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
 msgstr ""

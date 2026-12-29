@@ -284,7 +284,8 @@ impl AppModel {
             | AppMsg::ListSortChanged(..)
             | AppMsg::ListSortForAll
             | AppMsg::ListShowRecipients(_)
-            | AppMsg::ListFoldedDays(_)) => self.on_list_header(msg, sender),
+            | AppMsg::ListGroupBy(_)
+            | AppMsg::ListFolded(_)) => self.on_list_header(msg, sender),
             msg @ AppMsg::OwnGravatarFetched { .. } => self.on_identity(msg),
             msg @ (AppMsg::SetReaderActionsCollapsed(..)
             | AppMsg::SetReaderCompact(..)
@@ -618,7 +619,7 @@ impl AppModel {
             | PrefOutput::SetListSearchBottom(..)
             | PrefOutput::SetListBulkBarBottom(..)
             | PrefOutput::SetListSearchStart(..)
-            | PrefOutput::SetGroupByDate(..)
+            | PrefOutput::SetListGrouping(..)
             | PrefOutput::SetPillsBelow(..)
             | PrefOutput::SetListFollowsWindow(..)
             | PrefOutput::SetListColumns(..)

@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "No contacts were found in the selected files"
+msgstr ""
+
+msgid "Contacts imported: {added} new, {updated} updated, {skipped} skipped, {errors} damaged"
+msgstr ""
+
+msgid "Contacts imported: {added} new, {updated} updated"
+msgstr ""
+
+msgid "Could not rename the address book: {e}"
+msgstr ""
+
 msgid "{n} contact was not copied: {e}"
 msgid_plural "{n} contacts were not copied: {e}"
 msgstr[0] ""
@@ -311,16 +323,4 @@ msgid "No accounts with calendars"
 msgstr ""
 
 msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
-msgid "From Your Mail Accounts"
-msgstr ""
-
-msgid "Their calendars are not added yet."
-msgstr ""
-
-msgid "Show its calendars"
-msgstr ""
-
-msgid "Show its calendars and task lists"
 msgstr ""

@@ -925,12 +925,14 @@ pub(crate) enum AppMsg {
     /// The list's sort changed, by its key and whether it is reversed: the
     /// sort menus follow and it is kept (#334, #574).
     ListSortChanged(&'static str, bool),
-    /// The open view's sort becomes every view's.
+    /// The open view's sort and grouping become every view's.
     ListSortForAll,
     /// Sender or Recipients was chosen for the open view's rows (#657).
     ListShowRecipients(bool),
-    /// The date sections folded in the open view changed (#659).
-    ListFoldedDays(Vec<String>),
+    /// What to group the open view by was chosen (#900).
+    ListGroupBy(config::ListGrouping),
+    /// The sections folded in the open view changed (#659).
+    ListFolded(crate::ui::message_list::ListFolds),
 
     // ---- on_identity (identity.rs) ----
     /// A Gravatar one of the accounts asked for came back (#189).

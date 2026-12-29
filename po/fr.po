@@ -1304,6 +1304,9 @@ msgstr "Destinataires"
 msgid "Sort by"
 msgstr "Trier par"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Utiliser pour tous les dossiers"
 
@@ -2555,6 +2558,22 @@ msgstr "Lu/Non lu"
 
 msgid "Spam"
 msgstr "Spam"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Répondu"
@@ -9247,9 +9266,6 @@ msgstr ""
 
 msgid "Off also stops downloading previews."
 msgstr "Désactivé, arrête aussi le téléchargement des aperçus."
-
-msgid "Group by date"
-msgstr "Grouper par date"
 
 msgid "Show Recently Read button"
 msgstr ""

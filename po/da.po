@@ -1283,6 +1283,9 @@ msgstr "Modtagere"
 msgid "Sort by"
 msgstr "Sortér efter"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Brug for alle mapper"
 
@@ -2513,6 +2516,22 @@ msgstr "Læst/ulæst"
 
 msgid "Spam"
 msgstr "Spam"
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
 
 msgid "Replied"
 msgstr "Besvaret"
@@ -9002,9 +9021,6 @@ msgstr ""
 
 msgid "Off also stops downloading previews."
 msgstr "Når slået fra, hentes forhåndsvisninger heller ikke."
-
-msgid "Group by date"
-msgstr "Gruppér efter dato"
 
 msgid "Show Recently Read button"
 msgstr ""

@@ -2,6 +2,11 @@
 //! the Tags and Correspondents columns sort by, and the sort a column
 //! heading picks.
 
+use std::rc::Rc;
+
+use super::rows::Group;
+use super::MessageList;
+use crate::config::ListGrouping;
 use crate::i18n::i18n;
 use crate::models::Message;
 
@@ -162,6 +167,15 @@ pub(super) fn correspondents(msgs: &[&Message]) -> String {
     names.join(", ")
 }
 
+/// How a view lays its list out: its sort, whether a heading turned that the
+/// other way, and what its headings divide it by.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) struct ViewOrder {
+    pub(crate) sort: SortOrder,
+    pub(crate) reversed: bool,
+    pub(crate) grouping: ListGrouping,
+}
+
 /// How the message list is ordered.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum SortOrder {
@@ -227,5 +241,46 @@ impl SortOrder {
                 | SortOrder::Importance
                 | SortOrder::Replied
         )
+    }
+}
+
+impl MessageList {
+    /// Sort the matches by the list's order: by tag name (each message's
+    /// tag names worked out once, not at every comparison) or by
+    /// `message_cmp`, reversed when the sort is.
+    pub(super) fn sort_matches(&self, matches: &mut Vec<Rc<Message>>) {
+        let sort = self.sort;
+        let reversed = self.sort_reversed;
+        let flip = |order: std::cmp::Ordering| if reversed { order.reverse() } else { order };
+        if sort == SortOrder::Tags {
+            let tags = self.shared.tags.borrow();
+            let mut keyed: Vec<(String, Rc<Message>)> = matches
+                .drain(..)
+                .map(|m| (tag_sort_key(&m, &tags), m))
+                .collect();
+            keyed.sort_by(|(ka, a), (kb, b)| {
+                flip(text_key_cmp(ka, kb).then(b.timestamp.cmp(&a.timestamp)))
+            });
+            *matches = keyed.into_iter().map(|(_, m)| m).collect();
+        } else {
+            matches.sort_by(|a, b| flip(message_cmp(a, b, sort)));
+        }
+    }
+
+    /// Correspondents sort by the whole conversation's writers, as the
+    /// column names them, which no single message knows (#443). The
+    /// conversations are in date order beneath, newest first, from the
+    /// sort before grouping.
+    pub(super) fn sort_by_correspondents(&self, grouped: Vec<Group>) -> Vec<Group> {
+        let reversed = self.sort_reversed;
+        let flip = |order: std::cmp::Ordering| if reversed { order.reverse() } else { order };
+        let people: Vec<String> = grouped
+            .iter()
+            .map(|(k, msgs)| self.people_of(k, msgs).to_lowercase())
+            .collect();
+        let mut by: Vec<usize> = (0..grouped.len()).collect();
+        by.sort_by(|a, b| flip(text_key_cmp(&people[*a], &people[*b])));
+        let mut slots: Vec<Option<Group>> = grouped.into_iter().map(Some).collect();
+        by.into_iter().filter_map(|i| slots[i].take()).collect()
     }
 }

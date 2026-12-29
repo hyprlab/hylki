@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Date: {date}"
+msgstr ""
+
 msgid "Export Contacts"
 msgstr ""
 
@@ -304,6 +307,22 @@ msgstr ""
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr ""
 
@@ -341,21 +360,4 @@ msgid "With sent mail"
 msgstr ""
 
 msgid "Folder of the original"
-msgstr ""
-
-msgid "Folder of the original, not the Inbox"
-msgstr ""
-
-#. First, where a banner cut short still shows it. Hidden with the
-#. rest of the content: GNOME draws notifications on the lock screen.
-msgid "Verification code: {code}"
-msgstr ""
-
-msgid "Copy Code"
-msgstr ""
-
-msgid "Message ready"
-msgstr ""
-
-msgid "An AI agent prepared a message. Check it, then send it."
 msgstr ""

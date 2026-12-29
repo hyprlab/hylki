@@ -212,7 +212,7 @@ pub(crate) struct PrefInit {
     pub(crate) list_columns: Vec<crate::config::ListColumn>,
     pub(crate) list_headings: bool,
     pub(crate) list_column_scroll: bool,
-    pub(crate) list_group_by_date: bool,
+    pub(crate) list_group: crate::config::ListGrouping,
     pub(crate) list_pills_below: bool,
     pub(crate) list_follows_window: bool,
     pub(crate) list_search_open: bool,
@@ -663,8 +663,8 @@ pub(crate) enum PrefOutput {
     SetListHeadings(bool),
     /// Scroll a single line too wide for the pane, or fit its columns (#443).
     SetListColumnScroll(bool),
-    /// Date headings over a list sorted by date (#435).
-    SetGroupByDate(bool),
+    /// What headings divide the list by (#435, #900).
+    SetListGrouping(crate::config::ListGrouping),
     /// A card's tags and labels on a line under its text (#374).
     SetPillsBelow(bool),
     /// The list keeps its share of the window, not its width (#648).

@@ -102,6 +102,7 @@ impl AppModel {
         let reader_override = config::load_reader_override();
         let plain_style = config::load_plain_style();
         let row_actions = config::RowActions::from_prefs(&prefs);
+        let list_group = prefs.list_grouping();
         AppModel {
             workers: HashMap::new(),
             worker_generation: 0,
@@ -425,7 +426,8 @@ impl AppModel {
             list_columns: config::load_list_columns(),
             list_headings: prefs.list_headings,
             list_column_scroll: prefs.list_column_scroll,
-            list_group_by_date: prefs.list_group_by_date,
+            list_group,
+            list_groups: prefs.list_groups.clone(),
             list_pills_below: prefs.list_pills_below,
             list_sort: (
                 crate::ui::message_list::SortOrder::from_key(&prefs.list_sort).key(),
@@ -434,6 +436,7 @@ impl AppModel {
             list_sorts: prefs.list_sorts.clone(),
             list_recipients: prefs.list_recipients.clone(),
             list_folded_days: prefs.list_folded_days.clone(),
+            list_folded_people: Default::default(),
             list_search_open: prefs.list_search_open,
             list_recent_button: prefs.list_recent_button,
             contacts_search_open: prefs.contacts_search_open,

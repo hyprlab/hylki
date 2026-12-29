@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Run only when you apply filters"
+msgstr ""
+
+msgid "Any folder, the Inbox included. Applies only to mail sent from here, starting now."
+msgstr ""
+
+msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
+msgstr ""
+
+msgid "API Token"
+msgstr ""
+
+msgid "Incoming server"
+msgstr ""
+
 msgid "Import Mbox Files"
 msgstr ""
 
@@ -314,19 +329,4 @@ msgid "Mail kept on this computer is encrypted with a key stored in the keyring,
 msgstr ""
 
 msgid "Mail Cache Key Missing"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted, and the keyring no longer holds its key. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail Cache Cannot Be Unlocked"
-msgstr ""
-
-msgid "The key in the keyring does not open the mail kept on this computer. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail Cache Not Converted"
-msgstr ""
-
-msgid "The mail kept on this computer could not be converted, and was left as it was. Check that the disk has free space, then try again."
 msgstr ""
