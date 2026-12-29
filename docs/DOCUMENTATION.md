@@ -1487,8 +1487,10 @@ for a public client ID, which you get from an app of your own:
 1. Open [marketplace.zoom.us](https://marketplace.zoom.us/) signed in to your
    Zoom account and choose **Develop → Build App → General App**.
 2. Choose **User-managed**.
-3. Turn on **Use Public Client OAuth** and set its redirect URL to
-   `http://127.0.0.1/callback`. Add the same address to the OAuth allow list.
+3. Turn on **Use public client OAuth** and set the **PKCE OAuth Redirect URL**
+   to `http://127.0.0.1/callback`. The **OAuth redirect URL** above it refuses
+   that address and can stay empty. Add the same address to the OAuth allow
+   list, and leave **strict mode** off.
 4. Under **Scopes**, add `meeting:write:meeting`, `meeting:update:meeting`,
    `meeting:delete:meeting` and `user:read:user`.
 5. Copy the **public client ID** into the settings and press **Connect…**.
