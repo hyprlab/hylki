@@ -160,6 +160,11 @@
   mail under it was removed or read, until the list was next refreshed.
 - **Fixed: the message list's total fell by one** when a whole conversation was
   archived, moved or deleted, not by the messages in it.
+- **Fixed: Archive, Delete and Spam on a conversation's row took only its
+  first message**, from the row's menu, its buttons and a swipe. The row went,
+  and came back later with the rest. They now take every message of the
+  conversation in that folder, and deleting one asks first. The read button and
+  the unread dot mark all of it too.
 - **Fixed: specks of old text in the message list** after switching folders or
   removing mail.
 

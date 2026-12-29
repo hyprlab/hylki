@@ -1,5 +1,6 @@
 //! The row's context menu and the bulk bar's menu.
 
+use super::on_rows::row_output;
 use super::threading::{heads_its_row, thread_slot};
 use super::types::{BulkAction, MessageListInput, MessageListOutput};
 use super::{tag_menu_entries, MessageList, RowAction};
@@ -39,16 +40,14 @@ impl MessageList {
         // Each entry carries the same icon as the reader-toolbar button for
         // that action, tying the two together.
         let conversation = self.row_conversation(msg);
+        let members: Rc<[Message]> = self.conversation_headed_by(msg).into();
         let item = |action: RowAction, label: &str, icon: &str| -> MenuEntry {
             let s = sender.clone();
             let m = msg.clone();
-            let conversation = conversation.clone();
+            let (conversation, members) = (conversation.clone(), members.clone());
             MenuEntry::new(label, move || {
-                let _ = s.output(MessageListOutput::Action {
-                    action,
-                    message: Box::new(m.clone()),
-                    conversation: conversation.clone(),
-                });
+                let message = Box::new(m.clone());
+                let _ = s.output(row_output(action, message, conversation.clone(), &members));
             })
             .icon(icon)
             .keys(A::row_keys(action, msg.unread, KeysOf::Main))
@@ -60,13 +59,10 @@ impl MessageList {
         if let Some(snoozed) = self.snooze_offer {
             let s = sender.clone();
             let m = msg.clone();
-            let conversation = conversation.clone();
+            let (conversation, members) = (conversation.clone(), members.clone());
             let menu = crate::ui::later::snooze_menu(snoozed, move |choice| {
-                let _ = s.output(MessageListOutput::Action {
-                    action: RowAction::Snooze(choice),
-                    message: Box::new(m.clone()),
-                    conversation: conversation.clone(),
-                });
+                let (action, message) = (RowAction::Snooze(choice), Box::new(m.clone()));
+                let _ = s.output(row_output(action, message, conversation.clone(), &members));
             });
             // After Archive, as on the toolbar.
             let at = move_section.len().saturating_sub(1);

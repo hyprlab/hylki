@@ -3738,7 +3738,10 @@ or back to **Not shown** to take it off. A row shows up to eight, from Star,
 Read/Unread, Archive, Delete, Spam, Reply, Reply All and Forward. Star and
 Read/Unread show the message's state, Spam is Not Spam in Junk, and Drafts
 leave out Read/Unread. A button acts on its row's message, or on the whole
-conversation on a conversation's row, as a swipe does.
+conversation on a conversation's row, opened out or not. A swipe and the
+row's right-click menu do the same. Archive, Delete, Spam and Move to Inbox
+take the messages in that folder, so a reply in Sent stays there. Deleting a
+conversation asks first, unless that is turned off in Settings.
 
 **Settings → Message List → Keep the search field open** shows the search
 field with the list all the time, instead of only after the search button,
@@ -3853,9 +3856,8 @@ them all off. They apply to whichever folder or search is shown, and last
 until Hylki is closed. In Focus Mode they are under **Filter**, **Sort**
 and **Group by** in the list's ⋯ menu; the dates are set in the popover only.
 
-Clicking the unread dot on a row marks that message read without selecting
-or opening it. A conversation's dot that is lit only for an unread reply
-does not take the click.
+Clicking the unread dot on a row marks that message, or the whole
+conversation on a conversation's row, read without selecting or opening it.
 
 The list puts its rows on screen a few hundred at a time as it is scrolled.
 Once the pointer reaches the scrollbar, the rest of the folder joins them, so

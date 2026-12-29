@@ -337,6 +337,19 @@ impl MessageList {
         }
     }
 
+    /// The conversation whose row `m` is, opened out in the list or not, or
+    /// empty for a reply's row and for a message that stands alone. What is
+    /// done to the row is done to all of it, as Delete on the selected row is.
+    pub(super) fn conversation_headed_by(&self, m: &Message) -> Vec<Message> {
+        let key = (m.account_id, m.id);
+        if self.nested.contains_key(&key)
+            || !heads_its_row(key, &self.msg_thread, &self.thread_members)
+        {
+            return Vec::new();
+        }
+        self.thread_members(m)
+    }
+
     /// Every on-screen member of `m`'s conversation (oldest first) — from any
     /// member, head or reply. Empty when threading is off or `m` stands alone,
     /// so callers can treat non-empty as "this is a real thread".

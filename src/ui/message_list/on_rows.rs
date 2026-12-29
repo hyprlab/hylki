@@ -8,6 +8,73 @@ use crate::models::Message;
 use adw::prelude::*;
 use relm4::prelude::*;
 
+/// What the app is asked for when a row's button, swipe, dot or menu does
+/// `action`. `members`: the conversation the row heads, all of which moves,
+/// is erased or is marked with it, or empty when the row is one message. Mail
+/// moves with the row only out of the row's folder: a reply in Sent stays.
+/// `conversation` is for the actions that pick a message to work on.
+pub(super) fn row_output(
+    action: RowAction,
+    message: Box<Message>,
+    conversation: Vec<Message>,
+    members: &[Message],
+) -> MessageListOutput {
+    let moving = || -> Vec<Message> {
+        members
+            .iter()
+            .filter(|m| (m.account_id, m.folder_id) == (message.account_id, message.folder_id))
+            .cloned()
+            .collect()
+    };
+    let bulk = match action {
+        RowAction::Archive => BulkAction::Archive,
+        RowAction::Spam => BulkAction::Spam,
+        RowAction::NotSpam => BulkAction::NotSpam,
+        RowAction::MoveToInbox => BulkAction::MoveToInbox,
+        RowAction::Delete => BulkAction::Delete,
+        RowAction::ToggleRead if members.len() > 1 => {
+            return MessageListOutput::Bulk {
+                action: if members.iter().any(|m| m.unread) {
+                    BulkAction::MarkRead
+                } else {
+                    BulkAction::MarkUnread
+                },
+                messages: members.to_vec(),
+            };
+        }
+        RowAction::Snooze(_) if members.len() > 1 => {
+            return MessageListOutput::Action {
+                action,
+                message,
+                conversation: members.to_vec(),
+            };
+        }
+        _ => {
+            return MessageListOutput::Action {
+                action,
+                message,
+                conversation,
+            }
+        }
+    };
+    let messages = moving();
+    if messages.len() < 2 {
+        return MessageListOutput::Action {
+            action,
+            message,
+            conversation,
+        };
+    }
+    if bulk == BulkAction::Delete {
+        // Asks first, as the Delete key does.
+        return MessageListOutput::DeleteThread { messages };
+    }
+    MessageListOutput::Bulk {
+        action: bulk,
+        messages,
+    }
+}
+
 impl MessageList {
     pub(super) fn on_bulk(&mut self, action: BulkAction, sender: &ComponentSender<Self>) {
         // The bulk bar's spam button is one button: in Junk it means
@@ -176,11 +243,8 @@ impl MessageList {
             }
         }
         let conversation = self.row_conversation(&message);
-        let _ = sender.output(MessageListOutput::Action {
-            action,
-            message,
-            conversation,
-        });
+        let members = self.conversation_headed_by(&message);
+        let _ = sender.output(row_output(action, message, conversation, &members));
     }
 
     pub(super) fn on_debug_swipe(&mut self, index: usize, left: bool) {
@@ -215,6 +279,92 @@ impl MessageList {
             // and the user may just intend to move/archive/delete it.
             let msg = Message::clone(&self.shown[pos]);
             self.show_context_menu(&msg, x, y, sender);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::ui::message_list::tests::msg;
+
+    fn mail(id: u32, folder_id: u32, unread: bool) -> Message {
+        Message {
+            id,
+            uid: id,
+            account_id: 1,
+            folder_id,
+            unread,
+            ..msg(id, "", "")
+        }
+    }
+
+    /// The head and a reply in the Inbox (7), and one in Sent (9).
+    fn thread() -> Vec<Message> {
+        vec![mail(1, 7, false), mail(2, 9, false), mail(3, 7, true)]
+    }
+
+    fn ids(messages: &[Message]) -> Vec<u32> {
+        messages.iter().map(|m| m.id).collect()
+    }
+
+    #[test]
+    fn a_conversations_row_moves_all_of_it_in_its_folder() {
+        let all = thread();
+        for (row, bulk) in [
+            (RowAction::Archive, BulkAction::Archive),
+            (RowAction::Spam, BulkAction::Spam),
+            (RowAction::NotSpam, BulkAction::NotSpam),
+            (RowAction::MoveToInbox, BulkAction::MoveToInbox),
+        ] {
+            match row_output(row, Box::new(all[0].clone()), Vec::new(), &all) {
+                MessageListOutput::Bulk { action, messages } => {
+                    assert_eq!((action, ids(&messages)), (bulk, vec![1, 3]));
+                }
+                other => panic!("{row:?} gave {other:?}"),
+            }
+        }
+    }
+
+    #[test]
+    fn deleting_a_conversations_row_deletes_the_conversation() {
+        let all = thread();
+        match row_output(RowAction::Delete, Box::new(all[0].clone()), Vec::new(), &all) {
+            MessageListOutput::DeleteThread { messages } => assert_eq!(ids(&messages), [1, 3]),
+            other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn marking_a_conversations_row_goes_by_any_unread_reply() {
+        let mut all = thread();
+        for (unread, want) in [(true, BulkAction::MarkRead), (false, BulkAction::MarkUnread)] {
+            all[2].unread = unread;
+            match row_output(RowAction::ToggleRead, Box::new(all[0].clone()), Vec::new(), &all) {
+                MessageListOutput::Bulk { action, messages } => {
+                    assert_eq!((action, ids(&messages)), (want, vec![1, 2, 3]));
+                }
+                other => panic!("{other:?}"),
+            }
+        }
+    }
+
+    /// A reply's row, a lone message, and a message whose only company is
+    /// in another folder.
+    #[test]
+    fn a_row_of_one_message_acts_on_it_alone() {
+        let all = thread();
+        for (action, members) in [
+            (RowAction::Archive, &all[..0]),
+            (RowAction::Delete, &all[..0]),
+            (RowAction::ToggleRead, &all[..0]),
+            (RowAction::Archive, &all[..2]),
+            (RowAction::Delete, &all[..2]),
+        ] {
+            match row_output(action, Box::new(all[0].clone()), Vec::new(), members) {
+                MessageListOutput::Action { message, .. } => assert_eq!(message.id, 1),
+                other => panic!("{action:?} gave {other:?}"),
+            }
         }
     }
 }

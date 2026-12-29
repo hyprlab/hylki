@@ -204,6 +204,11 @@ impl AppModel {
                 if messages.is_empty() {
                     return;
                 }
+                // Unsent replies of one conversation: nothing on a server.
+                if self.showing_outbox {
+                    self.on_bulk(BulkAction::Delete, messages, sender);
+                    return;
+                }
                 if self.confirm_thread_delete {
                     self.confirm_delete_thread(messages, &sender);
                 } else {
