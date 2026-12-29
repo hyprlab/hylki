@@ -247,7 +247,7 @@ impl Island {
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
             under: None,
             sheets: None,
-            settle: Settle::new(gl, &Film { vivid: 1.06, bright: 1.05, crisp: 0.70, quick: 0.0 })?,
+            settle: Settle::new(gl, &Film { vivid: 1.06, bright: 1.05, crisp: 0.70, flows: true })?,
             tracer: Tracer::default(),
             secs: None,
             taken: 0,

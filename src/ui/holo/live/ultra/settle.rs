@@ -197,25 +197,25 @@ pub(in super::super) struct Settle {
 }
 
 /// How a scene's picture is taken: how much color is put back, how bright it
-/// is, how much is made of its edges, and how soon the pictures before are
-/// forgotten on wings that beat.
+/// is, how much is made of its edges, and whether there is water with waves,
+/// which goes on where its surface stays.
 pub(in super::super) struct Film {
     pub(in super::super) vivid: f32,
     pub(in super::super) bright: f32,
     pub(in super::super) crisp: f32,
-    pub(in super::super) quick: f32,
+    pub(in super::super) flows: bool,
 }
 
 impl Settle {
     pub(in super::super) fn new(gl: &Gl, film: &Film) -> Result<Self, String> {
-        let quick = format!("const float QUICK = {:.3};\n", film.quick);
+        let flows = format!("const bool FLOWS = {};\n", film.flows);
         let film = format!("const float VIVID = {:.3}, BRIGHT = {:.3}, CRISP = {:.3};\n", film.vivid, film.bright, film.crisp);
         let over = |name, parts: &[&str]| program(gl, name, &[include_str!("page.vert")], parts);
         Ok(Self {
             gather: over("gathered light", &[include_str!("gather.frag")])?,
             smooth: over("smoothed light", &[include_str!("smooth.frag")])?,
             add: over("one on the other", &["in vec2 vUv;\nuniform highp sampler2D uNow;\nout vec4 oColor;\nvoid main() {\n    oColor = vec4(textureLod(uNow, vUv, 0.0).rgb, 0.0);\n}\n"])?,
-            resolve: over("edges", &[&quick, include_str!("resolve.frag")])?,
+            resolve: over("edges", &[&flows, include_str!("resolve.frag")])?,
             finish: over("the picture", &[&film, include_str!("finish.frag")])?,
         })
     }
@@ -273,8 +273,8 @@ impl Settle {
     /// after that is drawn on `finish`, and is not smoothed with them.
     pub(in super::super) fn resolve(&self, shot: &Shot, s: &Sheets, square: &Mesh) {
         let (gl, now) = (shot.frame.gl, shot.now());
-        let u = shot.flat(&self.resolve);
-        u.picture("uNow", 0, Some(&s.lit)).picture("uWas", 1, Some(&s.held[1 - now])).picture("uFaces", 2, Some(&s.glow)).picture("uPlace", 3, Some(&s.place));
+        let u = shot.with(&self.resolve);
+        u.picture("uNow", 0, Some(&s.lit)).picture("uWas", 1, Some(&s.held[1 - now])).picture("uFaces", 2, Some(&s.glow)).picture("uPlace", 3, Some(&s.place)).picture("uPlaceWas", 4, Some(&s.kept[1 - now][3]));
         s.resolve[now].fill(gl, square);
         shot.flat(&self.add).picture("uNow", 0, Some(&s.held[now]));
         s.finish.fill(gl, square);

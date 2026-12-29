@@ -202,7 +202,7 @@ impl Pasture {
             gusts: (gusts, Target::new(gl, &[gusts], None)?),
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
             sheets: None,
-            settle: Settle::new(gl, &Film { vivid: 1.10, bright: 1.22, crisp: 0.70, quick: 0.45 })?,
+            settle: Settle::new(gl, &Film { vivid: 1.10, bright: 1.22, crisp: 0.70, flows: false })?,
             tracer: Tracer::default(),
             secs: None,
             taken: 0,

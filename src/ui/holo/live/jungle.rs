@@ -196,7 +196,7 @@ impl Jungle {
             programs: Programs::new(gl)?,
             shade: Shade::new(gl, SHADE)?,
             sheets: None,
-            settle: Settle::new(gl, &Film { vivid: 1.10, bright: 1.30, crisp: 0.80, quick: 0.0 })?,
+            settle: Settle::new(gl, &Film { vivid: 1.10, bright: 1.30, crisp: 0.80, flows: false })?,
             tracer: Tracer::default(),
             secs: None,
             taken: 0,

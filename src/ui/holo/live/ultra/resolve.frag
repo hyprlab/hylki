@@ -1,11 +1,16 @@
 // The edges: each picture is taken from a little beside the last, and all of
-// them together are one that is finer than any.
+// them together are one that is finer than any. What moves takes only that
+// along which was the same spot of the same thing: anything else would trail
+// behind it.
 in vec2 vUv;
 uniform highp sampler2D uNow;
 uniform highp sampler2D uWas;
 uniform highp sampler2D uFaces;
 uniform highp sampler2D uPlace;
+uniform highp sampler2D uPlaceWas;
 uniform float uFresh;
+uniform vec2 uShift;
+uniform vec3 uEye;
 out vec4 oColor;
 
 // One point that is no number would be spread by the glow, and flash up as a
@@ -37,33 +42,67 @@ vec3 before(vec2 uv, vec2 size) {
     return max(sound(sum.rgb / sum.a), 0.0);
 }
 
-void main() {
-    ivec2 at = ivec2(gl_FragCoord.xy), size = textureSize(uNow, 0);
-    vec3 now = squeezed(texelFetch(uNow, at, 0).rgb), sum = vec3(0.0), squares = vec3(0.0);
-    vec2 moves = vec2(0.0);
-    float near = 1e9, flies = 0.0;
-    for (int i = 0; i < 9; i++) {
-        ivec2 q = clamp(at + ivec2(i % 3, i / 3) - 1, ivec2(0), size - 1);
-        vec3 c = squeezed(texelFetch(uNow, q, 0).rgb);
-        sum += c;
-        squares += c * c;
-        // An edge goes along with what is in front of it.
-        vec4 g = texelFetch(uFaces, q, 0), p = texelFetch(uPlace, q, 0);
-        float far = p.w < 0.5 || p.w > 2.9 ? 1e8 : dot(g.xy, g.xy) > 0.0 ? 1.0 : 2.0;
-        if (far < near) {
-            near = far;
-            moves = g.xy;
-            flies = p.w > 2.4 && p.w < 2.9 ? 1.0 : 0.0;
+// How much of what the picture before had at `uv` is `place`, a spot on
+// something that went `pace` points since. `thin` is the color of the nearest
+// point that had it, and whether there was one: things finer than a point are
+// now in this one and now in the next.
+float same(vec2 uv, vec2 size, vec4 place, float pace, out vec4 thin) {
+    vec2 p = uv * size - 0.5, f = fract(p);
+    ivec2 low = ivec2(floor(p)), from = ivec2(-1);
+    // What sways is known by where it is at rest, an animal by where it is.
+    float wide = (1.6 + (place.w >= 2.0 ? 1.5 * pace : 0.0)) * length(place.xyz - uEye) / size.y, sum = 0.0, best = 1.0;
+    for (int i = 0; i < 16; i++) {
+        ivec2 to = ivec2(i % 4, i / 4) - 1, q = clamp(low + to, ivec2(0), ivec2(size) - 1);
+        vec4 was = texelFetch(uPlaceWas, q, 0);
+        if (floor(was.w) != floor(place.w)) continue;
+        float off = place.w < 0.5 ? 0.0 : length(was.xyz - place.xyz) / wide;
+        vec2 by = max(1.0 - abs(vec2(to) - f), 0.0);
+        sum += smoothstep(1.5, 1.0, off) * by.x * by.y;
+        off = 0.6 * off + 0.2 * length(vec2(to) - f);
+        if (off < best) {
+            best = off;
+            from = q;
         }
     }
-    vec2 uv = vUv - moves;
+    thin = from.x < 0 ? vec4(0.0) : vec4(squeezed(texelFetch(uWas, from, 0).rgb), 1.0);
+    return sum;
+}
+
+void main() {
+    ivec2 at = ivec2(gl_FragCoord.xy), size = textureSize(uNow, 0);
+    vec3 now = squeezed(texelFetch(uNow, at, 0).rgb), sum = vec3(0.0), squares = vec3(0.0), soft = vec3(0.0);
+    vec2 shift = 0.5 * uShift * vec2(size);
+    float all = 0.0;
+    for (int i = 0; i < 9; i++) {
+        ivec2 to = ivec2(i % 3, i / 3) - 1;
+        vec3 c = squeezed(texelFetch(uNow, clamp(at + to, ivec2(0), size - 1), 0).rgb);
+        sum += c;
+        squares += c * c;
+        vec2 off = vec2(to) - shift;
+        float w = exp(-1.9 * dot(off, off));
+        soft += c * w;
+        all += w;
+    }
+    soft /= all;
+    vec4 place = texelFetch(uPlace, at, 0);
+    vec2 moves = texelFetch(uFaces, at, 0).xy, uv = vUv - moves;
     if (uFresh > 0.5 || any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
-        oColor = vec4(loosened(now), 1.0);
+        oColor = vec4(loosened(soft), 1.0);
         return;
     }
     vec3 mean = sum / 9.0, wide = sqrt(max(squares / 9.0 - mean * mean, 0.0)) * 1.35 + 0.002;
+    vec4 thin;
+    float pace = length(moves * vec2(size)), kept = mix(1.0, same(uv, vec2(size), place, pace, thin), smoothstep(0.02, 0.20, pace));
+    // Shadows and what one sees through go by over things that stand still:
+    // there the color tells. Grain is less than that and of the same hue, and
+    // where all is in fine pieces they do not add up to the same twice.
+    vec2 one = 0.75 / vec2(size);
+    vec3 around_ = 0.25 * (squeezed(textureLod(uWas, uv + one, 0.0).rgb) + squeezed(textureLod(uWas, uv - one, 0.0).rgb) + squeezed(textureLod(uWas, uv + vec2(one.x, -one.y), 0.0).rgb) + squeezed(textureLod(uWas, uv + vec2(-one.x, one.y), 0.0).rgb));
+    float bright = length(mean) + 0.03, other = length(around_) + 0.03, pieces = 0.35 * length(wide) / bright;
+    float stirs = max(smoothstep(0.12, 0.32, length(mean - around_) / bright - pieces), smoothstep(0.05, 0.16, length(mean / bright - around_ / other) - pieces)) * smoothstep(0.5, 0.1, pace);
+    if (FLOWS && place.w > 2.9) stirs = 1.0;
     vec3 was = clamp(squeezed(before(uv, vec2(size))), mean - wide, mean + wide);
-    // Wings that beat this fast would smear.
-    float quick = max(0.075 + 0.10 * min(length(moves * vec2(size)), 1.0), QUICK * flies);
-    oColor = vec4(loosened(mix(was, now, quick)), 1.0);
+    vec3 settled = mix(was, mix(now, soft, 0.6 * stirs), max(0.075 + 0.10 * min(pace, 1.0), 0.75 * stirs));
+    vec3 bare = mix(soft, clamp(thin.rgb, mean - wide, mean + wide), 0.6 * thin.a);
+    oColor = vec4(loosened(mix(bare, settled, kept)), 1.0);
 }
