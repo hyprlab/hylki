@@ -482,8 +482,8 @@ impl MessageModel {
         moved
     }
 
-    /// Rows changed: `layer`, over the view, has it drawn whole.
-    fn redraw(&self) {
+    /// Rows changed or moved: `layer`, over the view, has it drawn whole.
+    pub(super) fn redraw(&self) {
         if let Some(layer) = self.imp().layer.upgrade() {
             layer.redraw();
         }
