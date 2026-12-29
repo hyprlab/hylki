@@ -65,13 +65,13 @@ const DROPBOX_CLIENT_ID: &str = match option_env!("HYLKI_DROPBOX_CLIENT_ID") {
     None => "",
 };
 
-// Zoom (meetings for calendar events, #898): a public client with PKCE, so
-// its public client ID is enough. A build can bundle one via
-// `HYLKI_ZOOM_CLIENT_ID`; otherwise the user makes an app in the Zoom App
-// Marketplace and types its ID in Settings, Calendars.
+// Zoom (meetings for calendar events, #898): Hylki's own app in the Zoom App
+// Marketplace, by its production public client ID (PKCE, no secret). A build
+// can name another via `HYLKI_ZOOM_CLIENT_ID`; built with that empty, Settings
+// asks for the ID of an app the user makes.
 const ZOOM_CLIENT_ID: &str = match option_env!("HYLKI_ZOOM_CLIENT_ID") {
     Some(v) => v,
-    None => "",
+    None => "4lq3nCY9QGOLXqahSN7ozQ",
 };
 
 /// Dropbox matches loopback redirect URIs exactly, port included, so the

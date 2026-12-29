@@ -1480,9 +1480,14 @@ one another program put there, is left alone. An event you change on another
 computer or phone keeps its link, but its meeting keeps the old name and time.
 Zoom is sent the event's title, start and length, never its notes or guests.
 
-Connect the account under **Settings → Calendars → Online Meetings**. Zoom only
-lets a registered app sign in. Where the build carries none, the settings ask
-for a public client ID, which you get from an app of your own:
+Connect the account under **Settings → Calendars → Online Meetings**: press
+**Connect…** and allow the access in your browser. The sign-in is kept in the
+keyring. **Disconnect** deletes it from there and leaves the meetings already
+created as they are. To take back the access at Zoom as well, remove Hylki in
+the [Zoom App Marketplace](https://marketplace.zoom.us/), under **Manage →
+Added Apps**.
+
+To sign in with a Zoom app of your own instead:
 
 1. Open [marketplace.zoom.us](https://marketplace.zoom.us/) signed in to your
    Zoom account and choose **Develop → Build App → General App**.
@@ -1493,11 +1498,10 @@ for a public client ID, which you get from an app of your own:
    list, and leave **strict mode** off.
 4. Under **Scopes**, add `meeting:write:meeting`, `meeting:update:meeting`,
    `meeting:delete:meeting` and `user:read:user`.
-5. Copy the **public client ID** into the settings and press **Connect…**.
+5. Put the **public client ID** in `oauth.toml`, as shown under
+   [OAuth](#oauth-google--microsoft), restart, and connect again.
 
-The app can stay unpublished, which allows your own Zoom account. The sign-in
-is kept in the keyring. **Disconnect** ends it at Zoom too, and leaves the
-meetings already created as they are.
+The app can stay unpublished, which allows your own Zoom account.
 
 ### Tasks
 

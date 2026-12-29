@@ -230,10 +230,20 @@ impl Service for Zoom {
     }
 
     fn sign_out(&self, account: &MeetingAccount) {
+        // As Zoom documents it for public clients. On 2026-12-29 it answered
+        // "Invalid client_id or client_secret" to this and every other form.
         if let Ok(token) = access(account) {
             let form = [("token", token.as_str()), ("client_id", &client_id_of(account))];
             if let Err(e) = agent().post(&format!("{}/oauth/revoke", places().0)).send_form(&form) {
-                tracing::warn!("Zoom did not end the sign-in: {e}");
+                // Zoom's own reason, which holds no token.
+                let why = match e {
+                    ureq::Error::Status(code, r) => {
+                        let v: serde_json::Value = r.into_json().unwrap_or_default();
+                        format!("{code} {}", v["reason"].as_str().unwrap_or_default())
+                    }
+                    e => e.to_string(),
+                };
+                tracing::warn!("Zoom did not end the sign-in: {why}");
             }
         }
         forget_access(&account.user);
