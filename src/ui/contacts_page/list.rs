@@ -445,7 +445,8 @@ impl ContactsPage {
         let delete = vec![MenuEntry::new(i18n("Delete…"), move || {
             let _ = sd.send(ContactsPageInput::BulkDeleteRequest);
         })
-        .icon("user-trash-symbolic")];
+        .icon("user-trash-symbolic")
+        .enabled(!self.chosen_deletable().is_empty())];
         if first.is_empty() {
             vec![delete]
         } else {
@@ -468,7 +469,7 @@ impl ContactsPage {
             let _ = se.send(ContactsPageInput::EditIndex(idx));
         })
         .icon("document-edit-symbolic")
-        .enabled(!group || c.group_editable())];
+        .enabled(self.editable(c))];
         if group {
             let sc = s.clone();
             first.push(
@@ -545,7 +546,8 @@ impl ContactsPage {
             vec![MenuEntry::new(i18n("Delete…"), move || {
                 let _ = sd.send(ContactsPageInput::DeleteRequest(idx));
             })
-            .icon("user-trash-symbolic")],
+            .icon("user-trash-symbolic")
+            .enabled(!self.read_only(&c.book_uid))],
         ]
     }
 
@@ -656,7 +658,7 @@ impl ContactsPage {
         }
         let delete = pill(&i18n("Delete…"));
         delete.add_css_class("destructive-action");
-        delete.set_sensitive(!chosen.is_empty());
+        delete.set_sensitive(!self.chosen_deletable().is_empty());
         let s = sender.input_sender().clone();
         delete.connect_clicked(move |_| {
             let _ = s.send(ContactsPageInput::BulkDeleteRequest);

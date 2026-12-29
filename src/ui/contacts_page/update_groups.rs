@@ -287,7 +287,8 @@ impl ContactsPage {
         widgets: &mut ContactsPageWidgets,
         sender: ComponentSender<Self>,
     ) -> Flow {
-        let chosen = self.chosen();
+        // Those in read-only books stay, and are not counted.
+        let chosen = self.chosen_deletable();
         if chosen.is_empty() {
             return Flow::Break(());
         }

@@ -203,6 +203,12 @@ impl ContactsPage {
         self.books_read && !uid.is_empty() && !self.books.iter().any(|b| b.uid == uid)
     }
 
+    /// Whether `c` can be changed here: not in a read-only book, nor as a
+    /// group Hylki cannot write.
+    pub(super) fn editable(&self, c: &ContactDetails) -> bool {
+        !self.read_only(&c.book_uid) && (!c.is_group() || c.group_editable())
+    }
+
     /// The books and groups for the sidebar, handed over when they change.
     pub(super) fn publish_tree(&mut self, sender: &ComponentSender<Self>) {
         let directories: std::collections::HashSet<&String> =
@@ -395,6 +401,13 @@ impl ContactsPage {
             .copied()
             .filter(|&i| i < self.contacts.len())
             .collect()
+    }
+
+    /// Those of them that can be deleted: the rest are in read-only books.
+    pub(super) fn chosen_deletable(&self) -> Vec<usize> {
+        let mut chosen = self.chosen();
+        chosen.retain(|&i| !self.read_only(&self.contacts[i].book_uid));
+        chosen
     }
 
     /// Whether a person can move to the book `to`: from another book Hylki

@@ -397,13 +397,27 @@ impl ContactsPage {
 
     pub(super) fn on_set_books(
         &mut self,
+        widgets: &mut ContactsPageWidgets,
         sender: ComponentSender<Self>,
         books: Vec<crate::contacts::Book>,
     ) -> Flow {
+        // What the open card and the selection allow hangs on the books.
+        let locked = |page: &Self| -> Vec<bool> {
+            let shown = page.selected.and_then(|i| page.entry(i));
+            shown
+                .into_iter()
+                .chain(page.chosen().into_iter().map(|i| &page.contacts[i]))
+                .map(|c| page.read_only(&c.book_uid))
+                .collect()
+        };
+        let before = locked(self);
         self.books = books;
         self.books_read = true;
         self.refresh_book_filter();
         self.publish_tree(&sender);
+        if self.editor.is_none() && locked(self) != before {
+            self.render_detail(widgets, &sender);
+        }
         Flow::Continue(())
     }
 

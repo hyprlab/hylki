@@ -454,7 +454,7 @@ impl ContactsPage {
         let read_only = self.read_only(&c.book_uid);
         widgets
             .edit_btn
-            .set_sensitive(hit.is_none() && (!c.is_group() || c.group_editable()));
+            .set_sensitive(hit.is_none() && self.editable(c));
         if let Some(idx) = self.selected.filter(|_| c.is_group()) {
             render_group_card(detail, sender, c, idx, read_only);
             return;
@@ -466,8 +466,8 @@ impl ContactsPage {
         certificate_group(detail, c);
     }
 
-    /// Open the form for the entry at `idx`: a group's, or a contact's. A
-    /// group Hylki cannot write stays as it is.
+    /// Open the form for the entry at `idx`: a group's, or a contact's. One
+    /// that cannot be changed stays as it is.
     pub(super) fn edit(
         &mut self,
         widgets: &ContactsPageWidgets,
@@ -477,7 +477,7 @@ impl ContactsPage {
         let Some(c) = self.contacts.get(idx) else {
             return;
         };
-        if c.is_group() && !c.group_editable() {
+        if !self.editable(c) {
             return;
         }
         let group = c.is_group();

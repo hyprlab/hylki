@@ -580,7 +580,7 @@ impl Component for ContactsPage {
             ContactsPageInput::DeleteRequest(idx) => {
                 self.on_delete_request(widgets, sender.clone(), idx)
             }
-            ContactsPageInput::SetBooks(books) => self.on_set_books(sender.clone(), books),
+            ContactsPageInput::SetBooks(books) => self.on_set_books(widgets, sender.clone(), books),
             ContactsPageInput::PhotosDecoded => self.on_photos_decoded(),
             ContactsPageInput::RowMenu { idx, x, y } => {
                 self.on_row_menu(widgets, sender.clone(), idx, x, y)

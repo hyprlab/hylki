@@ -347,7 +347,11 @@ impl ContactsPage {
         sender: ComponentSender<Self>,
         idx: usize,
     ) -> Flow {
-        let Some(c) = self.contacts.get(idx) else {
+        let Some(c) = self
+            .contacts
+            .get(idx)
+            .filter(|c| !self.read_only(&c.book_uid))
+        else {
             return Flow::Break(());
         };
         let synced = self.synced(&c.book_uid);

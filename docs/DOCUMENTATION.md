@@ -978,7 +978,9 @@ A padlock marks a book whose server lets nobody change it, such as
 Nextcloud's "Recently contacted" and Microsoft 365's "Recent Contacts":
 beside its name in the sidebar, by the **Address Book** on a contact's page
 and on the account's page in Settings. Such a book is not offered where you
-choose what book to save a contact in.
+choose what book to save a contact in, and **Edit** and **Delete…** are greyed
+out for its contacts. With several contacts selected, **Delete…** removes only
+those that are not in such a book.
 
 Several contacts are selected together with <kbd>Ctrl</kbd> or
 <kbd>Shift</kbd> and a click, or <kbd>Ctrl+A</kbd> for the whole list. The
