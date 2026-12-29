@@ -116,6 +116,12 @@
   It stays in the Outbox, but Hylki does not send it again and report the same
   error each time the network comes back. Send it from the Outbox once you have
   changed it, or delete it there.
+- **Fixed: Trash stayed empty while many messages were being deleted** (#896).
+  A folder opened during a big move or delete on an IMAP account was only
+  loaded once all of it was done, which takes minutes on Yahoo.
+- **Fixed: a big move or delete counted "0 of 1700" for a minute** (#896) and
+  could then fail, on servers that take only a few messages a second. Hylki now
+  sends as many at a time as the server handles in a few seconds.
 - **Hylki is now described as "A GNOME-native email client"** in the setup
   wizard, About, the app menu and the packages.
 

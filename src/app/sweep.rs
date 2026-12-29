@@ -4,9 +4,10 @@
 //!
 //! The screen changes in one pass: the list, the counts and the reader see
 //! the whole change at once. The server gets it in chunks, one request
-//! of several hundred messages each, and only [`IN_FLIGHT`] of them sit in
-//! an account's queue at a time, so a folder opened or a message clicked
-//! meanwhile waits for one chunk at most, never for the whole change. The
+//! each, as large as it takes in a few seconds ([`Pace`]), and only
+//! [`IN_FLIGHT`] of them sit in an account's queue at a time, so a folder
+//! opened or a message clicked meanwhile waits for a chunk or two, never
+//! for the whole change. The
 //! refresh button spins and the status bar counts until the last chunk is
 //! in. Until then a folder synced meanwhile keeps the change as made here.
 //!
@@ -25,6 +26,7 @@ use crate::config::Protocol;
 use crate::i18n::ni18n_f;
 use crate::models::Message;
 use crate::ui::notifications::NotifyInput;
+use crate::worker::pace::Pace;
 use crate::worker::{MailFlag, MailRequest};
 
 use super::model::AppModel;
@@ -38,10 +40,10 @@ pub(super) const SWEEP_FROM: usize = 100;
 /// queued behind it so the worker never waits for the app.
 const IN_FLIGHT: usize = 2;
 
-/// Messages in one chunk. IMAP and JMAP store a chunk in one command; Graph
-/// takes a request per message, so its chunks are small enough to let a
-/// message clicked meanwhile through within seconds.
-fn chunk_size(protocol: Option<Protocol>) -> usize {
+/// The most messages in one chunk. IMAP and JMAP store a chunk in one
+/// command; Graph takes a request per message, so its chunks are small
+/// enough to let a message clicked meanwhile through within seconds.
+fn most_at_once(protocol: Option<Protocol>) -> usize {
     match protocol {
         Some(Protocol::Graph) => 20,
         _ => 500,
@@ -84,10 +86,14 @@ pub(super) struct Sweep {
     /// Each message's Message-ID, for a tag kept in Hylki where the
     /// server keeps none.
     message_ids: HashMap<u32, String>,
-    /// Chunks not yet sent.
-    left: VecDeque<Vec<u32>>,
+    /// Messages not yet sent.
+    left: VecDeque<u32>,
     /// Chunks at the worker, which a restarted worker never answers.
     flying: Vec<Vec<u32>>,
+    /// How many messages the next chunk takes.
+    pace: Pace,
+    /// When the worker could start on the oldest chunk it holds.
+    since: Instant,
     done: usize,
     total: usize,
     failed: bool,
@@ -99,8 +105,36 @@ pub(super) struct Sweep {
 }
 
 impl Sweep {
-    fn chunks(&self) -> usize {
-        self.left.len() + self.flying.len()
+    fn finished(&self) -> bool {
+        self.left.is_empty() && self.flying.is_empty()
+    }
+
+    /// Every message the server has not answered for.
+    fn unsettled(&self) -> impl Iterator<Item = &u32> {
+        self.left.iter().chain(self.flying.iter().flatten())
+    }
+
+    /// The next chunk, for the worker.
+    fn next_chunk(&mut self) -> Option<Vec<u32>> {
+        let n = self.pace.size().min(self.left.len());
+        if n == 0 {
+            return None;
+        }
+        if self.flying.is_empty() {
+            self.since = Instant::now();
+        }
+        let uids: Vec<u32> = self.left.drain(..n).collect();
+        self.flying.push(uids.clone());
+        Some(uids)
+    }
+
+    /// The chunk at `at` is answered: the next one is sized by the time it
+    /// took.
+    fn land(&mut self, at: usize) {
+        let uids = self.flying.remove(at);
+        let now = Instant::now();
+        self.pace.took(uids.len(), now - self.since);
+        self.since = now;
     }
 
     /// Whether two sweeps count on the same status line.
@@ -302,10 +336,6 @@ impl AppModel {
         message_ids: HashMap<u32, String>,
     ) {
         let protocol = self.account_config(account_id).map(|c| c.protocol);
-        let left: VecDeque<Vec<u32>> = uids
-            .chunks(chunk_size(protocol))
-            .map(<[u32]>::to_vec)
-            .collect();
         let to = match &op {
             SweepOp::Move { dest, .. } => self
                 .folder_by_path(account_id, dest)
@@ -319,17 +349,19 @@ impl AppModel {
                 .unwrap_or_else(|| keyword.clone()),
             _ => String::new(),
         };
-        self.bulk_pending += left.len();
+        self.bulk_pending += 1;
         self.sweeps.push(Sweep {
             account_id,
             path,
             op,
             to,
             message_ids,
-            left,
-            flying: Vec::new(),
-            done: 0,
             total: uids.len(),
+            left: uids.into(),
+            flying: Vec::new(),
+            pace: Pace::up_to(most_at_once(protocol)),
+            since: Instant::now(),
+            done: 0,
             failed: false,
             unchanged: 0,
             then_all_read,
@@ -350,8 +382,8 @@ impl AppModel {
             .collect();
         for i in orphaned.into_iter().rev() {
             let s = self.sweeps.remove(i);
-            self.bulk_pending = self.bulk_pending.saturating_sub(s.chunks());
-            self.release_moves(&s, s.left.iter().chain(&s.flying).flatten());
+            self.bulk_pending = self.bulk_pending.saturating_sub(1);
+            self.release_moves(&s, s.unsettled());
         }
         let mut held: HashMap<u32, usize> = HashMap::new();
         for s in &self.sweeps {
@@ -364,11 +396,10 @@ impl AppModel {
             let s = &mut self.sweeps[i];
             let n = held.entry(s.account_id).or_default();
             while *n < IN_FLIGHT {
-                let Some(uids) = s.left.pop_front() else {
+                let Some(uids) = s.next_chunk() else {
                     break;
                 };
                 *n += 1;
-                s.flying.push(uids.clone());
                 out.extend(s.marks(&uids).map(|req| (s.account_id, req)));
                 out.push((s.account_id, s.request(uids)));
             }
@@ -401,8 +432,8 @@ impl AppModel {
             .iter_mut()
             .filter(|s| s.account_id == account_id)
         {
-            for uids in s.flying.drain(..).rev() {
-                s.left.push_front(uids);
+            for uid in s.flying.drain(..).flatten().rev() {
+                s.left.push_front(uid);
             }
         }
         self.pump_sweeps();
@@ -414,11 +445,11 @@ impl AppModel {
         if self.sweeps.is_empty() {
             return;
         }
-        let chunks: usize = self.sweeps.iter().map(Sweep::chunks).sum();
-        tracing::info!("sweep: accounts changed, {chunks} chunks not sent");
-        self.bulk_pending = self.bulk_pending.saturating_sub(chunks);
+        let left: usize = self.sweeps.iter().map(|s| s.unsettled().count()).sum();
+        tracing::info!("sweep: accounts changed, {left} messages not sent");
+        self.bulk_pending = self.bulk_pending.saturating_sub(self.sweeps.len());
         for s in std::mem::take(&mut self.sweeps) {
-            self.release_moves(&s, s.left.iter().chain(&s.flying).flatten());
+            self.release_moves(&s, s.unsettled());
         }
         self.update_busy_indicator();
         self.show_sweep_status();
@@ -503,9 +534,8 @@ impl AppModel {
         ok: bool,
         sender: &ComponentSender<Self>,
     ) {
-        self.bulk_pending = self.bulk_pending.saturating_sub(1);
         let s = &mut self.sweeps[i];
-        s.flying.remove(at);
+        s.land(at);
         let (account_id, path, op) = (s.account_id, s.path.clone(), s.op.clone());
         // A chunk refused, or the server out of reach: the rest is not sent,
         // and the folder shows what the server holds once the chunks out
@@ -515,14 +545,12 @@ impl AppModel {
             s.done += uids.len();
         } else {
             if !s.failed {
-                let chunks = s.left.len();
-                gone = s.left.drain(..).flatten().collect();
-                self.bulk_pending = self.bulk_pending.saturating_sub(chunks);
+                gone = s.left.drain(..).collect();
             }
             s.failed = true;
             s.unchanged += uids.len() + gone.len();
         }
-        let finished = self.sweeps[i].chunks() == 0;
+        let finished = self.sweeps[i].finished();
         let now = Instant::now();
         match &op {
             SweepOp::Flag {
@@ -561,7 +589,7 @@ impl AppModel {
                         .remove(&(account_id, path.clone(), *uid, lower.clone()));
                 }
                 let held = now + PENDING_TAG_MAX;
-                for uid in self.sweeps[i].left.iter().flatten() {
+                for uid in &self.sweeps[i].left {
                     let key = (account_id, path.clone(), *uid, lower.clone());
                     if let Some((_, until, _)) = self.pending_tags.get_mut(&key) {
                         *until = held;
@@ -580,6 +608,7 @@ impl AppModel {
         }
         if finished {
             let s = self.sweeps.remove(i);
+            self.bulk_pending = self.bulk_pending.saturating_sub(1);
             if s.failed {
                 self.notice_error(not_done_text(&s.op, s.unchanged));
                 if let Some(folder_id) = self.folder_by_path(account_id, &path).map(|f| f.id) {
@@ -587,6 +616,16 @@ impl AppModel {
                 }
             } else if let Some(folder_id) = s.then_all_read {
                 self.send_to(account_id, MailRequest::MarkAllRead { folder_id, path });
+            } else if let SweepOp::Move { dest, .. } = &op {
+                // Opened while the mail was still on its way, it shows only
+                // what had arrived by then (#896).
+                let open = self
+                    .selected
+                    .as_ref()
+                    .filter(|s| s.account_id == account_id && s.path == *dest);
+                if let Some(folder_id) = open.map(|s| s.folder_id) {
+                    self.sync_background_folder(account_id, folder_id);
+                }
             }
             if matches!(
                 op,
@@ -740,6 +779,8 @@ mod tests {
             message_ids: HashMap::new(),
             left: VecDeque::new(),
             flying: Vec::new(),
+            pace: Pace::up_to(500),
+            since: Instant::now(),
             done: 0,
             total: 4,
             failed: false,

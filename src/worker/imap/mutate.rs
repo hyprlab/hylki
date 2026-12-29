@@ -1,6 +1,8 @@
 //! Changing mail on the server: flags and keywords, moves, deleting for
 //! good, folders, and spam reports.
 
+use std::time::Instant;
+
 use async_imap::types::{Fetch, Flag};
 use futures::TryStreamExt;
 
@@ -10,8 +12,10 @@ use crate::worker::imap::wire::{
     unsubscribe_box, wire,
 };
 use crate::worker::imap::ImapSession;
+use crate::worker::pace::Pace;
 
-/// Permanently erase messages from a mailbox: flag them `\Deleted`, then expunge.
+/// Permanently erase messages from a mailbox: flag them `\Deleted`, then expunge,
+/// as many at a time as the server takes in a few seconds (see [`Pace`]).
 ///
 /// `UID EXPUNGE` (RFC 4315) removes only the UIDs we asked for, leaving alone
 /// anything another client flagged `\Deleted` in the meantime. Servers without
@@ -24,9 +28,17 @@ pub(super) async fn purge_messages(
     if uids.is_empty() {
         return Ok(());
     }
-    let set = uid_set(uids);
     sel(session, path).await?;
-    flag_deleted_and_expunge(session, &set).await
+    let mut pace = Pace::up_to(500);
+    let mut left = uids;
+    while !left.is_empty() {
+        let (chunk, rest) = left.split_at(pace.size().min(left.len()));
+        left = rest;
+        let started = Instant::now();
+        flag_deleted_and_expunge(session, &uid_set(chunk)).await?;
+        pace.took(chunk.len(), started.elapsed());
+    }
+    Ok(())
 }
 
 /// Flag a UID set `\Deleted` and expunge it: `UID EXPUNGE` where the server
@@ -233,8 +245,9 @@ pub(super) async fn move_message(
 }
 
 /// Move many messages from `path` to `dest` with as few IMAP commands as
-/// possible: one SELECT, then a UID MOVE per chunk of the UID set (chunked so a
-/// huge selection never overflows the server's command-length limit). Creates and
+/// possible: one SELECT, then a UID MOVE per chunk of the UID set, so that a huge
+/// selection overflows neither the server's command-length limit nor, on one that
+/// moves a few messages a second, the connection's timeout (#896). Creates and
 /// subscribes to `dest` on demand. Returns whether the destination was created.
 pub(super) async fn move_messages(
     session: &mut ImapSession,
@@ -245,10 +258,18 @@ pub(super) async fn move_messages(
     select_for_write(session, path).await?;
     let mut created = false;
     let mut ensured_dest = false;
-    for chunk in uids.chunks(300) {
+    let mut pace = Pace::up_to(300);
+    let mut left = uids;
+    while !left.is_empty() {
+        let (chunk, rest) = left.split_at(pace.size().min(left.len()));
+        left = rest;
         let set = uid_set(chunk);
+        let started = Instant::now();
         match uid_move(session, &set, dest).await {
-            Ok(()) => continue,
+            Ok(()) => {
+                pace.took(chunk.len(), started.elapsed());
+                continue;
+            }
             Err(e) if !worth_creating(&e) => return Err(e),
             Err(_) => {}
         }

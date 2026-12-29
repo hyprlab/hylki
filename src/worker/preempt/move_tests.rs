@@ -2,10 +2,11 @@
 //! (#676), and keeps its place among everything else.
 
 use std::collections::VecDeque;
+use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc;
 
-use super::{reorder_reader_loads, yield_to_queued_reader};
+use super::{let_opened_folder_in, reorder_reader_loads, yield_to_queued_reader, OPENED_WAITS};
 use crate::worker::MailRequest;
 
 fn sync(path: &str) -> MailRequest {
@@ -81,7 +82,7 @@ fn a_delete_overtakes_queued_folder_fetches() {
     tx.send(delete(&[5])).unwrap();
     tx.send(settle(&[5])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
     assert_eq!(
         names(&first, &backlog),
         [
@@ -103,7 +104,7 @@ fn a_delete_never_passes_another_change() {
     tx.send(delete(&[5])).unwrap();
     tx.send(settle(&[5])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(seen(9), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(seen(9), &mut rx, &mut backlog, &mut None);
     assert_eq!(
         names(&first, &backlog),
         ["seen 9", "move [5]", "settle [5]", "sync Archive"]
@@ -120,7 +121,7 @@ fn deletes_keep_their_order_among_themselves() {
     tx.send(delete(&[2])).unwrap();
     tx.send(settle(&[2])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
     assert_eq!(
         names(&first, &backlog),
         [
@@ -142,7 +143,7 @@ fn a_delete_waits_behind_the_reader() {
     tx.send(delete(&[5])).unwrap();
     tx.send(settle(&[5])).unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
     assert_eq!(
         names(&first, &backlog),
         ["body 3", "move [5]", "settle [5]", "sync INBOX"]
@@ -161,7 +162,7 @@ fn a_delete_does_not_pass_bytes_fetched_for_another_move() {
         uid: 5,
         for_reader: false,
     };
-    let first = reorder_reader_loads(export, &mut rx, &mut backlog);
+    let first = reorder_reader_loads(export, &mut rx, &mut backlog, &mut None);
     assert_eq!(names(&first, &backlog), ["export 5", "move [5]"]);
 }
 
@@ -176,7 +177,7 @@ fn the_empty_count_waits_for_a_delete_that_overtook_a_sync() {
     })
     .unwrap();
     let mut backlog = VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
     assert_eq!(
         names(&first, &backlog),
         ["move [5]", "settle [5]", "count", "sync INBOX"]
@@ -197,4 +198,62 @@ fn a_folder_fetch_yields_to_a_delete_after_connecting() {
         names(&first, &backlog),
         ["move [5]", "sync INBOX", "settle [5]"]
     );
+}
+
+/// Deleting 1,700 messages keeps two chunks queued: Trash, opened meanwhile,
+/// still gets its turn (#896).
+#[test]
+fn a_folder_opened_during_a_big_delete_gets_its_turn() {
+    let queued = || {
+        vec![
+            settle(&[4]),
+            delete(&[3]),
+            settle(&[3]),
+            sync("Archive"),
+            load("Trash"),
+        ]
+    };
+    let shown = |mut queue: Vec<MailRequest>| {
+        let first = queue.remove(0);
+        names(&first, &queue.into())
+    };
+    let start = Instant::now();
+    let mut waiting = None;
+    let mut queue = queued();
+    let_opened_folder_in(&mut queue, &mut waiting, start);
+    assert_eq!(shown(queue), shown(queued()));
+
+    // Not yet, for deletes made one by one behind a slow fetch (#676).
+    let mut queue = queued();
+    let_opened_folder_in(&mut queue, &mut waiting, start + Duration::from_secs(3));
+    assert_eq!(shown(queue), shown(queued()));
+
+    let mut queue = queued();
+    let_opened_folder_in(&mut queue, &mut waiting, start + OPENED_WAITS);
+    assert_eq!(
+        shown(queue),
+        [
+            "settle [4]",
+            "load Trash",
+            "move [3]",
+            "settle [3]",
+            "sync Archive"
+        ]
+    );
+
+    // Served: the next folder opened waits its own time.
+    let mut queue = vec![load("Trash"), delete(&[3])];
+    let_opened_folder_in(&mut queue, &mut waiting, start + OPENED_WAITS);
+    assert_eq!(waiting, None);
+}
+
+/// A folder opened keeps its place behind any other change.
+#[test]
+fn a_folder_opened_never_passes_a_change_to_folders() {
+    let create = MailRequest::CreateFolder { path: "New".into() };
+    let mut queue = vec![delete(&[1]), create, delete(&[2]), load("New")];
+    let mut waiting = Some(Instant::now() - OPENED_WAITS * 2);
+    let_opened_folder_in(&mut queue, &mut waiting, Instant::now());
+    assert!(matches!(queue[1], MailRequest::CreateFolder { .. }));
+    assert!(matches!(queue[2], MailRequest::LoadMessages { .. }));
 }

@@ -52,7 +52,7 @@ fn a_body_overtakes_flag_changes_and_moves_of_other_mail() {
     .unwrap();
     tx.send(body()).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(seen(9), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(seen(9), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::LoadBody { uid: 42, .. }));
     assert!(matches!(
         backlog.pop_front(),
@@ -98,7 +98,7 @@ fn an_empty_count_overtakes_queued_syncs() {
     tx.send(MailRequest::RefreshUnread).unwrap();
     tx.send(count()).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(sync("INBOX"), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::CountFolder { .. }));
     assert!(matches!(
         backlog.pop_front(),
@@ -121,7 +121,7 @@ fn an_empty_count_waits_for_a_move() {
     tx.send(sync("Archive")).unwrap();
     tx.send(count()).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(move_of(7), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(move_of(7), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::MoveMessage { .. }));
     assert!(matches!(
         backlog.pop_front(),
@@ -169,7 +169,7 @@ fn a_body_waits_for_a_move_of_its_own_message() {
     tx.send(seen(7)).unwrap();
     tx.send(body()).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(MailRequest::Reconnect, &mut rx, &mut backlog);
+    let first = reorder_reader_loads(MailRequest::Reconnect, &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::Reconnect));
     assert!(matches!(
         backlog.pop_front(),
@@ -294,6 +294,7 @@ fn a_refresh_tick_does_not_leave_a_folder_sync_ahead_of_the_reader() {
         },
         &mut rx,
         &mut backlog,
+        &mut None,
     );
     assert!(matches!(first, MailRequest::LoadBody { .. }));
     assert!(matches!(
@@ -331,7 +332,7 @@ fn a_body_overtakes_flag_checks_and_drafts_fetched_ahead() {
         uid: 1,
         for_reader: false,
     };
-    let first = reorder_reader_loads(draft, &mut rx, &mut backlog);
+    let first = reorder_reader_loads(draft, &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::LoadBody { .. }));
     assert!(matches!(
         backlog.pop_front(),
@@ -362,7 +363,7 @@ fn a_draft_opened_overtakes_the_drafts_fetched_ahead() {
     tx.send(raw(3, false)).unwrap();
     tx.send(raw(9, true)).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(raw(1, false), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(raw(1, false), &mut rx, &mut backlog, &mut None);
     let token = |r: &MailRequest| match r {
         MailRequest::ExportRaw { token, .. } => *token,
         _ => 0,
@@ -406,7 +407,7 @@ fn a_send_overtakes_drafts_fetched_ahead_but_not_a_save() {
     .unwrap();
     tx.send(send(7, None)).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(draft_ahead(1), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(draft_ahead(1), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::Send { ticket: 7, .. }));
     assert_eq!(backlog.len(), 3);
 
@@ -416,7 +417,7 @@ fn a_send_overtakes_drafts_fetched_ahead_but_not_a_save() {
     tx.send(send(8, None)).unwrap();
     tx.send(draft_ahead(2)).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(draft_ahead(1), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(draft_ahead(1), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::ExportRaw { uid: 1, .. }));
     assert!(matches!(
         backlog.pop_front(),
@@ -429,7 +430,7 @@ fn a_send_overtakes_drafts_fetched_ahead_but_not_a_save() {
     let (tx, mut rx) = mpsc::unbounded_channel();
     tx.send(send(9, None)).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(seen(4), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(seen(4), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::SetSeen { .. }));
 }
 
@@ -440,7 +441,7 @@ fn a_send_later_keeps_its_place() {
     let later = crate::datefmt::now() + 3600;
     tx.send(send(7, Some(later))).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(draft_ahead(1), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(draft_ahead(1), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::ExportRaw { .. }));
 }
 
@@ -485,6 +486,7 @@ fn overtaking_refresh_ticks_still_preserves_mutation_order() {
         },
         &mut rx,
         &mut backlog,
+        &mut None,
     );
     // The move goes ahead of the syncs and ticks (#676); the reader of
     // the moved message stays behind it.
@@ -686,7 +688,7 @@ fn a_body_overtakes_a_sweeps_chunks() {
     tx.send(chunk(500)).unwrap();
     tx.send(body()).unwrap();
     let mut backlog = std::collections::VecDeque::new();
-    let first = reorder_reader_loads(chunk(0), &mut rx, &mut backlog);
+    let first = reorder_reader_loads(chunk(0), &mut rx, &mut backlog, &mut None);
     assert!(matches!(first, MailRequest::LoadBody { uid: 42, .. }));
     assert!(matches!(
         backlog.pop_front(),

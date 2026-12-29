@@ -3,7 +3,7 @@
 use std::time::Instant;
 
 use crate::worker::imap::connect::connect;
-use crate::worker::imap::mutate::store_flags;
+use crate::worker::imap::mutate::{move_messages, store_flags};
 use crate::worker::imap::wire::{search_uids, sel};
 use crate::worker::test_support::sample_account;
 
@@ -65,5 +65,64 @@ fn live_a_sweep_marks_a_big_folder_in_chunks() {
             let left = search_uids(&mut sess, "UNSEEN").await.expect("search");
             assert_eq!(left.len(), if on { 0 } else { unread.len() });
         }
+    });
+}
+
+/// With `IMAP_LIVE` as above, `SMTP_LIVE` (a host with implicit TLS that
+/// takes the same sign-in) and two folders of your own, `IMAP_LIVE_FOLDER`
+/// and `IMAP_LIVE_DEST`: everything in the first is moved to the second, no
+/// command running into the connection's timeout, and a message to someone
+/// in both To and Cc is taken by the server (#896).
+#[test]
+#[ignore]
+fn live_a_slow_server_moves_a_big_folder() {
+    let var = |name: &str| std::env::var(name).expect(name);
+    let (spec, folder, dest) = (
+        var("IMAP_LIVE"),
+        var("IMAP_LIVE_FOLDER"),
+        var("IMAP_LIVE_DEST"),
+    );
+    let p: Vec<&str> = spec.splitn(4, ',').collect();
+    let account = crate::config::AccountConfig {
+        email: p[2].into(),
+        imap_host: p[0].into(),
+        imap_port: p[1].parse().expect("port"),
+        username: p[2].into(),
+        password: p[3].into(),
+        smtp_host: var("SMTP_LIVE"),
+        smtp_port: 465,
+        ..sample_account()
+    };
+    let rt = tokio::runtime::Builder::new_current_thread()
+        .enable_all()
+        .build()
+        .unwrap();
+    rt.block_on(async {
+        let msg = crate::worker::OutgoingMessage {
+            to: account.email.clone(),
+            cc: account.email.to_uppercase(),
+            subject: format!("Named twice {}", std::process::id()),
+            body: "In To and in Cc.".into(),
+            ..crate::worker::test_support::sample_outgoing()
+        };
+        crate::worker::smtp::send_smtp(&account, &msg)
+            .await
+            .expect("sent");
+        let mut sess = connect(&account).await.expect("connect");
+        sel(&mut sess, &folder).await.expect("select");
+        let all: Vec<u32> = search_uids(&mut sess, "ALL")
+            .await
+            .expect("search")
+            .into_iter()
+            .collect();
+        let started = Instant::now();
+        move_messages(&mut sess, &folder, &all, &dest)
+            .await
+            .expect("moved");
+        eprintln!(
+            "{} messages moved in {} ms",
+            all.len(),
+            started.elapsed().as_millis()
+        );
     });
 }

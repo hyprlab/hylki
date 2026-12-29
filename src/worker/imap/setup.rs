@@ -86,6 +86,7 @@ impl<E: Emit> ImapWorker<E> {
             refs_repair: VecDeque::new(),
             label_fill: VecDeque::new(),
             backlog: VecDeque::new(),
+            opened_waiting: None,
             push_enabled,
             idle_folder: None,
             last_unread_sweep: None,

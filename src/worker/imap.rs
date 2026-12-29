@@ -261,6 +261,8 @@ struct ImapWorker<E> {
     /// Requests already queued when one was taken, reordered so the reader's
     /// loads come before list syncs (see `reorder_reader_loads`).
     backlog: VecDeque<MailRequest>,
+    /// Since when a folder the user opened has let moves go ahead of it.
+    opened_waiting: Option<Instant>,
     /// IMAP IDLE push: watch the most recently loaded folder for new mail.
     /// The account's own setting wins over the global switch (#91).
     push_enabled: bool,
@@ -348,7 +350,12 @@ impl<E: Emit> ImapWorker<E> {
                     Idle::Stop => break,
                 },
             };
-            let req = reorder_reader_loads(req, &mut self.rx, &mut self.backlog);
+            let req = reorder_reader_loads(
+                req,
+                &mut self.rx,
+                &mut self.backlog,
+                &mut self.opened_waiting,
+            );
             if superseded(&req, &self.backlog) {
                 continue;
             }

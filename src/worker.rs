@@ -39,6 +39,7 @@ mod local;
 mod mock;
 mod offline;
 mod outbox;
+pub(crate) mod pace;
 mod pop3;
 mod preempt;
 mod preview;
