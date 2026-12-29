@@ -158,6 +158,8 @@
   expand every group.
 - **Fixed: a collapsed date heading kept its old count and unread dot** when
   mail under it was removed or read, until the list was next refreshed.
+- **Fixed: the message list's total fell by one** when a whole conversation was
+  archived, moved or deleted, not by the messages in it.
 - **Fixed: specks of old text in the message list** after switching folders or
   removing mail.
 
