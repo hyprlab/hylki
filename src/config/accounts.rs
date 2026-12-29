@@ -125,14 +125,18 @@ pub(crate) fn local_account() -> AccountConfig {
     }
 }
 
-/// Whether `host` is one of Yahoo Mail's servers.
+/// Whether `host` is one of Yahoo Mail's servers. AOL Mail runs on the same
+/// ones: `smtp.aol.com` greets as `smtp.mail.yahoo.com`.
 pub(crate) fn is_yahoo_host(host: &str) -> bool {
     let host = host.trim().trim_end_matches('.').to_ascii_lowercase();
-    host == "yahoo.com" || host.ends_with(".yahoo.com")
+    ["yahoo.com", "aol.com"].iter().any(|domain| {
+        host.strip_suffix(domain)
+            .is_some_and(|rest| rest.is_empty() || rest.ends_with('.'))
+    })
 }
 
 impl AccountConfig {
-    /// Whether this is a Yahoo account, whose server needs big changes in
+    /// Whether this is a Yahoo or AOL account, whose server needs big changes in
     /// small parts and refuses what others take (#896).
     pub(crate) fn is_yahoo(&self) -> bool {
         is_yahoo_host(&self.imap_host)
@@ -1078,14 +1082,20 @@ mod tests {
         );
     }
 
-    /// Only Yahoo's own servers get what #896 changed.
+    /// Only Yahoo's own servers, AOL's among them, get what #896 changed.
     #[test]
     fn yahoo_is_known_by_its_server() {
         use super::is_yahoo_host;
-        for host in ["imap.mail.yahoo.com", "SMTP.mail.Yahoo.com", "yahoo.com"] {
+        for host in [
+            "imap.mail.yahoo.com",
+            "SMTP.mail.Yahoo.com",
+            "yahoo.com",
+            "imap.aol.com",
+            "smtp.aol.com",
+        ] {
             assert!(is_yahoo_host(host), "{host}");
         }
-        for host in ["imap.gmail.com", "notyahoo.com", "yahoo.com.example.org"] {
+        for host in ["imap.gmail.com", "notaol.com", "yahoo.com.example.org"] {
             assert!(!is_yahoo_host(host), "{host}");
         }
     }

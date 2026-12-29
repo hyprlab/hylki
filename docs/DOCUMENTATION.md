@@ -4130,8 +4130,8 @@ connections: the timed mail check, the push channels and Send Later wait, the
 Refresh button turns orange, and its tooltip says why. The status bar does not
 open by itself, but opened it explains the same. A message sent meanwhile
 goes to the Outbox, and what waits there is sent for every kind of account
-once the network is back, except a message Yahoo refused, which stays in the
-Outbox until you send it again or delete it. A server on the computer itself,
+once the network is back, except a message Yahoo or AOL refused, which stays in
+the Outbox until you send it again or delete it. A server on the computer itself,
 such as Proton Mail Bridge on `127.0.0.1`, is still reached. A desktop can report no
 network when there is one (a network without a default route); clicking
 Refresh then tries the servers anyway for a minute.
