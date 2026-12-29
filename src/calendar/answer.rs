@@ -251,5 +251,6 @@ fn one_of(master: &Comp, rid: &Stamp, zones: &mut Zones) -> Node {
     node
 }
 
+pub(crate) mod received;
 #[cfg(test)]
 mod tests;

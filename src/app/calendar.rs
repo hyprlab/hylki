@@ -8,10 +8,11 @@ use relm4::prelude::*;
 use crate::calendar::AccountNames;
 use crate::config::{self, AccountConfig};
 use crate::i18n::{i18n, i18n_f};
-use crate::models::InvitePerson;
+use crate::models::{InvitePerson, SenderCheck, SenderTrust};
 use crate::ui::calendar_page::{CalendarInit, CalendarInput, CalendarOutput};
 use crate::ui::compose::ComposePrefill;
 
+use super::conversation::BodyKey;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::send::machine_message;
@@ -336,6 +337,68 @@ impl AppModel {
                 });
             }
             let _ = page.send(CalendarInput::Reload);
+        });
+    }
+}
+
+/// How long an answer that arrived waits for others: a conversation opened,
+/// or a mailbox read for the first time, brings several at once.
+const ANSWERS_SETTLE: std::time::Duration = std::time::Duration::from_millis(500);
+
+impl AppModel {
+    /// Put the answer a message holds, if it holds one, on the meeting it
+    /// answers (#899). `key` is where the message is filed. One whose sender
+    /// is likely forged is not believed.
+    pub(super) fn note_guest_answer(&self, account_id: u32, key: Option<BodyKey>, check: &SenderCheck) {
+        use crate::calendar::answer::received;
+        let Some(invite) = check.invite.as_ref().filter(|i| i.method == "REPLY" && !i.ics.is_empty()) else {
+            return;
+        };
+        if !self.show_calendar {
+            return;
+        }
+        let mut believed = check.clone();
+        self.vouchers.gate(Some(account_id), &mut believed);
+        if believed.trust == SenderTrust::Fail {
+            return;
+        }
+        let from = if invite.from.is_empty() {
+            key.and_then(|k| self.held_message(k)).map(|m| m.from_addr).unwrap_or_default()
+        } else {
+            invite.from.clone()
+        };
+        if from.trim().is_empty() {
+            return;
+        }
+        let (me, _) = identities(self.effective_config());
+        if !received::queue(received::Received {
+            ics: invite.ics.clone(),
+            from,
+            me,
+        }) {
+            return;
+        }
+        let names = self.calendar_account_names();
+        let notices = self.notifications.sender().clone();
+        let page = self.calendar_page.sender().clone();
+        gtk::glib::spawn_future_local(async move {
+            gtk::glib::timeout_future(ANSWERS_SETTLE).await;
+            let taken = gtk::gio::spawn_blocking(move || received::take_in(names))
+                .await
+                .unwrap_or_default();
+            for uid in taken.changed {
+                let _ = page.send(CalendarInput::Changed(uid));
+            }
+            for (name, e) in taken.failed {
+                let _ = notices.send(crate::ui::notifications::NotifyInput::Push {
+                    text: i18n_f(
+                        "Could not save the change to {calendar}: {e}",
+                        &[("calendar", &name), ("e", &e)],
+                    ),
+                    error: true,
+                    connectivity: false,
+                });
+            }
         });
     }
 }

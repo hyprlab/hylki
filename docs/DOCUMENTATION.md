@@ -1424,10 +1424,17 @@ shows here. Hylki asks Google's Calendar API (`www.googleapis.com`) for them,
 with the sign-in the calendar already has. An event moved to a Google calendar
 gets the closest of the eleven. Microsoft 365 and Exchange drop the color, so
 on their calendars the row is greyed out and says so.
-People added under **Invitees** get an invitation by mail when it is saved,
-from the account whose address is the organizer's, and a notice when it is
-cancelled. Their answers update the event when they come back to the
-calendar's server.
+**Invite People…**, on an event you click or in its right-click menu, opens the
+editor at **Invitees**. People added there get an invitation by mail when it is
+saved, from the account whose address is the organizer's, and a notice when it
+is cancelled or they are taken off it. iCloud, Nextcloud, Microsoft 365 and
+other servers that schedule meetings send these themselves.
+
+Their answers show on the event. Google and the servers above keep the answers
+themselves, and the event shows what they have. For any other calendar, one on
+this computer included, Hylki puts an answer on the event when it reads the
+mail. It counts only from the address that was invited, for a meeting you
+organize, and not when the mail failed its sender check.
 
 Search (Ctrl+F) looks through the titles, places, notes and attendees of a
 year back and two years ahead.

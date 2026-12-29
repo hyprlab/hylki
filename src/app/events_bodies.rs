@@ -43,6 +43,8 @@ impl AppModel {
                 // Read receipts asked for on mail sent, and ones that came
                 // back (#520).
                 self.note_receipts(key, &check);
+                // An answer to a meeting made here goes on the event (#899).
+                self.note_guest_answer(account_id, key, &check);
                 // A filter's forward of a message with no preview waits for
                 // this to know it is not encrypted.
                 self.resume_auto_forwards(account_id, message_id, key, false);

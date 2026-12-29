@@ -125,6 +125,23 @@
   back.
 - **Hylki is now described as "A GNOME-native email client"** in the setup
   wizard, About, the app menu and the packages.
+- **Invite people from an event** (#899, asked for by johanneskoester).
+  **Invite People…**, on an event you click or in its right-click menu, opens
+  the editor at its invitees. The address field suggests your contacts, as the
+  composer does. Saving mails the invitations.
+- **Answers to your invitations show on the event** (#899). Someone accepts or
+  declines by mail and the event shows it once Hylki has read that mail. Only
+  for calendars whose server does not do this itself.
+- **Fixed: an invitee typed in the event editor was left out** when you saved
+  without pressing Enter first, and no invitation went to them. Something that
+  is not an address stays in the field, marked, until you correct it.
+- **Fixed: taking one person off an event could take the wrong one next**, or
+  the field that adds people.
+- **Fixed: someone taken off a meeting was not told.** They now get a
+  cancellation by mail.
+- **Fixed: inviting someone to a repeating event from one date on** sent them
+  the dates before it. Inviting someone while moving the event to another
+  calendar sent nothing.
 
 ## 2.3.2 — 2026-12-26
 

@@ -1,6 +1,7 @@
 //! Answers given from the reader that are remembered: the lists
 //! unsubscribed from (unsubscribed.toml), the invitations answered
-//! (invites.toml) and the read receipts sent or declined (receipts.toml).
+//! (invites.toml), the answers to meetings made here (guest_answers.toml) and
+//! the read receipts sent or declined (receipts.toml).
 //! Also the receipts that came back for mail sent (read_by.toml), and the
 //! unchecked OpenPGP keys the composer was told to use (accepted_keys.toml)
 //! and which keys' passphrases are in the keyring (passphrases.toml).
@@ -96,6 +97,47 @@ pub(crate) fn save_invite_answers(answers: &[InviteAnswer]) {
         answers: answers[kept..].to_vec(),
     };
     save_plain_toml(invites_path(), &file);
+}
+
+/// How many answers of other people are remembered, oldest dropped first.
+const GUEST_ANSWER_LIMIT: usize = 1000;
+
+/// The last answer someone mailed to a meeting made here (#899), so an
+/// older one opened after it does not take its place on the event.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct GuestAnswer {
+    /// The event's UID, plus the occurrence's moment when the answer was to
+    /// one of a series.
+    pub(crate) key: String,
+    pub(crate) email: String,
+    /// Unix seconds the answer was given at.
+    #[serde(default)]
+    pub(crate) at: i64,
+}
+
+#[derive(Debug, Default, Serialize, Deserialize)]
+pub(super) struct GuestAnswerFile {
+    #[serde(default)]
+    answers: Vec<GuestAnswer>,
+}
+
+fn guest_answers_path() -> Option<PathBuf> {
+    config_file("guest_answers.toml")
+}
+
+/// The answers other people gave, newest last.
+pub(crate) fn load_guest_answers() -> Vec<GuestAnswer> {
+    read_toml::<GuestAnswerFile>(guest_answers_path())
+        .unwrap_or_default()
+        .answers
+}
+
+pub(crate) fn save_guest_answers(answers: &[GuestAnswer]) {
+    let kept = answers.len().saturating_sub(GUEST_ANSWER_LIMIT);
+    let file = GuestAnswerFile {
+        answers: answers[kept..].to_vec(),
+    };
+    save_plain_toml(guest_answers_path(), &file);
 }
 
 /// How many answered receipt requests are remembered, oldest dropped
