@@ -199,6 +199,9 @@
   included, in all address books.
 - **Fixed: a contact renamed in Hylki kept its old name in Outlook's list**
   (#902).
+- **Fixed: a search could find a message by the words of a deleted one** (PR
+  #904, by Mohammad Madine), when the mail was deleted while Hylki was still
+  indexing it for search.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated.

@@ -246,6 +246,8 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   a keychain of Hylki's own for its passwords and sign-in tokens.
 - [**Edwin Krisnha**](https://github.com/edwinkrisnha) ([#872](https://github.com/hyprlab/hylki/pull/872)):
   a crash found and stopped when every display goes away on Wayland.
+- [**Mohammad Madine**](https://github.com/madmoh) ([#904](https://github.com/hyprlab/hylki/pull/904)):
+  a search that no longer finds a message by the words of a deleted one.
 
 ## Reports, design and ideas
 
