@@ -208,6 +208,12 @@
   Mohammad Madine) until Hylki was closed.
 - **Fixed: old mail was downloaded again after Keep downloaded mail removed it**
   (PR #905, by Mohammad Madine), in IMAP folders that get little new mail.
+- **Mail with attachments is downloaded once, not twice** (PR #906, by Mohammad
+  Madine), on IMAP accounts. The text and the files now come from the same
+  download, both when you open a message and in the background.
+- **Fixed: some attachments in a conversation were not shown** until you opened
+  that message on its own (IMAP). They were files the server had not reported as
+  attachments.
 - **The page a browser sign-in ends on looks like hylki.app**: the same blue,
   the large icon and white text, with a darker blue in dark mode. A sign-in
   that was declined or failed gets the same page with a red cross.

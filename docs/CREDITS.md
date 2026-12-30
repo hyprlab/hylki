@@ -248,10 +248,12 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   a crash found and stopped when every display goes away on Wayland.
 - [**Mohammad Madine**](https://github.com/madmoh) ([#903](https://github.com/hyprlab/hylki/pull/903),
   [#904](https://github.com/hyprlab/hylki/pull/904),
-  [#905](https://github.com/hyprlab/hylki/pull/905)):
+  [#905](https://github.com/hyprlab/hylki/pull/905),
+  [#906](https://github.com/hyprlab/hylki/pull/906)):
   a search that no longer finds a message by the words of a deleted one, the
-  true size of downloaded mail, with its space freed when it is removed, and
-  old mail that is no longer downloaded again after that.
+  true size of downloaded mail, with its space freed when it is removed, old
+  mail that is no longer downloaded again after that, and one download for a
+  message and its attachments.
 
 ## Reports, design and ideas
 

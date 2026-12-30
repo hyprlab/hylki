@@ -3,6 +3,7 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
+use crate::models::{Attachment, SenderCheck};
 use crate::worker::render::attachments::extract_attachments;
 use crate::worker::render::body::extract_plain;
 use crate::worker::{extract_body, wrap_plain};
@@ -43,10 +44,16 @@ pub(crate) fn render_attached(raw: &[u8]) -> String {
 /// here, which may raise the agent's passphrase prompt — so this runs only
 /// for an explicit open, never for the background prefetch. `mailbox` is the
 /// address of the account the message came to, `None` for a file.
-pub(crate) fn render_raw(
+pub(crate) fn render_raw(raw: &[u8], mailbox: Option<&str>) -> (String, SenderCheck, bool) {
+    let (body, check, files) = render_with_attachments(raw, mailbox);
+    (body, check, !files.is_empty())
+}
+
+/// [`render_raw`] with the files themselves, for a download that delivers both.
+pub(super) fn render_with_attachments(
     raw: &[u8],
     mailbox: Option<&str>,
-) -> (String, crate::models::SenderCheck, bool) {
+) -> (String, SenderCheck, Vec<Attachment>) {
     let mut check = crate::mail::verify::check_sender(raw);
     let prefer_plain = PREFER_PLAIN.load(Ordering::Relaxed);
     match crate::mail::protected::unwrap_message(raw) {
@@ -66,19 +73,20 @@ pub(crate) fn render_raw(
                 Some(inner) => reader_body(inner, prefer_plain),
                 None => wrap_plain(&pgp_notice(&u.status)),
             };
-            let has = u
+            let files = u
                 .inner
                 .as_deref()
-                .is_some_and(|i| !extract_attachments(i).is_empty());
+                .map(extract_attachments)
+                .unwrap_or_default();
             check.pgp = Some(u.status);
-            (body, check, has)
+            (body, check, files)
         }
         None => {
             crate::mail::pgp::learn::observe(raw, None, &check, mailbox);
             (
                 reader_body(raw, prefer_plain),
                 check,
-                !extract_attachments(raw).is_empty(),
+                extract_attachments(raw),
             )
         }
     }
@@ -121,7 +129,7 @@ fn pgp_notice(status: &crate::models::PgpStatus) -> String {
 /// keyring as it stood the first time, for ever. S/MIME needs no such care
 /// (#847): what is cached is that the signature fits, and how its
 /// certificate stands is looked up each time (see `mail::smime::standing`).
-pub(super) fn body_cacheable(check: &crate::models::SenderCheck) -> bool {
+pub(super) fn body_cacheable(check: &SenderCheck) -> bool {
     check.pgp.as_ref().is_none_or(status_cacheable)
 }
 
@@ -132,7 +140,7 @@ pub(super) fn files_found(
     cache: Option<&crate::cache::Cache>,
     (account_id, path, uid): (u32, &str, u32),
     message_id: u32,
-    check: &crate::models::SenderCheck,
+    check: &SenderCheck,
     has: bool,
 ) -> Option<crate::worker::WorkerEvent> {
     check.pgp.as_ref()?;

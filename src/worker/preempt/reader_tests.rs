@@ -5,7 +5,9 @@ use super::*;
 use std::time::Duration;
 
 use crate::worker::imap::backfill::{restore_interrupted_backfill, Backfill};
-use crate::worker::preempt::{interrupt_read_for_reader, reorder_reader_loads};
+use crate::worker::preempt::{
+    interrupt_read_for_reader, reorder_reader_loads, take_attachment_load,
+};
 
 fn body() -> MailRequest {
     MailRequest::LoadBody {
@@ -696,4 +698,64 @@ fn a_body_overtakes_a_sweeps_chunks() {
         backlog.pop_front(),
         Some(MailRequest::SetFlags { ref uids, .. }) if uids[0] == 500
     ));
+}
+
+fn files(uid: u32) -> MailRequest {
+    MailRequest::LoadAttachments {
+        message_id: uid,
+        path: "INBOX".into(),
+        uid,
+        download: true,
+    }
+}
+
+/// The body's download answers the request for the files sent right after it
+/// (#906), wherever it waits, and takes nothing else out of the queue.
+#[test]
+fn a_fetched_body_answers_the_queued_request_for_its_files() {
+    let (tx, mut rx) = mpsc::unbounded_channel();
+    let mut backlog = std::collections::VecDeque::from([sync("INBOX"), files(7)]);
+    tx.send(seen(42)).unwrap();
+    tx.send(move_of(7)).unwrap();
+    tx.send(files(42)).unwrap();
+    assert!(!take_attachment_load(
+        &mut rx,
+        &mut backlog,
+        "Archive",
+        42,
+        42
+    ));
+    assert!(take_attachment_load(&mut rx, &mut backlog, "INBOX", 42, 42));
+    assert!(!take_attachment_load(
+        &mut rx,
+        &mut backlog,
+        "INBOX",
+        42,
+        42
+    ));
+    assert!(matches!(
+        backlog.make_contiguous(),
+        [
+            MailRequest::SyncFolder { .. } | MailRequest::LoadMessages { .. },
+            MailRequest::LoadAttachments { uid: 7, .. },
+            MailRequest::SetSeen { uid: 42, .. },
+            MailRequest::MoveMessage { uid: 7, .. },
+        ]
+    ));
+}
+
+/// Behind a move of the message the request keeps its place: what it finds
+/// is what the move left.
+#[test]
+fn a_request_for_files_behind_a_move_of_its_message_is_left_alone() {
+    let (_tx, mut rx) = mpsc::unbounded_channel();
+    let mut backlog = std::collections::VecDeque::from([move_of(42), files(42)]);
+    assert!(!take_attachment_load(
+        &mut rx,
+        &mut backlog,
+        "INBOX",
+        42,
+        42
+    ));
+    assert_eq!(backlog.len(), 2);
 }
