@@ -184,8 +184,12 @@ impl Cache {
             .collect();
         let tx = self.conn.unchecked_transaction()?;
         for (rowid, text) in &texts {
+            // Cleanup can delete a body while its text is being extracted.
+            // A new body reusing its rowid already has an index entry.
             tx.execute(
-                "INSERT INTO body_text (rowid, text) VALUES (?1, ?2)",
+                "INSERT INTO body_text (rowid, text) \
+                 SELECT rowid, ?2 FROM bodies WHERE rowid = ?1 \
+                 AND NOT EXISTS (SELECT 1 FROM body_text WHERE rowid = ?1)",
                 params![rowid, text],
             )?;
         }
