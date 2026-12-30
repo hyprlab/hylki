@@ -194,6 +194,9 @@ CREATE VIRTUAL TABLE IF NOT EXISTS body_text USING fts5(
 CREATE TRIGGER IF NOT EXISTS body_text_gone AFTER DELETE ON bodies BEGIN
     DELETE FROM body_text WHERE rowid = old.rowid;
 END;
+-- Revisit only bodies already on disk when the new word breaks arrive.
+CREATE TABLE IF NOT EXISTS word_backfill AS
+    SELECT rowid AS last FROM bodies ORDER BY rowid DESC LIMIT 1;
 -- The mail of an account copied to On This Computer (#552), by Message-ID,
 -- or where it has none by its place. The local tree keeps the same list,
 -- which fills this table again after the cache is dropped.
