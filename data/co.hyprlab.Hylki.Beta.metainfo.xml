@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.0-beta.6" date="2026-12-30" type="development">
+      <description>
+        <p>Contacts of Outlook.com and Microsoft 365 accounts show their names, and saving one keeps its name. Search no longer finds a message by the words of a deleted one, and downloaded mail that was removed frees its space and is not downloaded again. The page a browser sign-in ends on has a new look, and French and German are updated.</p>
+      </description>
+    </release>
     <release version="2.4.0-beta.5" date="2026-12-29" type="development">
       <description>
         <p>Invite people from an event and see their answers on it, turn an event into a Zoom meeting, group the message list by sender or participants, drag your filters into order and let one stop the ones below it. Archive, Delete and Spam on a conversation's row take the whole conversation, and contacts sync where Evolution Data Server is installed but not running.</p>
