@@ -11110,7 +11110,7 @@ msgstr "Okundu bilgisi iste"
 msgid "Returned receipts"
 msgstr "Dönen okundu bilgileri"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Gönderilen posta kimin okuduğunu gösterir; okundu bilgisi buraya gider."
 

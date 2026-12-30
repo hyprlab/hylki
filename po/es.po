@@ -11495,7 +11495,7 @@ msgstr "Solicitar confirmaciones de lectura"
 msgid "Returned receipts"
 msgstr "Confirmaciones recibidas"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "El correo enviado muestra quién lo ha leído; las confirmaciones se guardan "
 "aquí."

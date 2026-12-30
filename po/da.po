@@ -11214,7 +11214,7 @@ msgstr "Anmod om kvitteringer for læsning"
 msgid "Returned receipts"
 msgstr "Modtagne kvitteringer"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr "Sendt mail viser, hvem der har læst den. Kvitteringen placeres her."
 
 msgid "Keep in Inbox"

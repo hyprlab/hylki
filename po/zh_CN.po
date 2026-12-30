@@ -10783,7 +10783,7 @@ msgstr "请求已读回执"
 msgid "Returned receipts"
 msgstr "返回的回执"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr "已发送邮件会显示谁已阅读；回执会存入此处。"
 
 msgid "Keep in Inbox"

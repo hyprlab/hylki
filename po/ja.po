@@ -11235,7 +11235,7 @@ msgstr "開封確認を要求する"
 msgid "Returned receipts"
 msgstr "受信した開封通知"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "送信済みメールには開封した人が表示されます。開封通知自体の保存先を選べます。"
 

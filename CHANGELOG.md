@@ -241,6 +241,8 @@
 - **The words you added to the spell checker are shown the same way**, under
   **Added Words** in Settings → Composing. Words learned from the composer's
   menu show up there without a restart.
+- **Returned receipts**, in Settings → Composing, now says that its choice is
+  about the receipt message.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.

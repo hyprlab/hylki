@@ -10692,7 +10692,7 @@ msgstr ""
 msgid "Returned receipts"
 msgstr ""
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 
 msgid "Keep in Inbox"

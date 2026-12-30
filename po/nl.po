@@ -11144,7 +11144,7 @@ msgstr "Vraag leesbevestigingen aan"
 msgid "Returned receipts"
 msgstr "Geretourneerde bonnen"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Verzonden e-mail laat zien wie deze heeft gelezen; de bon gaat hierheen."
 

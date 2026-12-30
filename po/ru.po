@@ -11235,7 +11235,7 @@ msgstr "Запрашивать уведомления о прочтении"
 msgid "Returned receipts"
 msgstr "Возвращенные квитанции"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "В отправленной почте видно, кто прочитал письмо; уведомления приходят сюда."
 

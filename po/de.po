@@ -11671,7 +11671,7 @@ msgstr "Lesebestätigungen anfordern"
 msgid "Returned receipts"
 msgstr "Erhaltene Lesebestätigungen"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Bei gesendeten Nachrichten wird der Lesestatus angezeigt; eingehende "
 "Bestätigungen erscheinen hier."

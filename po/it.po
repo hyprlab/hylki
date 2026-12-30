@@ -11132,7 +11132,7 @@ msgstr "Ricevuta di lettura richiesta"
 msgid "Returned receipts"
 msgstr "Gestione ricevute"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr "Le email inviate mostrano chi le ha lette; la ricevuta va lì."
 
 msgid "Keep in Inbox"

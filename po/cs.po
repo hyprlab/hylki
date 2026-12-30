@@ -11421,7 +11421,7 @@ msgstr "Vyžadovat potvrzení o přečtení"
 msgid "Returned receipts"
 msgstr "Vrácená potvrzení"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Odeslaná pošta zobrazuje, kdo si zprávu přečetl; potvrzení se uloží sem."
 

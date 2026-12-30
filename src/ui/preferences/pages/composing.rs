@@ -280,7 +280,7 @@ impl ComposingPage {
                     #[name = "returned_receipts_row"]
                     adw::ComboRow {
                         set_title: &i18n("Returned receipts"),
-                        set_subtitle: &i18n("Sent mail shows who read it; the receipt goes here."),
+                        set_subtitle: &i18n("Sent mail shows who read it; the receipt message goes here."),
                         set_model: Some(&gtk::StringList::new(&[
                             &i18n("Move to Trash"),
                             &i18n("Archive"),

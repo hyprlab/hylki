@@ -11727,7 +11727,7 @@ msgstr "Αίτημα επιβεβαιώσεων ανάγνωσης"
 msgid "Returned receipts"
 msgstr "Επιβεβαιώσεις που ελήφθησαν"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Τα απεσταλμένα μηνύματα εμφανίζουν ποιος τα διάβασε· η επιβεβαίωση "
 "αποθηκεύεται εδώ."
