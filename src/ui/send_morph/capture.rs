@@ -91,12 +91,18 @@ pub(super) fn record_final(obj: &SendMorph) {
 /// scale. Nothing when part of it waits to be redrawn: see
 /// [`capture_next_frame`].
 pub(super) fn capture(widget: &gtk::Widget) -> Option<(gdk::Texture, f32)> {
+    let (node, viewport, scale) = drawing(widget)?;
+    let renderer = widget.native()?.renderer()?;
+    Some((renderer.render_texture(&node, Some(&viewport)), scale))
+}
+
+/// What that still is made from, and its part of it.
+pub(super) fn drawing(widget: &gtk::Widget) -> Option<(gsk::RenderNode, graphene::Rect, f32)> {
     let (w, h) = (widget.width(), widget.height());
     if w <= 0 || h <= 0 {
         return None;
     }
     let native = widget.native()?;
-    let renderer = native.renderer()?;
     let scale = native.surface().map(|s| s.scale()).unwrap_or(1.0) as f32;
     let paintable = gtk::WidgetPaintable::new(Some(widget));
     let snap = gtk::Snapshot::new();
@@ -109,7 +115,7 @@ pub(super) fn capture(widget: &gtk::Widget) -> Option<(gdk::Texture, f32)> {
         (w as f32 * scale).round(),
         (h as f32 * scale).round(),
     );
-    Some((renderer.render_texture(&node, Some(&viewport)), scale))
+    Some((node, viewport, scale))
 }
 
 /// The color of one pixel of a still, at logical point (x, y).

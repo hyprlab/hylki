@@ -13,7 +13,7 @@ use crate::config::HoloSettings;
 use crate::ui::keymap::{focus_in_compose, focus_is_text};
 
 use super::camera::{smooth, Layout};
-use super::draw::DESK;
+use super::draw::{Lay, DESK};
 use super::film::{to, UNSEEN};
 use super::scene::{hump, toward, Phase, Placed, Sheet};
 use super::{HoloStage, State};
@@ -287,7 +287,7 @@ impl HoloStage {
         // The live widgets leave their pictures on the sheets, which then go.
         let front = inner.scene.borrow().front();
         if let Some(front) = front {
-            self.keep_face(front, false);
+            self.keep_face(front, false, Lay::Now);
         }
         self.hide_face();
         if self.writing() {
@@ -309,7 +309,7 @@ impl HoloStage {
     fn stow_desk(&self) {
         let inner = &self.0;
         if inner.desk_shown.get() > 0.5 && self.with_painter(|p| p.keep_pages(|k| k != DESK)).is_some() {
-            self.keep_desk();
+            self.keep_desk(Lay::Now);
         }
         inner.desk_shown.set(0.0);
         inner.desk.set_opacity(UNSEEN);

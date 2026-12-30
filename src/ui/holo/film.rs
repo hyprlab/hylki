@@ -14,10 +14,10 @@ use gtk::prelude::*;
 use gtk::{gdk, glib, graphene};
 
 use super::camera::{under_edge, Layout, Rect, DEEPEST};
-use super::draw::{Arrow, Look, Painter, ReelView, View, WallView, DESK};
+use super::draw::{Arrow, Carried, Lay, Look, Painter, ReelView, View, WallView, What, DESK};
 use super::lift;
 use super::live::Pace;
-use super::page::{self, Inks};
+use super::page::{self, Drawing, Inks};
 use super::pane::Pane;
 use super::scene::{Key, Phase, Scene};
 use super::sway::{DEEPER, NEARER};
@@ -217,9 +217,6 @@ impl HoloStage {
         let inner = &self.0;
         let mut painter = inner.painter.borrow_mut();
         let Some(painter) = painter.as_mut() else { return Ok(()) };
-        if let Some((still, size)) = inner.still.take() {
-            painter.set_still(&still, size)?;
-        }
         let look = inner.look.borrow();
         let Some((look, _)) = look.as_ref() else { return Ok(()) };
         let scene = inner.scene.borrow();
@@ -298,7 +295,7 @@ impl HoloStage {
         if was != now {
             // What was read keeps the look it was left with.
             if let Some(key) = was {
-                self.keep_face(key, false);
+                self.keep_face(key, false, Lay::Now);
             }
             self.hide_face();
             inner.over.set(None);
@@ -330,7 +327,7 @@ impl HoloStage {
         if empty {
             let front = inner.scene.borrow().front();
             if let Some(key) = front {
-                self.keep_face(key, false);
+                self.keep_face(key, false, Lay::Now);
             }
         }
         self.hide_face();
@@ -352,14 +349,14 @@ impl HoloStage {
     /// The reader as it looks now, for `key`'s sheet. Not before it has
     /// shown that message, unless `sure` of that: until then it holds the one
     /// before.
-    pub(super) fn keep_face(&self, key: Key, sure: bool) {
+    pub(super) fn keep_face(&self, key: Key, sure: bool, how: Lay) {
         let inner = &self.0;
         let arriving = inner.scene.borrow().phase == Phase::In;
         if inner.shown.get() < 0.99 && !arriving && !sure {
             return;
         }
         let Some(still) = inner.swap.picture() else { return };
-        self.lay_still(key, &still, false);
+        self.lay_still(key, &still, how);
         // Good until it has gone: opened again it is not where it was
         // scrolled to, and a page drawn ahead takes over.
         inner.real.borrow_mut().remove(&key);
@@ -401,7 +398,7 @@ impl HoloStage {
         if read || !self.takes_pages() || !inner.scene.borrow().has(key) {
             return;
         }
-        self.lay_still(key, still, true);
+        self.lay_still(key, still, Lay::Fade);
         let paper = self.layout_to().paper;
         inner.real.borrow_mut().insert(key, (mark, (paper.w, paper.h)));
         self.wake();
@@ -426,7 +423,7 @@ impl HoloStage {
             let front = inner.scene.borrow().front();
             if front == Some(key) && !inner.empty.get() && inner.shown.get() == 0.0 && !inner.swap.held() && this.lies_still() {
                 if let Some(still) = inner.swap.picture() {
-                    this.lay_still(key, &still, true);
+                    this.lay_still(key, &still, Lay::Fade);
                     inner.front_first.set(false);
                     inner.turned_at.set(Some(Instant::now() + 2 * NEXT_TURNS));
                     this.wake();
@@ -436,29 +433,34 @@ impl HoloStage {
         });
     }
 
-    fn lay_still(&self, key: Key, still: &gdk::Texture, fade: bool) {
+    fn lay_still(&self, key: Key, still: &gdk::Texture, how: Lay) {
         let paper = self.layout_to().paper;
-        self.lay_page(key, (paper.w, paper.h), fade, |renderer, inks, size, scale| {
+        self.lay_page(key, (paper.w, paper.h), how, |inks, size, scale| {
             let live = under_edge(&Rect::new(0.0, 0.0, size.0, size.1));
-            page::frame(renderer, still, &live, &inks.paper, size, scale)
+            page::frame(still, &live, &inks.paper, size, scale)
         });
     }
 
-    /// Draw `key`'s page, `size` in window pixels, and hand it to the card,
-    /// where it comes up over the last one with `fade`.
+    /// Draw `key`'s page, `size` in window pixels, and hand it to the card.
     pub(super) fn lay_page(
         &self,
         key: Key,
         size: (f32, f32),
-        fade: bool,
-        draw: impl FnOnce(&gtk::gsk::Renderer, &Inks, (f32, f32), f32) -> gdk::Texture,
+        how: Lay,
+        draw: impl FnOnce(&Inks, (f32, f32), f32) -> Drawing,
     ) {
         let Some(native) = self.0.stage.native() else { return };
         let Some(renderer) = native.renderer() else { return };
         let Some(inks) = self.0.look.borrow().as_ref().map(|(_, i)| *i) else { return };
         let scale = native.surface().map_or(1.0, |s| s.scale()) as f32;
-        let texture = draw(&renderer, &inks, size, scale);
-        if let Some(Err(why)) = self.with_painter(|p| p.set_page(key, &texture, fade)) {
+        let page = draw(&inks, size, scale);
+        let laid = if how == Lay::Now {
+            let page = page.render(&renderer);
+            self.with_painter(|p| p.set_page(key, &page))
+        } else {
+            self.with_painter(|p| p.send(What::Page(key, how == Lay::Fade), page))
+        };
+        if let Some(Err(why)) = laid {
             tracing::warn!(target: "hylki::holo", "no page for {key:?}: {why}");
         }
     }
@@ -511,14 +513,15 @@ impl HoloStage {
                     continue;
                 }
                 if !inner.swap.held() {
-                    self.keep_face(key, false);
+                    self.keep_face(key, false, Lay::Soon);
                     if has(Painter::has_page) {
                         return true;
                     }
                 }
             }
-            self.lay_page(key, (to.paper.w, to.paper.h), worn_out, |renderer, inks, size, scale| {
-                page::draw(inner.stage.upcast_ref(), renderer, &page, inks, None, size, scale)
+            let how = if worn_out { Lay::Fade } else { Lay::Soon };
+            self.lay_page(key, (to.paper.w, to.paper.h), how, |inks, size, scale| {
+                page::draw(inner.stage.upcast_ref(), &page, inks, None, size, scale)
             });
             return true;
         }
@@ -698,7 +701,10 @@ impl HoloStage {
             self.with_painter(|p| p.keep_pages(|k| k == DESK || scene.has(k) || reel.is_out(k)));
         }
         draw |= self.set_heading();
-        draw |= self.set_next_page();
+        // One at a time, or the frames get too long after all.
+        let waited = inner.painter.borrow().as_ref().is_some_and(Painter::awaits_still);
+        let carried = if waited { Carried { more: true, ..Default::default() } } else { self.carry() };
+        draw |= carried.up || (!carried.more && self.set_next_page());
         let turning = self.with_painter(|p| p.turn_pages(film)).unwrap_or(false);
         draw |= turning;
 
@@ -721,7 +727,7 @@ impl HoloStage {
                     inner.turned_at.set(Some(Instant::now() + 2 * NEXT_TURNS));
                     let front = inner.scene.borrow().front();
                     if let (Some(key), Some(still)) = (front, inner.swap.picture()) {
-                        self.lay_still(key, &still, true);
+                        self.lay_still(key, &still, Lay::Fade);
                     }
                 }
                 let by = if self.still_life() { 1.0 } else { ms / COME_UP_MS };
@@ -731,7 +737,7 @@ impl HoloStage {
                     // What it shows by now: its remote pictures, say.
                     let front = inner.scene.borrow().front();
                     if let Some(key) = front {
-                        self.keep_face(key, false);
+                        self.keep_face(key, false, Lay::Soon);
                         draw = true;
                     }
                     self.emit(HoloEvent::Settled);
@@ -744,7 +750,7 @@ impl HoloStage {
             inner.reface.set(None);
             let front = inner.scene.borrow().front();
             if let Some(key) = front.filter(|_| on_top && !inner.swap.held()) {
-                self.keep_face(key, true);
+                self.keep_face(key, true, Lay::Soon);
                 draw = true;
             }
         }
@@ -761,7 +767,8 @@ impl HoloStage {
             }
         }
         let moving = inner.scene.borrow().moving() && !inner.paused.get();
-        draw || moving || coming || self.turns_over() || writing || browsing || listing || alive || inner.resized.get().is_some()
+        let sent = inner.painter.borrow().as_ref().is_some_and(Painter::is_sent);
+        draw || moving || coming || sent || self.turns_over() || writing || browsing || listing || alive || inner.resized.get().is_some()
     }
 
     /// The window has another size: the pages are set for it once it stops
@@ -801,7 +808,7 @@ impl HoloStage {
         }
         self.touch();
         if let Some(front) = inner.scene.borrow().front() {
-            self.keep_face(front, false);
+            self.keep_face(front, false, Lay::Now);
         }
         inner.close_but(None);
         inner.shown.set(0.0);
@@ -823,12 +830,15 @@ impl HoloStage {
                 return glib::ControlFlow::Continue;
             }
             let (panes, this) = (this.0.panes.clone(), this.clone());
-            crate::ui::send_morph::capture_next_frame(&panes, move |still| this.close(still.map(|(t, _)| t)));
+            crate::ui::send_morph::drawing_next_frame(&panes, move |still| {
+                this.carry_still(still.map(|(node, view, _)| Drawing { node, view }), Self::close);
+            });
             glib::ControlFlow::Break
         });
     }
 
-    fn close(&self, still: Option<gdk::Texture>) {
+    /// `there` is whether the window's picture is, for its pieces to fly.
+    fn close(&self, there: bool) {
         let inner = &self.0;
         if inner.state.get() != State::Closing {
             return;
@@ -838,16 +848,14 @@ impl HoloStage {
             (scene.front(), scene.by_distance())
         };
         let (cuts, places) = self.cut_up(front, &keys);
-        let size = (inner.panes.width() as f32, inner.panes.height() as f32);
         {
             let mut scene = inner.scene.borrow_mut();
             scene.slowly = inner.slowly.take();
             scene.turn_out(cuts, &places);
-            if still.is_none() || self.still_life() {
+            if !there || self.still_life() {
                 scene.finish();
             }
         }
-        inner.still.replace(still.map(|t| (t, size)));
         inner.paused.set(false);
         self.wake();
     }
@@ -876,7 +884,6 @@ impl HoloStage {
         }
         inner.stage.set_child(None::<&gtk::Widget>);
         inner.area.replace(None);
-        inner.still.replace(None);
         self.drop_built();
         inner.empty.set(false);
         inner.pages.borrow_mut().clear();

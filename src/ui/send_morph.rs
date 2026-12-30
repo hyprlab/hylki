@@ -25,7 +25,7 @@ mod tests;
 
 use capture::{record_final, record_frame, sample, slow_motion};
 use draw::{cut, inflate};
-pub(crate) use flow::{await_arrival, capture_next_frame, find_widget, start, Pieces};
+pub(crate) use flow::{await_arrival, capture_next_frame, drawing_next_frame, find_widget, start, Pieces};
 
 /// How long the editor card takes to reach its place in the conversation.
 const MOTION_MS: f64 = 480.0;

@@ -8,7 +8,7 @@ use std::time::Instant;
 use gtk::prelude::*;
 
 use super::camera::Rect;
-use super::draw::DESK;
+use super::draw::{Lay, DESK};
 use super::film::{to, COME_UP_MS, UNSEEN};
 use super::scene::{DeskEnd, Phase};
 use super::{page, HoloEvent, HoloStage, State};
@@ -56,7 +56,7 @@ impl HoloStage {
     pub(crate) fn end_desk(&self, end: DeskEnd) -> Option<gtk::Widget> {
         let inner = &self.0;
         if inner.desk_shown.get() > 0.5 {
-            self.keep_desk();
+            self.keep_desk(Lay::Now);
         }
         let composer = self.empty_desk()?;
         if inner.state.get() == State::On {
@@ -77,7 +77,7 @@ impl HoloStage {
         let inner = &self.0;
         let front = inner.scene.borrow().front();
         if let Some(front) = front {
-            self.keep_face(front, false);
+            self.keep_face(front, false, Lay::Now);
         }
         self.hide_face();
         {
@@ -109,7 +109,7 @@ impl HoloStage {
     }
 
     /// The composer as it looks now, for its sheet.
-    pub(super) fn keep_desk(&self) -> bool {
+    pub(super) fn keep_desk(&self, how: Lay) -> bool {
         let inner = &self.0;
         let Some(composer) = inner.desk.first_child().filter(|c| c.is_mapped()) else {
             return false;
@@ -118,9 +118,9 @@ impl HoloStage {
             return false;
         };
         let desk = self.layout_to().desk;
-        self.lay_page(DESK, (desk.w, desk.h), false, |renderer, inks, size, scale| {
+        self.lay_page(DESK, (desk.w, desk.h), how, |inks, size, scale| {
             let live = Rect::new(0.0, 0.0, size.0, size.1);
-            page::frame(renderer, &still, &live, &inks.paper, size, scale)
+            page::frame(&still, &live, &inks.paper, size, scale)
         });
         true
     }
@@ -136,7 +136,7 @@ impl HoloStage {
         let faced = inner.painter.borrow().as_ref().is_some_and(|p| p.has_page(DESK));
         let mut draw = false;
         if !faced && since > FACE_AT_MS {
-            draw = self.keep_desk();
+            draw = self.keep_desk(Lay::Soon);
         }
         let ready = {
             let scene = inner.scene.borrow();

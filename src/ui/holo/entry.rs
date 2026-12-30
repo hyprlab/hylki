@@ -9,11 +9,12 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use gtk::prelude::*;
-use gtk::{gdk, glib};
+use gtk::glib;
 
 use super::camera::Rect;
 use super::draw::Painter;
 use super::film::UNSEEN;
+use super::page::Drawing;
 use super::pane::Pane;
 use super::scene::{Key, Scene};
 use super::scenery::PATIENCE;
@@ -202,15 +203,16 @@ impl HoloStage {
             glib::timeout_add_local_once(Duration::from_millis(30), move || this.photograph(since));
             return;
         }
-        crate::ui::send_morph::capture_next_frame(&self.0.panes, move |still| {
+        crate::ui::send_morph::drawing_next_frame(&self.0.panes, move |still| {
             if this.enters(since) {
-                this.open(still.map(|(t, _)| t));
+                this.carry_still(still.map(|(node, view, _)| Drawing { node, view }), Self::open);
             }
         });
     }
 
-    /// Everything is there: the film starts from the window's picture.
-    fn open(&self, still: Option<gdk::Texture>) {
+    /// Everything is there: the film starts from the window's picture, if
+    /// that is.
+    fn open(&self, there: bool) {
         let inner = &self.0;
         let stack = inner.stack.borrow().clone();
         let front = stack.iter().find(|(_, p)| *p == 0).map(|(k, _)| *k);
@@ -225,12 +227,10 @@ impl HoloStage {
             let from: Vec<(Key, i32, Option<Rect>)> =
                 stack.iter().zip(&places).map(|((k, p), (_, r))| (*k, *p, *r)).collect();
             scene.turn_in(cuts, &from);
-            if still.is_none() || self.still_life() {
+            if !there || self.still_life() {
                 scene.finish();
             }
         }
-        let size = (inner.panes.width() as f32, inner.panes.height() as f32);
-        inner.still.replace(still.map(|t| (t, size)));
         inner.changed.set(Instant::now());
         inner.stage.set_can_target(true);
         inner.state.set(State::Opening);

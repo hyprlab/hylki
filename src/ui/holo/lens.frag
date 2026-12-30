@@ -1,7 +1,8 @@
 // The last pass: the lens the room is seen through. Light splits into the
 // accounts' own colors toward the edges, and along the ring that sweeps out
 // from the paper as the window turns into the room. The colors' weights add
-// up to white, so with no split this is the picture untouched.
+// up to white. With no split there would be nothing to see of it, so then this
+// pass is left out.
 in vec2 vUv;
 in vec2 vPart;
 out vec4 oColor;
@@ -25,10 +26,6 @@ vec3 around(float angle) {
 }
 
 void main() {
-    if (uSplit < 0.01 && uRing.z < 0.001) {
-        oColor = vec4(texelFetch(uScene, ivec2(gl_FragCoord.xy), 0).rgb, 1.0);
-        return;
-    }
     vec2 win = vec2(vUv.x, 1.0 - vUv.y) * uRoom.xy;
     vec2 off = win - uCenter;
     float r = length(off);

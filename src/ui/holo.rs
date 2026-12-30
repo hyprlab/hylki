@@ -231,8 +231,8 @@ struct Inner {
     entered: Cell<Instant>,
     raised: Cell<Instant>,
     loaded: Cell<bool>,
-    /// The window's picture on its way to the card, and its size.
-    still: RefCell<Option<(gdk::Texture, (f32, f32))>>,
+    /// Where the strips of pictures pass through on their way to the card.
+    scratch: RefCell<Vec<u8>>,
     /// The buffer, in its own pixels.
     buffer: Cell<(i32, i32)>,
     /// The size the pages were set for, and when it last changed.
@@ -460,7 +460,7 @@ impl HoloStage {
             entered: Cell::new(Instant::now()),
             raised: Cell::new(Instant::now()),
             loaded: Cell::default(),
-            still: RefCell::default(),
+            scratch: RefCell::default(),
             buffer: Cell::new((0, 0)),
             set_for: Cell::new((0.0, 0.0)),
             resized: Cell::new(None),

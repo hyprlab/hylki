@@ -87,13 +87,12 @@ const STRIP: f32 = PAPER_EDGE + 6.0;
 /// `mail` as the reader draws it, or while there is none with its text.
 pub(super) fn draw(
     widget: &gtk::Widget,
-    renderer: &gsk::Renderer,
     page: &Page,
     inks: &Inks,
     mail: Option<&gdk::Texture>,
     size: (f32, f32),
     scale: f32,
-) -> gdk::Texture {
+) -> Drawing {
     let snap = gtk::Snapshot::new();
     snap.scale(scale, scale);
     let (w, h) = size;
@@ -149,7 +148,7 @@ pub(super) fn draw(
         let high = w * mail.height() as f32 / mail.width().max(1) as f32;
         let at = graphene::Rect::new(0.0, y, w, high);
         snap.append_scaled_texture(mail, gsk::ScalingFilter::Trilinear, &at);
-        return render(renderer, snap, size, scale);
+        return Drawing::of(snap, size, scale);
     }
     y += 14.0;
 
@@ -194,7 +193,7 @@ pub(super) fn draw(
     snap.push_clip(&graphene::Rect::new(CARD, y, w - 2.0 * CARD, tall));
     put(&body, left + 4.0, y + 70.0, &faint(0.94));
     snap.pop();
-    render(renderer, snap, size, scale)
+    Drawing::of(snap, size, scale)
 }
 
 /// `text` laid out in the window's font, `px` high.
@@ -299,22 +298,39 @@ pub(super) fn heading(
 /// A live widget's still on its paper, at `live`, as the window lays one
 /// over the other.
 pub(super) fn frame(
-    renderer: &gsk::Renderer,
     still: &gdk::Texture,
     live: &Rect,
     paper: &gdk::RGBA,
     size: (f32, f32),
     scale: f32,
-) -> gdk::Texture {
+) -> Drawing {
     let snap = gtk::Snapshot::new();
     snap.scale(scale, scale);
     snap.append_color(paper, &graphene::Rect::new(0.0, 0.0, size.0, size.1));
     snap.append_texture(still, &graphene::Rect::new(live.x, live.y, live.w, live.h));
-    render(renderer, snap, size, scale)
+    Drawing::of(snap, size, scale)
 }
 
 pub(super) fn render(renderer: &gsk::Renderer, snap: gtk::Snapshot, size: (f32, f32), scale: f32) -> gdk::Texture {
-    let node = snap.to_node().expect("the paper itself is always drawn");
-    let view = graphene::Rect::new(0.0, 0.0, (size.0 * scale).round(), (size.1 * scale).round());
-    renderer.render_texture(&node, Some(&view))
+    Drawing::of(snap, size, scale).render(renderer)
+}
+
+/// Something laid out and not rendered yet, which can also be done a part at
+/// a time.
+#[derive(Clone)]
+pub(super) struct Drawing {
+    pub(super) node: gsk::RenderNode,
+    /// How much of it there is, in pixels.
+    pub(super) view: graphene::Rect,
+}
+
+impl Drawing {
+    fn of(snap: gtk::Snapshot, size: (f32, f32), scale: f32) -> Self {
+        let node = snap.to_node().expect("the paper itself is always drawn");
+        Self { node, view: graphene::Rect::new(0.0, 0.0, (size.0 * scale).round(), (size.1 * scale).round()) }
+    }
+
+    pub(super) fn render(&self, renderer: &gsk::Renderer) -> gdk::Texture {
+        renderer.render_texture(&self.node, Some(&self.view))
+    }
 }

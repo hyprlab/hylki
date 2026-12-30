@@ -14,6 +14,7 @@ use gtk::{gdk, glib};
 use crate::i18n::{i18n, i18n_c};
 
 use super::camera::Layout;
+use super::draw::Lay;
 use super::film::to;
 use super::reel::{Column, Reel, BEYOND, HIGH};
 use super::scene::{Key, Phase};
@@ -216,7 +217,7 @@ impl HoloStage {
         if on {
             self.look_at_list();
             if let Some(front) = front {
-                self.keep_face(front, false);
+                self.keep_face(front, false, Lay::Now);
             }
             self.hide_face();
         }

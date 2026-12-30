@@ -21,9 +21,14 @@ use super::shove::Bend;
 use super::slabs;
 use super::sway::Stance;
 
+mod carry;
+mod glass;
 mod reel;
 mod tiles;
 
+pub(super) use carry::{Carried, Lay, What};
+use carry::Parcels;
+use glass::{Spare, Tally};
 pub(super) use reel::ReelView;
 use reel::Slip;
 pub(super) use tiles::WallView;
@@ -230,15 +235,19 @@ pub(super) struct Painter {
     control: Program,
     grid: Mesh,
     solid: Mesh,
-    canvas: Option<Canvas>,
-    /// The room before any sheet is in it.
-    bare: Option<Canvas>,
+    /// The whole picture, while the lens changes it.
+    canvas: Spare,
+    /// The room before any sheet is in it, where one shows it.
+    bare: Spare,
+    tally: Tally,
     /// The two places, while one turns into the other.
     both: [Option<Canvas>; 2],
     arrows: Option<Canvas>,
     /// The window as it stood, which its pieces are cut from, and its size
     /// in window pixels.
     still: Option<(Picture, (f32, f32))>,
+    /// Those still on their way.
+    parcels: Parcels,
     pages: HashMap<Key, Leaf>,
     names: HashMap<Key, Leaf>,
     /// Those of sheets that were pointed at, for the size they show at.
@@ -281,11 +290,13 @@ impl Painter {
             grid: gl.grid(28)?,
             solid: gl.mesh(&points, &order, &[3, 3])?,
             gl,
-            canvas: None,
-            bare: None,
+            canvas: Spare::default(),
+            bare: Spare::default(),
+            tally: Tally::default(),
             both: [None, None],
             arrows: None,
             still: None,
+            parcels: Parcels::default(),
             pages: HashMap::new(),
             names: HashMap::new(),
             heads: HashMap::new(),
@@ -309,29 +320,22 @@ impl Painter {
         }
     }
 
-    pub(super) fn set_still(&mut self, texture: &gdk::Texture, size: (f32, f32)) -> Result<(), String> {
-        let picture = self.gl.upload(texture)?;
-        if let Some((old, _)) = self.still.replace((picture, size)) {
-            self.gl.drop_picture(old);
-        }
-        Ok(())
-    }
-
     pub(super) fn drop_still(&mut self) {
         if let Some((old, _)) = self.still.take() {
             self.gl.drop_picture(old);
         }
     }
 
-    /// Put `texture` on `key`'s sheet: at once, or with `fade` over what is
-    /// on it now.
-    pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture, fade: bool) -> Result<(), String> {
+    /// Put `texture` on `key`'s sheet, now.
+    pub(super) fn set_page(&mut self, key: Key, texture: &gdk::Texture) -> Result<(), String> {
+        self.call_back(key);
         let page = self.gl.upload(texture)?;
-        turn_leaf(&self.gl, &mut self.pages, key, page, fade);
+        turn_leaf(&self.gl, &mut self.pages, key, page, false);
         Ok(())
     }
 
-    /// The same for the strip that says which message it is.
+    /// The same for the strip that says which message it is, always with the
+    /// next frame, and with `fade` over the last one.
     pub(super) fn set_name(&mut self, key: Key, texture: &gdk::Texture, fade: bool) -> Result<(), String> {
         let name = self.gl.upload(texture)?;
         turn_leaf(&self.gl, &mut self.names, key, name, fade);
@@ -418,7 +422,13 @@ impl Painter {
         turning
     }
 
+    /// Whether it has a page, or is about to.
     pub(super) fn has_page(&self, key: Key) -> bool {
+        self.pages.contains_key(&key) || self.awaits(key)
+    }
+
+    /// Whether it has one by now.
+    pub(super) fn shows_page(&self, key: Key) -> bool {
         self.pages.contains_key(&key)
     }
 
@@ -427,6 +437,7 @@ impl Painter {
     }
 
     pub(super) fn keep_pages(&mut self, keep: impl Fn(Key) -> bool) {
+        self.leave_out(|what| !matches!(what, What::Page(key, _) if !keep(key)));
         let gl = &self.gl;
         for leaves in [&mut self.pages, &mut self.names] {
             leaves.retain(|key, leaf| {
@@ -452,11 +463,14 @@ impl Painter {
     /// Give everything on the card back.
     pub(super) fn close(mut self) {
         self.drop_still();
+        self.leave_out(|_| false);
         self.keep_pages(|_| false);
         self.keep_thumbs(|_| false);
         self.keep_slips(|_| false);
         self.drop_both();
-        for canvas in [self.canvas.take(), self.bare.take(), self.arrows.take()].into_iter().flatten() {
+        self.canvas.drop(&self.gl);
+        self.bare.drop(&self.gl);
+        if let Some(canvas) = self.arrows.take() {
             self.gl.drop_canvas(canvas);
         }
         for program in [self.sheet, self.shadow, self.turn, self.lens, self.arrow, self.control] {
@@ -478,15 +492,14 @@ impl Painter {
         }
     }
 
-    /// Draw a frame. `onto_window` binds the area's own buffer for the last
-    /// pass.
+    /// Draw a frame. `onto_window` binds the area's own buffer. That is drawn
+    /// on right away unless the lens is to bend the picture, which it does only
+    /// on the way in and out.
     pub(super) fn draw(&mut self, view: &View, onto_window: impl Fn()) -> Result<(), String> {
         let (w, h) = view.size;
         if w < 1 || h < 1 {
             return Ok(());
         }
-        fit(&self.gl, &mut self.canvas, w, h, 0)?;
-        fit(&self.gl, &mut self.bare, w, h, 0)?;
         let scale = w as f32 / view.layout.width;
         if view.arrows.max(view.cubed).max(view.kept) > 0.0 {
             self.draw_arrows(view, scale)?;
@@ -523,20 +536,45 @@ impl Painter {
         } else {
             self.drop_both();
         }
-        let Some(canvas) = &self.canvas else { return Ok(()) };
-        self.gl.onto(canvas);
+        let lens = Lens::of(view);
+        if lens.bends() {
+            let canvas = self.canvas.want(&self.gl, view.size)?;
+            self.gl.onto(canvas);
+        } else {
+            self.canvas.rest(&self.gl);
+            onto_window();
+            // SAFETY: as above.
+            unsafe { self.gl.raw.viewport(0, 0, w, h) };
+        }
+        self.gl.solid(true);
         match &wave {
             Some(wave) => self.draw_turn(view, wave),
             None => self.draw_room(view, place),
         }
-        if let Some(bare) = &self.bare {
-            self.gl.copy(canvas, bare);
-        }
+        let aside = self.put_aside(view);
         // SAFETY: as above.
         unsafe {
             self.gl.raw.enable(glow::BLEND);
             self.gl.raw.blend_func(glow::ONE, glow::ONE_MINUS_SRC_ALPHA);
         }
+        self.draw_sheets(view);
+        if view.arrows.max(view.cubed).max(view.kept) > 0.0 {
+            self.lay_arrows(view);
+        }
+        // SAFETY: as above.
+        unsafe { self.gl.raw.disable(glow::BLEND) };
+        self.gl.solid(false);
+        if lens.bends() {
+            onto_window();
+            // SAFETY: as above.
+            unsafe { self.gl.raw.viewport(0, 0, w, h) };
+            self.draw_lens(view, &lens);
+        }
+        aside
+    }
+
+    /// Everything that is in the room, the farthest first.
+    fn draw_sheets(&self, view: &View) {
         for (from, piece) in view.scene.placed_pieces(view.layout) {
             let from = self.cut(&from);
             self.draw_sheet(view, &piece, &Dress { from, ..Dress::default() });
@@ -575,16 +613,6 @@ impl Painter {
             };
             self.draw_whole(view, &placed, &dress);
         }
-        if view.arrows.max(view.cubed).max(view.kept) > 0.0 {
-            self.lay_arrows(view);
-        }
-        // SAFETY: as above.
-        unsafe { self.gl.raw.disable(glow::BLEND) };
-        onto_window();
-        // SAFETY: as above.
-        unsafe { self.gl.raw.viewport(0, 0, w, h) };
-        self.draw_lens(view);
-        Ok(())
     }
 
     /// Where `rect` is in the window's still, as the shader reads it: the
@@ -638,6 +666,9 @@ impl Painter {
     }
 
     fn draw_shadow(&self, view: &View, placed: &Placed, low: f32) {
+        if self.tally.on.get() {
+            return;
+        }
         let pose = &placed.pose;
         // Lying in the window it throws none; it has to come off it first.
         let lifted = placed.paper.max((pose.z.abs() / 60.0).min(1.0));
@@ -661,6 +692,13 @@ impl Painter {
 
     fn draw_sheet(&self, view: &View, placed: &Placed, dress: &Dress) {
         let pose = &placed.pose;
+        let see = (GLASS * dress.glass * pose.fog).max(dress.see) * placed.paper;
+        if self.tally.on.get() {
+            if see > 0.0 && pose.alpha > 0.0 {
+                self.tally.add(glass::covers(view.layout, &placed.rect, pose));
+            }
+            return;
+        }
         let still = self.still.as_ref().map(|(p, _)| p).filter(|_| dress.from.is_some());
         let lying = pose.z == 0.0 && pose.tilt == 0.0 && placed.paper == 0.0;
         let radius = if lying { 0.0 } else { (dress.radius() * placed.paper).max(0.5) };
@@ -702,8 +740,8 @@ impl Painter {
             .f("uRadius", radius)
             .f("uBlur", pose.blur)
             .v4("uFog", [air[0], air[1], air[2], pose.fog * (1.0 - 0.12 * dress.glass)])
-            .picture("uBare", 5, self.bare.as_ref().map(|c| &c.picture))
-            .f("uSee", (GLASS * dress.glass * pose.fog).max(dress.see) * placed.paper)
+            .picture("uBare", 5, self.bare.canvas.as_ref().map(|c| &c.picture))
+            .f("uSee", see)
             // None on the front sheet, or it would show beside the live
             // message laid over it.
             .f("uGrain", 0.022 * placed.paper * (pose.z.abs() / 60.0).min(1.0))
@@ -826,24 +864,43 @@ impl Painter {
         }
     }
 
-    fn draw_lens(&self, view: &View) {
-        let Some(canvas) = &self.canvas else { return };
+    fn draw_lens(&self, view: &View, lens: &Lens) {
+        let Some(canvas) = &self.canvas.canvas else { return };
+        let u = self.room_of(view, &self.lens);
+        u.v4("uPart", [0.0, 0.0, 1.0, 1.0])
+            .picture("uScene", 0, Some(&canvas.picture))
+            .v2("uCenter", lens.center.0, lens.center.1)
+            .f("uSplit", lens.split)
+            .v3("uRing", lens.ring)
+            .i("uTaps", view.look.weights.len() as i32)
+            .v3s("uWeights", &view.look.weights);
+        palette(&u, view.look);
+        self.gl.draw(&self.grid);
+    }
+}
+
+/// How the last pass bends the picture.
+struct Lens {
+    center: (f32, f32),
+    split: f32,
+    /// See `Scene::ring`.
+    ring: [f32; 3],
+}
+
+impl Lens {
+    fn of(view: &View) -> Self {
         let paper = view.layout.paper;
         let center = (paper.x + paper.w / 2.0, paper.y + paper.h * 0.42);
         let reach = [0.0, view.layout.width]
             .iter()
             .flat_map(|x| [0.0, view.layout.height].map(|y| (x - center.0).hypot(y - center.1)))
             .fold(0.0, f32::max);
-        let u = self.room_of(view, &self.lens);
-        u.v4("uPart", [0.0, 0.0, 1.0, 1.0])
-            .picture("uScene", 0, Some(&canvas.picture))
-            .v2("uCenter", center.0, center.1)
-            .f("uSplit", view.scene.split())
-            .v3("uRing", view.scene.ring(reach))
-            .i("uTaps", view.look.weights.len() as i32)
-            .v3s("uWeights", &view.look.weights);
-        palette(&u, view.look);
-        self.gl.draw(&self.grid);
+        Self { center, split: view.scene.split(), ring: view.scene.ring(reach) }
+    }
+
+    /// Whether it changes anything.
+    fn bends(&self) -> bool {
+        self.split >= 0.01 || self.ring[2] >= 0.001
     }
 }
 

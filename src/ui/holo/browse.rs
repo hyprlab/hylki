@@ -12,6 +12,7 @@ use gtk::{gdk, glib};
 
 
 use super::camera::Rect;
+use super::draw::Lay;
 use super::page::{self, Page};
 use super::scene::{Key, Phase};
 use super::wall::{Plan, Tile, Wall, BEYOND};
@@ -161,7 +162,7 @@ impl HoloStage {
         self.close_drawers();
         let front = inner.scene.borrow().front();
         if let Some(front) = front {
-            self.keep_face(front, false);
+            self.keep_face(front, false, Lay::Now);
         }
         self.hide_face();
         inner.over.set(None);
@@ -330,7 +331,7 @@ impl HoloStage {
             }
             let size = (PAPER, PAPER * plan.tile.1 / width);
             let finer = width * LARGER / PAPER * scale;
-            let texture = page::draw(inner.stage.upcast_ref(), &renderer, &page, &inks, inner.mails.take(key).as_ref(), size, finer);
+            let texture = page::draw(inner.stage.upcast_ref(), &page, &inks, inner.mails.take(key).as_ref(), size, finer).render(&renderer);
             let in_view = inner.wall.borrow().shows() && seen.contains(&index);
             if let Some(Err(why)) = self.with_painter(|p| p.set_thumb(key, &texture, width, in_view)) {
                 tracing::warn!(target: "hylki::holo", "no tile for {key:?}: {why}");
@@ -430,7 +431,7 @@ impl HoloStage {
         let there = inner.scene.borrow().front() == Some(key) && {
             let near = inner.scene.borrow().by_distance();
             let painter = inner.painter.borrow();
-            near.iter().take(4).all(|k| painter.as_ref().is_some_and(|p| p.has_page(*k)))
+            near.iter().take(4).all(|k| painter.as_ref().is_some_and(|p| p.shows_page(*k)))
         };
         if there || since.elapsed() > PATIENCE {
             self.lower_wall();

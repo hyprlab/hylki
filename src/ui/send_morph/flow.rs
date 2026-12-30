@@ -1,12 +1,12 @@
 //! The order of a send: the still before, the reply's card measured in the
 //! conversation, then the landing.
 
-use super::capture::{capture, ground_behind};
+use super::capture::{capture, drawing, ground_behind};
 use super::measure::{parse_text, Measured, CARDS_JS, EDITOR_TEXT_JS};
 use super::{After, Before, SendMorph, READY_TIMEOUT_MS, SETTLE_MS};
 use adw::prelude::*;
 use gtk::subclass::prelude::*;
-use gtk::{gdk, glib};
+use gtk::{gdk, glib, graphene, gsk};
 use std::cell::{Cell, RefCell};
 
 /// What the send morph is made from: the pane (`root`, which the stage
@@ -147,12 +147,26 @@ pub(crate) fn capture_next_frame(
     widget: &gtk::Widget,
     then: impl FnOnce(Option<(gdk::Texture, f32)>) + 'static,
 ) {
-    type Then = Box<dyn FnOnce(Option<(gdk::Texture, f32)>)>;
-    let then: std::rc::Rc<RefCell<Option<Then>>> =
-        std::rc::Rc::new(RefCell::new(Some(Box::new(then))));
+    after_next_frame(widget, capture, then);
+}
+
+/// The same, but not rendered yet: what that would be made from.
+pub(crate) fn drawing_next_frame(
+    widget: &gtk::Widget,
+    then: impl FnOnce(Option<(gsk::RenderNode, graphene::Rect, f32)>) + 'static,
+) {
+    after_next_frame(widget, drawing, then);
+}
+
+fn after_next_frame<T: 'static>(
+    widget: &gtk::Widget,
+    take: fn(&gtk::Widget) -> Option<T>,
+    then: impl FnOnce(Option<T>) + 'static,
+) {
+    let then = std::rc::Rc::new(RefCell::new(Some(then)));
     let Some(clock) = widget.frame_clock() else {
         if let Some(f) = then.take() {
-            f(capture(widget));
+            f(take(widget));
         }
         return;
     };
@@ -161,7 +175,7 @@ pub(crate) fn capture_next_frame(
     let id = {
         let (w, then, handler) = (widget.clone(), then.clone(), handler.clone());
         clock.connect_after_paint(move |clock| {
-            let still = capture(&w);
+            let still = take(&w);
             tries.set(tries.get() + 1);
             if still.is_none() && tries.get() < 3 {
                 w.queue_draw();

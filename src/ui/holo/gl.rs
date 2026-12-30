@@ -210,38 +210,56 @@ impl Gl {
     /// Put a GTK texture on the card, with the smaller copies distance and
     /// blur read from.
     pub(super) fn upload(&self, texture: &gdk::Texture) -> Result<Picture, String> {
-        let (width, height) = (texture.width(), texture.height());
-        // SAFETY: a query on the current context.
-        let largest = unsafe { self.raw.get_parameter_i32(glow::MAX_TEXTURE_SIZE) };
-        if width > largest || height > largest {
-            return Err(format!("a picture of {width}x{height} is too large"));
-        }
+        let picture = self.blank(texture.width(), texture.height())?;
         let mut download = gdk::TextureDownloader::new(texture);
         download.set_format(gdk::MemoryFormat::R8g8b8a8Premultiplied);
         let (bytes, stride) = download.download_bytes();
+        self.fill(&picture, 0, picture.height, &bytes, stride);
+        self.finish_picture(&picture);
+        Ok(picture)
+    }
+
+    /// Room on the card for a picture, with nothing on it yet.
+    pub(super) fn blank(&self, width: i32, height: i32) -> Result<Picture, String> {
         let gl = &self.raw;
-        // SAFETY: `bytes` holds `height` rows of `stride` bytes, which is
-        // what the unpack row length tells the card.
+        // SAFETY: plain calls on the current context.
         unsafe {
+            let largest = gl.get_parameter_i32(glow::MAX_TEXTURE_SIZE);
+            if width > largest || height > largest {
+                return Err(format!("a picture of {width}x{height} is too large"));
+            }
             let id = gl.create_texture()?;
             gl.bind_texture(glow::TEXTURE_2D, Some(id));
+            let nothing = glow::PixelUnpackData::Slice(None);
+            gl.tex_image_2d(glow::TEXTURE_2D, 0, glow::RGBA8 as i32, width, height, 0, glow::RGBA, glow::UNSIGNED_BYTE, nothing);
+            Ok(Picture { id, width, height })
+        }
+    }
+
+    /// Put `rows` rows of it on the card, from `first` on: `bytes` has them,
+    /// each `stride` bytes after the last.
+    pub(super) fn fill(&self, picture: &Picture, first: i32, rows: i32, bytes: &[u8], stride: usize) {
+        let (gl, rows) = (&self.raw, rows.min(picture.height - first));
+        assert!(rows > 0 && stride >= picture.width as usize * 4 && bytes.len() >= stride * (rows as usize - 1) + picture.width as usize * 4);
+        // SAFETY: `bytes` holds that many rows of `stride` bytes, which is
+        // what the unpack row length tells the card.
+        unsafe {
+            gl.bind_texture(glow::TEXTURE_2D, Some(picture.id));
             gl.pixel_store_i32(glow::UNPACK_ALIGNMENT, 4);
             gl.pixel_store_i32(glow::UNPACK_ROW_LENGTH, (stride / 4) as i32);
-            gl.tex_image_2d(
-                glow::TEXTURE_2D,
-                0,
-                glow::RGBA8 as i32,
-                width,
-                height,
-                0,
-                glow::RGBA,
-                glow::UNSIGNED_BYTE,
-                glow::PixelUnpackData::Slice(Some(&bytes)),
-            );
+            let from = glow::PixelUnpackData::Slice(Some(bytes));
+            gl.tex_sub_image_2d(glow::TEXTURE_2D, 0, 0, first, picture.width, rows, glow::RGBA, glow::UNSIGNED_BYTE, from);
             gl.pixel_store_i32(glow::UNPACK_ROW_LENGTH, 0);
-            gl.generate_mipmap(glow::TEXTURE_2D);
+        }
+    }
+
+    /// All of it is there.
+    pub(super) fn finish_picture(&self, picture: &Picture) {
+        // SAFETY: plain calls on the current context.
+        unsafe {
+            self.raw.bind_texture(glow::TEXTURE_2D, Some(picture.id));
+            self.raw.generate_mipmap(glow::TEXTURE_2D);
             self.smooth(true);
-            Ok(Picture { id, width, height })
         }
     }
 
@@ -363,17 +381,42 @@ impl Gl {
         }
     }
 
-    /// What is on `from`, put on `to`, which is as large. Goes on drawing on
-    /// `from`.
-    pub(super) fn copy(&self, from: &Canvas, to: &Canvas) {
-        let (w, h) = (from.picture.width, from.picture.height);
+    /// What is drawn on now, whoever made it.
+    pub(super) fn drawn_on(&self) -> Option<glow::Framebuffer> {
+        // SAFETY: a query on the current context.
+        unsafe { self.raw.get_parameter_framebuffer(glow::DRAW_FRAMEBUFFER_BINDING) }
+    }
+
+    /// Go back to drawing on that.
+    pub(super) fn draw_on(&self, frame: Option<glow::Framebuffer>, (w, h): (i32, i32)) {
         // SAFETY: plain calls on the current context.
         unsafe {
-            self.raw.bind_framebuffer(glow::READ_FRAMEBUFFER, Some(from.frame));
-            self.raw.bind_framebuffer(glow::DRAW_FRAMEBUFFER, Some(to.frame));
-            self.raw.blit_framebuffer(0, 0, w, h, 0, 0, w, h, glow::COLOR_BUFFER_BIT, glow::NEAREST);
+            self.raw.bind_framebuffer(glow::FRAMEBUFFER, frame);
+            self.raw.viewport(0, 0, w, h);
         }
-        self.over(from);
+    }
+
+    /// Put a part of what is on the canvas drawn on where it is on `to`, which
+    /// is as large.
+    pub(super) fn take_part(&self, to: &Picture, [x, y, w, h]: [i32; 4]) {
+        // SAFETY: plain calls on the current context; the part is within both.
+        unsafe {
+            self.raw.bind_texture(glow::TEXTURE_2D, Some(to.id));
+            self.raw.copy_tex_sub_image_2d(glow::TEXTURE_2D, 0, x, y, x, y, w, h);
+        }
+    }
+
+    /// Start with black, and leave how solid it is alone from here on, or do
+    /// not: what is behind the window is not to shine through.
+    pub(super) fn solid(&self, stays: bool) {
+        // SAFETY: plain calls on the current context.
+        unsafe {
+            if stays {
+                self.raw.clear_color(0.0, 0.0, 0.0, 1.0);
+                self.raw.clear(glow::COLOR_BUFFER_BIT);
+            }
+            self.raw.color_mask(true, true, true, !stays);
+        }
     }
 
     /// Draw on `canvas` from here, cleared to nothing.

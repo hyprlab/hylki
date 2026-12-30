@@ -12,6 +12,7 @@ use gtk::prelude::*;
 use crate::i18n::i18n;
 
 use super::arrows::{after, seen, turn_y, Matrix};
+use super::draw::Lay;
 use super::film::to;
 use super::sway::{Rest, Stance, Sway, Swing};
 use super::{HoloEvent, HoloStage, State};
@@ -213,7 +214,7 @@ impl HoloStage {
             // picture stands in until all of it has.
             let front = this.0.scene.borrow().front();
             if let Some(key) = front {
-                this.keep_face(key, false);
+                this.keep_face(key, false, Lay::Now);
             }
             this.hide_face();
             this.emit(HoloEvent::Dark(dark));
