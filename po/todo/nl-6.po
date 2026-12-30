@@ -14,6 +14,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+msgid "New Event…"
+msgstr ""
+
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{when}, at {time}"
+msgstr ""
+
+msgid "Now, until {time}"
+msgstr ""
+
+msgid "Every Day"
+msgstr ""
+
+msgid "Every Weekday"
+msgstr ""
+
+msgid "Every Week"
+msgstr ""
+
 msgid "Every 2 Weeks"
 msgstr ""
 
@@ -311,33 +342,4 @@ msgid "{account} is set up in {place} and in {other}. Settings → Accounts can 
 msgstr ""
 
 msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "Files over 100 MB are uploaded in 90 MB pieces."
-msgstr ""
-
-msgid "The upload dialog can change them for one message."
-msgstr ""
-
-msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
-msgstr ""
-
-msgid "Fill in the server URL, email and password first."
-msgstr ""
-
-msgid "links expire after {n} day"
-msgid_plural "links expire after {n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Verification Code"
 msgstr ""

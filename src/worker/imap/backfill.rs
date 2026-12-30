@@ -14,7 +14,7 @@ use crate::worker::imap::fetch_mode::{
     compact_parse_error, is_parse_error, readable_error, step_fetch_mode,
 };
 use crate::worker::imap::gmail::read_gmail_labels;
-use crate::worker::imap::prefetch::queue_attachment_prefetch;
+use crate::worker::imap::prefetch::Prefetch;
 use crate::worker::imap::summary::{build_summary, references_of, summary_from_headers};
 use crate::worker::imap::wire::{fetch_uids, search_uids, sel, uid_set};
 use crate::worker::imap::{ImapSession, BACKFILL_CHUNK, REFS_FETCH_ITEM};
@@ -262,7 +262,7 @@ pub(super) async fn run_one_backfill(
     account: &AccountConfig,
     account_id: u32,
     cache: Option<&Cache>,
-    prefetch: &mut std::collections::VecDeque<(String, u32)>,
+    prefetch: &mut Prefetch,
     use_envelope: &mut bool,
     emit: &impl Fn(WorkerEvent),
 ) {
@@ -339,7 +339,7 @@ pub(super) async fn run_one_backfill(
             // Gallery folders: queue this chunk's attachments for background
             // download so they appear in the attachments gallery.
             if job.gallery {
-                queue_attachment_prefetch(prefetch, &job.path, &msgs, cache, account_id);
+                prefetch.queue(account, account_id, &job.path, &msgs, cache, true);
             }
             emit(WorkerEvent::MessagesAppend {
                 folder_id: job.folder_id,

@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Years"
+msgstr ""
+
 msgid "Counting messages…"
 msgstr ""
 
@@ -257,9 +260,6 @@ msgid "Delete Event"
 msgstr ""
 
 msgid "Back"
-msgstr ""
-
-msgid "Could not load the formatted message."
 msgstr ""
 
 msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."

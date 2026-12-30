@@ -4209,9 +4209,9 @@ newest mail in each folder, are kept on the computer so they open at once and
 offline. **Settings → System → Storage** shows what they take up.
 **Remove…** clears them all; **Keep downloaded mail** (Always, a year, 90 days
 or 30 days) removes older ones a couple of minutes after Hylki starts and
-every six hours after. Either way the list of every message stays, so the
-message list and search are unchanged, and a removed message is fetched again
-when it is opened. Nothing on the server changes. On a POP3 account both clear
+every six hours after. The message list stays. Hylki removes the local
+search entries for the deleted bodies and downloads a message again when
+you open it. The server copy stays unchanged. On a POP3 account both clear
 only the inbox: mail in its other folders is kept, as it may no longer be on
 the server (see [POP3 folders](#pop3-folders)).
 
@@ -4220,17 +4220,31 @@ message of a period ahead of being opened: the last week, month or year, or all
 mail. It works on IMAP, JMAP, Microsoft 365 and POP3 accounts, including ones
 from GNOME Online Accounts. The default, Newest messages, is the fetch ahead
 described above. Trash, Junk and Drafts are left out, and so is OpenPGP mail,
-which is only decrypted when opened. **Include attachments** keeps their files
-too; a POP3 account always downloads a message whole, so it has no such
-switch, and with a period chosen it downloads older mail than the newest 200
-its sync lists, back to the period's start. The download runs
+which is only decrypted when opened. POP3 always downloads whole
+messages. If you select a period, POP3 also downloads older messages in that
+period beyond the newest 200 in the list. The download runs
 in the background once the account's index is complete, newest first, gives way
 whenever a message is opened, and waits on a metered connection when Settings
 asks to save data there. A server that refuses it, as Gmail does past its daily
 limit, is asked again later, after an hour at most. **Keep downloaded mail**
 does not remove mail inside an account's period, and **Remove…** clears it,
-after which it is downloaded again. Stored as `offline_mail` and
-`offline_attachments` in `accounts.toml`.
+after which it is downloaded again.
+
+For IMAP, JMAP and Microsoft 365, select **Keep on this device** in each
+account's Syncing settings. A lower setting removes local copies. It leaves
+the messages on the server. Drafts and templates keep their full copies.
+
+- **Message list only** keeps the list. Connect to read or search message bodies.
+- **Message list and body search** also keeps a search index. Connect to read
+  the message. The index can reveal private words.
+- **Plain text** lets you read and search offline without formatting or images.
+- **Formatted text** also keeps the layout.
+- **Formatted text with embedded images** also keeps images in the message.
+
+Use **Keep attached files** separately to open attachments offline. POP3
+and local accounts keep whole messages because they can hold the only copy.
+The settings in `accounts.toml` are `offline_mail`, `offline_content` and
+`offline_attachments`.
 
 ### Offline and metered connections
 

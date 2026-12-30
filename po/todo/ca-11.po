@@ -14,6 +14,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Go forward again"
+msgstr ""
+
+msgid "Switch to the message read before, and back"
+msgstr ""
+
+msgid "Reply in a window"
+msgstr ""
+
+msgid "Reply to all in a window"
+msgstr ""
+
+msgid "Star or remove star"
+msgstr ""
+
+msgid "Mark as unread from this message on"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Preview before printing"
 msgstr ""
 
@@ -304,31 +331,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Canceled"
-msgstr ""
-
-msgid "Organized by {name}"
-msgstr ""
-
-msgid "Tells the organizer you will be there"
-msgstr ""
-
-msgid "Tells the organizer you might be there"
-msgstr ""
-
-msgid "Tells the organizer you will not be there"
-msgstr ""
-
-msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
-msgstr ""
-
-msgid "{name} asked for a read receipt."
-msgstr ""
-
-msgid "{name} asked for a read receipt, to be sent to {addr}."
-msgstr ""
-
-msgid "Send Receipt"
-msgstr ""
-
-msgid "Tells the sender you opened this message"
 msgstr ""

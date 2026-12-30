@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Edit Alias"
+msgstr ""
+
+msgid "Add Alias"
+msgstr ""
+
+msgid "Default From address"
+msgstr ""
+
+msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
+msgstr ""
+
+msgid "Only when this server files sent mail in this account."
+msgstr ""
+
+msgid "Names that share an address send through this account’s server."
+msgstr ""
+
+msgid "Separate alternatives with commas."
+msgstr ""
+
+msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
+msgstr ""
+
+msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
+msgstr ""
+
 msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
 msgstr ""
 
@@ -296,37 +323,4 @@ msgid ""
 "\n"
 "• Download the file, then open it from Files\n"
 "• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
-msgstr ""
-
-msgid "Unknown"
-msgstr ""
-
-#. Deliberately counts messages, not attachments: until a message has
-#. been described there is no telling how many files it holds.
-msgid "Indexing {n} message…"
-msgid_plural "Indexing {n} messages…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} version"
-msgid_plural "{n} versions"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Version {n}"
-msgstr ""
-
-msgid "No preview available"
-msgstr ""
-
-msgid "Type"
-msgstr ""
-
-msgid "Group file versions"
-msgstr ""
-
-msgid "File"
-msgstr ""
-
-msgid "Sort and filter attachments"
 msgstr ""

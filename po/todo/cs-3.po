@@ -14,6 +14,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
 msgid "The ID is from an app you create at {site}."
 msgstr ""
 
@@ -295,31 +325,4 @@ msgid "In the one-line list, under the message each one answers."
 msgstr ""
 
 msgid "While it is on, the message list and the reader follow this page in place of their own settings."
-msgstr ""
-
-msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Show actions in the message list"
-msgstr ""
-
-msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
-msgid "Could Not Print"
-msgstr ""
-
-msgid "Remove Link"
-msgstr ""
-
-msgid "Delete Old Messages…"
 msgstr ""

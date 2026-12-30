@@ -509,7 +509,7 @@ fn live_idle_catches_mail_that_landed_between_commands() {
         let events = std::cell::RefCell::new(Vec::new());
         let outcome = idle_wait(
             &mut session, &account, 7, 1, "INBOX", &mut rx, None, &mut true,
-            &mut Default::default(), &mut Default::default(), &Default::default(),
+            &mut Default::default(),
             &|e| events.borrow_mut().push(e), 5,
         )
         .await;
@@ -634,7 +634,7 @@ fn live_backfill_leaves_refused_folder() {
             &account,
             1,
             None,
-            &mut std::collections::VecDeque::new(),
+            &mut Default::default(),
             &mut use_envelope,
             &emit,
         )
@@ -823,9 +823,7 @@ fn live_snoozed_mail_comes_back_unread() {
             emit,
             cache: None,
             session: Some(sess),
-            prefetch: VecDeque::new(),
-            body_prefetch: VecDeque::new(),
-            body_emitted: HashSet::new(),
+            prefetch: Default::default(),
             backfill: VecDeque::new(),
             backfill_seen: HashSet::new(),
             offline: Default::default(),
@@ -1001,9 +999,7 @@ fn live_offline_period_is_kept() {
             emit: |_: WorkerEvent| {},
             cache: Some(cache),
             session: Some(sess),
-            prefetch: VecDeque::new(),
-            body_prefetch: VecDeque::new(),
-            body_emitted: HashSet::new(),
+            prefetch: Default::default(),
             backfill: VecDeque::new(),
             backfill_seen: HashSet::new(),
             offline: Default::default(),

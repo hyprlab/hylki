@@ -10,7 +10,7 @@ use crate::mail::quote::quoted_original;
 use crate::models::Message;
 use crate::worker::{MailRequest, OutgoingMessage};
 
-use super::conversation::{body_key, BodyKey};
+use super::conversation::{body_key, is_event_target, BodyKey};
 use super::filter_actions::ForwardJob;
 use super::model::AppModel;
 use super::prefill::{forward_header, forward_subject, stage_attachments};
@@ -187,6 +187,24 @@ impl AppModel {
             }
         }
         self.advance_auto_forwards(target);
+    }
+
+    /// A failed or vanished download must not leave a copy waiting for a
+    /// later open, or forward a notice in place of the original.
+    pub(super) fn cancel_copies(&mut self, account_id: u32, path: &str, message_id: u32) {
+        let key = self.event_key(account_id, path, message_id);
+        let matches = |m: &Message| is_event_target(m, key, account_id, message_id);
+        self.pending_forward.take_if(|(m, _)| matches(m));
+        self.pending_edit_as_new.take_if(|m| matches(m));
+        // A later filter pass can retry a failed fetch. The timeout only
+        // releases keys for messages that are still in the queue.
+        self.auto_forwards.retain(|f| {
+            if matches(&f.message) {
+                self.auto_forward_inflight.remove(&f.job.key);
+                return false;
+            }
+            true
+        });
     }
 
     /// Drop the waiting forwards of `target` with a warning. Their keys

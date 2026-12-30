@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Second alert"
+msgstr ""
+
+msgid "Show as"
+msgstr ""
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Tentative"
+msgstr ""
+
 msgid "Cancelled"
 msgstr ""
 
@@ -314,35 +341,4 @@ msgid "the {nth} {day}"
 msgstr ""
 
 msgid "{every} on {days}"
-msgstr ""
-
-msgid "{every} on day {days}"
-msgstr ""
-
-msgid "{rule}, once"
-msgid_plural "{rule}, {n} times"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{rule}, until {date}"
-msgstr ""
-
-msgid "Show All"
-msgstr ""
-
-msgid "Add Calendar"
-msgstr ""
-
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Subscriptions"
-msgstr ""
-
-msgid "Online"
-msgstr ""
-
-msgid "New Calendar…"
 msgstr ""

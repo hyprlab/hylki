@@ -16,6 +16,34 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Off hides the banner. Remote content stays blocked."
+msgstr ""
+
+msgid "Sends a hash of the sender’s address to Gravatar."
+msgstr ""
+
+msgid "Send read receipts"
+msgstr ""
+
+#. Not "On This Computer": that names an account kind.
+msgid "Stored Mail"
+msgstr ""
+
+msgid "Encrypt stored mail"
+msgstr ""
+
+msgid "Encrypt Stored Mail?"
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Encrypt"
+msgstr ""
+
+msgid "Classic layout"
+msgstr ""
+
 msgid "Show accounts"
 msgstr ""
 
@@ -121,7 +149,10 @@ msgstr ""
 msgid "Messages {bodies}, attachments {files}. {total} in all, with the message list."
 msgstr ""
 
-msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
+msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
 msgstr ""
 
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
@@ -243,8 +274,6 @@ msgstr ""
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 
@@ -290,36 +319,4 @@ msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, w
 msgstr ""
 
 msgid "Every Task List Hidden"
-msgstr ""
-
-msgid "No Tasks"
-msgstr ""
-
-msgid "Delete “{task}”?"
-msgstr ""
-
-msgid "Its subtask is deleted too."
-msgid_plural "Its {n} subtasks are deleted too."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Show or hide favorites"
-msgstr ""
-
-msgid "Show or hide labels"
-msgstr ""
-
-msgid "Labels ({len})"
-msgstr ""
-
-msgid "Labels"
-msgstr ""
-
-msgid "Remove from Favorites"
-msgstr ""
-
-msgid "Add to Favorites"
-msgstr ""
-
-msgid "Delete Old Messages…"
 msgstr ""

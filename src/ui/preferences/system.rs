@@ -58,17 +58,45 @@ pub(super) fn hide_edit_icon(widget: &gtk::Widget) {
 }
 
 /// What the Downloaded mail row says.
-pub(super) fn storage_text(storage: Option<(u64, u64, u64)>) -> String {
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Storage {
+    bodies: u64,
+    files: u64,
+    total: u64,
+    search_only: bool,
+}
+
+impl Storage {
+    pub(super) fn removable(self) -> bool {
+        self.bodies + self.files > 0 || self.search_only
+    }
+}
+
+pub(super) fn storage_text(storage: Option<Storage>) -> String {
     match storage {
         None => i18n("Measuring…"),
-        Some((bodies, files, total)) => i18n_f(
-            "Messages {bodies}, attachments {files}. {total} in all, with the message list.",
-            &[
-                ("bodies", gtk::glib::format_size(bodies).as_str()),
-                ("files", gtk::glib::format_size(files).as_str()),
-                ("total", gtk::glib::format_size(total).as_str()),
-            ],
-        ),
+        Some(Storage {
+            bodies,
+            files,
+            total,
+            search_only,
+        }) => {
+            let mut text = i18n_f(
+                "Messages {bodies}, attachments {files}. {total} in all, with the message list.",
+                &[
+                    ("bodies", gtk::glib::format_size(bodies).as_str()),
+                    ("files", gtk::glib::format_size(files).as_str()),
+                    ("total", gtk::glib::format_size(total).as_str()),
+                ],
+            );
+            if search_only {
+                text.push(' ');
+                text.push_str(&i18n(
+                    "Includes search data for messages without a saved body.",
+                ));
+            }
+            text
+        }
     }
 }
 
@@ -105,24 +133,23 @@ impl Preferences {
         let s = sender.input_sender().clone();
         gtk::glib::spawn_future_local(async move {
             let measured = gtk::gio::spawn_blocking(|| {
-                let (bodies, files) = crate::cache::Cache::open()
+                let cache = crate::cache::Cache::open().ok();
+                let (bodies, files) = cache
+                    .as_ref()
                     .map(|c| c.downloaded_size())
-                    .unwrap_or((0, 0));
-                (bodies, files, crate::cache::Cache::file_size())
-            })
-            .await;
-            if let Ok((bodies, files, total)) = measured {
-                let _ = s.send(PrefInput::StorageMeasured {
+                    .unwrap_or_default();
+                Storage {
                     bodies,
                     files,
-                    total,
-                });
+                    total: crate::cache::Cache::file_size(),
+                    search_only: cache.is_some_and(|c| c.has_search_only()),
+                }
+            })
+            .await;
+            if let Ok(storage) = measured {
+                let _ = s.send(PrefInput::StorageMeasured(storage));
             }
         });
-    }
-
-    pub(super) fn on_storage_measured(&mut self, bodies: u64, files: u64, total: u64) {
-        self.storage = Some((bodies, files, total))
     }
 
     pub(super) fn on_remove_downloads(
@@ -130,7 +157,7 @@ impl Preferences {
         sender: ComponentSender<Self>,
         root: &adw::Window,
     ) {
-        let mut body = i18n("Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes.");
+        let mut body = i18n("Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged.");
         let accounts = crate::config::load().unwrap_or_default();
         if !crate::cache::pop3_accounts(&accounts).is_empty() {
             body.push_str("\n\n");
@@ -287,8 +314,15 @@ mod tests {
         assert_eq!(RENDERERS, ["", "vulkan", "gl", "cairo"]);
         assert_eq!(KEEP_DOWNLOADS_DAYS, [0, 365, 90, 30]);
         assert_eq!(storage_text(None), "Measuring…");
+        assert!(Storage {
+            bodies: 0,
+            files: 0,
+            total: 4096,
+            search_only: true
+        }
+        .removable());
         assert_eq!(
-            storage_text(Some((1000, 2000, 3000))),
+            storage_text(Some(Storage {bodies:1000,files:2000,total:3000,search_only:false})),
             "Messages 1.0\u{a0}kB, attachments 2.0\u{a0}kB. 3.0\u{a0}kB in all, with the message list."
         );
     }

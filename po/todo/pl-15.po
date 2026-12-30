@@ -14,6 +14,36 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "One message"
+msgid_plural "{n} messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Import All…"
+msgstr ""
+
+msgid "Search senders and subjects"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
+msgid "Icon"
+msgstr ""
+
+msgid "In place of the folder icon."
+msgstr ""
+
+msgid "Emoji…"
+msgstr ""
+
+msgid "Symbol…"
+msgstr ""
+
+msgid "Move down the list without opening"
+msgstr ""
+
 msgid "Move up the list without opening"
 msgstr ""
 
@@ -298,34 +328,3 @@ msgid_plural "{n} rows have no address and are left out."
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "Send {n} Message"
-msgid_plural "Send {n} Messages"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Choose a CSV File"
-msgstr ""
-
-msgid "CSV files"
-msgstr ""
-
-msgid "The file could not be read: {error}"
-msgstr ""
-
-msgid "No Matching Messages"
-msgstr ""
-
-msgid "No message here passes the filters."
-msgstr ""
-
-#. The scope button beside it says where it looks.
-msgid "Search…"
-msgstr ""
-
-msgid "Searching the server…"
-msgstr ""
-
-msgid "Has Attachments"
-msgstr ""

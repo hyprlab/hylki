@@ -90,8 +90,37 @@ CREATE TABLE IF NOT EXISTS bodies (
     folder_path TEXT NOT NULL,
     uid         INTEGER NOT NULL,
     body        TEXT NOT NULL,
+    retained    INTEGER NOT NULL DEFAULT 4,
     PRIMARY KEY (account_id, folder_path, uid)
 );
+-- A covering index avoids reading large bodies to check their offline level.
+CREATE INDEX IF NOT EXISTS body_levels ON bodies (account_id, folder_path, uid, retained);
+-- Snapshot the upper bound once. A fresh cache has no old bodies.
+CREATE TABLE IF NOT EXISTS inline_backfill AS
+    SELECT rowid AS last FROM bodies ORDER BY rowid DESC LIMIT 1;
+-- Only the body references belong to an account. Each occurrence
+-- records a byte offset in the shortened HTML, never a sender-chosen key.
+CREATE TABLE IF NOT EXISTS inline_images (
+    id         INTEGER PRIMARY KEY,
+    digest     BLOB NOT NULL,
+    data       BLOB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS inline_images_by_digest ON inline_images (digest);
+CREATE TABLE IF NOT EXISTS body_images (
+    account_id  INTEGER NOT NULL,
+    folder_path TEXT NOT NULL,
+    uid         INTEGER NOT NULL,
+    offset      INTEGER NOT NULL,
+    image_id    INTEGER NOT NULL REFERENCES inline_images(id),
+    PRIMARY KEY (account_id, folder_path, uid, offset),
+    FOREIGN KEY (account_id, folder_path, uid) REFERENCES bodies
+        ON UPDATE CASCADE ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS body_images_by_image ON body_images (image_id);
+CREATE TRIGGER IF NOT EXISTS body_image_gone AFTER DELETE ON body_images BEGIN
+    DELETE FROM inline_images WHERE id = old.image_id
+        AND NOT EXISTS (SELECT 1 FROM body_images WHERE image_id = old.image_id);
+END;
 CREATE TABLE IF NOT EXISTS sender_checks (
     account_id  INTEGER NOT NULL,
     folder_path TEXT NOT NULL,
@@ -186,6 +215,13 @@ CREATE TABLE IF NOT EXISTS account_owner (
     account_id INTEGER PRIMARY KEY,
     email      TEXT    NOT NULL
 );
+-- A reduction can finish just before the app quits or a writer blocks VACUUM.
+CREATE TABLE IF NOT EXISTS pending_compaction (id INTEGER PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS account_storage (
+    account_id INTEGER PRIMARY KEY,
+    content    INTEGER NOT NULL CHECK (content BETWEEN 0 AND 4),
+    files      INTEGER NOT NULL
+);
 -- The words of each body on disk, for search (#509), by the body's rowid.
 -- No copy of the text is kept; a body that goes takes its row with it.
 CREATE VIRTUAL TABLE IF NOT EXISTS body_text USING fts5(
@@ -194,6 +230,9 @@ CREATE VIRTUAL TABLE IF NOT EXISTS body_text USING fts5(
 CREATE TRIGGER IF NOT EXISTS body_text_gone AFTER DELETE ON bodies BEGIN
     DELETE FROM body_text WHERE rowid = old.rowid;
 END;
+-- Revisit only bodies already on disk when the new word breaks arrive.
+CREATE TABLE IF NOT EXISTS word_backfill AS
+    SELECT rowid AS last FROM bodies ORDER BY rowid DESC LIMIT 1;
 -- The mail of an account copied to On This Computer (#552), by Message-ID,
 -- or where it has none by its place. The local tree keeps the same list,
 -- which fills this table again after the cache is dropped.
@@ -251,7 +290,8 @@ CREATE TABLE IF NOT EXISTS pgp_peers (
 /// Every table whose rows belong to one account, by `account_id`. An account's
 /// id is its place in the account list, so `Cache::claim_accounts` moves
 /// these rows when the places change.
-pub(super) const ACCOUNT_TABLES: [&str; 16] = [
+pub(super) const ACCOUNT_TABLES: [&str; 17] = [
+    "account_storage",
     "folders",
     "imap_hierarchy",
     "refs_repair",

@@ -17,6 +17,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Move down the list without opening"
+msgstr ""
+
+msgid "Move up the list without opening"
+msgstr ""
+
+msgid "Expand every message of the conversation"
+msgstr ""
+
+msgid "Collapse every message of the conversation"
+msgstr ""
+
+msgid "Open every conversation in the list"
+msgstr ""
+
+msgid "Fold every conversation in the list"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
+msgid "Go forward again"
+msgstr ""
+
+msgid "Star or remove star"
+msgstr ""
+
 msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 
@@ -293,31 +320,4 @@ msgid "Off, a conversation’s messages show only in the reading pane."
 msgstr ""
 
 msgid "In the one-line list, under the message each one answers."
-msgstr ""
-
-msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
-msgstr ""
-
-msgid "While it is on, the message list and the reader follow this page in place of their own settings."
-msgstr ""
-
-msgid "Also play while the window is in front"
-msgstr ""
-
-msgid "Show Recently Read button"
-msgstr ""
-
-msgid "Show actions in the message list"
-msgstr ""
-
-msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
-msgstr ""
-
-msgid "Off, only the chevron or a double click folds an account."
 msgstr ""

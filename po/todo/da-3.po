@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "That key is not in your keyring."
+msgstr ""
+
+msgid "The server did not answer."
+msgstr ""
+
+msgid "The server’s answer is not LDAP."
+msgstr ""
+
+msgid "Decrypted with your certificate."
+msgstr ""
+
+msgid "gpgsm is not installed, so this message cannot be read."
+msgstr ""
+
+msgid "gpg-agent is not running, so the message cannot be decrypted."
+msgstr ""
+
+msgid "Wrong passphrase for the S/MIME certificate for {address}."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} could not decrypt this message: {reason}."
+msgstr ""
+
+msgid "Encrypted to a certificate you do not have."
+msgstr ""
+
 msgid "The encrypted message is damaged."
 msgstr ""
 
@@ -293,31 +320,4 @@ msgid "Disconnect"
 msgstr ""
 
 msgid "Connect…"
-msgstr ""
-
-msgid "Could not sign in: {e}"
-msgstr ""
-
-msgid "Tasks"
-msgstr ""
-
-msgid "Show tasks in the calendar"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
-msgstr ""
-
-msgid "Show completed tasks"
-msgstr ""
-
-msgid "Show overdue tasks on today"
-msgstr ""
-
-msgid "Disabled when tasks are not shown in the calendar"
-msgstr ""
-
-msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
 msgstr ""

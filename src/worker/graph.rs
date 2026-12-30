@@ -265,8 +265,18 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 message_id,
                 path,
                 uid,
-            } => self.on_load_body(message_id, path, uid).await,
-            MailRequest::LoadBodies { items, path } => self.on_load_bodies(items, path).await,
+            } => {
+                self.on_load_bodies(&path, &[(message_id, uid)], false)
+                    .await
+            }
+            MailRequest::LoadOriginal {
+                message_id,
+                path,
+                uid,
+            } => self.on_load_bodies(&path, &[(message_id, uid)], true).await,
+            MailRequest::LoadBodies { items, path } => {
+                self.on_load_bodies(&path, &items, false).await
+            }
             MailRequest::LoadSource {
                 message_id,
                 path,

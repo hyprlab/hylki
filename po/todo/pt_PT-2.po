@@ -60,6 +60,33 @@ msgctxt "group by"
 msgid "Participants"
 msgstr ""
 
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid "Keep message details and previews. Remove cached bodies and their search data."
+msgstr ""
+
+msgid "Keep a searchable index of message text. Connect to read messages. The index can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid "Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid "Read and search offline with formatting and images included in the message."
+msgstr ""
+
 msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
@@ -297,32 +324,4 @@ msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
 
 msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
-msgstr ""
-
-msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "Forget Passphrase"
-msgstr ""
-
-msgid "Off leaves only the unified section."
-msgstr ""
-
-#. Above every group, as it is about them all.
-msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
-msgstr ""
-
-msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-
-msgid "Press a key for “{action}”."
 msgstr ""

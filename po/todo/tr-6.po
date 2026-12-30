@@ -14,6 +14,47 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "second to last"
+msgstr ""
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Every day"
+msgid_plural "Every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every week"
+msgid_plural "Every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every month"
+msgid_plural "Every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every year"
+msgid_plural "Every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every hour"
+msgid_plural "Every {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every second"
+msgid_plural "Every {n} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Every weekday"
 msgstr ""
 
@@ -299,31 +340,4 @@ msgid "Download password (leave empty to generate one)"
 msgstr ""
 
 msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
-msgstr ""
-
-msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr ""
-
-msgid "Each message would need its recipient’s key. Turn off encryption to merge."
-msgstr ""
-
-msgid "Insert merge field"
-msgstr ""
-
-msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
-msgstr ""
-
-msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
-msgstr ""
-
-msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
-msgstr ""
-
-msgid "OpenPGP Key"
-msgstr ""
-
-msgid "In Sequoia’s key store"
-msgstr ""
-
-msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
 msgstr ""

@@ -86,7 +86,17 @@ pub(super) fn parse(html: &str) -> Vec<Node> {
 /// for each block and `<br>`, whitespace collapsed as a browser does
 /// outside `<pre>`, each line trimmed, and at most one blank line in a row.
 pub(crate) fn plain_text(html: &str) -> String {
-    fn walk(nodes: &[Node], pre: bool, out: &mut String) {
+    text_content(html, false)
+}
+
+/// A readable offline copy also needs indentation, link destinations and
+/// image descriptions. Previews omit these to keep the list compact.
+pub(crate) fn offline_text(html: &str) -> String {
+    text_content(html, true)
+}
+
+fn text_content(html: &str, offline: bool) -> String {
+    fn walk(nodes: &[Node], pre: bool, offline: bool, out: &mut String) {
         for node in nodes {
             match node {
                 Node::Text(t) if pre => out.push_str(t),
@@ -106,7 +116,24 @@ pub(crate) fn plain_text(html: &str) -> String {
                     if block && !out.is_empty() && !out.ends_with('\n') {
                         out.push('\n');
                     }
-                    walk(&e.children, pre || e.name == "pre", out);
+                    let plain = offline && e.attr("class") == Some("hylki-plain");
+                    let start = out.len();
+                    walk(&e.children, pre || plain || e.name == "pre", offline, out);
+                    if offline && e.name == "img" {
+                        out.push_str(e.attr("alt").unwrap_or_default());
+                    }
+                    if offline && e.name == "a" {
+                        let href = e.attr("href").unwrap_or_default().trim();
+                        let text = out[start..].trim();
+                        if !text.is_empty()
+                            && text != href
+                            && (href.starts_with("https://") || href.starts_with("http://"))
+                        {
+                            out.push_str(" (");
+                            out.push_str(href);
+                            out.push(')');
+                        }
+                    }
                     if block {
                         out.push_str(if e.name == "p" { "\n\n" } else { "\n" });
                     }
@@ -115,13 +142,17 @@ pub(crate) fn plain_text(html: &str) -> String {
         }
     }
     let mut text = String::new();
-    walk(&parse(html), false, &mut text);
+    let pre = offline && crate::mail::quote::body_is_pre_wrap(html);
+    walk(&parse(html), pre, offline, &mut text);
     let mut out = String::new();
     let mut blank = false;
-    for line in text
-        .lines()
-        .map(|l| l.trim_matches(|c: char| c == ' ' || c == '\u{a0}'))
-    {
+    for line in text.lines() {
+        let space = |c| c == ' ' || c == '\u{a0}';
+        let line = if offline {
+            line.trim_end_matches(space)
+        } else {
+            line.trim_matches(space)
+        };
         if line.is_empty() {
             if !blank && !out.is_empty() {
                 out.push('\n');
@@ -133,5 +164,9 @@ pub(crate) fn plain_text(html: &str) -> String {
             blank = false;
         }
     }
-    out.trim().to_string()
+    if offline {
+        out.trim_end().to_string()
+    } else {
+        out.trim().to_string()
+    }
 }

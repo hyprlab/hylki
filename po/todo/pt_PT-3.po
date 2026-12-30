@@ -17,6 +17,34 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "Forget Passphrase"
+msgstr ""
+
+msgid "Off leaves only the unified section."
+msgstr ""
+
+#. Above every group, as it is about them all.
+msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
+msgstr ""
+
+msgid "Press a key for “{action}”. Backspace removes {key}."
+msgstr ""
+
+msgid "Press a key for “{action}”."
+msgstr ""
+
 msgid "Agents can also save copies, which are kept for a day."
 msgstr ""
 
@@ -24,6 +52,12 @@ msgid "While it is on, the message list and the reader follow this page in place
 msgstr ""
 
 msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
+msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
 msgstr ""
 
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
@@ -45,6 +79,15 @@ msgid "some of its messages could not be moved to Trash"
 msgstr ""
 
 msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
+msgid "Keep on this device"
+msgstr ""
+
+msgid "Keep attached files"
+msgstr ""
+
+msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
 msgstr ""
 
 msgid "Calendar accounts need Evolution Data Server, which is not running."

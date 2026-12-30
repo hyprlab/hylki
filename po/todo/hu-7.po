@@ -16,6 +16,37 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "an hour ago"
+msgstr ""
+
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Queued {ago}"
+msgstr ""
+
+msgid "(no recipients)"
+msgstr ""
+
+msgid "No read receipt yet"
+msgstr ""
+
+msgid "{who}, {when}"
+msgstr ""
+
+msgid "Read by {count} of {total}"
+msgstr ""
+
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
 msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
 
@@ -287,31 +318,4 @@ msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Kept on the server; change it in your provider’s webmail."
-msgstr ""
-
-msgid "Edit Alias"
-msgstr ""
-
-msgid "Add Alias"
-msgstr ""
-
-msgid "Default From address"
-msgstr ""
-
-msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
-msgstr ""
-
-msgid "Only when this server files sent mail in this account."
-msgstr ""
-
-msgid "Names that share an address send through this account’s server."
-msgstr ""
-
-msgid "Separate alternatives with commas."
-msgstr ""
-
-msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
-msgstr ""
-
-msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
 msgstr ""

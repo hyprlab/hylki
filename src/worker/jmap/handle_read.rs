@@ -14,11 +14,12 @@ use crate::worker::jmap::folders::{jmap_refresh_unread, refresh_jmap_folders};
 use crate::worker::jmap::index::{jmap_load_folder, jmap_sync_folder};
 use crate::worker::jmap::messages::{jmap_get_messages, jmap_query_ids};
 use crate::worker::jmap::ops::{jmap_fetch_raw, jmap_old_ids};
-use crate::worker::jmap::push::{jmap_deliver_body, serve_cached};
 use crate::worker::jmap::wire::{
     args, call, jmap_call, jmap_session, jmap_storage_quota, CAP_CORE, CAP_MAIL, CAP_QUOTA,
 };
+use crate::worker::lane::CachedBody;
 use crate::worker::render::attachments::attachments_of;
+use crate::worker::render::deliver_body;
 use crate::worker::{blocking, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
@@ -294,57 +295,40 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         emit(WorkerEvent::Status(String::new()));
     }
 
-    /// One message's body, from the cache or the blob.
-    pub(super) async fn on_load_body(&mut self, message_id: u32, path: String, uid: u32) {
+    /// A single message or a conversation. A copy for the composer skips
+    /// the reduced version already in the reader.
+    pub(super) async fn on_load_bodies(
+        &mut self,
+        path: &str,
+        items: &[(u32, u32)],
+        original: bool,
+    ) {
         let account_id = self.account_id;
         let account = &self.account;
-        let cache = &self.cache;
+        let cache = self.cache.as_ref();
         let state = &mut self.state;
         let emit = &self.emit;
-        if serve_cached(cache.as_ref(), account_id, &path, uid, message_id, emit) {
-            return;
-        }
-        let Some(s) = jmap_session(account, state, emit).await else {
-            return;
-        };
-        jmap_deliver_body(
-            &s,
-            (account_id, &account.email),
-            message_id,
-            &path,
-            uid,
-            cache.as_ref(),
-            state,
-            emit,
-        )
-        .await;
-    }
-
-    /// A conversation's bodies, from the cache or the blobs.
-    pub(super) async fn on_load_bodies(&mut self, items: Vec<(u32, u32)>, path: String) {
-        let account_id = self.account_id;
-        let account = &self.account;
-        let cache = &self.cache;
-        let state = &mut self.state;
-        let emit = &self.emit;
-        for (message_id, uid) in items {
-            if serve_cached(cache.as_ref(), account_id, &path, uid, message_id, emit) {
+        for &item @ (message_id, uid) in items {
+            if !original && CachedBody::Current.serve(cache, account_id, path, item, emit) {
                 continue;
             }
-            let Some(s) = jmap_session(account, state, emit).await else {
+            let Some(session) = jmap_session(account, state, emit).await else {
+                emit(WorkerEvent::BodyFailed {
+                    path: path.to_string(),
+                    message_id,
+                });
                 break;
             };
-            jmap_deliver_body(
-                &s,
+            let raw = jmap_fetch_raw(&session, state, path, uid).await;
+            deliver_body(
+                raw,
+                cache,
                 (account_id, &account.email),
-                message_id,
-                &path,
+                path,
                 uid,
-                cache.as_ref(),
-                state,
+                message_id,
                 emit,
-            )
-            .await;
+            );
         }
     }
 

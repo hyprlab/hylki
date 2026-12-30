@@ -140,7 +140,10 @@ impl AppModel {
         };
         // One message's body is asked for by something the user did: a
         // passphrase prompt cancelled before may be asked again (#792).
-        if matches!(req, MailRequest::LoadBody { .. }) {
+        if matches!(
+            req,
+            MailRequest::LoadBody { .. } | MailRequest::LoadOriginal { .. }
+        ) {
             crate::mail::pgp::new_open();
         }
         let taken = match &req {
@@ -194,7 +197,10 @@ impl AppModel {
         }) else {
             return;
         };
-        match cache.claim_for(&owners) {
+        match cache
+            .claim_for(&owners)
+            .and_then(|()| cache.configure_storage(&self.config))
+        {
             Ok(()) => self.cache = Some(cache),
             Err(e) => {
                 tracing::error!("cache: could not match the cached mail to the accounts: {e}");

@@ -5,7 +5,7 @@ use super::connect::connect_and_list;
 use super::{After, Emit, ImapWorker};
 use crate::i18n::i18n;
 use crate::worker::compose::build::restore_msgid_case;
-use crate::worker::lane::{related_from_cache, serve_cached_body, thread_summaries_with_members};
+use crate::worker::lane::{related_from_cache, thread_summaries_with_members, CachedBody};
 use crate::worker::outbox::{delete_queued, emit_outbox, schedule_send, send_failed};
 use crate::worker::preempt::yield_to_queued_reader;
 use crate::worker::{offline_text, MailRequest, WorkerEvent};
@@ -123,9 +123,8 @@ impl<E: Emit> ImapWorker<E> {
                 path,
                 uid,
             } => {
-                if cache.as_ref().is_some_and(|c| {
-                    serve_cached_body(c, account_id, path, *uid, *message_id, emit)
-                }) {
+                let item = (*message_id, *uid);
+                if CachedBody::Current.serve(cache.as_ref(), account_id, path, item, emit) {
                     return None; // already cached; no network needed
                 }
             }
@@ -133,11 +132,9 @@ impl<E: Emit> ImapWorker<E> {
                 // Serve every member the cache already has, and leave the rest
                 // for one fetch. A conversation reopened after its bodies were
                 // cached costs no network at all.
-                for (message_id, uid) in items {
-                    if !cache.as_ref().is_some_and(|c| {
-                        serve_cached_body(c, account_id, path, *uid, *message_id, emit)
-                    }) {
-                        pending_bodies.push((*message_id, *uid));
+                for &item in items {
+                    if !CachedBody::Current.serve(cache.as_ref(), account_id, path, item, emit) {
+                        pending_bodies.push(item);
                     }
                 }
                 if pending_bodies.is_empty() {
@@ -213,6 +210,15 @@ impl<E: Emit> ImapWorker<E> {
                 } else {
                     offline_text()
                 }),
+            });
+        }
+        if let MailRequest::LoadOriginal {
+            path, message_id, ..
+        } = &req
+        {
+            emit(WorkerEvent::BodyFailed {
+                path: path.clone(),
+                message_id: *message_id,
             });
         }
         // The preview in Attachments turns a spinner until it hears (#880).
@@ -350,6 +356,11 @@ impl<E: Emit> ImapWorker<E> {
                 self.on_load_messages(folder_id, path, background).await
             }
             MailRequest::LoadBody {
+                message_id,
+                path,
+                uid,
+            }
+            | MailRequest::LoadOriginal {
                 message_id,
                 path,
                 uid,

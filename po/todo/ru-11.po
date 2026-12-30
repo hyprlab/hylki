@@ -13,6 +13,45 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+#. Nothing wrong with the sign-in: the network or the keyring
+#. was not ready, at login most often (#790). The bar clears
+#. at the next sync that gets through.
+msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync."
+msgstr ""
+
+msgid "This account may not send from {address}. Your organization gives that right in Exchange."
+msgstr ""
+
+msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
+msgstr ""
+
+msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
+msgstr ""
+
+msgid "This server does not store tags, so they are kept on this computer only."
+msgstr ""
+
+msgid "Could not tag messages: {e}"
+msgstr ""
+
+msgid "Could not update messages: {e}"
+msgstr ""
+
+msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
+msgstr ""
+
+msgid "Could not move {len} message: {e}"
+msgid_plural "Could not move {len} messages: {e}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "On This Computer does not keep drafts: choose another From address"
+msgstr ""
+
 msgid "Message sent, but saving it to On This Computer failed: {e}"
 msgstr ""
 
@@ -109,6 +148,15 @@ msgid "SMTP port (default 587)"
 msgstr ""
 
 msgid "Delete signature"
+msgstr ""
+
+msgid "Keep on this device"
+msgstr ""
+
+msgid "Keep attached files"
+msgstr ""
+
+msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
 msgstr ""
 
 msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
@@ -286,10 +334,4 @@ msgid "A GNOME-native email client built with Rust and libadwaita."
 msgstr ""
 
 msgid "Email;Mail;IMAP;Calendar;CalDAV;"
-msgstr ""
-
-msgid "Hylki is an email client for the Linux desktop made to fit in with GNOME. It sends no telemetry or analytics. It is free software built to be both feature rich and beautiful. It works with IMAP, POP3, JMAP and Microsoft 365 accounts as well as iCloud, Gmail and Proton Bridge."
-msgstr ""
-
-msgid "Large files uploaded to your own Nextcloud, OneDrive, Dropbox or Seafile; a “Send with Hylki” entry in GNOME Files"
 msgstr ""

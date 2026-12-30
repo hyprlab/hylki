@@ -14,6 +14,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "This and Following"
+msgstr ""
+
+msgid "All Events"
+msgstr ""
+
+msgid "Edit…"
+msgstr ""
+
+msgid "Details…"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Invite People…"
+msgstr ""
+
+msgid "Email Attendees"
+msgstr ""
+
+msgid "New Event Here"
+msgstr ""
+
+msgid "No Events Found"
+msgstr ""
+
 msgid "Try other words."
 msgstr ""
 
@@ -296,35 +323,4 @@ msgid "More Details…"
 msgstr ""
 
 msgid "Lunch with Sam tomorrow at 12:30"
-msgstr ""
-
-msgid "Type what and when, then press Enter."
-msgstr ""
-
-msgid "New Event…"
-msgstr ""
-
-msgid "In {n} hour"
-msgid_plural "In {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "In {n} minute"
-msgid_plural "In {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{when}, at {time}"
-msgstr ""
-
-msgid "Now, until {time}"
-msgstr ""
-
-msgid "Every Day"
-msgstr ""
-
-msgid "Every Weekday"
-msgstr ""
-
-msgid "Every Week"
 msgstr ""

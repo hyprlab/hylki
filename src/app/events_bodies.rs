@@ -92,7 +92,10 @@ impl AppModel {
                 message_id,
                 path,
                 body,
-            } => self.on_body(account_id, message_id, path, body, sender),
+            } => match body {
+                Some(body) => self.on_body(account_id, message_id, path, body, sender),
+                None => self.cancel_copies(account_id, &path, message_id),
+            },
 
             AppMsg::Source {
                 account_id,
@@ -112,6 +115,7 @@ impl AppModel {
                 path,
                 message_id,
             } => {
+                self.cancel_copies(account_id, &path, message_id);
                 let key = self.event_key(account_id, &path, message_id);
                 if self.showing_gallery {
                     self.gallery.emit(GalleryInput::FetchFailed {
@@ -208,6 +212,7 @@ impl AppModel {
                 account_id,
                 path,
                 message_id,
+                found,
             } => {
                 // The mirror of NoAttachments: a message whose structure didn't
                 // advertise its attachments (an inline PDF, say — issue #9) is
@@ -229,6 +234,8 @@ impl AppModel {
                     if let Some(cached) = self.attachment_cache.get(&body_key(&message)).cloned() {
                         self.attachments = cached;
                         self.sync_attachment_drawer();
+                    } else if let Some(items) = found {
+                        self.on_attachments_arrived(account_id, path, message_id, items, sender);
                     } else if let Some(path) = self.resolve_folder_path(&message) {
                         self.attachments_loading = true;
                         self.send_to(
@@ -348,7 +355,7 @@ impl AppModel {
         // verification code.
         self.offer_code_from_body(key, &body);
         self.resume_auto_forwards(account_id, message_id, key, false);
-        if self.hand_body_to_waiter(account_id, message_id, &body, &sender) {
+        if self.hand_body_to_waiter(key, account_id, message_id, &body, &sender) {
             return;
         }
         self.show_arrived_body(key, account_id, message_id, &body, &sender);
@@ -368,6 +375,7 @@ impl AppModel {
     /// the reader has nothing more to do with it.
     fn hand_body_to_waiter(
         &mut self,
+        key: Option<BodyKey>,
         account_id: u32,
         message_id: u32,
         body: &str,
@@ -393,22 +401,18 @@ impl AppModel {
             }
             self.pending_template_insert = Some((composer_id, template));
         }
-        // Likewise a copy being edited as a new message: the body is
-        // in the cache now, so the second pass finds it there.
-        if let Some(pending) = self.pending_edit_as_new.take() {
-            if pending.account_id == account_id && pending.id == message_id {
+        // A background read can answer with a reduced copy before the
+        // original arrives. Only the full message can open the composer.
+        if !body.starts_with(crate::cache::REDUCED_BODY) {
+            let matches = |m: &Message| is_event_target(m, key, account_id, message_id);
+            if let Some(pending) = self.pending_edit_as_new.take_if(|m| matches(m)) {
                 self.edit_as_new(pending, sender);
                 return true;
             }
-            self.pending_edit_as_new = Some(pending);
-        }
-        // And a forward waiting on the body it quotes.
-        if let Some((pending, inline)) = self.pending_forward.take() {
-            if pending.account_id == account_id && pending.id == message_id {
+            if let Some((pending, inline)) = self.pending_forward.take_if(|(m, _)| matches(m)) {
                 self.forward(pending, inline, sender);
                 return true;
             }
-            self.pending_forward = Some((pending, inline));
         }
         // An event or a task made from it (#564); the reader may be
         // showing it too, so the body goes on.

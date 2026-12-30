@@ -16,6 +16,39 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Microsoft 365"
+msgstr ""
+
+msgid "Search the organization directory"
+msgstr ""
+
+msgid "Suggests people from your organization as you type."
+msgstr ""
+
+msgid "Suggest only from this account"
+msgstr ""
+
+msgid "Suggestions come from the directory and this account’s mail only."
+msgstr ""
+
+msgid "Show sensitivity label names"
+msgstr ""
+
+msgid "Shows a label’s name when a message gives only its ID."
+msgstr ""
+
+msgid "Also in the right-click menu of its Folders heading."
+msgstr ""
+
+msgid "Follows the server’s own markings unless you pick a folder. Nothing already on the server moves."
+msgstr ""
+
+msgid "Save a copy of replies in"
+msgstr ""
+
+msgid "For Gmail and others that file sent mail themselves."
+msgstr ""
+
 msgid "Hidden folders are not synced. Hide one from its right-click menu in the sidebar."
 msgstr ""
 
@@ -288,37 +321,4 @@ msgid "Open messages in one window"
 msgstr ""
 
 msgid "A sidebar switches between them. Off opens a window for each."
-msgstr ""
-
-msgid "Find bar position"
-msgstr ""
-
-msgid "Space shows pictures and PDFs in Sushi"
-msgstr ""
-
-msgid "Message Header"
-msgstr ""
-
-msgid "Show account in message header"
-msgstr ""
-
-msgid "The account a message is in, above its subject."
-msgstr ""
-
-msgid "Off shows the icons alone."
-msgstr ""
-
-msgid "Show Light / Dark Mode switch"
-msgstr ""
-
-msgid "Shown in the message header and the composer."
-msgstr ""
-
-msgid "Fonts and Colors"
-msgstr ""
-
-msgid "The font below replaces the sender’s."
-msgstr ""
-
-msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
 msgstr ""

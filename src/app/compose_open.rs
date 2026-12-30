@@ -296,16 +296,21 @@ impl AppModel {
     /// lacks: its body first, then its attachments. True when a request
     /// went out; the caller holds `m` until the answer re-enters.
     pub(super) fn fetch_for_copy(&self, m: &Message) -> bool {
-        if m.body.is_empty() {
+        let reduced = m.body.starts_with(crate::cache::REDUCED_BODY);
+        if m.body.is_empty() || reduced {
             if let Some(path) = self.resolve_folder_path(m) {
                 self.send_to(
                     m.account_id,
-                    MailRequest::LoadBody {
+                    MailRequest::LoadOriginal {
                         message_id: m.id,
                         path,
                         uid: m.uid,
                     },
                 );
+                return true;
+            }
+            if reduced {
+                self.notice_error(crate::i18n::i18n("Could not load the formatted message."));
                 return true;
             }
         }

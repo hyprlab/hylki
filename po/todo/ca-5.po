@@ -14,6 +14,34 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "signs"
+msgstr ""
+
+msgid "encrypts"
+msgstr ""
+
+msgid "authenticates"
+msgstr ""
+
+msgid "No usage set"
+msgstr ""
+
+msgid "The signing key is not for {addr}, the address this message is from, so the signature does not show who sent it."
+msgstr ""
+
+msgid "The passphrase prompt was cancelled. Open the message again to decrypt it."
+msgstr ""
+
+#. gpg counts it as a missing key too.
+msgid "Wrong passphrase, so the message was not decrypted."
+msgstr ""
+
+msgid "Signing key {id} came with the sender’s mail or from their domain, not from your keyring; check its fingerprint with the sender before trusting it."
+msgstr ""
+
+msgid "OpenPGP v{version}"
+msgstr ""
+
 msgid "{uid} ({id}, Sequoia)"
 msgstr ""
 
@@ -294,31 +322,4 @@ msgid "The files could not be written: {e}"
 msgstr ""
 
 msgid "{n} MB"
-msgstr ""
-
-msgid "The server’s answer could not be read."
-msgstr ""
-
-msgid "Nothing answers at that address. Check that the server is running."
-msgstr ""
-
-msgid "The server’s name could not be found."
-msgstr ""
-
-msgid "The server’s address is not valid."
-msgstr ""
-
-msgid "The server could not be reached: {e}"
-msgstr ""
-
-msgid "The server did not accept the username and key."
-msgstr ""
-
-msgid "The message is too long for the server."
-msgstr ""
-
-msgid "The server refused the request (error {code})."
-msgstr ""
-
-msgid "LanguageTool is not available for this computer."
 msgstr ""

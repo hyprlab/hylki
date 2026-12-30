@@ -183,7 +183,6 @@ pub(in crate::worker) fn cache_rewritten(
 ) {
     let items = extract_attachments(raw);
     c.save_attachments(account_id, path, uid, &items);
-    c.mark_attachments_checked(account_id, path, uid);
     c.set_has_attachment(account_id, path, uid, !items.is_empty());
     let metas: Vec<crate::models::AttachmentMeta> = items
         .iter()

@@ -14,6 +14,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
+msgstr ""
+
+msgid "LDAP Directory"
+msgstr ""
+
+msgid "Off removes it from the sidebar."
+msgstr ""
+
+msgid "Look again for address books"
+msgstr ""
+
+msgid "Add Address Book…"
+msgstr ""
+
+msgid "New Contacts"
+msgstr ""
+
+msgid "Save new contacts in"
+msgstr ""
+
+msgid "Unless another is picked when the contact is made."
+msgstr ""
+
+msgid "In Mail"
+msgstr ""
+
 msgid "Show names from Contacts"
 msgstr ""
 
@@ -321,34 +348,4 @@ msgid "Place pictures where the cursor is and attach the other files"
 msgstr ""
 
 msgid "One Color"
-msgstr ""
-
-msgid "One message"
-msgid_plural "{n} messages"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Import All…"
-msgstr ""
-
-msgid "Search senders and subjects"
-msgstr ""
-
-msgid "{sender}, {subject}, {date}"
-msgstr ""
-
-msgid "Icon"
-msgstr ""
-
-msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
-msgstr ""
-
-msgid "Move down the list without opening"
 msgstr ""

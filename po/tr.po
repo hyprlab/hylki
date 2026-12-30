@@ -412,6 +412,9 @@ msgstr "Yazdır…"
 msgid "New Message"
 msgstr "Yeni İleti"
 
+msgid "Could not load the formatted message."
+msgstr ""
+
 msgid "That is not a web address."
 msgstr ""
 
@@ -1500,6 +1503,9 @@ msgstr "Tüm etiketleri kaldır"
 msgid "Send the message you are writing"
 msgstr "Yazdığın iletiyi gönder"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Dosya ekle"
 
@@ -1905,9 +1911,6 @@ msgstr "Gönderen, konu veya hesaba göre ara"
 
 msgid "(no subject)"
 msgstr "(konu yok)"
-
-msgid "Could not load the formatted message."
-msgstr ""
 
 msgid "Forwarded message"
 msgstr "İletilen ileti"
@@ -2518,6 +2521,42 @@ msgstr "Son Tarih"
 
 msgid "Date"
 msgstr "Tarih"
+
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Plain text"
+msgstr "Düz metin"
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid ""
+"Keep message details and previews. Remove cached bodies and their search "
+"data."
+msgstr ""
+
+msgid ""
+"Keep a searchable index of message text. Connect to read messages. The index "
+"can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline with formatting and images included in the message."
+msgstr ""
 
 msgid "Newest messages"
 msgstr "En yeni iletiler"
@@ -5269,6 +5308,7 @@ msgstr ""
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Görünüm"
 
@@ -5780,9 +5820,6 @@ msgstr "Markdown"
 
 msgid "HTML source"
 msgstr "HTML kaynağı"
-
-msgid "Plain text"
-msgstr "Düz metin"
 
 msgid "Format as you type; it is sent as HTML"
 msgstr "Yazarken biçimlendir; ileti HTML olarak gönderilir"
@@ -9335,15 +9372,17 @@ msgid ""
 msgstr ""
 "İletiler {bodies}, ekler {files}. İleti listesiyle birlikte toplam {total}."
 
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
 msgid "Could Not Install the Extension"
 msgstr "Eklenti kurulamadı"
 
 msgid ""
-"Mail and attachments on this computer are removed and fetched again when "
-"opened. Nothing on the server changes."
+"Remove downloaded bodies, their search data and attached files from this "
+"computer. The message list stays. Syncing can download the mail again. Mail "
+"on the server stays unchanged."
 msgstr ""
-"Bu bilgisayardaki postalar ve ekler kaldırılır, açıldığında yeniden alınır. "
-"Sunucudaki hiçbir şey değişmez."
 
 msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
@@ -9519,8 +9558,6 @@ msgstr "Ekle"
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 
@@ -10127,9 +10164,6 @@ msgstr "Eşitleniyor…"
 msgid "Could not fetch mail: {e}"
 msgstr "Postalar alınamadı: {e}"
 
-msgid "Could not load message: {e}"
-msgstr "İleti yüklenemedi: {e}"
-
 msgid "Could not load attachments: {e}"
 msgstr "Ekler yüklenemedi: {e}"
 
@@ -10246,6 +10280,9 @@ msgstr "{path} yüklenemedi: {e}"
 
 msgid "This message was moved or deleted on the server."
 msgstr "Bu ileti sunucuda taşındı veya silindi."
+
+msgid "Could not load message: {e}"
+msgstr "İleti yüklenemedi: {e}"
 
 msgid "Could not load conversation: {e}"
 msgstr "Konuşma yüklenemedi: {e}"
@@ -10707,11 +10744,16 @@ msgstr "Postaları önbellekte tut"
 msgid "Leaves out Trash, Junk and Drafts."
 msgstr "Çöp Kutusu, Gereksizler ve Taslaklar hariç tutulur."
 
-msgid "Include attachments"
-msgstr "Ekleri dahil et"
+msgid "Keep on this device"
+msgstr ""
 
-msgid "Can consume a lot of hard drive space."
-msgstr "Çok fazla sabit disk alanı tüketebilir."
+msgid "Keep attached files"
+msgstr ""
+
+msgid ""
+"Keep files listed as attachments for offline use. This includes photos "
+"listed as files."
+msgstr ""
 
 msgid "Copy mail to On This Computer"
 msgstr "Postaları Bu Bilgisayarda konumuna kopyala"
@@ -11533,6 +11575,3 @@ msgstr ""
 
 msgid "The unified inbox in light mode"
 msgstr "Açık kipte birleşik gelen kutusu"
-
-msgid "Hyprlab"
-msgstr "Hyprlab"
