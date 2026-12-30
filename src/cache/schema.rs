@@ -92,6 +92,32 @@ CREATE TABLE IF NOT EXISTS bodies (
     body        TEXT NOT NULL,
     PRIMARY KEY (account_id, folder_path, uid)
 );
+-- Snapshot the upper bound once. A fresh cache has no old bodies.
+CREATE TABLE IF NOT EXISTS inline_backfill AS
+    SELECT rowid AS last FROM bodies ORDER BY rowid DESC LIMIT 1;
+-- Only the body references belong to an account. Each occurrence
+-- records a byte offset in the shortened HTML, never a sender-chosen key.
+CREATE TABLE IF NOT EXISTS inline_images (
+    id         INTEGER PRIMARY KEY,
+    digest     BLOB NOT NULL,
+    data       BLOB NOT NULL
+);
+CREATE INDEX IF NOT EXISTS inline_images_by_digest ON inline_images (digest);
+CREATE TABLE IF NOT EXISTS body_images (
+    account_id  INTEGER NOT NULL,
+    folder_path TEXT NOT NULL,
+    uid         INTEGER NOT NULL,
+    offset      INTEGER NOT NULL,
+    image_id    INTEGER NOT NULL REFERENCES inline_images(id),
+    PRIMARY KEY (account_id, folder_path, uid, offset),
+    FOREIGN KEY (account_id, folder_path, uid) REFERENCES bodies
+        ON UPDATE CASCADE ON DELETE CASCADE
+) WITHOUT ROWID;
+CREATE INDEX IF NOT EXISTS body_images_by_image ON body_images (image_id);
+CREATE TRIGGER IF NOT EXISTS body_image_gone AFTER DELETE ON body_images BEGIN
+    DELETE FROM inline_images WHERE id = old.image_id
+        AND NOT EXISTS (SELECT 1 FROM body_images WHERE image_id = old.image_id);
+END;
 CREATE TABLE IF NOT EXISTS sender_checks (
     account_id  INTEGER NOT NULL,
     folder_path TEXT NOT NULL,

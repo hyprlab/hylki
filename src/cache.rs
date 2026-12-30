@@ -19,6 +19,7 @@ mod draft_copies;
 mod flags;
 mod gallery;
 mod gallery_versions;
+mod inline_images;
 mod local_copies;
 mod messages;
 mod offline;
