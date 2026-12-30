@@ -227,7 +227,7 @@ pub(crate) struct Preferences {
     editor_page: &'static str,
     /// What downloaded mail takes up (#394): message bodies, attachment
     /// files and the whole cache file, in bytes; `None` while measuring.
-    storage: Option<(u64, u64, u64)>,
+    storage: Option<system::Storage>,
     /// The GNOME Files extension (#188): installed, loaded, loader present.
     nautilus: crate::desktop::nautilus_ext::State,
     /// The terminal command that installs the nautilus-python package on
@@ -564,11 +564,7 @@ impl Component for Preferences {
             PrefInput::ChangeLanguage(i) => self.on_change_language(i, sender),
             PrefInput::NautilusInstall => self.on_nautilus_install(root),
             PrefInput::MeasureStorage => self.on_measure_storage(sender),
-            PrefInput::StorageMeasured {
-                bodies,
-                files,
-                total,
-            } => self.on_storage_measured(bodies, files, total),
+            PrefInput::StorageMeasured(storage) => self.storage = Some(storage),
             PrefInput::RemoveDownloads => self.on_remove_downloads(sender, root),
             PrefInput::RemoveDownloadsNow => self.on_remove_downloads_now(sender),
             PrefInput::ChangeKeepDownloads(idx) => self.on_change_keep_downloads(idx, sender),

@@ -16,6 +16,52 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Open Anyway"
+msgstr ""
+
+#. No Flatseal toggle can help here: portal access is not a
+#. permission, and the failure is inside the portal's own launcher.
+#. Offer the steps that actually work.
+msgid ""
+"The desktop portal reported: {error}\n"
+"\n"
+"• Download the file, then open it from Files\n"
+"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+#. Deliberately counts messages, not attachments: until a message has
+#. been described there is no telling how many files it holds.
+msgid "Indexing {n} message…"
+msgid_plural "Indexing {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} version"
+msgid_plural "{n} versions"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Version {n}"
+msgstr ""
+
+msgid "No preview available"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Group file versions"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Sort and filter attachments"
+msgstr ""
+
 msgid "Size"
 msgstr ""
 
@@ -291,37 +337,4 @@ msgid "End repeat"
 msgstr ""
 
 msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Last day"
-msgstr ""
-
-msgid "Times"
-msgstr ""
-
-msgid "Alert"
-msgstr ""
-
-msgid "Second alert"
-msgstr ""
-
-msgid "Show as"
-msgstr ""
-
-msgid "Busy"
-msgstr ""
-
-msgid "Free"
-msgstr ""
-
-msgid "Status"
-msgstr ""
-
-msgid "Confirmed"
-msgstr ""
-
-msgid "Tentative"
 msgstr ""

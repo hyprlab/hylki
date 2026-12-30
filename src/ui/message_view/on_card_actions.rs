@@ -96,7 +96,9 @@ impl MessageView {
         let key = (m.account_id, m.id);
         let swapped = self.plain_text.contains_key(&key);
         let encrypted = self.encrypted(key);
-        let version = crate::worker::is_plain_version(&m.body);
+        let version = crate::worker::is_plain_version(&m.body)
+            || (m.body.starts_with(crate::cache::REDUCED_BODY)
+                && crate::mail::quote::body_is_plain_text(&m.body));
         let to_plain = match (swapped, version) {
             (true, opened_plain) => Some(opened_plain),
             // Decrypted only for the reader: the formatted version would

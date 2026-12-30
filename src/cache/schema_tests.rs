@@ -219,7 +219,7 @@ INSERT INTO messages (account_id, folder_path, uid, from_name, from_addr, subjec
     (1, 'INBOX', 4, 'Di', 'di@x', 'Plain', '', 400, 1, 0, 0, 'Encrypted message'),
     (1, 'INBOX', 5, 'Ed', 'ed@x', 'Plain', '', 500, 1, 0, 0, 'Hello there');
 INSERT INTO local_tags VALUES (1, 'a@x', 'later');
-INSERT INTO bodies VALUES (1, 'INBOX', 1, 'b1'), (1, 'INBOX', 2, 'b2'), (1, 'INBOX', 3, 'b3'), (1, 'INBOX', 5, 'b5');
+INSERT INTO bodies (account_id, folder_path, uid, body) VALUES (1, 'INBOX', 1, 'b1'), (1, 'INBOX', 2, 'b2'), (1, 'INBOX', 3, 'b3'), (1, 'INBOX', 5, 'b5');
 INSERT INTO sender_checks (account_id, folder_path, uid, trust, summary, findings, pgp) VALUES
     (1, 'INBOX', 1, 'pass', '', '', ''),
     (1, 'INBOX', 2, 'suspicious', '', '', ''),

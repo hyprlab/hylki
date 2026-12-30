@@ -16,6 +16,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
+msgid "No email address"
+msgstr ""
+
+msgid "No one is in this group yet."
+msgstr ""
+
+msgid "Changed in the app it came from"
+msgstr ""
+
+msgid "Its members are listed by contact, which cannot be edited here."
+msgstr ""
+
+msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
+msgstr ""
+
 msgid "Groups here hold addresses, so people with no email address are left out."
 msgstr ""
 
@@ -303,37 +337,4 @@ msgid "Select this row without opening it"
 msgstr ""
 
 msgid "Move to a folder"
-msgstr ""
-
-msgid "Undo the last action"
-msgstr ""
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-msgid "Load remote content"
-msgstr ""
-
-msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "Compose in a window"
-msgstr ""
-
-msgid "New message from a template"
-msgstr ""
-
-msgid "Show the keyboard shortcuts"
-msgstr ""
-
-msgid "Command palette: search actions, folders and tags"
-msgstr ""
-
-msgid "Command palette, actions only"
-msgstr ""
-
-msgid "Open a message or mbox file"
 msgstr ""

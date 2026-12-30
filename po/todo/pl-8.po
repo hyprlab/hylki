@@ -14,6 +14,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "This text is too long to send for translation."
+msgstr ""
+
+msgid "Mail"
+msgstr ""
+
+msgid "Use this account"
+msgstr ""
+
+msgid "Shared mailbox, opened with a GNOME Online Account"
+msgstr ""
+
+msgid "Paused: Mail is switched off for this account in GNOME Settings"
+msgstr ""
+
+msgid "Forward to"
+msgstr ""
+
+msgid "Stop Processing"
+msgstr ""
+
+msgid "forwards to {to}"
+msgstr ""
+
+msgid "marked as read"
+msgstr ""
+
 msgid "deleted for good"
 msgstr ""
 
@@ -254,6 +281,12 @@ msgstr ""
 msgid "Edit the signature’s HTML source"
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr ""
 
@@ -282,37 +315,4 @@ msgid "Not starred"
 msgstr ""
 
 msgid "Unread"
-msgstr ""
-
-msgid "Read"
-msgstr ""
-
-msgid "Has attachments"
-msgstr ""
-
-msgid "Tagged"
-msgstr ""
-
-msgid "Not tagged"
-msgstr ""
-
-msgid "Gmail label"
-msgstr ""
-
-msgid "Message preview"
-msgstr ""
-
-msgid "does not contain"
-msgstr ""
-
-msgid "is not"
-msgstr ""
-
-msgid "does not start with"
-msgstr ""
-
-msgid "does not end with"
-msgstr ""
-
-msgid "Edit Smart Folder"
 msgstr ""

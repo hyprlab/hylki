@@ -78,6 +78,9 @@ msgstr ""
 msgid "Show Formatted Text"
 msgstr ""
 
+msgid "Could not load the formatted message."
+msgstr ""
+
 msgid "That is not a web address."
 msgstr ""
 
@@ -339,7 +342,4 @@ msgid "Weeks"
 msgstr ""
 
 msgid "Months"
-msgstr ""
-
-msgid "Years"
 msgstr ""

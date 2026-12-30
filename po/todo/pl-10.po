@@ -14,6 +14,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "New Event Here"
+msgstr ""
+
+msgid "No Events Found"
+msgstr ""
+
+msgid "Try other words."
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Loading the calendar list"
+msgstr ""
+
+msgid "Could not read the calendars: {e}"
+msgstr ""
+
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Could not save the change to {calendar}: {e}"
 msgstr ""
 
@@ -292,43 +328,4 @@ msgid "Type what and when, then press Enter."
 msgstr ""
 
 msgid "New Event…"
-msgstr ""
-
-msgid "In {n} hour"
-msgid_plural "In {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "In {n} minute"
-msgid_plural "In {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{when}, at {time}"
-msgstr ""
-
-msgid "Now, until {time}"
-msgstr ""
-
-msgid "Every Day"
-msgstr ""
-
-msgid "Every Weekday"
-msgstr ""
-
-msgid "Every Week"
-msgstr ""
-
-msgid "Every 2 Weeks"
-msgstr ""
-
-msgid "Every Month"
-msgstr ""
-
-msgid "Every Year"
-msgstr ""
-
-msgid "Custom…"
 msgstr ""

@@ -24,7 +24,7 @@ mod render;
 mod tests;
 mod writer;
 
-pub(crate) use dom::plain_text;
+pub(crate) use dom::{offline_text, plain_text};
 pub(crate) use outgoing::{pretty_html, sanitize_outgoing};
 pub(crate) use pango::{looks_like_html, notes_markup};
 pub(crate) use render::to_html;

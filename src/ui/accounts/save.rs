@@ -74,7 +74,7 @@ impl AccountsWindow {
         // (GOA-driven) OAuth mechanism regardless of the Authentication combo.
         let editing_orig = self.editing.and_then(|i| self.accounts.get(i)).cloned();
         if let Some(orig) = &editing_orig {
-            keep_from_original(&mut account, orig);
+            keep_from_original(&mut account, orig, widgets.form.automatic_files.get());
         }
 
         // Only once Microsoft has approved the scopes; an account from
@@ -289,7 +289,13 @@ impl AccountsWindow {
 /// What an edit keeps from the account as it was: whether it is on, the
 /// one-time folder look, its GNOME Online Accounts link, and for an
 /// account from GNOME Online Accounts everything GNOME owns.
-fn keep_from_original(account: &mut AccountConfig, orig: &AccountConfig) {
+fn keep_from_original(account: &mut AccountConfig, orig: &AccountConfig, automatic_files: bool) {
+    // Changing only the period must not change an existing
+    // account's download behaviour or erase its opened files.
+    if automatic_files && account.offline_content == Some(crate::config::OfflineContent::Images) {
+        account.offline_content = None;
+        account.offline_attachments = false;
+    }
     account.enabled = orig.enabled;
     // The one-time look for Exchange's non-mail folders
     // (#239) stays done, or a folder brought back here
@@ -329,11 +335,34 @@ fn keep_from_original(account: &mut AccountConfig, orig: &AccountConfig) {
         kept.avatar = account.avatar.clone();
         kept.gravatar = account.gravatar;
         kept.in_unified = account.in_unified;
+        kept.search_documents = account.search_documents;
         kept.empty_junk_days = account.empty_junk_days;
         kept.empty_trash_days = account.empty_trash_days;
         kept.folder_sort = account.folder_sort;
         kept.folder_roles = account.folder_roles.clone();
         kept.hidden_folders = account.hidden_folders.clone();
         *account = kept;
+    }
+}
+
+#[test]
+fn a_period_change_alone_keeps_the_previous_attachment_policy() {
+    use crate::config::{blank_account, OfflineContent, OfflineMail};
+    for period in [OfflineMail::Newest, OfflineMail::Month] {
+        let mut orig = blank_account();
+        orig.offline_mail = period;
+        let mut edited = orig.clone();
+        edited.offline_mail = OfflineMail::All;
+        edited.offline_content = Some(OfflineContent::Images);
+        keep_from_original(&mut edited, &orig, true);
+        assert_eq!(edited.offline_content, None);
+        assert!(!edited.offline_attachments);
+        assert_eq!(edited.offline_mail, OfflineMail::All);
+
+        edited.offline_content = Some(OfflineContent::Images);
+        edited.offline_attachments = true;
+        keep_from_original(&mut edited, &orig, false);
+        assert_eq!(edited.offline_content, Some(OfflineContent::Images));
+        assert!(edited.offline_attachments);
     }
 }

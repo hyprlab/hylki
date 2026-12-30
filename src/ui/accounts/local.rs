@@ -53,7 +53,7 @@ pub(super) fn show_local_state(widgets: &AccountsWindowWidgets, local: bool) {
         group.set_visible(!local);
     }
     f.import_group.set_visible(local);
-    // Of Syncing, only the emptying of Junk and Trash applies.
+    // Local mail still has document search and automatic emptying.
     f.syncing_group.set_visible(true);
     for row in [
         f.offline_mail_row.upcast_ref::<gtk::Widget>(),
@@ -106,6 +106,7 @@ pub(super) fn show_local_state(widgets: &AccountsWindowWidgets, local: bool) {
         f.reply_copies_row.upcast_ref(),
         f.push_row.upcast_ref(),
         f.clean_lists_row.upcast_ref(),
+        f.offline_content_row.upcast_ref(),
         f.offline_attachments_row.upcast_ref(),
         f.goa_banner.upcast_ref(),
         f.quota_group.upcast_ref(),

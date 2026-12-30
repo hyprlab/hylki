@@ -15,7 +15,7 @@ const PICTURE_WIDTH: f64 = 1240.0;
 const PICTURE_HEIGHT_MAX: f64 = 4000.0;
 /// Fewer letters than this on a page is a page number or a header, not its
 /// content: it is a picture of something.
-const PAGE_TEXT_MIN: usize = 16;
+pub(crate) const PAGE_TEXT_MIN: usize = 16;
 
 /// Part of what a PDF holds, in page order.
 #[derive(Debug, PartialEq)]
@@ -46,7 +46,7 @@ pub(super) enum PdfError {
 
 /// Whether these bytes are a PDF: by what they hold, not what the sender
 /// called them. The format lets the mark come a little way in.
-pub(super) fn is_pdf(data: &[u8]) -> bool {
+pub(crate) fn is_pdf(data: &[u8]) -> bool {
     data[..data.len().min(1024)]
         .windows(5)
         .any(|w| w == b"%PDF-")
@@ -122,7 +122,7 @@ fn joined(parts: Vec<Part>) -> Vec<Part> {
 }
 
 /// A page drawn as a PNG; `None` when it comes out blank.
-fn page_picture(page: &poppler::Page) -> Option<Vec<u8>> {
+pub(crate) fn page_picture(page: &poppler::Page) -> Option<Vec<u8>> {
     let (w, h) = page.size();
     if w <= 0.0 || h <= 0.0 {
         return None;

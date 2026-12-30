@@ -36,15 +36,20 @@ pub(super) fn filed_here(table: &str, pop3: &[u32]) -> String {
 /// files one message under every label, and one download serves them all.
 /// The copies are found by Message-ID; left to itself, SQLite searched them
 /// by account, a scan of the mailbox for every message, minutes on 100,000.
-fn kept_in(table: &str) -> String {
+fn kept_in(table: &str, condition: &str) -> String {
+    let index = if table == "bodies" {
+        "INDEXED BY body_levels"
+    } else {
+        ""
+    };
     format!(
-        "(EXISTS (SELECT 1 FROM {table} t WHERE t.account_id = m.account_id \
-           AND t.folder_path = m.folder_path AND t.uid = m.uid) \
+        "(EXISTS (SELECT 1 FROM {table} t {index} WHERE t.account_id = m.account_id \
+           AND t.folder_path = m.folder_path AND t.uid = m.uid {condition}) \
          OR (m.message_id != '' AND EXISTS (SELECT 1 FROM messages s \
-           INDEXED BY messages_by_message_id JOIN {table} t \
+           INDEXED BY messages_by_message_id JOIN {table} t {index} \
            ON t.account_id = s.account_id AND t.folder_path = s.folder_path AND t.uid = s.uid \
            WHERE s.message_id = m.message_id AND s.account_id = m.account_id \
-           AND s.from_addr = m.from_addr AND s.ts = m.ts)))"
+           AND s.from_addr = m.from_addr AND s.ts = m.ts {condition})))"
     )
 }
 
@@ -79,14 +84,24 @@ impl Cache {
         if since.is_none() && !copy {
             return Vec::new();
         }
-        let missing = if attachments {
+        let Ok((content, files)) = self.storage(account_id, "") else {
+            return Vec::new();
+        };
+        let body = if content == crate::config::OfflineContent::List {
+            "0".to_string()
+        } else {
             format!(
-                "(NOT {} OR (m.has_attachment = 1 AND NOT {}))",
-                kept_in("bodies"),
-                kept_in("attachments_checked")
+                "NOT {}",
+                kept_in("bodies", &format!("AND t.retained >= {}", content as u32))
+            )
+        };
+        let missing = if attachments && files {
+            format!(
+                "({body} OR (m.has_attachment = 1 AND NOT {}))",
+                kept_in("attachments_checked", "")
             )
         } else {
-            format!("NOT {}", kept_in("bodies"))
+            body
         };
         let skipped = if skip.is_empty() {
             String::new()
@@ -209,7 +224,7 @@ impl Cache {
 
 #[cfg(test)]
 mod tests {
-    use super::super::test_util::{add_att, add_msg};
+    use super::super::test_util::add_msg;
     use super::*;
 
     /// List these folders for account 1, as its last folder listing did.
@@ -266,7 +281,7 @@ mod tests {
                 .len(),
             2
         );
-        c.mark_attachments_checked(1, "INBOX", 2);
+        c.save_attachments(1, "INBOX", 2, &[]);
         assert_eq!(
             c.offline_missing(1, Some(200), true, false, &skip, 10)
                 .len(),
@@ -381,8 +396,15 @@ mod tests {
         for (uid, ts) in [(1, 99), (2, 100)] {
             add_msg(&c, "INBOX", uid, "a", "subject", ts);
             c.save_body(1, "INBOX", uid, "body");
-            add_att(&c, "INBOX", uid, 0, "a.txt", b"file");
-            c.mark_attachments_checked(1, "INBOX", uid);
+            c.save_attachments(
+                1,
+                "INBOX",
+                uid,
+                &[crate::models::Attachment {
+                    name: "a.txt".into(),
+                    data: b"file".to_vec().into(),
+                }],
+            );
         }
 
         assert_eq!(c.remove_downloaded_sparing(100, &[], &[]).unwrap(), 1);
@@ -404,8 +426,15 @@ mod tests {
             for (folder, uid) in [(POP3_INBOX, 1), ("Archive", 2)] {
                 add_msg(&c, folder, uid, "a", "subject", 50);
                 c.save_body(1, folder, uid, "body");
-                add_att(&c, folder, uid, 0, "a.txt", b"file");
-                c.mark_attachments_checked(1, folder, uid);
+                c.save_attachments(
+                    1,
+                    folder,
+                    uid,
+                    &[crate::models::Attachment {
+                        name: "a.txt".into(),
+                        data: b"file".to_vec().into(),
+                    }],
+                );
             }
             c
         };

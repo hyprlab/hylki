@@ -7,9 +7,7 @@ use super::connect::connect_and_list;
 use super::folders::refresh_folder_names;
 use super::gmail::run_one_label_fill;
 use super::idle::{idle_wait, IdleOutcome};
-use super::prefetch::{
-    queue_attachment_prefetch, queue_body_prefetch, run_one_body_prefetch, run_one_prefetch,
-};
+use super::prefetch::prefetch_status;
 use super::retry::load_messages_retry;
 use super::sweep::{
     auto_empty_imap, clean_lists_imap, emit_body_hits, refresh_unread_counts, sent_resyncs,
@@ -43,6 +41,10 @@ impl<E: Emit> ImapWorker<E> {
         // for an unmetered one (#442).
         let net = crate::desktop::power::reaches(&self.account.imap_host);
         let ahead = net && !crate::desktop::power::saving_data();
+        let paused = ahead
+            && self.account.search_documents
+            && (!self.prefetch.bodies.is_empty() || !self.prefetch.files.is_empty())
+            && self.cache.as_ref().is_some_and(|c| c.documents_busy());
         if self.text_search.is_some() && net {
             // A search the user is waiting on (#509), before anything done
             // ahead of them.
@@ -57,7 +59,7 @@ impl<E: Emit> ImapWorker<E> {
                 Some(_) => self.search_server_folder().await,
                 None => self.connect_or_wait().await,
             }
-        } else if !self.body_prefetch.is_empty() && ahead {
+        } else if !self.prefetch.bodies.is_empty() && ahead && !paused {
             self.prefetch_one_body().await
         } else if let (true, true, Some(session)) =
             (self.folder_refresh_due, net, self.session.as_mut())
@@ -74,16 +76,20 @@ impl<E: Emit> ImapWorker<E> {
             Idle::Again
         } else if self.sweep_due && self.session.is_some() && net {
             self.sweep_unread().await
-        } else if !self.prefetch.is_empty() && ahead {
-            run_one_prefetch(
-                &mut self.prefetch,
-                &mut self.session,
-                &self.account,
-                self.account_id,
-                self.cache.as_ref(),
-                &self.emit,
-            )
-            .await;
+        } else if !self.prefetch.files.is_empty() && ahead && !paused {
+            self.prefetch
+                .run_one(
+                    &mut self.session,
+                    &self.account,
+                    self.account_id,
+                    self.cache.as_ref(),
+                    &mut self.offline,
+                    &self.emit,
+                )
+                .await;
+            (self.emit)(WorkerEvent::Status(prefetch_status(
+                self.prefetch.files.len(),
+            )));
             self.pending_resync = true;
             Idle::Again
         } else if !self.refs_repair.is_empty()
@@ -132,6 +138,11 @@ impl<E: Emit> ImapWorker<E> {
             } else {
                 self.keep_offline_batch().await
             }
+        } else if paused {
+            tokio::select! {
+                work = self.wait_for_request() => work,
+                _ = tokio::time::sleep(std::time::Duration::from_secs(5)) => Idle::Again,
+            }
         } else if self.push_enabled && self.session.is_some() && self.idle_folder.is_some() && net {
             self.idle_on_folder().await
         } else {
@@ -142,15 +153,13 @@ impl<E: Emit> ImapWorker<E> {
     /// Highest priority: get new mail's body cached so opening it is
     /// instant (no network wait).
     async fn prefetch_one_body(&mut self) -> Idle {
-        let interrupted_body = self.body_prefetch.front().cloned();
         let result = interrupt_read_for_reader(
-            run_one_body_prefetch(
-                &mut self.body_prefetch,
+            self.prefetch.run_one(
                 &mut self.session,
                 &self.account,
                 self.account_id,
                 self.cache.as_ref(),
-                &mut self.body_emitted,
+                &mut self.offline,
                 &self.emit,
             ),
             &mut self.rx,
@@ -158,11 +167,6 @@ impl<E: Emit> ImapWorker<E> {
         )
         .await;
         if result.is_none() {
-            if let Some(body) = interrupted_body {
-                if !self.body_prefetch.contains(&body) {
-                    self.body_prefetch.push_front(body);
-                }
-            }
             tracing::debug!(
                 account_id = self.account_id,
                 "body prefetch yielded to the reader"
@@ -305,9 +309,7 @@ impl<E: Emit> ImapWorker<E> {
             &mut self.rx,
             self.cache.as_ref(),
             &mut self.use_envelope,
-            &mut self.body_prefetch,
             &mut self.prefetch,
-            &self.body_emitted,
             &self.emit,
             1740,
         )
@@ -363,18 +365,13 @@ impl<E: Emit> ImapWorker<E> {
             if let Some(c) = self.cache.as_ref() {
                 c.upsert_messages(account_id, &fpath, &messages);
             }
-            queue_body_prefetch(
-                &mut self.body_prefetch,
-                &fpath,
-                &messages,
-                &self.body_emitted,
-            );
-            queue_attachment_prefetch(
-                &mut self.prefetch,
+            self.prefetch.queue(
+                &self.account,
+                account_id,
                 &fpath,
                 &messages,
                 self.cache.as_ref(),
-                account_id,
+                false,
             );
             emit_body_hits(
                 &mut self.session,

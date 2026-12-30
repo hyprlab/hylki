@@ -444,6 +444,9 @@ msgstr "Udskriv…"
 msgid "New Message"
 msgstr "Ny meddelelse"
 
+msgid "Could not load the formatted message."
+msgstr "Kunne ikke indlæse den formaterede meddelelse."
+
 msgid "That is not a web address."
 msgstr "Det er ikke en webadresse."
 
@@ -1520,6 +1523,9 @@ msgstr "Fjern alle mærkater"
 msgid "Send the message you are writing"
 msgstr "Send den meddelelse, du skriver"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Vedhæft filer"
 
@@ -1925,9 +1931,6 @@ msgstr "Søg efter afsender, emne eller konto"
 
 msgid "(no subject)"
 msgstr "(intet emne)"
-
-msgid "Could not load the formatted message."
-msgstr "Kunne ikke indlæse den formaterede meddelelse."
 
 msgid "Forwarded message"
 msgstr "Videresendt meddelelse"
@@ -2556,6 +2559,42 @@ msgstr "Forfaldsdato"
 
 msgid "Date"
 msgstr "Dato"
+
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Plain text"
+msgstr "Ren tekst"
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid ""
+"Keep message details and previews. Remove cached bodies and their search "
+"data."
+msgstr ""
+
+msgid ""
+"Keep a searchable index of message text. Connect to read messages. The index "
+"can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline with formatting and images included in the message."
+msgstr ""
 
 msgid "Newest messages"
 msgstr "Nyeste meddelelser"
@@ -4091,6 +4130,17 @@ msgstr "Følg indstillinger"
 msgid "On"
 msgstr "Til"
 
+msgid ""
+"The isolated document reader is unavailable. Turn off search to erase "
+"indexed words."
+msgstr ""
+
+msgid ""
+"Only digital PDF text is searchable. To search images and scans, install "
+"Tesseract and a language pack. Then restart Hylki. Turn off search to erase "
+"indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr "Åbnet med {email}, som skal have adgang til den i Exchange."
 
@@ -5309,6 +5359,7 @@ msgid "Off removes it from the sidebar and stops its reminders."
 msgstr ""
 "Ved deaktivering fjernes den fra sidepanelet, og dens påmindelser stoppes."
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Udseende"
 
@@ -5819,9 +5870,6 @@ msgstr "Markdown"
 
 msgid "HTML source"
 msgstr "HTML-kode"
-
-msgid "Plain text"
-msgstr "Ren tekst"
 
 msgid "Format as you type; it is sent as HTML"
 msgstr "Formatér, mens du skriver; sendes som HTML"
@@ -9401,15 +9449,17 @@ msgstr ""
 "Meddelelser {bodies}, vedhæftede filer {files}. {total} i alt, inklusive "
 "meddelelseslisten."
 
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
 msgid "Could Not Install the Extension"
 msgstr "Kunne ikke installere udvidelsen"
 
 msgid ""
-"Mail and attachments on this computer are removed and fetched again when "
-"opened. Nothing on the server changes."
+"Remove downloaded bodies, their search data and attached files from this "
+"computer. The message list stays. Syncing can download the mail again. Mail "
+"on the server stays unchanged."
 msgstr ""
-"Mail og vedhæftede filer på denne computer fjernes og hentes igen, når de "
-"åbnes. Intet ændres på serveren."
 
 msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
@@ -9588,8 +9638,6 @@ msgstr "Indsæt"
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 
@@ -10209,9 +10257,6 @@ msgstr "Synkroniserer…"
 msgid "Could not fetch mail: {e}"
 msgstr "Kunne ikke hente mail: {e}"
 
-msgid "Could not load message: {e}"
-msgstr "Kunne ikke indlæse meddelelsen: {e}"
-
 msgid "Could not load attachments: {e}"
 msgstr "Kunne ikke indlæse vedhæftede filer: {e}"
 
@@ -10331,6 +10376,9 @@ msgstr "Kunne ikke indlæse {path}: {e}"
 
 msgid "This message was moved or deleted on the server."
 msgstr "Denne meddelelse blev flyttet eller slettet på serveren."
+
+msgid "Could not load message: {e}"
+msgstr "Kunne ikke indlæse meddelelsen: {e}"
 
 msgid "Could not load conversation: {e}"
 msgstr "Kunne ikke indlæse samtalen: {e}"
@@ -10802,11 +10850,24 @@ msgstr "Bevar mail i cachen"
 msgid "Leaves out Trash, Junk and Drafts."
 msgstr "Udelader papirkurv, spam og kladder."
 
-msgid "Include attachments"
-msgstr "Medtag vedhæftede filer"
+msgid "Keep on this device"
+msgstr ""
 
-msgid "Can consume a lot of hard drive space."
-msgstr "Kan bruge meget diskplads."
+msgid "Keep attached files"
+msgstr ""
+
+msgid ""
+"Keep attached files and photos for offline use. Turn this off to save space. "
+"Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid ""
+"Read text on this device with Tesseract and Poppler. The search index can "
+"contain private words. Turn this off to erase these words."
+msgstr ""
 
 msgid "Copy mail to On This Computer"
 msgstr "Kopiér mail til På denne computer"
@@ -11638,6 +11699,3 @@ msgstr ""
 
 msgid "The unified inbox in light mode"
 msgstr "Den samlede indbakke i lys tilstand"
-
-msgid "Hyprlab"
-msgstr "Hyprlab"

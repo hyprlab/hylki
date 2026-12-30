@@ -14,6 +14,42 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Lock"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
+msgid "Check mark"
+msgstr ""
+
+msgid "Information"
+msgstr ""
+
+msgid "Warning"
+msgstr ""
+
+msgid "Question"
+msgstr ""
+
+msgid "Symbols"
+msgstr ""
+
+msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
+msgstr ""
+
+msgid "Region (empty for a global resource)"
+msgstr ""
+
+msgid "Translates a greeting to test the service."
+msgstr ""
+
+msgid "App language ({language})"
+msgstr ""
+
+msgid "Offer to translate"
+msgstr ""
+
 msgid "Messages in another language show a Translate button. The language is detected on this computer."
 msgstr ""
 
@@ -308,40 +344,4 @@ msgid "Encrypt by default"
 msgstr ""
 
 msgid "Mail to people who ask for the same is encrypted."
-msgstr ""
-
-msgid "Certificates are listed under Encryption in the sidebar."
-msgstr ""
-
-msgid "The Send menu turns it off for one message."
-msgstr ""
-
-msgid "Encrypt when possible"
-msgstr ""
-
-msgid "When every recipient has a certificate."
-msgstr ""
-
-msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
-msgstr ""
-
-msgid "Certificate directory"
-msgstr ""
-
-msgid "Managed by GNOME Online Accounts. Its address, servers and password are changed in Settings → Online Accounts."
-msgstr ""
-
-msgid "Storage"
-msgstr ""
-
-msgid "Display name"
-msgstr ""
-
-msgid "Incoming protocol"
-msgstr ""
-
-msgid "SMTP server (optional)"
-msgstr ""
-
-msgid "SMTP port (default 587)"
 msgstr ""

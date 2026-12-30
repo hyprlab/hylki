@@ -14,6 +14,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "High"
+msgstr ""
+
+msgid "Normal"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Translate what you wrote"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "No Signature"
+msgstr ""
+
+msgid "Insert Before the Text"
+msgstr ""
+
+msgid "Insert After the Text"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
 msgid "Encrypted with S/MIME. The subject is not encrypted."
 msgstr ""
 
@@ -288,37 +321,4 @@ msgid "Connected to {name}"
 msgstr ""
 
 msgid "CalDAV and CardDAV Server"
-msgstr ""
-
-msgid "The server’s address is usually enough. Two-step verification needs an app password."
-msgstr ""
-
-msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
-msgstr ""
-
-msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
-msgstr ""
-
-msgid "LDAP Directory"
-msgstr ""
-
-msgid "Off removes it from the sidebar."
-msgstr ""
-
-msgid "Look again for address books"
-msgstr ""
-
-msgid "Add Address Book…"
-msgstr ""
-
-msgid "New Contacts"
-msgstr ""
-
-msgid "Save new contacts in"
-msgstr ""
-
-msgid "Unless another is picked when the contact is made."
-msgstr ""
-
-msgid "In Mail"
 msgstr ""

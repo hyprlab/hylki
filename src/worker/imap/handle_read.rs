@@ -5,9 +5,8 @@ use async_imap::types::{Fetch, Flag};
 use futures::TryStreamExt;
 
 use super::{ensured, After, Emit, ImapWorker};
-use crate::cache::Cache;
 use crate::i18n::{i18n, i18n_f};
-use crate::models::{KeywordFinding, Message, SenderCheck};
+use crate::models::{KeywordFinding, Message};
 use crate::worker::chores::imap_old_query;
 use crate::worker::imap::backfill::Backfill;
 use crate::worker::imap::bodies::settle_missing_bodies;
@@ -15,11 +14,9 @@ use crate::worker::imap::connect::connect;
 use crate::worker::imap::flag_sync::refresh_flags;
 use crate::worker::imap::folders::{cached_folder_kind, imap_storage_quota, list_folders};
 use crate::worker::imap::keywords::refresh_keywords;
-use crate::worker::imap::prefetch::{
-    folder_is_gallery, prefetch_status, queue_attachment_prefetch, queue_body_prefetch,
-};
+use crate::worker::imap::prefetch::{folder_is_gallery, prefetch_status};
 use crate::worker::imap::retry::{
-    load_bodies_retry, load_body_retry, load_messages_retry, load_raw_retry, load_source_retry,
+    load_body_retry, load_messages_retry, load_raw_retry, load_raws_retry, load_source_retry,
 };
 use crate::worker::imap::snooze::search_message_ids;
 use crate::worker::imap::structure::structure_attachments;
@@ -27,10 +24,10 @@ use crate::worker::imap::sweep::{emit_body_hits, selected_chip_count, selected_t
 use crate::worker::imap::watch::{watch_active_folder, watchable};
 use crate::worker::imap::wire::{exam, fetch_uids, search_uids, sel, uid_set};
 use crate::worker::imap::{BODY_FETCH_BATCH, FIRST_PAGE, SCAN_CHUNK, SCAN_SPLIT_BUDGET};
-use crate::worker::preempt::interrupt_read_for_reader;
+use crate::worker::preempt::{interrupt_read_for_reader, take_attachment_load};
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::body_cacheable;
-use crate::worker::{is_system_keyword, MailRequest, WorkerEvent};
+use crate::worker::{is_system_keyword, render_raw, MailRequest, WorkerEvent};
 
 impl<E: Emit> ImapWorker<E> {
     /// A folder's list (`LoadMessages`, or a quiet `SyncFolder` when
@@ -87,7 +84,9 @@ impl<E: Emit> ImapWorker<E> {
         }
         // However it went, this folder has been to the server (#198).
         (self.emit)(WorkerEvent::FolderSynced { folder_id });
-        (self.emit)(WorkerEvent::Status(prefetch_status(self.prefetch.len())));
+        (self.emit)(WorkerEvent::Status(prefetch_status(
+            self.prefetch.files.len(),
+        )));
         After::Done
     }
 
@@ -188,16 +187,13 @@ impl<E: Emit> ImapWorker<E> {
                 failures: 0,
             });
         }
-        // Pre-download recent bodies so opening them is instant.
-        queue_body_prefetch(&mut self.body_prefetch, path, messages, &self.body_emitted);
-        // Queue background attachment pre-downloads for recent
-        // messages that have them — older ones download on demand.
-        queue_attachment_prefetch(
-            &mut self.prefetch,
+        self.prefetch.queue(
+            &self.account,
+            account_id,
             path,
             messages,
             cache.as_ref(),
-            account_id,
+            false,
         );
     }
 
@@ -234,27 +230,16 @@ impl<E: Emit> ImapWorker<E> {
                 }
                 emit(WorkerEvent::Gone {
                     message_id,
-                    path: path.clone(),
-                    uid,
-                });
-                emit(WorkerEvent::Body {
-                    message_id,
                     path,
-                    body: i18n("This message was moved or deleted on the server."),
-                });
-            }
-            Ok(Some(rendered)) => {
-                deliver_body(
-                    cache.as_ref(),
-                    account_id,
-                    &path,
-                    message_id,
                     uid,
-                    rendered,
-                    emit,
-                );
+                });
+                emit(WorkerEvent::error(i18n(
+                    "This message was moved or deleted on the server.",
+                )));
             }
+            Ok(Some(raw)) => self.deliver_body(&path, message_id, uid, &raw),
             Err(e) => {
+                emit(WorkerEvent::BodyFailed { path, message_id });
                 emit(WorkerEvent::net_error(i18n_f(
                     "Could not load message: {e}",
                     &[("e", &(e).to_string())],
@@ -271,55 +256,42 @@ impl<E: Emit> ImapWorker<E> {
         path: String,
         pending_bodies: Vec<(u32, u32)>,
     ) -> After {
-        let account_id = self.account_id;
-        let account = &self.account;
-        let cache = &self.cache;
-        let session = &mut self.session;
-        let emit = &self.emit;
         for group in pending_bodies.chunks(BODY_FETCH_BATCH) {
             // A failed batch leaves no session behind (the retry only
             // hands one back on success), so the rest of the conversation
             // needs one before it can go on.
-            if session.is_none() {
-                *session = connect(account).await.ok();
+            if self.session.is_none() {
+                self.session = connect(&self.account).await.ok();
             }
-            if session.is_none() {
+            if self.session.is_none() {
                 break; // still offline; what's left loads on reopen
             }
             let uids: Vec<u32> = group.iter().map(|(_, uid)| *uid).collect();
-            match load_bodies_retry(session, account, &path, &uids).await {
+            match load_raws_retry(&mut self.session, &self.account, &path, &uids).await {
                 Ok(mut fetched) => {
                     // The UIDs the server answered without a body.
                     let mut missing: Vec<(u32, u32)> = Vec::new();
                     for (message_id, uid) in group {
-                        let Some(rendered) = fetched.remove(uid) else {
+                        let Some(raw) = fetched.remove(uid) else {
                             missing.push((*message_id, *uid));
                             continue;
                         };
-                        deliver_body(
-                            cache.as_ref(),
-                            account_id,
-                            &path,
-                            *message_id,
-                            *uid,
-                            rendered,
-                            emit,
-                        );
+                        self.deliver_body(&path, *message_id, *uid, &raw);
                     }
                     if !missing.is_empty() {
                         settle_missing_bodies(
-                            session,
-                            account_id,
+                            &mut self.session,
+                            self.account_id,
                             &path,
                             missing,
-                            cache.as_ref(),
-                            emit,
+                            self.cache.as_ref(),
+                            &self.emit,
                         )
                         .await;
                     }
                 }
                 Err(e) => {
-                    emit(WorkerEvent::net_error(i18n_f(
+                    (self.emit)(WorkerEvent::net_error(i18n_f(
                         "Could not load conversation: {e}",
                         &[("e", &(e).to_string())],
                     )));
@@ -330,7 +302,12 @@ impl<E: Emit> ImapWorker<E> {
     }
 
     /// A message's raw source for the source view.
-    pub(super) async fn on_load_source(&mut self, message_id: u32, path: String, uid: u32) -> After {
+    pub(super) async fn on_load_source(
+        &mut self,
+        message_id: u32,
+        path: String,
+        uid: u32,
+    ) -> After {
         let account = &self.account;
         let session = &mut self.session;
         let emit = &self.emit;
@@ -370,8 +347,7 @@ impl<E: Emit> ImapWorker<E> {
                 let (items, cacheable) = attachments_of(&raw);
                 if let Some(c) = cache.as_ref() {
                     if cacheable {
-                        c.save_attachments(account_id, &path, uid, &items);
-                        c.mark_attachments_checked(account_id, &path, uid);
+                        c.save_fetched_attachments(account_id, &path, uid, &items);
                     }
                 }
                 emit(WorkerEvent::Attachments {
@@ -741,45 +717,58 @@ impl<E: Emit> ImapWorker<E> {
         emit(WorkerEvent::FlagsSynced { paths });
         After::Done
     }
-}
 
-/// A fetched body to the cache (unless it is OpenPGP mail) and to the
-/// reader: `Body`, then `SenderChecked`, then whether it has attachments.
-fn deliver_body(
-    cache: Option<&Cache>,
-    account_id: u32,
-    path: &str,
-    message_id: u32,
-    uid: u32,
-    (body, check, has_attachments): (String, SenderCheck, bool),
-    emit: &impl Fn(WorkerEvent),
-) {
-    if let Some(c) = cache {
-        if body_cacheable(&check) {
-            c.save_body(account_id, path, uid, &body);
+    fn deliver_body(&mut self, path: &str, message_id: u32, uid: u32, raw: &[u8]) {
+        let account_id = self.account_id;
+        let emit = &self.emit;
+        let (body, check, items) = render_raw(raw, Some(&self.account.email));
+        let has_attachments = !items.is_empty();
+        let cacheable = body_cacheable(&check);
+        if let Some(c) = self.cache.as_ref() {
+            if cacheable {
+                c.save_download(account_id, path, uid, &body, &items);
+            }
+            c.save_sender_check(account_id, path, uid, &check);
+            c.set_has_attachment(account_id, path, uid, has_attachments);
         }
-        c.save_sender_check(account_id, path, uid, &check);
-        c.set_has_attachment(account_id, path, uid, has_attachments);
+        emit(WorkerEvent::Body {
+            message_id,
+            path: path.to_string(),
+            body,
+        });
+        emit(WorkerEvent::SenderChecked {
+            path: path.to_string(),
+            message_id,
+            check,
+        });
+        // When the server omitted the paperclip the reader only learns
+        // about the files from this event. Give it the bytes as well.
+        let requested =
+            take_attachment_load(&mut self.rx, &mut self.backlog, path, uid, message_id);
+        if cacheable && (requested || has_attachments) {
+            if let Some(c) = &self.cache {
+                c.save_attachments(account_id, path, uid, &items);
+            }
+        }
+        let mut files = Some(items);
+        emit(if has_attachments {
+            WorkerEvent::HasAttachments {
+                path: path.to_string(),
+                message_id,
+                found: if requested { None } else { files.take() },
+            }
+        } else {
+            WorkerEvent::NoAttachments {
+                path: path.to_string(),
+                message_id,
+            }
+        });
+        if let Some(items) = files.filter(|_| requested) {
+            emit(WorkerEvent::Attachments {
+                path: path.to_string(),
+                message_id,
+                items,
+            });
+        }
     }
-    emit(WorkerEvent::Body {
-        message_id,
-        path: path.to_string(),
-        body,
-    });
-    emit(WorkerEvent::SenderChecked {
-        path: path.to_string(),
-        message_id,
-        check,
-    });
-    emit(if has_attachments {
-        WorkerEvent::HasAttachments {
-            path: path.to_string(),
-            message_id,
-        }
-    } else {
-        WorkerEvent::NoAttachments {
-            path: path.to_string(),
-            message_id,
-        }
-    });
 }

@@ -16,6 +16,46 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
 msgid "Food"
 msgstr ""
 
@@ -177,6 +217,21 @@ msgid "Certificates come with signed mail. An organization’s LDAP directory ca
 msgstr ""
 
 msgid "Certificate directory"
+msgstr ""
+
+msgid "Keep on this device"
+msgstr ""
+
+msgid "Keep attached files"
+msgstr ""
+
+msgid "Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid "Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."
 msgstr ""
 
 msgid "Older version"

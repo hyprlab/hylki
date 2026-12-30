@@ -657,7 +657,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                         Ok(raw) => cache_rewritten(c, account_id, &path, uid, &raw),
                         // Fetched again at the next open.
                         Err(_) => {
-                            c.save_attachments(account_id, &path, uid, &[]);
+                            c.forget_attachments(account_id, &path, uid);
                             c.save_attachment_meta(account_id, &path, uid, &[]);
                         }
                     }

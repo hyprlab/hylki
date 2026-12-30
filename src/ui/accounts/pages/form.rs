@@ -83,7 +83,10 @@ pub(in crate::ui::accounts) struct EditorForm {
     pub(in crate::ui::accounts) empty_trash_row: adw::ComboRow,
     pub(in crate::ui::accounts) clean_lists_row: adw::ComboRow,
     pub(in crate::ui::accounts) offline_mail_row: adw::ComboRow,
+    pub(in crate::ui::accounts) offline_content_row: adw::ComboRow,
     pub(in crate::ui::accounts) offline_attachments_row: adw::SwitchRow,
+    pub(in crate::ui::accounts) search_documents_row: adw::SwitchRow,
+    pub(in crate::ui::accounts) automatic_files: std::rc::Rc<std::cell::Cell<bool>>,
     pub(in crate::ui::accounts) copy_local_row: adw::SwitchRow,
     pub(in crate::ui::accounts) import_group: adw::PreferencesGroup,
     pub(in crate::ui::accounts) graph_group: adw::PreferencesGroup,
@@ -673,10 +676,19 @@ impl EditorForm {
                         set_title: &i18n("Keep mail cached"),
                         set_subtitle: &i18n("Leaves out Trash, Junk and Drafts."),
                     },
+                    #[name = "offline_content_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Keep on this device"),
+                    },
                     #[name = "offline_attachments_row"]
                     adw::SwitchRow {
-                        set_title: &i18n("Include attachments"),
-                        set_subtitle: &i18n("Can consume a lot of hard drive space."),
+                        set_title: &i18n("Keep attached files"),
+                        set_subtitle: &i18n("Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."),
+                    },
+                    #[name = "search_documents_row"]
+                    adw::SwitchRow {
+                        set_title: &i18n("Search text in images and PDFs"),
+                        set_subtitle: &i18n("Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."),
                     },
                     // Every message copied to On This Computer (#552).
                     #[name = "copy_local_row"]
@@ -956,7 +968,10 @@ impl EditorForm {
             empty_trash_row,
             clean_lists_row,
             offline_mail_row,
+            offline_content_row,
             offline_attachments_row,
+            search_documents_row,
+            automatic_files: Default::default(),
             copy_local_row,
             import_group,
             graph_group,

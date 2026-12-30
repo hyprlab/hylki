@@ -1726,7 +1726,7 @@ pub(crate) enum AppMsg {
         account_id: u32,
         message_id: u32,
         path: String,
-        body: String,
+        body: Option<String>,
     },
     /// A message's source arrived, `None` when it could not be loaded.
     Source {
@@ -1765,6 +1765,8 @@ pub(crate) enum AppMsg {
         account_id: u32,
         path: String,
         message_id: u32,
+        /// Files discovered while reading the body.
+        found: Option<Vec<Attachment>>,
     },
 
     // ---- on_assistant (assistant.rs) ----

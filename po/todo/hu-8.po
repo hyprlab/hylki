@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Edit Alias"
+msgstr ""
+
+msgid "Add Alias"
+msgstr ""
+
+msgid "Default From address"
+msgstr ""
+
+msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
+msgstr ""
+
+msgid "Only when this server files sent mail in this account."
+msgstr ""
+
+msgid "Names that share an address send through this account’s server."
+msgstr ""
+
+msgid "Separate alternatives with commas."
+msgstr ""
+
+msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
+msgstr ""
+
+msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
+msgstr ""
+
 msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
 msgstr ""
 
@@ -189,6 +216,12 @@ msgstr ""
 msgid "Edit the signature’s HTML source"
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr ""
 
@@ -283,50 +316,4 @@ msgid "Open “{name}”?"
 msgstr ""
 
 msgid "This attachment is a program or a script. Opening it can run it with your permissions. Open it only if you expected it and trust where it came from."
-msgstr ""
-
-msgid "Open Anyway"
-msgstr ""
-
-#. No Flatseal toggle can help here: portal access is not a
-#. permission, and the failure is inside the portal's own launcher.
-#. Offer the steps that actually work.
-msgid ""
-"The desktop portal reported: {error}\n"
-"\n"
-"• Download the file, then open it from Files\n"
-"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
-msgstr ""
-
-msgid "Unknown"
-msgstr ""
-
-#. Deliberately counts messages, not attachments: until a message has
-#. been described there is no telling how many files it holds.
-msgid "Indexing {n} message…"
-msgid_plural "Indexing {n} messages…"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} version"
-msgid_plural "{n} versions"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Version {n}"
-msgstr ""
-
-msgid "No preview available"
-msgstr ""
-
-msgid "Type"
-msgstr ""
-
-msgid "Group file versions"
-msgstr ""
-
-msgid "File"
-msgstr ""
-
-msgid "Sort and filter attachments"
 msgstr ""

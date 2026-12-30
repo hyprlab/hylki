@@ -81,6 +81,33 @@ msgctxt "group by"
 msgid "Participants"
 msgstr ""
 
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid "Keep message details and previews. Remove cached bodies and their search data."
+msgstr ""
+
+msgid "Keep a searchable index of message text. Connect to read messages. The index can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid "Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid "Read and search offline with formatting and images included in the message."
+msgstr ""
+
 msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
@@ -265,6 +292,12 @@ msgstr ""
 msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "{n} version"
 msgid_plural "{n} versions"
 msgstr[0] ""
@@ -287,40 +320,4 @@ msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
 msgid "Invite People…"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "{service} meeting"
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
-
-msgid "Set Alias…"
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
 msgstr ""

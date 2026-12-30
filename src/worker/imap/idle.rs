@@ -12,7 +12,7 @@ use crate::cache::Cache;
 use crate::config::AccountConfig;
 use crate::models::FolderKind;
 use crate::worker::imap::folders::cached_folder_kind;
-use crate::worker::imap::prefetch::{queue_attachment_prefetch, queue_body_prefetch};
+use crate::worker::imap::prefetch::Prefetch;
 use crate::worker::imap::retry::load_messages_retry;
 use crate::worker::imap::stream::ImapIo;
 use crate::worker::imap::sweep::{emit_body_hits, selected_chip_count, selected_total};
@@ -69,9 +69,7 @@ pub(super) async fn idle_wait(
     rx: &mut mpsc::UnboundedReceiver<MailRequest>,
     cache: Option<&Cache>,
     use_envelope: &mut bool,
-    body_prefetch: &mut std::collections::VecDeque<(String, u32)>,
-    att_prefetch: &mut std::collections::VecDeque<(String, u32)>,
-    body_emitted: &std::collections::HashSet<(String, u32)>,
+    prefetch: &mut Prefetch,
     emit: &impl Fn(WorkerEvent),
     timeout_secs: u64,
 ) -> IdleOutcome {
@@ -160,8 +158,7 @@ pub(super) async fn idle_wait(
                     }
                     // Pre-download the new mail's body (and any attachments) so
                     // opening it is instant.
-                    queue_body_prefetch(body_prefetch, path, &messages, body_emitted);
-                    queue_attachment_prefetch(att_prefetch, path, &messages, cache, account_id);
+                    prefetch.queue(account, account_id, path, &messages, cache, false);
                     emit_body_hits(
                         session, account, account_id, folder_id, path, &messages, cache, emit,
                     )

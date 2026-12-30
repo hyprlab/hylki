@@ -441,6 +441,9 @@ msgstr "印刷…"
 msgid "New Message"
 msgstr "新規メッセージ"
 
+msgid "Could not load the formatted message."
+msgstr "書式付きのメッセージを読み込めませんでした。"
+
 msgid "That is not a web address."
 msgstr "有効なウェブアドレスを入力してください。"
 
@@ -1500,6 +1503,9 @@ msgstr "すべてのタグを外す"
 msgid "Send the message you are writing"
 msgstr "作成中のメッセージを送信"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "ファイルを添付"
 
@@ -1904,9 +1910,6 @@ msgstr "差出人、件名、アカウントで検索"
 
 msgid "(no subject)"
 msgstr "（件名なし）"
-
-msgid "Could not load the formatted message."
-msgstr "書式付きのメッセージを読み込めませんでした。"
 
 msgid "Forwarded message"
 msgstr "転送メッセージ"
@@ -2510,6 +2513,42 @@ msgstr "期限"
 
 msgid "Date"
 msgstr "日付"
+
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Plain text"
+msgstr "プレーンテキスト"
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid ""
+"Keep message details and previews. Remove cached bodies and their search "
+"data."
+msgstr ""
+
+msgid ""
+"Keep a searchable index of message text. Connect to read messages. The index "
+"can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline with formatting and images included in the message."
+msgstr ""
 
 msgid "Newest messages"
 msgstr "最新のメッセージ"
@@ -4094,6 +4133,17 @@ msgstr "設定に従う"
 msgid "On"
 msgstr "オン"
 
+msgid ""
+"The isolated document reader is unavailable. Turn off search to erase "
+"indexed words."
+msgstr ""
+
+msgid ""
+"Only digital PDF text is searchable. To search images and scans, install "
+"Tesseract and a language pack. Then restart Hylki. Turn off search to erase "
+"indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr ""
 "{email} で開いています。このアカウントにはExchangeでのアクセス権が必要です。"
@@ -5306,6 +5356,7 @@ msgstr ""
 "オフにすると、サイドバーからカレンダーが消え、予定のリマインダーが停止しま"
 "す。"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "外観"
 
@@ -5821,9 +5872,6 @@ msgstr "Markdown"
 
 msgid "HTML source"
 msgstr "HTMLソース"
-
-msgid "Plain text"
-msgstr "プレーンテキスト"
 
 msgid "Format as you type; it is sent as HTML"
 msgstr "入力しながら書式を設定し、HTMLとして送信します"
@@ -9401,15 +9449,17 @@ msgstr ""
 "メッセージ本文 {bodies}、添付ファイル {files}。メッセージ一覧を含めた合計は "
 "{total} です。"
 
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
 msgid "Could Not Install the Extension"
 msgstr "拡張機能をインストールできませんでした"
 
 msgid ""
-"Mail and attachments on this computer are removed and fetched again when "
-"opened. Nothing on the server changes."
+"Remove downloaded bodies, their search data and attached files from this "
+"computer. The message list stays. Syncing can download the mail again. Mail "
+"on the server stays unchanged."
 msgstr ""
-"このコンピューターに保存したメールと添付ファイルを削除し、次に開くときに再取"
-"得します。サーバー上のデータは保持されます。"
 
 msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
@@ -9589,8 +9639,6 @@ msgstr "挿入"
 msgid "Could not read the task lists: {e}"
 msgstr "タスクリストを読み込めませんでした：{e}"
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr "すべてのタスク"
 
@@ -10216,9 +10264,6 @@ msgstr "同期中…"
 msgid "Could not fetch mail: {e}"
 msgstr "メールを取得できませんでした：{e}"
 
-msgid "Could not load message: {e}"
-msgstr "メッセージを読み込めませんでした：{e}"
-
 msgid "Could not load attachments: {e}"
 msgstr "添付ファイルを読み込めませんでした：{e}"
 
@@ -10342,6 +10387,9 @@ msgstr "{path} を読み込めませんでした：{e}"
 
 msgid "This message was moved or deleted on the server."
 msgstr "このメッセージはサーバー上で移動または削除されました。"
+
+msgid "Could not load message: {e}"
+msgstr "メッセージを読み込めませんでした：{e}"
 
 msgid "Could not load conversation: {e}"
 msgstr "スレッドを読み込めませんでした：{e}"
@@ -10818,11 +10866,24 @@ msgstr "メールをキャッシュに保存する"
 msgid "Leaves out Trash, Junk and Drafts."
 msgstr "ごみ箱、迷惑メール、下書きは対象外です。"
 
-msgid "Include attachments"
-msgstr "添付ファイルも含める"
+msgid "Keep on this device"
+msgstr ""
 
-msgid "Can consume a lot of hard drive space."
-msgstr "ディスク容量を多く消費する場合があります。"
+msgid "Keep attached files"
+msgstr ""
+
+msgid ""
+"Keep attached files and photos for offline use. Turn this off to save space. "
+"Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid ""
+"Read text on this device with Tesseract and Poppler. The search index can "
+"contain private words. Turn this off to erase these words."
+msgstr ""
 
 msgid "Copy mail to On This Computer"
 msgstr "「このコンピューター」にメールをコピーする"
@@ -11663,6 +11724,3 @@ msgstr ""
 
 msgid "The unified inbox in light mode"
 msgstr "ライトモードの統合受信トレイ"
-
-msgid "Hyprlab"
-msgstr "Hyprlab"

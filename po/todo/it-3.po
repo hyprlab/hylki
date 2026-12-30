@@ -17,6 +17,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Signed, certificate not trusted"
+msgstr ""
+
+msgid "Signed, certificate expired"
+msgstr ""
+
+msgid "Signed, certificate revoked"
+msgstr ""
+
+msgid "S/MIME"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
+msgstr ""
+
+msgid "Microsoft 365 could not be reached. Try again later."
+msgstr ""
+
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
 msgid "Zoom did not say whose account it is."
 msgstr ""
 
@@ -128,6 +155,12 @@ msgid "Remove {name}? It can be added again under Shared Mailboxes. Mail on the 
 msgstr ""
 
 msgid "Edit the signature’s HTML source"
+msgstr ""
+
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
 msgstr ""
 
 msgid "Opened with {email}, which needs access to it in Exchange."
@@ -292,39 +325,4 @@ msgid "Time zone"
 msgstr ""
 
 msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Others who share the calendar see only that you are busy."
-msgstr ""
-
-msgid "URL"
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Kept on this computer."
-msgstr ""
-
-msgid "Its events go from here. The published calendar is not changed."
-msgstr ""
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
 msgstr ""

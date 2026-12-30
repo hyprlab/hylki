@@ -14,6 +14,46 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Not in {source}"
+msgstr ""
+
+msgid "{n} row has no address and is left out."
+msgid_plural "{n} rows have no address and are left out."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Send {n} Message"
+msgid_plural "Send {n} Messages"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Choose a CSV File"
+msgstr ""
+
+msgid "CSV files"
+msgstr ""
+
+msgid "The file could not be read: {error}"
+msgstr ""
+
+msgid "No Matching Messages"
+msgstr ""
+
+msgid "No message here passes the filters."
+msgstr ""
+
+#. The scope button beside it says where it looks.
+msgid "Search…"
+msgstr ""
+
+msgid "Searching the server…"
+msgstr ""
+
+msgid "Has Attachments"
+msgstr ""
+
 msgid "Addressed to Me"
 msgstr ""
 
@@ -299,37 +339,4 @@ msgid "Translated by {service}."
 msgstr ""
 
 msgid "Showing the original."
-msgstr ""
-
-msgid "This message is in {language}."
-msgstr ""
-
-msgid "Could not unsubscribe: {why}"
-msgstr ""
-
-msgid "Open Messages"
-msgstr ""
-
-msgid "Close Others"
-msgstr ""
-
-msgid "Clear All"
-msgstr ""
-
-msgid "Offline: there is no network connection, so mail is not being checked or sent. Messages you send wait in the Outbox. Everything syncs again once the network is back."
-msgstr ""
-
-msgid "Wrong passphrase. Try again."
-msgstr ""
-
-msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
-
-msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
 msgstr ""

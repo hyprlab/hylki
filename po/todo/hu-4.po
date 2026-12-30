@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Preview the highlighted attachment"
+msgstr ""
+
 msgid "Open the highlighted attachment"
 msgstr ""
 
@@ -306,9 +309,6 @@ msgid "Calendar"
 msgstr ""
 
 msgid "Back"
-msgstr ""
-
-msgid "Could not load the formatted message."
 msgstr ""
 
 msgid "Forwarded message"

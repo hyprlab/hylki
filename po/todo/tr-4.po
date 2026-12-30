@@ -14,6 +14,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
+msgid "The certificate directory could not be asked: {error}"
+msgstr ""
+
+msgid "gpgsm did not encrypt the message: {error}"
+msgstr ""
+
+msgid "Whether the certificate has been revoked could not be checked."
+msgstr ""
+
+msgid "gpgsm did not sign the message."
+msgstr ""
+
+msgid "Nothing here proves this came from {from}, or that it did not."
+msgstr ""
+
+msgid "The sender’s name says “{claimed}” but the address is {from}"
+msgstr ""
+
 msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] ""
@@ -172,6 +199,12 @@ msgstr ""
 msgid "Remove {name}? Its folders and the mail in them stay on this computer, in {dir}, and come back if it is added again."
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "“All accounts” means those in All Inboxes."
 msgstr ""
 
@@ -293,39 +326,4 @@ msgid "Try other words."
 msgstr ""
 
 msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
-msgstr ""
-
-msgid "Mark as Completed"
-msgstr ""
-
-msgid "Overdue"
-msgstr ""
-
-msgid "Loading the calendar list"
-msgstr ""
-
-msgid "Could not read the calendars: {e}"
-msgstr ""
-
-msgid "Loading calendar: {names}"
-msgid_plural "Loading calendars: {names}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not save the change to {calendar}: {e}"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "{n} minutes after"
-msgstr ""
-
-msgid "Edit Event"
-msgstr ""
-
-msgid "Event"
 msgstr ""

@@ -14,6 +14,51 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Keep compose windows above the main window"
+msgstr ""
+
+msgid "Off folds them behind a button."
+msgstr ""
+
+msgid "Composer appearance"
+msgstr ""
+
+msgid "Formatting"
+msgstr ""
+
+msgid "Start new messages in"
+msgstr ""
+
+msgid "For rich text. Default leaves it to the recipient’s own font."
+msgstr ""
+
+msgid "For rich text, in points."
+msgstr ""
+
+msgid "Formatting toolbar"
+msgstr ""
+
+msgid "For new messages. The toolbar’s chevron toggles it."
+msgstr ""
+
+msgid "Always collapsed"
+msgstr ""
+
+msgid "Always expanded"
+msgstr ""
+
+msgid "Ask before switching to plain text"
+msgstr ""
+
+msgid "Only when formatting, images or links would be removed."
+msgstr ""
+
+msgid "Right-clicking the editor offers both either way."
+msgstr ""
+
+msgid "Shift+Return does the other."
+msgstr ""
+
 msgid "Replies and Signatures"
 msgstr ""
 

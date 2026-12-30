@@ -446,6 +446,9 @@ msgstr "Imprimir…"
 msgid "New Message"
 msgstr "Nova mensagem"
 
+msgid "Could not load the formatted message."
+msgstr "Não foi possível carregar a mensagem formatada."
+
 msgid "That is not a web address."
 msgstr "Este não é um endereço web."
 
@@ -1548,6 +1551,9 @@ msgstr "Remover todas as etiquetas"
 msgid "Send the message you are writing"
 msgstr "Enviar a mensagem que você está escrevendo"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "Anexar arquivos"
 
@@ -1954,9 +1960,6 @@ msgstr "Pesquisar por remetente, assunto ou conta"
 
 msgid "(no subject)"
 msgstr "(sem assunto)"
-
-msgid "Could not load the formatted message."
-msgstr "Não foi possível carregar a mensagem formatada."
 
 msgid "Forwarded message"
 msgstr "Mensagem encaminhada"
@@ -2599,6 +2602,42 @@ msgstr "Data de vencimento"
 
 msgid "Date"
 msgstr "Data"
+
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Plain text"
+msgstr "Texto simples"
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid ""
+"Keep message details and previews. Remove cached bodies and their search "
+"data."
+msgstr ""
+
+msgid ""
+"Keep a searchable index of message text. Connect to read messages. The index "
+"can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline with formatting and images included in the message."
+msgstr ""
 
 msgid "Newest messages"
 msgstr "Mensagens mais recentes"
@@ -4209,6 +4248,17 @@ msgstr "Seguir as Configurações"
 msgid "On"
 msgstr "Ativado"
 
+msgid ""
+"The isolated document reader is unavailable. Turn off search to erase "
+"indexed words."
+msgstr ""
+
+msgid ""
+"Only digital PDF text is searchable. To search images and scans, install "
+"Tesseract and a language pack. Then restart Hylki. Turn off search to erase "
+"indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr "Aberta com {email}, que precisa de acesso a ela no Exchange."
 
@@ -5436,6 +5486,7 @@ msgstr "Desativado quando as tarefas não são mostradas no calendário"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr "Desativar remove da barra lateral e interrompe os lembretes."
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "Aparência"
 
@@ -5962,9 +6013,6 @@ msgstr "Markdown"
 
 msgid "HTML source"
 msgstr "Código-fonte HTML"
-
-msgid "Plain text"
-msgstr "Texto simples"
 
 msgid "Format as you type; it is sent as HTML"
 msgstr "Formata à medida que você digita; é enviado como HTML"
@@ -9608,15 +9656,17 @@ msgstr ""
 "Mensagens {bodies}, anexos {files}. {total} no total, incluindo a lista de "
 "mensagens."
 
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
 msgid "Could Not Install the Extension"
 msgstr "Não foi possível instalar a extensão"
 
 msgid ""
-"Mail and attachments on this computer are removed and fetched again when "
-"opened. Nothing on the server changes."
+"Remove downloaded bodies, their search data and attached files from this "
+"computer. The message list stays. Syncing can download the mail again. Mail "
+"on the server stays unchanged."
 msgstr ""
-"Os emails e anexos neste computador são removidos e obtidos novamente quando "
-"abertos. Nada muda no servidor."
 
 msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
@@ -9799,8 +9849,6 @@ msgstr "Inserir"
 msgid "Could not read the task lists: {e}"
 msgstr "Não foi possível ler as listas de tarefas: {e}"
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr "Todas as tarefas"
 
@@ -10432,9 +10480,6 @@ msgstr "Sincronizando…"
 msgid "Could not fetch mail: {e}"
 msgstr "Não foi possível obter o email: {e}"
 
-msgid "Could not load message: {e}"
-msgstr "Não foi possível carregar a mensagem: {e}"
-
 msgid "Could not load attachments: {e}"
 msgstr "Não foi possível carregar os anexos: {e}"
 
@@ -10559,6 +10604,9 @@ msgstr "Não foi possível carregar {path}: {e}"
 
 msgid "This message was moved or deleted on the server."
 msgstr "Esta mensagem foi movida ou excluída no servidor."
+
+msgid "Could not load message: {e}"
+msgstr "Não foi possível carregar a mensagem: {e}"
 
 msgid "Could not load conversation: {e}"
 msgstr "Não foi possível carregar a conversa: {e}"
@@ -11043,11 +11091,24 @@ msgstr "Manter emails no cache"
 msgid "Leaves out Trash, Junk and Drafts."
 msgstr "Exclui a Lixeira, o spam e os Rascunhos."
 
-msgid "Include attachments"
-msgstr "Incluir anexos"
+msgid "Keep on this device"
+msgstr ""
 
-msgid "Can consume a lot of hard drive space."
-msgstr "Pode ocupar muito espaço no disco."
+msgid "Keep attached files"
+msgstr ""
+
+msgid ""
+"Keep attached files and photos for offline use. Turn this off to save space. "
+"Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid ""
+"Read text on this device with Tesseract and Poppler. The search index can "
+"contain private words. Turn this off to erase these words."
+msgstr ""
 
 msgid "Copy mail to On This Computer"
 msgstr "Copiar emails para Neste computador"
@@ -11903,6 +11964,3 @@ msgstr ""
 
 msgid "The unified inbox in light mode"
 msgstr "A caixa de entrada unificada no modo claro"
-
-msgid "Hyprlab"
-msgstr "Hyprlab"

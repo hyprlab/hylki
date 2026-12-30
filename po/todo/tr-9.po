@@ -14,6 +14,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Recent activity"
+msgstr ""
+
+msgid "Nothing is shared until you allow it. Agents cannot send mail, delete it for good or read encrypted mail. They can move it to Trash."
+msgstr ""
+
+msgid "Every folder but Trash and Junk."
+msgstr ""
+
+msgid "Trash and Junk are hidden until you allow them."
+msgstr ""
+
+msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
+msgstr ""
+
+msgid "Show replies as a tree"
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "Move conversations up when you reply"
+msgstr ""
+
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
 msgid "Show attached messages in full"
 msgstr ""
 
@@ -152,6 +185,12 @@ msgstr ""
 msgid "Installed. Needs nautilus-python and a restart of Files."
 msgstr ""
 
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
+msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
+msgstr ""
+
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
 msgstr ""
 
@@ -181,8 +220,6 @@ msgstr ""
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 
@@ -282,44 +319,4 @@ msgid "Person"
 msgstr ""
 
 msgid "People"
-msgstr ""
-
-msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
-msgstr ""
-
-msgid "Food"
-msgstr ""
-
-msgid "Nature"
-msgstr ""
-
-msgid "Activities"
-msgstr ""
-
-msgid "Games"
-msgstr ""
-
-msgid "Bell"
-msgstr ""
-
-#. Work and things.
-msgid "Document"
-msgstr ""
-
-msgid "Spreadsheet"
 msgstr ""

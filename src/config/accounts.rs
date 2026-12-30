@@ -374,9 +374,16 @@ pub(crate) struct AccountConfig {
     /// How much mail is kept on disk ahead of being opened (#536).
     #[serde(default, skip_serializing_if = "OfflineMail::is_default")]
     pub(crate) offline_mail: OfflineMail,
+    /// Absent until a storage choice is made. Older accounts prefetch recent
+    /// files even when the period does not include attachments.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) offline_content: Option<super::OfflineContent>,
     /// Whether that mail's attachments are kept too.
     #[serde(default, skip_serializing_if = "is_false")]
     pub(crate) offline_attachments: bool,
+    /// Index local image and PDF text, independently of keeping the files.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) search_documents: bool,
     /// Every message is copied to On This Computer too (#552), into a
     /// folder named after the account.
     #[serde(default, skip_serializing_if = "is_false")]
@@ -792,7 +799,9 @@ pub(crate) fn blank_account() -> AccountConfig {
         empty_trash_days: 0,
         clean_lists_days: 0,
         offline_mail: Default::default(),
+        offline_content: None,
         offline_attachments: false,
+        search_documents: false,
         copy_to_local: false,
         pgp_key: None,
         in_unified: true,

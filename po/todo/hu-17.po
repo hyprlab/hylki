@@ -16,6 +16,39 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Ask Again"
+msgstr ""
+
+msgid "All keys"
+msgstr ""
+
+msgid "Not trusted"
+msgstr ""
+
+msgid "Expired or revoked"
+msgstr ""
+
+msgid "in Sequoia’s key store"
+msgstr ""
+
+msgid "Each account chooses its key and whether it signs and encrypts by default."
+msgstr ""
+
+msgid "Finding keys"
+msgstr ""
+
+msgid "Keys found here are kept apart from your keyring."
+msgstr ""
+
+msgid "Look up recipients’ keys"
+msgstr ""
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
 msgid "keys.openpgp.org learns who you write to."
 msgstr ""
 
@@ -286,37 +319,4 @@ msgid "Save the CalDAV Account?"
 msgstr ""
 
 msgid "See message lists"
-msgstr ""
-
-msgid "Senders, subjects, dates, previews and folders."
-msgstr ""
-
-msgid "Read message text"
-msgstr ""
-
-msgid "Search on the mail server"
-msgstr ""
-
-msgid "Finds mail not downloaded yet."
-msgstr ""
-
-msgid "Read attachments"
-msgstr ""
-
-msgid "Agents can also save copies, which are kept for a day."
-msgstr ""
-
-msgid "Prepare messages"
-msgstr ""
-
-msgid "Each opens in a window for you to check and send."
-msgstr ""
-
-msgid "Add and remove stars"
-msgstr ""
-
-msgid "Add and remove tags"
-msgstr ""
-
-msgid "Move and archive"
 msgstr ""

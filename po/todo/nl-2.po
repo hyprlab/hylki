@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Delete Old Messages"
+msgstr ""
+
 msgid "Delete automatically"
 msgstr ""
 
@@ -231,9 +234,6 @@ msgid "Delete Event"
 msgstr ""
 
 msgid "Back"
-msgstr ""
-
-msgid "Could not load the formatted message."
 msgstr ""
 
 msgid "{n} mail account, the cloud storage accounts and all preferences were imported. Restart Hylki to apply them. Passwords and sign-ins are not in a backup: enter them again on a new computer."

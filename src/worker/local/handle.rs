@@ -9,8 +9,8 @@ use crate::models::KeywordFinding;
 use crate::worker::lane::{related_from_cache, thread_summaries_with_members};
 use crate::worker::outbox::{delete_queued, emit_outbox, send_failed};
 use crate::worker::render::attachments::attachments_of;
-use crate::worker::render::{body_cacheable, files_found};
-use crate::worker::{render_raw, MailRequest, OutgoingMessage, SeenMarks, WorkerEvent};
+use crate::worker::render::deliver_body;
+use crate::worker::{MailRequest, OutgoingMessage, SeenMarks, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> LocalWorker<E> {
     pub(super) async fn handle(&mut self, req: MailRequest) {
@@ -20,6 +20,11 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             MailRequest::LoadMessages { folder_id, path }
             | MailRequest::SyncFolder { folder_id, path } => self.on_load_messages(folder_id, path),
             MailRequest::LoadBody {
+                message_id,
+                path,
+                uid,
+            }
+            | MailRequest::LoadOriginal {
                 message_id,
                 path,
                 uid,
@@ -265,6 +270,10 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
         let raw = match self.store.read(path, uid) {
             Ok(raw) => raw,
             Err(e) => {
+                (self.emit)(WorkerEvent::BodyFailed {
+                    path: path.to_string(),
+                    message_id,
+                });
                 (self.emit)(WorkerEvent::error(i18n_f(
                     "Could not load message: {e}",
                     &[("e", &e.to_string())],
@@ -272,33 +281,15 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 return;
             }
         };
-        let (body, check, has) = render_raw(&raw, Some(&self.account.email));
-        let files = files_found(
+        deliver_body(
+            Ok(raw),
             self.cache.as_ref(),
-            (account_id, path, uid),
+            (account_id, &self.account.email),
+            path,
+            uid,
             message_id,
-            &check,
-            has,
+            &self.emit,
         );
-        if let Some(c) = self.cache.as_ref() {
-            if body_cacheable(&check) {
-                c.save_body(account_id, path, uid, &body);
-            }
-            c.save_sender_check(account_id, path, uid, &check);
-        }
-        (self.emit)(WorkerEvent::Body {
-            message_id,
-            path: path.to_string(),
-            body,
-        });
-        (self.emit)(WorkerEvent::SenderChecked {
-            path: path.to_string(),
-            message_id,
-            check,
-        });
-        if let Some(files) = files {
-            (self.emit)(files);
-        }
     }
 
     /// A message's attachments, from the cache or the file.
@@ -321,7 +312,7 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             Ok(raw) => {
                 let (items, cacheable) = attachments_of(&raw);
                 if let Some(c) = self.cache.as_ref().filter(|_| cacheable) {
-                    c.save_attachments(account_id, &path, uid, &items);
+                    c.save_fetched_attachments(account_id, &path, uid, &items);
                 }
                 (self.emit)(WorkerEvent::Attachments {
                     path,

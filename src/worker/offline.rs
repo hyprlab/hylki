@@ -15,7 +15,6 @@ use std::time::{Duration, Instant};
 use crate::cache::Cache;
 use crate::config::AccountConfig;
 use crate::models::FolderKind;
-use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::body_cacheable;
 use crate::worker::render_raw;
 
@@ -94,6 +93,10 @@ impl Offline {
     /// Queue what the period still lacks, if nothing is queued. False when
     /// the period is all on disk, and then nothing is asked for a while.
     pub(super) fn fill(&mut self, cache: &Cache, account_id: u32, account: &AccountConfig) -> bool {
+        if account.search_documents && cache.documents_busy() {
+            self.rest(Duration::from_secs(5));
+            return false;
+        }
         if !self.queue.is_empty() {
             return true;
         }
@@ -250,17 +253,15 @@ pub(super) fn keep(
     if crate::mail::protected::waits_for_open(raw) {
         return false;
     }
-    let (body, check, has_attachments) = render_raw(raw, Some(mailbox));
+    let (body, check, files) = render_raw(raw, Some(mailbox));
     if !body_cacheable(&check) {
         return false;
     }
-    cache.save_body(account_id, path, uid, &body);
+    cache.save_download(account_id, path, uid, &body, &files);
     cache.save_sender_check(account_id, path, uid, &check);
-    cache.set_has_attachment(account_id, path, uid, has_attachments);
+    cache.set_has_attachment(account_id, path, uid, !files.is_empty());
     if attachments {
-        let (files, _) = attachments_of(raw);
         cache.save_attachments(account_id, path, uid, &files);
-        cache.mark_attachments_checked(account_id, path, uid);
     }
     true
 }

@@ -16,6 +16,43 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{rule}, until {date}"
+msgstr ""
+
+msgid "Show All"
+msgstr ""
+
+msgid "Add Calendar"
+msgstr ""
+
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "New Calendar…"
+msgstr ""
+
 msgid "Subscribe to Calendar…"
 msgstr ""
 
@@ -297,42 +334,4 @@ msgid "Uploads, links and expiry work. OneDrive for Business links take no passw
 msgstr ""
 
 msgid "Uploads, links and passwords work. Link expiry is not available, so it is off for this account."
-msgstr ""
-
-msgid ""
-"Upload large files and send a link instead of attaching them.\n"
-"\n"
-"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile."
-msgstr ""
-
-msgid "Files already uploaded and links sent stay active on the provider’s service."
-msgstr ""
-
-msgid "links expire after {n} day"
-msgid_plural "links expire after {n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Verification Code"
-msgstr ""
-
-msgid "Code copied"
-msgstr ""
-
-msgid "The code could not be copied"
-msgstr ""
-
-msgid "Command Palette"
-msgstr ""
-
-msgid "Type an action, a folder or a tag, or > for actions only"
-msgstr ""
-
-msgid "An AI agent prepared this message. Check who it goes to before you send it."
-msgstr ""
-
-msgid "It has no recipients yet."
-msgstr ""
-
-msgid "Bcc, hidden from the others:"
 msgstr ""

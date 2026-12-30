@@ -23,7 +23,7 @@ use crate::worker::outbox::{
 };
 use crate::worker::pop3::client::Pop3;
 use crate::worker::render::attachments::attachments_of;
-use crate::worker::render::{body_cacheable, files_found};
+use crate::worker::render::deliver_body;
 use crate::worker::smtp::{send_smtp, smtp_refused};
 use crate::worker::strip::strip_refused;
 use crate::worker::{
@@ -205,6 +205,11 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             }
 
             MailRequest::LoadBody {
+                message_id,
+                path,
+                uid,
+            }
+            | MailRequest::LoadOriginal {
                 message_id,
                 path,
                 uid,
@@ -549,41 +554,16 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             }
             return;
         }
-        match pop3_fetch_raw(account, uid).await {
-            Ok(raw) => {
-                let (body, check, has) = render_raw(&raw, Some(&account.email));
-                let files = files_found(
-                    cache.as_ref(),
-                    (account_id, &path, uid),
-                    message_id,
-                    &check,
-                    has,
-                );
-                if let Some(c) = cache.as_ref() {
-                    if body_cacheable(&check) {
-                        c.save_body(account_id, &path, uid, &body);
-                    }
-                    c.save_sender_check(account_id, &path, uid, &check);
-                }
-                emit(WorkerEvent::Body {
-                    message_id,
-                    path: path.clone(),
-                    body,
-                });
-                emit(WorkerEvent::SenderChecked {
-                    path,
-                    message_id,
-                    check,
-                });
-                if let Some(files) = files {
-                    emit(files);
-                }
-            }
-            Err(e) => emit(WorkerEvent::net_error(i18n_f(
-                "Could not load message: {e}",
-                &[("e", &(e).to_string())],
-            ))),
-        }
+        let raw = pop3_fetch_raw(account, uid).await;
+        deliver_body(
+            raw,
+            cache.as_ref(),
+            (account_id, &account.email),
+            &path,
+            uid,
+            message_id,
+            emit,
+        );
     }
 
     /// A message's attachments, from the cache or, when the user asked, the
@@ -618,7 +598,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             Ok(raw) => {
                 let (items, cacheable) = attachments_of(&raw);
                 if let Some(c) = cache.as_ref().filter(|_| cacheable) {
-                    c.save_attachments(account_id, &path, uid, &items);
+                    c.save_fetched_attachments(account_id, &path, uid, &items);
                 }
                 emit(WorkerEvent::Attachments {
                     path,
@@ -769,13 +749,12 @@ async fn pop3_sync(
         // Encrypted and OpenPGP mail (#133) is neither rendered nor cached here: it is
         // decrypted or verified, in the reader only, when opened.
         if let Some(c) = cache.filter(|_| !crate::mail::protected::waits_for_open(&raw)) {
-            let (body, check, has) = render_raw(&raw, Some(&account.email));
+            let (body, check, items) = render_raw(&raw, Some(&account.email));
             if check.pgp.is_some() {
-                msg.has_attachment = has;
+                msg.has_attachment = !items.is_empty();
             }
-            c.save_body(account_id, INBOX, uid, &body);
+            c.save_download(account_id, INBOX, uid, &body, &items);
             c.save_sender_check(account_id, INBOX, uid, &check);
-            let (items, _) = attachments_of(&raw);
             if !items.is_empty() {
                 c.save_attachments(account_id, INBOX, uid, &items);
             }

@@ -13,6 +13,7 @@ mod config;
 mod contacts;
 mod datefmt;
 mod desktop;
+mod documents;
 mod encoding;
 mod i18n;
 mod mail;
@@ -95,6 +96,14 @@ fn apply_renderer() {
 }
 
 fn main() {
+    // The isolated document reader has no application, bus or mail cache.
+    if std::env::args_os().nth(1).as_deref() == Some(std::ffi::OsStr::new("--read-document")) {
+        let Some(text) = documents::read() else {
+            std::process::exit(1);
+        };
+        print!("{text}");
+        return;
+    }
     // An assistant's relay to the running app (mcp/relay.rs) is not the
     // app: no window, no single-instance hand-off, and stdout belongs to
     // the protocol, so this goes before the app's logging (whose stdout

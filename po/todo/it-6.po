@@ -17,6 +17,39 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Off, a conversation’s messages show only in the reading pane."
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
+msgstr ""
+
+msgid "While it is on, the message list and the reader follow this page in place of their own settings."
+msgstr ""
+
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Show Recently Read button"
+msgstr ""
+
+msgid "Show actions in the message list"
+msgstr ""
+
+msgid "Only on hover"
+msgstr ""
+
+msgid "Position"
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
 msgid "Show unread counts on Trash and Junk"
 msgstr ""
 
@@ -30,6 +63,12 @@ msgid "With “Ask each time”, the desktop asks before each link."
 msgstr ""
 
 msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
+msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
 msgstr ""
 
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
@@ -201,6 +240,21 @@ msgstr ""
 msgid "Inbox mail with an unsubscribe link older than this gets trashed unless it is starred."
 msgstr ""
 
+msgid "Keep on this device"
+msgstr ""
+
+msgid "Keep attached files"
+msgstr ""
+
+msgid "Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid "Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."
+msgstr ""
+
 msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
 msgstr ""
 
@@ -274,7 +328,4 @@ msgid "Open messages in one window"
 msgstr ""
 
 msgid "A sidebar switches between them. Off opens a window for each."
-msgstr ""
-
-msgid "The header’s switch still changes the open message."
 msgstr ""

@@ -14,6 +14,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Save data on metered connections"
+msgstr ""
+
+msgid "New mail still arrives. Nothing else is fetched ahead."
+msgstr ""
+
+msgid "For new mail and errors, while the window is in the background."
+msgstr ""
+
+msgid "Read receipts"
+msgstr ""
+
+msgid "When someone opens mail you asked a receipt for."
+msgstr ""
+
+msgid "Also play while the window is in front"
+msgstr ""
+
+msgid "Verification Codes"
+msgstr ""
+
+msgid "Recognize verification codes"
+msgstr ""
+
+msgid "Mail is read on this computer. Nothing is sent anywhere."
+msgstr ""
+
+msgid "Always notify about codes"
+msgstr ""
+
+msgid "Even with desktop notifications off."
+msgstr ""
+
 msgid "After copying from a notification"
 msgstr ""
 
@@ -240,7 +273,10 @@ msgstr ""
 msgid "Messages {bodies}, attachments {files}. {total} in all, with the message list."
 msgstr ""
 
-msgid "Mail and attachments on this computer are removed and fetched again when opened. Nothing on the server changes."
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
+msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
 msgstr ""
 
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
@@ -279,40 +315,4 @@ msgid "No Preview"
 msgstr ""
 
 msgid "Saved {name}"
-msgstr ""
-
-msgid "Filled in by Mail Merge"
-msgstr ""
-
-msgid "Sans Serif"
-msgstr ""
-
-msgid "Serif"
-msgstr ""
-
-msgid "Monospace"
-msgstr ""
-
-msgid "Grammar check failed: {error}"
-msgstr ""
-
-msgid "No suggestions"
-msgstr ""
-
-msgid "Remove Link"
-msgstr ""
-
-msgid "Spelling Language"
-msgstr ""
-
-msgid "Heading 1"
-msgstr ""
-
-msgid "Heading 2"
-msgstr ""
-
-msgid "Heading 3"
-msgstr ""
-
-msgid "Preformatted"
 msgstr ""

@@ -6,6 +6,13 @@ CREATE TABLE account_owner (
     email      TEXT    NOT NULL
 )
 
+table account_storage
+CREATE TABLE account_storage (
+    account_id INTEGER PRIMARY KEY,
+    content    INTEGER NOT NULL CHECK (content BETWEEN 0 AND 4),
+    files      INTEGER NOT NULL
+)
+
 table addresses
 CREATE TABLE addresses (
     email TEXT PRIMARY KEY,
@@ -66,8 +73,33 @@ CREATE TABLE bodies (
     folder_path TEXT NOT NULL,
     uid         INTEGER NOT NULL,
     body        TEXT NOT NULL,
+    retained    INTEGER NOT NULL DEFAULT 4,
     PRIMARY KEY (account_id, folder_path, uid)
 )
+
+trigger body_image_gone
+CREATE TRIGGER body_image_gone AFTER DELETE ON body_images BEGIN
+    DELETE FROM inline_images WHERE id = old.image_id
+        AND NOT EXISTS (SELECT 1 FROM body_images WHERE image_id = old.image_id);
+END
+
+table body_images
+CREATE TABLE body_images (
+    account_id  INTEGER NOT NULL,
+    folder_path TEXT NOT NULL,
+    uid         INTEGER NOT NULL,
+    offset      INTEGER NOT NULL,
+    image_id    INTEGER NOT NULL REFERENCES inline_images(id),
+    PRIMARY KEY (account_id, folder_path, uid, offset),
+    FOREIGN KEY (account_id, folder_path, uid) REFERENCES bodies
+        ON UPDATE CASCADE ON DELETE CASCADE
+) WITHOUT ROWID
+
+index body_images_by_image
+CREATE INDEX body_images_by_image ON body_images (image_id)
+
+index body_levels
+CREATE INDEX body_levels ON bodies (account_id, folder_path, uid, retained)
 
 table body_text
 CREATE VIRTUAL TABLE body_text USING fts5(
@@ -90,6 +122,60 @@ END
 
 table body_text_idx
 CREATE TABLE 'body_text_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+
+table document_accounts
+CREATE TABLE document_accounts (account_id INTEGER PRIMARY KEY)
+
+trigger document_part_gone
+CREATE TRIGGER document_part_gone AFTER DELETE ON document_parts BEGIN
+    DELETE FROM document_text WHERE rowid = old.id;
+END
+
+table document_parts
+CREATE TABLE document_parts (
+    id INTEGER PRIMARY KEY,
+    document_id INTEGER NOT NULL REFERENCES documents ON DELETE CASCADE,
+    digest BLOB NOT NULL,
+    ocr INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (document_id, digest)
+)
+
+table document_queue
+CREATE TABLE document_queue (
+    document_id INTEGER NOT NULL REFERENCES documents ON DELETE CASCADE,
+    digest BLOB NOT NULL,
+    data BLOB NOT NULL,
+    UNIQUE (document_id, digest)
+)
+
+table document_text
+CREATE VIRTUAL TABLE document_text USING fts5(
+    text, content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2'
+)
+
+table document_text_config
+CREATE TABLE 'document_text_config'(k PRIMARY KEY, v) WITHOUT ROWID
+
+table document_text_data
+CREATE TABLE 'document_text_data'(id INTEGER PRIMARY KEY, block BLOB)
+
+table document_text_docsize
+CREATE TABLE 'document_text_docsize'(id INTEGER PRIMARY KEY, sz BLOB, origin INTEGER)
+
+table document_text_idx
+CREATE TABLE 'document_text_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+
+table documents
+CREATE TABLE documents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id INTEGER NOT NULL,
+    folder_path TEXT NOT NULL,
+    uid INTEGER NOT NULL,
+    complete INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (account_id, folder_path, uid),
+    FOREIGN KEY (account_id, folder_path, uid) REFERENCES bodies
+        ON UPDATE CASCADE ON DELETE CASCADE
+)
 
 table draft_copies
 CREATE TABLE draft_copies (
@@ -132,6 +218,19 @@ CREATE TABLE imap_hierarchy (
     prefix     TEXT,
     said       INTEGER NOT NULL DEFAULT 1
 )
+
+table inline_backfill
+CREATE TABLE inline_backfill("last" INT)
+
+table inline_images
+CREATE TABLE inline_images (
+    id         INTEGER PRIMARY KEY,
+    digest     BLOB NOT NULL,
+    data       BLOB NOT NULL
+)
+
+index inline_images_by_digest
+CREATE INDEX inline_images_by_digest ON inline_images (digest)
 
 table label_fill
 CREATE TABLE label_fill (
@@ -210,6 +309,9 @@ CREATE TABLE outbox (
     last_error  TEXT    NOT NULL DEFAULT ''
 , send_at INTEGER, forwards TEXT NOT NULL DEFAULT '', sent_raw BLOB, bcc_of INTEGER)
 
+table pending_compaction
+CREATE TABLE pending_compaction (id INTEGER PRIMARY KEY)
+
 table pgp_peers
 CREATE TABLE pgp_peers (
     addr                TEXT    PRIMARY KEY,
@@ -287,6 +389,15 @@ index sqlite_autoindex_attachments_checked_1
 index sqlite_autoindex_bodies_1
 
 
+index sqlite_autoindex_document_parts_1
+
+
+index sqlite_autoindex_document_queue_1
+
+
+index sqlite_autoindex_documents_1
+
+
 index sqlite_autoindex_draft_copies_1
 
 
@@ -322,3 +433,6 @@ index sqlite_autoindex_sender_checks_1
 
 table sqlite_sequence
 CREATE TABLE sqlite_sequence(name,seq)
+
+table word_backfill
+CREATE TABLE word_backfill("last" INT)

@@ -38,6 +38,7 @@ impl Cache {
     /// exercise nothing.
     pub(crate) fn in_memory() -> rusqlite::Result<Cache> {
         let conn = Connection::open_in_memory()?;
+        conn.pragma_update(None, "foreign_keys", true)?;
         conn.execute_batch(SCHEMA)?;
         let _ = conn.execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION};"));
         Ok(Cache {
@@ -247,6 +248,8 @@ impl Cache {
         session: &Mutex<Option<PathBuf>>,
     ) -> rusqlite::Result<Cache> {
         let conn = at_rest::connect(db, OpenFlags::default(), &protection)?;
+        // Every writer must move and delete inline image references with their body.
+        conn.pragma_update(None, "foreign_keys", true)?;
         // The whole mailbox lives here, so it gets at least the care
         // `accounts.toml` gets.
         restrict(db, 0o600);
@@ -286,9 +289,22 @@ impl Cache {
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .unwrap_or(0);
         drop_stale_tables(conn, version);
-        conn.execute_batch(SCHEMA)?;
+        // Add columns before creating indexes that refer to them.
         for sql in ADDED_COLUMNS {
             let _ = conn.execute(sql, []);
+        }
+        conn.execute_batch(SCHEMA)?;
+        // Earlier previews indexed all files together. Keep those terms even
+        // when their original downloads have already been removed.
+        if conn
+            .prepare("SELECT 1 FROM sqlite_master WHERE type='trigger' AND name='document_gone'")?
+            .exists([])?
+        {
+            conn.execute_batch("BEGIN;
+                INSERT INTO document_parts(id,document_id,digest)
+                    SELECT id,id,x'' FROM documents JOIN document_text ON document_text.rowid=documents.id;
+                DROP TRIGGER document_gone;
+                COMMIT;")?;
         }
         clean_on_startup(conn);
         Self::repair_rows_from(conn, version);
@@ -624,7 +640,9 @@ fn drop_stale_tables(conn: &Connection, version: i64) {
 /// each is added in place rather than dropping the message index, which
 /// would cost every user a full re-sync; the error when a column is already
 /// there is the expected outcome, not a problem.
-const ADDED_COLUMNS: [&str; 25] = [
+const ADDED_COLUMNS: [&str; 27] = [
+    "ALTER TABLE documents ADD COLUMN complete INTEGER NOT NULL DEFAULT 0",
+    "ALTER TABLE bodies ADD COLUMN retained INTEGER NOT NULL DEFAULT 4",
     // The list preview.
     "ALTER TABLE messages ADD COLUMN preview TEXT NOT NULL DEFAULT ''",
     // Send Later (#145): when a queued message is due; NULL sends at once.

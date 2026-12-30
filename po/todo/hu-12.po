@@ -16,6 +16,44 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid ""
+"Upload large files and send a link instead of attaching them.\n"
+"\n"
+"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile."
+msgstr ""
+
+msgid "Files already uploaded and links sent stay active on the provider’s service."
+msgstr ""
+
+msgid "links expire after {n} day"
+msgid_plural "links expire after {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Verification Code"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied"
+msgstr ""
+
+msgid "Command Palette"
+msgstr ""
+
+msgid "Type an action, a folder or a tag, or > for actions only"
+msgstr ""
+
+msgid "An AI agent prepared this message. Check who it goes to before you send it."
+msgstr ""
+
+msgid "It has no recipients yet."
+msgstr ""
+
+msgid "Bcc, hidden from the others:"
+msgstr ""
+
 msgid "In Bcc: the other recipients will not see this address"
 msgstr ""
 
@@ -283,37 +321,4 @@ msgid "Show Original"
 msgstr ""
 
 msgid "Show Translation"
-msgstr ""
-
-msgid "{language} (the quoted message)"
-msgstr ""
-
-msgid "Other Languages"
-msgstr ""
-
-msgid "Translate into"
-msgstr ""
-
-msgid "Not Translated"
-msgstr ""
-
-msgid "This message is set to be encrypted, so its text is not sent for translation."
-msgstr ""
-
-msgid "Nothing to Translate Yet"
-msgstr ""
-
-msgid "Write something first, or select the text to translate."
-msgstr ""
-
-msgid "Could Not Translate"
-msgstr ""
-
-msgid "Save to Templates"
-msgstr ""
-
-msgid "More ways to save"
-msgstr ""
-
-msgid "Keep a copy in Templates to start new messages from"
 msgstr ""

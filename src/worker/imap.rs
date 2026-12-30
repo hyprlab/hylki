@@ -231,14 +231,7 @@ struct ImapWorker<E> {
     cache: Option<Cache>,
     /// The main connection; `None` makes the next request reconnect.
     session: Option<ImapSession>,
-    /// Attachments queued for background pre-download (folder_path, uid).
-    prefetch: VecDeque<(String, u32)>,
-    /// Message bodies queued for background pre-download, so new mail opens
-    /// with no network wait (folder_path, uid).
-    body_prefetch: VecDeque<(String, u32)>,
-    /// Bodies already pushed to the UI's in-memory cache this session, so
-    /// they're not re-sent on every folder re-sync.
-    body_emitted: HashSet<(String, u32)>,
+    prefetch: prefetch::Prefetch,
     /// Folders queued for background index backfill (the rest of the mailbox
     /// past the fast first page).
     backfill: VecDeque<Backfill>,

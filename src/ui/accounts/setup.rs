@@ -336,14 +336,55 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
         .offline_mail_row
         .set_factory(Some(&non_ellipsizing_factory()));
     wrap_subtitle(&widgets.form.offline_mail_row, 30);
-    // Attachments ride along with a period's mail; the newest messages
-    // have their own attachment download already.
-    let attachments = widgets.form.offline_attachments_row.clone();
+    // Older accounts keep recent files automatically. Reflect a change of
+    // period in the switch until the user makes an explicit choice.
+    let files = widgets.form.offline_attachments_row.clone();
+    let automatic = widgets.form.automatic_files.clone();
+    files.connect_active_notify(move |_| automatic.set(false));
+    let automatic = widgets.form.automatic_files.clone();
     widgets
         .form
         .offline_mail_row
-        .connect_selected_notify(move |row| attachments.set_sensitive(row.selected() != 0));
-    widgets.form.offline_attachments_row.set_sensitive(false);
+        .connect_selected_notify(move |row| {
+            if automatic.get() {
+                files.set_active(row.selected() == crate::config::OfflineMail::Newest.index());
+                automatic.set(true);
+            }
+        });
+    use crate::config::OfflineContent;
+    let content = &widgets.form.offline_content_row;
+    let labels = OfflineContent::ALL.map(OfflineContent::label);
+    content.set_model(Some(&gtk::StringList::new(
+        &labels.each_ref().map(String::as_str),
+    )));
+    content.set_list_factory(Some(&non_ellipsizing_factory()));
+    content.set_factory(Some(&non_ellipsizing_factory()));
+    let documents = widgets.form.search_documents_row.clone();
+    let available = crate::documents::available();
+    if !available {
+        // Allow erasure even when the reader has since been uninstalled.
+        documents.connect_active_notify(|row| row.set_sensitive(row.is_active()));
+        documents.set_subtitle(&i18n(
+            "The isolated document reader is unavailable. Turn off search to erase indexed words.",
+        ));
+    } else if !crate::documents::has_ocr() {
+        documents.set_subtitle(&i18n(
+            "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words.",
+        ));
+    }
+    content.connect_selected_notify(move |row| {
+        if let Some(choice) = OfflineContent::ALL.get(row.selected() as usize) {
+            row.set_subtitle(&choice.description());
+            if *choice == OfflineContent::List {
+                documents.set_active(false);
+            }
+            documents.set_sensitive(
+                *choice != OfflineContent::List && (available || documents.is_active()),
+            );
+        }
+    });
+    content.set_selected(OfflineContent::default() as u32);
+    wrap_subtitle(content, 36);
     let reply_labels: Vec<String> = crate::config::ReplyCopies::ALL
         .iter()
         .map(|c| c.label())

@@ -14,6 +14,39 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Turn fullscreen on or off"
+msgstr ""
+
+msgid "Show or hide the day panel"
+msgstr ""
+
+msgid "Show or hide the task panel"
+msgstr ""
+
+msgid "Zoom the message in"
+msgstr ""
+
+msgid "Zoom the message out"
+msgstr ""
+
+msgid "Reset the message zoom"
+msgstr ""
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr ""
+
+msgid "The number keys add and remove tags."
+msgstr ""
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+msgid "This key is not editable."
+msgstr ""
+
 msgid "Text fields and the composer need this key."
 msgstr ""
 
@@ -291,38 +324,4 @@ msgid "Lunch on Friday?"
 msgstr ""
 
 msgid "Are you free at noon? There is a new place by the station."
-msgstr ""
-
-msgid "Off leaves only the unified section."
-msgstr ""
-
-msgid "Top of the sidebar"
-msgstr ""
-
-msgid "Bottom of the sidebar"
-msgstr ""
-
-msgid "Under the text"
-msgstr ""
-
-#. Above every group, as it is about them all.
-msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
-msgstr ""
-
-msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-
-msgid "Press a key for “{action}”."
-msgstr ""
-
-msgid "Set Shortcut"
-msgstr ""
-
-msgid "Remove Key"
-msgstr ""
-
-msgid "Replace"
-msgstr ""
-
-msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
 msgstr ""

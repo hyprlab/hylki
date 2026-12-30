@@ -13,6 +13,39 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "All seven days"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Show week numbers"
+msgstr ""
+
+msgid "Working Hours"
+msgstr ""
+
+msgid "Shaded outside them. Day and Week open scrolled to their start."
+msgstr ""
+
+msgid "New Events"
+msgstr ""
+
+msgid "Length"
+msgstr ""
+
+msgid "Meetings and Reminders"
+msgstr ""
+
+msgid "Show declined meetings"
+msgstr ""
+
+msgid "Show reminders"
+msgstr ""
+
+msgid "Automatic leaves them to the desktop where it shows them."
+msgstr ""
+
 msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
 msgstr ""
 
@@ -293,37 +326,4 @@ msgid "Move down the list without opening"
 msgstr ""
 
 msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Expand every message of the conversation"
-msgstr ""
-
-msgid "Collapse every message of the conversation"
-msgstr ""
-
-msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
-msgstr ""
-
-msgid "Go forward again"
-msgstr ""
-
-msgid "Switch to the message read before, and back"
-msgstr ""
-
-msgid "Reply in a window"
-msgstr ""
-
-msgid "Reply to all in a window"
-msgstr ""
-
-msgid "Star or remove star"
-msgstr ""
-
-msgid "Mark as unread from this message on"
 msgstr ""

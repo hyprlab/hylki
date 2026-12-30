@@ -42,6 +42,9 @@ pub(super) fn prepare_text_search() {
                 return;
             };
             let t = std::time::Instant::now();
+            if let Err(e) = cache.update_word_breaks() {
+                tracing::warn!("search: could not update word breaks: {e}");
+            }
             let mut after = 0;
             loop {
                 match cache.index_missing_bodies(after, 100) {
@@ -55,6 +58,10 @@ pub(super) fn prepare_text_search() {
                 std::thread::sleep(std::time::Duration::from_millis(20));
             }
             tracing::debug!("search: bodies on disk indexed in {:?}", t.elapsed());
+            // Reuse this background connection once search has its words.
+            if let Err(e) = cache.backfill_inline_images() {
+                tracing::warn!("cache: could not store inline images: {e}");
+            }
         });
     });
 }

@@ -14,6 +14,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Loading the calendar list"
+msgstr ""
+
+msgid "Could not read the calendars: {e}"
+msgstr ""
+
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Could not save the change to {calendar}: {e}"
+msgstr ""
+
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr ""
+
+msgid "{n} minutes after"
+msgstr ""
+
+msgid "Edit Event"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
 msgid "Location"
 msgstr ""
 
@@ -293,50 +328,3 @@ msgstr ""
 
 msgid "Every Month"
 msgstr ""
-
-msgid "Every Year"
-msgstr ""
-
-msgid "last"
-msgstr ""
-
-msgid "second to last"
-msgstr ""
-
-msgid "{list} and {last}"
-msgstr ""
-
-msgid "Every day"
-msgid_plural "Every {n} days"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Every week"
-msgid_plural "Every {n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Every month"
-msgid_plural "Every {n} months"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Every year"
-msgid_plural "Every {n} years"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Every hour"
-msgid_plural "Every {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Every minute"
-msgid_plural "Every {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Every second"
-msgid_plural "Every {n} seconds"
-msgstr[0] ""
-msgstr[1] ""

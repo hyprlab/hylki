@@ -234,6 +234,9 @@ msgstr ""
 msgid "Snooze"
 msgstr ""
 
+msgid "Could not load the formatted message."
+msgstr ""
+
 msgid "That is not a web address."
 msgstr ""
 
@@ -322,7 +325,4 @@ msgid "Birth year"
 msgstr ""
 
 msgid "Birth month"
-msgstr ""
-
-msgid "Birth day"
 msgstr ""

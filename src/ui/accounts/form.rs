@@ -252,7 +252,11 @@ pub(super) fn read_account(
             .get(widgets.form.offline_mail_row.selected() as usize)
             .copied()
             .unwrap_or_default(),
+        offline_content: crate::config::OfflineContent::ALL
+            .get(widgets.form.offline_content_row.selected() as usize)
+            .copied(),
         offline_attachments: widgets.form.offline_attachments_row.is_active(),
+        search_documents: widgets.form.search_documents_row.is_active(),
         copy_to_local: widgets.form.copy_local_row.is_active(),
         // Row 0 is Automatic; the rest follow PGP_KEY_CHOICES. Until gpg
         // has answered, the account keeps the key it had.
@@ -521,10 +525,24 @@ pub(super) fn fill_editor(widgets: &AccountsWindowWidgets, acc: &AccountConfig) 
         .form
         .offline_mail_row
         .set_selected(acc.offline_mail.index());
+    let content = match acc.protocol {
+        Protocol::Pop3 | Protocol::Local => crate::config::OfflineContent::Images,
+        _ => acc.offline_content.unwrap_or_default(),
+    };
     widgets
         .form
-        .offline_attachments_row
-        .set_active(acc.offline_attachments);
+        .offline_content_row
+        .set_selected(content as u32);
+    let automatic = acc.offline_content.is_none() && !acc.offline_attachments;
+    widgets.form.offline_attachments_row.set_active(
+        acc.offline_attachments
+            || (automatic && acc.offline_mail == crate::config::OfflineMail::Newest),
+    );
+    widgets.form.automatic_files.set(automatic);
+    widgets
+        .form
+        .search_documents_row
+        .set_active(acc.search_documents && content != crate::config::OfflineContent::List);
     widgets.form.copy_local_row.set_active(acc.copy_to_local);
     fill_pgp_key_row(widgets, acc.pgp_key.as_deref());
     widgets.form.in_unified_row.set_active(acc.in_unified);
@@ -674,7 +692,13 @@ pub(super) fn clear_editor(widgets: &AccountsWindowWidgets) {
     widgets.form.empty_trash_row.set_selected(0);
     widgets.form.clean_lists_row.set_selected(0);
     widgets.form.offline_mail_row.set_selected(0);
-    widgets.form.offline_attachments_row.set_active(false);
+    widgets
+        .form
+        .offline_content_row
+        .set_selected(crate::config::OfflineContent::default() as u32);
+    widgets.form.offline_attachments_row.set_active(true);
+    widgets.form.automatic_files.set(false);
+    widgets.form.search_documents_row.set_active(false);
     widgets.form.copy_local_row.set_active(false);
     fill_pgp_key_row(widgets, None);
     widgets.form.in_unified_row.set_active(true);

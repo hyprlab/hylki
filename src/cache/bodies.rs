@@ -3,11 +3,16 @@
 
 use rusqlite::params;
 
+use crate::config::OfflineContent;
 use crate::models::Attachment;
 
+use super::inline_images;
 use super::offline::filed_here;
 use super::schema::DOWNLOADED_TABLES;
 use super::Cache;
+
+/// Only for the reader. Forwards and edits need the original. Replies may quote offline.
+pub(crate) const REDUCED_BODY: &str = "<!--hylki-reduced-->";
 
 impl Cache {
     /// What downloaded mail takes up (#394), in bytes: the message bodies
@@ -21,7 +26,8 @@ impl Cache {
                 .max(0) as u64
         };
         (
-            sum("SELECT COALESCE(SUM(length(body)), 0) FROM bodies"),
+            sum("SELECT COALESCE(SUM(octet_length(body)), 0) FROM bodies")
+                + sum("SELECT COALESCE(SUM(length(data)), 0) FROM inline_images"),
             sum("SELECT COALESCE(SUM(length(data)), 0) FROM attachments"),
         )
     }
@@ -80,23 +86,63 @@ impl Cache {
     /// Give the space freed by `remove_downloaded` back to the disk. Fails
     /// harmlessly while a worker is writing; the space is then reused.
     pub(crate) fn compact(&self) -> rusqlite::Result<()> {
-        self.conn.execute_batch("VACUUM")
+        // Merge FTS tombstones before reclaiming pages. A VACUUM alone
+        // copies deleted words that are still in the index segments.
+        self.conn
+            .execute("INSERT INTO body_text(body_text) VALUES ('optimize')", [])?;
+        self.conn.execute(
+            "INSERT INTO document_text(document_text) VALUES ('optimize')",
+            [],
+        )?;
+        // In WAL mode the smaller database stays in the log until a checkpoint.
+        self.conn.execute_batch("VACUUM")?;
+        // A reader holding the old snapshot reports busy in the first column.
+        self.conn
+            .query_row("PRAGMA wal_checkpoint(TRUNCATE)", [], |row| {
+                if row.get::<_, bool>(0)? {
+                    return Err(rusqlite::Error::SqliteFailure(
+                        rusqlite::ffi::Error::new(rusqlite::ffi::SQLITE_BUSY),
+                        None,
+                    ));
+                }
+                Ok(())
+            })
     }
 
     pub(crate) fn load_body(&self, account_id: u32, folder_path: &str, uid: u32) -> Option<String> {
-        self.body_of(account_id, folder_path, uid).or_else(|| {
-            self.sibling_copies(account_id, folder_path, uid)
-                .into_iter()
-                .find_map(|(p, u)| self.body_of(account_id, &p, u))
-        })
+        self.reader_body(account_id, folder_path, uid)
+            .map(|(body, _)| body)
     }
 
-    fn body_of(&self, account_id: u32, folder_path: &str, uid: u32) -> Option<String> {
+    /// Return a readable fallback immediately. The worker can still fetch a
+    /// richer copy if the account's storage level has since gone up.
+    pub(crate) fn reader_body(
+        &self,
+        account_id: u32,
+        path: &str,
+        uid: u32,
+    ) -> Option<(String, bool)> {
+        let (folder_path, uid, _) = self.best_body(account_id, path, uid)?;
         self.conn
             .query_row(
-                "SELECT body FROM bodies WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3",
+                "SELECT body, retained FROM bodies WHERE retained >= 2 AND account_id = ?1 AND folder_path = ?2 AND uid = ?3",
                 params![account_id, folder_path, uid],
-                |row| row.get::<_, String>(0),
+                // Read the images while the same SQLite snapshot is still open.
+                |row| {
+                    let body: String = row.get(0)?;
+                    let level = row.get::<_, u32>(1)?;
+                    if level == OfflineContent::Images as u32 {
+                        let body = inline_images::restore(&self.conn, account_id, &folder_path, uid, body)?;
+                        return Ok((body, true));
+                    }
+                    let html = if level == OfflineContent::Plain as u32 {
+                        crate::worker::plain_document(&body)
+                    } else {
+                        body
+                    };
+                    let current = level >= self.storage(account_id, path)?.0 as u32;
+                    Ok((format!("{REDUCED_BODY}{html}"), current))
+                },
             )
             .ok()
     }
@@ -121,7 +167,12 @@ impl Cache {
     /// different senders, subjects or timestamps), so the fallback still fires
     /// where it was meant to. Subject is deliberately not compared: a re-decoded
     /// encoded-word can rewrite it under one label and not another.
-    fn sibling_copies(&self, account_id: u32, folder_path: &str, uid: u32) -> Vec<(String, u32)> {
+    pub(super) fn sibling_copies(
+        &self,
+        account_id: u32,
+        folder_path: &str,
+        uid: u32,
+    ) -> Vec<(String, u32)> {
         let run = || -> rusqlite::Result<Vec<(String, u32)>> {
             let mut stmt = self.conn.prepare(
                 "SELECT m.folder_path, m.uid FROM messages m \
@@ -161,7 +212,7 @@ impl Cache {
     pub(crate) fn drop_bodies_for_prefer_plain(&self, prefer_plain: bool) -> usize {
         let sql = if prefer_plain {
             "DELETE FROM bodies \
-             WHERE instr(body, 'class=\"hylki-plain\"') = 0 \
+             WHERE retained >= 3 AND instr(body, 'class=\"hylki-plain\"') = 0 \
                AND instr(body, 'sans-serif;white-space:pre-wrap') = 0"
         } else {
             "DELETE FROM bodies WHERE instr(body, ?1) > 0"
@@ -177,29 +228,73 @@ impl Cache {
         })
     }
 
-    /// Store a message's rendered body, and its words for search (#509).
+    #[cfg(test)]
     pub(crate) fn save_body(&self, account_id: u32, folder_path: &str, uid: u32, body: &str) {
+        self.save_download(account_id, folder_path, uid, body, &[]);
+    }
+
+    /// Store a message's rendered body, and its words for search (#509).
+    pub(crate) fn save_download(
+        &self,
+        account_id: u32,
+        folder_path: &str,
+        uid: u32,
+        body: &str,
+        items: &[Attachment],
+    ) {
         let run = || -> rusqlite::Result<()> {
-            // Reserve the writer before reading: a deferred transaction's
-            // snapshot cannot be upgraded if another worker writes meanwhile.
+            let content = self.storage(account_id, folder_path)?.0;
+            if content == OfflineContent::List {
+                return Ok(());
+            }
+            // Keep conversion and hashing outside the writer lock. A change
+            // while we decoded this message must not restore discarded data.
+            let retained = content.retain(body);
+            let packed =
+                (content == OfflineContent::Images).then(|| inline_images::extract(&retained));
+            let html = packed
+                .as_ref()
+                .map_or(retained.as_ref(), |p| p.html.as_ref());
             let tx = rusqlite::Transaction::new_unchecked(
                 &self.conn,
                 rusqlite::TransactionBehavior::Immediate,
             )?;
-            // A replaced row is deleted without its trigger firing, so the
-            // old words go here.
-            if let Some(old) = self.body_rowid(account_id, folder_path, uid) {
-                tx.execute("DELETE FROM body_text WHERE rowid = ?1", [old])?;
+            if self.storage(account_id, folder_path)?.0 != content {
+                return Ok(());
             }
-            tx.execute(
-                "INSERT OR REPLACE INTO bodies (account_id, folder_path, uid, body) VALUES (?1, ?2, ?3, ?4)",
-                params![account_id, folder_path, uid, body],
+            // REPLACE would cascade through the file index, including files
+            // whose local copies have already been removed.
+            let rowid = tx.query_row(
+                "INSERT INTO bodies (account_id, folder_path, uid, body, retained)
+                 VALUES (?1, ?2, ?3, ?4, ?5)
+                 ON CONFLICT(account_id, folder_path, uid) DO UPDATE SET
+                     body=excluded.body, retained=excluded.retained
+                 RETURNING rowid",
+                params![account_id, folder_path, uid, html, content as u32],
+                |r| r.get(0),
             )?;
-            self.index_body(tx.last_insert_rowid(), body)?;
-            tx.commit()
+            tx.execute("DELETE FROM body_text WHERE rowid = ?1", [rowid])?;
+            self.index_body(rowid, body)?;
+            tx.execute(
+                "DELETE FROM body_images WHERE account_id=?1 AND folder_path=?2 AND uid=?3",
+                params![account_id, folder_path, uid],
+            )?;
+            if let Some(images) = packed {
+                images.save(&tx, account_id, folder_path, uid)?;
+            }
+            let job = if !items.is_empty() || super::inline_images::SOURCE.is_match(body) {
+                self.document_job(account_id, folder_path, uid)?
+            } else {
+                None
+            };
+            tx.commit()?;
+            if let Some(id) = job {
+                self.queue_documents(id, body, items)?;
+            }
+            Ok(())
         };
         if let Err(e) = run() {
-            tracing::warn!("cache save_body failed: {e}");
+            tracing::warn!("cache save_download failed: {e}");
         }
     }
 
@@ -366,6 +461,28 @@ impl Cache {
         })
     }
 
+    /// Files fetched separately, after the message body was opened.
+    pub(crate) fn save_fetched_attachments(
+        &self,
+        account_id: u32,
+        path: &str,
+        uid: u32,
+        items: &[Attachment],
+    ) {
+        self.save_attachments(account_id, path, uid, items);
+        if !items.is_empty() {
+            let result = self.document_job(account_id, path, uid).and_then(|job| {
+                if let Some(id) = job {
+                    self.queue_documents(id, "", items)?;
+                }
+                Ok(())
+            });
+            if let Err(e) = result {
+                tracing::warn!("cache: could not index fetched attachments: {e}");
+            }
+        }
+    }
+
     pub(crate) fn save_attachments(
         &self,
         account_id: u32,
@@ -373,12 +490,35 @@ impl Cache {
         uid: u32,
         items: &[Attachment],
     ) {
+        self.replace_attachments(account_id, folder_path, uid, Some(items));
+    }
+
+    pub(crate) fn forget_attachments(&self, account_id: u32, folder_path: &str, uid: u32) {
+        self.replace_attachments(account_id, folder_path, uid, None);
+    }
+
+    /// An empty result is a completed check. A failed download or write is not.
+    fn replace_attachments(
+        &self,
+        account_id: u32,
+        folder_path: &str,
+        uid: u32,
+        items: Option<&[Attachment]>,
+    ) {
         let run = || -> rusqlite::Result<()> {
             let tx = self.conn.unchecked_transaction()?;
             tx.execute(
                 "DELETE FROM attachments WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3",
                 params![account_id, folder_path, uid],
             )?;
+            let keep = self.storage(account_id, folder_path)?.1;
+            let Some(items) = items.filter(|_| keep) else {
+                tx.execute(
+                    "DELETE FROM attachments_checked WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3",
+                    params![account_id, folder_path, uid],
+                )?;
+                return tx.commit();
+            };
             for (i, a) in items.iter().enumerate() {
                 tx.execute(
                     "INSERT INTO attachments (account_id, folder_path, uid, idx, name, data)
@@ -386,20 +526,15 @@ impl Cache {
                     params![account_id, folder_path, uid, i as i64, a.name, a.data],
                 )?;
             }
+            tx.execute(
+                "INSERT OR IGNORE INTO attachments_checked (account_id, folder_path, uid) VALUES (?1, ?2, ?3)",
+                params![account_id, folder_path, uid],
+            )?;
             tx.commit()
         };
         if let Err(e) = run() {
             tracing::warn!("cache save_attachments failed: {e}");
         }
-    }
-
-    /// Mark a message's attachments as fetched (even if it turned out to have
-    /// none), so the background prefetch never re-downloads it to re-check.
-    pub(crate) fn mark_attachments_checked(&self, account_id: u32, folder_path: &str, uid: u32) {
-        let _ = self.conn.execute(
-            "INSERT OR IGNORE INTO attachments_checked (account_id, folder_path, uid) VALUES (?1, ?2, ?3)",
-            params![account_id, folder_path, uid],
-        );
     }
 
     /// Whether a message's attachments have already been fetched/checked.
