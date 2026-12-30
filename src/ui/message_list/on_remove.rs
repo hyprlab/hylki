@@ -36,6 +36,15 @@ impl MessageList {
         sender.input(MessageListInput::Bulk(BulkAction::Delete));
     }
 
+    /// Bring the header's total down by mail that left the list, as no
+    /// rebuild follows: by the `counted` messages, a conversation's hidden
+    /// replies among them, not by its one row. A row read since the Unread
+    /// filter let it through passes no filter now, but was counted: never by
+    /// fewer than the `rows` that went.
+    fn uncount(&mut self, counted: usize, rows: usize) {
+        self.total_matches = self.total_matches.saturating_sub(counted.max(rows));
+    }
+
     pub(super) fn on_remove(&mut self, id: u32, sender: &ComponentSender<Self>) {
         // Was the removed message the one shown in the reader? If so we'll
         // advance to whatever row slides into its place.
@@ -44,9 +53,11 @@ impl MessageList {
             self.selected_id = None;
         }
         self.selected_ids.retain(|(_, i)| *i != id);
+        let counted = self.source_matches_of(|m| m.id == id).len();
         self.all.retain(|m| m.id != id);
         self.drop_threads();
         self.tail.retain(|r| r.msg.id != id);
+        self.recount_stubs();
         let removed_idx = self.shown.iter().position(|m| m.id == id);
         // Was the row about to go the one holding keyboard focus? If
         // so, and it isn't the viewed row handled below, focus is
@@ -57,9 +68,9 @@ impl MessageList {
         if let Some(idx) = removed_idx {
             self.shown.remove(idx);
             self.shared.model.splice(idx, 1, Vec::new());
-            // No rebuild follows — keep the header count honest.
-            self.total_matches = self.total_matches.saturating_sub(1);
+            self.shared.refresh_headers();
         }
+        self.uncount(counted, usize::from(removed_idx.is_some()));
         if self.checking {
             self.selection_count = self.selected_ids.len();
             let _ = sender.output(MessageListOutput::SelectionKeys(
@@ -75,7 +86,7 @@ impl MessageList {
                 // list, the one above it when moving up (Apple Mail's
                 // behaviour). Selecting it fires SelectionChanged,
                 // which loads it in the reader.
-                Some(idx) if !self.shown.is_empty() => {
+                Some(idx) if self.any_mail_shown() => {
                     let next = self.advance_index(idx);
                     self.select_and_focus(next);
                 }
@@ -192,9 +203,11 @@ impl MessageList {
             self.selected_id = None;
         }
         self.selected_ids.retain(|(_, i)| !set.contains(i));
+        let counted = self.source_matches_of(|m| set.contains(&m.id)).len();
         self.all.retain(|m| !set.contains(&m.id));
         self.drop_threads();
         self.tail.retain(|r| !set.contains(&r.msg.id));
+        self.recount_stubs();
         // Where the first removed row sat, so we can re-select in its place.
         let first_removed = self.shown.iter().position(|m| set.contains(&m.id));
         let had_focus = self
@@ -218,6 +231,7 @@ impl MessageList {
             self.shown.drain(idx..end);
             self.shared.model.splice(idx, end - idx, Vec::new());
         }
+        self.shared.refresh_headers();
         self.selection_count = self.selected_ids.len();
         if self.checking {
             let _ = sender.output(MessageListOutput::SelectionKeys(
@@ -225,10 +239,7 @@ impl MessageList {
             ));
             let _ = sender.output(MessageListOutput::Checked(Some(self.selection_count)));
         }
-        // Keep the header count honest; no rebuild follows.
-        self.total_matches = self
-            .total_matches
-            .saturating_sub(shown_before - self.shown.len());
+        self.uncount(counted, shown_before - self.shown.len());
         if self.checking {
             // Checked rows deleted (#392): the keyboard goes to the
             // conversation above them, else the one below, outlined
@@ -248,7 +259,7 @@ impl MessageList {
             }
         } else if was_viewed {
             match first_removed {
-                Some(idx) if !self.shown.is_empty() => {
+                Some(idx) if self.any_mail_shown() => {
                     let next = self.advance_index(idx);
                     self.select_and_focus(next);
                 }

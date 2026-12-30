@@ -14,6 +14,107 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Food"
+msgstr ""
+
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
+msgid "Bell"
+msgstr ""
+
+#. Work and things.
+msgid "Document"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Presentation"
+msgstr ""
+
+msgid "Pencil"
+msgstr ""
+
+msgid "Book"
+msgstr ""
+
+msgid "Certificate"
+msgstr ""
+
+msgid "Package"
+msgstr ""
+
+msgid "Printer"
+msgstr ""
+
+msgid "Code"
+msgstr ""
+
+msgid "Terminal"
+msgstr ""
+
+msgid "Engineering"
+msgstr ""
+
+msgid "Science"
+msgstr ""
+
+msgid "Puzzle"
+msgstr ""
+
+msgid "Light bulb"
+msgstr ""
+
+msgid "Computer"
+msgstr ""
+
+msgid "Camera"
+msgstr ""
+
+msgid "Music note"
+msgstr ""
+
 msgid "Cloud"
 msgstr ""
 
@@ -190,6 +291,9 @@ msgstr ""
 msgid "Could not add it to the calendar: {e}"
 msgstr ""
 
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
 msgid "Run every filter over the mail already in your inboxes"
 msgstr ""
 
@@ -230,110 +334,4 @@ msgid "SMTP server (optional)"
 msgstr ""
 
 msgid "SMTP port (default 587)"
-msgstr ""
-
-msgid "Delete signature"
-msgstr ""
-
-msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
-msgstr ""
-
-msgid "Older version"
-msgstr ""
-
-msgid "Newer version"
-msgstr ""
-
-msgid "Version {n} of {total}"
-msgstr ""
-
-msgid "Its sign-in and its Calendar switch are in GNOME Settings."
-msgstr ""
-
-msgid "Set up under Contacts"
-msgstr ""
-
-msgid "Its sign-in and its Calendars switch are on its page there."
-msgstr ""
-
-msgid "Back to Accounts"
-msgstr ""
-
-msgid "Set up in Evolution"
-msgstr ""
-
-msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
-msgstr ""
-
-msgid "Kept on this computer"
-msgstr ""
-
-msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
-
-msgid "Shown from {place}"
-msgstr ""
-
-msgid "Add Account"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
-msgstr ""
-
-msgid "Looking for calendars on {name}…"
-msgstr ""
-
-msgid "No calendars were found on {name} yet."
-msgstr ""
-
-msgid "Found {n} calendar on {name}"
-msgid_plural "Found {n} calendars on {name}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "CalDAV Server"
-msgstr ""
-
-msgid "Look again for calendars"
-msgstr ""
-
-msgid "Add a CalDAV server"
-msgstr ""
-
-msgid "No accounts with calendars"
-msgstr ""
-
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
-msgid "From Your Mail Accounts"
-msgstr ""
-
-msgid "Their calendars are not added yet."
-msgstr ""
-
-msgid "Show its calendars"
-msgstr ""
-
-msgid "Show its calendars and task lists"
-msgstr ""
-
-msgid "A CardDAV account in Settings → Contacts"
-msgstr ""
-
-msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
-msgstr ""
-
-msgid "Looking for calendars…"
-msgstr ""
-
-msgid "{n} calendar"
-msgid_plural "{n} calendars"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Drag buttons between the groups."
-msgstr ""
-
-msgid "Composer"
 msgstr ""

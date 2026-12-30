@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Go to Bcc"
+msgstr ""
+
 msgid "Insert Merge Field"
 msgstr ""
 
@@ -103,6 +106,22 @@ msgid "The connection to {account} keeps stopping after an internal error. Resta
 msgstr ""
 
 msgid "Cached mail is not shown: it could not be matched to the accounts"
+msgstr ""
+
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
 msgstr ""
 
 msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
@@ -307,20 +326,5 @@ msgstr ""
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
 
-msgid "Kept on the server; change it in your provider’s webmail."
-msgstr ""
-
-msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
-msgstr ""
-
-msgid "Names that share an address send through this account’s server."
-msgstr ""
-
-msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
-msgstr ""
-
-msgid "only when you apply filters"
-msgstr ""
-
-msgid "Searched on the server; nothing is downloaded."
+msgid "sign in to Zoom again in Settings → Calendars"
 msgstr ""

@@ -1,17 +1,16 @@
-//! Building the rows: the rebuild (filter, sort, thread, date sections),
+//! Building the rows: the rebuild (filter, sort, thread, sections),
 //! the window of rows shown, and patching one row in place. A hot path:
 //! the algorithms here are tuned and kept as they are.
 
-use super::activity::order_by_activity;
 use super::branches::{branch_key, reply_row_data};
 use super::layout::{after_next_paint, show_ahead};
-use super::sort::{correspondents, message_cmp, tag_sort_key, text_key_cmp, SortOrder};
-use super::threading::{compute_thread_keys, latest_elsewhere, nested_members, thread_slot};
+use super::sort::correspondents;
+use super::threading::{latest_elsewhere, nested_members, thread_slot};
 use super::types::{BulkAction, MessageListInput};
 use super::views::{later_drop, Built};
 use super::MessageList;
 use crate::models::Message;
-use crate::ui::message_row::{DaySection, RowData, RowMeta, RowShared};
+use crate::ui::message_row::{RowData, RowMeta, RowShared, Section};
 use adw::prelude::*;
 use gtk::glib;
 use relm4::prelude::*;
@@ -75,7 +74,7 @@ fn newest_line(
 /// message `keys` has no thread for is a group of its own. The keys are
 /// borrowed: a String per message was the larger part of grouping a long
 /// list.
-fn group_conversations(
+pub(super) fn group_conversations(
     matches: Vec<Rc<Message>>,
     keys: &std::collections::HashMap<(u32, u32, u32), (u32, String)>,
 ) -> Vec<Group> {
@@ -241,7 +240,7 @@ impl MessageList {
 
     /// Who took part in a conversation (#334), for its Correspondents
     /// column: `msgs` and the replies filed in other folders.
-    fn people_of(&self, key: &(u32, String), msgs: &[Rc<Message>]) -> String {
+    pub(super) fn people_of(&self, key: &(u32, String), msgs: &[Rc<Message>]) -> String {
         let summary = self
             .threading
             .then(|| self.thread_summaries.get(key))
@@ -492,11 +491,7 @@ impl MessageList {
 
     fn rebuild_rows(&mut self) {
         let t_rebuild = std::time::Instant::now();
-        let Built {
-            rows,
-            by_date,
-            any_expanded,
-        } = self.compute_rows(false);
+        let Built { rows, any_expanded } = self.compute_rows(false);
         // Only what changed reaches the view: rows that show the same message
         // stay where they are, with whatever they were doing (#323).
         let t_rows = std::time::Instant::now();
@@ -504,7 +499,7 @@ impl MessageList {
         if !self.shared.model.replace(rows, stale) && stale {
             self.shared.refresh_all();
         }
-        self.show_headings(by_date);
+        self.show_headings();
         self.select_current();
         self.fit_expanded(any_expanded);
         tracing::debug!(
@@ -550,43 +545,13 @@ impl MessageList {
             self.graph_in_view = graph_in_view;
             self.sync_look();
         }
-        let sort = self.sort;
-        self.shared.by_date.set(matches!(
-            sort,
-            SortOrder::DateNewest | SortOrder::DateOldest
-        ));
         self.sort_matches(&mut matches);
         self.total_matches = matches.len();
         if preview {
             matches.truncate(PREVIEW_ROWS);
         }
 
-        // Group into conversations by reply headers (Message-ID / In-Reply-To /
-        // References) across the whole list, preserving the sort's order of
-        // threads. With threading off, every message is its own group.
-        // A search or a quick filter keeps the conversations of the list it
-        // narrows: working them out again from the matches took a large
-        // mailbox's search most of its time at every keystroke (#515).
-        let kept_threads;
-        let own_keys;
-        let empty = std::collections::HashMap::new();
-        let keys = if !self.threading {
-            &empty
-        } else if !preview {
-            kept_threads = self.source_threads();
-            &kept_threads.keys
-        } else {
-            own_keys = compute_thread_keys(&matches, &self.thread_links);
-            &own_keys
-        };
-        let mut grouped = group_conversations(matches, keys);
-        if sort == SortOrder::Correspondents {
-            grouped = self.sort_by_correspondents(grouped);
-        }
-        // Your replies from Sent move a conversation up (#809).
-        let placed = self
-            .by_activity()
-            .then(|| order_by_activity(&mut grouped, &self.reply_times));
+        let arranged = self.arrange(matches, preview);
 
         // A reply that is sliding open, or shut, keeps doing so.
         let appearing: std::collections::HashSet<(u32, u32, u32)> = (0..self.shared.model.len())
@@ -595,16 +560,8 @@ impl MessageList {
             .map(|r| r.slot())
             .collect();
 
-        // Under which date heading each conversation goes (#435): by the
-        // message that put it where it is in the sort, the newest for
-        // Newest First and the oldest for Oldest First, so a heading's rows
-        // always run together.
-        let by_date =
-            self.group_by_date && matches!(sort, SortOrder::DateNewest | SortOrder::DateOldest);
-        let day_starts = by_date.then(|| crate::datefmt::day_starts(crate::datefmt::now()));
-
         let (mut shown, mut rows, any_expanded) =
-            self.flatten_groups(grouped, placed, &passes, day_starts.as_ref(), &appearing);
+            self.flatten_groups(arranged, &passes, &appearing);
 
         self.follow_renumbered_selection(&shown);
         // On screen, the window: as many rows as were before (so a rebuild
@@ -626,11 +583,7 @@ impl MessageList {
         shown.truncate(limit);
         self.window = limit.max(LIST_WINDOW);
         self.shown = shown;
-        Built {
-            rows,
-            by_date,
-            any_expanded,
-        }
+        Built { rows, any_expanded }
     }
 
     /// Flatten the conversations back into display order, recording each
@@ -638,14 +591,12 @@ impl MessageList {
     /// any conversation is open.
     fn flatten_groups(
         &mut self,
-        grouped: Vec<Group>,
-        placed: Option<Vec<i64>>,
+        arranged: Vec<(Group, Section)>,
         passes: &impl Fn(&Message) -> bool,
-        day_starts: Option<&[i64; 4]>,
         appearing: &std::collections::HashSet<(u32, u32, u32)>,
     ) -> (Vec<Rc<Message>>, Vec<Rc<RowData>>, bool) {
-        let mut shown: Vec<Rc<Message>> = Vec::with_capacity(grouped.len());
-        let mut rows: Vec<Rc<RowData>> = Vec::with_capacity(grouped.len());
+        let mut shown: Vec<Rc<Message>> = Vec::with_capacity(arranged.len());
+        let mut rows: Vec<Rc<RowData>> = Vec::with_capacity(arranged.len());
         let mut thread_drag = crate::ui::message_row::ThreadDragKeys::new();
         // The last rebuild's maps go after the frame: for a large folder,
         // freeing them is tens of milliseconds of the switch.
@@ -656,7 +607,7 @@ impl MessageList {
             std::mem::take(&mut self.groups),
         ));
         if self.threading {
-            self.groups.reserve(grouped.len());
+            self.groups.reserve(arranged.len());
         }
         let mut any_expanded = false;
         let full_rows = self.window.max(LIST_WINDOW).min(FULL_ROWS_AT_MOST);
@@ -669,19 +620,15 @@ impl MessageList {
             .copied()
             .chain(self.selected_id)
             .collect();
-        for (i, (key, mut msgs)) in grouped.into_iter().enumerate() {
-            let key = &key;
-            let at = placed.as_ref().map_or(msgs[0].timestamp, |p| p[i]);
-            let section = day_starts
-                .as_ref()
-                .map_or(DaySection::None, |d| DaySection::of(at, d));
-            if section != DaySection::None && self.folded_days.contains(&section) {
+        for ((key, mut msgs), section) in arranged {
+            if self.folds.folded(&section) {
                 for m in &msgs {
                     unseen.remove(&(m.account_id, m.id));
                 }
-                self.fold_group(key, msgs, section, passes, &mut shown, &mut rows);
+                self.fold_group((key, msgs), section, passes, &mut shown, &mut rows);
                 continue;
             }
+            let key = &key;
             // A conversation reads like a transcript: the message that started it
             // is the row on screen, and its replies descend beneath it to the
             // newest. Where the *thread* sits among the other rows is still the
@@ -722,7 +669,7 @@ impl MessageList {
             rows.push(Rc::new(RowData {
                 msg: head,
                 meta,
-                section,
+                section: section.clone(),
             }));
             if expanded {
                 any_expanded = true;
@@ -736,45 +683,6 @@ impl MessageList {
         }
         *self.shared.thread_drag.borrow_mut() = thread_drag;
         (shown, rows, any_expanded)
-    }
-
-    /// Sort the matches by the list's order: by tag name (each message's
-    /// tag names worked out once, not at every comparison) or by
-    /// `message_cmp`, reversed when the sort is.
-    fn sort_matches(&self, matches: &mut Vec<Rc<Message>>) {
-        let sort = self.sort;
-        let reversed = self.sort_reversed;
-        let flip = |order: std::cmp::Ordering| if reversed { order.reverse() } else { order };
-        if sort == SortOrder::Tags {
-            let tags = self.shared.tags.borrow();
-            let mut keyed: Vec<(String, Rc<Message>)> = matches
-                .drain(..)
-                .map(|m| (tag_sort_key(&m, &tags), m))
-                .collect();
-            keyed.sort_by(|(ka, a), (kb, b)| {
-                flip(text_key_cmp(ka, kb).then(b.timestamp.cmp(&a.timestamp)))
-            });
-            *matches = keyed.into_iter().map(|(_, m)| m).collect();
-        } else {
-            matches.sort_by(|a, b| flip(message_cmp(a, b, sort)));
-        }
-    }
-
-    /// Correspondents sort by the whole conversation's writers, as the
-    /// column names them, which no single message knows (#443). The
-    /// conversations are in date order beneath, newest first, from the
-    /// sort before grouping.
-    fn sort_by_correspondents(&self, grouped: Vec<Group>) -> Vec<Group> {
-        let reversed = self.sort_reversed;
-        let flip = |order: std::cmp::Ordering| if reversed { order.reverse() } else { order };
-        let people: Vec<String> = grouped
-            .iter()
-            .map(|(k, msgs)| self.people_of(k, msgs).to_lowercase())
-            .collect();
-        let mut by: Vec<usize> = (0..grouped.len()).collect();
-        by.sort_by(|a, b| flip(text_key_cmp(&people[*a], &people[*b])));
-        let mut slots: Vec<Option<Group>> = grouped.into_iter().map(Some).collect();
-        by.into_iter().filter_map(|i| slots[i].take()).collect()
     }
 
     /// A message that was moved away and brought back comes home under a
@@ -972,7 +880,7 @@ fn row_key(keyval: gtk::gdk::Key) -> Option<i32> {
 /// What Right or Left does on the row the keyboard is on (#540): Right opens
 /// a folded conversation out in the list, Left folds an open one, from its
 /// head or any of its replies. Past a conversation, the keys fold and open
-/// the date section, as in a tree (#659): Left on a row whose conversation
+/// the section, as in a tree (#659): Left on a row whose conversation
 /// is folded, or that stands alone, folds its section, and Right on a
 /// folded section's heading opens it. `None` leaves the key to the window's
 /// own shortcuts: there is nothing to fold or open.
@@ -1002,8 +910,8 @@ fn fold_key(
         .and_then(|r| r.position())?;
     let here = shared.model.row(pos)?;
     if here.meta.folded.is_some() {
-        return open.then_some(MessageListInput::FoldDay {
-            section: here.section,
+        return open.then_some(MessageListInput::FoldSection {
+            section: here.section.clone(),
             fold: false,
         });
     }
@@ -1025,8 +933,8 @@ fn fold_key(
             key,
             head: (head != pos).then_some(head),
         }),
-        _ if !open && row.section != DaySection::None => Some(MessageListInput::FoldDay {
-            section: row.section,
+        _ if !open && !row.section.is_none() => Some(MessageListInput::FoldSection {
+            section: row.section.clone(),
             fold: true,
         }),
         _ => None,

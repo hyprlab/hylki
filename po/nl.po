@@ -1264,6 +1264,9 @@ msgstr "Ontvangers"
 msgid "Sort by"
 msgstr "Sorteren op"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Gebruik voor alle mappen"
 
@@ -2480,6 +2483,22 @@ msgstr "Gelezen/ongelezen"
 msgid "Spam"
 msgstr "Spam"
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr "Beantwoord"
 
@@ -3372,6 +3391,30 @@ msgstr ""
 "{reason} Als je organisatie je account beheert, kan een beheerder Hylki voor "
 "iedereen goedkeuren op {link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "Het antwoord van de dienst kon niet worden gelezen."
 
@@ -3441,6 +3484,9 @@ msgstr "Doorsturen naar"
 msgid "Move to"
 msgstr "Verplaats naar"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "doorsturen naar {to}"
 
@@ -3449,6 +3495,9 @@ msgstr "gemarkeerd als gelezen"
 
 msgid "deleted for good"
 msgstr "voorgoed verwijderd"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3467,6 +3516,9 @@ msgid "Addresses, separated by commas"
 msgstr "Adressen, gescheiden door komma's"
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Bring this folder back to the sidebar"
@@ -4623,6 +4675,9 @@ msgstr "Misschien"
 msgid "Decline"
 msgstr "Weigeren"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -4682,6 +4737,9 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -4735,12 +4793,6 @@ msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
 msgstr ""
 
 msgid "URL"
@@ -4848,6 +4900,12 @@ msgstr ""
 msgid "{name} (you)"
 msgstr ""
 
+msgid "Organizer"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
 msgid "Name and Color"
 msgstr ""
 
@@ -4895,6 +4953,21 @@ msgid ""
 msgstr ""
 
 msgid "Open Settings"
+msgstr ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -5135,6 +5208,30 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "Aangesloten als {who}."
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Wachten op inloggen in je browser…"
+
+msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -5432,9 +5529,6 @@ msgstr ""
 "Ontwikkelingsstatus is voldoende. Laat het veld leeg om de eigen sleutel van "
 "deze build te gebruiken, als deze die heeft."
 
-msgid "Connected as {who}."
-msgstr "Aangesloten als {who}."
-
 msgid "Choose an online account first."
 msgstr "Kies eerst een online account."
 
@@ -5443,9 +5537,6 @@ msgstr "Inloggen…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Voer eerst de app-sleutel van een Dropbox-app in."
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Wachten op inloggen in je browser…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""
@@ -6208,6 +6299,9 @@ msgstr "Open online-accounts"
 
 msgid "Add Address Book"
 msgstr "Adresboek toevoegen"
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
@@ -7272,6 +7366,15 @@ msgid "High Importance"
 msgstr "Hoog belang"
 
 msgid "Untagged"
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
 msgstr ""
 
 msgid "Customize Columns…"
@@ -8958,9 +9061,6 @@ msgstr "Uit, het behoudt zijn breedte en de leesweergave past het formaat aan."
 msgid "Off also stops downloading previews."
 msgstr "Uit stopt ook met het downloaden van voorbeelden."
 
-msgid "Group by date"
-msgstr "Groepeer op datum"
-
 msgid "Show Recently Read button"
 msgstr ""
 
@@ -10404,12 +10504,9 @@ msgid "Search filters"
 msgstr "Zoekfilters"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Bestand of tag inkomende e-mail automatisch. Filters worden in elke Inbox "
-"uitgevoerd terwijl deze wordt gesynchroniseerd; Nu toepassen voert ze uit "
-"via de e-mail die er al is."
 
 msgid "Add Filter…"
 msgstr "Filter toevoegen…"
@@ -10833,13 +10930,16 @@ msgstr ""
 msgid "No accounts with calendars"
 msgstr ""
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
 msgid "From Your Mail Accounts"
 msgstr ""
 
 msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""
 
 msgid "Show its calendars"

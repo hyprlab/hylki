@@ -17,6 +17,107 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Run only when you apply filters"
+msgstr ""
+
+msgid "Could Not Open Online Accounts"
+msgstr ""
+
+msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
+msgstr ""
+
+msgid "Set Alias"
+msgstr ""
+
+msgid "Shown here instead of “{name}”. Leave it empty to use that name."
+msgstr ""
+
+msgid "Answered up to {date}. Later dates keep your old answer."
+msgstr ""
+
+msgid "Invite People…"
+msgstr ""
+
+msgid "{service} meeting"
+msgstr ""
+
+msgid "Import {n} Event"
+msgid_plural "Import {n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Could not sign in: {e}"
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "Add message text"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
 msgid "Show Recently Read button"
 msgstr ""
 
@@ -30,4 +131,10 @@ msgid "Setting up takes about a minute."
 msgstr ""
 
 msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""

@@ -194,7 +194,7 @@ impl MessageList {
             .shared
             .model
             .row(head_pos)
-            .map(|r| r.section)
+            .map(|r| r.section.clone())
             .unwrap_or_default();
         let children: Vec<Rc<Message>> = replies.iter().map(|r| r.msg.clone()).collect();
         let rows = reply_row_data(replies, section, true, |_| true);
@@ -335,6 +335,19 @@ impl MessageList {
         } else {
             members
         }
+    }
+
+    /// The conversation whose row `m` is, opened out in the list or not, or
+    /// empty for a reply's row and for a message that stands alone. What is
+    /// done to the row is done to all of it, as Delete on the selected row is.
+    pub(super) fn conversation_headed_by(&self, m: &Message) -> Vec<Message> {
+        let key = (m.account_id, m.id);
+        if self.nested.contains_key(&key)
+            || !heads_its_row(key, &self.msg_thread, &self.thread_members)
+        {
+            return Vec::new();
+        }
+        self.thread_members(m)
     }
 
     /// Every on-screen member of `m`'s conversation (oldest first) — from any

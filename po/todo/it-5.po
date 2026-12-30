@@ -17,6 +17,107 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Show or hide the New Message button"
+msgstr ""
+
+msgid "Turn the classic layout on or off"
+msgstr ""
+
+msgid "Show or hide the day panel"
+msgstr ""
+
+msgid "Show or hide the task panel"
+msgstr ""
+
+msgid "Zoom the message in"
+msgstr ""
+
+msgid "Zoom the message out"
+msgstr ""
+
+msgid "The number keys add and remove tags."
+msgstr ""
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+msgid "This key is not editable."
+msgstr ""
+
+msgid "Text fields and the composer need this key."
+msgstr ""
+
+msgid "Keep Folders"
+msgstr ""
+
+msgid "Folders the account does not have are created."
+msgstr ""
+
+msgid "it could not be read"
+msgstr ""
+
+msgid "Add Mail Files"
+msgstr ""
+
+msgid "Add Mail Folders"
+msgstr ""
+
+msgid "No messages"
+msgstr ""
+
+msgid "{n} folder"
+msgid_plural "{n} folders"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Import Mail"
+msgstr ""
+
+msgid "Add Files…"
+msgstr ""
+
+msgid ".eml, .msg and mbox files"
+msgstr ""
+
+msgid "Add Folders…"
+msgstr ""
+
+msgid "Maildir folders, or folders of mail files"
+msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
+msgid "Untagged"
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
+msgid "This account (except Trash and Junk)"
+msgstr ""
+
+msgid "All folders (except Trash and Junk)"
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
 msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
 msgstr ""
 
@@ -219,109 +320,4 @@ msgid "Mail on this computer is encrypted at the next start, which can take a fe
 msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
-msgstr ""
-
-msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
-msgstr ""
-
-msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-#. Translators: words the settings search finds the Accounts page by,
-#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
-msgid "Could Not Print"
-msgstr ""
-
-msgid "Remove Link"
-msgstr ""
-
-msgid "Next due {date}"
-msgstr ""
-
-msgid "A day in the text sets the due date: “Pay rent on Friday”."
-msgstr ""
-
-msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
-msgstr ""
-
-msgid "Every Task List Hidden"
-msgstr ""
-
-msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Envelope"
-msgstr ""
-
-msgid "Paperclip"
-msgstr ""
-
-msgid "Spreadsheet"
-msgstr ""
-
-msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
-msgstr ""
-
-msgid "Setting up takes about a minute."
-msgstr ""
-
-msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
-msgstr ""
-
-msgid "A few popular choices. Everything can be changed later in Settings."
-msgstr ""
-
-msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
-msgstr ""
-
-msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
-msgstr ""
-
-msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr ""
-
-msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
-msgstr ""
-
-msgid "The draft is not an encrypted message."
-msgstr ""
-
-msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
-msgstr ""
-
-msgid "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid "Could not mark {len} message as not spam: {e}"
-msgid_plural "Could not mark {len} messages as not spam: {e}"
-msgstr[0] ""
-msgstr[1] ""
-
-#. Signed in through Hylki's own Microsoft app (#329) rather
-#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""

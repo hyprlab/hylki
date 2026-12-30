@@ -16,6 +16,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Size"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
+msgstr ""
+
+msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
+msgstr ""
+
+msgid "Checking the copy"
+msgstr ""
+
+msgid "Encrypting Stored Mail"
+msgstr ""
+
+msgid "Decrypting Stored Mail"
+msgstr ""
+
+msgid "Store Unencrypted…"
+msgstr ""
+
+msgid "Reset Cache…"
+msgstr ""
+
+msgid "Keyring Unavailable"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
+msgstr ""
+
+msgid "Mail Cache Key Missing"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted, and the keyring no longer holds its key. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
+msgstr ""
+
+msgid "Mail Cache Cannot Be Unlocked"
+msgstr ""
+
+msgid "The key in the keyring does not open the mail kept on this computer. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
+msgstr ""
+
+msgid "Mail Cache Not Converted"
+msgstr ""
+
+msgid "The mail kept on this computer could not be converted, and was left as it was. Check that the disk has free space, then try again."
+msgstr ""
+
 msgid "Mail Cache Unreadable"
 msgstr ""
 
@@ -171,6 +219,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -227,6 +278,9 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -270,59 +324,4 @@ msgid "Confirmed"
 msgstr ""
 
 msgid "Tentative"
-msgstr ""
-
-msgid "Cancelled"
-msgstr ""
-
-msgid "Others who share the calendar see only that you are busy."
-msgstr ""
-
-#. Who is invited.
-msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
-msgstr ""
-
-msgid "URL"
-msgstr ""
-
-msgid "Notes"
-msgstr ""
-
-msgid "Every"
-msgstr ""
-
-msgid "Unit"
-msgstr ""
-
-msgid "Day {n}"
-msgstr ""
-
-msgid "The {nth} {day}"
-msgstr ""
-
-msgid "The last {day}"
-msgstr ""
-
-msgid "first"
-msgstr ""
-
-msgid "second"
-msgstr ""
-
-msgid "third"
-msgstr ""
-
-msgid "fourth"
-msgstr ""
-
-msgid "fifth"
-msgstr ""
-
-msgid "Calendar color"
 msgstr ""

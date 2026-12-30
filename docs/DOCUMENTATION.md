@@ -15,6 +15,7 @@ keyboard.
 - [Address books](#address-books)
 - [CardDAV accounts](#carddav-accounts)
 - [Address books without Evolution](#address-books-without-evolution)
+- [Zoom meetings](#zoom-meetings)
 - [LDAP directories](#ldap-directories)
 - [Translating messages](#translating-messages)
 - [Grammar checking](#grammar-checking)
@@ -757,11 +758,14 @@ client_id = "your-azure-application-client-id"  # public client, no secret
 
 [dropbox]
 client_id = "your-dropbox-app-key"  # public client, no secret
+
+[zoom]
+client_id = "your-zoom-public-client-id"  # public client, no secret
 ```
 
 or via the `HYLKI_GOOGLE_CLIENT_ID` / `HYLKI_GOOGLE_CLIENT_SECRET`,
-`HYLKI_MICROSOFT_CLIENT_ID` / `HYLKI_MICROSOFT_CLIENT_SECRET` and
-`HYLKI_DROPBOX_CLIENT_ID` environment variables.
+`HYLKI_MICROSOFT_CLIENT_ID` / `HYLKI_MICROSOFT_CLIENT_SECRET`,
+`HYLKI_DROPBOX_CLIENT_ID` and `HYLKI_ZOOM_CLIENT_ID` environment variables.
 
 **Bundling a Google client at build time** (for maintainers): set the env vars
 during the build and they're compiled in via `option_env!`:
@@ -1184,6 +1188,29 @@ group with nobody in it has nothing to keep it, so a new one needs at least
 one person. Send as Bcc is kept in Hylki, since a category cannot say it.
 Hylki knows a Nextcloud book by its address, which has `/remote.php/` in it.
 
+### The order of filters
+
+Every filter that matches a message tags it, marks it as read and forwards it.
+A message is moved or deleted only once: by the first filter in **Settings →
+Filters**, from the top, that does either. The filters below it can still tag
+the message, mark it as read or forward it.
+
+Drag a filter by its row to put it higher or lower. A new filter goes to the
+end of the list. When the folder of a filter no longer exists, a later filter
+can still move the message but not delete it. When the filter moves mail to
+another account that can't be reached, the message waits for it.
+
+**Stop Processing**, an action under **Then** in a filter's editor, keeps the
+filters below it away from the messages it matches: they do not tag, mark,
+forward, move or delete them. A filter with no other action makes an
+exception. One that matches your manager's address, at the top of the list,
+leaves that mail in the Inbox whatever the filters below say. The filter stops
+only the filters of its own account.
+
+A change to the filters or their order counts at once, also for the mail
+already in the Inbox. In `filters.toml` the action is `stop = true`. A version
+of Hylki from before this option ignores it and runs the later filters too.
+
 ### Running filters by hand
 
 Filters run on each Inbox as it syncs. To run them over mail that is already
@@ -1319,9 +1346,12 @@ kept. A notice says so each time.
 The contacts are kept in `~/.local/share/hylki/addressbooks/`, one folder for
 each address book.
 
-If Evolution Data Server is installed later, it takes over the accounts of
-GNOME Online Accounts, once Hylki has sent what was still waiting. CardDAV
-accounts added in Hylki before that stay with Hylki. LDAP directories, online
+The same goes where Evolution Data Server is installed but does not start,
+because its services are disabled, for example.
+
+If Evolution Data Server is installed or started later, it takes over the
+accounts of GNOME Online Accounts, once Hylki has sent what was still waiting.
+CardDAV accounts added in Hylki before that stay with Hylki. LDAP directories, online
 calendars and task lists need Evolution Data Server, the
 `evolution-data-server` package on every major distribution, which runs
 without GNOME. Microsoft 365 does not let an app remove a contact's photo, so
@@ -1411,7 +1441,8 @@ deleted event can be put back with **Undo** in the notice that follows.
 The editor has the title, place, calendar, its color, start and end, **Repeat** (every
 day, weekday, week, two weeks, month or year, or **Custom…** for every so
 many days, weeks, months or years, on chosen weekdays, or on the first or
-last Tuesday of the month), how a repeat ends, two alerts, whether the time
+last Tuesday of the month), how a repeat ends, a
+[Zoom meeting](#zoom-meetings) with an account connected, two alerts, whether the time
 shows as busy or free, the status, **Private**, the people invited, a link
 and notes. Moving an event to another calendar moves its whole series.
 An event's **Color** is its calendar's until another is picked: one of the
@@ -1424,10 +1455,18 @@ shows here. Hylki asks Google's Calendar API (`www.googleapis.com`) for them,
 with the sign-in the calendar already has. An event moved to a Google calendar
 gets the closest of the eleven. Microsoft 365 and Exchange drop the color, so
 on their calendars the row is greyed out and says so.
-People added under **Invitees** get an invitation by mail when it is saved,
-from the account whose address is the organizer's, and a notice when it is
-cancelled. Their answers update the event when they come back to the
-calendar's server.
+**Invite People…**, on an event you click or in its right-click menu, opens the
+editor at **Invitees**. People added there get an invitation by mail when it is
+saved, from the account whose address is the organizer's, and a notice when it
+is cancelled or they are taken off it. iCloud, Nextcloud, Microsoft 365 and
+other servers that schedule meetings send these themselves.
+
+Their answers show on the event. Google and the servers above keep the answers
+themselves, and the event shows what they have. For any other calendar, one on
+this computer included, Hylki puts an answer on the event when it reads the
+mail. It counts only from the address that was invited, for a meeting you
+organize, and not when the mail failed its sender check. A meeting you move to
+another time asks everyone again, and their old answers go.
 
 Search (Ctrl+F) looks through the titles, places, notes and attendees of a
 year back and two years ahead.
@@ -1444,6 +1483,51 @@ faded and struck through. **Show reminders** decides who shows an event's alerts
 leaves them to Evolution Data Server's alarm service where it runs, as it
 does on GNOME, and shows them here otherwise; **Always** and **Never** do
 what they say.
+
+### Zoom meetings
+
+With a Zoom account connected, the event editor has a **Zoom meeting** switch
+under the location. Saving with it on creates the meeting and puts the link,
+the meeting ID and the passcode in the event's notes. The link is also the
+location when there is none. The event and its invitations go out after that,
+so guests get the link. If Zoom does not create the meeting, nothing is saved
+and the editor opens again with what you typed.
+
+- Renaming or moving the event changes the meeting too.
+- An event that repeats, takes whole days or lasts over a day gets one link that
+  is open at any time, which Zoom calls a recurring meeting with no fixed time.
+- Deleting the event, or turning the switch off, deletes the meeting half a
+  minute later. **Undo** before then keeps it.
+- Duplicating the event creates a meeting for the copy.
+
+Hylki only changes and deletes meetings it created on this computer, listed in
+`~/.config/hylki/online_meetings.toml`. A Zoom link you paste into an event, or
+one another program put there, is left alone. An event you change on another
+computer or phone keeps its link, but its meeting keeps the old name and time.
+Zoom is sent the event's title, start and length, never its notes or guests.
+
+Connect the account under **Settings → Calendars → Online Meetings**: press
+**Connect…** and allow the access in your browser. The sign-in is kept in the
+keyring. **Disconnect** deletes it from there and leaves the meetings already
+created as they are. To take back the access at Zoom as well, open **My
+library** in the [Zoom App Marketplace](https://marketplace.zoom.us/) and choose
+**Remove** from the **…** menu next to Hylki.
+
+To sign in with a Zoom app of your own instead:
+
+1. Open [marketplace.zoom.us](https://marketplace.zoom.us/) signed in to your
+   Zoom account and choose **Develop → Build App → General App**.
+2. Choose **User-managed**.
+3. Turn on **Use public client OAuth** and set the **PKCE OAuth Redirect URL**
+   to `http://127.0.0.1/callback`. The **OAuth redirect URL** above it refuses
+   that address and can stay empty. Add the same address to the OAuth allow
+   list, and leave **strict mode** off.
+4. Under **Scopes**, add `meeting:write:meeting`, `meeting:update:meeting`,
+   `meeting:delete:meeting` and `user:read:user`.
+5. Put the **public client ID** in `oauth.toml`, as shown under
+   [OAuth](#oauth-google--microsoft), restart, and connect again.
+
+The app can stay unpublished, which allows your own Zoom account.
 
 ### Tasks
 
@@ -3655,10 +3739,15 @@ headings with it.
 A right-click on the headings offers **Customize Columns…**, which opens
 Settings at **Message List → Columns**.
 
-**Settings → Message List → Group by date**, on by default, divides the
-list under headings: **Today**, **Yesterday**, **Last 7 days**, **Last 14
-days** and **Older**, counted in calendar days on this computer's clock. The headings
-show only while the list is sorted by date, newest or oldest first, and move
+**Group by**, in the list's sort and filter popover, divides the list under
+headings. Each folder, unified row, tag and smart folder keeps its own choice,
+as it keeps its sort. **Settings → Message List → Group by** is the choice of
+every other view, and **Use for All Folders** in the popover makes the open
+view's sort and grouping that of all of them.
+
+**Date**, the default, has the headings **Today**, **Yesterday**, **Last 7
+days**, **Last 14 days** and **Older**, counted in calendar days on this
+computer's clock. The headings show only while the list is sorted by date, newest or oldest first, and move
 on at midnight. A conversation goes under the heading of the message that
 places it in the sort, the newest for newest first and the oldest for oldest
 first, and its replies stay with it when it is opened out. The headings work
@@ -3673,6 +3762,23 @@ folded heading opens it; the arrow keys stop on a folded heading, which
 opens nothing in the reader. Each folder, unified row, tag and smart folder
 keeps the sections folded in it, as it keeps its sort. A message opened from
 elsewhere, such as a notification, opens the section it is in.
+
+**Sender** has a heading for each person, whichever sort is chosen. The sort
+orders the messages under a heading, and the headings by their first message:
+newest first, whoever wrote last is at the top. A conversation goes under the
+person who started it, so a reply never moves it. **Participants** puts it
+under everyone who wrote in it, "Ann, Bob" say, so it moves to another heading
+when somebody new joins in. Only messages in the folder on show count. Your
+own addresses are left out, and mail only you wrote goes under the people it
+was sent to. People are told apart by address, which the heading's tooltip
+shows. An address that writes under many names, as GitHub's does, is named by
+the address. Which people are folded is remembered until Hylki is closed.
+
+A right-click on a heading, or a touch held on it, opens a menu for everything
+under it, folded or not: mark it as spam, move, copy, archive, snooze, delete,
+mark as read or tag it. **Select Group** selects its messages instead, and
+**Collapse All Groups** and **Expand All Groups** fold and open every heading.
+While a search or a filter is on, the menu acts on what the list shows.
 
 **Settings → Message List → Tint tagged messages** washes the row of a
 tagged message with its tag's color, in both layouts. A message with more
@@ -3708,7 +3814,10 @@ or back to **Not shown** to take it off. A row shows up to eight, from Star,
 Read/Unread, Archive, Delete, Spam, Reply, Reply All and Forward. Star and
 Read/Unread show the message's state, Spam is Not Spam in Junk, and Drafts
 leave out Read/Unread. A button acts on its row's message, or on the whole
-conversation on a conversation's row, as a swipe does.
+conversation on a conversation's row, opened out or not. A swipe and the
+row's right-click menu do the same. Archive, Delete, Spam and Move to Inbox
+take the messages in that folder, so a reply in Sent stays there. Deleting a
+conversation asks first, unless that is turned off in Settings.
 
 **Settings → Message List → Keep the search field open** shows the search
 field with the list all the time, instead of only after the search button,
@@ -3790,9 +3899,11 @@ too. **Sort by** orders the list by date, newest or oldest first, by
 sender or subject, or puts unread or starred mail first. The order chosen
 there or by a column heading is kept for the open folder, from one launch to
 the next, and each folder, unified row, tag and smart folder has its own.
-One where none was chosen uses the default, newest first. **Use for All
-Folders** makes the open folder's order the default and drops the orders the
-others kept. **Show only** holds the quick filters:
+One where none was chosen uses the default, newest first. **Group by**
+divides the list under headings by date, sender or participants (see
+[Message list layout](#message-list-layout)) and is kept the same way. **Use
+for All Folders** makes the open folder's order and grouping the default and
+drops those the others kept. **Show only** holds the quick filters:
 
 - **Unread** and **Starred**
 - **Has Attachments**
@@ -3818,12 +3929,11 @@ and several filters can be set at once; together the filters show only the
 mail that matches all of them. While any is on the button is in the accent
 color and its tooltip names them, with the dates. **Clear Filters** turns
 them all off. They apply to whichever folder or search is shown, and last
-until Hylki is closed. In Focus Mode they are under **Filter** and **Sort**
-in the list's ⋯ menu; the dates are set in the popover only.
+until Hylki is closed. In Focus Mode they are under **Filter**, **Sort**
+and **Group by** in the list's ⋯ menu; the dates are set in the popover only.
 
-Clicking the unread dot on a row marks that message read without selecting
-or opening it. A conversation's dot that is lit only for an unread reply
-does not take the click.
+Clicking the unread dot on a row marks that message, or the whole
+conversation on a conversation's row, read without selecting or opening it.
 
 The list puts its rows on screen a few hundred at a time as it is scrolled.
 Once the pointer reaches the scrollbar, the rest of the folder joins them, so

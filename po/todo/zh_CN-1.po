@@ -111,6 +111,9 @@ msgstr ""
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Redo it (Ctrl+Y does the same while you are writing)"
 msgstr ""
 
@@ -264,54 +267,54 @@ msgstr ""
 msgid "Open the Selected Event"
 msgstr ""
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
+msgid "Stop Processing"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
+msgid "Filters below this one skip the message."
+msgstr ""
+
 msgid "only when you apply filters"
-msgstr ""
-
-msgid "Run only when you apply filters"
-msgstr ""
-
-msgid "Could Not Open Online Accounts"
-msgstr ""
-
-msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
-msgstr ""
-
-msgid "Set Alias"
-msgstr ""
-
-msgid "Shown here instead of “{name}”. Leave it empty to use that name."
-msgstr ""
-
-msgid "Answered up to {date}. Later dates keep your old answer."
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-
-msgid "Set Alias…"
-msgstr ""
-
-msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr ""
-
-msgid "Online calendars need Evolution Data Server."
-msgstr ""
-
-msgid "LDAP directories need the evolution-data-server package, which is not installed."
-msgstr ""
-
-msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "The name is used here only."
-msgstr ""
-
-msgid "Add message text"
-msgstr ""
-
-msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "Apply filters to the folder or the selected messages"
 msgstr ""

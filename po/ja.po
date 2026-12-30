@@ -1264,6 +1264,9 @@ msgstr "宛先"
 msgid "Sort by"
 msgstr "並べ替え"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "すべてのフォルダーに適用"
 
@@ -2468,6 +2471,22 @@ msgstr "既読・未読"
 msgid "Spam"
 msgstr "迷惑メール"
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr "返信済み"
 
@@ -3399,6 +3418,30 @@ msgstr ""
 "{reason} 組織で管理しているアカウントの場合、管理者は次のリンクから組織全体で"
 "のHylkiの利用を承認できます。{link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "サービスからの応答を読み取れませんでした。"
 
@@ -3466,6 +3509,9 @@ msgstr "転送先"
 msgid "Move to"
 msgstr "移動先"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "{to}に転送"
 
@@ -3474,6 +3520,9 @@ msgstr "既読にする"
 
 msgid "deleted for good"
 msgstr "完全に削除"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3493,6 +3542,9 @@ msgstr "アドレス（半角カンマ区切り）"
 
 msgid "Permanently deletes the message."
 msgstr "メッセージを完全に削除します。"
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "このフォルダーをサイドバーに戻す"
@@ -4668,6 +4720,9 @@ msgstr "仮承諾"
 msgid "Decline"
 msgstr "辞退"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "参加者にメール"
 
@@ -4726,6 +4781,9 @@ msgstr "予定"
 msgid "Location"
 msgstr "場所"
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr "タイムゾーン"
 
@@ -4782,12 +4840,6 @@ msgstr ""
 #. Who is invited.
 msgid "Invitees"
 msgstr "招待する相手"
-
-msgid "Add an address"
-msgstr "アドレスを追加"
-
-msgid "Organizer"
-msgstr "主催者"
 
 msgid "URL"
 msgstr "URL"
@@ -4891,6 +4943,12 @@ msgstr "未回答"
 msgid "{name} (you)"
 msgstr "{name}（自分）"
 
+msgid "Organizer"
+msgstr "主催者"
+
+msgid "Add an address"
+msgstr "アドレスを追加"
+
 msgid "Name and Color"
 msgstr "名前と色"
 
@@ -4946,6 +5004,21 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "設定を開く"
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
 
 msgid "Previous Day"
 msgstr "前の日"
@@ -5174,6 +5247,30 @@ msgstr "このコンピューターで設定したカレンダーがここに表
 
 msgid "No events in the next 60 days."
 msgstr "これから60日間の予定はありません。"
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "{who}として接続しました。"
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "ブラウザーでのサインインを待っています…"
+
+msgid "Could not sign in: {e}"
+msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5480,9 +5577,6 @@ msgstr ""
 "アプリは開発ステータスのままで利用できます。このビルドにキーが用意されている"
 "場合は、欄を空にしておくとそのキーを使います。"
 
-msgid "Connected as {who}."
-msgstr "{who}として接続しました。"
-
 msgid "Choose an online account first."
 msgstr "先にオンラインアカウントを選んでください。"
 
@@ -5491,9 +5585,6 @@ msgstr "サインイン中…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "先にDropboxアプリのアプリキーを入力してください。"
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "ブラウザーでのサインインを待っています…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr "先にサーバーURL、メールアドレス、パスワードを入力してください。"
@@ -6263,6 +6354,9 @@ msgstr "オンラインアカウントを開く"
 
 msgid "Add Address Book"
 msgstr "アドレス帳を追加"
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
@@ -7297,6 +7391,15 @@ msgstr "重要度：高"
 
 msgid "Untagged"
 msgstr "タグなし"
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
 
 msgid "Customize Columns…"
 msgstr "列をカスタマイズ…"
@@ -9000,9 +9103,6 @@ msgstr "オフにすると一覧の幅は固定され、閲覧ペインの幅が
 msgid "Off also stops downloading previews."
 msgstr "オフにするとプレビューもダウンロードしません。"
 
-msgid "Group by date"
-msgstr "日付別にまとめる"
-
 msgid "Show Recently Read button"
 msgstr "「最近読んだメッセージ」ボタンを表示する"
 
@@ -10490,12 +10590,9 @@ msgid "Search filters"
 msgstr "フィルターを検索"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"受信メールを自動で振り分けたり、タグを付けたりします。フィルターは受信トレイ"
-"の同期時に実行されます。「今すぐ適用」を選ぶと、すでに届いているメールにも適"
-"用できます。"
 
 msgid "Add Filter…"
 msgstr "フィルターを追加…"
@@ -10927,16 +11024,19 @@ msgstr "CalDAV サーバーを追加"
 msgid "No accounts with calendars"
 msgstr "カレンダーのあるアカウントがありません"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-"カレンダーアカウントには Evolution Data Server が必要です。現在インストールさ"
-"れていません。"
-
 msgid "From Your Mail Accounts"
 msgstr "メールアカウントから"
 
 msgid "Their calendars are not added yet."
 msgstr "これらのアカウントのカレンダーはまだ追加されていません。"
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+"カレンダーアカウントには Evolution Data Server が必要です。現在インストールさ"
+"れていません。"
 
 msgid "Show its calendars"
 msgstr "このアカウントのカレンダーを表示"

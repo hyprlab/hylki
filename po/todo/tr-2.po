@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Delete automatically"
+msgstr ""
+
 msgid "Keeps checking this folder for old messages"
 msgstr ""
 
@@ -340,6 +343,3 @@ msgid "View All {n} Unread in Inboxes"
 msgid_plural "View All {n} Unread in Inboxes"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "The dock and the app’s own windows keep the old icon until it restarts."
-msgstr ""

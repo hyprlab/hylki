@@ -86,6 +86,10 @@ impl SimpleComponent for MessageList {
                     list_view -> gtk::ListView {},
                 },
 
+                // Rows that change leave no trace of the text they had.
+                #[name = "redraw_layer"]
+                add_overlay = &crate::ui::full_redraw::FullRedraw::new() -> crate::ui::full_redraw::FullRedraw {},
+
                 // At the bottom while the rest of the folder streams in.
                 add_overlay = &gtk::Box {
                     add_css_class: "list-loading",
@@ -340,6 +344,7 @@ impl SimpleComponent for MessageList {
         let headings_bar = model.headings_bar.clone();
         let widgets = view_output!();
         model.scroller = Some(widgets.scroller.clone());
+        model.shared.model.set_redraw_layer(&widgets.redraw_layer);
         link_heading_scroll(&widgets.scroller, &widgets.headings_scroller);
         watch_heading_menu(widgets.headings_area.upcast_ref(), &sender);
         watch_pane_width(&widgets.scroller, &sender);
@@ -375,9 +380,9 @@ impl SimpleComponent for MessageList {
             MessageListInput::Prebuild {
                 key,
                 fp,
-                sort,
+                order,
                 messages,
-            } => self.on_prebuild(key, fp, sort, messages),
+            } => self.on_prebuild(key, fp, order, messages),
             MessageListInput::PrebuildThreads { gen, threads } => {
                 self.on_prebuild_threads(gen, *threads)
             }
@@ -395,6 +400,7 @@ impl SimpleComponent for MessageList {
             MessageListInput::ThreadsReady { gen, threads } => self.on_threads_ready(gen, *threads),
             MessageListInput::AskThreads => self.on_ask_threads(&sender),
             MessageListInput::RunQueuedRebuild => self.on_run_queued_rebuild(&sender),
+            MessageListInput::RecountUnread => self.on_recount_unread(),
             MessageListInput::SetThreadLinks(links) => self.on_set_thread_links(links),
             MessageListInput::SetThreadSummaries(summaries) => {
                 self.on_set_thread_summaries(summaries)
@@ -456,10 +462,17 @@ impl SimpleComponent for MessageList {
             MessageListInput::SetAvatars(on) => self.on_set_avatars(on),
             MessageListInput::SetGravatar(on) => self.on_set_gravatar(on),
             MessageListInput::SetShowRecipient(on) => self.on_set_show_recipient(on),
-            MessageListInput::FoldDay { section, fold } => {
-                self.on_fold_day(section, fold, &sender)
+            MessageListInput::FoldSection { section, fold } => {
+                self.on_fold_section(section, fold, &sender)
             }
-            MessageListInput::SetFoldedDays(keys) => self.on_set_folded_days(keys),
+            MessageListInput::FoldAll { section, fold } => {
+                self.on_fold_all(section, fold, &sender)
+            }
+            MessageListInput::SelectSection(section) => self.on_select_section(section, &sender),
+            MessageListInput::SectionMenu { section, x, y } => {
+                self.on_section_menu(section, x, y, &sender)
+            }
+            MessageListInput::SetFolds(folds) => self.on_set_folds(folds),
             MessageListInput::SetRestorable(on) => self.restorable = on,
             MessageListInput::SetSnoozeOffer(offer) => self.snooze_offer = offer,
             MessageListInput::SetInJunk(on) => self.on_set_in_junk(on),
@@ -529,7 +542,7 @@ impl SimpleComponent for MessageList {
             MessageListInput::SetSort { order, reversed } => {
                 self.on_set_sort(order, reversed, &sender)
             }
-            MessageListInput::ApplySort { order, reversed } => self.on_apply_sort(order, reversed),
+            MessageListInput::ApplyOrder(order) => self.on_apply_order(order),
             MessageListInput::ResizeColumn {
                 column,
                 width,
@@ -548,7 +561,6 @@ impl SimpleComponent for MessageList {
                 self.headings = on;
                 self.sync_headings();
             }
-            MessageListInput::SetGroupByDate(on) => self.on_set_group_by_date(on),
             MessageListInput::SetPillsBelow(on) => self.on_set_pills_below(on),
             MessageListInput::SortByColumn(column) => self.on_sort_by_column(column, &sender),
             MessageListInput::ToggleThread(key) => self.on_toggle_thread(key, &sender),
@@ -569,10 +581,12 @@ impl SimpleComponent for MessageList {
             MessageListInput::MarkRead(slot) => {
                 self.update_message(|m| thread_slot(m) == slot, |m| m.unread = false);
                 self.refresh_thread_head(slot);
+                self.queue_unread_recount();
             }
             MessageListInput::SetRead { slot, read } => {
                 self.update_message(|m| thread_slot(m) == slot, |m| m.unread = !read);
                 self.refresh_thread_head(slot);
+                self.queue_unread_recount();
             }
             MessageListInput::SetFlagMany { slots, flag, on } => {
                 self.on_set_flag_many(slots, flag, on)

@@ -415,6 +415,10 @@ pub(crate) struct Invite {
     /// (someone answering one), CANCEL, PUBLISH, COUNTER.
     #[serde(default)]
     pub(crate) method: String,
+    /// The address the message came from; empty in what older versions
+    /// cached.
+    #[serde(default)]
+    pub(crate) from: String,
     /// The event's identity, the same in every message about it. What a
     /// remembered answer is filed under.
     #[serde(default)]

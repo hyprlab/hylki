@@ -175,7 +175,10 @@ struct Found {
     suggestions: Vec<Suggestion>,
     /// The accounts among them set up in more than one place (#845).
     twins: Vec<Twins>,
+    /// Whether EDS answered.
     eds: bool,
+    /// Whether EDS is installed, be it that it did not answer.
+    installed: bool,
 }
 
 /// A page asked for from outside Settings.
@@ -261,9 +264,7 @@ impl Accounts {
         none.set_margin_bottom(12);
         list.set_placeholder(Some(&none));
         group.add(&list);
-        let no_eds = gtk::Label::new(Some(&i18n(
-            "Calendar accounts need Evolution Data Server, which is not installed.",
-        )));
+        let no_eds = gtk::Label::new(None);
         no_eds.add_css_class("dim-label");
         no_eds.set_wrap(true);
         no_eds.set_xalign(0.0);
@@ -442,6 +443,11 @@ impl Accounts {
                 };
                 a.0.add_btn.set_sensitive(found.eds);
                 a.0.no_eds.set_visible(!found.eds);
+                a.0.no_eds.set_label(&if found.installed {
+                    i18n("Calendar accounts need Evolution Data Server, which is not running.")
+                } else {
+                    i18n("Calendar accounts need Evolution Data Server, which is not installed.")
+                });
                 *a.0.rows.borrow_mut() = found.rows;
                 *a.0.twins.borrow_mut() = found.twins;
                 a.rebuild();
@@ -853,6 +859,7 @@ fn find() -> Found {
         suggestions,
         twins,
         eds,
+        installed: eds || crate::contacts::eds_installed(),
     }
 }
 

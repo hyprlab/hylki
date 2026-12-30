@@ -17,6 +17,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
+msgid "Stop Processing"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
+msgid "Filters below this one skip the message."
+msgstr ""
+
+msgid "Kept on the server; change it in your provider’s webmail."
+msgstr ""
+
+msgid "Needed when this account’s provider, such as Gmail, rewrites the sender."
+msgstr ""
+
+msgid "Names that share an address send through this account’s server."
+msgstr ""
+
+msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
+msgstr ""
+
+msgid "only when you apply filters"
+msgstr ""
+
+msgid "Searched on the server; nothing is downloaded."
+msgstr ""
+
 msgid "Looks in the system address books and the Hylki Address Book."
 msgstr ""
 
@@ -202,6 +250,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -234,6 +285,9 @@ msgstr ""
 msgid "{n} minutes after"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -260,79 +314,17 @@ msgstr ""
 msgid "Its events go from here. The published calendar is not changed."
 msgstr ""
 
-msgid "Now, until {time}"
+msgid "Creating the {service} meeting…"
 msgstr ""
 
-msgid "{every} on day {days}"
+msgid "Could not update the {service} meeting of “{title}”: {e}"
 msgstr ""
 
-msgid "Set Alias…"
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
 msgstr ""
 
-msgid "Each task with a due date, on its day beside the events."
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
 msgstr ""
 
-msgid "Show overdue tasks on today"
-msgstr ""
-
-msgid "Disabled when tasks are not shown in the calendar"
-msgstr ""
-
-msgid "Off removes it from the sidebar and stops its reminders."
-msgstr ""
-
-msgid "Dim past events"
-msgstr ""
-
-msgid "Show the day's hours"
-msgstr ""
-
-msgid "Shaded outside them. Day and Week open scrolled to their start."
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "The upload dialog can change them for one message."
-msgstr ""
-
-msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
-msgstr ""
-
-msgid ""
-"Dropbox needs an app registered to you:\n"
-"1. At dropbox.com/developers/apps, press Create app.\n"
-"2. Choose Scoped access, then App folder or Full Dropbox.\n"
-"3. Give it a name no one else has used and press Create app.\n"
-"4. On Permissions, tick account_info.read, files.content.write and sharing.write, then press Submit.\n"
-"5. On Settings, under OAuth 2, add the redirect URI {uri} and press Add.\n"
-"6. Copy the App key into the field above.\n"
-"Development status is enough. Leave the field empty to use this build’s own key, if it has one."
-msgstr ""
-
-msgid "Fill in the server URL, email and password first."
-msgstr ""
-
-msgid "Files already uploaded and links sent stay active on the provider’s service."
-msgstr ""
-
-msgid "Accept or reject the AI agent’s suggested changes first."
-msgstr ""
-
-msgid "Accepting removes this text’s formatting, links and pictures."
-msgstr ""
-
-msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
+msgid "its account is no longer connected"
 msgstr ""

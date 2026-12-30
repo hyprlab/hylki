@@ -9,7 +9,7 @@ use crate::config::FilterRule;
 use crate::models::{FolderKind, Message};
 use crate::worker::MailRequest;
 
-use super::filters::rules_matching;
+use super::filters::{rules_matching, until_stop};
 use super::model::AppModel;
 
 /// The wait before a filter's failed move is tried again, doubled at each
@@ -212,10 +212,17 @@ impl AppModel {
         let Some(from) = self.email_of(m.account_id) else {
             return false;
         };
-        self.filters
+        let rules: Vec<&FilterRule> = self
+            .filters
             .iter()
             .filter(|r| !r.manual_only && r.account_email.eq_ignore_ascii_case(&rule.dest_account))
-            .any(|r| r.files_into(&from, src) && !rules_matching(&[r], m, &[], None).is_empty())
+            .collect();
+        let mut matching: Vec<&FilterRule> = rules_matching(&rules, m, &[], None)
+            .into_iter()
+            .map(|i| rules[i])
+            .collect();
+        until_stop(&mut matching);
+        matching.iter().any(|r| r.files_into(&from, src))
     }
 
     pub(super) fn account_id_of(&self, email: &str) -> Option<u32> {

@@ -14,6 +14,99 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Could not sign in: {e}"
+msgstr ""
+
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "Calendars Show Twice"
+msgstr ""
+
+msgid "Show Twice"
+msgstr ""
+
+msgid "Show Once"
+msgstr ""
+
+msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
+msgstr ""
+
+msgid "Each message would need its recipient’s key. Turn off encryption to merge."
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Send Unencrypted"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "LDAP directories need the evolution-data-server package, which is not installed."
+msgstr ""
+
+msgid "Nothing on the server changes."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "Add message text"
+msgstr ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
+msgstr ""
+
+msgid "One Color"
+msgstr ""
+
+msgid "Import All…"
+msgstr ""
+
 msgid "Icon"
 msgstr ""
 
@@ -111,6 +204,15 @@ msgid "Maildir folders, or folders of mail files"
 msgstr ""
 
 msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
 msgstr ""
 
 msgid "Fold replies"
@@ -220,105 +322,4 @@ msgid "Remove Link"
 msgstr ""
 
 msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Downloads"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Videos"
-msgstr ""
-
-msgid "Projects"
-msgstr ""
-
-msgid "Envelope"
-msgstr ""
-
-msgid "Paper plane"
-msgstr ""
-
-msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
-msgstr ""
-
-msgid "Bookmark"
-msgstr ""
-
-msgid "Conversation"
-msgstr ""
-
-#. People and places.
-msgid "Person"
-msgstr ""
-
-msgid "People"
-msgstr ""
-
-msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
-msgstr ""
-
-msgid "Food"
-msgstr ""
-
-msgid "Nature"
-msgstr ""
-
-msgid "Activities"
-msgstr ""
-
-msgid "Games"
-msgstr ""
-
-msgid "Bell"
-msgstr ""
-
-#. Work and things.
-msgid "Document"
-msgstr ""
-
-msgid "Spreadsheet"
-msgstr ""
-
-msgid "Presentation"
-msgstr ""
-
-msgid "Pencil"
-msgstr ""
-
-msgid "Book"
-msgstr ""
-
-msgid "Certificate"
-msgstr ""
-
-msgid "Package"
-msgstr ""
-
-msgid "Printer"
-msgstr ""
-
-msgid "Code"
-msgstr ""
-
-msgid "Terminal"
 msgstr ""

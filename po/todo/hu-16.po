@@ -16,6 +16,113 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The actions above the list apply to all of them."
+msgstr ""
+
+msgid "Show Message"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Always Allow Sender"
+msgstr ""
+
+msgid "Show this message in light or dark mode. Other messages are not affected."
+msgstr ""
+
+msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Show quoted text"
+msgstr ""
+
+msgid "Hide quoted text"
+msgstr ""
+
+msgid "Copy Address"
+msgstr ""
+
+msgid "Click to open this message"
+msgstr ""
+
+msgid "Repeats every {n} day"
+msgid_plural "Repeats every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} week"
+msgid_plural "Repeats every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} month"
+msgid_plural "Repeats every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} year"
+msgid_plural "Repeats every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Canceled"
+msgstr ""
+
+msgid "Organized by {name}"
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
+msgid "Tells the organizer you might be there"
+msgstr ""
+
+msgid "Tells the organizer you will not be there"
+msgstr ""
+
+msgid "Translate"
+msgstr ""
+
+msgid "Encrypted messages are not sent for translation."
+msgstr ""
+
+msgid "The message has not loaded yet."
+msgstr ""
+
+msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
+msgid "From:"
+msgstr ""
+
+msgid "Bcc:"
+msgstr ""
+
+msgid "Date:"
+msgstr ""
+
+msgid "Message"
+msgstr ""
+
+msgid "{name} asked for a read receipt."
+msgstr ""
+
+msgid "{name} asked for a read receipt, to be sent to {addr}."
+msgstr ""
+
+msgid "Send Receipt"
+msgstr ""
+
+msgid "Tells the sender you opened this message"
+msgstr ""
+
 msgid "Ignore"
 msgstr ""
 
@@ -219,103 +326,4 @@ msgid "Each recipient’s domain (WKD) learns that you write to them."
 msgstr ""
 
 msgid "Also ask a keyserver"
-msgstr ""
-
-msgid "keys.openpgp.org learns who you write to."
-msgstr ""
-
-msgid "Search by name, address or key ID"
-msgstr ""
-
-msgid "Unchecked keys you encrypt to"
-msgstr ""
-
-msgid "Send Anyway stopped the warning for these keys."
-msgstr ""
-
-msgid "Your certificates, kept by gpgsm. Each account turns on S/MIME signing in its settings."
-msgstr ""
-
-msgid "GnuPG {version} found."
-msgstr ""
-
-msgid "GnuPG was not found. Install the gnupg package to read encrypted mail and check signatures."
-msgstr ""
-
-msgid "{uid} will be removed from Sequoia’s key store, secret half included, so sq loses it too. Mail encrypted to it can never be read again, unless you have a backup of the key."
-msgstr ""
-
-msgid "Compare the fingerprint with the one {uid} gives you in person or another way. Trusting an unchecked key lets an impostor’s signature pass."
-msgstr ""
-
-msgid "Folds into ⋯ when narrow"
-msgstr ""
-
-msgid "Shown"
-msgstr ""
-
-msgid "Left to right"
-msgstr ""
-
-msgid "Drop a column here to hide it"
-msgstr ""
-
-msgid "All unread inbox mail"
-msgstr ""
-
-msgid "New since the window was last in front"
-msgstr ""
-
-msgid "Downloading: {done} of {total}"
-msgstr ""
-
-msgid "Not available for this computer."
-msgstr ""
-
-msgid "Version {version}, on this computer."
-msgstr ""
-
-msgid "Not downloaded yet. The download is {size}."
-msgstr ""
-
-msgid "The files could not be removed."
-msgstr ""
-
-msgid "The download stopped unexpectedly."
-msgstr ""
-
-msgid "Grammar"
-msgstr ""
-
-msgid "Check grammar and style"
-msgstr ""
-
-msgid "Right-click a marked phrase for suggestions."
-msgstr ""
-
-msgid "Checker"
-msgstr ""
-
-msgid "Harper"
-msgstr ""
-
-msgid "LanguageTool"
-msgstr ""
-
-msgid "LanguageTool server"
-msgstr ""
-
-msgid "English only. Nothing leaves this computer."
-msgstr ""
-
-msgid "Many languages. Nothing leaves this computer. Uses 1 GB of memory."
-msgstr ""
-
-msgid "What you write is sent to the server as you type."
-msgstr ""
-
-msgid "Username (LanguageTool Premium)"
-msgstr ""
-
-msgid "API key (LanguageTool Premium)"
 msgstr ""

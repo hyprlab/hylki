@@ -1227,6 +1227,9 @@ msgstr "收件人"
 msgid "Sort by"
 msgstr "排序方式"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "应用到所有文件夹"
 
@@ -2379,6 +2382,22 @@ msgstr "已读/未读"
 msgid "Spam"
 msgstr "垃圾邮件"
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr "已回复"
 
@@ -3257,6 +3276,30 @@ msgid ""
 msgstr ""
 "{reason} 如果你的组织管理你的账户，管理员可以在 {link} 为所有人批准 Hylki"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "无法读取服务的响应。"
 
@@ -3323,6 +3366,9 @@ msgstr "转发至"
 msgid "Move to"
 msgstr "移动到"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "转发至 {to}"
 
@@ -3331,6 +3377,9 @@ msgstr "标记为已读"
 
 msgid "deleted for good"
 msgstr "永久删除"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3350,6 +3399,9 @@ msgstr "地址，以逗号分隔"
 
 msgid "Permanently deletes the message."
 msgstr "永久删除该邮件"
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "将此文件夹恢复到侧边栏"
@@ -4457,6 +4509,9 @@ msgstr "可能"
 msgid "Decline"
 msgstr "拒绝"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "给参加者发邮件"
 
@@ -4515,6 +4570,9 @@ msgstr "事件"
 msgid "Location"
 msgstr "地点"
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr "时区"
 
@@ -4569,12 +4627,6 @@ msgstr "共享该日历的其他人只能看到你正忙。"
 #. Who is invited.
 msgid "Invitees"
 msgstr "受邀者"
-
-msgid "Add an address"
-msgstr "添加地址"
-
-msgid "Organizer"
-msgstr "组织者"
 
 msgid "URL"
 msgstr "URL"
@@ -4678,6 +4730,12 @@ msgstr "尚未回复"
 msgid "{name} (you)"
 msgstr "{name}（你）"
 
+msgid "Organizer"
+msgstr "组织者"
+
+msgid "Add an address"
+msgstr "添加地址"
+
 msgid "Name and Color"
 msgstr "名称和颜色"
 
@@ -4727,6 +4785,21 @@ msgstr "Evolution Data Server 不允许删除它。你可以改为在设置中�
 
 msgid "Open Settings"
 msgstr "打开设置"
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
 
 msgid "Previous Day"
 msgstr "前一天"
@@ -4955,6 +5028,30 @@ msgstr "在此电脑上设置的日历会显示在这里。"
 
 msgid "No events in the next 60 days."
 msgstr "未来 60 天内没有事件。"
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "已连接为 {who}。"
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "正在等待你在浏览器中完成登录…"
+
+msgid "Could not sign in: {e}"
+msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5237,9 +5334,6 @@ msgstr ""
 "6. 将 App key 复制到上面的字段中。\n"
 "开发状态就足够了。留空该字段可使用此版本自带的密钥（如果有）。"
 
-msgid "Connected as {who}."
-msgstr "已连接为 {who}。"
-
 msgid "Choose an online account first."
 msgstr "请先选择一个在线账户。"
 
@@ -5248,9 +5342,6 @@ msgstr "正在登录…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "请先输入 Dropbox 应用的 App key。"
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "正在等待你在浏览器中完成登录…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr "请先填写服务器 URL、电子邮件和密码。"
@@ -5985,6 +6076,9 @@ msgstr "打开在线账户"
 
 msgid "Add Address Book"
 msgstr "添加地址簿"
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
@@ -6999,6 +7093,15 @@ msgstr "高重要性"
 
 msgid "Untagged"
 msgstr "未加标签"
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
 
 msgid "Customize Columns…"
 msgstr "自定义列…"
@@ -8645,9 +8748,6 @@ msgstr "关闭时，列表保持其宽度，阅读窗格随之调整。"
 msgid "Off also stops downloading previews."
 msgstr "关闭后也会停止下载预览。"
 
-msgid "Group by date"
-msgstr "按日期分组"
-
 msgid "Show Recently Read button"
 msgstr ""
 
@@ -10071,11 +10171,9 @@ msgid "Search filters"
 msgstr "搜索过滤规则"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"自动归档或标记收到的邮件。过滤规则会在每个收件箱同步时运行；“立即应用”则会对"
-"已有的邮件运行。"
 
 msgid "Add Filter…"
 msgstr "添加过滤规则…"
@@ -10483,14 +10581,17 @@ msgstr "添加 CalDAV 服务器"
 msgid "No accounts with calendars"
 msgstr "没有带日历的账户"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr "日历账户需要 Evolution Data Server，但它尚未安装。"
-
 msgid "From Your Mail Accounts"
 msgstr "来自你的邮件账户"
 
 msgid "Their calendars are not added yet."
 msgstr "它们的日历尚未添加。"
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "日历账户需要 Evolution Data Server，但它尚未安装。"
 
 msgid "Show its calendars"
 msgstr "显示其日历"

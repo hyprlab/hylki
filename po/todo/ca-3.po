@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Months"
+msgstr ""
+
 msgid "Years"
 msgstr ""
 
@@ -314,7 +317,4 @@ msgid "Read receipt"
 msgstr ""
 
 msgid "Read: {subject}"
-msgstr ""
-
-msgid "This is a read receipt for the message sent to {to} on {date} with the subject “{subject}”."
 msgstr ""

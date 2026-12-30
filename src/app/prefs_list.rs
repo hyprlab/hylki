@@ -79,9 +79,9 @@ impl AppModel {
                     self.apply_search_start();
                 }
             }
-            PrefOutput::SetGroupByDate(on) => {
-                if pref!(self.list_group_by_date = on) {
-                    self.message_list.emit(MessageListInput::SetGroupByDate(on));
+            PrefOutput::SetListGrouping(grouping) => {
+                if pref!(self.list_group = grouping) {
+                    self.apply_view_sort();
                 }
             }
             PrefOutput::SetPillsBelow(on) => {

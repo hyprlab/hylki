@@ -298,6 +298,17 @@ impl Row {
         }
         self.w.host.add_controller(drag);
 
+        // A row that opened or closed slid the rows under it, which no
+        // change to the model tells of.
+        let slid = on(|r| {
+            if let Some(shared) = r.shared() {
+                shared.model.redraw();
+            }
+        });
+        self.w
+            .revealer
+            .connect_child_revealed_notify(move |_| slid());
+
         // The unread dot marks the message read (PR #380). The press is
         // claimed so the row is neither selected nor opened by it.
         {

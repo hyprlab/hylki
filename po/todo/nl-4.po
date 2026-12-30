@@ -14,6 +14,27 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{n} minute ago"
+msgid_plural "{n} minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} hour ago"
+msgid_plural "{n} hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{n} day ago"
+msgid_plural "{n} days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Queued {ago}"
+msgstr ""
+
+msgid "(no recipients)"
+msgstr ""
+
 msgid "Encrypted with S/MIME; could not be decrypted"
 msgstr ""
 
@@ -71,6 +92,30 @@ msgstr ""
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "This text is too long to send for translation."
 msgstr ""
 
@@ -80,7 +125,16 @@ msgstr ""
 msgid "Shared mailbox, opened with a GNOME Online Account"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
@@ -262,6 +316,9 @@ msgstr ""
 msgid "Duplicate"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -269,57 +326,4 @@ msgid "New Event Here"
 msgstr ""
 
 msgid "No Events Found"
-msgstr ""
-
-msgid "Try other words."
-msgstr ""
-
-msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
-msgstr ""
-
-msgid "Mark as Completed"
-msgstr ""
-
-msgid "Overdue"
-msgstr ""
-
-msgid "Loading the calendar list"
-msgstr ""
-
-msgid "Could not read the calendars: {e}"
-msgstr ""
-
-msgid "Loading calendar: {names}"
-msgid_plural "Loading calendars: {names}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Could not save the change to {calendar}: {e}"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "{n} minutes after"
-msgstr ""
-
-msgid "Edit Event"
-msgstr ""
-
-msgid "Event"
-msgstr ""
-
-msgid "Location"
-msgstr ""
-
-msgid "Time zone"
-msgstr ""
-
-msgid "Repeat"
-msgstr ""
-
-msgid "End repeat"
 msgstr ""

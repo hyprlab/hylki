@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Open the highlighted attachment"
+msgstr ""
+
 msgid "Previous or next in the gallery’s preview"
 msgstr ""
 
@@ -312,7 +315,4 @@ msgid "Forwarded message"
 msgstr ""
 
 msgid "Subject: {subject}"
-msgstr ""
-
-msgid "Date: {date}"
 msgstr ""

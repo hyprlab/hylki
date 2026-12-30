@@ -14,17 +14,65 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Location"
+msgstr ""
+
+msgid "{service} meeting"
+msgstr ""
+
+msgid "Time zone"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "End repeat"
+msgstr ""
+
+msgid "On date"
+msgstr ""
+
+msgid "After a number of times"
+msgstr ""
+
+msgid "Last day"
+msgstr ""
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Second alert"
+msgstr ""
+
+msgid "Show as"
+msgstr ""
+
+msgid "Busy"
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Confirmed"
+msgstr ""
+
+msgid "Tentative"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
 msgid "Others who share the calendar see only that you are busy."
 msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
 msgstr ""
 
 msgid "URL"
@@ -117,6 +165,12 @@ msgstr ""
 msgid "{name} (you)"
 msgstr ""
 
+msgid "Organizer"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
 msgid "Name and Color"
 msgstr ""
 
@@ -160,6 +214,21 @@ msgid "Evolution Data Server will not allow this to be deleted. You can instead 
 msgstr ""
 
 msgid "Open Settings"
+msgstr ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -271,76 +340,3 @@ msgid "Every second"
 msgid_plural "Every {n} seconds"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Every weekday"
-msgstr ""
-
-msgid "the {nth} {day}"
-msgstr ""
-
-msgid "{every} on {days}"
-msgstr ""
-
-msgid "{every} on day {days}"
-msgstr ""
-
-msgid "{rule}, once"
-msgid_plural "{rule}, {n} times"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{rule}, until {date}"
-msgstr ""
-
-msgid "Show All"
-msgstr ""
-
-msgid "Add Calendar"
-msgstr ""
-
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Subscriptions"
-msgstr ""
-
-msgid "Online"
-msgstr ""
-
-msgid "New Calendar…"
-msgstr ""
-
-msgid "Subscribe to Calendar…"
-msgstr ""
-
-msgid "Import Events…"
-msgstr ""
-
-msgid "Add CalDAV Account…"
-msgstr ""
-
-msgid "Show Only This Calendar"
-msgstr ""
-
-msgid "Name and Color…"
-msgstr ""
-
-msgid "Color…"
-msgstr ""
-
-msgid "Set Alias…"
-msgstr ""
-
-msgid "Delete Calendar…"
-msgstr ""
-
-msgid "Overdue since {date}"
-msgstr ""
-
-msgid "Due {date}"
-msgstr ""
-
-msgid "Due Today"
-msgstr ""

@@ -13,6 +13,99 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "More Details…"
+msgstr ""
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+msgid "New Event…"
+msgstr ""
+
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{when}, at {time}"
+msgstr ""
+
+msgid "Now, until {time}"
+msgstr ""
+
+msgid "Every Day"
+msgstr ""
+
+msgid "Every Weekday"
+msgstr ""
+
+msgid "Every Week"
+msgstr ""
+
+msgid "Every 2 Weeks"
+msgstr ""
+
+msgid "Every Month"
+msgstr ""
+
+msgid "Every Year"
+msgstr ""
+
+msgid "last"
+msgstr ""
+
+msgid "second to last"
+msgstr ""
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Every day"
+msgid_plural "Every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Every week"
+msgid_plural "Every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Every month"
+msgid_plural "Every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Every year"
+msgid_plural "Every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Every hour"
+msgid_plural "Every {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Every second"
 msgid_plural "Every {n} seconds"
 msgstr[0] ""
@@ -139,6 +232,24 @@ msgstr ""
 msgid "No events in the next 60 days."
 msgstr ""
 
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Could not sign in: {e}"
+msgstr ""
+
 msgid "{n} hour"
 msgid_plural "{n} hours"
 msgstr[0] ""
@@ -245,94 +356,4 @@ msgid "Show reminders"
 msgstr ""
 
 msgid "Automatic leaves them to the desktop where it shows them."
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "Files over 100 MB are uploaded in 90 MB pieces."
-msgstr ""
-
-msgid "The upload dialog can change them for one message."
-msgstr ""
-
-msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
-msgstr ""
-
-msgid "Fill in the server URL, email and password first."
-msgstr ""
-
-msgid "links expire after {n} day"
-msgid_plural "links expire after {n} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Verification Code"
-msgstr ""
-
-msgid "Code copied"
-msgstr ""
-
-msgid "The code could not be copied"
-msgstr ""
-
-msgid "Download password (leave empty to generate one)"
-msgstr ""
-
-msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
-msgstr ""
-
-msgid "Show the editor in light or dark mode. The message sent is not affected."
-msgstr ""
-
-msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr ""
-
-msgid "Each message would need its recipient’s key. Turn off encryption to merge."
-msgstr ""
-
-msgid "Insert merge field"
-msgstr ""
-
-msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
-msgstr ""
-
-msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
-msgstr ""
-
-msgid "Nothing confirms that the keys for {addresses} belong to them. If one is someone else’s, that person can read this message and the recipient cannot. To check a key, compare its fingerprint with its owner and trust it under Settings → Encryption. Send Anyway does not ask about these keys again."
-msgstr ""
-
-msgid "OpenPGP Key"
-msgstr ""
-
-msgid "In Sequoia’s key store"
-msgstr ""
-
-msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
-msgstr ""
-
-msgid "Insert signature"
-msgstr ""
-
-msgid "Sign with S/MIME"
-msgstr ""
-
-msgid "Encrypt with S/MIME"
-msgstr ""
-
-msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
 msgstr ""

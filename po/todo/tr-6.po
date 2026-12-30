@@ -14,6 +14,79 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Every weekday"
+msgstr ""
+
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{rule}, until {date}"
+msgstr ""
+
+msgid "Show All"
+msgstr ""
+
+msgid "Add Calendar"
+msgstr ""
+
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "New Calendar…"
+msgstr ""
+
+msgid "Subscribe to Calendar…"
+msgstr ""
+
+msgid "Import Events…"
+msgstr ""
+
+msgid "Add CalDAV Account…"
+msgstr ""
+
+msgid "Show Only This Calendar"
+msgstr ""
+
+msgid "Name and Color…"
+msgstr ""
+
+msgid "Color…"
+msgstr ""
+
+msgid "Set Alias…"
+msgstr ""
+
+msgid "Delete Calendar…"
+msgstr ""
+
+msgid "Overdue since {date}"
+msgstr ""
+
+msgid "Due {date}"
+msgstr ""
+
+msgid "Due Today"
+msgstr ""
+
 msgid "Due Tomorrow"
 msgstr ""
 
@@ -57,6 +130,24 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -235,93 +326,4 @@ msgid "In Sequoia’s key store"
 msgstr ""
 
 msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
-msgstr ""
-
-msgid "Send Now"
-msgstr ""
-
-msgid "Insert signature"
-msgstr ""
-
-msgid "Sign with S/MIME"
-msgstr ""
-
-msgid "Encrypt with S/MIME"
-msgstr ""
-
-msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
-
-msgid "Mail sent with OpenPGP is not signed with S/MIME."
-msgstr ""
-
-msgid "This message is encrypted with OpenPGP."
-msgstr ""
-
-msgid "The subject is not encrypted."
-msgstr ""
-
-msgid "Cannot Encrypt With S/MIME"
-msgstr ""
-
-msgid "Remove Recipient"
-msgid_plural "Remove Recipients"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Send Unencrypted"
-msgstr ""
-
-msgid "Send Without a Subject?"
-msgstr ""
-
-msgid "The message has no subject."
-msgstr ""
-
-msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
-msgid "Rename a book here, or switch it off to leave it out."
-msgstr ""
-
-msgid "Use this address book"
-msgstr ""
-
-msgid "Online calendars need Evolution Data Server."
-msgstr ""
-
-msgid "Its calendars show in Calendar."
-msgstr ""
-
-msgid "LDAP directories need the evolution-data-server package, which is not installed."
-msgstr ""
-
-msgid "Kept in the app’s own data folder. Works without GNOME."
-msgstr ""
-
-msgid "Importing a file again updates its contacts."
-msgstr ""
-
-msgid "Nothing on the server changes."
-msgstr ""
-
-msgid "CalDAV and CardDAV Server"
-msgstr ""
-
-msgid "The server’s address is usually enough. Two-step verification needs an app password."
-msgstr ""
-
-msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
-msgstr ""
-
-msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
-msgstr ""
-
-msgid "Off removes it from the sidebar."
 msgstr ""

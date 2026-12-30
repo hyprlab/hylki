@@ -13,6 +13,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "The S/MIME certificate for {address} has been revoked."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
+msgstr ""
+
+msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}, valid until {date}."
+msgstr ""
+
+msgid "S/MIME certificate from {issuer}."
+msgstr ""
+
 msgid "The certificate directory could not be asked: {error}"
 msgstr ""
 
@@ -112,6 +127,30 @@ msgstr ""
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "This text is too long to send for translation."
 msgstr ""
 
@@ -121,7 +160,16 @@ msgstr ""
 msgid "Shared mailbox, opened with a GNOME Online Account"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
+msgid "stops later filters"
+msgstr ""
+
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
@@ -283,52 +331,4 @@ msgid "Delete only this event, this and the ones after it, or every event in the
 msgstr ""
 
 msgid "Answer a Repeating Event?"
-msgstr ""
-
-msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Only This Event"
-msgstr ""
-
-msgid "This and Following"
-msgstr ""
-
-msgid "All Events"
-msgstr ""
-
-msgid "Edit…"
-msgstr ""
-
-msgid "Details…"
-msgstr ""
-
-msgid "Duplicate"
-msgstr ""
-
-msgid "Email Attendees"
-msgstr ""
-
-msgid "New Event Here"
-msgstr ""
-
-msgid "No Events Found"
-msgstr ""
-
-msgid "Try other words."
-msgstr ""
-
-msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
-msgstr ""
-
-msgid "Mark as Completed"
-msgstr ""
-
-msgid "Overdue"
-msgstr ""
-
-msgid "Loading the calendar list"
 msgstr ""

@@ -232,7 +232,13 @@ impl Preferences {
         no_truncate(&p.list_layout_row);
         p.list_headings_row.set_active(init.list_headings);
         p.list_fit_row.set_active(!init.list_column_scroll);
-        p.group_by_date_row.set_active(init.list_group_by_date);
+        let groupings = crate::config::ListGrouping::ALL;
+        let labels = groupings.map(|g| g.label());
+        p.group_by_row
+            .set_model(Some(&gtk::StringList::new(&labels.each_ref().map(|l| l.as_str()))));
+        no_truncate(&p.group_by_row);
+        let at = groupings.iter().position(|g| *g == init.list_group);
+        p.group_by_row.set_selected(at.unwrap_or(0) as u32);
         p.pills_below_row.set_active(init.list_pills_below);
         p.list_follows_window_row
             .set_active(init.list_follows_window);

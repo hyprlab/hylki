@@ -649,10 +649,19 @@ impl MessageList {
     /// The messages of the source that the search and the quick filters
     /// let through, in the source's order.
     pub(super) fn source_matches(&self) -> Vec<Rc<Message>> {
+        self.source_matches_of(|_| true)
+    }
+
+    /// Those of [`source_matches`](Self::source_matches) that `pick` takes.
+    pub(super) fn source_matches_of(&self, pick: impl Fn(&Message) -> bool) -> Vec<Rc<Message>> {
         let source = self.active_source();
         let besides = self.filter_besides_text();
         if self.query.is_empty() {
-            return source.iter().filter(|m| besides(m)).cloned().collect();
+            return source
+                .iter()
+                .filter(|m| pick(m) && besides(m))
+                .cloned()
+                .collect();
         }
         let text = self.source_text();
         let hits = self
@@ -666,6 +675,9 @@ impl MessageList {
             .iter()
             .enumerate()
             .filter(|(i, m)| {
+                if !pick(m) {
+                    return false;
+                }
                 let matched = hits.map_or_else(|| text_match(query, &text[*i]), |h| h[*i]);
                 decide(query, matched, m, found) && besides(m)
             })

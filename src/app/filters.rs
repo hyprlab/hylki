@@ -47,6 +47,17 @@ pub(super) fn rules_matching(
         .collect()
 }
 
+/// Drop from the `matching` rules those after the first that stops.
+///
+/// It stops them whether or not its other actions apply to the message: a
+/// Forward lets go of mail that has grown old, and a later rule that deletes
+/// must not get hold of it then.
+pub(super) fn until_stop(matching: &mut Vec<&config::FilterRule>) {
+    if let Some(i) = matching.iter().position(|r| r.stop) {
+        matching.truncate(i + 1);
+    }
+}
+
 /// What to call the first of the `matching` rules that files into `dest`.
 fn label_of(matching: &[&config::FilterRule], dest: &Destination) -> String {
     matching
@@ -177,7 +188,7 @@ impl AppModel {
         account_id: u32,
         src: &str,
         m: &mut Message,
-        matching: &[&&config::FilterRule],
+        matching: &[&config::FilterRule],
     ) -> usize {
         let mut tagged = 0;
         let wanted: Vec<(String, String)> = matching
@@ -308,22 +319,22 @@ impl AppModel {
                 .and_then(|h| h.get(&m.uid))
                 .map(Vec::as_slice)
                 .unwrap_or(&[]);
-            let matching: Vec<&&config::FilterRule> =
+            let mut matching: Vec<&config::FilterRule> =
                 rules_matching(&rules, &m, body_hits, contacts.as_deref())
                     .into_iter()
                     .filter(|&i| asked || !rules[i].manual_only)
                     .map(|i| {
                         per_rule[i] += count;
-                        &rules[i]
+                        rules[i]
                     })
                     .collect();
+            until_stop(&mut matching);
             if !matching.is_empty() {
                 tally.matched += count;
             }
             if let Some(src) = &src {
                 tally.tagged += count * self.tag_by_rules(account_id, src, &mut m, &matching);
             }
-            let matching_rules: Vec<&config::FilterRule> = matching.iter().map(|r| **r).collect();
             let cx = PlanContext {
                 src_path: src.as_deref(),
                 own: &own_addrs,
@@ -332,7 +343,7 @@ impl AppModel {
                 in_outbox: &in_outbox,
                 now,
             };
-            let plan = plan_actions(&matching_rules, &m, &cx);
+            let plan = plan_actions(&matching, &m, &cx);
             // A forward not yet on its way holds the message where it is:
             // nothing else a rule does to it may run before the forward is
             // recorded, or a failed forward would lose the mail.
@@ -398,7 +409,7 @@ impl AppModel {
                         kept.push(m);
                         continue;
                     };
-                    let label = label_of(&matching_rules, &dest);
+                    let label = label_of(&matching, &dest);
                     tracing::info!(
                         "filter: {} → account {to}, {} [{label}]",
                         m.from_addr,
@@ -421,7 +432,7 @@ impl AppModel {
                         // would repeat the toast.
                         continue;
                     }
-                    self.request_filter_move(account_id, src, &m, &dest, &matching_rules);
+                    self.request_filter_move(account_id, src, &m, &dest, &matching);
                     tally.filed += count;
                     filed.push(Filed {
                         message: m,
@@ -605,5 +616,26 @@ mod tests {
         assert_eq!(rules_matching(&rules, &m, &[], None), vec![0]);
         m.subject = "Your order".into();
         assert_eq!(rules_matching(&rules, &m, &[], None), vec![0, 2]);
+    }
+
+    #[test]
+    fn a_rule_that_stops_keeps_the_later_ones_away() {
+        let mut rules = demo_filters();
+        let acting = |rules: &[config::FilterRule]| {
+            let mut matching: Vec<&config::FilterRule> = rules.iter().collect();
+            until_stop(&mut matching);
+            matching.len()
+        };
+        let all = rules.len();
+        assert!(all > 2);
+        assert_eq!(acting(&rules), all);
+        rules[1].stop = true;
+        assert_eq!(acting(&rules), 2, "the one that stops still acts itself");
+        rules[0].stop = true;
+        assert_eq!(acting(&rules), 1, "the first that stops decides");
+        rules[0].stop = false;
+        rules[1].stop = false;
+        rules[all - 1].stop = true;
+        assert_eq!(acting(&rules), all);
     }
 }

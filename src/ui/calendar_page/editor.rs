@@ -2,7 +2,7 @@
 //! changed. The popover after a drag or a quick add covers the common case;
 //! this is for the rest (how it repeats, its alarms, who is invited).
 
-use std::cell::{Cell, RefCell};
+use std::cell::Cell;
 use std::collections::HashMap;
 use std::rc::Rc;
 
@@ -10,8 +10,9 @@ use adw::prelude::*;
 use chrono::{Datelike, Duration, Local, NaiveDate, NaiveDateTime, TimeZone, Weekday};
 
 use super::event_color::Colors;
+use super::invitees::Invitees;
 use super::repeat::{Preset, PRESETS};
-use crate::calendar::edit::{Draft, Span};
+use crate::calendar::edit::{Draft, Online, Span};
 use crate::calendar::model::Status;
 use crate::calendar::recur::{Freq, Rule, Until};
 use crate::calendar::store::CalInfo;
@@ -42,7 +43,9 @@ fn wall_local(w: NaiveDateTime) -> chrono::DateTime<Local> {
 }
 
 /// Open the editor over `parent`. `calendars` are those that take a new
-/// event; `calendar` is where this one is. `existing` puts Delete in it.
+/// event; `calendar` is where this one is. `existing` puts Delete in it,
+/// and `invite` starts at the invitees. `online` names the service an online
+/// meeting can be made with, and says whether the event has one.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn open(
     parent: &impl IsA<gtk::Widget>,
@@ -51,7 +54,9 @@ pub(crate) fn open(
     calendar: &str,
     existing: bool,
     writable: bool,
+    invite: bool,
     organizers: HashMap<String, InvitePerson>,
+    online: Option<(&'static str, bool)>,
     done: impl Fn(Outcome) + 'static,
 ) {
     let dialog = adw::Dialog::new();
@@ -98,6 +103,16 @@ pub(crate) fn open(
     place.set_title(&i18n("Location"));
     place.set_text(&draft.location);
     what.append(&place);
+    let meeting = adw::SwitchRow::new();
+    let has_meeting = online.is_some_and(|(_, has)| has);
+    if let Some((service, _)) = online {
+        meeting.set_title(&i18n_f("{service} meeting", &[("service", service)]));
+        meeting.set_active(match draft.online {
+            Online::Leave => has_meeting,
+            wish => wish == Online::Make,
+        });
+        what.append(&meeting);
+    }
     page.append(&what);
 
     // Which calendar.
@@ -328,74 +343,9 @@ pub(crate) fn open(
     people_title.add_css_class("heading");
     people_title.set_xalign(0.0);
     page.append(&people_title);
-    let people = group();
-    let invitees: Rc<RefCell<Vec<InvitePerson>>> = Rc::new(RefCell::new(draft.attendees.clone()));
-    let add_person = adw::EntryRow::new();
-    add_person.set_title(&i18n("Add an address"));
-    add_person.set_show_apply_button(true);
-    let fill_people: Rc<dyn Fn()> = {
-        let (people, invitees, add_person) = (people.clone(), invitees.clone(), add_person.clone());
-        let organizer = draft.organizer.clone();
-        Rc::new(move || {
-            while let Some(c) = people.first_child() {
-                if c == add_person {
-                    break;
-                }
-                people.remove(&c);
-            }
-            for (i, p) in invitees.borrow().iter().enumerate() {
-                let row = adw::ActionRow::new();
-                let shown = if p.name.is_empty() { p.email.clone() } else { p.name.clone() };
-                row.set_title(&shown);
-                if !p.name.is_empty() {
-                    row.set_subtitle(&p.email);
-                }
-                if organizer.as_ref().is_some_and(|o| o.email.eq_ignore_ascii_case(&p.email)) {
-                    let o = gtk::Label::new(Some(&i18n("Organizer")));
-                    o.add_css_class("dim-label");
-                    row.add_suffix(&o);
-                }
-                let remove = gtk::Button::from_icon_name("list-remove-symbolic");
-                remove.add_css_class("flat");
-                remove.set_valign(gtk::Align::Center);
-                remove.set_tooltip_text(Some(&i18n("Remove")));
-                row.add_suffix(&remove);
-                people.insert(&row, i as i32);
-                let inv = invitees.clone();
-                let refill = people.clone();
-                let email = p.email.clone();
-                remove.connect_clicked(move |_| {
-                    inv.borrow_mut().retain(|x| x.email != email);
-                    if let Some(r) = refill.row_at_index(i as i32) {
-                        refill.remove(&r);
-                    }
-                });
-            }
-        })
-    };
-    people.append(&add_person);
-    fill_people();
-    {
-        let inv = invitees.clone();
-        let fill = fill_people.clone();
-        add_person.connect_apply(move |e| {
-            let text = e.text().trim().to_string();
-            for (name, email) in crate::worker::parse_recipients(&text) {
-                if email.contains('@') && !inv.borrow().iter().any(|p| p.email.eq_ignore_ascii_case(&email)) {
-                    inv.borrow_mut().push(InvitePerson {
-                        name,
-                        email,
-                        status: "NEEDS-ACTION".into(),
-                        rsvp: true,
-                        resource: false,
-                    });
-                }
-            }
-            e.set_text("");
-            fill();
-        });
-    }
-    page.append(&people);
+    let own = organizers.values().map(|o| (o.name.clone(), o.email.clone())).collect();
+    let invitees = Invitees::new(group(), &draft.attendees, draft.organizer.as_ref(), own);
+    page.append(&invitees.list);
 
     // A link, and notes.
     let more = group();
@@ -447,7 +397,7 @@ pub(crate) fn open(
         page.append(&delete);
     }
     if !writable {
-        for w in [&what, &cal_group, &when, &rep, &alarms, &shows, &people, &more] {
+        for w in [&what, &cal_group, &when, &rep, &alarms, &shows, &invitees.list, &more] {
             w.set_sensitive(false);
         }
         notes.set_editable(false);
@@ -464,6 +414,9 @@ pub(crate) fn open(
     view.add_top_bar(&header);
     view.set_content(Some(&scroller));
     dialog.set_child(Some(&view));
+    if invite {
+        show_from(&scroller, &page, &people_title);
+    }
 
     {
         let s = save.clone();
@@ -485,7 +438,12 @@ pub(crate) fn open(
     let d = dialog.clone();
     let cal_uids: Vec<String> = calendars.iter().map(|c| c.uid.clone()).collect();
     let original = draft.clone();
+    let people = invitees.clone();
     save.connect_clicked(move |_| {
+        // An address typed and not added yet is meant too (#899).
+        let Some(attendees) = people.done() else {
+            return;
+        };
         let mut out = original.clone();
         out.summary = title.text().trim().to_string();
         out.location = place.text().trim().to_string();
@@ -555,7 +513,12 @@ pub(crate) fn open(
         };
         out.private = private.is_active();
         out.color = color_row.color();
-        out.attendees = invitees.borrow().clone();
+        out.online = match (has_meeting, meeting.is_active()) {
+            (false, true) => Online::Make,
+            (true, false) => Online::Drop,
+            _ => Online::Leave,
+        };
+        out.attendees = attendees;
         let calendar = cal_uids
             .get(cal_row.selected() as usize)
             .cloned()
@@ -584,7 +547,33 @@ pub(crate) fn open(
         });
     });
     dialog.present(Some(parent));
-    focus.grab_focus();
+    if invite {
+        invitees.focus();
+    } else {
+        focus.grab_focus();
+    }
+}
+
+/// Scroll `scroller` until `w`, somewhere in its `page`, is at the top, as
+/// soon as there is something to scroll: focus alone does not, given before
+/// the dialog has its size.
+fn show_from(scroller: &gtk::ScrolledWindow, page: &gtk::Box, w: &gtk::Label) {
+    let done = Cell::new(false);
+    let (page, w) = (page.downgrade(), w.downgrade());
+    scroller.vadjustment().connect_changed(move |adj| {
+        if adj.upper() <= adj.page_size() || done.replace(true) {
+            return;
+        }
+        let (page, w, adj) = (page.clone(), w.clone(), adj.clone());
+        gtk::glib::idle_add_local_once(move || {
+            let (Some(page), Some(w)) = (page.upgrade(), w.upgrade()) else {
+                return;
+            };
+            if let Some(at) = w.compute_point(&page, &gtk::graphene::Point::new(0.0, 0.0)) {
+                adj.set_value(f64::from(at.y()));
+            }
+        });
+    });
 }
 
 /// The Custom repeat rows: every how many of what, on which weekdays, and

@@ -14,6 +14,60 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Could not save the change to {calendar}: {e}"
+msgstr ""
+
+msgid "Could not delete “{title}”: {calendar} kept it"
+msgstr ""
+
+msgid "{n} minutes after"
+msgstr ""
+
+msgid "Edit Event"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "{service} meeting"
+msgstr ""
+
+msgid "Time zone"
+msgstr ""
+
+msgid "Repeat"
+msgstr ""
+
+msgid "End repeat"
+msgstr ""
+
+msgid "On date"
+msgstr ""
+
+msgid "After a number of times"
+msgstr ""
+
+msgid "Last day"
+msgstr ""
+
+msgid "Times"
+msgstr ""
+
+msgid "Alert"
+msgstr ""
+
+msgid "Second alert"
+msgstr ""
+
+msgid "Show as"
+msgstr ""
+
+msgid "Busy"
+msgstr ""
+
 msgid "Free"
 msgstr ""
 
@@ -34,12 +88,6 @@ msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
 msgstr ""
 
 msgid "URL"
@@ -144,6 +192,12 @@ msgstr ""
 msgid "{name} (you)"
 msgstr ""
 
+msgid "Organizer"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
 msgid "Name and Color"
 msgstr ""
 
@@ -187,6 +241,21 @@ msgid "Evolution Data Server will not allow this to be deleted. You can instead 
 msgstr ""
 
 msgid "Open Settings"
+msgstr ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -262,100 +331,4 @@ msgid "Every Year"
 msgstr ""
 
 msgid "Custom…"
-msgstr ""
-
-msgid "last"
-msgstr ""
-
-msgid "second to last"
-msgstr ""
-
-msgid "{list} and {last}"
-msgstr ""
-
-msgid "Every day"
-msgid_plural "Every {n} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every week"
-msgid_plural "Every {n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every month"
-msgid_plural "Every {n} months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every year"
-msgid_plural "Every {n} years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every hour"
-msgid_plural "Every {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every minute"
-msgid_plural "Every {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every second"
-msgid_plural "Every {n} seconds"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every weekday"
-msgstr ""
-
-msgid "the {nth} {day}"
-msgstr ""
-
-msgid "{every} on {days}"
-msgstr ""
-
-msgid "{every} on day {days}"
-msgstr ""
-
-msgid "{rule}, once"
-msgid_plural "{rule}, {n} times"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "{rule}, until {date}"
-msgstr ""
-
-msgid "Show All"
-msgstr ""
-
-msgid "Add Calendar"
-msgstr ""
-
-msgid "Calendars: {n} hidden"
-msgid_plural "Calendars: {n} hidden"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Subscriptions"
-msgstr ""
-
-msgid "Online"
-msgstr ""
-
-msgid "New Calendar…"
-msgstr ""
-
-msgid "Subscribe to Calendar…"
 msgstr ""

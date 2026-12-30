@@ -18,7 +18,6 @@ use crate::worker::{self, ConnTest};
 
 mod account_list;
 mod action_editor;
-mod address_suggest;
 mod aliases;
 mod condition_editor;
 mod editor;
@@ -32,6 +31,7 @@ mod navigation;
 mod oauth;
 mod pages;
 mod providers;
+mod reorder;
 mod save;
 mod senders;
 mod setup;
@@ -461,6 +461,7 @@ impl Component for AccountsWindow {
             AccountsInput::EditFilter(i) => self.on_edit_filter(i, widgets, sender),
             AccountsInput::FilterEdited(i, rule) => self.on_filter_edited(i, rule, sender),
             AccountsInput::RemoveFilter(i) => self.on_remove_filter(i, sender),
+            AccountsInput::MoveFilter { from, to } => self.on_move_filter(from, to, sender),
             AccountsInput::FilterAdded(rule) => self.on_filter_added(rule, sender),
             AccountsInput::AddSmartFolder => self.open_smart_page(&widgets.nav, &sender, None),
             AccountsInput::EditSmartFolder(i) => self.on_edit_smart_folder(i, widgets, sender),

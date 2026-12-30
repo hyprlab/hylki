@@ -241,6 +241,9 @@ msgstr ""
 msgid "Starred First"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
 msgstr ""
 
@@ -328,7 +331,4 @@ msgid "On Gmail they lose their other labels too."
 msgstr ""
 
 msgid "Delete Old Messages"
-msgstr ""
-
-msgid "Delete automatically"
 msgstr ""

@@ -123,8 +123,8 @@ impl AppModel {
                 continue;
             }
             let fp = content_fp(content());
-            let sort = self.unified_sort(view);
-            if self.message_list.model().has_view(key, fp, sort) {
+            let order = self.unified_order(view);
+            if self.message_list.model().has_view(key, fp, order) {
                 continue;
             }
             let mut messages: Vec<Message> = content().cloned().collect();
@@ -132,12 +132,12 @@ impl AppModel {
             tracing::debug!(
                 "prebuild: {view:?}, {} messages ({})",
                 messages.len(),
-                self.message_list.model().view_miss(key, fp, sort)
+                self.message_list.model().view_miss(key, fp, order)
             );
             self.message_list.emit(MessageListInput::Prebuild {
                 key,
                 fp,
-                sort,
+                order,
                 messages,
             });
             let s = sender.input_sender().clone();

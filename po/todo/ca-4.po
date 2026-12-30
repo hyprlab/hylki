@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "This is a read receipt for the message sent to {to} on {date} with the subject “{subject}”."
+msgstr ""
+
 msgid "It means the message was shown on the recipient’s screen, not that it was read or understood."
 msgstr ""
 
@@ -240,6 +243,22 @@ msgstr ""
 msgid "Cached mail is not shown: it could not be matched to the accounts"
 msgstr ""
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Newest messages"
 msgstr ""
 
@@ -334,19 +353,4 @@ msgid "Signing key {id} came with the sender’s mail or from their domain, not 
 msgstr ""
 
 msgid "OpenPGP v{version}"
-msgstr ""
-
-msgid "{uid} ({id}, Sequoia)"
-msgstr ""
-
-msgid "No key of yours in Sequoia’s key store opened the message."
-msgstr ""
-
-msgid "Key {id} cannot encrypt."
-msgstr ""
-
-msgid "There is no home directory."
-msgstr ""
-
-msgid "Sequoia’s key store has no signing key for this key."
 msgstr ""

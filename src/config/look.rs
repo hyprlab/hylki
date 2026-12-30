@@ -4,6 +4,7 @@
 use serde::{Deserialize, Serialize};
 
 use super::privacy::load_privacy;
+use crate::i18n::i18n_c;
 
 /// The app's own theme: follow the system, or force light/dark regardless.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Deserialize, Serialize)]
@@ -201,6 +202,54 @@ pub(crate) enum ListLayout {
     SingleLine,
     /// One line when the list pane is wide, cards when it is narrow.
     Automatic,
+}
+
+/// What headings divide the message list by.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(crate) enum ListGrouping {
+    None,
+    /// Today, Yesterday and so on, while the list is sorted by date (#435).
+    #[default]
+    Date,
+    /// Who sent a message, or started a conversation (#900).
+    Sender,
+    /// Everyone who wrote in a conversation (#900).
+    Participants,
+}
+
+impl ListGrouping {
+    pub(crate) const ALL: [ListGrouping; 4] = [
+        ListGrouping::None,
+        ListGrouping::Date,
+        ListGrouping::Sender,
+        ListGrouping::Participants,
+    ];
+
+    pub(crate) fn key(self) -> &'static str {
+        match self {
+            ListGrouping::None => "none",
+            ListGrouping::Date => "date",
+            ListGrouping::Sender => "sender",
+            ListGrouping::Participants => "participants",
+        }
+    }
+
+    pub(crate) fn from_key(key: &str) -> Option<Self> {
+        ListGrouping::ALL.into_iter().find(|g| g.key() == key)
+    }
+
+    pub(crate) fn label(self) -> String {
+        match self {
+            ListGrouping::None => i18n_c("group by", "None"),
+            ListGrouping::Date => i18n_c("group by", "Date"),
+            ListGrouping::Sender => i18n_c("group by", "Sender"),
+            ListGrouping::Participants => i18n_c("group by", "Participants"),
+        }
+    }
+
+    pub(crate) fn by_people(self) -> bool {
+        matches!(self, ListGrouping::Sender | ListGrouping::Participants)
+    }
 }
 
 pub(crate) fn load_list_layout() -> ListLayout {

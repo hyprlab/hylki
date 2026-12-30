@@ -1299,6 +1299,9 @@ msgstr "Destinatari"
 msgid "Sort by"
 msgstr "Ordina per"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Usare per tutte le cartelle"
 
@@ -2510,6 +2513,22 @@ msgstr "Letto/Non letto"
 msgid "Spam"
 msgstr "Spam"
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr "Risposto"
 
@@ -3400,6 +3419,30 @@ msgstr ""
 "{reason} Se la propria organizzazione gestisce l'account, un amministratore "
 "può approvare Hylki per tutti su {link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "Impossibile leggere la risposta del servizio."
 
@@ -3470,6 +3513,9 @@ msgstr "Inoltra a"
 msgid "Move to"
 msgstr "Sposta in"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "inoltrato a {to}"
 
@@ -3478,6 +3524,9 @@ msgstr "segnato come letto"
 
 msgid "deleted for good"
 msgstr "eliminato definitivamente"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3497,6 +3546,9 @@ msgstr "Indirizzi, separati da virgole"
 
 msgid "Permanently deletes the message."
 msgstr "Elimina permanentemente questo messaggio."
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Riporta questa cartella nella barra laterale"
@@ -4636,6 +4688,9 @@ msgstr "Forse"
 msgid "Decline"
 msgstr "Rifiuta"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -4695,6 +4750,9 @@ msgstr "Evento"
 msgid "Location"
 msgstr "Posizione"
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -4749,12 +4807,6 @@ msgstr ""
 #. Who is invited.
 msgid "Invitees"
 msgstr "Invitati"
-
-msgid "Add an address"
-msgstr "Aggiungi indirizzo"
-
-msgid "Organizer"
-msgstr "Organizzatore"
 
 msgid "URL"
 msgstr ""
@@ -4861,6 +4913,12 @@ msgstr "Nessuna risposta"
 msgid "{name} (you)"
 msgstr "{name} (tu)"
 
+msgid "Organizer"
+msgstr "Organizzatore"
+
+msgid "Add an address"
+msgstr "Aggiungi indirizzo"
+
 msgid "Name and Color"
 msgstr "Nome e Colore"
 
@@ -4914,6 +4972,21 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "Apri Impostazioni"
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
 
 msgid "Previous Day"
 msgstr "Giorno Precedente"
@@ -5154,6 +5227,30 @@ msgstr "Calendari impostati su questo computer sono mostrati qui."
 
 msgid "No events in the next 60 days."
 msgstr "Nessun evento nei prossimi 60 giorni."
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "Connesso come {who}."
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "In attesa dell'accesso nel browser…"
+
+msgid "Could not sign in: {e}"
+msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5439,9 +5536,6 @@ msgid ""
 "key, if it has one."
 msgstr ""
 
-msgid "Connected as {who}."
-msgstr "Connesso come {who}."
-
 msgid "Choose an online account first."
 msgstr "Scegliere prima un account online."
 
@@ -5450,9 +5544,6 @@ msgstr "Accesso in corso…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Inserisci prima la chiave app di un'app Dropbox."
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "In attesa dell'accesso nel browser…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""
@@ -6213,6 +6304,9 @@ msgstr "Apri Account online"
 
 msgid "Add Address Book"
 msgstr "Aggiungi rubrica"
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
@@ -7264,6 +7358,15 @@ msgid "High Importance"
 msgstr "Alta importanza"
 
 msgid "Untagged"
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
 msgstr ""
 
 msgid "Customize Columns…"
@@ -8945,9 +9048,6 @@ msgstr ""
 msgid "Off also stops downloading previews."
 msgstr "Se disattivato non vengono scaricate nemmeno le anteprime."
 
-msgid "Group by date"
-msgstr "Raggruppa per data"
-
 msgid "Show Recently Read button"
 msgstr ""
 
@@ -10396,12 +10496,9 @@ msgid "Search filters"
 msgstr "Filtri di ricerca"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Cataloga o etichetta automaticamente la posta in arrivo. I filtri sono "
-"applicati in ogni Posta in arrivo durante la sincronizzazione; Applica Ora "
-"li esegue sulla posta già disponibile."
 
 msgid "Add Filter…"
 msgstr "Nuovo filtro…"
@@ -10822,16 +10919,19 @@ msgstr "Aggiungi server CalDAV"
 msgid "No accounts with calendars"
 msgstr "Nessun account con calendari"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-"Gli account calendario richiedono Evolution Data Server, che non è "
-"installato."
-
 msgid "From Your Mail Accounts"
 msgstr "Dai Tuoi Account Email"
 
 msgid "Their calendars are not added yet."
 msgstr "I loro calendari non sono ancora stati aggiunti."
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+"Gli account calendario richiedono Evolution Data Server, che non è "
+"installato."
 
 msgid "Show its calendars"
 msgstr "Mostra i suoi calendari"

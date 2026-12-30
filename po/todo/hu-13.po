@@ -16,6 +16,95 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Save as Template"
+msgstr ""
+
+msgid "Send options"
+msgstr ""
+
+msgid "Look in"
+msgstr ""
+
+msgid "All Mail"
+msgstr ""
+
+msgid "Import from Mail"
+msgstr ""
+
+msgid "Import into"
+msgstr ""
+
+msgid "Search names and addresses"
+msgstr ""
+
+msgid "{n} selected"
+msgid_plural "{n} selected"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Reading your mail…"
+msgstr ""
+
+msgid "No One New"
+msgstr ""
+
+msgid "Everyone in this mail is in Contacts already."
+msgstr ""
+
+msgid "No Results Found"
+msgstr ""
+
+msgid "Match a column to a name, an email address or a phone number."
+msgstr ""
+
+msgid "Import Contacts"
+msgstr ""
+
+msgid "This book has no groups. Group names stay on each contact."
+msgstr ""
+
+msgid "Not imported"
+msgstr ""
+
+msgid "vCard files"
+msgstr ""
+
+msgid "The name used here and in Contacts. Left blank, it is {own}."
+msgstr ""
+
+msgid "The name used here and in Contacts; GNOME Contacts keeps its own. Left blank, it is {own}."
+msgstr ""
+
+msgid "Address books"
+msgstr ""
+
+msgid "Rename a book here, or switch it off to leave it out."
+msgstr ""
+
+msgid "Use this address book"
+msgstr ""
+
+msgid "Online calendars need Evolution Data Server."
+msgstr ""
+
+msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "Enter the user name."
+msgstr ""
+
+msgid "Enter the password."
+msgstr ""
+
+msgid "Recipients are looked up here as you type, and Contacts searches it too."
+msgstr ""
+
+msgid "Leave empty for a directory that needs no sign-in."
+msgstr ""
+
+msgid "The server took too long to answer."
+msgstr ""
+
 msgid "Kept by Evolution Data Server"
 msgstr ""
 
@@ -32,6 +121,9 @@ msgid "Open Online Accounts"
 msgstr ""
 
 msgid "Add Address Book"
+msgstr ""
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
 msgstr ""
 
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
@@ -231,100 +323,4 @@ msgid "Its members are listed by contact, which cannot be edited here."
 msgstr ""
 
 msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
-msgstr ""
-
-msgid "Groups here hold addresses, so people with no email address are left out."
-msgstr ""
-
-msgid "Group"
-msgstr ""
-
-msgid "Send as Bcc"
-msgstr ""
-
-msgid "Members do not see each other’s addresses."
-msgstr ""
-
-#. An Apple group (iCloud's) or a category (Nextcloud's) holds
-#. cards of its own book.
-msgid "Groups in this address book hold its own contacts: anyone added who is not in it yet is added to it."
-msgstr ""
-
-msgid "No label"
-msgstr ""
-
-msgid "Label"
-msgstr ""
-
-msgid "Add address"
-msgstr ""
-
-msgid "No birthday"
-msgstr ""
-
-msgid "Change Photo…"
-msgstr ""
-
-msgid "Remove Photo"
-msgstr ""
-
-msgid "Choose a Photo"
-msgstr ""
-
-msgid "In Directories"
-msgstr ""
-
-msgid "Type three letters or more to search the directory."
-msgstr ""
-
-msgid "Nobody in the directory matches."
-msgstr ""
-
-msgid "Remove from Group"
-msgstr ""
-
-msgid "Add to Group"
-msgstr ""
-
-msgid "Move to Address Book…"
-msgstr ""
-
-msgid "{n} Group Selected"
-msgid_plural "{n} Groups Selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} Contact Selected"
-msgid_plural "{n} Contacts Selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Move to another address book"
-msgstr ""
-
-msgid "Selected"
-msgstr ""
-
-msgid "Add a person by name or address"
-msgstr ""
-
-msgid "No email address · {book}"
-msgstr ""
-
-msgid "Sort and filter contacts"
-msgstr ""
-
-msgid "From Files…"
-msgstr ""
-
-msgid "From Thunderbird…"
-msgstr ""
-
-msgid "From Mail…"
-msgstr ""
-
-msgid "Contact files"
-msgstr ""
-
-msgid "{name} leaves {from}, locally and on the server, and any group there that holds the contact."
 msgstr ""

@@ -1,12 +1,12 @@
-//! The date sections each view keeps folded (#659): a folder, a unified row,
-//! a tag or a smart folder remembers the sections folded while it was open,
-//! as it remembers its sort (#574).
+//! The sections each view keeps folded (#659): a folder, a unified row, a tag
+//! or a smart folder remembers the dates folded while it was open, as it
+//! remembers its sort (#574), and the people (#900) until Hylki is closed.
 
 use std::collections::BTreeMap;
 
 use relm4::prelude::*;
 
-use crate::ui::message_list::MessageListInput;
+use crate::ui::message_list::{ListFolds, MessageListInput};
 
 use super::model::AppModel;
 
@@ -23,17 +23,21 @@ fn keep_folds(own: &mut BTreeMap<String, Vec<String>>, name: &str, days: Vec<Str
 impl AppModel {
     /// Give the list the sections the open view keeps folded.
     pub(super) fn apply_view_folds(&self) {
-        let days = self
-            .list_view_name()
-            .and_then(|name| self.list_folded_days.get(&name).cloned())
-            .unwrap_or_default();
+        let name = self.list_view_name();
+        let days = name.as_ref().and_then(|n| self.list_folded_days.get(n));
+        let people = name.as_ref().and_then(|n| self.list_folded_people.get(n));
         self.message_list
-            .emit(MessageListInput::SetFoldedDays(days));
+            .emit(MessageListInput::SetFolds(ListFolds::new(
+                days.map_or(&[], |d| d),
+                people.cloned().unwrap_or_default(),
+            )));
     }
 
     /// A section was folded or opened in the open view.
-    pub(super) fn keep_view_folds(&mut self, days: Vec<String>) {
+    pub(super) fn keep_view_folds(&mut self, folds: ListFolds) {
         if let Some(name) = self.list_view_name() {
+            let (days, people) = folds.into_parts();
+            self.list_folded_people.insert(name.clone(), people);
             if keep_folds(&mut self.list_folded_days, &name, days) {
                 self.save_settings();
             }

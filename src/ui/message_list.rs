@@ -18,8 +18,9 @@ mod activity;
 mod branches;
 mod component;
 mod conversations;
-mod day_fold;
 mod filters;
+mod grouping;
+mod heading_menu;
 mod init;
 mod layout;
 mod menus;
@@ -37,6 +38,7 @@ mod reply_tree;
 mod rows;
 mod scrub;
 mod search;
+mod section_fold;
 mod sort;
 mod threading;
 mod types;
@@ -50,13 +52,14 @@ pub(crate) use on_flags::RowFlag;
 pub(crate) use query::Query;
 pub(crate) use search::search_text_of;
 pub(crate) use search::{load_address_names, HitSet, PoolFolder, SearchScope, ServerScope};
-pub(crate) use sort::SortOrder;
+pub(crate) use section_fold::{ListFolds, PeopleFolds};
+pub(crate) use sort::{SortOrder, ViewOrder};
 pub(crate) use types::{BulkAction, MessageListInput, MessageListOutput};
 pub(crate) use views::{KEEP_AT_MOST, KEPT_VIEWS};
 
 /// A view being built ahead while its conversations are worked out: the
-/// build's number, the view's key and fingerprint, its sort, its messages.
-type PendingPrebuild = (u64, u64, u64, (SortOrder, bool), Vec<Rc<Message>>);
+/// build's number, the view's key and fingerprint, its order, its messages.
+type PendingPrebuild = (u64, u64, u64, ViewOrder, Vec<Rc<Message>>);
 
 pub(crate) struct MessageList {
     /// The rows: a `ListView` builds only the ones on screen, so a folder
@@ -72,6 +75,8 @@ pub(crate) struct MessageList {
     /// copy, fresh thread links, a view switch's flag changes) collapse into
     /// one rebuild instead of one each.
     rebuild_queued: Option<bool>,
+    /// Whether the folded headings are to count their unread mail again.
+    recount_queued: bool,
     /// The view on show, as the app named it (`SetView`), and its content's
     /// fingerprint: a unified view is kept as built when left, and shown
     /// again from that if nothing in it changed.
@@ -367,13 +372,13 @@ pub(crate) struct MessageList {
     graph_in_view: bool,
     /// The sort runs the other way: a heading clicked twice (#334).
     sort_reversed: bool,
-    /// Headings divide a list sorted by date into Today, Yesterday and so
-    /// on (#435), and whether the view draws them now: only a date sort
-    /// has them.
-    group_by_date: bool,
-    day_headings: bool,
-    /// The date sections the view on show keeps folded (#659).
-    folded_days: Vec<crate::ui::message_row::DaySection>,
+    /// What headings divide the list by: Today, Yesterday and so on (#435)
+    /// or people (#900), and whether the view draws them now: date headings
+    /// only show in a date sort.
+    grouping: crate::config::ListGrouping,
+    headed: bool,
+    /// The sections the view on show keeps folded (#659).
+    folds: ListFolds,
     /// A card's pills on a line under its text (#374).
     pills_below: bool,
     /// Show the column headings over a single-line list (#334).

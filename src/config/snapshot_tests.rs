@@ -452,6 +452,11 @@ fn unsubscribed_and_invites_toml() {
         "[[answers]]\nkey = \"uid-1\"\nstatus = \"ACCEPTED\"\nat = 1700000000\nsummary = \"Standup\"\n\n\
          [[answers]]\nkey = \"uid-2/20240101T090000Z\"\nstatus = \"DECLINED\"\n",
     );
+    pin_round_trip::<GuestAnswerFile>(
+        "guest_answers.toml",
+        "[[answers]]\nkey = \"uid-1\"\nemail = \"sam@example.org\"\nat = 1700000000\n\n\
+         [[answers]]\nkey = \"uid-2#1700000000\"\nemail = \"sam@example.org\"\n",
+    );
     pin_round_trip::<ReceiptAnswerFile>(
         "receipts.toml",
         "[[answers]]\nkey = \"abc@example.org\"\nsent = true\nat = 1700000000\n\n\
@@ -462,6 +467,19 @@ fn unsubscribed_and_invites_toml() {
         "read_by.toml",
         "asked = [\"abc@example.org\"]\n\n\
          [[read]]\nkey = \"abc@example.org\"\nby = \"ann@example.org\"\nat = 1700000000\n",
+    );
+}
+
+#[test]
+fn online_meetings_toml() {
+    pin_round_trip::<OnlineMeetingsFile>(
+        "online_meetings.toml",
+        "[[accounts]]\nservice = \"zoom\"\nclient_id = \"abc\"\nuser = \"ada@example.org\"\n\n\
+         [[meetings]]\nservice = \"zoom\"\nuser = \"ada@example.org\"\nid = \"123\"\n\
+         link = \"https://zoom.us/j/123\"\nnote = \"Join\"\ntopic = \"Sync\"\nstart = 1700000000\n\
+         minutes = 30\nunused_since = 1700000001\n\n\
+         [[meetings]]\nservice = \"zoom\"\nuser = \"ada@example.org\"\nid = \"124\"\n\
+         link = \"https://zoom.us/j/124\"\ntopic = \"Weekly\"\n",
     );
 }
 

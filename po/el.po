@@ -1310,6 +1310,9 @@ msgstr "Παραλήπτες"
 msgid "Sort by"
 msgstr "Ταξινόμηση κατά"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Χρήση για όλους τους φακέλους"
 
@@ -2577,6 +2580,22 @@ msgstr "Αναγνωσμένο/Μη αναγνωσμένο"
 msgid "Spam"
 msgstr "Ανεπιθύμητα"
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr "Απαντήθηκε"
 
@@ -3566,6 +3585,30 @@ msgstr ""
 "{reason} Αν ο οργανισμός σας διαχειρίζεται τον λογαριασμό σας, ένας "
 "διαχειριστής μπορεί να εγκρίνει το Hylki για όλους στη διεύθυνση {link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "Δεν ήταν δυνατή η ανάγνωση της απάντησης της υπηρεσίας."
 
@@ -3639,6 +3682,9 @@ msgstr "Προώθηση προς"
 msgid "Move to"
 msgstr "Μετακίνηση στο"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "προωθεί προς {to}"
 
@@ -3647,6 +3693,9 @@ msgstr "επισημάνθηκε ως αναγνωσμένο"
 
 msgid "deleted for good"
 msgstr "διαγράφηκε οριστικά"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3666,6 +3715,9 @@ msgstr "Διευθύνσεις χωρισμένες με κόμματα"
 
 msgid "Permanently deletes the message."
 msgstr "Διαγράφει οριστικά το μήνυμα."
+
+msgid "Filters below this one skip the message."
+msgstr ""
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Επαναφορά αυτού του φακέλου στην πλευρική στήλη"
@@ -4880,6 +4932,9 @@ msgstr "Ίσως"
 msgid "Decline"
 msgstr "Απόρριψη"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr "Αποστολή email στους συμμετέχοντες"
 
@@ -4942,6 +4997,9 @@ msgstr "Συμβάν"
 msgid "Location"
 msgstr "Τοποθεσία"
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr "Ζώνη ώρας"
 
@@ -4998,12 +5056,6 @@ msgstr ""
 #. Who is invited.
 msgid "Invitees"
 msgstr "Προσκεκλημένοι"
-
-msgid "Add an address"
-msgstr "Προσθήκη διεύθυνσης"
-
-msgid "Organizer"
-msgstr "Διοργανωτής"
 
 msgid "URL"
 msgstr "URL"
@@ -5110,6 +5162,12 @@ msgstr "Δεν έχει δοθεί ακόμη απάντηση"
 msgid "{name} (you)"
 msgstr "{name} (εσείς)"
 
+msgid "Organizer"
+msgstr "Διοργανωτής"
+
+msgid "Add an address"
+msgstr "Προσθήκη διεύθυνσης"
+
 msgid "Name and Color"
 msgstr "Όνομα και χρώμα"
 
@@ -5164,6 +5222,21 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "Άνοιγμα ρυθμίσεων"
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
+msgstr ""
 
 msgid "Previous Day"
 msgstr "Προηγούμενη ημέρα"
@@ -5405,6 +5478,30 @@ msgstr ""
 
 msgid "No events in the next 60 days."
 msgstr "Δεν υπάρχουν συμβάντα για τις επόμενες 60 ημέρες."
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "Συνδέθηκε ως {who}."
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Αναμονή για τη σύνδεση στο πρόγραμμα περιήγησής σας…"
+
+msgid "Could not sign in: {e}"
+msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5727,9 +5824,6 @@ msgstr ""
 "δικό σας λογαριασμό. Αφήστε το πεδίο κενό για να χρησιμοποιήσετε το κλειδί "
 "εφαρμογής με το οποίο δημιουργήθηκε αυτή η έκδοση, όταν διαθέτει ένα."
 
-msgid "Connected as {who}."
-msgstr "Συνδέθηκε ως {who}."
-
 msgid "Choose an online account first."
 msgstr "Επιλέξτε πρώτα έναν διαδικτυακό λογαριασμό."
 
@@ -5738,9 +5832,6 @@ msgstr "Σύνδεση…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Εισαγάγετε πρώτα το κλειδί μιας εφαρμογής Dropbox."
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Αναμονή για τη σύνδεση στο πρόγραμμα περιήγησής σας…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""
@@ -6553,6 +6644,9 @@ msgstr "Άνοιγμα Διαδικτυακών λογαριασμών"
 
 msgid "Add Address Book"
 msgstr "Προσθήκη καταλόγου διευθύνσεων"
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
@@ -7652,6 +7746,15 @@ msgstr "Υψηλή προτεραιότητα"
 
 msgid "Untagged"
 msgstr "Χωρίς ετικέτα"
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
 
 msgid "Customize Columns…"
 msgstr "Προσαρμογή στηλών…"
@@ -9409,9 +9512,6 @@ msgstr ""
 msgid "Off also stops downloading previews."
 msgstr "Ανενεργό: σταματά επίσης τη λήψη προεπισκοπήσεων."
 
-msgid "Group by date"
-msgstr "Ομαδοποίηση κατά ημερομηνία"
-
 msgid "Show Recently Read button"
 msgstr "Εμφάνιση κουμπιού «Πρόσφατα αναγνωσμένα»"
 
@@ -10943,12 +11043,9 @@ msgid "Search filters"
 msgstr "Αναζήτηση φίλτρων"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Αυτόματη αρχειοθέτηση ή επισήμανση εισερχόμενης αλληλογραφίας. Τα φίλτρα "
-"εκτελούνται στα Εισερχόμενα κατά τον συγχρονισμό· η επιλογή «Εφαρμογή τώρα» "
-"τα εκτελεί και στα υπάρχοντα μηνύματα."
 
 msgid "Add Filter…"
 msgstr "Προσθήκη φίλτρου…"
@@ -11408,16 +11505,19 @@ msgstr "Προσθήκη διακομιστή CalDAV"
 msgid "No accounts with calendars"
 msgstr "Δεν υπάρχουν λογαριασμοί με ημερολόγια"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-"Οι λογαριασμοί ημερολογίου απαιτούν το Evolution Data Server, το οποίο δεν "
-"είναι εγκατεστημένο."
-
 msgid "From Your Mail Accounts"
 msgstr "Από τους λογαριασμούς αλληλογραφίας σας"
 
 msgid "Their calendars are not added yet."
 msgstr "Τα ημερολόγιά τους δεν έχουν προστεθεί ακόμη."
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+"Οι λογαριασμοί ημερολογίου απαιτούν το Evolution Data Server, το οποίο δεν "
+"είναι εγκατεστημένο."
 
 msgid "Show its calendars"
 msgstr "Εμφάνιση των ημερολογίων του"

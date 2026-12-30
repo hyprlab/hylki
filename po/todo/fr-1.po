@@ -119,6 +119,9 @@ msgstr ""
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Insert Merge Field"
 msgstr ""
 
 msgid "Find in the Text"
-msgstr ""
-
-msgid "Cancel This Message"
 msgstr ""

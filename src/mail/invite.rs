@@ -90,6 +90,12 @@ pub(crate) fn detect(parsed: &mail_parser::Message) -> Option<Invite> {
                     .unwrap_or("PUBLISH")
                     .to_ascii_uppercase();
             }
+            invite.from = parsed
+                .from()
+                .and_then(|a| a.first())
+                .and_then(|a| a.address())
+                .unwrap_or_default()
+                .to_string();
             return Some(invite);
         }
     }
@@ -190,6 +196,7 @@ fn parse(ics: &str) -> Option<Invite> {
         .or(start);
     Some(Invite {
         method,
+        from: String::new(),
         uid: props.uid,
         sequence: props.sequence,
         summary: props.summary,

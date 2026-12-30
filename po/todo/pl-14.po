@@ -14,6 +14,103 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Show names from Contacts"
+msgstr ""
+
+msgid "Saved addresses show the contact’s name, not the mail’s."
+msgstr ""
+
+msgid "Show the Reply-To sender"
+msgstr ""
+
+msgid "Show the address behind a Duck Address"
+msgstr ""
+
+msgid "Keep the search field open"
+msgstr ""
+
+msgid "Address Book"
+msgstr ""
+
+msgid "Looking for address books on {name}…"
+msgstr ""
+
+msgid "Read-only"
+msgstr ""
+
+msgid "Edit Group"
+msgstr ""
+
+msgid "Delete Group…"
+msgstr ""
+
+msgid "New Group"
+msgstr ""
+
+msgid "Rename…"
+msgstr ""
+
+msgid "Show or hide"
+msgstr ""
+
+msgid "Add contacts in the Contacts view to see them here."
+msgstr ""
+
+msgid "The name is used here only."
+msgstr ""
+
+msgid "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
+msgstr ""
+
+msgid "Rename Address Book"
+msgstr ""
+
+msgid "Use Its Own Name"
+msgstr ""
+
+msgid "Move Contact?"
+msgstr ""
+
+msgid "{name} moves from {from} to {to}, locally and on the server, and leaves any group in {from}."
+msgstr ""
+
+msgid "Move {n} Contact?"
+msgid_plural "Move {n} Contacts?"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{n} contact moves to {to}, locally and on the server, and leaves any group in its old address book."
+msgid_plural "{n} contacts move to {to}, locally and on the server, and leave any group in their old address books."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Add message text"
+msgstr ""
+
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Another book moves the contact there when saved."
+msgstr ""
+
+msgid "Directory"
+msgstr ""
+
+msgid "S/MIME Certificates"
+msgstr ""
+
+msgid "Members"
+msgstr ""
+
 msgid "No email address"
 msgstr ""
 
@@ -254,94 +351,4 @@ msgid "Symbol…"
 msgstr ""
 
 msgid "Move down the list without opening"
-msgstr ""
-
-msgid "Move up the list without opening"
-msgstr ""
-
-msgid "Open the message the cursor is on"
-msgstr ""
-
-msgid "Close the conversation, back to the list"
-msgstr ""
-
-msgid "Expand every message of the conversation"
-msgstr ""
-
-msgid "Collapse every message of the conversation"
-msgstr ""
-
-msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
-msgstr ""
-
-msgid "Go forward again"
-msgstr ""
-
-msgid "Switch to the message read before, and back"
-msgstr ""
-
-msgid "Reply in a window"
-msgstr ""
-
-msgid "Reply to all in a window"
-msgstr ""
-
-msgid "Forward in a window"
-msgstr ""
-
-msgid "Archive the conversation"
-msgstr ""
-
-msgid "Archive the conversation and open the older one"
-msgstr ""
-
-msgid "Archive the conversation and open the newer one"
-msgstr ""
-
-msgid "Delete permanently, without going to Trash"
-msgstr ""
-
-msgid "Star or remove star"
-msgstr ""
-
-msgid "Mark the conversation as read"
-msgstr ""
-
-msgid "Mark the conversation as unread and close it"
-msgstr ""
-
-msgid "Mark as unread from this message on and close it"
-msgstr ""
-
-msgid "Mark as unread from this message on"
-msgstr ""
-
-msgid "Select this row without opening it"
-msgstr ""
-
-msgid "Move to a folder"
-msgstr ""
-
-msgid "Undo the last action"
-msgstr ""
-
-msgid "Show the plain text or the formatted text"
-msgstr ""
-
-msgid "Load remote content"
-msgstr ""
-
-msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Preview before printing"
-msgstr ""
-
-msgid "Compose in a window"
 msgstr ""

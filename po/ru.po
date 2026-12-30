@@ -1278,6 +1278,9 @@ msgstr "Получатели"
 msgid "Sort by"
 msgstr "Сортировать по"
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr "Использовать для всех папок"
 
@@ -2519,6 +2522,22 @@ msgstr "Прочитано/Непрочитано"
 msgid "Spam"
 msgstr "Спам"
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr "Ответил"
 
@@ -3406,6 +3425,30 @@ msgstr ""
 "{reason} Если вашей учётной записью управляет организация, администратор "
 "может разрешить использование Hylki для всех пользователей по ссылке {link}"
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr "Не удалось прочитать ответ сервиса."
 
@@ -3474,6 +3517,9 @@ msgstr "Переслать"
 msgid "Move to"
 msgstr "Переместить в"
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr "пересылает на {to}"
 
@@ -3482,6 +3528,9 @@ msgstr "помечено как прочитанное"
 
 msgid "deleted for good"
 msgstr "удалил навсегда"
+
+msgid "stops later filters"
+msgstr ""
 
 #. Mail and folders.
 msgid "Folder"
@@ -3500,6 +3549,9 @@ msgid "Addresses, separated by commas"
 msgstr "Адреса через запятую"
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Bring this folder back to the sidebar"
@@ -4667,6 +4719,9 @@ msgstr "Возможно"
 msgid "Decline"
 msgstr "Отклонить"
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -4727,6 +4782,9 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -4780,12 +4838,6 @@ msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
 msgstr ""
 
 msgid "URL"
@@ -4896,6 +4948,12 @@ msgstr ""
 msgid "{name} (you)"
 msgstr ""
 
+msgid "Organizer"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
 msgid "Name and Color"
 msgstr ""
 
@@ -4943,6 +5001,21 @@ msgid ""
 msgstr ""
 
 msgid "Open Settings"
+msgstr ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -5195,6 +5268,30 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr "Подключено как {who}."
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Ожидание завершения входа в браузере…"
+
+msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -5498,9 +5595,6 @@ msgstr ""
 "разработки достаточно. Оставьте поле пустым, чтобы использовать собственный "
 "ключ этой сборки, если он есть."
 
-msgid "Connected as {who}."
-msgstr "Подключено как {who}."
-
 msgid "Choose an online account first."
 msgstr "Сначала выберите сетевую учётную запись."
 
@@ -5509,9 +5603,6 @@ msgstr "Выполняется вход…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Сначала введите ключ приложения Dropbox."
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Ожидание завершения входа в браузере…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""
@@ -6271,6 +6362,9 @@ msgstr "Открыть онлайн-счета"
 
 msgid "Add Address Book"
 msgstr "Добавить адресную книгу"
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
@@ -7353,6 +7447,15 @@ msgid "High Importance"
 msgstr "Высокая важность"
 
 msgid "Untagged"
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
 msgstr ""
 
 msgid "Customize Columns…"
@@ -9042,9 +9145,6 @@ msgstr "Если выключено, список сохраняет ширин�
 msgid "Off also stops downloading previews."
 msgstr "Выкл. также останавливает загрузку превью."
 
-msgid "Group by date"
-msgstr "Группировать по дате"
-
 msgid "Show Recently Read button"
 msgstr ""
 
@@ -10498,12 +10598,9 @@ msgid "Search filters"
 msgstr "Поиск фильтров"
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
-"Автоматически сохраняйте или помечайте входящую почту. Фильтры запускаются в "
-"каждом почтовом ящике во время синхронизации; Apply Now запускает их по уже "
-"имеющейся почте."
 
 msgid "Add Filter…"
 msgstr "Добавить фильтр…"
@@ -10926,13 +11023,16 @@ msgstr ""
 msgid "No accounts with calendars"
 msgstr ""
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
 msgid "From Your Mail Accounts"
 msgstr ""
 
 msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""
 
 msgid "Show its calendars"

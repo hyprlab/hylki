@@ -587,6 +587,15 @@ impl AppModel {
                     (k, on)
                 })
                 .collect();
+            let groups = std::mem::take(&mut self.list_groups);
+            let groups_before = groups.keys().cloned().collect::<Vec<_>>();
+            self.list_groups = groups
+                .into_iter()
+                .map(|(mut k, by)| {
+                    rekey_folder_key(&mut k, &key_prefix, h, path, new_path);
+                    (k, by)
+                })
+                .collect();
             let folds = std::mem::take(&mut self.list_folded_days);
             let folds_before = folds.keys().cloned().collect::<Vec<_>>();
             self.list_folded_days = folds
@@ -598,6 +607,7 @@ impl AppModel {
                 .collect();
             if !self.list_sorts.keys().eq(before.iter())
                 || !self.list_recipients.keys().eq(names_before.iter())
+                || !self.list_groups.keys().eq(groups_before.iter())
                 || !self.list_folded_days.keys().eq(folds_before.iter())
             {
                 self.save_settings();

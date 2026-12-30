@@ -123,6 +123,9 @@ msgstr ""
 msgid "Recently Read (Ctrl+H)"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Go to To"
 msgstr ""
 
 msgid "Go to Cc"
-msgstr ""
-
-msgid "Go to Bcc"
 msgstr ""

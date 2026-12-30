@@ -30,6 +30,16 @@ pub(crate) enum Span {
     AllDay { first: NaiveDate, last: NaiveDate },
 }
 
+/// What saving a draft does about its online meeting (#898).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub(crate) enum Online {
+    /// Nothing: it has none, or keeps the one it has.
+    #[default]
+    Leave,
+    Make,
+    Drop,
+}
+
 /// An event or task as the editor leaves it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Draft {
@@ -53,6 +63,7 @@ pub(crate) struct Draft {
     /// Its own color (RFC 7986 `COLOR`); `None` draws it in its calendar's.
     pub(crate) color: Option<String>,
     pub(crate) completed: bool,
+    pub(crate) online: Online,
 }
 
 impl Draft {
@@ -76,6 +87,7 @@ impl Draft {
             categories: Vec::new(),
             color: None,
             completed: false,
+            online: Online::Leave,
         }
     }
 
@@ -123,8 +135,39 @@ impl Draft {
             categories: c.categories.clone(),
             color: c.color.clone(),
             completed: c.status == Status::Completed,
+            online: Online::Leave,
         }
     }
+
+    /// Ask everyone but the organizer again: an answer was for the time the
+    /// event had.
+    pub(crate) fn ask_again(&mut self) {
+        let Some(organizer) = &self.organizer else {
+            return;
+        };
+        for p in &mut self.attendees {
+            if !p.email.eq_ignore_ascii_case(&organizer.email) {
+                p.status = "NEEDS-ACTION".into();
+                p.rsvp = true;
+            }
+        }
+    }
+}
+
+/// Whether `draft` puts `occ` at another time, or its series on other dates
+/// where `scope` covers more than the one. A series that only ends sooner or
+/// later has not moved.
+pub(crate) fn moves(occ: &Occ, master: Option<&Comp>, draft: &Draft, scope: Scope, zones: &mut Zones) -> bool {
+    let was = Draft::from_occ(occ, master, zones);
+    was.span != draft.span || (scope != Scope::This && dates(was.repeat.as_ref()) != dates(draft.repeat.as_ref()))
+}
+
+/// A rule without where it ends.
+fn dates(rule: Option<&Rule>) -> Option<Rule> {
+    let mut rule = rule.cloned()?;
+    rule.count = None;
+    rule.until = None;
+    Some(rule)
 }
 
 /// A new UID.
@@ -224,7 +267,9 @@ pub(crate) fn apply(node: &mut Node, draft: &Draft, was: Option<&Comp>) {
     let moved = was.is_some_and(|w| {
         let mut zones = Zones::default();
         let mut at = |s: Option<&Stamp>| s.map(|s| zones.unix(s));
-        at(w.anchor()) != at(Some(&start)) || (!w.task && at(w.end.as_ref()) != at(Some(&end)))
+        at(w.anchor()) != at(Some(&start))
+            || (!w.task && at(w.end.as_ref()) != at(Some(&end)))
+            || (node.prop("RECURRENCE-ID").is_none() && dates(w.rrule.as_ref()) != dates(draft.repeat.as_ref()))
     });
     if moved {
         let seq = was.map_or(0, |w| w.sequence) + 1;
@@ -272,6 +317,20 @@ fn set_people(node: &mut Node, draft: &Draft) {
     for a in &draft.attendees {
         node.push(person_line("ATTENDEE", a, true));
     }
+}
+
+/// `node` as the notice to `gone`, taken off its attendee list, that they are
+/// no longer invited: only they are on it, and the event itself stands
+/// (RFC 5546 §3.2.5: no `STATUS:CANCELLED`).
+pub(crate) fn uninvited(node: &Node, organizer: &InvitePerson, gone: &[InvitePerson]) -> Node {
+    let mut node = node.clone();
+    node.remove("ATTENDEE");
+    node.remove("STATUS");
+    node.replace(person_line("ORGANIZER", organizer, false));
+    for p in gone {
+        node.push(person_line("ATTENDEE", p, true));
+    }
+    node
 }
 
 fn person_line(name: &str, p: &InvitePerson, attendee: bool) -> String {

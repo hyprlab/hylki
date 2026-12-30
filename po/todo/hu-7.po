@@ -16,6 +16,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
+msgstr ""
+
+msgid "Encrypted, but the signature does not match: the message may have been altered"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with an expired certificate"
+msgstr ""
+
+msgid "Encrypted, and signed by {signer} with a revoked certificate"
+msgstr ""
+
+msgid "Encrypted with S/MIME"
+msgstr ""
+
 msgid "Signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
 
@@ -169,6 +184,30 @@ msgstr ""
 msgid "{reason} If your organization manages your account, an administrator can approve Hylki for everyone at {link}"
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr ""
 
@@ -217,6 +256,9 @@ msgstr ""
 msgid "Forward to"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr ""
 
@@ -224,6 +266,9 @@ msgid "marked as read"
 msgstr ""
 
 msgid "deleted for good"
+msgstr ""
+
+msgid "stops later filters"
 msgstr ""
 
 msgid "Add Action"
@@ -236,6 +281,9 @@ msgid "Addresses, separated by commas"
 msgstr ""
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Kept on the server; change it in your provider’s webmail."
@@ -266,52 +314,4 @@ msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME
 msgstr ""
 
 msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
-msgstr ""
-
-msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
-msgstr ""
-
-msgid "From address"
-msgstr ""
-
-msgid "To or Cc"
-msgstr ""
-
-msgid "Reply-To address"
-msgstr ""
-
-msgid "Message body"
-msgstr ""
-
-msgid "Sender is in Contacts"
-msgstr ""
-
-msgid "Sender is not in Contacts"
-msgstr ""
-
-msgid "only when you apply filters"
-msgstr ""
-
-msgid "Searched on the server; nothing is downloaded."
-msgstr ""
-
-msgid "Looks in the system address books and the Hylki Address Book."
-msgstr ""
-
-msgid "Adds the folder’s unread mail to the tray icon’s count."
-msgstr ""
-
-msgid "Run only when you apply filters"
-msgstr ""
-
-msgid "Any folder, the Inbox included. Applies only to mail sent from here, starting now."
-msgstr ""
-
-msgid "Uses the original’s folder at the time the reply is sent. Replies to mail in Sent, Drafts, Trash or Junk go with sent mail."
-msgstr ""
-
-msgid "API Token"
-msgstr ""
-
-msgid "Incoming server"
 msgstr ""

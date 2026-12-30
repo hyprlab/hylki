@@ -1,12 +1,13 @@
-//! Folding the date headings of a list grouped by date (#659): the heading
+//! The headings of a list grouped by date or by people (#659, #900): the one
 //! the view draws over an open section, and the row that stands in for a
 //! folded one, which the keyboard can reach and open again.
 
 use super::row::Row;
-use super::{DaySection, RowData, RowItem};
+use super::{RowData, RowShared, Section};
 use crate::models::Message;
 use crate::ui::message_list::MessageListInput;
 use adw::prelude::*;
+use std::rc::Rc;
 
 /// The account a folded heading's row claims. No account has it, so nothing
 /// done by key to the row's message reaches any mail.
@@ -14,11 +15,12 @@ const STUB_ACCOUNT: u32 = u32::MAX;
 
 /// The message a folded section's row carries in place of one: the list
 /// keeps a message for every row, and this one belongs to no account.
-pub(crate) fn fold_stub(head: &Message, section: DaySection) -> Message {
+pub(crate) fn fold_stub(head: &Message, section: &Section) -> Message {
+    let (folder_id, id) = section.stub_ids();
     Message {
-        id: u32::MAX - section as u32,
+        id,
         account_id: STUB_ACCOUNT,
-        folder_id: u32::MAX,
+        folder_id,
         uid: 0,
         unread: false,
         starred: false,
@@ -34,7 +36,7 @@ pub(crate) fn is_fold_stub(m: &Message) -> bool {
     m.account_id == STUB_ACCOUNT
 }
 
-/// A date heading: its name, then, folded, how many conversations it holds
+/// A heading: its name, then, folded, how many conversations it holds
 /// and a dot when any is unread, then a chevron. A click anywhere on it folds
 /// or opens the section.
 pub(super) struct FoldHeading {
@@ -96,11 +98,12 @@ impl FoldHeading {
     }
 
     /// Show `section`, open, or folded over `(conversations, unread)`.
-    pub(super) fn show(&self, section: DaySection, folded: Option<(usize, usize)>) {
+    pub(super) fn show(&self, section: &Section, folded: Option<(usize, usize)>) {
         let text = section.label();
         if self.label.label() != text {
             self.label.set_label(&text);
         }
+        self.bx.set_tooltip_text(section.tip());
         let (count, unread) = folded.unwrap_or_default();
         self.count.set_visible(folded.is_some());
         self.count.set_label(&count.to_string());
@@ -115,45 +118,81 @@ impl FoldHeading {
 }
 
 /// A click on the heading runs `fire`. The press is claimed, so the list
-/// neither selects nor activates the row a folded heading is.
+/// neither selects nor activates the row a folded heading is; a finger's is
+/// left until it lifts, as it may be a hold for the menu.
 fn on_click(bx: &gtk::Box, fire: impl Fn() + 'static) {
     let click = gtk::GestureClick::new();
     click.set_button(gtk::gdk::BUTTON_PRIMARY);
     click.connect_pressed(|g, _, _, _| {
-        g.set_state(gtk::EventSequenceState::Claimed);
+        let touch = g
+            .current_event()
+            .is_some_and(|e| e.event_type() == gtk::gdk::EventType::TouchBegin);
+        if !touch {
+            g.set_state(gtk::EventSequenceState::Claimed);
+        }
     });
-    click.connect_released(move |_, _, _, _| fire());
+    click.connect_released(move |g, _, _, _| {
+        g.set_state(gtk::EventSequenceState::Claimed);
+        fire();
+    });
     bx.add_controller(click);
 }
 
-/// The heading over an open section, for the view's header factory: its
-/// click on it folds the section.
-pub(super) fn header_heading(
-    header: &gtk::ListHeader,
-    input: relm4::Sender<MessageListInput>,
-) -> gtk::Box {
+/// Ask for the menu of `section`'s heading, `(x, y)` a point of `widget`.
+pub(super) fn ask_menu(
+    shared: &RowShared,
+    widget: &impl IsA<gtk::Widget>,
+    section: &Section,
+    x: f64,
+    y: f64,
+) {
+    let at = shared.view.upgrade().and_then(|view| {
+        widget.compute_point(&view, &gtk::graphene::Point::new(x as f32, y as f32))
+    });
+    if let Some(at) = at {
+        let _ = shared.input.send(MessageListInput::SectionMenu {
+            section: section.clone(),
+            x: at.x() as f64,
+            y: at.y() as f64,
+        });
+    }
+}
+
+/// The heading over an open section, for the view's header factory: a click
+/// on it folds the section, and a right-click or a hold opens its menu.
+pub(super) fn header_heading(header: &gtk::ListHeader, shared: &Rc<RowShared>) -> gtk::Box {
     let h = FoldHeading::new();
-    let weak = header.downgrade();
-    let fold = move || {
-        let section = weak
-            .upgrade()
-            .and_then(|h| h.item())
-            .and_downcast::<RowItem>()
-            .map(|i| i.data().section);
-        if let Some(section) = section.filter(|s| *s != DaySection::None) {
-            let _ = input.send(MessageListInput::FoldDay {
+    let (weak, of) = (header.downgrade(), Rc::downgrade(shared));
+    let section = move || {
+        let data = of.upgrade()?.row_under(&weak.upgrade()?)?;
+        Some(data.section.clone()).filter(|s| !s.is_none())
+    };
+    let (of, input) = (section.clone(), shared.input.clone());
+    on_click(&h.bx, move || {
+        if let Some(section) = of() {
+            let _ = input.send(MessageListInput::FoldSection {
                 section,
                 fold: true,
             });
         }
-    };
-    on_click(&h.bx, fold);
+    });
+    let menu = gtk::GestureClick::new();
+    menu.set_button(gtk::gdk::BUTTON_SECONDARY);
+    let weak = Rc::downgrade(shared);
+    menu.connect_pressed(move |g, _, x, y| {
+        g.set_state(gtk::EventSequenceState::Claimed);
+        if let (Some(shared), Some(bx), Some(section)) = (weak.upgrade(), g.widget(), section()) {
+            ask_menu(&shared, &bx, &section, x, y);
+        }
+    });
+    crate::ui::context_menu::hold_for_menu(&h.bx, &menu);
+    h.bx.add_controller(menu);
     h.bx
 }
 
-/// A heading names the section of the row it stands over. Over a folded
+/// A heading names the section of `data`, the row it stands over. Over a folded
 /// section's row it gives way: the row is the heading there.
-pub(super) fn fill_header(header: &gtk::ListHeader) {
+pub(super) fn fill_header(header: &gtk::ListHeader, data: Option<Rc<RowData>>) {
     let Some(h) = header
         .child()
         .and_downcast::<gtk::Box>()
@@ -161,14 +200,10 @@ pub(super) fn fill_header(header: &gtk::ListHeader) {
     else {
         return;
     };
-    let data = header
-        .item()
-        .and_downcast::<RowItem>()
-        .map(|i| i.data());
     let stub = data.as_ref().is_some_and(|d| d.meta.folded.is_some());
     h.bx.set_visible(!stub);
     if let Some(d) = data.filter(|_| !stub) {
-        h.show(d.section, None);
+        h.show(&d.section, None);
     }
 }
 
@@ -179,8 +214,8 @@ impl Row {
         on_click(&self.w.fold.bx, move || {
             let Some(row) = weak.upgrade() else { return };
             if let Some(d) = row.data().filter(|d| d.meta.folded.is_some()) {
-                row.send(MessageListInput::FoldDay {
-                    section: d.section,
+                row.send(MessageListInput::FoldSection {
+                    section: d.section.clone(),
                     fold: false,
                 });
             }
@@ -199,7 +234,7 @@ impl Row {
             }
         }
         if folded.is_some() {
-            self.w.fold.show(data.section, folded);
+            self.w.fold.show(&data.section, folded);
             self.sync_host_classes();
         }
         folded.is_some()

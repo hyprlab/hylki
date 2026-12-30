@@ -124,5 +124,5 @@ may no longer start; running the workflow by hand on its tag builds it again.
 
 ## Your own OAuth client
 
-Google and Dropbox clients can be compiled in at build time; see
+Google, Dropbox and Zoom clients can be compiled in at build time; see
 [Configuration](DOCUMENTATION.md#oauth-google--microsoft).

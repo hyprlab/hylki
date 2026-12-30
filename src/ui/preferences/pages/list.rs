@@ -15,7 +15,7 @@ pub(in crate::ui::preferences) struct ListPage {
     pub(in crate::ui::preferences) list_layout_row: adw::ComboRow,
     pub(in crate::ui::preferences) list_follows_window_row: adw::SwitchRow,
     pub(in crate::ui::preferences) preview_lines_row: adw::ComboRow,
-    pub(in crate::ui::preferences) group_by_date_row: adw::SwitchRow,
+    pub(in crate::ui::preferences) group_by_row: adw::ComboRow,
     pub(in crate::ui::preferences) list_recent_button_row: adw::SwitchRow,
     pub(in crate::ui::preferences) pills_below_row: adw::SwitchRow,
     pub(in crate::ui::preferences) list_search_open_row: adw::SwitchRow,
@@ -73,11 +73,15 @@ impl ListPage {
                         },
                     },
 
-                    #[name = "group_by_date_row"]
-                    adw::SwitchRow {
-                        set_title: &i18n("Group by date"),
-                        connect_active_notify[sender] => move |row| {
-                            let _ = sender.output(PrefOutput::SetGroupByDate(row.is_active()));
+                    // Each folder can have its own, in the list's popover.
+                    #[name = "group_by_row"]
+                    adw::ComboRow {
+                        set_title: &i18n("Group by"),
+                        connect_selected_notify[sender] => move |row| {
+                            let at = row.selected() as usize;
+                            if let Some(by) = crate::config::ListGrouping::ALL.get(at) {
+                                let _ = sender.output(PrefOutput::SetListGrouping(*by));
+                            }
                         },
                     },
 
@@ -309,7 +313,7 @@ impl ListPage {
             list_layout_row,
             list_follows_window_row,
             preview_lines_row,
-            group_by_date_row,
+            group_by_row,
             list_recent_button_row,
             pills_below_row,
             list_search_open_row,

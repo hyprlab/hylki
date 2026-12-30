@@ -2,6 +2,33 @@
 
 Hylki (formerly Vireo) is a GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.4.0-beta.5
+
+### New features:
+
+- Invite people from an event - (#899)
+- Answers to your invitations show on the event - (#899)
+- Moving a meeting asks everyone again - (#899)
+- Zoom meetings for calendar events - (#898)
+- Group the message list by sender or participants - (#900)
+- A menu on the headings of the message list - (#900)
+- Drag filters into the order they run in - (#895)
+- Stop Processing keeps later filters away from a message - (#895)
+- Long lists in Settings scroll while you drag a row
+
+### Fixes:
+
+- Archive, Delete and Spam on a conversation taking only its first message
+- the message list's total wrong after removing a conversation
+- a collapsed date heading keeping its old count and unread dot
+- specks of old text in the message list
+- an invitee left out when you saved without pressing Enter
+- the wrong invitee removed from an event
+- someone taken off a meeting not told
+- invitations to part of a repeating event sent with the wrong dates
+- a browser sign-in failing before you finished it
+- no contacts when Evolution Data Server is installed but not running - (#882)
+
 ## What's new in 2.4.0-beta.4
 
 ### New features:

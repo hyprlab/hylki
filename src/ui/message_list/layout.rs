@@ -494,14 +494,16 @@ impl MessageList {
         );
     }
 
-    /// The date headings, on or off with the rows already in their sections,
-    /// so the view never asks for a section of rows built without them.
-    pub(super) fn show_headings(&mut self, by_date: bool) {
-        if by_date != self.day_headings {
-            self.day_headings = by_date;
-            let factory = by_date.then(|| crate::ui::message_row::header_factory(&self.shared));
+    /// The headings, on or off with the rows already in their sections, so
+    /// the view never asks for a section of rows built without them.
+    pub(super) fn show_headings(&mut self) {
+        self.shared.by_date.set(self.runs_by_date());
+        let headed = self.grouped();
+        if headed != self.headed {
+            self.headed = headed;
+            let factory = headed.then(|| crate::ui::message_row::header_factory(&self.shared));
             self.list_view.set_header_factory(factory.as_ref());
-        } else if by_date {
+        } else if headed {
             self.shared.refresh_headers();
         }
     }

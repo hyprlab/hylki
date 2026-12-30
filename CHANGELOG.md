@@ -1,5 +1,78 @@
 # Changelog
 
+## 2.4.0-beta.5 — 2026-12-29
+
+Invite people from an event and see their answers on it, turn an event into a
+Zoom meeting, group the message list by sender, and put your filters in order.
+
+- **Invite people from an event** (#899, asked for by johanneskoester).
+  **Invite People…**, on an event you click or in its right-click menu, opens
+  the editor at its invitees. The address field suggests your contacts, as the
+  composer does. Saving mails the invitations.
+- **Answers to your invitations show on the event** (#899). Someone accepts or
+  declines by mail and the event shows it once Hylki has read that mail. Only
+  for calendars whose server does not do this itself.
+- **Moving a meeting asks everyone again** (#899). A new time, or other dates
+  for a repeating one, sets the people invited back to "No answer yet", and the
+  mail they get asks for an answer. A new title, place or note does not.
+- **Fixed: an invitee typed in the event editor was left out** when you saved
+  without pressing Enter first, and no invitation went to them. Something that
+  is not an address stays in the field, marked, until you correct it.
+- **Fixed: taking one person off an event could take the wrong one next**, or
+  the field that adds people.
+- **Fixed: someone taken off a meeting was not told.** They now get a
+  cancellation by mail.
+- **Fixed: inviting someone to a repeating event from one date on** sent them
+  the dates before it. Inviting someone while moving the event to another
+  calendar sent nothing.
+- **Group the message list by sender or participants** (#900, asked for by
+  johanneskoester). **Group by**, in the list's sort and filter popover,
+  offers None, Date, Sender and Participants, and each folder keeps its own.
+  Whoever's mail comes first in the sort is at the top. A conversation goes
+  under the person who started it, or under everyone who wrote in it. Your own
+  addresses are left out. The default for every folder is in Settings →
+  Message List, where Group by date was a switch.
+- **A menu on the headings of the message list** (#900), date headings too.
+  Right-click one, or hold it on a touchscreen, to mark everything under it as
+  spam, move, copy, archive, delete, tag or select it, or to collapse and
+  expand every group.
+- **Fixed: a collapsed date heading kept its old count and unread dot** when
+  mail under it was removed or read, until the list was next refreshed.
+- **Fixed: the message list's total fell by one** when a whole conversation was
+  archived, moved or deleted, not by the messages in it.
+- **Fixed: Archive, Delete and Spam on a conversation's row took only its
+  first message**, from the row's menu, its buttons and a swipe. The row went,
+  and came back later with the rest. They now take every message of the
+  conversation in that folder, and deleting one asks first. The read button and
+  the unread dot mark all of it too.
+- **Fixed: specks of old text in the message list** after switching folders or
+  removing mail.
+- **Zoom meetings for calendar events** (#898, asked for by johanneskoester).
+  With a Zoom account connected in Settings → Calendars → Online Meetings, the
+  event editor has a **Zoom meeting** switch. It creates the meeting on Save and
+  puts the link and the passcode in the event, before the invitations go out.
+  The meeting is renamed, moved and deleted with its event. Events that repeat
+  keep one link.
+  Until Zoom has approved Hylki's app, connecting takes a Zoom app of your own:
+  the documentation has the steps, under Zoom meetings.
+- **Fixed: a browser sign-in could fail before you finished it** when the browser
+  opened another connection to Hylki first.
+- **Filters can be reordered** (#895, asked for by tledford4). Drag them in
+  **Settings → Filters**. The order matters when several filters match one
+  message: all of them can tag it, mark it as read or forward it, but only the
+  first one that moves or deletes a message does so.
+- **Filters can stop the ones below them** (#895, asked for by tledford4).
+  **Stop Processing**, an action in a filter's editor, keeps every later filter
+  away from the mail it matches. On its own it leaves that mail in the Inbox.
+- **A long list scrolls while you drag a row to its edge**: filters, tags and
+  accounts, in Settings.
+- **Fixed: no contacts though Evolution Data Server was not in use** (#882).
+  Hylki took it for present when it was installed but could not start, or when
+  any other app had registered itself under a faulty name. The accounts were
+  then not even listed in Settings → Accounts.
+- **Settings now says when Evolution Data Server is installed but not
+  running** (#882). It said "not installed" then too.
+
 ## 2.4.0-beta.4 — 2026-12-28
 
 Big deletes on Yahoo and AOL reach Trash in full, filters can move mail into

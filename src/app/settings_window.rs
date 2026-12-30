@@ -220,7 +220,7 @@ impl AppModel {
             list_columns: self.list_columns.clone(),
             list_headings: self.list_headings,
             list_column_scroll: self.list_column_scroll,
-            list_group_by_date: self.list_group_by_date,
+            list_group: self.list_group,
             list_pills_below: self.list_pills_below,
             list_follows_window: self.mail_split.follows(),
             list_search_open: self.list_search_open,

@@ -346,6 +346,7 @@ fn a_sender_check_row_as_stored() {
             in_headers: true,
         }),
         invite: Some(Box::new(Invite {
+            from: "sam@example.org".into(),
             method: "REQUEST".into(),
             uid: "uid-1".into(),
             sequence: 2,

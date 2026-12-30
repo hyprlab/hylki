@@ -272,6 +272,9 @@ msgstr ""
 msgid "Starred First"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
 msgstr ""
 
@@ -339,7 +342,4 @@ msgid "Months"
 msgstr ""
 
 msgid "Years"
-msgstr ""
-
-msgid "Counting messages…"
 msgstr ""

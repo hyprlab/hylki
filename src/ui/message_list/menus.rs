@@ -1,5 +1,6 @@
 //! The row's context menu and the bulk bar's menu.
 
+use super::on_rows::row_output;
 use super::threading::{heads_its_row, thread_slot};
 use super::types::{BulkAction, MessageListInput, MessageListOutput};
 use super::{tag_menu_entries, MessageList, RowAction};
@@ -9,9 +10,23 @@ use crate::ui::context_menu::{show_context_menu_popover, MenuEntry};
 use crate::ui::message_actions::{KeysOf, MessageAction as A};
 use adw::prelude::*;
 use relm4::prelude::*;
+use std::rc::Rc;
 
 /// Makes one menu entry that sends the row's action for the clicked message.
 type MakeEntry<'a> = dyn Fn(RowAction, &str, &str) -> MenuEntry + 'a;
+
+/// What a menu of bulk actions acts on: the selection, or the mail under a
+/// heading (#900).
+pub(super) struct BulkTarget {
+    pub(super) messages: Rc<[Message]>,
+    pub(super) act: Rc<dyn Fn(BulkAction)>,
+    /// The entries name their shortcuts, which act on the selection.
+    pub(super) keys: bool,
+    pub(super) any_unread: bool,
+    /// Whether all of it is starred; `None` offers no star.
+    pub(super) all_starred: Option<bool>,
+    pub(super) tags: Vec<MenuEntry>,
+}
 
 impl MessageList {
     /// Build and pop up the right-click menu for `msg` at the click location.
@@ -25,16 +40,14 @@ impl MessageList {
         // Each entry carries the same icon as the reader-toolbar button for
         // that action, tying the two together.
         let conversation = self.row_conversation(msg);
+        let members: Rc<[Message]> = self.conversation_headed_by(msg).into();
         let item = |action: RowAction, label: &str, icon: &str| -> MenuEntry {
             let s = sender.clone();
             let m = msg.clone();
-            let conversation = conversation.clone();
+            let (conversation, members) = (conversation.clone(), members.clone());
             MenuEntry::new(label, move || {
-                let _ = s.output(MessageListOutput::Action {
-                    action,
-                    message: Box::new(m.clone()),
-                    conversation: conversation.clone(),
-                });
+                let message = Box::new(m.clone());
+                let _ = s.output(row_output(action, message, conversation.clone(), &members));
             })
             .icon(icon)
             .keys(A::row_keys(action, msg.unread, KeysOf::Main))
@@ -46,13 +59,10 @@ impl MessageList {
         if let Some(snoozed) = self.snooze_offer {
             let s = sender.clone();
             let m = msg.clone();
-            let conversation = conversation.clone();
+            let (conversation, members) = (conversation.clone(), members.clone());
             let menu = crate::ui::later::snooze_menu(snoozed, move |choice| {
-                let _ = s.output(MessageListOutput::Action {
-                    action: RowAction::Snooze(choice),
-                    message: Box::new(m.clone()),
-                    conversation: conversation.clone(),
-                });
+                let (action, message) = (RowAction::Snooze(choice), Box::new(m.clone()));
+                let _ = s.output(row_output(action, message, conversation.clone(), &members));
             });
             // After Archive, as on the toolbar.
             let at = move_section.len().saturating_sub(1);
@@ -393,7 +403,7 @@ impl MessageList {
     /// popover hands focus back to the list view as it closes, and the list
     /// view then scrolls to the row its focus starts from, the first one:
     /// every right-click menu, tagging included, sent the list to the top.
-    fn popup_menu(&self, x: f64, y: f64, header: Option<&str>, sections: Vec<Vec<MenuEntry>>) {
+    pub(super) fn popup_menu(&self, x: f64, y: f64, header: Option<&str>, sections: Vec<Vec<MenuEntry>>) {
         let before = self
             .list_view
             .root()
@@ -486,11 +496,19 @@ impl MessageList {
             })
     }
 
-    /// One toggle per tag for the whole selection (#313). A tag is ticked
-    /// when every selected message carries it: choosing it then takes it
-    /// off them all, and otherwise puts it on them all.
+    /// One toggle per tag for the whole selection (#313).
     pub(super) fn bulk_tag_entries(&self, sender: &ComponentSender<Self>) -> Vec<MenuEntry> {
-        let messages = self.selected_messages();
+        self.tag_entries_for(self.selected_messages().into(), sender)
+    }
+
+    /// One toggle per tag for all of `messages`. A tag is ticked when every
+    /// one of them carries it: choosing it then takes it off them all, and
+    /// otherwise puts it on them all.
+    pub(super) fn tag_entries_for(
+        &self,
+        messages: Rc<[Message]>,
+        sender: &ComponentSender<Self>,
+    ) -> Vec<MenuEntry> {
         let Some(first) = messages.first() else {
             return Vec::new();
         };
@@ -507,7 +525,7 @@ impl MessageList {
         let s = sender.clone();
         tag_menu_entries(&tags, &all, move |keyword, add| {
             let _ = s.output(MessageListOutput::SetTagMany {
-                messages: messages.clone(),
+                messages: messages.to_vec(),
                 keyword,
                 add,
             });
@@ -516,8 +534,36 @@ impl MessageList {
 
     /// Build and pop up the bulk-action menu for the current multi-selection.
     pub(super) fn show_bulk_menu(&self, x: f64, y: f64, sender: &ComponentSender<Self>) {
+        let s = sender.clone();
+        let target = BulkTarget {
+            messages: self.selected_conversations().into(),
+            act: Rc::new(move |action| s.input(MessageListInput::Bulk(action))),
+            keys: true,
+            any_unread: self.selection_any_unread(),
+            all_starred: Some(self.selection_all_starred()),
+            tags: self.bulk_tag_entries(sender),
+        };
+        self.popup_menu(
+            x,
+            y,
+            Some(&format!("{} selected", self.selection_count)),
+            self.bulk_sections(target, x, y, sender),
+        );
+    }
+
+    /// What can be done to all of `target` at once: where it goes, then its
+    /// star, read state and tags, as on a single message's menu.
+    pub(super) fn bulk_sections(
+        &self,
+        target: BulkTarget,
+        x: f64,
+        y: f64,
+        sender: &ComponentSender<Self>,
+    ) -> Vec<Vec<MenuEntry>> {
+        let keyed = target.keys;
+        let keys = |a: A| a.keys().filter(|_| keyed);
         let item = |action: BulkAction, label: &str, icon: &str| -> MenuEntry {
-            let s = sender.clone();
+            let act = target.act.clone();
             let hint = match action {
                 BulkAction::MarkRead => Some(A::MarkRead),
                 BulkAction::MarkUnread => Some(A::MarkUnread),
@@ -528,142 +574,123 @@ impl MessageList {
                 BulkAction::Delete => Some(A::Delete),
                 _ => None,
             };
-            MenuEntry::new(label, move || s.input(MessageListInput::Bulk(action)))
+            MenuEntry::new(label, move || act(action))
                 .icon(icon)
-                .keys(hint.and_then(|a| a.keys()))
+                .keys(hint.and_then(keys))
         };
 
-        // Where the selection goes comes before its star, read state and
-        // tags, as on a single message's menu.
-        let sections = vec![
-            {
-                let mut section = Vec::new();
-                if self.in_junk {
-                    section.push(item(
-                        BulkAction::NotSpam,
-                        &i18n("Not Spam"),
-                        "mail-mark-notjunk-symbolic",
-                    ));
-                } else {
-                    if self.restorable {
-                        section.push(item(
-                            BulkAction::MoveToInbox,
-                            &i18n("Move to Inbox"),
-                            "mail-inbox-symbolic",
-                        ));
-                    }
-                    section.push(item(
-                        BulkAction::Spam,
-                        &i18n("Mark as Spam"),
-                        "mail-mark-junk-symbolic",
-                    ));
-                }
-                {
-                    // Move To… for the whole selection, conversations whole.
-                    let messages = self.selected_conversations();
-                    let (wx, wy) = self.window_point(x, y);
-                    let s = sender.clone();
-                    section.push(
-                        MenuEntry::new(i18n("Move To…"), move || {
-                            let _ = s.output(MessageListOutput::MoveTo {
-                                messages: messages.clone(),
-                                offer_whole: false,
-                                x: wx,
-                                y: wy,
-                            });
-                        })
-                        .icon("folder-symbolic")
-                        .keys(A::MoveTo.keys()),
-                    );
-                    let messages = self.selected_conversations();
-                    let s = sender.clone();
-                    section.push(
-                        MenuEntry::new(i18n("Copy To…"), move || {
-                            let _ = s.output(MessageListOutput::CopyTo {
-                                messages: messages.clone(),
-                                offer_whole: false,
-                                x: wx,
-                                y: wy,
-                            });
-                        })
-                        .icon("edit-copy-symbolic"),
-                    );
-                }
-                section.push(item(
-                    BulkAction::Archive,
-                    &i18n("Archive"),
-                    "mail-archive-symbolic",
+        let mut places = Vec::new();
+        if self.in_junk {
+            places.push(item(
+                BulkAction::NotSpam,
+                &i18n("Not Spam"),
+                "mail-mark-notjunk-symbolic",
+            ));
+        } else {
+            if self.restorable {
+                places.push(item(
+                    BulkAction::MoveToInbox,
+                    &i18n("Move to Inbox"),
+                    "mail-inbox-symbolic",
                 ));
-                if let Some(snoozed) = self.snooze_offer {
-                    let messages = self.selected_conversations();
-                    let s = sender.clone();
-                    let menu = crate::ui::later::snooze_menu(snoozed, move |choice| {
-                        let _ = s.output(MessageListOutput::Snooze {
-                            messages: messages.clone(),
-                            choice,
-                        });
-                    });
-                    section.push(
-                        MenuEntry::submenu(i18n("Snooze"), menu)
-                            .icon("alarm-symbolic")
-                            .keys(A::Snooze.keys()),
-                    );
-                }
-                section.push(item(
-                    BulkAction::Delete,
-                    &i18n("Delete"),
-                    "user-trash-symbolic",
-                ));
-                section
-            },
-            {
-                let mut section = Vec::new();
-                // Drafts are neither read nor unread.
-                // One entry, the way the bar's button toggles.
-                if !self.in_drafts {
-                    section.push(if self.selection_any_unread() {
-                        item(
-                            BulkAction::MarkRead,
-                            &i18n("Mark as Read"),
-                            "hylki-mail-read-symbolic",
-                        )
-                    } else {
-                        item(
-                            BulkAction::MarkUnread,
-                            &i18n("Mark as Unread"),
-                            "mail-unread-symbolic",
-                        )
-                    });
-                }
-                // The Bulk handler turns this into Unflag for a starred
-                // selection.
-                section.push(if self.selection_all_starred() {
-                    item(
-                        BulkAction::Flag,
-                        &i18n("Remove Star"),
-                        "hylki-non-starred-symbolic",
-                    )
-                } else {
-                    item(BulkAction::Flag, &i18n("Star"), "starred-symbolic")
+            }
+            places.push(item(
+                BulkAction::Spam,
+                &i18n("Mark as Spam"),
+                "mail-mark-junk-symbolic",
+            ));
+        }
+        // Move To… for all of it, conversations whole.
+        let (wx, wy) = self.window_point(x, y);
+        let (s, messages) = (sender.clone(), target.messages.clone());
+        places.push(
+            MenuEntry::new(i18n("Move To…"), move || {
+                let _ = s.output(MessageListOutput::MoveTo {
+                    messages: messages.to_vec(),
+                    offer_whole: false,
+                    x: wx,
+                    y: wy,
                 });
-                let tags = self.bulk_tag_entries(sender);
-                if !tags.is_empty() {
-                    section.push(
-                        MenuEntry::submenu(i18n("Tags"), vec![tags])
-                            .icon("tag-outline-symbolic")
-                            .keys(A::Tags.keys()),
-                    );
-                }
-                section
-            },
-        ];
-
-        self.popup_menu(
-            x,
-            y,
-            Some(&format!("{} selected", self.selection_count)),
-            sections,
+            })
+            .icon("folder-symbolic")
+            .keys(keys(A::MoveTo)),
         );
+        let (s, messages) = (sender.clone(), target.messages.clone());
+        places.push(
+            MenuEntry::new(i18n("Copy To…"), move || {
+                let _ = s.output(MessageListOutput::CopyTo {
+                    messages: messages.to_vec(),
+                    offer_whole: false,
+                    x: wx,
+                    y: wy,
+                });
+            })
+            .icon("edit-copy-symbolic"),
+        );
+        places.push(item(
+            BulkAction::Archive,
+            &i18n("Archive"),
+            "mail-archive-symbolic",
+        ));
+        if let Some(snoozed) = self.snooze_offer {
+            let (s, messages) = (sender.clone(), target.messages.clone());
+            let menu = crate::ui::later::snooze_menu(snoozed, move |choice| {
+                let _ = s.output(MessageListOutput::Snooze {
+                    messages: messages.to_vec(),
+                    choice,
+                });
+            });
+            places.push(
+                MenuEntry::submenu(i18n("Snooze"), menu)
+                    .icon("alarm-symbolic")
+                    .keys(keys(A::Snooze)),
+            );
+        }
+        places.push(item(
+            BulkAction::Delete,
+            &i18n("Delete"),
+            "user-trash-symbolic",
+        ));
+
+        let mut marks = Vec::new();
+        // Drafts are neither read nor unread.
+        // One entry, the way the bar's button toggles.
+        if !self.in_drafts {
+            marks.push(if target.any_unread {
+                item(
+                    BulkAction::MarkRead,
+                    &i18n("Mark as Read"),
+                    "hylki-mail-read-symbolic",
+                )
+            } else {
+                item(
+                    BulkAction::MarkUnread,
+                    &i18n("Mark as Unread"),
+                    "mail-unread-symbolic",
+                )
+            });
+        }
+        // The Bulk handler turns this into Unflag for a starred
+        // selection.
+        match target.all_starred {
+            Some(true) => marks.push(item(
+                BulkAction::Flag,
+                &i18n("Remove Star"),
+                "hylki-non-starred-symbolic",
+            )),
+            Some(false) => {
+                marks.push(item(BulkAction::Flag, &i18n("Star"), "starred-symbolic"))
+            }
+            None => {}
+        }
+        if !target.tags.is_empty() {
+            marks.push(
+                MenuEntry::submenu(i18n("Tags"), vec![target.tags])
+                    .icon("tag-outline-symbolic")
+                    .keys(keys(A::Tags)),
+            );
+        }
+        vec![places, marks]
     }
 
     /// What a Move To… on `msg` offers: the message, then — when it heads a

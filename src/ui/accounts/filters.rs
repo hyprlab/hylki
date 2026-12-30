@@ -2,6 +2,7 @@
 
 use super::action_editor::{action_summary, ActionList, DestAccount};
 use super::condition_editor::{form_scaffold, CondAdder, CondControls, CondRows};
+use super::reorder::{add_reorder, move_item};
 use super::*;
 
 impl AccountsWindow {
@@ -166,6 +167,13 @@ impl AccountsWindow {
             // A named rule's subtitle runs to two lines (the conditions,
             // then where the mail goes); an unnamed one keeps the one it had.
             row.set_subtitle_lines(if named { 0 } else { 1 });
+            let handle = gtk::Image::from_icon_name("list-drag-handle-symbolic");
+            handle.add_css_class("dim-label");
+            row.add_prefix(&handle);
+            add_reorder(&row, i, sender, |from, to| AccountsInput::MoveFilter {
+                from,
+                to,
+            });
             // The trash button removes; a chevron says the row opens the
             // rule's editor, as the account and cloud rows do. The rule's
             // "count unread" switch lives in the editor.
@@ -518,6 +526,7 @@ impl AccountsWindow {
                 forward_to: acts.forward_to,
                 mark_read: acts.mark_read,
                 delete: acts.delete,
+                stop: acts.stop,
                 manual_only: manual_row.is_active(),
             };
             // A rule needs something to match and something to do.
@@ -624,6 +633,13 @@ impl AccountsWindow {
     pub(super) fn on_remove_filter(&mut self, i: usize, sender: ComponentSender<Self>) {
         if i < self.filter_rules.len() {
             self.filter_rules.remove(i);
+            self.rebuild_filter_rows(&sender);
+            let _ = sender.output(AccountsOutput::SetFilters(self.filter_rules.clone()));
+        }
+    }
+
+    pub(super) fn on_move_filter(&mut self, from: usize, to: usize, sender: ComponentSender<Self>) {
+        if move_item(&mut self.filter_rules, from, to) {
             self.rebuild_filter_rows(&sender);
             let _ = sender.output(AccountsOutput::SetFilters(self.filter_rules.clone()));
         }

@@ -17,7 +17,7 @@ use crate::config::OAuthSettings;
 mod flow;
 mod tokens;
 
-pub(crate) use flow::{microsoft_prompt, open_uri, run_flow, run_flow_as, Authorization};
+pub(crate) use flow::{microsoft_prompt, open_uri, run_flow, run_flow_as, run_flow_at, Authorization};
 pub(crate) use tokens::{
     exchange_code, microsoft_whoami, refresh_access_token, refresh_access_token_as, RefreshError,
 };
@@ -63,6 +63,15 @@ const MICROSOFT_CLIENT_SECRET: &str = "";
 const DROPBOX_CLIENT_ID: &str = match option_env!("HYLKI_DROPBOX_CLIENT_ID") {
     Some(v) => v,
     None => "",
+};
+
+// Zoom (meetings for calendar events, #898): Hylki's own app in the Zoom App
+// Marketplace, by its production public client ID (PKCE, no secret). A build
+// can name another via `HYLKI_ZOOM_CLIENT_ID`; built with that empty, Settings
+// asks for the ID of an app the user makes.
+const ZOOM_CLIENT_ID: &str = match option_env!("HYLKI_ZOOM_CLIENT_ID") {
+    Some(v) => v,
+    None => "4lq3nCY9QGOLXqahSN7ozQ",
 };
 
 /// Dropbox matches loopback redirect URIs exactly, port included, so the
@@ -293,6 +302,13 @@ pub(crate) fn provider_credentials(provider: &str) -> (String, String) {
             "",
             false,
         ),
+        "zoom" => (
+            "HYLKI_ZOOM_CLIENT_ID",
+            "HYLKI_ZOOM_CLIENT_SECRET",
+            ZOOM_CLIENT_ID,
+            "",
+            false,
+        ),
         _ => ("", "", "", "", true),
     };
 
@@ -323,6 +339,8 @@ struct OAuthFile {
     microsoft: Option<FileCreds>,
     #[serde(default)]
     dropbox: Option<FileCreds>,
+    #[serde(default)]
+    zoom: Option<FileCreds>,
 }
 
 #[derive(Deserialize, Default)]
@@ -339,6 +357,7 @@ fn creds_from_file(provider: &str) -> Option<(String, String)> {
         "google" => file.google,
         "microsoft" => file.microsoft,
         "dropbox" => file.dropbox,
+        "zoom" => file.zoom,
         _ => None,
     }?;
     Some((creds.client_id, creds.client_secret))

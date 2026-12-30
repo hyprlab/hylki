@@ -4,7 +4,7 @@
 //! replacing them. A hot path: the diff and the swap thresholds are tuned.
 
 use super::row::Row;
-use super::{DaySection, RowData, Slot};
+use super::{RowData, Section, Slot};
 use adw::prelude::*;
 use gtk::glib;
 use gtk::subclass::prelude::ObjectSubclassIsExt;
@@ -22,8 +22,8 @@ glib::wrapper! {
     /// Every row of the list, in order, as `RowData`. Items for the view are
     /// made on demand and shared while alive, keyed by the message's slot, so
     /// the same message keeps the same item (and the same bound row) across
-    /// a rebuild. Its sections are the runs of rows under one date heading
-    /// (#435).
+    /// a rebuild. Its sections are the runs of rows under one heading (#435,
+    /// #900).
     pub(crate) struct MessageModel(ObjectSubclass<model_imp::MessageModel>)
         @implements gtk::gio::ListModel, gtk::SectionModel;
 }
@@ -105,6 +105,8 @@ mod model_imp {
     use gtk::prelude::*;
     use gtk::subclass::prelude::*;
 
+    use crate::ui::full_redraw::FullRedraw;
+
     #[derive(Default)]
     pub(crate) struct MessageModel {
         pub(crate) rows: RefCell<Vec<Rc<super::RowData>>>,
@@ -117,7 +119,10 @@ mod model_imp {
         /// Rows the view is told sit under another heading than their own,
         /// for the length of one change (`super::MessageModel::changed`):
         /// the first row, how many, and the heading.
-        pub(super) posing: Cell<Option<(usize, usize, super::DaySection)>>,
+        pub(super) posing: RefCell<Option<(usize, usize, super::Section)>>,
+        /// The layer over the view, which has it all drawn again when the
+        /// rows change.
+        pub(super) layer: glib::WeakRef<FullRedraw>,
     }
 
     impl MessageModel {
@@ -169,13 +174,13 @@ mod model_imp {
                 return (n, u32::MAX);
             }
             if self.sections_stale.replace(false) || self.sections.borrow().is_empty() {
-                *self.sections.borrow_mut() = match self.posing.get() {
+                *self.sections.borrow_mut() = match &*self.posing.borrow() {
                     None => super::section_starts(&rows),
                     Some((at, n, pose)) => super::starts_of(rows.len(), |i| {
-                        if (at..at + n).contains(&i) {
+                        if (*at..at + n).contains(&i) {
                             pose
                         } else {
-                            rows[i].section
+                            &rows[i].section
                         }
                     }),
                 };
@@ -189,11 +194,11 @@ mod model_imp {
 
 /// The first row of each run of rows under one heading: 0 first.
 pub(crate) fn section_starts(rows: &[Rc<RowData>]) -> Vec<u32> {
-    starts_of(rows.len(), |i| rows[i].section)
+    starts_of(rows.len(), |i| &rows[i].section)
 }
 
 /// `section_starts` for `n` rows whose headings `heading` gives.
-fn starts_of(n: usize, heading: impl Fn(usize) -> DaySection) -> Vec<u32> {
+fn starts_of<'a>(n: usize, heading: impl Fn(usize) -> &'a Section) -> Vec<u32> {
     let mut starts = vec![0];
     for i in 1..n {
         if heading(i - 1) != heading(i) {
@@ -461,6 +466,7 @@ impl MessageModel {
             moved = row.section != data.section;
             *row = data.clone();
         }
+        self.redraw();
         if moved {
             self.imp().touch();
         }
@@ -474,6 +480,17 @@ impl MessageModel {
             item.set_data(data);
         }
         moved
+    }
+
+    /// Rows changed or moved: `layer`, over the view, has it drawn whole.
+    pub(super) fn redraw(&self) {
+        if let Some(layer) = self.imp().layer.upgrade() {
+            layer.redraw();
+        }
+    }
+
+    pub(crate) fn set_redraw_layer(&self, layer: &crate::ui::full_redraw::FullRedraw) {
+        self.imp().layer.set(Some(layer));
     }
 
     /// Rows changed heading in place, which no `items-changed` says: the
@@ -499,12 +516,13 @@ impl MessageModel {
     /// 4.24 crash.
     fn changed(&self, start: usize, gone: &[Rc<RowData>], added: usize) {
         let imp = self.imp();
+        self.redraw();
         let pose = {
             let rows = imp.rows.borrow();
             start
                 .checked_sub(1)
                 .or((start + added < rows.len()).then_some(start + added))
-                .map(|i| rows[i].section)
+                .map(|i| rows[i].section.clone())
         };
         let Some(pose) = pose else {
             // Nothing either side: no run to join or part.
@@ -521,7 +539,7 @@ impl MessageModel {
             before.extend_from_slice(gone);
             before.extend_from_slice(&rows[start + added..]);
             imp.rows.replace(before);
-            imp.posing.set(Some((start, gone.len(), pose)));
+            imp.posing.replace(Some((start, gone.len(), pose.clone())));
             imp.touch();
             self.sections_changed(0, n as u32);
             imp.rows.replace(rows);
@@ -530,10 +548,10 @@ impl MessageModel {
             let rows = imp.rows.borrow();
             rows[start..start + added].iter().any(|r| r.section != pose)
         };
-        imp.posing.set(Some((start, added, pose)));
+        imp.posing.replace(Some((start, added, pose)));
         imp.touch();
         self.items_changed(start as u32, gone.len() as u32, added as u32);
-        imp.posing.set(None);
+        imp.posing.take();
         imp.touch();
         if differs {
             self.resection();
@@ -559,6 +577,7 @@ impl MessageModel {
         }
         let old = imp.rows.replace(new[..kept].to_vec());
         imp.touch();
+        self.redraw();
         let moved_section = old
             .iter()
             .zip(&new)

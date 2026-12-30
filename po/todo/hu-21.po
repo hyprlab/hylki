@@ -16,6 +16,116 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
+msgstr ""
+
+msgid "Could not move {len} message: {e}"
+msgid_plural "Could not move {len} messages: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "IMAP connection stopped making progress"
+msgstr ""
+
+msgid "On This Computer does not keep drafts: choose another From address"
+msgstr ""
+
+msgid "Mail is not sent from On This Computer: choose another From address"
+msgstr ""
+
+msgid "Could not import {path}: {e}"
+msgstr ""
+
+msgid "A folder by that name already exists"
+msgstr ""
+
+msgid "The folder still holds mail"
+msgstr ""
+
+msgid "That is not a folder name"
+msgstr ""
+
+msgid "Could not store the message: {e}"
+msgstr ""
+
+msgid "Message sent, but saving it to On This Computer failed: {e}"
+msgstr ""
+
+msgid "Could not open the folders on this computer: {e}"
+msgstr ""
+
+msgid "Reading {n} message…"
+msgid_plural "Reading {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+#. A merge's message the server would not take: retrying will
+#. not help unless it is edited, or the server's limit resets.
+msgid "Send failed: {e}. The message is in the Outbox."
+msgstr ""
+
+msgid "No network connection. The message is in the Outbox and will be sent when the connection is back."
+msgstr ""
+
+msgid "Could not schedule the message."
+msgstr ""
+
+msgid "The connection stopped after an internal error."
+msgstr ""
+
+msgid "POP3 accounts do not keep drafts"
+msgstr ""
+
+#. What a crash leaves in the Outbox says why it is there; a failure
+#. that is reported replaces it.
+msgid "The app closed before the message was sent."
+msgstr ""
+
+msgid "no network connection"
+msgstr ""
+
+msgid "Cancelled: {subject}"
+msgstr ""
+
+msgid "Invitation: {subject}"
+msgstr ""
+
+msgid "The cancellation has been sent to {n} person."
+msgid_plural "The cancellation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "The invitation has been sent to {n} person."
+msgid_plural "The invitation has been sent to {n} people."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Added to {calendar}"
+msgstr ""
+
+msgid "Could not add it to the calendar: {e}"
+msgstr ""
+
+msgid "No contacts were found in the selected files"
+msgstr ""
+
+msgid "Contacts imported: {added} new, {updated} updated, {skipped} skipped, {errors} damaged"
+msgstr ""
+
+msgid "Contacts imported: {added} new, {updated} updated"
+msgstr ""
+
+msgid "Could not rename the address book: {e}"
+msgstr ""
+
+msgid "{n} contact was not copied: {e}"
+msgid_plural "{n} contacts were not copied: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "{n} contact was not moved: {e}"
 msgid_plural "{n} contacts were not moved: {e}"
 msgstr[0] ""
@@ -33,7 +143,7 @@ msgstr ""
 msgid "{folder} in {account}"
 msgstr ""
 
-msgid "File or tag incoming mail automatically. Filters run on each Inbox as it syncs; Apply Now runs them over the mail already there."
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 
 msgid "Run every filter over the mail already in your inboxes"
@@ -220,105 +330,4 @@ msgid "Save a copy of replies in"
 msgstr ""
 
 msgid "For Gmail and others that file sent mail themselves."
-msgstr ""
-
-msgid "Hidden folders are not synced. Hide one from its right-click menu in the sidebar."
-msgstr ""
-
-msgid "Your password is kept in the system keyring, never in plain text."
-msgstr ""
-
-msgid "Blocked Senders"
-msgstr ""
-
-msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
-msgstr ""
-
-msgid ""
-"Tags are stored on the server as IMAP keywords, so Thunderbird and other clients show them too.\n"
-"\n"
-"Drag to reorder. The first nine are mapped to the 1–9 keys."
-msgstr ""
-
-msgid "Older version"
-msgstr ""
-
-msgid "Newer version"
-msgstr ""
-
-msgid "Version {n} of {total}"
-msgstr ""
-
-msgid "Its sign-in and its Calendar switch are in GNOME Settings."
-msgstr ""
-
-msgid "Set up under Contacts"
-msgstr ""
-
-msgid "Its sign-in and its Calendars switch are on its page there."
-msgstr ""
-
-msgid "Back to Accounts"
-msgstr ""
-
-msgid "Set up in Evolution"
-msgstr ""
-
-msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
-msgstr ""
-
-msgid "Kept on this computer"
-msgstr ""
-
-msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
-
-msgid "Shown from {place}"
-msgstr ""
-
-msgid "Add Account"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
-msgstr ""
-
-msgid "Looking for calendars on {name}…"
-msgstr ""
-
-msgid "No calendars were found on {name} yet."
-msgstr ""
-
-msgid "Found {n} calendar on {name}"
-msgid_plural "Found {n} calendars on {name}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "CalDAV Server"
-msgstr ""
-
-msgid "Look again for calendars"
-msgstr ""
-
-msgid "Add a CalDAV server"
-msgstr ""
-
-msgid "No accounts with calendars"
-msgstr ""
-
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
-msgid "From Your Mail Accounts"
-msgstr ""
-
-msgid "Their calendars are not added yet."
-msgstr ""
-
-msgid "Show its calendars"
-msgstr ""
-
-msgid "Show its calendars and task lists"
-msgstr ""
-
-msgid "A CardDAV account in Settings → Contacts"
 msgstr ""

@@ -1211,6 +1211,9 @@ msgstr ""
 msgid "Sort by"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr ""
 
@@ -2387,6 +2390,22 @@ msgstr ""
 msgid "Spam"
 msgstr ""
 
+msgctxt "group by"
+msgid "None"
+msgstr ""
+
+msgctxt "group by"
+msgid "Date"
+msgstr ""
+
+msgctxt "group by"
+msgid "Sender"
+msgstr ""
+
+msgctxt "group by"
+msgid "Participants"
+msgstr ""
+
 msgid "Replied"
 msgstr ""
 
@@ -3242,6 +3261,30 @@ msgid ""
 "approve Hylki for everyone at {link}"
 msgstr ""
 
+msgid "sign in to Zoom again in Settings → Calendars"
+msgstr ""
+
+msgid "Zoom did not say whose account it is."
+msgstr ""
+
+msgid "The sign-in could not be saved to the keyring: {e}"
+msgstr ""
+
+msgid "the answer had no meeting in it"
+msgstr ""
+
+msgid "the meeting no longer exists"
+msgstr ""
+
+msgid "Join {service} Meeting: {link}"
+msgstr ""
+
+msgid "Meeting ID: {id}"
+msgstr ""
+
+msgid "Passcode: {code}"
+msgstr ""
+
 msgid "The service’s answer could not be read."
 msgstr ""
 
@@ -3308,6 +3351,9 @@ msgstr ""
 msgid "Move to"
 msgstr ""
 
+msgid "Stop Processing"
+msgstr ""
+
 msgid "forwards to {to}"
 msgstr ""
 
@@ -3315,6 +3361,9 @@ msgid "marked as read"
 msgstr ""
 
 msgid "deleted for good"
+msgstr ""
+
+msgid "stops later filters"
 msgstr ""
 
 #. Mail and folders.
@@ -3334,6 +3383,9 @@ msgid "Addresses, separated by commas"
 msgstr ""
 
 msgid "Permanently deletes the message."
+msgstr ""
+
+msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Bring this folder back to the sidebar"
@@ -4423,6 +4475,9 @@ msgstr ""
 msgid "Decline"
 msgstr ""
 
+msgid "Invite People…"
+msgstr ""
+
 msgid "Email Attendees"
 msgstr ""
 
@@ -4482,6 +4537,9 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
+msgid "{service} meeting"
+msgstr ""
+
 msgid "Time zone"
 msgstr ""
 
@@ -4535,12 +4593,6 @@ msgstr ""
 
 #. Who is invited.
 msgid "Invitees"
-msgstr ""
-
-msgid "Add an address"
-msgstr ""
-
-msgid "Organizer"
 msgstr ""
 
 msgid "URL"
@@ -4648,6 +4700,12 @@ msgstr ""
 msgid "{name} (you)"
 msgstr ""
 
+msgid "Organizer"
+msgstr ""
+
+msgid "Add an address"
+msgstr ""
+
 msgid "Name and Color"
 msgstr ""
 
@@ -4695,6 +4753,21 @@ msgid ""
 msgstr ""
 
 msgid "Open Settings"
+msgstr ""
+
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
+msgstr ""
+
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
+msgstr ""
+
+msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -4935,6 +5008,30 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
+msgstr ""
+
+msgid "Online Meetings"
+msgstr ""
+
+msgid "{service} public client ID"
+msgstr ""
+
+msgid "The ID is from an app you create at {site}."
+msgstr ""
+
+msgid "Connected as {who}."
+msgstr ""
+
+msgid "Disconnect"
+msgstr ""
+
+msgid "Connect…"
+msgstr ""
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr ""
+
+msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -5201,9 +5298,6 @@ msgid ""
 "key, if it has one."
 msgstr ""
 
-msgid "Connected as {who}."
-msgstr ""
-
 msgid "Choose an online account first."
 msgstr ""
 
@@ -5211,9 +5305,6 @@ msgid "Signing in…"
 msgstr ""
 
 msgid "Enter the app key of a Dropbox app first."
-msgstr ""
-
-msgid "Waiting for the sign-in in your browser…"
 msgstr ""
 
 msgid "Fill in the server URL, email and password first."
@@ -5934,6 +6025,9 @@ msgid "Open Online Accounts"
 msgstr ""
 
 msgid "Add Address Book"
+msgstr ""
+
+msgid "LDAP directories need Evolution Data Server, which is not running."
 msgstr ""
 
 msgid ""
@@ -6951,6 +7045,15 @@ msgid "High Importance"
 msgstr ""
 
 msgid "Untagged"
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
 msgstr ""
 
 msgid "Customize Columns…"
@@ -8583,9 +8686,6 @@ msgstr ""
 msgid "Off also stops downloading previews."
 msgstr ""
 
-msgid "Group by date"
-msgstr ""
-
 msgid "Show Recently Read button"
 msgstr ""
 
@@ -9990,8 +10090,8 @@ msgid "Search filters"
 msgstr ""
 
 msgid ""
-"File or tag incoming mail automatically. Filters run on each Inbox as it "
-"syncs; Apply Now runs them over the mail already there."
+"Filters run on each Inbox as it syncs. The first one that moves or deletes a "
+"message wins: drag to reorder."
 msgstr ""
 
 msgid "Add Filter…"
@@ -10388,13 +10488,16 @@ msgstr ""
 msgid "No accounts with calendars"
 msgstr ""
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
 msgid "From Your Mail Accounts"
 msgstr ""
 
 msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""
 
 msgid "Show its calendars"

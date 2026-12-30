@@ -137,9 +137,9 @@ impl Row {
             gtk::Align::Start
         });
         w.dot.set_opacity(if unread { 1.0 } else { 0.0 });
-        // Only a dot for the message's own unread state takes a click: on a
-        // thread head lit by an unread reply, it would mark the head unread.
-        let clickable = msg.unread && !look.in_drafts;
+        // On a conversation's row a click marks all of it, so a dot lit for
+        // an unread reply takes one too.
+        let clickable = unread && !look.in_drafts;
         w.dot.set_can_target(clickable);
         w.dot
             .set_tooltip_text(clickable.then(|| i18n("Mark as Read")).as_deref());

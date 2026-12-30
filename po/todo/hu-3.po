@@ -120,6 +120,9 @@ msgstr ""
 msgid "Recipients"
 msgstr ""
 
+msgid "Group by"
+msgstr ""
+
 msgid "Use for All Folders"
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "Search the Settings window, when it is open"
 msgstr ""
 
 msgid "Preview the highlighted attachment"
-msgstr ""
-
-msgid "Open the highlighted attachment"
 msgstr ""

@@ -1,5 +1,6 @@
 //! Tags (#71): the list, the tag editor and the tag finder.
 
+use super::reorder::{add_reorder, move_item};
 use super::*;
 
 impl AccountsWindow {
@@ -159,29 +160,10 @@ impl AccountsWindow {
                 ));
                 row.add_suffix(&key);
             }
-            // Drag to reorder, as the accounts list does.
-            let drag = gtk::DragSource::new();
-            drag.set_actions(gtk::gdk::DragAction::MOVE);
-            let from = i as u32;
-            drag.connect_prepare(move |_, _, _| {
-                Some(gtk::gdk::ContentProvider::for_value(&from.to_value()))
+            add_reorder(&row, i, sender, |from, to| AccountsInput::MoveTag {
+                from,
+                to,
             });
-            row.add_controller(drag);
-            let drop = gtk::DropTarget::new(gtk::glib::Type::U32, gtk::gdk::DragAction::MOVE);
-            let to = i;
-            let input = sender.input_sender().clone();
-            drop.connect_drop(move |_, value, _, _| {
-                if let Ok(from) = value.get::<u32>() {
-                    let _ = input.send(AccountsInput::MoveTag {
-                        from: from as usize,
-                        to,
-                    });
-                    true
-                } else {
-                    false
-                }
-            });
-            row.add_controller(drop);
             let rm = gtk::Button::from_icon_name("user-trash-symbolic");
             rm.add_css_class("flat");
             rm.set_valign(gtk::Align::Center);
@@ -451,10 +433,7 @@ impl AccountsWindow {
     }
 
     pub(super) fn on_move_tag(&mut self, from: usize, to: usize, sender: ComponentSender<Self>) {
-        if from < self.tags.len() && from != to {
-            let tag = self.tags.remove(from);
-            let to = to.min(self.tags.len());
-            self.tags.insert(to, tag);
+        if move_item(&mut self.tags, from, to) {
             self.rebuild_tag_rows(&sender);
             let _ = sender.output(AccountsOutput::SetTags(self.tags.clone()));
         }
