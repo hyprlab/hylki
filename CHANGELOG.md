@@ -213,7 +213,7 @@
   that was declined or failed gets the same page with a red cross.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
-  translated.
+  translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.
 
 ## 2.3.2 — 2026-12-26
 

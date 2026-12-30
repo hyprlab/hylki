@@ -18,7 +18,7 @@ msgstr ""
 "X-Generator: Gtranslator 50.0\n"
 
 msgid "A GNOME-native email client"
-msgstr ""
+msgstr "Ein nativer E-Mail-Client für GNOME"
 
 msgid ""
 "This is a beta build for trying upcoming changes early. Expect bugs, and "
@@ -472,7 +472,7 @@ msgid "There is no data folder to keep calendars in."
 msgstr "Es ist kein Datenordner zum Speichern von Kalendern vorhanden."
 
 msgid "Google did not take the color ({e})"
-msgstr ""
+msgstr "Google hat die Farbe nicht übernommen ({e})"
 
 msgid "Subscriptions need Evolution Data Server, which is not available."
 msgstr ""
@@ -606,94 +606,111 @@ msgid "Enter the password to sign in."
 msgstr "Das Passwort zur Anmeldung eingeben."
 
 msgid "The system keyring did not answer."
-msgstr ""
+msgstr "Der System-Schlüsselbund hat nicht geantwortet."
 
 msgid ""
 "GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
 msgstr ""
+"Anmeldung über GNOME-Online-Konten fehlgeschlagen. Konto in den GNOME-"
+"Einstellungen prüfen."
 
 msgid "No address books were found at this address."
-msgstr ""
+msgstr "Unter dieser Adresse wurden keine Adressbücher gefunden."
 
 msgid "The server did not take it."
-msgstr ""
+msgstr "Der Server hat die Änderung nicht übernommen."
 
 msgid "This account does not let Hylki use its contacts."
-msgstr ""
+msgstr "Dieses Konto verweigert Hylki den Zugriff auf seine Kontakte."
 
 msgid "The contact was saved, but Microsoft 365 did not take its photo."
 msgstr ""
+"Der Kontakt wurde gespeichert, aber Microsoft 365 hat sein Foto nicht "
+"übernommen."
 
 msgid "The server is not available right now."
-msgstr ""
+msgstr "Der Server ist derzeit nicht verfügbar."
 
 #. Changing all the while on the server: the next round tries again.
 msgid "It was changed somewhere else."
-msgstr ""
+msgstr "Wurde an anderer Stelle geändert."
 
 msgid "It is not on the server any more."
-msgstr ""
+msgstr "Befindet sich nicht mehr auf dem Server."
 
 msgid "The server did not accept the user name or password."
 msgstr "Der Server hat den Benutzernamen oder das Passwort nicht akzeptiert."
 
 msgid "The server sent Hylki on to {address}, which is not secure."
-msgstr ""
+msgstr "Weiterleitung an unsichere Adresse: »{address}«."
 
 msgid "The server did not accept the sign-in of GNOME Online Accounts."
 msgstr ""
+"Der Server hat die Anmeldung über GNOME-Online-Konten nicht akzeptiert."
 
 msgid "The server redirects without end."
-msgstr ""
+msgstr "Der Server leitet endlos weiter."
 
 msgid "The server’s certificate could not be verified."
 msgstr "Das Zertifikat des Servers konnte nicht verifiziert werden."
 
 msgid "Could not connect to {server}."
-msgstr ""
+msgstr "Verbindung zu »{server}« fehlgeschlagen."
 
 msgid "The server answered {status}: {message}"
-msgstr ""
+msgstr "Antwort des Servers {status}: {message}"
 
 msgid "The server answered {status}."
-msgstr ""
+msgstr "Antwort des Servers {status}."
 
 msgid "Contact"
-msgstr ""
+msgstr "Kontakt"
 
 msgid "It was changed somewhere else, so it was kept."
-msgstr ""
+msgstr "Wurde an anderer Stelle geändert und daher beibehalten."
 
 msgid "It was changed somewhere else too, so both versions were kept."
 msgstr ""
+"Wurde auch an anderer Stelle geändert, daher wurden beide Versionen "
+"beibehalten."
 
 msgid ""
 "{name} could not be saved on the server and is now in the Hylki Address "
 "Book. {reason}"
 msgstr ""
+"»{name}« konnte nicht auf dem Server gespeichert werden und befindet sich "
+"nun im Hylki-Adressbuch. {reason}"
 
 msgid ""
 "{name} was never sent to its server and is now in the Hylki Address Book."
 msgstr ""
+"»{name}« wurde nie an seinen Server gesendet und befindet sich nun im Hylki-"
+"Adressbuch."
 
 msgid "This contact is no longer in the address book."
-msgstr ""
+msgstr "Dieser Kontakt befindet sich nicht mehr im Adressbuch."
 
 msgid ""
 "Microsoft 365 does not let a contact’s photo be removed, so it was kept."
 msgstr ""
+"Microsoft 365 lässt das Entfernen des Fotos eines Kontakts nicht zu, daher "
+"wurde es beibehalten."
 
 msgid "{name}: It was changed somewhere else too, so both versions were kept."
 msgstr ""
+"{name}: Wurde auch an anderer Stelle geändert, daher wurden beide Versionen "
+"beibehalten."
 
 msgid "This address book is no longer there."
-msgstr ""
+msgstr "Dieses Adressbuch ist nicht mehr vorhanden."
 
 msgid "This address book cannot be changed."
-msgstr ""
+msgstr "Dieses Adressbuch kann nicht bearbeitet werden."
 
 msgid "The change is kept here until {account} can sign in. {reason}"
 msgstr ""
+"Die Änderung wird lokal gespeichert, bis »{account}« angemeldet werden kann. "
+"{reason}"
 
 msgid "On This Computer"
 msgstr "Auf diesem Rechner"
@@ -933,13 +950,13 @@ msgid "The forward of filter {rule} is waiting in the Outbox"
 msgstr "Ausführung der Weiterleitungsregel »{rule}« steht im Postausgang an."
 
 msgid "Select the messages to apply filters to."
-msgstr ""
+msgstr "Nachrichten auswählen, auf die Filter angewendet werden sollen."
 
 msgid "Filters cannot be applied in this folder."
-msgstr ""
+msgstr "Filter können in diesem Ordner nicht angewendet werden."
 
 msgid "Filters are still being applied."
-msgstr ""
+msgstr "Filter werden noch angewendet."
 
 msgid "No filters to apply here yet"
 msgstr "Hier sind noch keine Filter verfügbar."
@@ -1309,7 +1326,7 @@ msgid "Sort by"
 msgstr "Sortieren nach"
 
 msgid "Group by"
-msgstr ""
+msgstr "Gruppieren nach"
 
 msgid "Use for All Folders"
 msgstr "Auf alle Ordner anwenden"
@@ -1579,7 +1596,7 @@ msgid "Undo the last action, or the last edit while you are writing"
 msgstr "Letzte Aktion oder Bearbeitung rückgängig machen"
 
 msgid "Redo it (Ctrl+Y does the same while you are writing)"
-msgstr ""
+msgstr "Wiederholen (»Strg+Y« bewirkt beim Schreiben dasselbe)"
 
 msgid "Search the Settings window, when it is open"
 msgstr "Geöffnetes Einstellungsfenster durchsuchen"
@@ -1751,64 +1768,64 @@ msgid "Console"
 msgstr "Konsole"
 
 msgid "Next Message"
-msgstr ""
+msgstr "Nächste Nachricht"
 
 msgid "Previous Message"
-msgstr ""
+msgstr "Vorherige Nachricht"
 
 msgid "Open the Selected Message"
-msgstr ""
+msgstr "Ausgewählte Nachricht öffnen"
 
 msgid "Back to the Message List"
-msgstr ""
+msgstr "Zurück zur Nachrichtenliste"
 
 msgid "Next Message in the Conversation"
-msgstr ""
+msgstr "Nächste Nachricht in der Unterhaltung"
 
 msgid "Previous Message in the Conversation"
-msgstr ""
+msgstr "Vorherige Nachricht in der Unterhaltung"
 
 msgid "Expand Every Message of the Conversation"
-msgstr ""
+msgstr "Alle Nachrichten der Unterhaltung ausklappen"
 
 msgid "Collapse Every Message of the Conversation"
-msgstr ""
+msgstr "Alle Nachrichten der Unterhaltung einklappen"
 
 msgid "Open Every Conversation in the List"
-msgstr ""
+msgstr "Alle Unterhaltungen in der Liste öffnen"
 
 msgid "Fold Every Conversation in the List"
-msgstr ""
+msgstr "Alle Unterhaltungen in der Liste einklappen"
 
 msgid "Switch to the Message Read Before"
-msgstr ""
+msgstr "Zur zuvor gelesenen Nachricht wechseln"
 
 msgid "New Message in a Window"
-msgstr ""
+msgstr "Neue Nachricht in eigenem Fenster"
 
 msgid "Reply in a Window"
-msgstr ""
+msgstr "In eigenem Fenster antworten"
 
 msgid "Reply to All in a Window"
-msgstr ""
+msgstr "Allen in eigenem Fenster antworten"
 
 msgid "Forward in a Window"
-msgstr ""
+msgstr "In eigenem Fenster weiterleiten"
 
 msgid "Archive and Open the Older Conversation"
-msgstr ""
+msgstr "Archivieren und ältere Unterhaltung öffnen"
 
 msgid "Archive and Open the Newer Conversation"
-msgstr ""
+msgstr "Archivieren und neuere Unterhaltung öffnen"
 
 msgid "Mark as Unread from This Message On"
-msgstr ""
+msgstr "Ab dieser Nachricht als ungelesen markieren"
 
 msgid "Remove Every Tag"
-msgstr ""
+msgstr "Alle Tags entfernen"
 
 msgid "Select This Row"
-msgstr ""
+msgstr "Diese Zeile auswählen"
 
 msgid "Select All"
 msgstr "Alles auswählen"
@@ -1817,64 +1834,64 @@ msgid "Select None"
 msgstr "Nichts auswählen"
 
 msgid "Select Read Conversations"
-msgstr ""
+msgstr "Gelesene Unterhaltungen auswählen"
 
 msgid "Select Unread Conversations"
-msgstr ""
+msgstr "Ungelesene Unterhaltungen auswählen"
 
 msgid "Select Starred Conversations"
-msgstr ""
+msgstr "Mit Stern markierte Unterhaltungen auswählen"
 
 msgid "Select Unstarred Conversations"
-msgstr ""
+msgstr "Unterhaltungen ohne Stern-Markierung auswählen"
 
 msgid "Show Plain or Formatted Text"
-msgstr ""
+msgstr "Nur-Text oder formatierten Text anzeigen"
 
 msgid "Load Remote Content"
-msgstr ""
+msgstr "Externe Inhalte laden"
 
 msgid "Zoom In"
-msgstr ""
+msgstr "Ansicht vergrößern"
 
 msgid "Zoom Out"
-msgstr ""
+msgstr "Ansicht verkleinern"
 
 msgid "Reset Zoom"
-msgstr ""
+msgstr "Ansicht zurücksetzen"
 
 msgid "Show or Hide the Accounts"
-msgstr ""
+msgstr "Konten ein- oder ausblenden"
 
 msgid "Show or Hide the New Message Button"
-msgstr ""
+msgstr "Schaltfläche »Neue Nachricht« ein- oder ausblenden"
 
 msgid "Show or Hide the Status Bar"
-msgstr ""
+msgstr "Statusleiste ein- oder ausblenden"
 
 msgid "Turn the Classic Layout On or Off"
-msgstr ""
+msgstr "Klassisches Layout ein- oder ausschalten"
 
 msgid "Turn Fullscreen On or Off"
-msgstr ""
+msgstr "Vollbildmodus ein- oder ausschalten"
 
 msgid "Add or Remove Tag: {name}"
-msgstr ""
+msgstr "Tag »{name}« hinzufügen oder entfernen"
 
 msgid "Close Window"
-msgstr ""
+msgstr "Fenster schließen"
 
 msgid "Attach Files"
 msgstr "Dateien anhängen"
 
 msgid "Go to To"
-msgstr ""
+msgstr "Zum Feld »An« wechseln"
 
 msgid "Go to Cc"
-msgstr ""
+msgstr "Zum Feld »Cc« wechseln"
 
 msgid "Go to Bcc"
-msgstr ""
+msgstr "Zum Feld »Bcc« wechseln"
 
 msgid "Bold"
 msgstr "Fett"
@@ -1889,19 +1906,19 @@ msgid "Insert Emoji"
 msgstr "Emoji einfügen"
 
 msgid "Insert Merge Field"
-msgstr ""
+msgstr "Feld für Serienmail einfügen"
 
 msgid "Paste as Plain Text"
 msgstr "Als reinen Text einfügen"
 
 msgid "Find in the Text"
-msgstr ""
+msgstr "Im Text suchen"
 
 msgid "Send"
 msgstr "Senden"
 
 msgid "Cancel This Message"
-msgstr ""
+msgstr "Nachricht verwerfen"
 
 msgid "New Event"
 msgstr "Neuer Termin"
@@ -1916,28 +1933,28 @@ msgid "Next"
 msgstr "Nächste"
 
 msgid "Day View"
-msgstr ""
+msgstr "Tagesansicht"
 
 msgid "Week View"
-msgstr ""
+msgstr "Wochenansicht"
 
 msgid "Month View"
-msgstr ""
+msgstr "Monatsansicht"
 
 msgid "Year View"
-msgstr ""
+msgstr "Jahresansicht"
 
 msgid "List View"
-msgstr ""
+msgstr "Listenansicht"
 
 msgid "Search Events"
-msgstr ""
+msgstr "Termine durchsuchen"
 
 msgid "Refresh Calendars"
-msgstr ""
+msgstr "Kalender aktualisieren"
 
 msgid "Open the Selected Event"
-msgstr ""
+msgstr "Den ausgewählten Termin öffnen"
 
 msgid "Delete Event"
 msgstr "Termin löschen"
@@ -2575,22 +2592,22 @@ msgstr "Spam"
 
 msgctxt "group by"
 msgid "None"
-msgstr ""
+msgstr "Keine"
 
 msgctxt "group by"
 msgid "Date"
-msgstr ""
+msgstr "Datum"
 
 msgctxt "group by"
 msgid "Sender"
-msgstr ""
+msgstr "Absender"
 
 msgctxt "group by"
 msgid "Participants"
-msgstr ""
+msgstr "Teilnehmende"
 
 msgid "Replied"
-msgstr "Replied"
+msgstr "Beantwortet"
 
 msgid "Correspondents"
 msgstr "Beteiligte"
@@ -3562,28 +3579,28 @@ msgstr ""
 "Hylki für alle unter {link} freigeben"
 
 msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
+msgstr "In »Einstellungen → Kalender« erneut bei Zoom anmelden"
 
 msgid "Zoom did not say whose account it is."
-msgstr ""
+msgstr "Zoom hat nicht angegeben, um wessen Konto es sich handelt."
 
 msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
+msgstr "Anmeldung konnte nicht im Schlüsselbund gespeichert werden: {e}"
 
 msgid "the answer had no meeting in it"
-msgstr ""
+msgstr "Die Antwort enthielt kein Meeting."
 
 msgid "the meeting no longer exists"
-msgstr ""
+msgstr "Das Meeting existiert nicht mehr."
 
 msgid "Join {service} Meeting: {link}"
-msgstr ""
+msgstr "An {service}-Meeting teilnehmen: {link}"
 
 msgid "Meeting ID: {id}"
-msgstr ""
+msgstr "Meeting-ID: {id}"
 
 msgid "Passcode: {code}"
-msgstr ""
+msgstr "Passwort: {code}"
 
 msgid "The service’s answer could not be read."
 msgstr "Die Antwort des Dienstes konnte nicht verarbeitet werden."
@@ -3658,7 +3675,7 @@ msgid "Move to"
 msgstr "Verschieben nach"
 
 msgid "Stop Processing"
-msgstr ""
+msgstr "Verarbeitung stoppen"
 
 msgid "forwards to {to}"
 msgstr "Weiterleitung an {to}"
@@ -3670,7 +3687,7 @@ msgid "deleted for good"
 msgstr "dauerhaft gelöscht"
 
 msgid "stops later filters"
-msgstr ""
+msgstr "stoppt nachfolgende Filter"
 
 #. Mail and folders.
 msgid "Folder"
@@ -3692,7 +3709,7 @@ msgid "Permanently deletes the message."
 msgstr "Nachricht dauerhaft löschen"
 
 msgid "Filters below this one skip the message."
-msgstr ""
+msgstr "Nachfolgende Filter überspringen die Nachricht."
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Diesen Ordner wieder in die Seitenleiste einfügen"
@@ -3896,7 +3913,7 @@ msgid ", tagged {tag}"
 msgstr ", mit Tag {tag}"
 
 msgid "only when you apply filters"
-msgstr ""
+msgstr "nur beim Anwenden von Filtern"
 
 msgid "Remove filter"
 msgstr "Filter entfernen"
@@ -3940,7 +3957,7 @@ msgstr ""
 "Infobereich hinzu."
 
 msgid "Run only when you apply filters"
-msgstr ""
+msgstr "Wird nur beim Anwenden von Filtern ausgeführt"
 
 msgid ""
 "Any folder, the Inbox included. Applies only to mail sent from here, "
@@ -3990,12 +4007,14 @@ msgid "Import Maildir Folders"
 msgstr "Maildir-Ordner importieren"
 
 msgid "Could Not Open Online Accounts"
-msgstr ""
+msgstr "Online-Konten konnten nicht geöffnet werden"
 
 msgid ""
 "Open Online Accounts from your apps. If it is not there, install the gnome-"
 "online-accounts-gtk package."
 msgstr ""
+"»Online-Konten« aus den Anwendungen öffnen. Falls der Eintrag fehlt, das "
+"Paket »gnome-online-accounts-gtk« installieren."
 
 msgid "Signed in as {address}, not {email}."
 msgstr "Angemeldet als {address}, nicht als {email}."
@@ -4828,6 +4847,8 @@ msgstr "»{title}« wurde gelöscht"
 
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
+"Bis {date} beantwortet. Bei späteren Terminen bleibt die bisherige Antwort "
+"bestehen."
 
 msgid "Change a Repeating Event?"
 msgstr "Serientermin ändern?"
@@ -4887,7 +4908,7 @@ msgid "Decline"
 msgstr "Ablehnen"
 
 msgid "Invite People…"
-msgstr ""
+msgstr "Personen einladen…"
 
 msgid "Email Attendees"
 msgstr "Nachricht an Teilnehmende senden"
@@ -4951,7 +4972,7 @@ msgid "Location"
 msgstr "Ort"
 
 msgid "{service} meeting"
-msgstr ""
+msgstr "{service}-Meeting"
 
 msgid "Time zone"
 msgstr "Zeitzone"
@@ -5180,19 +5201,22 @@ msgid "Open Settings"
 msgstr "Zu den Einstellungen"
 
 msgid "Creating the {service} meeting…"
-msgstr ""
+msgstr "Erstelle das {service}-Meeting…"
 
 msgid "Could not update the {service} meeting of “{title}”: {e}"
 msgstr ""
+"Das {service}-Meeting für »{title}« konnte nicht aktualisiert werden: {e}"
 
 msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
+msgstr "Das {service}-Meeting für »{title}« konnte nicht entfernt werden: {e}"
 
 msgid "The event was not saved. Could not create the {service} meeting: {e}"
 msgstr ""
+"Der Termin wurde nicht gespeichert. Das {service}-Meeting konnte nicht "
+"erstellt werden: {e}"
 
 msgid "its account is no longer connected"
-msgstr ""
+msgstr "Das zugehörige Konto ist nicht mehr verbunden"
 
 msgid "Previous Day"
 msgstr "Vorheriger Tag"
@@ -5439,28 +5463,28 @@ msgid "No events in the next 60 days."
 msgstr "Keine Termine in den nächsten 60 Tagen."
 
 msgid "Online Meetings"
-msgstr ""
+msgstr "Online-Meetings"
 
 msgid "{service} public client ID"
-msgstr ""
+msgstr "Öffentliche Client-ID für {service}"
 
 msgid "The ID is from an app you create at {site}."
-msgstr ""
+msgstr "Die ID stammt aus einer App, die unter {site} erstellt wird."
 
 msgid "Connected as {who}."
 msgstr "Angemeldet als {who}."
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Trennen"
 
 msgid "Connect…"
-msgstr ""
+msgstr "Verbinden…"
 
 msgid "Waiting for the sign-in in your browser…"
 msgstr "Warten auf die Anmeldung im Browser…"
 
 msgid "Could not sign in: {e}"
-msgstr ""
+msgstr "Anmeldung fehlgeschlagen: {e}"
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -6513,7 +6537,7 @@ msgid "Server"
 msgstr "Server"
 
 msgid "Online calendars need Evolution Data Server."
-msgstr ""
+msgstr "Online-Kalender erfordern den »Evolution Data Server«."
 
 # Kontext prüfen
 msgid "Its calendars show in Calendar."
@@ -6598,11 +6622,15 @@ msgstr "Adressbuch hinzufügen"
 
 msgid "LDAP directories need Evolution Data Server, which is not running."
 msgstr ""
+"Für LDAP-Verzeichnisse wird der »Evolution Data Server« benötigt, der "
+"derzeit nicht läuft."
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
 msgstr ""
+"Für LDAP-Verzeichnisse wird das Paket »evolution-data-server« benötigt, das "
+"nicht installiert ist."
 
 msgid "Added in GNOME Online Accounts"
 msgstr "In GNOME-Online-Konten hinzugefügt"
@@ -6646,7 +6674,7 @@ msgstr ""
 "eingerichtet"
 
 msgid "Nothing on the server changes."
-msgstr ""
+msgstr "Keine Änderungen auf dem Server."
 
 msgid ""
 "Evolution and other apps stop seeing it too. Nothing on the server changes."
@@ -6773,7 +6801,7 @@ msgid "Add contacts in the Contacts view to see them here."
 msgstr "Kontakte in der Kontakte-Ansicht hinzufügen, damit sie hier erscheinen"
 
 msgid "The name is used here only."
-msgstr ""
+msgstr "Der Name wird nur hier verwendet."
 
 msgid ""
 "The name is used here only. GNOME Contacts and Evolution keep the book’s own."
@@ -6828,7 +6856,7 @@ msgid "Could not update contact: {e}"
 msgstr "Kontakt konnte nicht aktualisiert werden: {e}"
 
 msgid "Add message text"
-msgstr ""
+msgstr "Nachrichtentext hinzufügen"
 
 #. ---- identity fields ----
 msgid "Identity"
@@ -7137,6 +7165,9 @@ msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
 "books of your online accounts are listed here too."
 msgstr ""
+"Über die Schaltfläche »+« einen Kontakt hinzufügen oder vCard- bzw. CSV-"
+"Dateien importieren. Die Adressbücher von »Online-Konten« werden hier "
+"ebenfalls aufgeführt."
 
 msgid "Search contacts (Ctrl+F)"
 msgstr "Kontakte durchsuchen (»Strg+F«)"
@@ -7394,7 +7425,7 @@ msgid "Load remote content"
 msgstr "Externe Inhalte anzeigen"
 
 msgid "Apply filters to the folder or the selected messages"
-msgstr ""
+msgstr "Filter auf den Ordner oder die ausgewählten Nachrichten anwenden"
 
 msgid "Print the message you are reading"
 msgstr "Geöffnete Nachricht drucken"
@@ -7688,13 +7719,13 @@ msgid "Untagged"
 msgstr "Ohne Tags"
 
 msgid "Select Group"
-msgstr ""
+msgstr "Gruppe auswählen"
 
 msgid "Collapse All Groups"
-msgstr ""
+msgstr "Alle Gruppen einklappen"
 
 msgid "Expand All Groups"
-msgstr ""
+msgstr "Alle Gruppen ausklappen"
 
 msgid "Customize Columns…"
 msgstr "Spalten anpassen…"
@@ -7838,7 +7869,7 @@ msgid "Show Message"
 msgstr "Nachricht anzeigen"
 
 msgid "Remote content is blocked to protect your privacy."
-msgstr "Remote-Inhalte werden blockiert, um die Privatsphäre zu schützen."
+msgstr "Externe Inhalte werden blockiert, um die Privatsphäre zu schützen."
 
 msgid "Load"
 msgstr "Laden"
@@ -10353,7 +10384,7 @@ msgid "✓ {email} signed in and added"
 msgstr "✓ {email} angemeldet und hinzugefügt"
 
 msgid "Setting up takes about a minute."
-msgstr ""
+msgstr "Die Einrichtung dauert etwa eine Minute."
 
 msgid "Language"
 msgstr "Sprache"
@@ -10763,6 +10794,7 @@ msgstr "Ordner konnte nicht verschoben werden: {e}"
 
 msgid "some of its messages could not be moved to Trash"
 msgstr ""
+"Einige Nachrichten daraus konnten nicht in den Papierkorb verschoben werden."
 
 msgid "Downloading attachments… {n} remaining"
 msgid_plural "Downloading attachments… {n} remaining"
@@ -10960,6 +10992,9 @@ msgid ""
 "Filters run on each Inbox as it syncs. The first one that moves or deletes a "
 "message wins: drag to reorder."
 msgstr ""
+"Filter werden bei jeder Synchronisierung des Posteingangs ausgeführt. Der "
+"erste Filter, der eine Nachricht verschiebt oder löscht, hat Vorrang. Zum "
+"Ändern der Reihenfolge ziehen."
 
 msgid "Add Filter…"
 msgstr "Filter hinzufügen…"
@@ -11359,8 +11394,8 @@ msgstr "In Evolution einrichten"
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
 msgstr ""
-"Verwaltet durch den Evolution Data Server; die Anmeldung wird in »Evolution« "
-"geändert."
+"Verwaltet durch den »Evolution Data Server«; die Anmeldung wird in "
+"»Evolution« geändert."
 
 msgid "Kept on this computer"
 msgstr "Gespeichert auf diesem Gerät"
@@ -11416,6 +11451,8 @@ msgstr "Zugehörige Kalender wurden noch nicht hinzugefügt."
 
 msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""
+"Für Kalenderkonten wird der »Evolution Data Server« benötigt, der derzeit "
+"nicht läuft."
 
 msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""
