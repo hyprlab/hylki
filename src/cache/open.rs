@@ -38,6 +38,7 @@ impl Cache {
     /// exercise nothing.
     pub(crate) fn in_memory() -> rusqlite::Result<Cache> {
         let conn = Connection::open_in_memory()?;
+        conn.pragma_update(None, "foreign_keys", true)?;
         conn.execute_batch(SCHEMA)?;
         let _ = conn.execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION};"));
         Ok(Cache {
@@ -247,6 +248,8 @@ impl Cache {
         session: &Mutex<Option<PathBuf>>,
     ) -> rusqlite::Result<Cache> {
         let conn = at_rest::connect(db, OpenFlags::default(), &protection)?;
+        // Every writer must move and delete inline image references with their body.
+        conn.pragma_update(None, "foreign_keys", true)?;
         // The whole mailbox lives here, so it gets at least the care
         // `accounts.toml` gets.
         restrict(db, 0o600);

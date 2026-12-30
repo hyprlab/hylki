@@ -5,6 +5,7 @@ use rusqlite::params;
 
 use crate::models::Attachment;
 
+use super::inline_images;
 use super::offline::filed_here;
 use super::schema::DOWNLOADED_TABLES;
 use super::Cache;
@@ -21,7 +22,8 @@ impl Cache {
                 .max(0) as u64
         };
         (
-            sum("SELECT COALESCE(SUM(length(body)), 0) FROM bodies"),
+            sum("SELECT COALESCE(SUM(octet_length(body)), 0) FROM bodies")
+                + sum("SELECT COALESCE(SUM(length(data)), 0) FROM inline_images"),
             sum("SELECT COALESCE(SUM(length(data)), 0) FROM attachments"),
         )
     }
@@ -80,7 +82,9 @@ impl Cache {
     /// Give the space freed by `remove_downloaded` back to the disk. Fails
     /// harmlessly while a worker is writing; the space is then reused.
     pub(crate) fn compact(&self) -> rusqlite::Result<()> {
-        self.conn.execute_batch("VACUUM")
+        // In WAL mode the smaller database stays in the log until a checkpoint.
+        self.conn
+            .execute_batch("VACUUM; PRAGMA wal_checkpoint(TRUNCATE)")
     }
 
     pub(crate) fn load_body(&self, account_id: u32, folder_path: &str, uid: u32) -> Option<String> {
@@ -96,7 +100,8 @@ impl Cache {
             .query_row(
                 "SELECT body FROM bodies WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3",
                 params![account_id, folder_path, uid],
-                |row| row.get::<_, String>(0),
+                // Read the images while the same SQLite snapshot is still open.
+                |row| inline_images::restore(&self.conn, account_id, folder_path, uid, row.get(0)?),
             )
             .ok()
     }
@@ -180,6 +185,7 @@ impl Cache {
     /// Store a message's rendered body, and its words for search (#509).
     pub(crate) fn save_body(&self, account_id: u32, folder_path: &str, uid: u32, body: &str) {
         let run = || -> rusqlite::Result<()> {
+            let packed = inline_images::extract(body);
             // Reserve the writer before reading: a deferred transaction's
             // snapshot cannot be upgraded if another worker writes meanwhile.
             let tx = rusqlite::Transaction::new_unchecked(
@@ -193,9 +199,10 @@ impl Cache {
             }
             tx.execute(
                 "INSERT OR REPLACE INTO bodies (account_id, folder_path, uid, body) VALUES (?1, ?2, ?3, ?4)",
-                params![account_id, folder_path, uid, body],
+                params![account_id, folder_path, uid, packed.html],
             )?;
             self.index_body(tx.last_insert_rowid(), body)?;
+            packed.save(&tx, account_id, folder_path, uid)?;
             tx.commit()
         };
         if let Err(e) = run() {
