@@ -129,7 +129,7 @@ fn new_uid() -> String {
 /// new CardDAV accounts in step itself: Evolution Data Server is not here
 /// to do it.
 pub(crate) fn in_use() -> bool {
-    !super::registry::eds_present()
+    !super::presence::eds_present()
 }
 
 /// The accounts Hylki looks after: those set up in it, and while there is
@@ -292,18 +292,21 @@ pub(super) fn status(account_uid: &str) -> Status {
 /// contact or book changed here.
 pub(super) fn sync(force: bool) -> bool {
     let mut changed = false;
+    // Asked first: a registry that does not start leaves the accounts to
+    // Hylki.
+    let eds = super::registry::eds_sources();
     if in_use() {
         static IMPORT: std::sync::Once = std::sync::Once::new();
         IMPORT.call_once(accounts::import_from_eds);
         changed |= look_up_online();
-    } else {
+    } else if eds.is_some() {
         changed |= hand_over();
     }
     let kept = accounts_kept(&known());
     if kept.is_empty() {
         return changed;
     }
-    let eds = super::registry::eds_sources().unwrap_or_default();
+    let eds = eds.unwrap_or_default();
     let off = super::contact_sources::off();
     let due: Vec<Account> = kept
         .into_iter()

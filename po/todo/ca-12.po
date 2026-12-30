@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Ignore"
+msgstr ""
+
 msgid "Sends nothing and stops asking"
 msgstr ""
 
@@ -314,7 +317,4 @@ msgid "Restore Default"
 msgstr ""
 
 msgid "Press a key for “{action}”. Backspace removes {key}."
-msgstr ""
-
-msgid "Press a key for “{action}”."
 msgstr ""

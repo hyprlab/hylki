@@ -222,6 +222,9 @@ msgstr ""
 msgid "Its calendars show in Calendar."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -324,7 +327,4 @@ msgid "Go forward again"
 msgstr ""
 
 msgid "Star or remove star"
-msgstr ""
-
-msgid "Apply filters to the folder or the selected messages"
 msgstr ""

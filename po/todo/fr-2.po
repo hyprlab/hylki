@@ -182,6 +182,9 @@ msgstr ""
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""
 
 msgid "Press a key for “{action}”."
-msgstr ""
-
-msgid "Agents can also save copies, which are kept for a day."
 msgstr ""

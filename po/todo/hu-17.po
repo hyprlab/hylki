@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "keys.openpgp.org learns who you write to."
+msgstr ""
+
 msgid "Search by name, address or key ID"
 msgstr ""
 
@@ -316,7 +319,4 @@ msgid "Add and remove tags"
 msgstr ""
 
 msgid "Move and archive"
-msgstr ""
-
-msgid "See open conversation"
 msgstr ""

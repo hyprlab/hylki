@@ -6027,6 +6027,9 @@ msgstr ""
 msgid "Add Address Book"
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
@@ -10485,13 +10488,16 @@ msgstr ""
 msgid "No accounts with calendars"
 msgstr ""
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
 msgid "From Your Mail Accounts"
 msgstr ""
 
 msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""
 
 msgid "Show its calendars"

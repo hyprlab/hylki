@@ -13,6 +13,9 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Task moved"
+msgstr ""
+
 msgid "Task deleted"
 msgstr ""
 
@@ -330,7 +333,4 @@ msgid "some of its messages could not be moved to Trash"
 msgstr ""
 
 msgid "On This Computer does not keep drafts: choose another From address"
-msgstr ""
-
-msgid "Message sent, but saving it to On This Computer failed: {e}"
 msgstr ""

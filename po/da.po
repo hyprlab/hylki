@@ -6340,6 +6340,9 @@ msgstr "Åbn Onlinekonti"
 msgid "Add Address Book"
 msgstr "Tilføj adressebog"
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
@@ -10997,14 +11000,17 @@ msgstr "Tilføj en CalDAV-server"
 msgid "No accounts with calendars"
 msgstr "Ingen konti med kalendere"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr "Kalenderkonti kræver Evolution Data Server, som ikke er installeret."
-
 msgid "From Your Mail Accounts"
 msgstr "Fra dine mailkonti"
 
 msgid "Their calendars are not added yet."
 msgstr "Deres kalendere er endnu ikke tilføjet."
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "Kalenderkonti kræver Evolution Data Server, som ikke er installeret."
 
 msgid "Show its calendars"
 msgstr "Vis kontoens kalendere"

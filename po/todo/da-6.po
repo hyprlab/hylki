@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Food"
+msgstr ""
+
 msgid "Nature"
 msgstr ""
 
@@ -192,6 +195,9 @@ msgid "Switched off, a calendar is gone from the calendar's list too."
 msgstr ""
 
 msgid "Shown from {place}"
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""
 
 msgid "Show its calendars and task lists"

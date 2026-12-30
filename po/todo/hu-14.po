@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Groups here hold addresses, so people with no email address are left out."
+msgstr ""
+
 msgid "Group"
 msgstr ""
 
@@ -333,7 +336,4 @@ msgid "Command palette, actions only"
 msgstr ""
 
 msgid "Open a message or mbox file"
-msgstr ""
-
-msgid "Turn conversation grouping on or off"
 msgstr ""

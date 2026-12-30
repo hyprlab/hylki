@@ -6355,6 +6355,9 @@ msgstr "オンラインアカウントを開く"
 msgid "Add Address Book"
 msgstr "アドレス帳を追加"
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
@@ -11021,16 +11024,19 @@ msgstr "CalDAV サーバーを追加"
 msgid "No accounts with calendars"
 msgstr "カレンダーのあるアカウントがありません"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-"カレンダーアカウントには Evolution Data Server が必要です。現在インストールさ"
-"れていません。"
-
 msgid "From Your Mail Accounts"
 msgstr "メールアカウントから"
 
 msgid "Their calendars are not added yet."
 msgstr "これらのアカウントのカレンダーはまだ追加されていません。"
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+"カレンダーアカウントには Evolution Data Server が必要です。現在インストールさ"
+"れていません。"
 
 msgid "Show its calendars"
 msgstr "このアカウントのカレンダーを表示"

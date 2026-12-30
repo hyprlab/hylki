@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
+msgstr ""
+
 msgid "Could not move {len} message: {e}"
 msgid_plural "Could not move {len} messages: {e}"
 msgstr[0] ""
@@ -327,7 +330,4 @@ msgid "Save a copy of replies in"
 msgstr ""
 
 msgid "For Gmail and others that file sent mail themselves."
-msgstr ""
-
-msgid "Hidden folders are not synced. Hide one from its right-click menu in the sidebar."
 msgstr ""

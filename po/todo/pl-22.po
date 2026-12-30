@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Sign in with an API token"
+msgstr ""
+
 msgid "For servers, like Fastmail, that take a token instead of a password."
 msgstr ""
 
@@ -221,13 +224,16 @@ msgstr ""
 msgid "No accounts with calendars"
 msgstr ""
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-
 msgid "From Your Mail Accounts"
 msgstr ""
 
 msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""
 
 msgid "Show its calendars"
@@ -315,10 +321,4 @@ msgid "Right-clicking the editor offers both either way."
 msgstr ""
 
 msgid "Shift+Return does the other."
-msgstr ""
-
-msgid "Replies and Signatures"
-msgstr ""
-
-msgid "Reply in the original’s format"
 msgstr ""

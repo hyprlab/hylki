@@ -6482,6 +6482,9 @@ msgstr "Otevřít Účty on-line"
 msgid "Add Address Book"
 msgstr "Přidat adresář"
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
@@ -11206,15 +11209,18 @@ msgstr "Přidat server CalDAV"
 msgid "No accounts with calendars"
 msgstr "Žádné účty s kalendáři"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-"Kalendářové účty vyžadují Evolution Data Server, který není nainstalován."
-
 msgid "From Your Mail Accounts"
 msgstr "Z vašich poštovních účtů"
 
 msgid "Their calendars are not added yet."
 msgstr "Jejich kalendáře zatím nejsou přidány."
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+"Kalendářové účty vyžadují Evolution Data Server, který není nainstalován."
 
 msgid "Show its calendars"
 msgstr "Zobrazit jeho kalendáře"

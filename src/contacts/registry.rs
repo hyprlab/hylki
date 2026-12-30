@@ -6,6 +6,7 @@ use std::collections::HashMap;
 
 use super::details::GroupFormat;
 use super::eds_write::{dest_from_service_files, remembered};
+use super::presence::{eds_present, SOURCES};
 use super::read::source_display_name;
 use crate::i18n::i18n;
 
@@ -53,8 +54,11 @@ const LEFT_BOOK: &str = "[Data Source]\nEnabled=true\n\n[Address Book]\nBackendN
 /// Hylki syncs itself ([`super::online`]). `None` when EDS is there but
 /// does not answer.
 pub(super) fn source_map() -> Option<HashMap<String, String>> {
-    let mut all = if eds_present() {
-        eds_sources()?
+    let kept = if eds_present() { eds_sources() } else { None };
+    let mut all = if let Some(sources) = kept {
+        sources
+    } else if eds_present() {
+        return None;
     } else {
         let left = super::read::LOCAL_BOOKS
             .books()
@@ -68,30 +72,6 @@ pub(super) fn source_map() -> Option<HashMap<String, String>> {
         all.entry(uid).or_insert(data);
     }
     Some(all)
-}
-
-/// The registry's bus name, before its version.
-const SOURCES: &str = "org.gnome.evolution.dataserver.Sources";
-
-/// Whether Evolution Data Server is installed. When the session bus gives
-/// no answer it is taken to be: it is then only not reached. The answer is kept a
-/// moment, as every read of the address books asks.
-pub(crate) fn eds_present() -> bool {
-    use std::time::{Duration, Instant};
-    static KNOWN: std::sync::Mutex<Option<(bool, Instant)>> = std::sync::Mutex::new(None);
-    if super::eds_write::left_out() {
-        return false;
-    }
-    if let Some((present, at)) = KNOWN.lock().ok().and_then(|k| *k) {
-        if at.elapsed() < Duration::from_secs(10) {
-            return present;
-        }
-    }
-    let present = super::eds_write::can_start(SOURCES) != Some(false);
-    if let Ok(mut k) = KNOWN.lock() {
-        *k = Some((present, Instant::now()));
-    }
-    present
 }
 
 fn books_from(sources: &HashMap<String, String>) -> HashMap<String, String> {
@@ -144,9 +124,11 @@ pub(crate) fn registry_sources() -> Option<Vec<(String, String, String)>> {
         Ok(reply) => reply,
         Err(e) => {
             tracing::warn!("EDS source registry unavailable: {e}");
+            super::presence::failed(&e);
             return None;
         }
     };
+    super::presence::answered();
     sources_from_reply(&reply)
 }
 

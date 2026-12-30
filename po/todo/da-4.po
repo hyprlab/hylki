@@ -97,6 +97,9 @@ msgstr ""
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Paste the fingerprint they gave you"
 msgstr ""
 
 msgid "The fingerprints match."
-msgstr ""
-
-msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""

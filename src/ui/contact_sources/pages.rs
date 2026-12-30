@@ -259,9 +259,12 @@ impl ContactSources {
                     *self.save_action.borrow_mut() = Some(save);
                 } else {
                     let note = adw::PreferencesGroup::new();
-                    note.set_description(Some(&i18n(
-                        "LDAP directories need the evolution-data-server package, which is not installed.",
-                    )));
+                    let why = if crate::contacts::eds_installed() {
+                        i18n("LDAP directories need Evolution Data Server, which is not running.")
+                    } else {
+                        i18n("LDAP directories need the evolution-data-server package, which is not installed.")
+                    };
+                    note.set_description(Some(&why));
                     page.append(&note);
                     *self.save_action.borrow_mut() = None;
                 }

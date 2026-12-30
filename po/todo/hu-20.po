@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show each smart folder"
+msgstr ""
+
 msgid "Show each address book"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Could not tag messages: {e}"
 msgstr ""
 
 msgid "Could not update messages: {e}"
-msgstr ""
-
-msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
 msgstr ""

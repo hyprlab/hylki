@@ -5,16 +5,21 @@
 // Writing (EDS D-Bus)
 // ---------------------------------------------------------------------------
 
-/// The session bus's own list of names, `None` when it gives no answer.
-type BusList =
-    fn(&zbus::blocking::fdo::DBusProxy<'_>) -> zbus::fdo::Result<Vec<zbus::names::OwnedBusName>>;
-
-fn bus_names(list: BusList) -> Option<Vec<String>> {
+/// One of the session bus's own lists of names, `None` when it gives no
+/// answer. Read as plain text: a bus lists the name in any service file as
+/// it is, and zbus's own call fails for all of them over one that is not a
+/// valid bus name (#882).
+fn bus_names(list: &str) -> Option<Vec<String>> {
+    const BUS: &str = "org.freedesktop.DBus";
     let conn = zbus::blocking::Connection::session().ok()?;
-    let proxy = zbus::blocking::fdo::DBusProxy::new(&conn).ok()?;
-    let names = list(&proxy).ok()?;
-    Some(names.iter().map(|n| n.as_str().to_string()).collect())
+    let reply = conn
+        .call_method(Some(BUS), "/org/freedesktop/DBus", Some(BUS), list, &())
+        .ok()?;
+    reply.body().deserialize().ok()
 }
+
+const STARTABLE: &str = "ListActivatableNames";
+const RUNNING: &str = "ListNames";
 
 /// The newest of `names` that is `prefix` and an interface version.
 fn newest(names: &[String], prefix: &str) -> Option<String> {
@@ -35,8 +40,8 @@ fn newest(names: &[String], prefix: &str) -> Option<String> {
 /// so query it first and keep the file scan as a fallback. `None` when the
 /// bus could not be asked; a name it does not list is one it cannot start.
 fn bus_dest(prefix: &str) -> Option<Option<String>> {
-    let mut names = bus_names(|p| p.list_activatable_names())?;
-    names.extend(bus_names(|p| p.list_names())?);
+    let mut names = bus_names(STARTABLE)?;
+    names.extend(bus_names(RUNNING)?);
     Some(newest(&names, prefix))
 }
 
@@ -44,8 +49,12 @@ fn bus_dest(prefix: &str) -> Option<Option<String>> {
 /// One that only runs does not count: EDS goes on running after its package
 /// is removed, until the user logs out, and syncs nothing for Hylki (#882).
 pub(super) fn can_start(prefix: &str) -> Option<bool> {
-    let names = bus_names(|p| p.list_activatable_names())?;
-    Some(newest(&names, prefix).is_some())
+    Some(newest(&bus_names(STARTABLE)?, prefix).is_some())
+}
+
+/// Whether an EDS name runs; `None` when the bus gives no answer.
+pub(super) fn runs(prefix: &str) -> Option<bool> {
+    Some(newest(&bus_names(RUNNING)?, prefix).is_some())
 }
 
 /// The EDS name for `prefix`, from the bus or else the service files, looked
@@ -58,7 +67,7 @@ pub(super) fn remembered(
     from_files: fn() -> Option<String>,
 ) -> Option<String> {
     static FOUND: std::sync::Mutex<Vec<(&'static str, String)>> = std::sync::Mutex::new(Vec::new());
-    if !super::registry::eds_present() {
+    if !super::presence::eds_present() {
         return None;
     }
     if let Some((_, name)) = FOUND.lock().ok()?.iter().find(|(p, _)| *p == prefix) {

@@ -1346,9 +1346,12 @@ kept. A notice says so each time.
 The contacts are kept in `~/.local/share/hylki/addressbooks/`, one folder for
 each address book.
 
-If Evolution Data Server is installed later, it takes over the accounts of
-GNOME Online Accounts, once Hylki has sent what was still waiting. CardDAV
-accounts added in Hylki before that stay with Hylki. LDAP directories, online
+The same goes where Evolution Data Server is installed but does not start,
+because its services are disabled, for example.
+
+If Evolution Data Server is installed or started later, it takes over the
+accounts of GNOME Online Accounts, once Hylki has sent what was still waiting.
+CardDAV accounts added in Hylki before that stay with Hylki. LDAP directories, online
 calendars and task lists need Evolution Data Server, the
 `evolution-data-server` package on every major distribution, which runs
 without GNOME. Microsoft 365 does not let an app remove a contact's photo, so

@@ -144,6 +144,9 @@ msgstr ""
 msgid "Its calendars show in Calendar."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Load remote content"
 msgstr ""
 
 msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Preview before printing"
 msgstr ""

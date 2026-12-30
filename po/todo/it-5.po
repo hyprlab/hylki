@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Show or hide the New Message button"
 msgstr ""
 
@@ -317,7 +320,4 @@ msgid "Mail on this computer is encrypted at the next start, which can take a fe
 msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
-msgstr ""
-
-msgid "Show unread counts on Trash and Junk"
 msgstr ""

@@ -115,6 +115,9 @@ msgstr ""
 msgid "Its calendars show in Calendar."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -315,7 +318,4 @@ msgid "Only a letter or a symbol can be a single-key shortcut."
 msgstr ""
 
 msgid "This key is not editable."
-msgstr ""
-
-msgid "Text fields and the composer need this key."
 msgstr ""

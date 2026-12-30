@@ -224,6 +224,9 @@ msgstr ""
 msgid "Add Address Book"
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -318,7 +321,4 @@ msgid "Unless another is picked when the contact is made."
 msgstr ""
 
 msgid "In Mail"
-msgstr ""
-
-msgid "Show names from Contacts"
 msgstr ""

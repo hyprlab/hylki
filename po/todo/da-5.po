@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "The fingerprints do not match. Do not trust this key."
+msgstr ""
+
 msgid "Primary key"
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "Airplane"
 msgstr ""
 
 msgid "Travel"
-msgstr ""
-
-msgid "Food"
 msgstr ""

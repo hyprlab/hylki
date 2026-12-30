@@ -181,6 +181,9 @@ msgstr ""
 msgid "Its calendars show in Calendar."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Star or remove star"
 msgstr ""
 
 msgid "Mark as unread from this message on"
-msgstr ""
-
-msgid "Show the plain text or the formatted text"
 msgstr ""

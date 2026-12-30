@@ -54,6 +54,12 @@
 - **Fixed: no contacts after removing Evolution Data Server** (#882) until you
   logged out. It keeps running until then, and Hylki left the address books to
   it. Hylki now takes over as soon as the package is gone.
+- **Fixed: no contacts though Evolution Data Server was not in use** (#882).
+  Hylki took it for present when it was installed but could not start, or when
+  any other app had registered itself under a faulty name. The accounts were
+  then not even listed in Settings → Accounts.
+- **Settings now says when Evolution Data Server is installed but not
+  running** (#882). It said "not installed" then too.
 - **The next messages stay in sight as you move through the list with the
   keyboard** (PR #864, by Gabriele Monaco). The arrow keys, Page Up and Page
   Down and the single keys keep two more rows in view past the one you reach,

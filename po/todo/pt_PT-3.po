@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
 msgid "While it is on, the message list and the reader follow this page in place of their own settings."
 msgstr ""
 
@@ -42,4 +45,7 @@ msgid "some of its messages could not be moved to Trash"
 msgstr ""
 
 msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""

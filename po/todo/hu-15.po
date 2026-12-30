@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Turn conversation grouping on or off"
+msgstr ""
+
 msgid "Collapse or expand the sidebar"
 msgstr ""
 
@@ -326,7 +329,4 @@ msgid "Puts the code on the clipboard"
 msgstr ""
 
 msgid "Not sent:"
-msgstr ""
-
-msgid "The actions above the list apply to all of them."
 msgstr ""

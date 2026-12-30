@@ -80,6 +80,9 @@ msgstr ""
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -319,7 +322,4 @@ msgid "Remove Link"
 msgstr ""
 
 msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Downloads"
 msgstr ""

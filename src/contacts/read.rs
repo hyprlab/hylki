@@ -13,9 +13,8 @@ use super::details::{
 };
 use super::eds_write::{factory_dest, open_book, wait_writable};
 use super::photos::find_dbs;
-use super::registry::{
-    book_uid_active, book_uid_name, eds_present, registry_books, registry_books_and_formats,
-};
+use super::presence::eds_present;
+use super::registry::{book_uid_active, book_uid_name, registry_books, registry_books_and_formats};
 use super::vcard::{is_group_vcard, vcard_display_name, vcard_photo_with};
 use super::Contact;
 use crate::i18n::i18n;

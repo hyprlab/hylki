@@ -6305,6 +6305,9 @@ msgstr "Apri Account online"
 msgid "Add Address Book"
 msgstr "Aggiungi rubrica"
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
@@ -10916,16 +10919,19 @@ msgstr "Aggiungi server CalDAV"
 msgid "No accounts with calendars"
 msgstr "Nessun account con calendari"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr ""
-"Gli account calendario richiedono Evolution Data Server, che non è "
-"installato."
-
 msgid "From Your Mail Accounts"
 msgstr "Dai Tuoi Account Email"
 
 msgid "Their calendars are not added yet."
 msgstr "I loro calendari non sono ancora stati aggiunti."
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+"Gli account calendario richiedono Evolution Data Server, che non è "
+"installato."
 
 msgid "Show its calendars"
 msgstr "Mostra i suoi calendari"

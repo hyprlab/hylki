@@ -17,6 +17,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
 msgid "Footer"
 msgstr ""
 
@@ -247,6 +250,9 @@ msgid "Looking for calendars on {name}…"
 msgstr ""
 
 msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""
 
 msgid "Drag buttons between the groups."

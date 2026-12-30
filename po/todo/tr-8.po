@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
 msgid "Untagged"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Show all senders"
 msgstr ""
 
 msgid "Off shows only who wrote last."
-msgstr ""
-
-msgid "Show attached messages in full"
 msgstr ""

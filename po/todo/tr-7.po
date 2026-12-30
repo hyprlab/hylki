@@ -76,6 +76,9 @@ msgstr ""
 msgid "Its calendars show in Calendar."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -317,7 +320,4 @@ msgid "Add Folders…"
 msgstr ""
 
 msgid "Maildir folders, or folders of mail files"
-msgstr ""
-
-msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
 msgstr ""

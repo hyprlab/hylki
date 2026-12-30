@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "The actions above the list apply to all of them."
+msgstr ""
+
 msgid "Show Message"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Each recipient’s domain (WKD) learns that you write to them."
 msgstr ""
 
 msgid "Also ask a keyserver"
-msgstr ""
-
-msgid "keys.openpgp.org learns who you write to."
 msgstr ""

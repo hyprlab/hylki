@@ -69,6 +69,9 @@ msgstr ""
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid "LDAP directories need the evolution-data-server package, which is not installed."
 msgstr ""
 
@@ -103,4 +106,7 @@ msgid "some of its messages could not be moved to Trash"
 msgstr ""
 
 msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""

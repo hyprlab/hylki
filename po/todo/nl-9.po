@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Restore the Default Shortcuts?"
+msgstr ""
+
 msgid "Every key changed here goes back to its default."
 msgstr ""
 
@@ -317,7 +320,4 @@ msgid "Paper plane"
 msgstr ""
 
 msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
 msgstr ""

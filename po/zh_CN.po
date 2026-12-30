@@ -6077,6 +6077,9 @@ msgstr "打开在线账户"
 msgid "Add Address Book"
 msgstr "添加地址簿"
 
+msgid "LDAP directories need Evolution Data Server, which is not running."
+msgstr ""
+
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
 "installed."
@@ -10578,14 +10581,17 @@ msgstr "添加 CalDAV 服务器"
 msgid "No accounts with calendars"
 msgstr "没有带日历的账户"
 
-msgid "Calendar accounts need Evolution Data Server, which is not installed."
-msgstr "日历账户需要 Evolution Data Server，但它尚未安装。"
-
 msgid "From Your Mail Accounts"
 msgstr "来自你的邮件账户"
 
 msgid "Their calendars are not added yet."
 msgstr "它们的日历尚未添加。"
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr "日历账户需要 Evolution Data Server，但它尚未安装。"
 
 msgid "Show its calendars"
 msgstr "显示其日历"
