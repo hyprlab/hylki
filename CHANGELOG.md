@@ -202,6 +202,10 @@
 - **Fixed: a search could find a message by the words of a deleted one** (PR
   #904, by Mohammad Madine), when the mail was deleted while Hylki was still
   indexing it for search.
+- **Fixed: Settings showed too small a size for downloaded mail** (PR #903, by
+  Mohammad Madine) in languages with accents or other scripts, and with emoji.
+- **Fixed: removing downloaded mail did not free all of its space** (PR #903, by
+  Mohammad Madine) until Hylki was closed.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated.
