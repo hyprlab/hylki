@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.0-beta.5" date="2026-12-29" type="development">
+      <description>
+        <p>Invite people from an event and see their answers on it, turn an event into a Zoom meeting, group the message list by sender or participants, drag your filters into order and let one stop the ones below it. Archive, Delete and Spam on a conversation's row take the whole conversation, and contacts sync where Evolution Data Server is installed but not running.</p>
+      </description>
+    </release>
     <release version="2.4.0-beta.4" date="2026-12-28" type="development">
       <description>
         <p>Big deletes on Yahoo and AOL reach Trash in full, and Delete Folder there no longer loses mail. Filters can move mail into another account, a message opens the complete contact form, and a padlock marks the address books you can't change. A signature that is only a picture is saved.</p>
