@@ -11,18 +11,55 @@ use super::tokens::{exchange_code, FlowResult};
 use super::DROPBOX_REDIRECT_PORT;
 use crate::encoding::base64_encode;
 
-/// The Hylki app icon, embedded so the success page needs no external resources.
+/// The Hylki app icon, embedded so the page needs no external resources.
 const ICON_SVG: &[u8] =
     include_bytes!("../../../data/icons/hicolor/scalable/apps/co.hyprlab.Hylki.svg");
 
 /// The page the browser shows after a sign-in, in the look of hylki.app.
-/// `__ICON__` is replaced with the app icon at runtime by [`success_page`].
-/// Self-contained (inline CSS/SVG, system fonts) so it renders offline.
-const SUCCESS_TEMPLATE: &str = include_str!("signed_in.html");
+/// [`outcome_page`] fills in its `__NAMES__`. Self-contained (inline CSS/SVG,
+/// system fonts) so it renders offline.
+const PAGE_TEMPLATE: &str = include_str!("page.html");
 
-/// Build the success page with the app icon embedded as a data URI.
-fn success_page() -> String {
-    SUCCESS_TEMPLATE.replace("__ICON__", &base64_encode(ICON_SVG))
+/// The page that says how a sign-in ended, with a check or a cross on the icon.
+fn outcome_page(signed_in: bool) -> String {
+    let (outcome, mark, title, heading, text) = if signed_in {
+        (
+            "done",
+            "M5 12.5l4.2 4.3L19 6.8",
+            "Signed in to Hylki",
+            "You&rsquo;re signed in",
+            "Your account is connected. You can close this tab and head back to Hylki.",
+        )
+    } else {
+        (
+            "failed",
+            "M6.5 6.5l11 11M17.5 6.5l-11 11",
+            "Not signed in to Hylki",
+            "You&rsquo;re not signed in",
+            "The sign-in did not finish. You can close this tab and return to Hylki.",
+        )
+    };
+    PAGE_TEMPLATE
+        .replace("__OUTCOME__", outcome)
+        .replace("__MARK__", mark)
+        .replace("__TITLE__", title)
+        .replace("__HEADING__", heading)
+        .replace("__TEXT__", text)
+        .replace("__ICON__", &base64_encode(ICON_SVG))
+}
+
+/// Answer the browser with [`outcome_page`].
+fn send_outcome(stream: &mut impl Write, signed_in: bool) {
+    let body = outcome_page(signed_in);
+    let _ = stream.write_all(
+        format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\
+             Content-Length: {}\r\nConnection: close\r\n\r\n{}",
+            body.len(),
+            body
+        )
+        .as_bytes(),
+    );
 }
 
 /// Open a URI in the user's default handler (a browser, for http/https).
@@ -291,18 +328,7 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str, wait: Duration) -
                 // them approve the app (#329). Say so, in the browser too.
                 if code.is_none() {
                     if let Some((error, description)) = redirect_error(line) {
-                        let body = "<!doctype html><meta charset=utf-8><title>Hylki</title>\
-                                    <p style=\"font:16px system-ui;margin:3em\">The sign-in did not finish. \
-                                    You can close this tab and return to Hylki.</p>";
-                        let _ = stream.write_all(
-                            format!(
-                                "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\
-                                 Content-Length: {}\r\nConnection: close\r\n\r\n{}",
-                                body.len(),
-                                body
-                            )
-                            .as_bytes(),
-                        );
+                        send_outcome(&mut stream, false);
                         let first = description.lines().next().unwrap_or("").trim().to_string();
                         return Err(if first.is_empty() { error } else { first });
                     }
@@ -316,17 +342,7 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str, wait: Duration) -
                     continue;
                 }
 
-                let body = success_page();
-                let _ = stream.write_all(
-                    format!(
-                        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\
-                         Content-Length: {}\r\nConnection: close\r\n\r\n{}",
-                        body.len(),
-                        body
-                    )
-                    .as_bytes(),
-                );
-
+                send_outcome(&mut stream, true);
                 return code.ok_or_else(|| "no authorization code returned".to_string());
             }
             Err(ref e) if e.kind() == std::io::ErrorKind::WouldBlock => {
@@ -457,8 +473,36 @@ mod tests {
         assert_eq!(wait_for_code(&listener, "st", Duration::from_secs(20)), Ok("good".to_string()));
         let page = browser.join().unwrap();
         assert!(page.starts_with("HTTP/1.1 200"));
-        assert!(page.ends_with("</html>\n") && !page.contains("__ICON__"));
+        assert!(page.contains("re signed in</h1>"));
         assert_eq!(wait_for_code(&listener, "st", Duration::ZERO), Err("sign-in timed out".to_string()));
+    }
+
+    #[test]
+    fn a_refused_sign_in_says_so_in_the_browser() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let at = listener.local_addr().unwrap();
+        let browser = std::thread::spawn(move || {
+            let mut c = std::net::TcpStream::connect(at).unwrap();
+            c.write_all(b"GET /?error=access_denied&state=st HTTP/1.1\r\n\r\n").unwrap();
+            let mut answer = String::new();
+            c.read_to_string(&mut answer).unwrap();
+            answer
+        });
+        assert_eq!(
+            wait_for_code(&listener, "st", Duration::from_secs(20)),
+            Err("access_denied".to_string())
+        );
+        let page = browser.join().unwrap();
+        assert!(page.starts_with("HTTP/1.1 200"));
+        assert!(page.contains("re not signed in</h1>"));
+    }
+
+    #[test]
+    fn the_outcome_page_has_no_name_left_to_fill_in() {
+        for signed_in in [true, false] {
+            let page = outcome_page(signed_in);
+            assert!(page.ends_with("</html>\n") && !page.contains("__"), "{signed_in}");
+        }
     }
 
     #[test]
