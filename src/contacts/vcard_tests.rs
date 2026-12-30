@@ -186,3 +186,87 @@ fn values_escape_and_unescape() {
     assert_eq!(split_vcard_line("no colon"), None);
     assert_eq!(unfold_vcard("A:1\r\n 2\r\n\t3\r\nB:4"), "A:123\r\nB:4");
 }
+
+/// Cards as Evolution's Microsoft 365 backend makes them (3.62), and one
+/// from a server that keeps a short name on purpose.
+const NO_FN: &str = "BEGIN:VCARD\r\nVERSION:4.0\r\nEMAIL;TYPE=OTHER:ann@x.example\r\nN:Lee;Ann\r\n\
+                     TEL;TYPE=CELL:555\r\nX-EVOLUTION-FILE-AS:Lee\\, Ann\r\nEND:VCARD\r\n";
+const CUT_FN: &str = "BEGIN:VCARD\r\nVERSION:4.0\r\nEMAIL;TYPE=OTHER:ann@x.example\r\n\
+                      N:Lee;Ann;Marie;Dr;Jr\r\nFN:Ann Jr\r\n\
+                      X-EVOLUTION-FILE-AS:Lee\\, Ann Marie\r\nEND:VCARD\r\n";
+const ONLY_FILED: &str = "BEGIN:VCARD\r\nVERSION:4.0\r\nEMAIL;TYPE=OTHER:hi@acme.example\r\n\
+                          X-EVOLUTION-FILE-AS:Acme\r\nEND:VCARD\r\n";
+const CHOSEN: &str = "BEGIN:VCARD\r\nVERSION:3.0\r\nFN:Ann\r\nN:Lee;Ann;Marie;;\r\nEND:VCARD\r\n";
+
+/// `card` as the editor saves it, with a second number and `name`.
+fn saved(card: &str, name: Option<&str>) -> String {
+    let c = parse_vcard_fields(card).unwrap();
+    let mut phones = c.phones.clone();
+    phones.push(Labeled {
+        label: "Home".into(),
+        value: "777".into(),
+    });
+    let edit = ContactEdit {
+        name: name.map_or(c.name, str::to_string),
+        emails: c.emails,
+        phones,
+        ..Default::default()
+    };
+    patched_vcard(card, &edit)
+}
+
+#[test]
+fn a_name_is_read_from_all_a_card_says_of_it() {
+    for (card, name) in [
+        (NO_FN, "Ann Lee"),
+        (CUT_FN, "Dr Ann Marie Lee Jr"),
+        (ONLY_FILED, "Acme"),
+        (CHOSEN, "Ann"),
+    ] {
+        assert_eq!(parse_vcard_fields(card).unwrap().name, name, "{card}");
+        assert_eq!(vcard_display_name(card).as_deref(), Some(name), "{card}");
+    }
+}
+
+#[test]
+fn an_edit_of_something_else_leaves_the_name_alone() {
+    for (card, n) in [
+        (NO_FN, "\r\nN:Lee;Ann\r\n"),
+        (CUT_FN, "\r\nN:Lee;Ann;Marie;Dr;Jr\r\n"),
+        (CHOSEN, "\r\nN:Lee;Ann;Marie;;\r\n"),
+        // Neither the company nor the address is anybody's given name.
+        (ONLY_FILED, "\r\nN:;;;;\r\n"),
+        (CORPUS[7].1, "\r\nN:;;;;\r\n"),
+    ] {
+        let out = saved(card, None);
+        assert!(out.contains(n) && out.contains(":777\r\n"), "{out}");
+        assert_eq!(out.matches("\r\nN:").count(), 1, "{out}");
+        assert_eq!(out.matches("\r\nFN:").count(), 1, "{out}");
+        let filed = |c: &str| {
+            c.lines()
+                .find(|l| l.contains("FILE-AS"))
+                .map(str::to_string)
+        };
+        assert_eq!(filed(&out), filed(card));
+        let name = |c: &str| parse_vcard_fields(c).unwrap().name;
+        assert_eq!(name(&out), name(card));
+    }
+}
+
+#[test]
+fn a_new_name_is_filed_as_the_old_one_was() {
+    let out = saved(NO_FN, Some("Bea Marsh"));
+    assert!(
+        out.contains("\r\nFN:Bea Marsh\r\nN:Marsh;Bea;;;\r\n"),
+        "{out}"
+    );
+    assert!(
+        out.contains("X-EVOLUTION-FILE-AS:Marsh\\, Bea\r\n"),
+        "{out}"
+    );
+    assert!(!out.contains("Lee"), "{out}");
+    // A name somebody chose to file it under stays.
+    let chosen = NO_FN.replace("Lee\\, Ann\r\nEND", "Plumber\r\nEND");
+    let out = saved(&chosen, Some("Bea Marsh"));
+    assert!(out.contains("X-EVOLUTION-FILE-AS:Plumber\r\n"), "{out}");
+}

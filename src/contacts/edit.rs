@@ -6,7 +6,7 @@ use super::categories::{category_of, delete_category_group, save_category_group}
 use super::details::{parse_vcard_fields, ContactDetails, GroupFormat, Labeled, Member, Postal};
 use super::photos::local_changed;
 use super::read::is_local_book;
-use super::vcard::{escape_vcard_value, insert_after_version, property_name};
+use super::vcard::{escape_vcard_value, insert_after_version, property_name, CardName};
 use crate::i18n::i18n;
 
 // ---------------------------------------------------------------------------
@@ -76,12 +76,21 @@ fn type_param_for(label: &str) -> &'static str {
 /// properties are replaced — everything else (UID, PHOTO, ADR, REV, X-…)
 /// passes through untouched, so nothing GNOME Contacts manages is lost.
 pub(crate) fn patched_vcard(original: &str, e: &ContactEdit) -> String {
-    const REPLACED: [&str; 11] = [
-        "FN", "N", "NICKNAME", "ORG", "TITLE", "NOTE", "EMAIL", "TEL", "URL", "ADR", "BDAY",
+    const REPLACED: [&str; 10] = [
+        "FN", "NICKNAME", "ORG", "TITLE", "NOTE", "EMAIL", "TEL", "URL", "ADR", "BDAY",
     ];
     let photo = e.photo != PhotoEdit::Keep;
+    let had = CardName::of(original);
+    // The name as the editor showed it, an address or a number included
+    // when the card has no name.
+    let shown = parse_vcard_fields(original).map(|c| c.name);
+    let renamed = shown.as_deref().map(str::trim) != Some(e.name.trim());
+    let keep_parts = !renamed && had.has_parts();
+    let refile = renamed && filed_by_name(&had);
     let mut out = kept_lines_by(original, |prop| {
         REPLACED.contains(&prop)
+            || (prop == "N" && !keep_parts)
+            || (prop == "X-EVOLUTION-FILE-AS" && refile)
             || (photo && matches!(prop, "PHOTO" | "X-IMAGETYPE" | "X-IMAGEHASH"))
     });
 
@@ -106,7 +115,13 @@ pub(crate) fn patched_vcard(original: &str, e: &ContactEdit) -> String {
         fallback()
     };
     out.push(format!("FN:{}", escape_vcard_value(&fn_value)));
-    let name = if named { e.name.trim() } else { "" };
+    // What stood in for a missing name is nobody's given name.
+    let stand_in = !renamed && !had.has_shown();
+    let name = if named && !stand_in {
+        e.name.trim()
+    } else {
+        ""
+    };
     // Structured name: last word as the family name — the same heuristic an
     // address book's "sort by surname" uses.
     let mut words: Vec<&str> = name.split_whitespace().collect();
@@ -115,14 +130,42 @@ pub(crate) fn patched_vcard(original: &str, e: &ContactEdit) -> String {
     } else {
         ""
     };
-    out.push(format!(
-        "N:{};{};;;",
-        escape_vcard_value(family),
-        escape_vcard_value(&words.join(" "))
-    ));
+    let given = words.join(" ");
+    if !keep_parts {
+        out.push(format!(
+            "N:{};{};;;",
+            escape_vcard_value(family),
+            escape_vcard_value(&given)
+        ));
+    }
+    if refile && named {
+        let file_as = if had.file_as.contains(',') && !family.is_empty() {
+            format!("{family}, {given}")
+        } else {
+            name.to_string()
+        };
+        out.push(format!(
+            "X-EVOLUTION-FILE-AS:{}",
+            escape_vcard_value(&file_as)
+        ));
+    }
     push_values(&mut out, e);
     out.push("END:VCARD".to_string());
     out.join("\r\n") + "\r\n"
+}
+
+/// Whether a card is filed under its own name ("Lee, Ann" for Ann Lee) and
+/// not under one somebody chose. Outlook shows a contact by it, so it has to
+/// follow a new name.
+fn filed_by_name(had: &CardName) -> bool {
+    let words = |s: &str| -> Vec<String> {
+        s.split(|c: char| c == ',' || c.is_whitespace())
+            .filter(|w| !w.is_empty())
+            .map(str::to_lowercase)
+            .collect()
+    };
+    let name = words(&had.full().unwrap_or_default());
+    !had.file_as.is_empty() && words(&had.file_as).iter().all(|w| name.contains(w))
 }
 
 /// The lines for everything `e` holds but the name.

@@ -190,6 +190,15 @@
   away from the mail it matches. On its own it leaves that mail in the Inbox.
 - **A long list scrolls while you drag a row to its edge**: filters, tags and
   accounts, in Settings.
+- **Fixed: contacts of Outlook.com and Microsoft 365 accounts showed a phone
+  number or an address instead of their name** (#902), or the first name alone
+  when there is a middle name.
+- **Fixed: saving such a contact replaced its name in Outlook** (#902) with the
+  phone number or address Hylki showed, whatever was edited. An edit that
+  leaves the name alone now keeps every part of it, middle names and titles
+  included, in all address books.
+- **Fixed: a contact renamed in Hylki kept its old name in Outlook's list**
+  (#902).
 
 ## 2.3.2 — 2026-12-26
 

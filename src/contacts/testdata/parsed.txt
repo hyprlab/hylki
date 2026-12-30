@@ -105,7 +105,7 @@ Some(
     },
 )
 == quoted-parameters
-display name: Some("b\":Quoted: Name")
+display name: Some("Quoted: Name")
 group: false
 Some(
     ContactDetails {
