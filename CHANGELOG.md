@@ -217,6 +217,12 @@
 - **The page a browser sign-in ends on looks like hylki.app**: the same blue,
   the large icon and white text, with a darker blue in dark mode. A sign-in
   that was declined or failed gets the same page with a red cross.
+- **Fixed: Custom (OAuth) could not sign in to Microsoft 365 over IMAP** (#917,
+  reported by priyanshuz). The sign-in went through in the browser, then failed
+  with "status code 401". The account also stays under Custom (OAuth) when you
+  open it again, where it used to turn into a Microsoft 365 / Outlook one.
+- **Fixed: Save did nothing on a Custom (OAuth) account with no email address**.
+  The address is now marked as missing.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.

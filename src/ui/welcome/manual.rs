@@ -112,12 +112,7 @@ impl Welcome {
         sender.oneshot_command(async move {
             let result = tokio::task::spawn_blocking(move || {
                 let refresh = crate::services::oauth::run_flow(&settings)?.refresh_token;
-                if settings.token_url.contains("microsoftonline") {
-                    let (name, address, refresh) =
-                        crate::services::oauth::microsoft_whoami(&settings, &refresh, None)?;
-                    return Ok((refresh, Some((name, address))));
-                }
-                Ok((refresh, None))
+                crate::services::oauth::finish_sign_in(protocol, &settings, refresh, None)
             })
             .await
             .unwrap_or_else(|_| Err("sign-in task failed".into()));

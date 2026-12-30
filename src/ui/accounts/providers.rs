@@ -288,11 +288,17 @@ fn preset_index_for_host(host: &str) -> u32 {
 
 /// Dropdown index reflecting an existing account: its OAuth provider (by token
 /// endpoint) for native OAuth accounts, otherwise the matching password provider.
+/// The Microsoft entry stands for Graph: an account on Microsoft's sign-in
+/// over IMAP is a custom one, and would be saved as Graph under it (#917).
 pub(super) fn provider_index_for_account(acc: &AccountConfig) -> u32 {
     if acc.goa_id.is_none() && acc.oauth {
         let kind = match acc.oauth_settings.as_ref() {
             Some(s) if s.token_url.contains("googleapis") => ProviderKind::Google,
-            Some(s) if s.token_url.contains("microsoftonline") => ProviderKind::Microsoft,
+            Some(s)
+                if s.token_url.contains("microsoftonline") && acc.protocol == Protocol::Graph =>
+            {
+                ProviderKind::Microsoft
+            }
             _ => ProviderKind::CustomOAuth,
         };
         return kind_index(kind);
@@ -615,6 +621,20 @@ mod tests {
             provider_at(provider_index_for_account(&oauth)).kind,
             ProviderKind::CustomOAuth
         );
+        // #917: Microsoft's sign-in is the Microsoft entry over Graph only.
+        let microsoft = |protocol| {
+            let acc = AccountConfig {
+                protocol,
+                oauth_settings: Some(OAuthSettings {
+                    token_url: "https://login.microsoftonline.com/common/oauth2/v2.0/token".into(),
+                    ..Default::default()
+                }),
+                ..oauth.clone()
+            };
+            provider_at(provider_index_for_account(&acc)).kind
+        };
+        assert_eq!(microsoft(Protocol::Graph), ProviderKind::Microsoft);
+        assert_eq!(microsoft(Protocol::Imap), ProviderKind::CustomOAuth);
         let goa = AccountConfig {
             goa_id: Some("g".into()),
             imap_host: "imap.mail.yahoo.com".into(),

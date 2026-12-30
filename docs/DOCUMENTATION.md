@@ -729,6 +729,14 @@ sign-in run in a window of Hylki's instead of the browser, so the answer
 can be caught; that window keeps nothing once it closes. Evolution's
 registration is `20460e5d-ce91-49af-a3a5-70b6be7486d1` with that redirect.
 
+An organization that has approved an app for IMAP and SMTP, and not for
+Graph, works through **Custom (OAuth)…** instead: the app's client ID, the
+servers `outlook.office365.com` (993) and `smtp.office365.com` (587), the two
+endpoints `https://login.microsoftonline.com/common/oauth2/v2.0/authorize` and
+`https://login.microsoftonline.com/common/oauth2/v2.0/token`, and the scopes
+`https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send offline_access`.
+The name and address are the ones typed on the account's page.
+
 An organization whose Conditional Access lets only a managed device sign in
 refuses that window and any browser but its own. On a computer enrolled with
 Microsoft's identity broker (`microsoft-identity-broker` from Intune, or

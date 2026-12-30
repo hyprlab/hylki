@@ -6,7 +6,7 @@ use std::time::Duration;
 
 use serde::Deserialize;
 
-use crate::config::OAuthSettings;
+use crate::config::{OAuthSettings, Protocol};
 use crate::services::graph_api::{bearer, GRAPH_BASE};
 
 use super::flow::Authorization;
@@ -172,7 +172,7 @@ pub(crate) fn exchange_code(
 /// address Graph reports, and the refresh token to keep, rotated by the
 /// refresh this takes. Fills the account in after a sign-in, so it is named
 /// by the mailbox actually reached rather than by what was typed.
-pub(crate) fn microsoft_whoami(
+fn microsoft_whoami(
     settings: &OAuthSettings,
     refresh: &str,
     user: Option<&str>,
@@ -199,6 +199,23 @@ pub(crate) fn microsoft_whoami(
         address,
         fresh.refresh_token.unwrap_or_else(|| refresh.to_string()),
     ))
+}
+
+/// What a finished sign-in leaves for an account on `protocol` (blocking):
+/// the refresh token to keep and, for a Microsoft Graph account, who signed
+/// in (#329). Only Graph is asked: a sign-in for IMAP has a token for the
+/// mail server alone, which Graph turns down with a 401 (#917).
+pub(crate) fn finish_sign_in(
+    protocol: Protocol,
+    settings: &OAuthSettings,
+    refresh: String,
+    user: Option<&str>,
+) -> Result<(String, Option<(String, String)>), String> {
+    if protocol != Protocol::Graph {
+        return Ok((refresh, None));
+    }
+    let (name, address, refresh) = microsoft_whoami(settings, &refresh, user)?;
+    Ok((refresh, Some((name, address))))
 }
 
 /// Mint a fresh access token from a stored refresh token (blocking).
@@ -266,6 +283,20 @@ mod tests {
             "invalid_grant: AADSTS70000: Bad token"
         );
         assert_eq!(refusal_reason("invalid_grant", ""), "invalid_grant");
+    }
+
+    /// #917: only a Graph account's sign-in goes on to ask who signed in.
+    /// The token endpoint here answers nobody, so asking is an error.
+    #[test]
+    fn an_imap_sign_in_does_not_ask_graph() {
+        let settings = OAuthSettings {
+            token_url: "http://127.0.0.1:1/login.microsoftonline.com/token".into(),
+            ..Default::default()
+        };
+        let finish = |protocol| finish_sign_in(protocol, &settings, "r".into(), None);
+        assert_eq!(finish(Protocol::Imap), Ok(("r".into(), None)));
+        assert_eq!(finish(Protocol::Pop3), Ok(("r".into(), None)));
+        assert!(finish(Protocol::Graph).is_err());
     }
 
     /// A refusal, a provider fault and a network error, from a local token

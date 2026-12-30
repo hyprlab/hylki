@@ -1,7 +1,7 @@
 //! Signing an account in: the browser or in-app OAuth flow, the extra
 //! consents for the directory and labels, and the Online Accounts panel.
 
-use super::form::trimmed;
+use super::form::{form_protocol, trimmed};
 use super::messages::SignInResult;
 use super::providers::provider_at;
 use super::*;
@@ -9,11 +9,14 @@ use super::*;
 /// The editor's sign-in: in a window of Hylki's own for a redirect Hylki
 /// cannot listen on (#329), otherwise in the browser. `user` is the address
 /// typed, which picks the identity broker's account and, with `hint`, the
-/// account Microsoft signs in (#410). The answer comes back through `wrap`.
+/// account Microsoft signs in (#410). `protocol` is the account's: it decides
+/// whether Microsoft Graph is asked who signed in (#917). The answer comes
+/// back through `wrap`.
 fn sign_in(
     root: &adw::Bin,
     sender: &ComponentSender<AccountsWindow>,
     settings: OAuthSettings,
+    protocol: Protocol,
     user: Option<String>,
     hint: bool,
     wrap: fn(SignInResult) -> AccountsCmd,
@@ -33,12 +36,12 @@ fn sign_in(
                         let refresh =
                             crate::services::oauth::exchange_code(&settings, &request, &code)?
                                 .refresh_token;
-                        let (name, address, refresh) = crate::services::oauth::microsoft_whoami(
+                        crate::services::oauth::finish_sign_in(
+                            protocol,
                             &settings,
-                            &refresh,
+                            refresh,
                             user.as_deref(),
-                        )?;
-                        Ok((refresh, Some((name, address))))
+                        )
                     })
                     .await
                     .unwrap_or_else(|_| Err("sign-in task failed".into()));
@@ -52,14 +55,7 @@ fn sign_in(
         let r = tokio::task::spawn_blocking(move || {
             let hint = user.as_deref().filter(|_| hint);
             let refresh = crate::services::oauth::run_flow_as(&settings, hint)?.refresh_token;
-            // Microsoft says who signed in, so the account is named
-            // for the mailbox reached (#329).
-            if settings.token_url.contains("microsoftonline") {
-                let (name, address, refresh) =
-                    crate::services::oauth::microsoft_whoami(&settings, &refresh, None)?;
-                return Ok((refresh, Some((name, address))));
-            }
-            Ok((refresh, None))
+            crate::services::oauth::finish_sign_in(protocol, &settings, refresh, None)
         })
         .await
         .unwrap_or_else(|_| Err("sign-in task failed".into()));
@@ -256,7 +252,15 @@ impl AccountsWindow {
         // The address typed so far names the identity broker's
         // account, where one is in charge of sign-ins.
         let user = Some(widgets.form.email_row.text().trim().to_string()).filter(|u| !u.is_empty());
-        sign_in(root, &sender, settings, user, false, AccountsCmd::OAuth);
+        sign_in(
+            root,
+            &sender,
+            settings,
+            form_protocol(widgets),
+            user,
+            false,
+            AccountsCmd::OAuth,
+        );
     }
 
     pub(super) fn on_set_graph_directory(
@@ -300,6 +304,7 @@ impl AccountsWindow {
             root,
             &sender,
             settings,
+            Protocol::Graph,
             user,
             true,
             AccountsCmd::DirectoryConsent,
@@ -347,6 +352,7 @@ impl AccountsWindow {
             root,
             &sender,
             settings,
+            Protocol::Graph,
             user,
             true,
             AccountsCmd::LabelsConsent,
