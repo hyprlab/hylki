@@ -288,25 +288,36 @@ fn preset_index_for_host(host: &str) -> u32 {
 
 /// Dropdown index reflecting an existing account: its OAuth provider (by token
 /// endpoint) for native OAuth accounts, otherwise the matching password provider.
-/// The Microsoft entry stands for Graph: an account on Microsoft's sign-in
-/// over IMAP is a custom one, and would be saved as Graph under it (#917).
 pub(super) fn provider_index_for_account(acc: &AccountConfig) -> u32 {
     if acc.goa_id.is_none() && acc.oauth {
-        let kind = match acc.oauth_settings.as_ref() {
-            Some(s) if s.token_url.contains("googleapis") => ProviderKind::Google,
-            Some(s)
-                if s.token_url.contains("microsoftonline") && acc.protocol == Protocol::Graph =>
-            {
-                ProviderKind::Microsoft
-            }
-            _ => ProviderKind::CustomOAuth,
-        };
-        return kind_index(kind);
+        let (google_client, _) = crate::services::oauth::provider_credentials("google");
+        return kind_index(oauth_kind(acc, &google_client));
     }
     if acc.protocol == Protocol::Jmap {
         return jmap_index(acc);
     }
     preset_index_for_host(&acc.imap_host)
+}
+
+/// The entry a native OAuth account was made under. A built-in entry saves
+/// its own client and protocol, so an account that has others is a custom one
+/// even on the same provider's endpoints (#917): Microsoft's entry stands for
+/// Graph, and Google's for `google_client`, the only client its refresh token
+/// would still work with.
+fn oauth_kind(acc: &AccountConfig, google_client: &str) -> ProviderKind {
+    match acc.oauth_settings.as_ref() {
+        Some(s)
+            if s.token_url.contains("googleapis")
+                && !google_client.is_empty()
+                && s.client_id == google_client =>
+        {
+            ProviderKind::Google
+        }
+        Some(s) if s.token_url.contains("microsoftonline") && acc.protocol == Protocol::Graph => {
+            ProviderKind::Microsoft
+        }
+        _ => ProviderKind::CustomOAuth,
+    }
 }
 
 /// The Incoming Protocol row's entries, in dropdown order. JMAP is not one:
@@ -635,6 +646,18 @@ mod tests {
         };
         assert_eq!(microsoft(Protocol::Graph), ProviderKind::Microsoft);
         assert_eq!(microsoft(Protocol::Imap), ProviderKind::CustomOAuth);
+        // Google's endpoints are the Google entry with its own client only.
+        let own_client = AccountConfig {
+            oauth_settings: Some(OAuthSettings {
+                token_url: "https://oauth2.googleapis.com/token".into(),
+                client_id: "mine".into(),
+                ..Default::default()
+            }),
+            ..oauth.clone()
+        };
+        assert_eq!(oauth_kind(&own_client, "mine"), ProviderKind::Google);
+        assert_eq!(oauth_kind(&own_client, "other"), ProviderKind::CustomOAuth);
+        assert_eq!(oauth_kind(&own_client, ""), ProviderKind::CustomOAuth);
         let goa = AccountConfig {
             goa_id: Some("g".into()),
             imap_host: "imap.mail.yahoo.com".into(),

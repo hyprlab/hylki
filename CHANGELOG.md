@@ -221,6 +221,8 @@
   reported by priyanshuz). The sign-in went through in the browser, then failed
   with "status code 401". The account also stays under Custom (OAuth) when you
   open it again, where it used to turn into a Microsoft 365 / Outlook one.
+- **Fixed: a Custom (OAuth) account on Google's sign-in lost its client ID**
+  when you opened it again and saved. It turned into a Google (Gmail) one.
 - **Fixed: Save did nothing on a Custom (OAuth) account with no email address**.
   The address is now marked as missing.
 
