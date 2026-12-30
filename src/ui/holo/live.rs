@@ -50,12 +50,14 @@ mod sea;
 mod seahorses;
 mod shape;
 mod shoal;
+mod sights;
 mod sky;
 mod space;
 mod squids;
 mod stand;
 mod stroll;
 mod swimmers;
+mod thin;
 mod ultra;
 mod vapor;
 mod watcher;
@@ -201,6 +203,9 @@ pub(super) const ROUND: f32 = 600.0;
 /// A picture is good for this long.
 const REST_MS: u128 = 26;
 const FINE_REST_MS: u128 = 12;
+/// And where there is time for 60 a second. It is less than a frame of such a
+/// screen, or one that comes a little early would go without.
+const QUICK_REST_MS: u128 = 10;
 /// How often it is tried how long a picture takes, and for how long at least.
 /// A card that was idle has to wake up first, which it does by and by.
 const TRIES: u32 = 5;
@@ -464,7 +469,12 @@ impl World {
             // The wind and the waves do with fewer pictures than frames, what
             // flies past does not.
             let rests = self.stands_still(moment);
-            let slow = gone < if self.set.is_fine() { FINE_REST_MS } else { REST_MS } && last.travel == moment.travel;
+            let rest = match self.set.is_fine() {
+                true => FINE_REST_MS,
+                false if self.is_quick(moment) => QUICK_REST_MS,
+                false => REST_MS,
+            };
+            let slow = gone < rest && last.travel == moment.travel;
             if same && (rests || last == moment || slow) {
                 return Ok(());
             }
@@ -479,6 +489,11 @@ impl World {
     /// been tried.
     pub(super) fn stands_still(&self, moment: Moment) -> bool {
         self.tries == TRIES && (self.poor || (self.plenty(moment).still && !is_able()))
+    }
+
+    /// Whether there is time for about 60 pictures a second.
+    pub(super) fn is_quick(&self, moment: Moment) -> bool {
+        self.tries == TRIES && self.plenty(moment).quick
     }
 
     fn plenty(&self, moment: Moment) -> Plenty {

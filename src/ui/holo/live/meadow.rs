@@ -158,7 +158,7 @@ pub(super) struct Meadow {
 
 impl Meadow {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let air = Air { sun: sun(), span: (1.45, 0.98), size: (1664, 704), march: &["#define LEAN\n", AIR, LIES, include_str!("pasture/clouds.frag")], strips: 64.0, exposure: 1.0 };
+        let air = Air { sun: sun(), span: (1.45, 0.98), size: (1664, 704), march: &["#define LEAN\n", AIR, LIES, include_str!("pasture/clouds.frag")], lasts: 3.0, exposure: 1.0 };
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
         let [ground, back, near] = &built.land;
         let plain = include_str!("meadow/plain.frag");

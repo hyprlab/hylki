@@ -8,7 +8,9 @@ use super::super::flock::{gather, Bird};
 use super::super::joints::Pose;
 use super::super::perches::{Lawn, Wood};
 use super::super::shape::{Shape, PARTS};
+use super::super::sights::side_by_side;
 use super::super::sky::program;
+use super::super::thin::thinned;
 use super::{AIR, LIGHT, OVER};
 
 pub(super) struct Built {
@@ -17,8 +19,15 @@ pub(super) struct Built {
 }
 
 impl Built {
-    pub(super) fn new(wood: &Wood, seed: u32) -> Self {
-        Self { flock: gather(wood, &Lawn::new(wood), seed), bodies: Kind::ALL.map(birds::build).to_vec() }
+    /// `by` is how far off a feather may be, seen from as near as they come.
+    pub(super) fn new(wood: &Wood, seed: u32, by: f32) -> Self {
+        let mut bodies = Kind::ALL.map(birds::build).to_vec();
+        let mut all: Vec<&mut Shape> = bodies.iter_mut().flat_map(|b| b.parts.iter_mut().chain([&mut b.skin])).collect();
+        let thin = side_by_side(all.len(), |n| thinned(&*all[n], |_, _| by));
+        for (shape, thin) in all.iter_mut().zip(thin) {
+            **shape = thin;
+        }
+        Self { flock: gather(wood, &Lawn::new(wood), seed), bodies }
     }
 }
 

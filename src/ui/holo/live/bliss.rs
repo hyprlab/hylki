@@ -182,7 +182,7 @@ pub(super) struct Bliss {
 
 impl Bliss {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let air = Air { sun: SUN, span: (1.15, 0.62), size: (2304, 768), march: &[COMMON, DAY, include_str!("clouds.frag")], strips: 30.0, exposure: 1.0 };
+        let air = Air { sun: SUN, span: (1.15, 0.62), size: (2304, 768), march: &[COMMON, DAY, include_str!("clouds.frag")], lasts: 1.0, exposure: 1.0 };
         let dome = include_str!("sky.vert");
         let solid = include_str!("solid.vert");
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);

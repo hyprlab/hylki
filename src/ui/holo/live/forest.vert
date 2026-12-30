@@ -4,6 +4,8 @@ in vec3 aPos3;
 in vec3 aNormal;
 in vec4 aTint;           // what it is, how far across, which leaf, how far along
 uniform mat4 uSee;
+// Drawn twice, first for its depth alone, it has to lie where it lay.
+invariant gl_Position;
 uniform highp sampler2D uPlaces;
 uniform int uFirst;
 uniform float uFlat;     // 1 to be seen from above

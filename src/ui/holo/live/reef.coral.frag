@@ -1,4 +1,5 @@
-// Corals, sponges, rock and sand.
+// Corals, sponges, rock and sand. What of a fan is there reef.cover.frag has
+// said already.
 in vec3 vAt;
 in vec3 vFaces;
 in vec4 vTint;           // how open, made like what, how far out, how young
@@ -107,9 +108,7 @@ void main() {
         open = vTint.x;
         if (how == FAN) {
             vec2 leaf = texture(uLeaves, vTint.xz).rg;
-            // Far off the net is finer than a point: it closes then.
             float shut = smoothstep(0.0040, 0.0110, pixel);
-            if (leaf.r < mix(0.45, 0.24, shut)) discard;
             float thick = leaf.g / max(leaf.r, 0.05);
             // Darker at the foot, and furred with pale polyps toward the edge.
             base = mix(mix(old, most, 0.45 + 0.55 * smoothstep(0.05, 0.55, vTint.w)), young, 0.45 * vTint.w * vTint.w + 0.35 * smoothstep(0.60, 0.95, thick));

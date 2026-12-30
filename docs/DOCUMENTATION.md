@@ -3234,7 +3234,8 @@ screen.
   **Winter Woods** with every twig and its needles, furrowed bark and softer
   shadows; and **Meadow** with every blade and petal, seed heads and taller clouds.
   **Medium** has less of everything, and a simpler
-  reef, forest, island, wood and meadow. **Ultra** has those five as on **High** with smoother
+  reef, forest, island, wood and meadow. It moves at about 60 frames a second where
+  the card has the time, the others at about 30. **Ultra** has those five as on **High** with smoother
   shadows and finer waves, and ray tracing. It is for a strong graphics card and never picked by
   **Automatic**. The other themes look the same on **Ultra** as on **High**. With
   **Resolution** on automatic the scene gets fewer lines when the card cannot keep

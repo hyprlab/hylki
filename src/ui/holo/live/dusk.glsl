@@ -3,6 +3,11 @@
 const vec3 SUNLIGHT = vec3(3.9, 2.05, 0.95);
 const vec3 SKYLIGHT = vec3(0.62, 0.45, 0.62);
 
+// How finely the clouds are marched: the steps through them, and those from
+// each on toward the sun, every one so much longer than the last.
+const int STEPS = 90, LOOKS = 4;
+const float STRIDE = 2.5;
+
 const float BASE = 1500.0, TOP = 2150.0;
 const float WIDE = 8200.0;
 const vec2 WIND = vec2(6.0, 1.5);

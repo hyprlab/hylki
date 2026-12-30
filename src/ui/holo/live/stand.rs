@@ -7,7 +7,7 @@ use super::shape::{cross, unit, Shape, PARTS};
 /// How many places a row of their table holds. Every place takes two of
 /// them: where it is and how it is turned, then its size, its hue or time,
 /// and how much it gives way.
-const ROW: usize = 1024;
+pub(super) const ROW: usize = 1024;
 
 pub(super) type Place = [[f32; 4]; 2];
 
@@ -46,7 +46,8 @@ impl Places {
         self.runs.push((first as i32, (self.all.len() - first) as i32));
     }
 
-    pub(super) fn table(&self, gl: &Gl) -> Result<Table, String> {
+    /// The table's numbers.
+    pub(super) fn values(&self) -> Vec<f32> {
         let rows = self.all.len().div_ceil(ROW).max(1);
         let mut values = vec![0.0; ROW * rows * 2 * 4];
         for (n, place) in self.all.iter().enumerate() {
@@ -55,7 +56,23 @@ impl Places {
                 values[at..at + 4].copy_from_slice(four);
             }
         }
-        gl.table(ROW as i32, rows as i32 * 2, &values, Kept::Fours)
+        values
+    }
+
+    pub(super) fn table(&self, gl: &Gl) -> Result<Table, String> {
+        let values = self.values();
+        gl.table(ROW as i32, (values.len() / ROW / 4) as i32, &values, Kept::Fours)
+    }
+}
+
+/// How much there is to be of a kind of which there are so many, where all
+/// has `part`. Of kinds there are few of none are left out unless there is no
+/// card at all.
+pub(super) fn share(count: usize, part: f32, software: bool) -> f32 {
+    match count {
+        41.. => part,
+        5.. if software => 0.15,
+        _ => 1.0,
     }
 }
 
@@ -94,8 +111,7 @@ impl Stand {
     }
 
     /// Draw them all with the program `u` is of, once it has their places.
-    /// Of kinds there are many of, only `part`; of the others none are left
-    /// out unless there is no card at all.
+    /// Of kinds there are many of, only `part`.
     pub(super) fn draw(&self, gl: &Gl, u: &Uniforms, part: f32) {
         self.draw_some(gl, u, part, |_| true);
     }
@@ -104,11 +120,7 @@ impl Stand {
     pub(super) fn draw_some(&self, gl: &Gl, u: &Uniforms, part: f32, wanted: impl Fn(usize) -> bool) {
         for (_, (mesh, (first, count))) in self.meshes.iter().zip(&self.runs).enumerate().filter(|(n, _)| wanted(*n)) {
             u.i("uFirst", *first);
-            let part = match *count {
-                41.. => part,
-                5.. if gl.software => 0.15,
-                _ => 1.0,
-            };
+            let part = share(*count as usize, part, gl.software);
             gl.draw_many(mesh, (*count as f32 * part).ceil() as i32);
         }
     }

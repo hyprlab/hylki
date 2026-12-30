@@ -14,7 +14,8 @@ use super::islet::{self, land};
 use super::leaves;
 use super::shape::{faces, ridged, rough, step, Dice, Shape, PARTS, V3};
 use super::sky::{program, Air, Sky, COMMON};
-use super::stand::{Place, Places};
+use super::sights::{both, upright, From, Sights, Sorted};
+use super::stand::{Crowd, Place, Stand};
 use super::{clouds, Frame, Ready, Set, POOR};
 
 const DUSK: &str = include_str!("dusk.glsl");
@@ -68,27 +69,30 @@ const CELLS: usize = 640;
 
 /// The part of the beach that shadows are kept for: corner and size.
 const SHADED: [f32; 4] = [-85.0, -6.0, 105.0, 200.0];
+const SHADE_SIZE: (i32, i32) = (1024, 1536);
+/// How many pictures they are good for: palms are slow.
+const RENEWED: u32 = 8;
 
 pub(super) struct Built {
     sand: Shape,
     islet: Shape,
     water: Shape,
     heads: Shape,
-    plants: Vec<Shape>,
-    planted: Places,
-    garden: Garden,
+    plants: Sorted,
+    /// The same for their shadows and what the water mirrors.
+    rough: Crowd,
+    rock: Shape,
+    corals: Sorted,
+    dark: Vec<f32>,
     heights: Vec<f32>,
     block: Vec<u8>,
 }
 
 /// The palms, the thicket behind them and what lies before it.
-fn plant() -> (Vec<Shape>, Places) {
+fn plant() -> Crowd {
     let mut dice = Dice::new(77);
-    let (mut shapes, mut places) = (Vec::new(), Places::default());
-    let mut set = |shape: Shape, run: Vec<Place>| {
-        shapes.push(shape);
-        places.add(run);
-    };
+    let mut crowd = Crowd::default();
+    let mut set = |shape: Shape, run: Vec<Place>| crowd.add(shape, run);
     let stand = |x: f32, y: f32, turn: f32, size: f32, time: f32| [[x, y, land(x, y) - 0.03, turn], [size, time, 1.0, 0.0]];
     set(palm(1, 7.6, 0.44, NEAR), vec![stand(-10.6, 17.5, 0.22, 1.0, 0.0), stand(-27.0, 47.0, 0.15, 1.05, 2.0)]);
     set(palm(2, 10.0, 0.20, NEAR), vec![stand(-14.6, 21.5, 0.55, 1.0, 1.1), stand(-25.5, 38.0, -0.3, 1.08, 4.0)]);
@@ -140,7 +144,7 @@ fn plant() -> (Vec<Shape>, Places) {
     set(thicket(14, 330, (1.6, 1.3), 0.34), islet::bushes().into_iter().map(|(x, y, turn, size, time)| low(x, y, turn, size, time)).collect());
     let all = litter(bed, shore);
     set(all, vec![[[0.0; 4], [1.0, 0.0, 0.35, 1.0]]]);
-    (shapes, places)
+    crowd
 }
 
 /// The hills across the water.
@@ -169,7 +173,8 @@ impl Built {
     pub(super) fn new() -> Self {
         std::thread::scope(|s| {
             let block = s.spawn(clouds::block);
-            let heads = s.spawn(headlands);
+            let from = From::new(&eye(1.0));
+            let heads = s.spawn(move || from.ground(&headlands()));
             let plants = s.spawn(plant);
             let heights = s.spawn(|| {
                 let part = |c: usize| (c as f32 + 0.5) / CELLS as f32 * FIELD;
@@ -177,28 +182,35 @@ impl Built {
             });
             let garden = s.spawn(Garden::new);
             // Closer meshed the nearer it is, and where the water ends.
-            let islet = s.spawn(|| islet::sand(|inland| [inland, 0.0, 0.0, 0.0]));
-            let sand = Shape::sheet(340, 300, |s, t| {
+            let islet = s.spawn(move || from.ground(&islet::sand(|inland| [inland, 0.0, 0.0, 0.0])));
+            let sand = s.spawn(move || from.ground(&Shape::sheet(340, 300, |s, t| {
                 let y = -8.0 + 330.0 * t * (0.12 + 0.88 * t);
                 let s = s * 2.0 - 1.0;
                 let x = shore(y) + s * (0.10 + 0.90 * s * s) * (190.0 + 0.4 * y);
                 ([x, y, bed(x, y)], faces(bed, x, y, 0.25), [shore(y) - x, 0.0, 0.0, 0.0])
-            });
+            })));
             let water = Shape::sheet(150, 260, |s, t| {
                 let y = -6.0 + 130.0 * t + 9000.0 * t.powi(7);
                 let x = (s * 2.0 - 1.0) * (60.0 + 1.7 * y.max(0.0));
                 let runs = (shore(y + 0.5) - shore(y - 0.5)).clamp(-3.0, 3.0);
                 ([x, y, 0.0], [0.0, 0.0, 1.0], [(x - shore(y)) * 0.86, runs, 0.0, 0.0])
             });
-            let (plants, planted) = plants.join().expect("the palms");
+            let plants = plants.join().expect("the palms");
+            let garden = garden.join().expect("the reef");
+            let stones = garden.rock;
+            let rock = s.spawn(move || from.ground(&stones));
+            let (plants, rough) = both(&plants, from, upright, 0.6 * SHADED[2] / SHADE_SIZE.0 as f32);
+            let corals = Crowd { kinds: garden.shapes, places: garden.places };
             Self {
-                sand,
+                sand: sand.join().expect("the sand"),
                 islet: islet.join().expect("the small island"),
                 water,
                 heads: heads.join().expect("the headlands"),
                 plants,
-                planted,
-                garden: garden.join().expect("the reef"),
+                rough,
+                rock: rock.join().expect("the rocks"),
+                corals: Sorted::new(&corals, from, upright),
+                dark: garden.dark,
                 heights: heights.join().expect("the bed"),
                 block: block.join().expect("the clouds"),
             }
@@ -215,11 +227,12 @@ pub(super) struct Lagoon {
     head: Program,
     water: Program,
     beams: Program,
+    /// Puts them over the picture.
+    over: Program,
     meshes: [Mesh; 5],
-    plants: Vec<Mesh>,
-    planted: (Table, Vec<(i32, i32)>),
-    corals: Vec<Mesh>,
-    reef: (Table, Vec<(i32, i32)>),
+    plants: Sights,
+    rough: Stand,
+    corals: Sights,
     heights: Table,
     /// Below which height the reef's own shadow lies.
     dark: Table,
@@ -228,6 +241,8 @@ pub(super) struct Lagoon {
     under: Option<Canvas>,
     mirror: Option<Canvas>,
     shade: Canvas,
+    /// The light in the air, which is as soft as a small picture is.
+    haze: Option<Canvas>,
     taken: u32,
 }
 
@@ -236,10 +251,9 @@ const OWN: u32 = 3;
 
 impl Lagoon {
     pub(super) fn new(gl: &Gl, built: &Built) -> Result<Self, String> {
-        let air = Air { sun: sun(), span: (1.15, 0.72), size: (2048, 768), march: &[COMMON, DUSK, include_str!("clouds.frag")], strips: 30.0, exposure: 0.52 };
+        let air = Air { sun: sun(), span: (1.15, 0.72), size: (2048, 768), march: &[COMMON, DUSK, include_str!("clouds.frag")], lasts: 3.0, exposure: 0.52 };
         let (dome, solid) = (include_str!("sky.vert"), include_str!("solid.vert"));
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
-        let all = |shapes: &[Shape]| shapes.iter().map(mesh).collect::<Result<Vec<_>, _>>();
         Ok(Self {
             sky: Sky::new(gl, air, &built.block)?,
             dome: program(gl, "sky", &[dome], &[COMMON, DUSK, include_str!("sky.frag")])?,
@@ -249,16 +263,17 @@ impl Lagoon {
             head: program(gl, "headland", &[solid], &[COMMON, DUSK, LAGOON, include_str!("headland.frag")])?,
             water: program(gl, "water", &[COMMON, DUSK, LAGOON, include_str!("water.vert")], &[COMMON, DUSK, LAGOON, include_str!("water.frag")])?,
             beams: program(gl, "beams", &[dome], &[COMMON, DUSK, include_str!("beams.frag")])?,
-            meshes: [mesh(&built.sand)?, mesh(&built.heads)?, mesh(&built.water)?, mesh(&built.garden.rock)?, mesh(&built.islet)?],
-            plants: all(&built.plants)?,
-            planted: (built.planted.table(gl)?, built.planted.runs.clone()),
-            corals: all(&built.garden.shapes)?,
-            reef: (built.garden.places.table(gl)?, built.garden.places.runs.clone()),
-            dark: gl.table(garden::CAST.0 as i32, garden::CAST.1 as i32, &built.garden.dark, Kept::Smooth)?,
+            over: program(gl, "over", &[include_str!("../full.vert")], &[include_str!("copy.frag")])?,
+            meshes: [mesh(&built.sand)?, mesh(&built.heads)?, mesh(&built.water)?, mesh(&built.rock)?, mesh(&built.islet)?],
+            plants: Sights::new(gl, &built.plants)?,
+            rough: Stand::new(gl, &built.rough)?,
+            corals: Sights::new(gl, &built.corals)?,
+            dark: gl.table(garden::CAST.0 as i32, garden::CAST.1 as i32, &built.dark, Kept::Smooth)?,
             heights: gl.table(CELLS as i32, CELLS as i32, &built.heights, Kept::Smooth)?,
             under: None,
             mirror: None,
-            shade: gl.canvas(1024, 1536, 1)?,
+            shade: gl.canvas(SHADE_SIZE.0, SHADE_SIZE.1, 1)?,
+            haze: None,
             taken: 0,
         })
     }
@@ -277,33 +292,39 @@ impl Lagoon {
     /// The palms and bushes, as they stand or `flat` on the sand.
     fn draw_plants(&self, frame: &Frame, mirrored: bool, flat: bool) {
         let u = self.with(frame, &self.leaf, mirrored);
-        u.table("uPlaces", OWN + 1, self.planted.0).f("uFlat", f32::from(u8::from(flat)));
-        for (mesh, (first, count)) in self.plants.iter().zip(&self.planted.1) {
-            u.i("uFirst", *first);
-            // Among so many bushes a third is not missed.
-            let some = if *count > 100 { frame.plenty.detail.max(0.35) } else { 1.0 };
-            frame.gl.draw_many(mesh, (*count as f32 * some) as i32);
+        u.f("uFlat", f32::from(u8::from(flat)));
+        // Among so many bushes a third is not missed.
+        let some = frame.plenty.detail.max(0.35);
+        if mirrored || flat {
+            self.rough.show(&u, OWN + 1);
+            self.rough.draw(frame.gl, &u, some);
+        } else {
+            self.plants.show(&u, OWN + 1);
+            self.plants.draw(frame.gl, &u, some);
         }
     }
 
     fn draw_land(&self, frame: &Frame, mirrored: bool) {
-        self.with(frame, &self.head, mirrored);
-        frame.gl.draw(&self.meshes[1]);
+        // What is in front first, so that the rest is only lit where it shows.
+        self.draw_plants(frame, mirrored, false);
         let u = self.with(frame, &self.sand, mirrored);
         u.picture("uShade", OWN + 1, Some(&self.shade.picture));
         frame.gl.draw(&self.meshes[0]);
         frame.gl.draw(&self.meshes[4]);
-        self.draw_plants(frame, mirrored, false);
+        self.with(frame, &self.head, mirrored);
+        frame.gl.draw(&self.meshes[1]);
     }
 
     /// Draw what the water shows of the bottom, and what it mirrors.
     fn draw_seen_in_water(&mut self, frame: &Frame) -> Result<(), String> {
         let gl = frame.gl;
         let (w, h) = frame.size;
-        super::fit(gl, &mut self.under, w, h, 1)?;
+        // The water bends and blurs it, so it can do with fewer points.
+        let less = |side: i32| (side as f32 * 0.7) as i32;
+        super::fit(gl, &mut self.under, less(w).max(8), less(h).max(8), 1)?;
         super::fit(gl, &mut self.mirror, (w / 2).max(4), (h / 2).max(4), 1)?;
         let (Some(under), Some(mirror)) = (&self.under, &self.mirror) else { return Ok(()) };
-        if self.taken.is_multiple_of(4) {
+        if self.taken.is_multiple_of(RENEWED) {
             gl.onto(&self.shade);
             // SAFETY: plain state on the current context.
             unsafe { gl.raw.disable(glow::DEPTH_TEST) };
@@ -314,15 +335,14 @@ impl Lagoon {
         }
         gl.onto(under);
         let u = self.with(frame, &self.bottom, false);
-        u.table("uPlaces", OWN + 1, self.reef.0).table("uDark", OWN + 2, self.dark).v4("uWedge", garden::WEDGE).v3("uDown", garden::DOWN).i("uFirst", -1);
+        self.corals.show(&u, OWN + 1);
+        u.table("uDark", OWN + 2, self.dark).v4("uWedge", garden::WEDGE).v3("uDown", garden::DOWN);
+        // The nearest come first, and are the last to be left out.
+        self.corals.draw(gl, &u, frame.plenty.detail);
+        u.i("uFirst", -1);
+        gl.draw(&self.meshes[3]);
         // Not the small island's foot: from so low the water shows none of it.
         gl.draw(&self.meshes[0]);
-        gl.draw(&self.meshes[3]);
-        for (mesh, (first, count)) in self.corals.iter().zip(&self.reef.1) {
-            u.i("uFirst", *first);
-            // The nearest come first, and are the last to be left out.
-            gl.draw_many(mesh, (*count as f32 * frame.plenty.detail) as i32);
-        }
         gl.settle(under);
         gl.onto(mirror);
         // The dearest part of it all, and the least missed.
@@ -346,14 +366,22 @@ impl Set for Lagoon {
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
         self.sky.go_on(frame);
+        self.plants.look(gl, &frame.eye);
+        self.corals.look(gl, &frame.eye);
         // SAFETY: plain state on the current context.
         unsafe { gl.raw.enable(glow::DEPTH_TEST) };
         self.draw_seen_in_water(frame)?;
         self.taken = self.taken.wrapping_add(1);
 
-        gl.onto(picture);
+        super::fit(gl, &mut self.haze, (frame.size.0 / 3).max(4), (frame.size.1 / 3).max(4), 0)?;
+        let Some(haze) = &self.haze else { return Ok(()) };
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
+        gl.onto(haze);
+        self.with(frame, &self.beams, false);
+        gl.draw(&self.sky.square);
+
+        gl.onto(picture);
         self.with(frame, &self.dome, false);
         gl.draw(&self.sky.square);
         // SAFETY: as above.
@@ -374,23 +402,26 @@ impl Set for Lagoon {
             gl.raw.disable(glow::DEPTH_TEST);
             gl.raw.blend_func(glow::ONE, glow::ONE_MINUS_SRC_COLOR);
         }
-        self.with(frame, &self.beams, false);
+        gl.use_program(&self.over).v4("uPart", [0.0, 0.0, 1.0, 1.0]).picture("uFrom", 0, Some(&haze.picture));
         gl.draw(&self.sky.square);
         Ok(())
     }
 
     fn close(self: Box<Self>, gl: &Gl) {
         self.sky.close(gl);
-        for p in [self.dome, self.bottom, self.sand, self.leaf, self.head, self.water, self.beams] {
+        for p in [self.dome, self.bottom, self.sand, self.leaf, self.head, self.water, self.beams, self.over] {
             gl.drop_program(p);
         }
-        for m in self.meshes.into_iter().chain(self.plants).chain(self.corals) {
+        for m in self.meshes {
             gl.drop_mesh(m);
         }
-        for t in [self.planted.0, self.reef.0, self.heights, self.dark] {
+        self.plants.close(gl);
+        self.rough.close(gl);
+        self.corals.close(gl);
+        for t in [self.heights, self.dark] {
             gl.drop_table(t);
         }
-        for c in [self.under, self.mirror, Some(self.shade)].into_iter().flatten() {
+        for c in [self.under, self.mirror, self.haze, Some(self.shade)].into_iter().flatten() {
             gl.drop_canvas(c);
         }
     }
@@ -410,14 +441,14 @@ mod tests {
 
     #[test]
     fn palms_stand_on_land() {
-        let (shapes, planted) = plant();
-        assert_eq!(shapes.len(), planted.runs.len());
-        assert!(planted.all.iter().all(|[at, how]| at[2] > 0.2 || how[3] == 1.0));
+        let Crowd { kinds, places } = plant();
+        assert_eq!(kinds.len(), places.runs.len());
+        assert!(places.all.iter().all(|[at, how]| at[2] > 0.2 || how[3] == 1.0));
     }
 
     #[test]
     fn no_palm_stands_before_the_eye() {
-        let (_, planted) = plant();
+        let planted = plant().places;
         let [x, y, _] = eye(1.6).at;
         assert!(planted.all.iter().all(|[at, how]| how[3] == 1.0 || (at[0] - x).hypot(at[1] - y) > 6.0));
     }

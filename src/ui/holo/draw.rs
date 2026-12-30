@@ -390,6 +390,11 @@ impl Painter {
         self.rooms.iter().any(|r| r.place == place && r.stands_still(moment))
     }
 
+    /// Whether there is time for about 60 pictures of `place` a second.
+    pub(super) fn is_quick(&self, place: Place, moment: Moment) -> bool {
+        self.rooms.iter().any(|r| r.place == place && r.is_quick(moment))
+    }
+
     /// Clear every place off the card but this one.
     pub(super) fn keep_room(&mut self, place: Place) {
         while let Some(at) = self.rooms.iter().position(|r| r.place != place) {

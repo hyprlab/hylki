@@ -22,7 +22,8 @@ use super::sea::{jelly, manta, squid};
 use super::seahorses::seahorse;
 use super::shape::{faces, mix, rough, step, unit, Dice, Shape, PARTS};
 use super::sky::program;
-use super::stand::{Crowd, Place, Stand};
+use super::sights::{both, From, Sights, Sorted};
+use super::stand::{stands, Crowd, Place, Stand};
 use super::swimmers::{self, shark, turtle};
 use super::{Frame, Ready, Set, POOR};
 
@@ -297,7 +298,9 @@ pub(super) fn animals(grain: usize) -> [Shape; SHAPES] {
 }
 
 pub(super) struct Built {
-    crowd: Crowd,
+    sorted: Sorted,
+    /// The same for the shade.
+    rough: Crowd,
     ground: Ground,
     bed: Shape,
     animals: [Shape; SHAPES],
@@ -318,20 +321,29 @@ impl Built {
                 ([x, y, bed(x, y)], faces(bed, x, y, 0.08), [1.0, 0.0, 0.0, 0.0])
             });
             let (crowd, ground) = crowd.join().expect("the corals");
-            Self { crowd, ground, bed: sand, animals: animals(1), block: block.join().expect("the block"), leaves: leaves.join().expect("the fans") }
+            let from = From::new(&eye(1.0));
+            let (sorted, rough) = both(&crowd, from, stands, SHADED[2] / SHADE_SIDE as f32);
+            Self { sorted, rough, ground, bed: from.ground(&sand), animals: animals(1), block: block.join().expect("the block"), leaves: leaves.join().expect("the fans") }
         })
     }
+}
+
+fn eye(room: f32) -> Eye {
+    Eye::new(EYE, 0.0, 0.10, 54.0_f32.to_radians(), room)
 }
 
 pub(super) struct Reef {
     block: Table,
     leaves: Table,
-    stand: Stand,
+    sights: Sights,
+    rough: Stand,
     bed: Mesh,
     animals: Vec<Mesh>,
     square: Mesh,
     blue: Program,
     coral: Program,
+    /// Where it is, which is found out first.
+    cover: Program,
     above: Program,
     animal: Program,
     beams: Program,
@@ -351,12 +363,14 @@ impl Reef {
         Ok(Self {
             block: gl.block(SIDE as i32, &built.block)?,
             leaves: gl.sheet(2 * LEAF_SIDE as i32, LEAF_SIDE as i32, &built.leaves)?,
-            stand: Stand::new(gl, &built.crowd)?,
+            sights: Sights::new(gl, &built.sorted)?,
+            rough: Stand::new(gl, &built.rough)?,
             bed: mesh(&built.bed)?,
             animals: built.animals.iter().map(mesh).collect::<Result<_, _>>()?,
             square: gl.grid(1)?,
             blue: over("the blue", sees, include_str!("reef.blue.frag"))?,
             coral: over("coral", grows, include_str!("reef.coral.frag"))?,
+            cover: over("reef cover", grows, include_str!("reef.cover.frag"))?,
             above: over("reef shade", grows, include_str!("forest.above.frag"))?,
             animal: program(gl, "animals", &[SWIMMERS, MOVES], &[OVER, SEA, SWIMMERS, COATS])?,
             beams: over("reef beams", sees, include_str!("reef.beams.frag"))?,
@@ -382,18 +396,25 @@ impl Reef {
         u
     }
 
-    fn draw_reef(&self, frame: &Frame, u: &Uniforms) {
-        self.stand.show(u, 2);
+    /// The bed and what stands on it, in full or as the `shade` has it.
+    fn draw_reef(&self, frame: &Frame, u: &Uniforms, shade: bool) {
         u.table("uLeaves", 3, self.leaves);
         u.i("uFirst", -1);
-        frame.gl.draw(&self.bed);
-        self.stand.draw(frame.gl, u, frame.plenty.detail);
+        if shade {
+            self.rough.show(u, 2);
+            frame.gl.draw(&self.bed);
+            self.rough.draw(frame.gl, u, frame.plenty.detail);
+        } else {
+            self.sights.show(u, 2);
+            frame.gl.draw(&self.bed);
+            self.sights.draw(frame.gl, u, frame.plenty.detail);
+        }
     }
 }
 
 impl Set for Reef {
     fn eye(&self, room: f32) -> Eye {
-        Eye::new(EYE, 0.0, 0.10, 54.0_f32.to_radians(), room)
+        eye(room)
     }
 
     fn ready(&mut self, _: &Frame) -> Result<Ready, String> {
@@ -402,6 +423,7 @@ impl Set for Reef {
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
+        self.sights.look(gl, &frame.eye);
         let gone = self.secs.map_or(0.0, |was| (frame.secs - was).clamp(0.0, 0.5));
         self.secs = Some(frame.secs);
         self.guests.go_on(gone);
@@ -416,7 +438,7 @@ impl Set for Reef {
             gl.onto(&self.shade);
             let u = self.with(frame, &self.above);
             u.f("uFlat", 1.0);
-            self.draw_reef(frame, &u);
+            self.draw_reef(frame, &u, true);
             gl.settle(&self.shade);
         }
         self.taken = self.taken.wrapping_add(1);
@@ -426,10 +448,19 @@ impl Set for Reef {
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
         self.with(frame, &self.blue);
         gl.draw(&self.square);
+        // Where it all is first, then the light on what is seen of it.
+        for (program, first) in [(&self.cover, true), (&self.coral, false)] {
+            // SAFETY: as above.
+            unsafe {
+                gl.raw.enable(glow::DEPTH_TEST);
+                gl.raw.color_mask(!first, !first, !first, !first);
+                gl.raw.depth_func(if first { glow::LESS } else { glow::EQUAL });
+            }
+            let u = self.with(frame, program);
+            self.draw_reef(frame, &u, false);
+        }
         // SAFETY: as above.
-        unsafe { gl.raw.enable(glow::DEPTH_TEST) };
-        let u = self.with(frame, &self.coral);
-        self.draw_reef(frame, &u);
+        unsafe { gl.raw.depth_func(glow::LESS) };
         let u = self.with(frame, &self.animal);
         u.table("uPlaces", 2, self.places);
         for (shape, (mesh, (first, count))) in self.animals.iter().zip(runs).enumerate() {
@@ -465,13 +496,14 @@ impl Set for Reef {
     }
 
     fn close(self: Box<Self>, gl: &Gl) {
-        for p in [self.blue, self.coral, self.above, self.animal, self.beams] {
+        for p in [self.blue, self.coral, self.cover, self.above, self.animal, self.beams] {
             gl.drop_program(p);
         }
         for m in self.animals.into_iter().chain([self.bed, self.square]) {
             gl.drop_mesh(m);
         }
-        self.stand.close(gl);
+        self.sights.close(gl);
+        self.rough.close(gl);
         gl.drop_table(self.block);
         gl.drop_table(self.leaves);
         gl.drop_table(self.places);

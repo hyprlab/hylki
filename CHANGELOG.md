@@ -39,7 +39,8 @@
   **Settings → Holo Mode** or from the handle on the top edge of the mode itself:
   the new scene spreads out from there behind a wave of light. **Resolution**
   and **Quality** fit it to the graphics card by themselves, at 1080p at most, or
-  as you choose there, where the **Settings** tile leads to the rest. An icon
+  as you choose there, where the **Settings** tile leads to the rest. On **Medium**
+  the scenes move at 60 frames a second. An icon
   marks the scenes that are made for Ultra. **Use Holo Mode** in Settings turns
   the whole mode off, with its button and shortcut.
   A computer that is too slow for a scene shows a picture of it. To save power, a

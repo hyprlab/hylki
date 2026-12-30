@@ -13,32 +13,33 @@ float kept(vec2 at) {
 
 // How much of the sun gets past the wood to a place, and how much of it still does a hand
 // deep in snow. Its shadows are softer the further off what throws them is, and
-// never harder than `least`, in meters.
-vec2 past_wood(vec3 p, float least) {
+// never harder than `least`, in meters. So many
+// `looks` it takes: few will do among needles, and on bare snow they show.
+vec2 past_wood(vec3 p, float least, int looks) {
     vec3 s = from_sun(p + SUN * 0.035);
     vec2 rim = abs(s.xy - 0.5);
     float in_ = smoothstep(0.495, 0.45, max(rim.x, rim.y));
     if (in_ == 0.0) return vec2(0.55);
     // Turned a little from point to point, or the edge of each look shows.
     float start = 0.7 + 0.40 * hashed(gl_FragCoord.xy), gap = 0.0, some = 0.0;
-    for (int i = 0; i < 5; i++) {
-        float a = start + float(i) * 2.4, r = 0.03 + 0.055 * float(i);
+    for (int i = 0; i < 4; i++) {
+        float a = start + float(i) * 2.4, r = 0.03 + 0.073 * float(i);
         float d = (kept(s.xy + r * vec2(cos(a), sin(a)) / uShaded.zw) - s.z) * 100.0;
         if (d > 0.0) { gap += d; some += 1.0; }
     }
     float wide = least + (some > 0.0 ? 0.015 * gap / some : 0.0);
     vec2 sum = vec2(0.0);
-    for (int i = 0; i < 16; i++) {
-        float n = float(i), a = start + n * 2.39996, r = wide * sqrt((n + 0.5) / 16.0);
+    for (int i = 0; i < looks; i++) {
+        float n = float(i), a = start + n * 2.39996, r = wide * sqrt((n + 0.5) / float(looks));
         float d = (kept(s.xy + r * vec2(cos(a), sin(a)) / uShaded.zw) - s.z) * 100.0;
         sum += 1.0 - smoothstep(vec2(0.0), vec2(0.05, 0.20), vec2(d));
     }
-    return mix(vec2(0.55), sum / 16.0, in_);
+    return mix(vec2(0.55), sum / float(looks), in_);
 }
 
 // The same past the wood and the birds in it.
-vec2 sun_at(vec3 p, float least) {
-    return past_wood(p, least) * past_birds(p, 0.004, 6.2831853 * hashed(gl_FragCoord.xy));
+vec2 sun_at(vec3 p, float least, int looks) {
+    return past_wood(p, least, looks) * past_birds(p, 0.004, 6.2831853 * hashed(gl_FragCoord.xy));
 }
 
 // What a level white place gets of the sun.

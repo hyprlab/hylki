@@ -38,7 +38,7 @@ void main() {
     // Only what is a sheet has a back: at the rim of a thin round thing a
     // point may face away by no more than chance.
     if (dot(n, dir) > 0.0 && (kind == NEEDLE || kind == SPRAY || kind == STRAW || kind == LEAF)) n = -n;
-    vec2 sunny = sun_at(vAt, 0.022);
+    vec2 sunny = sun_at(vAt, 0.022, 8);
     float fine = grain(vHere * 2.7).g, sun = sunny.x, through = 0.0;
     vec3 light, base;
     if (kind == SNOW) {

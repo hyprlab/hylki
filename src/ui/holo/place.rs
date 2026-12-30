@@ -210,6 +210,11 @@ impl Room {
         self.world.as_ref().map_or(self.photo.is_some(), |world| world.stands_still(moment))
     }
 
+    /// Whether its card has time for about 60 pictures of it a second.
+    pub(super) fn is_quick(&self, moment: Moment) -> bool {
+        self.world.as_ref().is_some_and(|world| world.is_quick(moment))
+    }
+
     /// Get the photo, if it is to show and is not there.
     fn hang_photo(&mut self, gl: &Gl, moment: Moment) -> Result<(), String> {
         if !self.asked && self.stands_still(moment) {

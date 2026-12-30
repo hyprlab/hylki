@@ -18,7 +18,7 @@ void main() {
     vec3 left = exp(-way * vec3(2.3, 1.75, 1.65));
     vec3 light = vec3(0.010, 0.019, 0.022) * around(vec3(0.0, 0.0, 1.0)) * (1.0 - left);
     light = mix(light, c, back);
-    float sun = sun_at(vAt, 0.05).x;
+    float sun = sun_at(vAt, 0.05, 8).x;
     light += SUNBEAM * uBright * sun * back * min(pow(max(dot(reflect(dir, n), SUN), 0.0), 420.0) * 60.0, 40.0);
     // Where it meets the bank there is a thin bright line of it.
     float rim = smoothstep(0.025, 0.0, way) * 0.30, hides = 1.0 - (1.0 - back) * dot(left, vec3(0.333)) * (1.0 - rim);

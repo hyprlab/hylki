@@ -14,6 +14,9 @@ pub(super) const TOO_HEAVY: f32 = 3.0 * BUDGET;
 /// A card slower than this, with as little as there is, gets a picture that
 /// stands still.
 const TOO_SLOW: f32 = 45.0;
+/// One of Medium that takes no longer than this comes with every frame of a
+/// screen that shows 60 a second, and leaves the window room for its own work.
+const QUICK: f32 = 10.0;
 /// The lines a picture has at most by itself, however many the screen has.
 const LINES: f32 = 1080.0;
 
@@ -43,6 +46,8 @@ pub(super) struct Plenty {
     pub(super) detail: f32,
     /// One picture is all there is time for.
     pub(super) still: bool,
+    /// There is time for about 60 a second.
+    pub(super) quick: bool,
 }
 
 /// How much of everything Medium has.
@@ -52,7 +57,7 @@ const MEDIUM: f32 = 0.60;
 const LEAST: f32 = 0.5;
 
 /// What a card that is no card at all has to make do with.
-pub(super) const POOR: Plenty = Plenty { scale: 0.4, detail: 0.12, still: true };
+pub(super) const POOR: Plenty = Plenty { scale: 0.4, detail: 0.12, still: true, quick: false };
 
 /// Of the window's pixels a side, for so many lines at most. On a window that
 /// stands upright they run the other way.
@@ -63,7 +68,7 @@ fn fitted((w, h): (i32, i32), lines: f32) -> f32 {
 impl Plenty {
     /// Everything there is: what the card is tried with.
     pub(super) fn all(size: (i32, i32)) -> Self {
-        Self { scale: fitted(size, LINES), detail: 1.0, still: false }
+        Self { scale: fitted(size, LINES), detail: 1.0, still: false, quick: false }
     }
 
     /// For a card that is too slow for any more, whatever is asked for.
@@ -91,11 +96,13 @@ impl Plenty {
         let ms = cost.ms * pixels / cost.pixels.max(1.0) * (0.4 + 0.6 * detail);
         let over = (if ultra { ULTRA_BUDGET } else { BUDGET } / ms.max(0.01)).min(1.0);
         let finer = if by_itself { over.sqrt().max(LEAST) } else { 1.0 };
+        let ms = ms * finer * finer;
         Self {
             scale: scale * finer,
             detail,
+            quick: detail < 1.0 && ms <= QUICK,
             // Who chose both wants it to move all the same.
-            still: (by_itself || wants.quality == HoloQuality::Auto) && ms * finer * finer > TOO_SLOW,
+            still: (by_itself || wants.quality == HoloQuality::Auto) && ms > TOO_SLOW,
         }
     }
 
@@ -148,6 +155,24 @@ mod tests {
         assert!(ultra.scale >= high.scale && ultra.scale <= 0.5 && ultra.detail == 1.0);
         // Never more than there is on the screen.
         assert_eq!(Plenty::of(wants(R::P1440, Q::High), slow, (1400, 900)).scale, 1.0);
+    }
+
+    #[test]
+    fn medium_moves_at_60_where_there_is_time() {
+        use HoloQuality as Q;
+        use HoloResolution as R;
+        let cost = |ms| Cost { ms, pixels: FULL_HD, slow: false };
+        let quick = |resolution, quality, ms| Plenty::of(wants(resolution, quality), cost(ms), (1920, 1080)).quick;
+        assert!(quick(R::Auto, Q::Medium, 2.0) && quick(R::Native, Q::Medium, 2.0));
+        // A slower card has fewer pixels first, and then fewer pictures.
+        assert!(quick(R::Auto, Q::Medium, 30.0) && !quick(R::Native, Q::Medium, 30.0));
+        assert!(!quick(R::Auto, Q::Medium, 80.0));
+        for quality in [Q::Auto, Q::High, Q::Ultra] {
+            assert!(!quick(R::Auto, quality, 2.0), "{quality:?}");
+        }
+        // Automatic is Medium on a slow card.
+        assert!(Plenty::of(Wants::default(), Cost { slow: true, ..cost(22.0) }, (1920, 1080)).quick);
+        assert!(!Plenty::poor((1920, 1080)).quick);
     }
 
     #[test]

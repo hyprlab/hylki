@@ -40,14 +40,23 @@ const LONGEST_FRAME_MS: f32 = 33.0;
 /// When on the way in the reader, laid out on its sheet by then, is
 /// photographed for the sheet that is still flying.
 const FACE_AT_MS: f32 = 360.0;
-/// The stars and lights at rest are drawn again after this long.
-const DRIFT_FRAME_US: i64 = 30_000;
+/// A place at rest is drawn again after about this long.
+const DRIFT_FRAME_US: i64 = 33_333;
+/// And after this long where its card has the time.
+const QUICK_FRAME_US: i64 = 16_667;
 /// How long the panes get to draw themselves before they are photographed
 /// on the way out.
 const SETTLE_MS: u64 = 120;
 
 fn rect_of(r: &graphene::Rect) -> Rect {
     Rect::new(r.x(), r.y(), r.width(), r.height())
+}
+
+/// Whether a place that was drawn `ago` is to be drawn with this frame, one
+/// `frame` after the last: the closest to 60 a second where it is quick, or to
+/// 30, of however many the screen shows. They never come quite on time.
+fn is_due(ago: i64, frame: i64, quick: bool) -> bool {
+    ago + frame / 2 >= if quick { QUICK_FRAME_US } else { DRIFT_FRAME_US }
 }
 
 /// How much slower than life the film runs, for looking at it.
@@ -674,8 +683,7 @@ impl HoloStage {
         // One place turning into another has every frame, and so has flying.
         let flying = inner.scene.borrow().flying();
         draw |= flying || inner.scene.borrow().turning();
-        // Slow as the stars are, half the frames do for them.
-        draw |= alive && now - inner.drawn.get() >= DRIFT_FRAME_US;
+        draw |= alive && is_due(now - inner.drawn.get(), now - last, self.is_quick());
 
         if !moving {
             // Pages of sheets long walked past would pile up on the card.
@@ -877,4 +885,31 @@ impl HoloStage {
 
     /// How many conversations each way the stage has a use for.
     pub(crate) const REACH: (i32, i32) = (2, DEEPEST);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_quick_place_moves_at_60_on_any_screen() {
+        // How many pictures a second there are of so many frames.
+        let shown = |hertz: i64, quick: bool| {
+            let at = |n: i64| n * 1_000_000 / hertz;
+            let mut drawn = 0;
+            (1..=hertz).filter(|n| {
+                let due = is_due(at(*n) - drawn, at(*n) - at(*n - 1), quick);
+                if due {
+                    drawn = at(*n);
+                }
+                due
+            }).count()
+        };
+        for (hertz, pictures) in [(50, 50), (60, 60), (75, 75), (120, 60), (144, 72), (165, 55), (240, 60)] {
+            assert_eq!(shown(hertz, true), pictures, "{hertz}");
+        }
+        assert_eq!((shown(60, false), shown(120, false)), (30, 30));
+        // One that comes a little early is still the one.
+        assert!(is_due(29_800, 14_900, false) && !is_due(14_900, 14_900, false));
+    }
 }

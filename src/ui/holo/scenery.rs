@@ -176,6 +176,12 @@ impl HoloStage {
         self.with_painter(|p| p.stands_still(place, moment)).unwrap_or(false)
     }
 
+    /// Whether there is time for about 60 pictures of the place a second.
+    pub(super) fn is_quick(&self) -> bool {
+        let (place, moment) = (self.0.scene.borrow().stands_in(), self.moment());
+        self.with_painter(|p| p.is_quick(place, moment)).unwrap_or(false)
+    }
+
     /// Put the next part of the place on the card that the first frame
     /// shows, or none if that takes too long: `change_place` goes on with it
     /// then. Whether it is all there.

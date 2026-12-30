@@ -19,10 +19,10 @@ pub(super) struct Air {
     /// How far the map goes to either side and up, in radians.
     pub(super) span: (f32, f32),
     pub(super) size: (i32, i32),
-    /// What a strip of the map is drawn with, and in how many strips a whole
-    /// one is while the picture moves.
+    /// What a strip of the map is drawn with, and how long a whole one takes
+    /// while the picture moves, in seconds.
     pub(super) march: &'static [&'static str],
-    pub(super) strips: f32,
+    pub(super) lasts: f32,
     /// How much of the light the eye lets in.
     pub(super) exposure: f32,
 }
@@ -38,6 +38,8 @@ pub(super) struct Sky {
     done: u32,
     /// The moment the third is of: all its strips show the same one.
     secs: f32,
+    /// When the last strip was drawn.
+    last: Option<f32>,
     /// Whether the card's speed is known, and too low for more than one
     /// map.
     tried: bool,
@@ -49,6 +51,10 @@ pub(super) const COMMON: &str = include_str!("common.glsl");
 /// What a whole map may take, in milliseconds: a slower card gets smaller
 /// ones.
 const MAP_MS: f32 = 70.0;
+/// The narrowest strip that is worth its while, and the widest that goes with
+/// a picture.
+const NARROWEST: f32 = 1.0 / 60.0;
+const WIDEST: f32 = 1.0 / 30.0;
 /// The smallest they get, a side.
 const LEAST: f32 = 0.28;
 /// A card this slow draws one map and leaves it at that.
@@ -70,6 +76,7 @@ impl Sky {
             drawn: 0.0,
             done: 0,
             secs: 0.0,
+            last: None,
             tried: false,
             hopeless: false,
         })
@@ -155,10 +162,14 @@ impl Sky {
         }
     }
 
-    /// The strip that goes with a picture.
+    /// The strip that goes with a picture, once enough time has gone by for
+    /// one.
     pub(super) fn go_on(&mut self, frame: &Frame) {
-        if !self.hopeless {
-            self.work(frame.gl, frame.secs, 1.0 / self.air.strips);
+        let part = (frame.secs - *self.last.get_or_insert(frame.secs)) / self.air.lasts;
+        // One ray takes the card as long as a hundred side by side.
+        if !self.hopeless && !(0.0..NARROWEST).contains(&part) {
+            self.last = Some(frame.secs);
+            self.work(frame.gl, frame.secs, part.clamp(NARROWEST, WIDEST));
         }
     }
 

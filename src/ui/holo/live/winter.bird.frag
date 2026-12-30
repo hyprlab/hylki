@@ -25,7 +25,7 @@ void main() {
     } else {
         gloss = kind == HORN ? 0.15 : 0.9;
     }
-    float sun = sun_at(vAt, 0.022).x, faces_ = dot(n, SUN);
+    float sun = sun_at(vAt, 0.022, 8).x, faces_ = dot(n, SUN);
     vec3 light = base * (SUNLIGHT * uBright * sun * (max(faces_, 0.0) + through * max(-faces_, 0.0)) + around(n) * open);
     // The snow below and around it throws much of the day back.
     light += base * vec3(0.10, 0.12, 0.17) * (0.45 + 0.55 * open) * (1.0 - 0.35 * n.z);

@@ -1,25 +1,6 @@
 // What is between the eye and the trees: light that falls in between them,
 // and snow that comes down softly at every distance.
-uniform highp sampler2D uFar;
-
-// How far off the next thing is. That picture is a small one, in which a
-// thin twig is too wide: the furthest of the points around is the right one.
-float far_at() {
-    vec2 one = 1.0 / vec2(textureSize(uFar, 0));
-    float most = 0.0;
-    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-        vec2 h = textureLod(uFar, gl_FragCoord.xy / uSize + vec2(i, j) * one, 0.0).rg;
-        float z = (h.r * 65280.0 + h.g * 255.0) / 65535.0 * 150.0;
-        most = max(most, z < 0.01 ? 1e4 : z);
-    }
-    return most;
-}
-
-float lit(vec3 p) {
-    vec3 s = from_sun(p);
-    if (any(greaterThan(abs(s.xy - 0.5), vec2(0.495)))) return 0.5;
-    return 1.0 - smoothstep(0.0, 0.3, (kept(s.xy) - s.z) * 100.0);
-}
+uniform highp sampler2D uGlow;     // the light, from winter.glow.frag
 
 vec4 flakes(vec3 dir, float far) {
     vec4 sum = vec4(0.0);
@@ -42,6 +23,8 @@ vec4 flakes(vec3 dir, float far) {
         // Near ones are out of focus, far ones are but a point.
         float pixel = off * 2.0 * length(uUp) / uSize.y, blur = 0.0030 * abs(1.0 - off / 5.0) * min(1.0, 2.4 / off);
         float own = 0.0014 + 0.0024 * h.x * h.x, r = own + blur + pixel * 0.55;
+        // Most of the air is empty.
+        if (dot(at, at) * size * size > 1.44 * r * r) continue;
         // They are flocks of crystals, and no two alike.
         float round_ = 1.0 + smoothstep(9.0, 2.0, r / pixel) * ( 0.12 * sin(3.0 * atan(at.y, at.x) + 30.0 * h.y) + 0.07 * sin(5.0 * atan(at.y, at.x) + 50.0 * h.x));
         float d = length(at) * size / round_, soft = clamp(0.35 + 0.45 * pixel / r, 0.35, 0.85);
@@ -73,21 +56,15 @@ float powder(vec3 dir, float far) {
     return in_ * exp(-x * x / (wide * wide)) * smoothstep(0.24, 0.66, veil) * grains * 0.62 * smoothstep(6.0, 2.0, since) * smoothstep(0.0, 0.15, since);
 }
 
+float shaft() {
+    float c = textureLod(uGlow, gl_FragCoord.xy / uSize, 0.0).r;
+    return c * c * 32.0;
+}
+
 void main() {
     vec3 dir = normalize(vDir);
     float far = far_at(), toward = max(dot(dir, SUN), 0.0);
-    // How much of the way is in the sun, which the frost in the air shows. It
-    // drifts, and lies thicker in the hollows.
-    float way = min(far, 60.0), start = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))), sum = 0.0, was = 0.0;
-    if (dir.z < 0.0) way = min(way, -uEye.z / dir.z);
-    for (int i = 0; i < 20; i++) {
-        float t = (float(i) + start) / 20.0, d = way * t * (0.40 + 0.60 * t), wide = max(d - was, 0.0);
-        was = d;
-        vec3 p = uEye + dir * d;
-        float wisp = 0.40 + 1.2 * smoothstep(0.30, 0.75, block(p * vec3(0.055, 0.055, 0.12) + vec3(0.007, -0.004, 0.002) * uSecs).b);
-        sum += lit(p) * wisp * exp(-max(p.z, 0.0) / 14.0) * exp(-pow(d / 44.0, 1.4)) * wide * smoothstep(0.5, 9.0, d);
-    }
-    vec3 glow = SUNBEAM * uBright * sum * (0.0002 + 0.0011 * pow(toward, 3.0) + 0.0034 * pow(toward, 16.0));
+    vec3 glow = SUNBEAM * uBright * shaft() * (0.0002 + 0.0011 * pow(toward, 3.0) + 0.0034 * pow(toward, 16.0));
     vec4 snow = flakes(dir, far);
     float dust = 0.95 * powder(dir, far) * (1.0 - snow.a);
     if (dust > 0.0) {

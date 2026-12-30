@@ -20,7 +20,8 @@ use super::joints::Pose;
 use super::limbs::limb;
 use super::shape::{step, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
-use super::stand::{Crowd, Place, Stand};
+use super::sights::{both, upright, From, Sights, Sorted};
+use super::stand::{Crowd, Stand};
 use super::{Frame, Ready, Set};
 
 const OVER: &str = include_str!("over.glsl");
@@ -29,14 +30,16 @@ const LIGHT: &str = concat!(include_str!("firs/air.glsl"), include_str!("winter.
 const KINDS: &str = include_str!("winter.kinds.glsl");
 const AIR: &str = concat!(include_str!("firs/air.glsl"), include_str!("winter.glsl"), include_str!("casts.glsl"), include_str!("winter.air.glsl"));
 
+const DEEP: &str = include_str!("winter.deep.glsl");
+
 /// What the sun is made to see of it all: corner and size.
 const SHADED: [f32; 4] = [-36.0, -17.0, 66.0, 36.0];
 const SHADE_SIDE: i32 = 2048;
 /// How many pictures the shadows are good for.
-const RENEWED: u32 = 8;
+const RENEWED: u32 = 16;
 /// And how many what the creek shows of the wood is: neither that nor the eye
 /// moves.
-const MIRRORED: u32 = 48;
+const MIRRORED: u32 = 96;
 
 /// What it is planted with: the same trees as the fine wood, of fewer boughs.
 fn grown(kind: Grows) -> Shape {
@@ -85,12 +88,6 @@ fn plant() -> (Crowd, Vec<(f32, f32, f32)>, Vec<Foot>) {
         crowd.add(shape, run.into_iter().map(|[at, how]| [at, [how[0], how[1], (how[1] * 3.7).fract(), how[3]]]));
     }
     (crowd, laid.crowns, laid.feet)
-}
-
-/// Where winter.vert puts the thing at a place, in three rows.
-fn stands([at, how]: &Place) -> [f32; 12] {
-    let ((sin, cos), size) = (at[3].sin_cos(), how[0]);
-    [cos * size, -sin * size, 0.0, at[0], sin * size, cos * size, 0.0, at[1], 0.0, 0.0, size, at[2]]
 }
 
 /// How much of the sun gets to a place on the snow past the snow itself: past
@@ -150,7 +147,9 @@ fn creek() -> Shape {
 }
 
 pub(super) struct Built {
-    crowd: Crowd,
+    sorted: Sorted,
+    /// The same for the sun, for the creek and for how far off all is.
+    rough: Crowd,
     ground: Shape,
     creek: Shape,
     /// Boughs that now and then let go of their snow.
@@ -164,17 +163,20 @@ impl Built {
         std::thread::scope(|s| {
             let block = s.spawn(clouds::block);
             let (crowd, crowns, feet) = plant();
-            let wood = glade::wood(&crowd, &feet, stands);
-            let (laden, birds) = (glade::laden(&wood), haunts::Built::new(&wood, any()));
-            let (land, creek) = (s.spawn(move || snow(&crowns, &feet)), creek());
-            Self { crowd, ground: land.join().expect("the snow"), creek, laden, birds, block: block.join().expect("the block") }
+            let wood = glade::wood(&crowd, &feet, upright);
+            let (laden, birds) = (glade::laden(&wood), haunts::Built::new(&wood, any(), From::new(&glade::eye(1.0)).off(1.0)));
+            let from = From::new(&glade::eye(1.0));
+            let (land, creek) = (s.spawn(move || from.ground(&snow(&crowns, &feet))), creek());
+            let (sorted, rough) = both(&crowd, from, upright, 0.6 * SHADED[2] / SHADE_SIDE as f32);
+            Self { sorted, rough, ground: land.join().expect("the snow"), creek, laden, birds, block: block.join().expect("the block") }
         })
     }
 }
 
 pub(super) struct Winter {
     block: Table,
-    stand: Stand,
+    sights: Sights,
+    rough: Stand,
     ground: Mesh,
     creek: Mesh,
     laden: Vec<V3>,
@@ -187,12 +189,16 @@ pub(super) struct Winter {
     far: Program,
     level: Program,
     cover: Program,
+    /// The light between the trees, on a small picture, and all that is in
+    /// the air.
+    glow: Program,
     air: Program,
     flock: Vec<Bird>,
     birds: haunts::Drawn,
     casts: Casts,
     shade: Canvas,
     depth: Option<Canvas>,
+    haze: Option<Canvas>,
     /// The wood on its head, as the creek shows it.
     mirror: Option<Canvas>,
     taken: u32,
@@ -215,7 +221,8 @@ impl Winter {
         let far = include_str!("winter.far.frag");
         Ok(Self {
             block: gl.block(SIDE as i32, &built.block)?,
-            stand: Stand::new(gl, &built.crowd)?,
+            sights: Sights::new(gl, &built.sorted)?,
+            rough: Stand::new(gl, &built.rough)?,
             ground: mesh(&built.ground)?,
             creek: mesh(&built.creek)?,
             laden: built.laden.clone(),
@@ -227,12 +234,14 @@ impl Winter {
             far: program(gl, "winter shade", &[LIGHT, include_str!("winter.vert")], &[OVER, LIGHT, KINDS, far])?,
             level: program(gl, "winter ground", &[stands], &[OVER, LIGHT, "#define GROUND\n", far])?,
             cover: program(gl, "winter cover", &[LIGHT, include_str!("winter.vert")], &[OVER, KINDS, include_str!("winter.cover.frag")])?,
-            air: program(gl, "winter air", &[sees], &[OVER, AIR, include_str!("winter.air.frag")])?,
+            glow: program(gl, "winter light", &[sees], &[OVER, AIR, DEEP, include_str!("winter.glow.frag")])?,
+            air: program(gl, "winter air", &[sees], &[OVER, AIR, DEEP, include_str!("winter.air.frag")])?,
             flock: built.birds.flock.clone(),
             birds: haunts::Drawn::new(gl, &built.birds)?,
             casts: Casts::new(gl, LIGHT)?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
             depth: None,
+            haze: None,
             mirror: None,
             taken: 0,
         })
@@ -259,9 +268,20 @@ impl Winter {
         u
     }
 
+    /// All that stands there, with the program `u` is of.
+    fn draw_wood(&self, frame: &Frame, u: &Uniforms, mirrored: bool) {
+        if mirrored {
+            self.rough.show(u, 2);
+            self.rough.draw(frame.gl, u, frame.plenty.detail);
+        } else {
+            self.sights.show(u, 2);
+            self.sights.draw(frame.gl, u, frame.plenty.detail);
+        }
+    }
+
     /// The sky, all that stands there and the snow.
     fn draw_woods(&self, frame: &Frame, size: (i32, i32), mirrored: bool) {
-        let (gl, detail) = (frame.gl, frame.plenty.detail);
+        let gl = frame.gl;
         // SAFETY: plain state on the current context.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
         self.seen(frame, &self.dome, size, mirrored);
@@ -275,8 +295,7 @@ impl Winter {
             gl.raw.color_mask(false, false, false, false);
         }
         let u = self.seen(frame, &self.cover, size, mirrored);
-        self.stand.show(&u, 2);
-        self.stand.draw(gl, &u, detail);
+        self.draw_wood(frame, &u, mirrored);
         // SAFETY: as above.
         unsafe {
             gl.raw.color_mask(true, true, true, true);
@@ -286,8 +305,7 @@ impl Winter {
             gl.raw.depth_func(glow::EQUAL);
         }
         let u = self.seen(frame, &self.tree, size, mirrored);
-        self.stand.show(&u, 2);
-        self.stand.draw(gl, &u, detail);
+        self.draw_wood(frame, &u, mirrored);
         // SAFETY: as above.
         unsafe { gl.raw.depth_func(glow::LESS) };
         self.seen(frame, &self.snow, size, mirrored);
@@ -306,6 +324,7 @@ impl Set for Winter {
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
+        self.sights.look(gl, &frame.eye);
         // SAFETY: plain state on the current context.
         unsafe {
             gl.raw.disable(glow::BLEND);
@@ -321,8 +340,8 @@ impl Set for Winter {
             gl.onto(&self.shade);
             let u = self.with(frame, &self.far, (SHADE_SIDE, SHADE_SIDE));
             u.f("uFlat", 1.0);
-            self.stand.show(&u, 2);
-            self.stand.draw(gl, &u, detail);
+            self.rough.show(&u, 2);
+            self.rough.draw(gl, &u, detail);
             gl.settle(&self.shade);
         }
         let half = ((frame.size.0 / 2).max(4), (frame.size.1 / 2).max(4));
@@ -332,8 +351,8 @@ impl Set for Winter {
         if !fits || self.taken % RENEWED == RENEWED / 2 {
             gl.onto(depth);
             let u = self.with(frame, &self.far, half);
-            self.stand.show(&u, 2);
-            self.stand.draw(gl, &u, detail);
+            self.rough.show(&u, 2);
+            self.rough.draw(gl, &u, detail);
             self.with(frame, &self.level, half);
             gl.draw(&self.ground);
             gl.settle(depth);
@@ -346,6 +365,14 @@ impl Set for Winter {
             self.draw_woods(frame, half, true);
             gl.settle(mirror);
         }
+        let third = ((frame.size.0 / 3).max(4), (frame.size.1 / 3).max(4));
+        super::fit(gl, &mut self.haze, third.0, third.1, 0)?;
+        let Some(haze) = &self.haze else { return Ok(()) };
+        // SAFETY: as above.
+        unsafe { gl.raw.disable(glow::DEPTH_TEST) };
+        gl.onto(haze);
+        self.with(frame, &self.glow, third).picture("uFar", 3, Some(&depth.picture));
+        gl.draw(&self.square);
 
         gl.onto(picture);
         self.draw_woods(frame, frame.size, false);
@@ -360,7 +387,7 @@ impl Set for Winter {
         gl.draw(&self.creek);
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::DEPTH_TEST) };
-        self.with(frame, &self.air, frame.size).picture("uFar", 3, Some(&depth.picture)).v4("uSheds", sheds(&self.laden, frame.secs));
+        self.with(frame, &self.air, frame.size).picture("uFar", 3, Some(&depth.picture)).picture("uGlow", 6, Some(&haze.picture)).v4("uSheds", sheds(&self.laden, frame.secs));
         gl.draw(&self.square);
         // SAFETY: as above.
         unsafe { gl.raw.disable(glow::BLEND) };
@@ -369,17 +396,18 @@ impl Set for Winter {
     }
 
     fn close(self: Box<Self>, gl: &Gl) {
-        for p in [self.dome, self.tree, self.snow, self.water, self.far, self.level, self.cover, self.air] {
+        for p in [self.dome, self.tree, self.snow, self.water, self.far, self.level, self.cover, self.glow, self.air] {
             gl.drop_program(p);
         }
         for m in [self.ground, self.creek, self.square] {
             gl.drop_mesh(m);
         }
-        self.stand.close(gl);
+        self.sights.close(gl);
+        self.rough.close(gl);
         self.birds.close(gl);
         self.casts.close(gl);
         gl.drop_table(self.block);
-        for c in [Some(self.shade), self.depth, self.mirror].into_iter().flatten() {
+        for c in [Some(self.shade), self.depth, self.haze, self.mirror].into_iter().flatten() {
             gl.drop_canvas(c);
         }
     }
@@ -389,7 +417,7 @@ impl Set for Winter {
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let (crowd, _, feet) = plant();
-    haunts::Built::new(&glade::wood(&crowd, &feet, stands), seed).flock
+    haunts::Built::new(&glade::wood(&crowd, &feet, upright), seed, 1e-4).flock
 }
 
 #[cfg(test)]

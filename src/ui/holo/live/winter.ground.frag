@@ -19,7 +19,7 @@ void main() {
     // Lumps where some fell from the boughs, and where the snow broke.
     float lumps = smoothstep(0.60, 0.74, grain(vec3(vAt.xy * 1.9, 0.5)).g) * (1.0 - vTint.z) + 0.8 * vTint.x;
     n = normalize(n + lumps * 0.9 * (grain(vAt * 5.5).gar - vec3(0.45)) * near);
-    vec2 sunny = sun_at(vAt, 0.090);
+    vec2 sunny = sun_at(vAt, 0.090, 16);
     float sun = sunny.x * vTint.y, through = sunny.y * mix(1.0, vTint.y, 0.5);
     float open = vTint.z * (1.0 - 0.55 * vTint.x) * beside_birds(vAt, n);
     vec3 light = snowy(n, dir, open, sun, through * 0.55);

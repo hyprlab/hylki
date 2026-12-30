@@ -12,6 +12,7 @@ use super::jungle::wood;
 use super::leaves::{self, Fine, BARK};
 use super::shape::{faces, rough, step, Dice, Shape, PARTS, POINT};
 use super::sky::program;
+use super::sights::{both, upright, From, Sights, Sorted};
 use super::stand::{Crowd, Place, Stand};
 use super::woods::{liana, log, rock, trunk, vine};
 use super::{Frame, Ready, Set, POOR};
@@ -183,7 +184,9 @@ fn plant() -> Crowd {
 }
 
 pub(super) struct Built {
-    crowd: Crowd,
+    sorted: Sorted,
+    /// The same for the shade and for the brook to mirror.
+    rough: Crowd,
     ground: Shape,
     water: Shape,
     block: Vec<u8>,
@@ -204,19 +207,30 @@ impl Built {
                 let y = 1.0 + 25.0 * t;
                 ([brook(y) + (s * 2.0 - 1.0) * 2.6, y, 0.0], [0.0, 0.0, 1.0], [0.0; 4])
             });
-            Self { crowd: crowd.join().expect("the plants"), ground: soil, water, block: block.join().expect("the block") }
+            let crowd = crowd.join().expect("the plants");
+            let from = From::new(&eye(1.0));
+            // A point of the shade is so many meters.
+            let (sorted, rough) = both(&crowd, from, upright, SHADED[2] / SHADE_SIDE as f32);
+            Self { sorted, rough, ground: from.ground(&soil), water, block: block.join().expect("the block") }
         })
     }
 }
 
+fn eye(room: f32) -> Eye {
+    Eye::new([0.1, 0.0, 1.55], 0.0, 0.075, 52.0_f32.to_radians(), room)
+}
+
 pub(super) struct Forest {
     block: Table,
-    stand: Stand,
+    sights: Sights,
+    rough: Stand,
     ground: Mesh,
     water: Mesh,
     square: Mesh,
     dome: Program,
     leaf: Program,
+    /// Where they are, which is found out first.
+    cover: Program,
     /// The same leaves seen from above, for how high they are.
     above: Program,
     soil: Program,
@@ -234,12 +248,14 @@ impl Forest {
         let mesh = |s: &Shape| gl.large_mesh(&s.points, &s.order, &PARTS);
         Ok(Self {
             block: gl.block(SIDE as i32, &built.block)?,
-            stand: Stand::new(gl, &built.crowd)?,
+            sights: Sights::new(gl, &built.sorted)?,
+            rough: Stand::new(gl, &built.rough)?,
             ground: mesh(&built.ground)?,
             water: mesh(&built.water)?,
             square: gl.grid(1)?,
             dome: over("forest mist", sees, include_str!("forest.mist.frag"))?,
             leaf: over("forest leaves", grows, concat!(include_str!("forest.kinds.glsl"), include_str!("forest.leaf.frag")))?,
+            cover: over("forest cover", grows, concat!(include_str!("forest.kinds.glsl"), include_str!("forest.cover.frag")))?,
             above: over("forest shade", grows, include_str!("forest.above.frag"))?,
             soil: over("forest soil", stands, include_str!("forest.soil.frag"))?,
             brook: over("brook", stands, include_str!("forest.brook.frag"))?,
@@ -273,10 +289,26 @@ impl Forest {
         gl.draw(&self.square);
         // SAFETY: as above.
         unsafe { gl.raw.enable(glow::DEPTH_TEST) };
-        let u = self.with(frame, &self.leaf, size, mirrored);
-        self.stand.show(&u, 2);
-        // The brook shows little of them.
-        self.stand.draw(gl, &u, frame.plenty.detail * if mirrored { 0.4 } else { 1.0 });
+        // Where they are first, then the light on what is seen of them: one
+        // looks through a dozen leaves here, all but the first in vain.
+        for (program, first) in [(&self.cover, true), (&self.leaf, false)] {
+            // SAFETY: as above.
+            unsafe {
+                gl.raw.color_mask(!first, !first, !first, !first);
+                gl.raw.depth_func(if first { glow::LESS } else { glow::EQUAL });
+            }
+            let u = self.with(frame, program, size, mirrored);
+            if mirrored {
+                // The brook shows little of them.
+                self.rough.show(&u, 2);
+                self.rough.draw(gl, &u, frame.plenty.detail * 0.4);
+            } else {
+                self.sights.show(&u, 2);
+                self.sights.draw(gl, &u, frame.plenty.detail);
+            }
+        }
+        // SAFETY: as above.
+        unsafe { gl.raw.depth_func(glow::LESS) };
         self.with(frame, &self.soil, size, mirrored);
         gl.draw(&self.ground);
     }
@@ -284,7 +316,7 @@ impl Forest {
 
 impl Set for Forest {
     fn eye(&self, room: f32) -> Eye {
-        Eye::new([0.1, 0.0, 1.55], 0.0, 0.075, 52.0_f32.to_radians(), room)
+        eye(room)
     }
 
     fn ready(&mut self, _: &Frame) -> Result<Ready, String> {
@@ -293,6 +325,7 @@ impl Set for Forest {
 
     fn paint(&mut self, frame: &Frame, picture: &Canvas) -> Result<(), String> {
         let gl = frame.gl;
+        self.sights.look(gl, &frame.eye);
         // SAFETY: plain state on the current context.
         unsafe {
             gl.raw.disable(glow::BLEND);
@@ -302,8 +335,8 @@ impl Set for Forest {
             gl.onto(&self.shade);
             let u = self.with(frame, &self.above, (SHADE_SIDE, SHADE_SIDE), false);
             u.f("uFlat", 1.0);
-            self.stand.show(&u, 2);
-            self.stand.draw(gl, &u, frame.plenty.detail);
+            self.rough.show(&u, 2);
+            self.rough.draw(gl, &u, frame.plenty.detail);
             gl.settle(&self.shade);
         }
         self.taken = self.taken.wrapping_add(1);
@@ -335,13 +368,14 @@ impl Set for Forest {
     }
 
     fn close(self: Box<Self>, gl: &Gl) {
-        for p in [self.dome, self.leaf, self.above, self.soil, self.brook, self.air] {
+        for p in [self.dome, self.leaf, self.cover, self.above, self.soil, self.brook, self.air] {
             gl.drop_program(p);
         }
         for m in [self.ground, self.water, self.square] {
             gl.drop_mesh(m);
         }
-        self.stand.close(gl);
+        self.sights.close(gl);
+        self.rough.close(gl);
         gl.drop_table(self.block);
         for c in [Some(self.shade), self.mirror].into_iter().flatten() {
             gl.drop_canvas(c);

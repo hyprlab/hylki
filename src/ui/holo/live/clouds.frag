@@ -5,8 +5,6 @@ out vec4 oColor;
 
 uniform float uTurn;
 
-const int STEPS = 90;
-
 float past(float x, float from) {
     return clamp((x - from) / (1.0 - from), 0.0, 1.0);
 }
@@ -76,10 +74,10 @@ void main() {
         float d = dense(p, true);
         if (d > 0.0) {
             float before = 0.0, step_ = 38.0, gone = 0.0;
-            for (int k = 0; k < 6; k++) {
+            for (int k = 0; k < LOOKS; k++) {
                 gone += step_;
                 before += dense(p + uSun * gone, k < 2) * step_;
-                step_ *= 1.7;
+                step_ *= STRIDE;
             }
             before *= THICK;
             // Light that got lost once finds its way out again some.
