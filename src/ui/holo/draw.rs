@@ -259,6 +259,7 @@ impl Painter {
     /// Needs the area's context current.
     pub(super) fn new() -> Result<Self, String> {
         let gl = Gl::load()?;
+        gl.tell();
         let full = include_str!("full.vert");
         let sheet = include_str!("sheet.vert");
         let (points, order) = arrows::solid();

@@ -92,10 +92,17 @@ impl Gl {
                 "#version 150\n#define ON(n)\n"
             };
             let card = raw.get_parameter_string(glow::RENDERER);
-            tracing::info!(target: "hylki::holo", "OpenGL {major}.{minor}{}: {card}", if es { " ES" } else { "" });
             let software = ["llvmpipe", "softpipe", "swrast", "SwiftShader"].iter().any(|name| card.contains(name));
             Ok(Self { raw, find, header, software, _egl: egl })
         }
+    }
+
+    /// Have the log say what it draws with.
+    pub(super) fn tell(&self) {
+        let version = self.raw.version();
+        // SAFETY: a plain call on the current context.
+        let card = unsafe { self.raw.get_parameter_string(glow::RENDERER) };
+        tracing::info!(target: "hylki::holo", "OpenGL {}.{}{}: {card}", version.major, version.minor, if version.is_embedded { " ES" } else { "" });
     }
 
     /// One of its functions that glow does not have.

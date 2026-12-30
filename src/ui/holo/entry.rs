@@ -14,6 +14,7 @@ use gtk::{gdk, glib};
 use super::camera::Rect;
 use super::draw::Painter;
 use super::film::UNSEEN;
+use super::pane::Pane;
 use super::scene::{Key, Scene};
 use super::scenery::PATIENCE;
 use super::{Accounts, HoloStage, State};
@@ -86,7 +87,7 @@ impl HoloStage {
         self.first_place();
         self.dress();
 
-        let area = gtk::GLArea::new();
+        let area = Pane::new();
         area.set_auto_render(false);
         area.set_has_depth_buffer(false);
         area.set_has_stencil_buffer(false);
@@ -101,7 +102,7 @@ impl HoloStage {
         });
         let weak = Rc::downgrade(inner);
         area.connect_render(move |area, _| {
-            if let Some(inner) = weak.upgrade() {
+            if let (Some(inner), Some(area)) = (weak.upgrade(), area.downcast_ref()) {
                 HoloStage(inner).render(area);
             }
             glib::Propagation::Stop
@@ -145,14 +146,14 @@ impl HoloStage {
     }
 
     /// Give the card the next parts, and show nothing.
-    pub(super) fn load(&self, area: &gtk::GLArea) {
+    pub(super) fn load(&self, area: &Pane) {
         let inner = &self.0;
         let done = inner.loaded.get() || match self.load_next() {
             Ok(done) => done,
             Err(why) => return self.fail(why),
         };
         if let Some(painter) = inner.painter.borrow().as_ref() {
-            area.attach_buffers();
+            area.attach();
             painter.show_nothing();
         }
         if done && !inner.loaded.replace(true) {

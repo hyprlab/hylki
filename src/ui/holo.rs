@@ -36,6 +36,7 @@ mod film;
 mod frost;
 mod gallery;
 mod gl;
+mod handover;
 mod lamp;
 mod lift;
 mod listing;
@@ -43,6 +44,7 @@ mod live;
 mod mails;
 mod morph;
 mod page;
+mod pane;
 mod panel;
 mod photo;
 mod pieces;
@@ -158,7 +160,7 @@ struct Inner {
     root: gtk::Overlay,
     panes: gtk::Widget,
     stage: gtk::Overlay,
-    area: RefCell<Option<gtk::GLArea>>,
+    area: RefCell<Option<pane::Pane>>,
     /// The front sheet's face: the reader, while the mode is on.
     face: gtk::Box,
     /// Where the reader lives otherwise.

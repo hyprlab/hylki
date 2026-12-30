@@ -17,6 +17,7 @@ use super::camera::{under_edge, Layout, Rect, DEEPEST};
 use super::draw::{Arrow, Look, Painter, ReelView, View, WallView, DESK};
 use super::lift;
 use super::page::{self, Inks};
+use super::pane::Pane;
 use super::scene::{Key, Phase, Scene};
 use super::sway::{DEEPER, NEARER};
 use super::{pieces, Accounts, HoloEvent, HoloStage, Page, State};
@@ -180,7 +181,7 @@ impl HoloStage {
         Some(f(painter))
     }
 
-    pub(super) fn render(&self, area: &gtk::GLArea) {
+    pub(super) fn render(&self, area: &Pane) {
         if self.0.state.get() == State::Loading {
             self.load(area);
             return;
@@ -207,7 +208,7 @@ impl HoloStage {
         });
     }
 
-    fn try_render(&self, area: &gtk::GLArea) -> Result<(), String> {
+    fn try_render(&self, area: &Pane) -> Result<(), String> {
         let inner = &self.0;
         let mut painter = inner.painter.borrow_mut();
         let Some(painter) = painter.as_mut() else { return Ok(()) };
@@ -243,7 +244,7 @@ impl HoloStage {
             wall: Some(WallView { wall: &wall, plan: &plan }).filter(|w| w.wall.shows()),
             reel: Some(ReelView { reel: &reel, column: &column, list: &wall }).filter(|r| r.reel.shows()),
         };
-        painter.draw(&view, || area.attach_buffers())
+        painter.draw(&view, || area.attach())
     }
 
     /// The room is on screen, showing the window as it was: what is under
