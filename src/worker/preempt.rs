@@ -232,6 +232,34 @@ fn may_overtake(reader: &MailRequest, ahead: &MailRequest) -> bool {
         || reads(reader).is_some_and(|(path, uids)| leaves_alone(ahead, path, &uids))
 }
 
+/// The reader asks for the body and files separately. If the file request
+/// arrived during the body fetch, answer both from that one message. Keep
+/// the usual barriers, in particular a move of this message or a reconnect.
+pub(super) fn take_attachment_load(
+    rx: &mut mpsc::UnboundedReceiver<MailRequest>,
+    backlog: &mut std::collections::VecDeque<MailRequest>,
+    path: &str,
+    uid: u32,
+    message_id: u32,
+) -> bool {
+    while let Ok(req) = rx.try_recv() {
+        backlog.push_back(req);
+    }
+    for (i, req) in backlog.iter().enumerate() {
+        if matches!(req, MailRequest::LoadAttachments {
+            path: p, uid: u, message_id: id, download: true,
+        } if p == path && *u == uid && *id == message_id)
+        {
+            backlog.remove(i);
+            return true;
+        }
+        if !is_reader_load(req) && !can_yield_to_reader(req) && !leaves_alone(req, path, &[uid]) {
+            break;
+        }
+    }
+    false
+}
+
 /// Whether `req`, which [`jumps_queue`], may go ahead of `ahead`. A move
 /// passes only list fetches and refresh ticks: every other request, a
 /// draft's bytes fetched for a move to another account among them, keeps

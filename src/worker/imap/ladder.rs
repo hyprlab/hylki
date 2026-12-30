@@ -8,7 +8,8 @@ use super::folders::refresh_folder_names;
 use super::gmail::run_one_label_fill;
 use super::idle::{idle_wait, IdleOutcome};
 use super::prefetch::{
-    queue_attachment_prefetch, queue_body_prefetch, run_one_body_prefetch, run_one_prefetch,
+    prefetch_status, queue_attachment_prefetch, queue_body_prefetch, run_one_body_prefetch,
+    run_one_prefetch,
 };
 use super::retry::load_messages_retry;
 use super::sweep::{
@@ -143,9 +144,11 @@ impl<E: Emit> ImapWorker<E> {
     /// instant (no network wait).
     async fn prefetch_one_body(&mut self) -> Idle {
         let interrupted_body = self.body_prefetch.front().cloned();
+        let queued = self.prefetch.len();
         let result = interrupt_read_for_reader(
             run_one_body_prefetch(
                 &mut self.body_prefetch,
+                &mut self.prefetch,
                 &mut self.session,
                 &self.account,
                 self.account_id,
@@ -157,6 +160,10 @@ impl<E: Emit> ImapWorker<E> {
             &mut self.backlog,
         )
         .await;
+        if self.prefetch.len() < queued {
+            self.pending_resync = true;
+            (self.emit)(WorkerEvent::Status(prefetch_status(self.prefetch.len())));
+        }
         if result.is_none() {
             if let Some(body) = interrupted_body {
                 if !self.body_prefetch.contains(&body) {

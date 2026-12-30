@@ -1765,6 +1765,8 @@ pub(crate) enum AppMsg {
         account_id: u32,
         path: String,
         message_id: u32,
+        /// Files discovered while reading the body, and whether they may go to disk.
+        found: Option<(Vec<Attachment>, bool)>,
     },
 
     // ---- on_assistant (assistant.rs) ----

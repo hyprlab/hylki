@@ -321,7 +321,12 @@ pub(super) fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             path,
             message_id,
         },
-        WorkerEvent::HasAttachments { path, message_id } => AppMsg::HasAttachments {
+        WorkerEvent::HasAttachments {
+            path,
+            message_id,
+            found,
+        } => AppMsg::HasAttachments {
+            found,
             account_id,
             path,
             message_id,
