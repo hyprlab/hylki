@@ -363,16 +363,19 @@ impl<E: Emit> ImapWorker<E> {
             if let Some(c) = self.cache.as_ref() {
                 c.upsert_messages(account_id, &fpath, &messages);
             }
+            let since = super::prefetch::prefetch_since(&self.account);
             queue_body_prefetch(
                 &mut self.body_prefetch,
                 &fpath,
                 &messages,
+                since,
                 &self.body_emitted,
             );
             queue_attachment_prefetch(
                 &mut self.prefetch,
                 &fpath,
                 &messages,
+                since,
                 self.cache.as_ref(),
                 account_id,
             );

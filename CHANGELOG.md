@@ -206,6 +206,8 @@
   Mohammad Madine) in languages with accents or other scripts, and with emoji.
 - **Fixed: removing downloaded mail did not free all of its space** (PR #903, by
   Mohammad Madine) until Hylki was closed.
+- **Fixed: old mail was downloaded again after Keep downloaded mail removed it**
+  (PR #905, by Mohammad Madine), in IMAP folders that get little new mail.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated.

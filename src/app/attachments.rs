@@ -39,13 +39,13 @@ pub(super) fn prune_downloads(days: u32) {
     let keep: Vec<(u32, i64)> = accounts
         .iter()
         .enumerate()
-        .filter_map(|(i, a)| {
+        .map(|(i, a)| {
             let since = if a.is_local() {
-                Some(i64::MIN)
+                i64::MIN
             } else {
-                a.offline_mail.since(now)
+                a.offline_mail.downloads_since(days, now)
             };
-            Some((i as u32 + 1, since?))
+            (i as u32 + 1, since)
         })
         .collect();
     let pop3 = crate::cache::pop3_accounts(&accounts);

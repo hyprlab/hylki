@@ -105,19 +105,33 @@ pub(super) async fn run_one_prefetch(
     }
 }
 
+/// The oldest date worth downloading ahead for `account`: what the cleanup of
+/// old downloads would remove again is left out. In a quiet folder even the
+/// newest messages can be that old.
+pub(super) fn prefetch_since(account: &AccountConfig) -> i64 {
+    account
+        .offline_mail
+        .downloads_since(crate::config::keep_downloads_days(), crate::datefmt::now())
+}
+
 /// Queue the newest messages for background body prefetch, so opening new mail is
 /// instant. The prefetch both caches the body on disk *and* pushes it to the UI's
 /// in-memory cache (see [`run_one_body_prefetch`]), so a click needs no round-trip.
-/// Skips messages already pushed this session. Called after every folder sync.
+/// Skips messages already pushed this session and those from before `since`
+/// (see [`prefetch_since`]). Called after every folder sync.
 pub(super) fn queue_body_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
     path: &str,
     messages: &[Message],
+    since: i64,
     emitted: &std::collections::HashSet<(String, u32)>,
 ) {
     let mut recent: Vec<&Message> = messages.iter().collect();
     recent.sort_by_key(|m| std::cmp::Reverse(m.uid)); // newest first
     for m in recent.into_iter().take(PREFETCH_BODY_LIMIT) {
+        if m.timestamp < since {
+            continue;
+        }
         let key = (path.to_string(), m.uid);
         if emitted.contains(&key) {
             continue;
@@ -152,17 +166,19 @@ pub(super) fn folder_is_gallery(cache: Option<&Cache>, account_id: u32, path: &s
 
 /// Queue the newest messages that have attachments (not already cached) for
 /// background attachment pre-download, so new mail's attachments are ready too.
+/// Those from before `since` are left out (see [`prefetch_since`]).
 pub(super) fn queue_attachment_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
     path: &str,
     messages: &[Message],
+    since: i64,
     cache: Option<&Cache>,
     account_id: u32,
 ) {
     let mut recent: Vec<&Message> = messages.iter().collect();
     recent.sort_by_key(|m| std::cmp::Reverse(m.uid)); // newest first
     for m in recent.into_iter().take(PREFETCH_LIMIT) {
-        if !m.has_attachment {
+        if !m.has_attachment || m.timestamp < since {
             continue;
         }
         // Skip messages we've already fetched attachments for — including ones
@@ -296,7 +312,7 @@ mod tests {
     fn attachment_prefetch_never_requeues_a_message_it_already_tried() {
         let msgs = vec![flagged_message(2383), flagged_message(2372)];
         let mut queue = std::collections::VecDeque::new();
-        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, None, 7);
+        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, i64::MIN, None, 7);
         assert_eq!(
             queue.len(),
             2,
@@ -310,7 +326,7 @@ mod tests {
         assert!(attachment_prefetch_tried(7, "INBOX", 2383));
 
         // The resync that follows sees the same rows: 2383 must stay out.
-        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, None, 7);
+        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, i64::MIN, None, 7);
         assert_eq!(
             queue.iter().map(|(_, u)| *u).collect::<Vec<_>>(),
             vec![2372]
@@ -318,5 +334,35 @@ mod tests {
 
         // Another account's row with the same uid and path is its own attempt.
         assert!(!attachment_prefetch_tried(8, "INBOX", 2383));
+    }
+
+    /// In a quiet folder the newest messages can be older than downloads are
+    /// kept: fetched ahead, they would only be removed again (#905).
+    #[test]
+    fn prefetch_leaves_out_mail_the_cleanup_would_remove() {
+        use crate::config::OfflineMail;
+        let now = 1_800_000_000;
+        let aged = |uid, days: i64| Message {
+            timestamp: now - days * 86_400,
+            ..flagged_message(uid)
+        };
+        let msgs = vec![aged(1, 400), aged(2, 90), aged(3, 1)];
+        let queued = |period: OfflineMail, days| {
+            let since = period.downloads_since(days, now);
+            let mut bodies = std::collections::VecDeque::new();
+            let mut files = std::collections::VecDeque::new();
+            queue_body_prefetch(&mut bodies, "INBOX", &msgs, since, &Default::default());
+            queue_attachment_prefetch(&mut files, "INBOX", &msgs, since, None, 905);
+            assert_eq!(bodies, files, "both queues go by the same date");
+            bodies.into_iter().map(|(_, uid)| uid).collect::<Vec<_>>()
+        };
+        assert_eq!(queued(OfflineMail::Newest, 30), vec![3]);
+        // A shorter offline period does not shorten how long downloads stay.
+        assert_eq!(queued(OfflineMail::Week, 365), vec![3, 2]);
+        // A longer one keeps its mail coming.
+        assert_eq!(queued(OfflineMail::Year, 30), vec![3, 2]);
+        assert_eq!(queued(OfflineMail::All, 30), vec![3, 2, 1]);
+        // Downloads kept for good: nothing is left out.
+        assert_eq!(queued(OfflineMail::Newest, 0), vec![3, 2, 1]);
     }
 }
