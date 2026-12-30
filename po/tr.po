@@ -8498,9 +8498,6 @@ msgstr ""
 "Sözlük bulunamadı. Flatpak üzerinde şu komutla dil ekleyin: flatpak config --"
 "set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Sözcük ekle"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9313,6 +9310,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Eklenen sözcükler"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9369,6 +9372,14 @@ msgstr "Eklenti kaldırılamadı"
 msgid "Could Not Restart Files"
 msgstr "Dosyalar yeniden başlatılamadı"
 
+msgid "Add a word"
+msgstr "Sözcük ekle"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Diğer Yazı Tipi…"
 
@@ -9393,9 +9404,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Bu sözcüğü unut"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11120,12 +11128,6 @@ msgstr "Düzeltmeler için bir sözcüğe sağ tıklayın."
 
 msgid "Languages"
 msgstr "Diller"
-
-msgid "Added words"
-msgstr "Eklenen sözcükler"
-
-msgid "Applies after app restarts."
-msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Konuşmalar, görünüme giren her iletiyi okundu olarak işaretler."

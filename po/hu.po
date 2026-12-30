@@ -8230,9 +8230,6 @@ msgid ""
 "extra-languages <code>"
 msgstr ""
 
-msgid "Add a word"
-msgstr "Szó hozzáadása"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9031,6 +9028,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Hozzáadott szavak"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9084,6 +9087,14 @@ msgstr "A bővítményt nem sikerült eltávolítani"
 msgid "Could Not Restart Files"
 msgstr "A alkalmazás újraindítása nem sikerült"
 
+msgid "Add a word"
+msgstr "Szó hozzáadása"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr ""
 
@@ -9108,9 +9119,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Szó elfelejtése"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -10811,12 +10819,6 @@ msgid "Right-click a word for corrections."
 msgstr ""
 
 msgid "Languages"
-msgstr ""
-
-msgid "Added words"
-msgstr "Hozzáadott szavak"
-
-msgid "Applies after app restarts."
 msgstr ""
 
 msgid "Conversations mark each message as it comes into view."

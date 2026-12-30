@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Plain Text"
+msgstr ""
+
 msgid "Always display in plain text"
 msgstr ""
 

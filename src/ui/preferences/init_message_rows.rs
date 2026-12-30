@@ -368,22 +368,5 @@ impl Preferences {
                 gtk::glib::ControlFlow::Break
             });
         }
-        {
-            // The learned-words list manages itself entirely in widget-land:
-            // the rows call the spell module directly and rebuild in place.
-            let exp = p.spell_words_row.clone();
-            let add = adw::EntryRow::builder().title(i18n("Add a word")).build();
-            add.set_show_apply_button(true);
-            {
-                let exp = exp.clone();
-                add.connect_apply(move |row| {
-                    crate::desktop::spell::add_personal_word(&row.text());
-                    row.set_text("");
-                    rebuild_personal_words(&exp);
-                });
-            }
-            exp.add_row(&add);
-            rebuild_personal_words(&exp);
-        }
     }
 }

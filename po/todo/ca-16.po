@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
 msgid "No calendars were found on {name} yet."
 msgstr ""
 
@@ -130,9 +136,6 @@ msgid "Sent mail shows who read it; the receipt goes here."
 msgstr ""
 
 msgid "Keep in Inbox"
-msgstr ""
-
-msgid "Applies after app restarts."
 msgstr ""
 
 msgid "Mark as read when moved to Trash"

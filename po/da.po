@@ -8538,9 +8538,6 @@ msgstr ""
 "Ingen ordbøger fundet. Tilføj et sprog i Flatpak med: flatpak config --set "
 "extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Tilføj et ord"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9375,6 +9372,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Tilføjede ord"
+
+msgid "Applies after app restarts."
+msgstr "Træder i kraft efter genstart."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9435,6 +9438,14 @@ msgstr "Kunne ikke fjerne udvidelsen"
 msgid "Could Not Restart Files"
 msgstr "Kunne ikke genstarte Filer"
 
+msgid "Add a word"
+msgstr "Tilføj et ord"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Anden skrifttype…"
 
@@ -9462,9 +9473,6 @@ msgstr "adressebog vCard"
 
 msgid "System language ({language})"
 msgstr "Systemsprog ({language})"
-
-msgid "Forget this word"
-msgstr "Glem dette ord"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11223,12 +11231,6 @@ msgstr "Højreklik på et ord for at få rettelser."
 
 msgid "Languages"
 msgstr "Sprog"
-
-msgid "Added words"
-msgstr "Tilføjede ord"
-
-msgid "Applies after app restarts."
-msgstr "Træder i kraft efter genstart."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "I samtaler markeres hver meddelelse som læst, når den vises."

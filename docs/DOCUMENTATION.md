@@ -1984,9 +1984,9 @@ When what you wrote mentions an attachment and nothing is attached,
 or forward and the signature are not looked at, and a file uploaded to the
 cloud or a picture put in the text counts as an attachment.
 
-**Settings → Composing → Attachment Reminder** shows the words looked for.
-**Add a word** takes one, or several separated by commas, and the × on a
-word removes it. A word in the message counts when it starts with one
+**Settings → Composing → Attachment Reminder** has the words looked for,
+folded under a row that counts them. **Add a word** takes one, or several
+separated by commas, and the × on a word removes it. A word in the message counts when it starts with one
 of them, whatever its case: "attach" covers "attached" and "attachment",
 "allegat" covers "allegato" and "allegati". A Chinese or Japanese word
 counts anywhere in the text. The default list covers the languages Hylki
@@ -2308,9 +2308,11 @@ The **Spelling Language** submenu at the bottom of the body's right-click
 menu has the same choices, ticked as they stand. A choice made there is
 saved as the setting and applies to every open composer at once.
 
-A word added under **Added words** goes into the first chosen language's
-word list. The subject accepts it at once, and the message body after a
-restart.
+**Settings → Composing → Added Words** has the words you added, there or
+with **Learn Spelling** in the composer, folded under a row that counts them. **Add a word** takes one, or
+several separated by commas, and the × on a word removes it. A new word
+goes into the first chosen language's word list. The subject accepts it at
+once, and the message body after a restart.
 
 ### Grammar checking
 

@@ -8733,9 +8733,6 @@ msgstr ""
 "Nebyly nalezeny žádné slovníky. Ve Flatpaku přidejte jazyk příkazem: flatpak "
 "config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Přidat slovo"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9563,6 +9560,12 @@ msgstr "Zakázáno při zapnutém klasickém rozvržení"
 msgid "Disabled when standard layout is enabled"
 msgstr "Zakázáno při zapnutém standardním rozvržení"
 
+msgid "Added Words"
+msgstr "Přidaná slova"
+
+msgid "Applies after app restarts."
+msgstr "Projeví se po restartování aplikace."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9621,6 +9624,15 @@ msgstr "Rozšíření se nepodařilo odebrat"
 msgid "Could Not Restart Files"
 msgstr "Aplikaci Soubory se nepodařilo restartovat"
 
+msgid "Add a word"
+msgstr "Přidat slovo"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Other Font…"
 msgstr "Jiné písmo…"
 
@@ -9649,9 +9661,6 @@ msgstr "adresář vCard"
 
 msgid "System language ({language})"
 msgstr "Jazyk systému ({language})"
-
-msgid "Forget this word"
-msgstr "Zapomenout toto slovo"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11430,12 +11439,6 @@ msgstr "Kliknutím pravým tlačítkem na slovo zobrazíte návrhy oprav."
 
 msgid "Languages"
 msgstr "Jazyky"
-
-msgid "Added words"
-msgstr "Přidaná slova"
-
-msgid "Applies after app restarts."
-msgstr "Projeví se po restartování aplikace."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "V konverzacích se každá zpráva označí, jakmile se zobrazí."

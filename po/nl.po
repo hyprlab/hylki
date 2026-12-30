@@ -8497,9 +8497,6 @@ msgstr ""
 "Geen woordenboeken gevonden. Gebruik dit commando om in Flatpak een taal toe "
 "te voegen: flatpak config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Voeg een woord toe"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9327,6 +9324,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Woorden toegevoegd"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9384,6 +9387,14 @@ msgstr "Kan de extensie niet verwijderen"
 msgid "Could Not Restart Files"
 msgstr "Kan bestanden niet opnieuw opstarten"
 
+msgid "Add a word"
+msgstr "Voeg een woord toe"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Ander lettertype…"
 
@@ -9408,9 +9419,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Vergeet dit woord"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11154,12 +11162,6 @@ msgstr "Klik met de rechtermuisknop op een woord voor correcties."
 
 msgid "Languages"
 msgstr "Talen"
-
-msgid "Added words"
-msgstr "Woorden toegevoegd"
-
-msgid "Applies after app restarts."
-msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."

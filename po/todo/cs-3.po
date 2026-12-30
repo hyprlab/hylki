@@ -312,6 +312,12 @@ msgstr ""
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
 msgstr ""
 
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "The picture could not be read."
 msgstr ""
 
@@ -319,7 +325,4 @@ msgid "Could Not Print"
 msgstr ""
 
 msgid "Remove Link"
-msgstr ""
-
-msgid "Delete Old Messages…"
 msgstr ""

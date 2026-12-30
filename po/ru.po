@@ -8589,9 +8589,6 @@ msgstr ""
 "Словари не найдены. В Flatpak добавьте язык с помощью: Flatpak config --set "
 "extra-languages <код>"
 
-msgid "Add a word"
-msgstr "Добавить слово"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9413,6 +9410,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Добавленные слова"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9469,6 +9472,15 @@ msgstr "Не удалось удалить расширение"
 msgid "Could Not Restart Files"
 msgstr "Не удалось перезапустить «Файлы»"
 
+msgid "Add a word"
+msgstr "Добавить слово"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Other Font…"
 msgstr "Другой шрифт…"
 
@@ -9493,9 +9505,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Удалить это слово"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11244,12 +11253,6 @@ msgstr "Щелкните правой кнопкой мыши слово, что
 
 msgid "Languages"
 msgstr "Языки"
-
-msgid "Added words"
-msgstr "Добавленные слова"
-
-msgid "Applies after app restarts."
-msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr ""

@@ -8529,9 +8529,6 @@ msgstr ""
 "辞書が見つかりません。Flatpak では、次のコマンドで言語を追加できます："
 "flatpak config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "単語を追加"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9374,6 +9371,12 @@ msgstr "クラシックレイアウトでは使用できません"
 msgid "Disabled when standard layout is enabled"
 msgstr "標準レイアウトでは使用できません"
 
+msgid "Added Words"
+msgstr "追加した単語"
+
+msgid "Applies after app restarts."
+msgstr "アプリの再起動後に反映されます。"
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9437,6 +9440,13 @@ msgstr "拡張機能を削除できませんでした"
 msgid "Could Not Restart Files"
 msgstr "「ファイル」を再起動できませんでした"
 
+msgid "Add a word"
+msgstr "単語を追加"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+
 msgid "Other Font…"
 msgstr "その他のフォント…"
 
@@ -9463,9 +9473,6 @@ msgstr "アドレス帳 vCard"
 
 msgid "System language ({language})"
 msgstr "システムの言語（{language}）"
-
-msgid "Forget this word"
-msgstr "この単語を辞書から削除"
 
 msgid "The picture could not be read."
 msgstr "画像を読み取れませんでした。"
@@ -11246,12 +11253,6 @@ msgstr "単語を右クリックすると修正候補を表示します。"
 
 msgid "Languages"
 msgstr "言語"
-
-msgid "Added words"
-msgstr "追加した単語"
-
-msgid "Applies after app restarts."
-msgstr "アプリの再起動後に反映されます。"
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "スレッド内では、画面に表示されたメッセージから順に既読にします。"

@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{email} (incoming server): {e}"
+msgstr ""
+
+msgid "{email} (outgoing server): {e}"
+msgstr ""
+
 msgid "✓ {email} signed in and added"
 msgstr ""
 
@@ -327,10 +333,4 @@ msgid "Shown from {place}"
 msgstr ""
 
 msgid "Add Account"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
-msgstr ""
-
-msgid "Looking for calendars on {name}…"
 msgstr ""

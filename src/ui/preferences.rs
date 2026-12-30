@@ -71,7 +71,7 @@ pub(crate) fn take_off_page(group: &adw::PreferencesGroup) {
     }
 }
 use search::SettingsSearch;
-use spelling::{rebuild_personal_words, SpellLangRows};
+use spelling::SpellLangRows;
 use system::hide_edit_icon;
 
 // ---- Preferences window -----------------------------------------------------

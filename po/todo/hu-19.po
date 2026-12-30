@@ -106,6 +106,9 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
 msgstr ""
 
@@ -135,6 +138,11 @@ msgstr ""
 
 msgid "Remove Downloaded Mail?"
 msgstr ""
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
 
 msgid "Other Font…"
 msgstr ""
@@ -316,10 +324,4 @@ msgid "Show or hide labels"
 msgstr ""
 
 msgid "Labels ({len})"
-msgstr ""
-
-msgid "Labels"
-msgstr ""
-
-msgid "Remove from Favorites"
 msgstr ""

@@ -2840,7 +2840,7 @@ textview.console-view text selection {
   border-color: @accent_color;
   background: alpha(@accent_bg_color, 0.08);
 }
-/* A word of the attachment reminder, in Settings. */
+/* A word of the attachment reminder or the spelling's list, in Settings. */
 .word-chip {
   padding: 3px 4px 3px 12px;
   border-radius: 999px;

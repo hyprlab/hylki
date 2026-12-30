@@ -45,7 +45,6 @@ pub(in crate::ui::preferences) struct ComposingPage {
     pub(in crate::ui::preferences) spelling_group: adw::PreferencesGroup,
     pub(in crate::ui::preferences) spellcheck_row: adw::SwitchRow,
     pub(in crate::ui::preferences) spell_lang_row: adw::ExpanderRow,
-    pub(in crate::ui::preferences) spell_words_row: adw::ExpanderRow,
 }
 
 impl ComposingPage {
@@ -319,16 +318,9 @@ impl ComposingPage {
                     adw::ExpanderRow {
                         set_title: &i18n("Languages"),
                     },
-
-                    // Words the user taught the checker ("Learn Spelling"
-                    // in the composer, or added right here). Populated
-                    // and maintained imperatively in init.
-                    #[name = "spell_words_row"]
-                    adw::ExpanderRow {
-                        set_title: &i18n("Added words"),
-                        set_subtitle: &i18n("Applies after app restarts."),
-                    },
                 },
+
+                add: &super::spell_words::group(),
             }
         }
         page.add(&super::super::grammar::group());
@@ -370,7 +362,6 @@ impl ComposingPage {
             spelling_group,
             spellcheck_row,
             spell_lang_row,
-            spell_words_row,
         }
     }
 }

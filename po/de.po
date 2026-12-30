@@ -8874,9 +8874,6 @@ msgstr ""
 "Keine Wörterbücher gefunden. Unter Flatpak lässt sich eine Sprache "
 "hinzufügen mit: »flatpak config --set extra-languages <code>«"
 
-msgid "Add a word"
-msgstr "Wort hinzufügen"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9744,6 +9741,12 @@ msgstr "Nicht verfügbar, wenn das klassische Layout aktiviert ist"
 msgid "Disabled when standard layout is enabled"
 msgstr "Nicht verfügbar, wenn das Standard-Layout aktiviert ist"
 
+msgid "Added Words"
+msgstr "Hinzugefügte Wörter"
+
+msgid "Applies after app restarts."
+msgstr "Wirksam nach einem Neustart der Anwendung."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9808,6 +9811,14 @@ msgstr "Erweiterung konnte nicht entfernt werden"
 msgid "Could Not Restart Files"
 msgstr "»Dateien« konnte nicht neu gestartet werden"
 
+msgid "Add a word"
+msgstr "Wort hinzufügen"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Andere Schriftart…"
 
@@ -9836,9 +9847,6 @@ msgstr "Adressbuch vCard"
 
 msgid "System language ({language})"
 msgstr "Systemsprache ({language})"
-
-msgid "Forget this word"
-msgstr "Dieses Wort vergessen"
 
 msgid "The picture could not be read."
 msgstr "Das Bild konnte nicht gelesen werden."
@@ -11682,12 +11690,6 @@ msgstr "Korrekturvorschläge per Rechtsklick auf das jeweilige Wort anzeigen."
 
 msgid "Languages"
 msgstr "Sprachen"
-
-msgid "Added words"
-msgstr "Hinzugefügte Wörter"
-
-msgid "Applies after app restarts."
-msgstr "Wirksam nach einem Neustart der Anwendung."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr ""

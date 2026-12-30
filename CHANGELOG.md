@@ -235,8 +235,12 @@
 - **The attachment reminder works in Czech, Danish, Turkish, Japanese and
   Chinese**. The default list had no words for them.
 - **The attachment reminder's words are easier to see and change**. Settings →
-  Composing shows each word by itself, all of them at once, with a button to
-  remove it. **Add a word** adds one, or several separated by commas.
+  Composing says how many words there are, and a click on that row shows each
+  one with a button to remove it. **Add a word** adds one, or several separated
+  by commas.
+- **The words you added to the spell checker are shown the same way**, under
+  **Added Words** in Settings → Composing. Words learned from the composer's
+  menu show up there without a restart.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.

@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Labels"
+msgstr ""
+
+msgid "Remove from Favorites"
+msgstr ""
+
 msgid "Add to Favorites"
 msgstr ""
 
@@ -320,10 +326,4 @@ msgid "could not reach the server"
 msgstr ""
 
 msgid "This message was moved or deleted on the server."
-msgstr ""
-
-msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
-msgstr ""
-
-msgid "This server does not store tags, so they are kept on this computer only."
 msgstr ""

@@ -8193,9 +8193,6 @@ msgstr ""
 "未找到词典。在 Flatpak 上，可用以下命令添加语言：flatpak config --set extra-"
 "languages <code>"
 
-msgid "Add a word"
-msgstr "添加单词"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9007,6 +9004,12 @@ msgstr "经典布局启用时禁用"
 msgid "Disabled when standard layout is enabled"
 msgstr "标准布局启用时禁用"
 
+msgid "Added Words"
+msgstr "已添加的单词"
+
+msgid "Applies after app restarts."
+msgstr "重新启动后生效。"
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9063,6 +9066,13 @@ msgstr "无法移除扩展"
 msgid "Could Not Restart Files"
 msgstr "无法重新启动文件管理器"
 
+msgid "Add a word"
+msgstr "添加单词"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+
 msgid "Other Font…"
 msgstr "其他字体…"
 
@@ -9089,9 +9099,6 @@ msgstr "地址簿 vCard"
 
 msgid "System language ({language})"
 msgstr "系统语言（{language}）"
-
-msgid "Forget this word"
-msgstr "忘记此单词"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -10793,12 +10800,6 @@ msgstr "右键单击单词可获取更正建议。"
 
 msgid "Languages"
 msgstr "语言"
-
-msgid "Added words"
-msgstr "已添加的单词"
-
-msgid "Applies after app restarts."
-msgstr "重新启动后生效。"
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "会话中每封邮件一进入视野就会被标记。"

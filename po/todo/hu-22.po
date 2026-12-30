@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Also in the right-click menu of its Folders heading."
+msgstr ""
+
+msgid "Follows the server’s own markings unless you pick a folder. Nothing already on the server moves."
+msgstr ""
+
 msgid "Save a copy of replies in"
 msgstr ""
 
@@ -266,9 +272,6 @@ msgstr ""
 msgid "Languages"
 msgstr ""
 
-msgid "Applies after app restarts."
-msgstr ""
-
 msgid "Conversations mark each message as it comes into view."
 msgstr ""
 
@@ -318,7 +321,4 @@ msgid "The font below replaces the sender’s."
 msgstr ""
 
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
-msgstr ""
-
-msgid "Plain Text"
 msgstr ""
