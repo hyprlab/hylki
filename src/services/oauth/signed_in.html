@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signed in to Hylki</title>
+<link rel="icon" href="data:image/svg+xml;base64,__ICON__">
+<style>
+  /* The colors of the hero on hylki.app, light and dark. */
+  :root { color-scheme:light dark; --bg:#005bff; --ink:#fff; --green:#2ec27e; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#16309c; } }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body {
+    min-height:100vh; min-height:100svh;
+    display:flex; flex-direction:column;
+    font-family:"Cantarell",system-ui,-apple-system,"Segoe UI",sans-serif;
+    color:var(--ink); background:var(--bg);
+  }
+  header { width:100%; max-width:1120px; margin:0 auto; padding:34px 24px 0;
+           font-size:2.5rem; font-weight:800; line-height:1; }
+  /* The foot is as tall as the header, so the middle is the window's. */
+  main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         padding:24px 24px 98px; text-align:center; }
+  .art { position:relative; width:clamp(150px, 34vmin, 260px); margin-bottom:26px;
+         animation:floaty 6s ease-in-out infinite; }
+  .art img { display:block; width:100%; height:auto; }
+  @keyframes floaty { 50% { transform:translateY(-10px); } }
+  .check { position:absolute; right:4%; bottom:5%; width:25%; aspect-ratio:1; border-radius:50%;
+           display:grid; place-items:center;
+           background:var(--green); box-shadow:0 0 0 6px var(--bg);
+           animation:pop .45s .15s cubic-bezier(.2,1.4,.4,1) both; }
+  @keyframes pop { from { transform:scale(.4); opacity:0; } }
+  .check svg { width:56%; height:56%; }
+  .check path { stroke-dasharray:30; stroke-dashoffset:30; animation:draw .4s .45s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  h1 { font-size:clamp(2.2rem, 5.4vw, 3.6rem); font-weight:800; line-height:1.15;
+       margin-bottom:18px; }
+  p  { max-width:620px; font-size:clamp(1.05rem, 2.2vw, 1.24rem); line-height:1.6;
+       text-wrap:balance; }
+  @media (prefers-reduced-motion: reduce) {
+    .art, .check, .check path { animation:none; }
+    .check path { stroke-dashoffset:0; }
+  }
+</style>
+</head>
+<body>
+  <header>Hylki</header>
+  <main>
+    <div class="art">
+      <img src="data:image/svg+xml;base64,__ICON__" alt="">
+      <span class="check">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" aria-hidden="true"
+             stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.3L19 6.8"/></svg>
+      </span>
+    </div>
+    <h1>You&rsquo;re signed in</h1>
+    <p>Your account is connected. You can close this tab and head back to Hylki.</p>
+  </main>
+</body>
+</html>

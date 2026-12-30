@@ -208,6 +208,8 @@
   Mohammad Madine) until Hylki was closed.
 - **Fixed: old mail was downloaded again after Keep downloaded mail removed it**
   (PR #905, by Mohammad Madine), in IMAP folders that get little new mail.
+- **The page a browser sign-in ends on looks like hylki.app**: the same blue,
+  the large icon and white text, with a darker blue in dark mode.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated.
