@@ -16,311 +16,111 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-msgid "A GNOME-native email client"
-msgstr ""
-
-msgid "Saved an attachment"
-msgstr ""
-
-msgid "Import Mail…"
-msgstr ""
-
-msgid "Google did not take the color ({e})"
-msgstr ""
-
-msgid "The system keyring did not answer."
-msgstr ""
-
-msgid "GNOME Online Accounts could not sign in. Check the account in GNOME Settings."
-msgstr ""
-
-msgid "No address books were found at this address."
-msgstr ""
-
-msgid "The server did not take it."
-msgstr ""
-
-msgid "This account does not let Hylki use its contacts."
-msgstr ""
-
-msgid "The contact was saved, but Microsoft 365 did not take its photo."
-msgstr ""
-
-msgid "The server is not available right now."
-msgstr ""
-
-#. Changing all the while on the server: the next round tries again.
-msgid "It was changed somewhere else."
-msgstr ""
-
-msgid "It is not on the server any more."
-msgstr ""
-
-msgid "The server sent Hylki on to {address}, which is not secure."
-msgstr ""
-
-msgid "The server did not accept the sign-in of GNOME Online Accounts."
-msgstr ""
-
-msgid "The server redirects without end."
-msgstr ""
-
-msgid "Could not connect to {server}."
-msgstr ""
-
-msgid "The server answered {status}: {message}"
-msgstr ""
-
-msgid "The server answered {status}."
-msgstr ""
-
-msgid "Contact"
-msgstr ""
-
-msgid "It was changed somewhere else, so it was kept."
-msgstr ""
-
-msgid "It was changed somewhere else too, so both versions were kept."
-msgstr ""
-
-msgid "{name} could not be saved on the server and is now in the Hylki Address Book. {reason}"
-msgstr ""
-
-msgid "{name} was never sent to its server and is now in the Hylki Address Book."
-msgstr ""
-
-msgid "This contact is no longer in the address book."
-msgstr ""
-
-msgid "Microsoft 365 does not let a contact’s photo be removed, so it was kept."
-msgstr ""
-
-msgid "{name}: It was changed somewhere else too, so both versions were kept."
-msgstr ""
-
-msgid "This address book is no longer there."
-msgstr ""
-
-msgid "This address book cannot be changed."
-msgstr ""
-
-msgid "The change is kept here until {account} can sign in. {reason}"
-msgstr ""
-
-msgid "Select the messages to apply filters to."
-msgstr ""
-
-msgid "Filters cannot be applied in this folder."
-msgstr ""
-
-msgid "Filters are still being applied."
-msgstr ""
-
-msgid "Recently Read (Ctrl+H)"
-msgstr ""
-
 msgid "Group by"
 msgstr ""
 
-msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
+msgctxt "group by"
+msgid "None"
 msgstr ""
 
-msgid "That mail is already there"
+msgctxt "group by"
+msgid "Date"
 msgstr ""
 
-msgid "Imported one message"
-msgid_plural "Imported {n} messages"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Imported one message, {held} already there"
-msgid_plural "Imported {n} messages, {held} already there"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Mail Is Being Imported"
+msgctxt "group by"
+msgid "Sender"
 msgstr ""
 
-msgid "{done} of {total} messages are done. What is imported already stays if you stop."
+msgctxt "group by"
+msgid "Participants"
 msgstr ""
 
-msgid "Keep Importing"
+msgid "sign in to Zoom again in Settings → Calendars"
 msgstr ""
 
-msgid "Stop Import"
+msgid "Zoom did not say whose account it is."
 msgstr ""
 
-msgid "Importing {n} messages to {account}…"
+msgid "The sign-in could not be saved to the keyring: {e}"
 msgstr ""
 
-msgid "One message could not be imported to {account}: {error}"
-msgid_plural "{n} messages could not be imported to {account}: {error}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Old messages will stay in this folder."
+msgid "the answer had no meeting in it"
 msgstr ""
 
-msgid "Turn Off"
+msgid "the meeting no longer exists"
 msgstr ""
 
-msgid "Counting messages…"
+msgid "Join {service} Meeting: {link}"
 msgstr ""
 
-msgid "No messages are that old yet."
+msgid "Meeting ID: {id}"
 msgstr ""
 
-msgid "{count} message will be moved now."
-msgid_plural "{count} messages will be moved now."
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "The messages could not be counted."
+msgid "Passcode: {code}"
 msgstr ""
 
-msgid "Messages in “{name}” older than this move to Trash. Starred messages stay."
+msgid "Stop Processing"
 msgstr ""
 
-msgid "On Gmail they lose their other labels too."
+msgid "stops later filters"
 msgstr ""
 
-msgid "Delete Old Messages"
+msgid "Filters below this one skip the message."
 msgstr ""
 
-msgid "Delete automatically"
+msgid "Invite People…"
 msgstr ""
 
-msgid "Keeps checking this folder for old messages"
+msgid "{service} meeting"
 msgstr ""
 
-msgid "The old messages could not be moved now. They will be at a later check."
+msgid "Creating the {service} meeting…"
 msgstr ""
 
-msgid "The old messages could not be moved."
+msgid "Could not update the {service} meeting of “{title}”: {e}"
 msgstr ""
 
-msgid "Redo it (Ctrl+Y does the same while you are writing)"
+msgid "Could not delete the {service} meeting of “{title}”: {e}"
 msgstr ""
 
-msgid "Next Message"
+msgid "The event was not saved. Could not create the {service} meeting: {e}"
 msgstr ""
 
-msgid "Previous Message"
+msgid "its account is no longer connected"
 msgstr ""
 
-msgid "Open the Selected Message"
+msgid "Online Meetings"
 msgstr ""
 
-msgid "Back to the Message List"
+msgid "{service} public client ID"
 msgstr ""
 
-msgid "Next Message in the Conversation"
+msgid "The ID is from an app you create at {site}."
 msgstr ""
 
-msgid "Previous Message in the Conversation"
+msgid "Disconnect"
 msgstr ""
 
-msgid "Expand Every Message of the Conversation"
+msgid "Connect…"
 msgstr ""
 
-msgid "Collapse Every Message of the Conversation"
+msgid "Could not sign in: {e}"
 msgstr ""
 
-msgid "Open Every Conversation in the List"
+msgid "LDAP directories need Evolution Data Server, which is not running."
 msgstr ""
 
-msgid "Fold Every Conversation in the List"
+msgid "Select Group"
 msgstr ""
 
-msgid "Switch to the Message Read Before"
+msgid "Collapse All Groups"
 msgstr ""
 
-msgid "New Message in a Window"
+msgid "Expand All Groups"
 msgstr ""
 
-msgid "Reply in a Window"
+msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 
-msgid "Reply to All in a Window"
-msgstr ""
-
-msgid "Forward in a Window"
-msgstr ""
-
-msgid "Archive and Open the Older Conversation"
-msgstr ""
-
-msgid "Archive and Open the Newer Conversation"
-msgstr ""
-
-msgid "Mark as Unread from This Message On"
-msgstr ""
-
-msgid "Remove Every Tag"
-msgstr ""
-
-msgid "Select This Row"
-msgstr ""
-
-msgid "Select Read Conversations"
-msgstr ""
-
-msgid "Select Unread Conversations"
-msgstr ""
-
-msgid "Select Starred Conversations"
-msgstr ""
-
-msgid "Select Unstarred Conversations"
-msgstr ""
-
-msgid "Show Plain or Formatted Text"
-msgstr ""
-
-msgid "Load Remote Content"
-msgstr ""
-
-msgid "Zoom In"
-msgstr ""
-
-msgid "Zoom Out"
-msgstr ""
-
-msgid "Reset Zoom"
-msgstr ""
-
-msgid "Show or Hide the Accounts"
-msgstr ""
-
-msgid "Show or Hide the New Message Button"
-msgstr ""
-
-msgid "Show or Hide the Status Bar"
-msgstr ""
-
-msgid "Turn the Classic Layout On or Off"
-msgstr ""
-
-msgid "Turn Fullscreen On or Off"
-msgstr ""
-
-msgid "Add or Remove Tag: {name}"
-msgstr ""
-
-msgid "Close Window"
-msgstr ""
-
-msgid "Go to To"
-msgstr ""
-
-msgid "Go to Cc"
-msgstr ""
-
-msgid "Go to Bcc"
-msgstr ""
-
-msgid "Insert Merge Field"
-msgstr ""
-
-msgid "Find in the Text"
+msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""

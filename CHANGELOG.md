@@ -200,6 +200,9 @@
 - **Fixed: a contact renamed in Hylki kept its old name in Outlook's list**
   (#902).
 
+- **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
+  translated.
+
 ## 2.3.2 — 2026-12-26
 
 A security fix for IMAP accounts. Please update.
