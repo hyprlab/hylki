@@ -98,6 +98,36 @@ fn a_step_deeper_brings_the_next_one_forward() {
     assert_eq!(s.placed(&layout()).last().unwrap().0.key, (1, 3));
 }
 
+/// Nobody looks: the place slows down and stops, for good, and once someone
+/// does it gathers speed more slowly than it lost it, without a jump.
+#[test]
+fn a_place_unwatched_comes_to_rest_and_slowly_back_to_life() {
+    let mut s = entered();
+    s.stand_in(Place::Meadow);
+    let secs = |s: &mut Scene, on: bool, frames: usize| -> Vec<f32> {
+        (0..frames)
+            .map(|_| {
+                let was = s.time;
+                s.drift(on, 10.0);
+                (s.time - was) as f32 / 0.01
+            })
+            .collect()
+    };
+    let smooth = |speeds: &[f32]| speeds.windows(2).all(|w| (w[1] - w[0]).abs() < 0.02);
+    // On the way in it does not dawdle.
+    assert!(secs(&mut s, true, 170).last().unwrap() > &0.99);
+    s.doze(false);
+    let down = secs(&mut s, false, 170);
+    assert!(smooth(&down) && down[0] > 0.98 && down[169] == 0.0);
+    assert!(!s.drift(false, 10.0));
+    let up = secs(&mut s, true, 460);
+    assert!(smooth(&up) && up[0] < 0.01 && up[100] < 0.2 && up[459] > 0.99, "{} {}", up[100], up[459]);
+    // Out of sight it stops at once, and starts from nothing all the same.
+    s.doze(true);
+    assert!(!s.drift(false, 10.0));
+    assert!(secs(&mut s, true, 100)[99] < 0.2);
+}
+
 /// Only space is flown through, and that gathers speed and loses it without
 /// a jolt, however the keys come.
 #[test]

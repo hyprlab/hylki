@@ -3199,7 +3199,10 @@ graphics card than the others when **Quality** is **High** or **Ultra**, or when
 **Automatic** has chosen **High**. Their pictures always have a graphics card
 icon in the corner, which says **Ultra mode compatible**.
 
-The background stands still with power saver on.
+The background stands still with power saver on. It also comes to rest while you
+work in another app and while the window is minimized or completely covered, so
+that it takes no work from the graphics card. When you come back it slowly starts
+to move again.
 
 **Relaxation timer** there clears the view when you leave the mode alone. After
 three idle minutes, or as many as you set from 1 to 120, the messages and all

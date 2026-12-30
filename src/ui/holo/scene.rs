@@ -96,6 +96,9 @@ const LOWER_MS: f32 = 380.0;
 pub(super) const LOOP_SECS: f64 = 600.0;
 /// How long the room takes to start moving, to stop, and to come or go.
 const DRIFT_MS: f32 = 1600.0;
+/// And how long to start again once someone looks at it again: it comes back
+/// to life rather than going off.
+const ROUSE_MS: f32 = 4500.0;
 /// How long one place takes to turn into another, and how much faster it
 /// goes with a third one waiting.
 const TURN_PLACE_MS: f32 = 2300.0;
@@ -145,6 +148,9 @@ pub(super) struct Scene {
     /// The room's own time, and how fast it runs, 0 to 1.
     time: f64,
     pace: f32,
+    /// It stood still for want of anyone looking, and takes its time to
+    /// start again.
+    dozed: bool,
     /// Where the stack stands, where it stood before, and how far the one
     /// has taken the other's place.
     place: Place,
@@ -312,6 +318,7 @@ impl Scene {
             desk: None,
             time: 0.0,
             pace: 0.0,
+            dozed: false,
             place: Place::Plain,
             was_in: Place::Plain,
             turned: 1.0,
@@ -454,12 +461,23 @@ impl Scene {
     /// place turn into another. Whether there is anything new to see.
     pub(super) fn drift(&mut self, on: bool, ms: f32) -> bool {
         self.fly(ms / 1000.0);
-        toward(&mut self.pace, f32::from(u8::from(on && self.place.lives())), ms / DRIFT_MS);
+        let on = on && self.place.lives();
+        toward(&mut self.pace, f32::from(u8::from(on)), ms / if on && self.dozed { ROUSE_MS } else { DRIFT_MS });
+        self.dozed &= self.pace < 1.0;
         let faded = toward(&mut self.turned, 1.0, ms * self.haste / TURN_PLACE_MS);
         // Slow in and slow out.
         let pace = f64::from(self.pace * self.pace * (3.0 - 2.0 * self.pace));
         self.time = (self.time + f64::from(ms) / 1000.0 * pace) % LOOP_SECS;
         faded || self.pace > 0.0
+    }
+
+    /// Nobody looks: the next start is a slow one. `at_once` when there is
+    /// not even anyone to see it come to a stop.
+    pub(super) fn doze(&mut self, at_once: bool) {
+        self.dozed = true;
+        if at_once {
+            self.pace = 0.0;
+        }
     }
 
     /// The flight goes on after the stack has come to rest.

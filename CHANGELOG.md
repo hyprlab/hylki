@@ -42,7 +42,9 @@
   as you choose there, where the **Settings** tile leads to the rest. An icon
   marks the scenes that are made for Ultra. **Use Holo Mode** in Settings turns
   the whole mode off, with its button and shortcut.
-  A computer that is too slow for a scene shows a picture of it.
+  A computer that is too slow for a scene shows a picture of it. To save power, a
+  scene comes to rest while you work in another app or cannot see the window, and
+  slowly comes back to life when you return.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
   cards, and for **Coral Reef**, **Rainforest**, **Lagoon**, **Winter Woods** and
   **Meadow** so far:

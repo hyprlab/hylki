@@ -251,7 +251,7 @@ impl HoloStage {
         self.begin_list();
         self.begin_desk();
         self.arm();
-        self.keep_awake();
+        self.look_around();
         self.emit(HoloEvent::TakenOver);
         self.wake();
     }
@@ -591,12 +591,12 @@ impl HoloStage {
     }
 
     /// Whether the room may move of its own accord: not against the
-    /// desktop's wish for no motion, nor when it saves power.
+    /// desktop's wish for no motion, nor when it saves power, nor for nobody.
     fn lively(&self) -> bool {
         thread_local! {
             static POWER: gtk::gio::PowerProfileMonitor = gtk::gio::PowerProfileMonitor::get_default();
         }
-        !self.still_life() && !POWER.with(|p| p.is_power_saver_enabled())
+        self.0.awake.is_watched() && !self.still_life() && !POWER.with(|p| p.is_power_saver_enabled())
     }
 
     /// Run the clock, if it stands.
@@ -843,7 +843,7 @@ impl HoloStage {
         let inner = &self.0;
         inner.state.set(State::Off);
         self.disarm();
-        self.keep_awake();
+        self.look_around();
         inner.close_but(None);
         inner.shove.take();
         self.strike_list();
