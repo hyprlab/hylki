@@ -7,7 +7,7 @@ use super::read::{local_details, open_book_db, EdsLayout, LAYOUTS};
 use super::registry::{book_uid_active, book_uid_name, registry_books_and_formats};
 use super::vcard::{
     escape_vcard_value, property_name, split_unescaped, split_vcard_line, unescape_vcard_text,
-    unfold_vcard, vcard_photo_with,
+    unfold_vcard, vcard_photo_with, CardName,
 };
 
 // ---------------------------------------------------------------------------
@@ -451,6 +451,7 @@ pub(crate) fn parse_vcard_fields(vcard: &str) -> Option<ContactDetails> {
     // after them, so they are kept aside until the card is read.
     let mut email_lines: Vec<(String, Vec<String>, String)> = Vec::new();
     let mut show_addresses = None;
+    let mut card_name = CardName::default();
     for line in unfold_vcard(vcard).lines() {
         let Some((prop, raw_value)) = split_vcard_line(line) else {
             continue;
@@ -476,7 +477,7 @@ pub(crate) fn parse_vcard_fields(vcard: &str) -> Option<ContactDetails> {
             }
             "MEMBER" | "X-ADDRESSBOOKSERVER-MEMBER" => read_member(&mut c, &value, line),
             "UID" if c.eds_uid.is_empty() => c.eds_uid = value,
-            "FN" => c.name = value,
+            "FN" | "N" | "X-EVOLUTION-FILE-AS" => card_name.read(&name, raw_value),
             "NICKNAME" if c.nickname.is_empty() => c.nickname = value,
             "ORG" => {
                 // ORG is org;department;… — the org alone reads best.
@@ -521,6 +522,7 @@ pub(crate) fn parse_vcard_fields(vcard: &str) -> Option<ContactDetails> {
             _ => {}
         }
     }
+    c.name = card_name.full().unwrap_or_default();
     if c.group.is_some() {
         return finish_group(c, show_addresses, email_lines);
     }

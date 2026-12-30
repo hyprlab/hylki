@@ -85,9 +85,38 @@ impl OfflineMail {
         Some(now - days * 86_400)
     }
 
+    /// The oldest date (a Unix time) whose downloads stay as of `now` when
+    /// they are kept for `days` (Settings → System → Keep downloaded mail; 0
+    /// keeps them all). A longer period kept offline wins. The cleanup and the
+    /// background downloads both go by it, or one would undo the other.
+    pub(crate) fn downloads_since(self, days: u32, now: i64) -> i64 {
+        if days == 0 {
+            return i64::MIN;
+        }
+        let before = now - i64::from(days) * 86_400;
+        self.since(now).map_or(before, |since| since.min(before))
+    }
+
     pub(super) fn is_default(&self) -> bool {
         *self == OfflineMail::Newest
     }
+}
+
+/// How many days downloaded mail is kept (Settings → System → Keep downloaded
+/// mail), 0 for good. The accounts' workers ask at every sync, so this only
+/// reads: [`load_privacy`] may write the file back, and one read while
+/// Settings is saving it is empty, which would put the defaults in it.
+pub(crate) fn keep_downloads_days() -> u32 {
+    keep_downloads_days_in(super::privacy::privacy_path())
+}
+
+fn keep_downloads_days_in(path: Option<std::path::PathBuf>) -> u32 {
+    #[derive(serde::Deserialize)]
+    struct Kept {
+        #[serde(default)]
+        keep_downloads_days: u32,
+    }
+    super::read_toml::<Kept>(path).map_or(0, |k| k.keep_downloads_days)
 }
 
 /// Where an account files the copy of a reply it sends (#468).
@@ -742,5 +771,24 @@ mod files_prefs_tests {
             codes.senders_text(),
             "ann@example.org, bank.example, @shop.example"
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn asking_how_long_downloads_stay_never_writes_the_settings() {
+        let path =
+            std::env::temp_dir().join(format!("hylki-keep-days-{}.toml", std::process::id()));
+        std::fs::write(&path, "single_keys = true\nkeep_downloads_days = 90\n").unwrap();
+        assert_eq!(keep_downloads_days_in(Some(path.clone())), 90);
+        // Caught in the middle of a save, the file is empty and stays so.
+        std::fs::write(&path, "").unwrap();
+        assert_eq!(keep_downloads_days_in(Some(path.clone())), 0);
+        assert_eq!(std::fs::read_to_string(&path).unwrap(), "");
+        std::fs::remove_file(&path).unwrap();
+        assert_eq!(keep_downloads_days_in(Some(path)), 0);
     }
 }

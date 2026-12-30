@@ -11,85 +11,55 @@ use super::tokens::{exchange_code, FlowResult};
 use super::DROPBOX_REDIRECT_PORT;
 use crate::encoding::base64_encode;
 
-/// The Hylki app icon, embedded so the success page needs no external resources.
-const ICON_PNG: &[u8] =
-    include_bytes!("../../../data/icons/hicolor/256x256/apps/co.hyprlab.Hylki.png");
+/// The Hylki app icon, embedded so the page needs no external resources.
+const ICON_SVG: &[u8] =
+    include_bytes!("../../../data/icons/hicolor/scalable/apps/co.hyprlab.Hylki.svg");
 
-/// Branded sign-in success page. `__ICON__` is replaced with the app icon (as a
-/// data URI) at runtime by [`success_page`]. Self-contained (inline CSS/SVG,
-/// system fonts) so it renders offline and adapts to light/dark.
-const SUCCESS_TEMPLATE: &str = r##"<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hylki — Signed in</title>
-<style>
-  :root { color-scheme: light dark; --bg1:#0b1220; --bg2:#0e1526; --glow:rgba(53,132,228,.28);
-          --card:rgba(255,255,255,.045); --stroke:rgba(255,255,255,.09); --shadow:rgba(0,0,0,.5);
-          --fg:#eef2f8; --muted:#9fb0cc; --faint:#7688a6; }
-  @media (prefers-color-scheme: light) {
-    :root { --bg1:#f4f7fc; --bg2:#e9eef7; --glow:rgba(53,132,228,.16);
-            --card:rgba(255,255,255,.82); --stroke:rgba(24,38,64,.08); --shadow:rgba(40,66,110,.16);
-            --fg:#182338; --muted:#546482; --faint:#7a89a6; }
-  }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html,body { height:100%; }
-  body {
-    display:grid; place-items:center; padding:24px;
-    font-family:"Cantarell","Inter",-apple-system,system-ui,"Segoe UI",sans-serif;
-    color:var(--fg);
-    background:
-      radial-gradient(1000px 560px at 50% -12%, var(--glow), transparent 70%),
-      linear-gradient(155deg, var(--bg1), var(--bg2));
-  }
-  .card {
-    width:min(440px, 92vw); text-align:center;
-    padding:44px 38px 34px; border-radius:24px;
-    background:var(--card); border:1px solid var(--stroke);
-    box-shadow:0 30px 80px var(--shadow);
-    -webkit-backdrop-filter:blur(22px); backdrop-filter:blur(22px);
-    animation:rise .5s cubic-bezier(.2,.8,.2,1) both;
-  }
-  @keyframes rise { from { opacity:0; transform:translateY(14px) scale(.98); } }
-  .hero { position:relative; width:92px; margin:0 auto 22px;
-          animation:pop .5s .12s cubic-bezier(.2,1.4,.4,1) both; }
-  .hero img { width:92px; height:92px; display:block; }
-  @keyframes pop { from { transform:scale(.4); opacity:0; } }
-  .check { position:absolute; right:-5px; bottom:-5px; width:33px; height:33px; border-radius:50%;
-           display:grid; place-items:center;
-           background:linear-gradient(135deg,#34c759,#2ba24b);
-           box-shadow:0 6px 16px rgba(40,167,69,.45), 0 0 0 4px var(--card); }
-  .check svg { width:17px; height:17px; }
-  .check svg path { stroke-dasharray:30; stroke-dashoffset:30; animation:draw .45s .45s ease forwards; }
-  @keyframes draw { to { stroke-dashoffset:0; } }
-  .brand { font-size:19px; font-weight:800; letter-spacing:-.005em;
-           color:#4f9bff; margin-bottom:6px; }
-  h1 { font-size:25px; font-weight:800; letter-spacing:-.01em; margin-bottom:10px; }
-  p  { color:var(--muted); font-size:15px; line-height:1.6; }
-  .hint { margin-top:26px; font-size:12.5px; color:var(--faint); }
-</style>
-</head>
-<body>
-  <main class="card">
-    <div class="hero">
-      <img src="data:image/png;base64,__ICON__" alt="Hylki">
-      <span class="check">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2"
-             stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.3L19 6.8"/></svg>
-      </span>
-    </div>
-    <div class="brand">Hylki</div>
-    <h1>You&rsquo;re signed in</h1>
-    <p>Your account is connected. You can close this tab and head back to Hylki.</p>
-    <div class="hint">It&rsquo;s safe to close this window.</div>
-  </main>
-</body>
-</html>"##;
+/// The page the browser shows after a sign-in, in the look of hylki.app.
+/// [`outcome_page`] fills in its `__NAMES__`. Self-contained (inline CSS/SVG,
+/// system fonts) so it renders offline.
+const PAGE_TEMPLATE: &str = include_str!("page.html");
 
-/// Build the success page with the app icon embedded as a data URI.
-fn success_page() -> String {
-    SUCCESS_TEMPLATE.replace("__ICON__", &base64_encode(ICON_PNG))
+/// The page that says how a sign-in ended, with a check or a cross on the icon.
+fn outcome_page(signed_in: bool) -> String {
+    let (outcome, mark, title, heading, text) = if signed_in {
+        (
+            "done",
+            "M5 12.5l4.2 4.3L19 6.8",
+            "Signed in to Hylki",
+            "You&rsquo;re signed in",
+            "Your account is connected. You can close this tab and head back to Hylki.",
+        )
+    } else {
+        (
+            "failed",
+            "M6.5 6.5l11 11M17.5 6.5l-11 11",
+            "Not signed in to Hylki",
+            "You&rsquo;re not signed in",
+            "The sign-in did not finish. You can close this tab and return to Hylki.",
+        )
+    };
+    PAGE_TEMPLATE
+        .replace("__OUTCOME__", outcome)
+        .replace("__MARK__", mark)
+        .replace("__TITLE__", title)
+        .replace("__HEADING__", heading)
+        .replace("__TEXT__", text)
+        .replace("__ICON__", &base64_encode(ICON_SVG))
+}
+
+/// Answer the browser with [`outcome_page`].
+fn send_outcome(stream: &mut impl Write, signed_in: bool) {
+    let body = outcome_page(signed_in);
+    let _ = stream.write_all(
+        format!(
+            "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\
+             Content-Length: {}\r\nConnection: close\r\n\r\n{}",
+            body.len(),
+            body
+        )
+        .as_bytes(),
+    );
 }
 
 /// Open a URI in the user's default handler (a browser, for http/https).
@@ -358,18 +328,7 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str, wait: Duration) -
                 // them approve the app (#329). Say so, in the browser too.
                 if code.is_none() {
                     if let Some((error, description)) = redirect_error(line) {
-                        let body = "<!doctype html><meta charset=utf-8><title>Hylki</title>\
-                                    <p style=\"font:16px system-ui;margin:3em\">The sign-in did not finish. \
-                                    You can close this tab and return to Hylki.</p>";
-                        let _ = stream.write_all(
-                            format!(
-                                "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\
-                                 Content-Length: {}\r\nConnection: close\r\n\r\n{}",
-                                body.len(),
-                                body
-                            )
-                            .as_bytes(),
-                        );
+                        send_outcome(&mut stream, false);
                         let first = description.lines().next().unwrap_or("").trim().to_string();
                         return Err(if first.is_empty() { error } else { first });
                     }
@@ -383,17 +342,7 @@ fn wait_for_code(listener: &TcpListener, expected_state: &str, wait: Duration) -
                     continue;
                 }
 
-                let body = success_page();
-                let _ = stream.write_all(
-                    format!(
-                        "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\
-                         Content-Length: {}\r\nConnection: close\r\n\r\n{}",
-                        body.len(),
-                        body
-                    )
-                    .as_bytes(),
-                );
-
+                send_outcome(&mut stream, true);
                 return code.ok_or_else(|| "no authorization code returned".to_string());
             }
             Err(ref e) if e.kind() == std::io::ErrorKind::WouldBlock => {
@@ -522,8 +471,38 @@ mod tests {
             ask("GET /callback?code=good&state=st HTTP/1.1")
         });
         assert_eq!(wait_for_code(&listener, "st", Duration::from_secs(20)), Ok("good".to_string()));
-        assert!(browser.join().unwrap().starts_with("HTTP/1.1 200"));
+        let page = browser.join().unwrap();
+        assert!(page.starts_with("HTTP/1.1 200"));
+        assert!(page.contains("re signed in</h1>"));
         assert_eq!(wait_for_code(&listener, "st", Duration::ZERO), Err("sign-in timed out".to_string()));
+    }
+
+    #[test]
+    fn a_refused_sign_in_says_so_in_the_browser() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let at = listener.local_addr().unwrap();
+        let browser = std::thread::spawn(move || {
+            let mut c = std::net::TcpStream::connect(at).unwrap();
+            c.write_all(b"GET /?error=access_denied&state=st HTTP/1.1\r\n\r\n").unwrap();
+            let mut answer = String::new();
+            c.read_to_string(&mut answer).unwrap();
+            answer
+        });
+        assert_eq!(
+            wait_for_code(&listener, "st", Duration::from_secs(20)),
+            Err("access_denied".to_string())
+        );
+        let page = browser.join().unwrap();
+        assert!(page.starts_with("HTTP/1.1 200"));
+        assert!(page.contains("re not signed in</h1>"));
+    }
+
+    #[test]
+    fn the_outcome_page_has_no_name_left_to_fill_in() {
+        for signed_in in [true, false] {
+            let page = outcome_page(signed_in);
+            assert!(page.ends_with("</html>\n") && !page.contains("__"), "{signed_in}");
+        }
     }
 
     #[test]

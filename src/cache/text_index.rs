@@ -182,15 +182,25 @@ impl Cache {
             .into_iter()
             .map(|(rowid, body)| (rowid, index_text(&body)))
             .collect();
+        self.index_texts(&texts)?;
+        Ok(Some(last))
+    }
+
+    /// Write the words [`Cache::index_missing_bodies`] took from the bodies
+    /// it read, by `bodies` row.
+    fn index_texts(&self, texts: &[(i64, String)]) -> rusqlite::Result<()> {
         let tx = self.conn.unchecked_transaction()?;
-        for (rowid, text) in &texts {
+        for (rowid, text) in texts {
+            // Cleanup can delete a body while its text is being extracted.
+            // A new body reusing its rowid already has an index entry.
             tx.execute(
-                "INSERT INTO body_text (rowid, text) VALUES (?1, ?2)",
+                "INSERT INTO body_text (rowid, text) \
+                 SELECT rowid, ?2 FROM bodies WHERE rowid = ?1 \
+                 AND NOT EXISTS (SELECT 1 FROM body_text WHERE rowid = ?1)",
                 params![rowid, text],
             )?;
         }
-        tx.commit()?;
-        Ok(Some(last))
+        tx.commit()
     }
 
     /// The messages whose body on disk holds `term` (see [`fts_term`]),
@@ -317,5 +327,38 @@ mod tests {
         assert!(last.is_some());
         assert_eq!(c.index_missing_bodies(0, 100).unwrap(), None);
         assert_eq!(c.find_body_text("old", 10).len(), 1);
+    }
+
+    /// A body read by the background indexer, then deleted by a cleanup
+    /// before its words are written.
+    fn read_then_deleted() -> (Cache, i64, Vec<(i64, String)>) {
+        let c = Cache::in_memory().unwrap();
+        c.save_body(1, "INBOX", 1, "<p>strawberry</p>");
+        let rowid = c.body_rowid(1, "INBOX", 1).unwrap();
+        c.delete_body(1, "INBOX", 1);
+        (c, rowid, vec![(rowid, "strawberry".to_string())])
+    }
+
+    #[test]
+    fn a_body_deleted_while_it_is_indexed_leaves_no_words() {
+        let (c, rowid, texts) = read_then_deleted();
+        c.index_texts(&texts).unwrap();
+        // The next body saved takes the row number.
+        c.save_body(1, "INBOX", 2, "<p>budget</p>");
+        assert_eq!(c.body_rowid(1, "INBOX", 2), Some(rowid));
+        assert_eq!(c.find_body_text("budget", 10).len(), 1);
+        assert!(c.find_body_text("strawberry", 10).is_empty());
+    }
+
+    #[test]
+    fn a_body_saved_while_another_is_indexed_keeps_its_own_words() {
+        let (c, rowid, texts) = read_then_deleted();
+        c.save_body(1, "INBOX", 2, "<p>budget</p>");
+        assert_eq!(c.body_rowid(1, "INBOX", 2), Some(rowid));
+        c.index_texts(&texts).unwrap();
+        assert_eq!(c.find_body_text("budget", 10).len(), 1);
+        assert!(c.find_body_text("strawberry", 10).is_empty());
+        c.delete_body(1, "INBOX", 2);
+        assert!(c.find_body_text("budget", 10).is_empty());
     }
 }

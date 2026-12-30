@@ -1,5 +1,35 @@
 # Changelog
 
+## 2.4.0-beta.6 — 2026-12-30
+
+Contacts of Outlook.com and Microsoft 365 accounts show and keep their names,
+and downloaded mail that was removed stays removed and frees its space.
+
+- **Fixed: contacts of Outlook.com and Microsoft 365 accounts showed a phone
+  number or an address instead of their name** (#902), or the first name alone
+  when there is a middle name.
+- **Fixed: saving such a contact replaced its name in Outlook** (#902) with the
+  phone number or address Hylki showed, whatever was edited. An edit that
+  leaves the name alone now keeps every part of it, middle names and titles
+  included, in all address books.
+- **Fixed: a contact renamed in Hylki kept its old name in Outlook's list**
+  (#902).
+- **Fixed: a search could find a message by the words of a deleted one** (PR
+  #904, by Mohammad Madine), when the mail was deleted while Hylki was still
+  indexing it for search.
+- **Fixed: Settings showed too small a size for downloaded mail** (PR #903, by
+  Mohammad Madine) in languages with accents or other scripts, and with emoji.
+- **Fixed: removing downloaded mail did not free all of its space** (PR #903, by
+  Mohammad Madine) until Hylki was closed.
+- **Fixed: old mail was downloaded again after Keep downloaded mail removed it**
+  (PR #905, by Mohammad Madine), in IMAP folders that get little new mail.
+- **The page a browser sign-in ends on looks like hylki.app**: the same blue,
+  the large icon and white text, with a darker blue in dark mode. A sign-in
+  that was declined or failed gets the same page with a red cross.
+
+- **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
+  translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.
+
 ## 2.4.0-beta.5 — 2026-12-29
 
 Invite people from an event and see their answers on it, turn an event into a

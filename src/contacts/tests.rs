@@ -72,8 +72,10 @@ fn fn_escaped_comma() {
 
 #[test]
 fn empty_or_missing_fn() {
-    assert_eq!(vcard_display_name("FN:\r\nN:x;;;;\r\n"), None);
-    assert_eq!(vcard_display_name("N:Doe;John;;;\r\n"), None);
+    let name = |card| vcard_display_name(card);
+    assert_eq!(name("FN:\r\nN:x;;;;\r\n").as_deref(), Some("x"));
+    assert_eq!(name("N:Doe;John;;;\r\n").as_deref(), Some("John Doe"));
+    assert_eq!(name("FN:\r\nN:;;;;\r\n"), None);
 }
 
 #[test]

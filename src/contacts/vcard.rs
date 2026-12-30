@@ -9,9 +9,8 @@ use super::read::{cache_dir, data_dir};
 pub(super) use crate::encoding::escape_text_value as escape_vcard_value;
 pub(crate) use crate::encoding::unescape_text_value as unescape_vcard_text;
 
-/// Extract the display name (`FN`) from a vCard, preserving its capitalisation.
-/// Handles line folding (a CRLF/LF followed by a space or tab continues the
-/// previous line) and the standard text escapes.
+/// A vCard with its folded lines whole: a CRLF/LF followed by a space or
+/// tab continues the previous line.
 pub(crate) fn unfold_vcard(vcard: &str) -> String {
     vcard
         .replace("\r\n ", "")
@@ -49,23 +48,97 @@ pub(crate) fn split_vcard_line(line: &str) -> Option<(&str, &str)> {
     None
 }
 
-pub(super) fn vcard_display_name(vcard: &str) -> Option<String> {
-    for line in unfold_vcard(vcard).lines() {
-        let Some((prop, value)) = line.split_once(':') else {
-            continue;
-        };
-        // The property name is everything before the first ';' (which begins any
-        // parameters), e.g. `FN` or `FN;PID=1.1`.
-        let name = prop.split(';').next().unwrap_or("").trim();
-        if name.eq_ignore_ascii_case("FN") {
-            let value = unescape_vcard_text(value);
-            let value = value.trim();
-            if !value.is_empty() {
-                return Some(value.to_string());
+/// The lines of a card that name it, gathered as it is read.
+///
+/// `FN` alone is not enough. Evolution's Microsoft 365 books leave it out,
+/// or write it before the middle name and surname are known, so that Ann
+/// Marie Lee is `FN:Ann` beside a whole `N` (#902).
+#[derive(Debug, Default)]
+pub(super) struct CardName {
+    shown: String,
+    /// `N`: family, given, additional, prefixes, suffixes.
+    parts: Option<[String; 5]>,
+    pub(super) file_as: String,
+}
+
+impl CardName {
+    pub(super) fn of(vcard: &str) -> Self {
+        let mut name = Self::default();
+        for line in unfold_vcard(vcard).lines() {
+            if let Some((prop, value)) = split_vcard_line(line) {
+                name.read(&property_name(prop).trim().to_ascii_uppercase(), value);
             }
         }
+        name
     }
-    None
+
+    /// Take in one content line, `prop` in upper case; the others are left.
+    pub(super) fn read(&mut self, prop: &str, raw_value: &str) {
+        let text = |raw: &str| unescape_vcard_text(raw).trim().to_string();
+        match prop {
+            "FN" if self.shown.is_empty() => self.shown = text(raw_value),
+            "X-EVOLUTION-FILE-AS" if self.file_as.is_empty() => self.file_as = text(raw_value),
+            "N" if self.parts.is_none() => {
+                let raw = split_unescaped(raw_value, ';');
+                self.parts = Some(std::array::from_fn(|i| {
+                    let part = raw.get(i).copied().unwrap_or_default();
+                    // Several middle names or titles, one after another.
+                    let words = split_unescaped(part, ',').into_iter().map(text);
+                    joined(words.collect::<Vec<_>>().iter().map(String::as_str))
+                }));
+            }
+            _ => {}
+        }
+    }
+
+    pub(super) fn has_shown(&self) -> bool {
+        !self.shown.is_empty()
+    }
+
+    pub(super) fn has_parts(&self) -> bool {
+        self.parts.is_some()
+    }
+
+    /// The name to show, if the card has one.
+    pub(super) fn full(&self) -> Option<String> {
+        let whole = self
+            .parts
+            .as_ref()
+            .map(|[family, given, middle, pre, post]| {
+                joined([pre, given, middle, family, post].map(String::as_str))
+            });
+        let name = match whole {
+            Some(whole) if self.shown.is_empty() || self.cut_short() => whole,
+            _ => self.shown.clone(),
+        };
+        [name, self.file_as.clone()]
+            .into_iter()
+            .find(|n| !n.is_empty())
+    }
+
+    /// Whether `FN` is what Evolution made of a name it had half of. Only
+    /// its own cards say how they are filed; elsewhere a short `FN` is the
+    /// name somebody chose.
+    fn cut_short(&self) -> bool {
+        self.parts
+            .as_ref()
+            .is_some_and(|[_, given, middle, _, post]| {
+                !self.file_as.is_empty()
+                    && !middle.is_empty()
+                    && self.shown == joined([given, post].map(String::as_str))
+            })
+    }
+}
+
+/// The words that are there, a space between them.
+fn joined<'a>(words: impl IntoIterator<Item = &'a str>) -> String {
+    let words: Vec<&str> = words.into_iter().filter(|w| !w.is_empty()).collect();
+    words.join(" ")
+}
+
+/// The name a card goes by, in its own capitalization.
+pub(super) fn vcard_display_name(vcard: &str) -> Option<String> {
+    CardName::of(vcard).full()
 }
 
 /// Decode an embedded vCard PHOTO. Handles both Nextcloud's escaped data URI

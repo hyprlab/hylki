@@ -2,6 +2,28 @@
 
 Hylki (formerly Vireo) is a GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.4.0-beta.6
+
+### New features:
+
+- The page a browser sign-in ends on looks like hylki.app
+- A sign-in that failed or was declined says so on that page
+
+### Fixes:
+
+- Outlook contacts showing a phone number or address instead of a name - (#902)
+- saving an Outlook contact replacing its name - (#902)
+- a renamed contact keeping its old name in Outlook's list - (#902)
+- a search finding a message by the words of a deleted one by @madmoh - (#904)
+- too small a size shown for downloaded mail by @madmoh - (#903)
+- removed downloads not freeing all of their space by @madmoh - (#903)
+- old mail downloaded again after its cleanup by @madmoh - (#905)
+
+### Translations:
+
+- French by @frenchy82 - (#901)
+- German by @samuel-edlmeier - (#911)
+
 ## What's new in 2.4.0-beta.5
 
 ### New features:

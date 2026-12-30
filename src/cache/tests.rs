@@ -352,6 +352,47 @@ fn background_reader_sees_wal_updates_without_writing() {
     std::fs::remove_file(path).unwrap();
 }
 
+/// The size in Settings is bytes, not characters (#903).
+#[test]
+fn downloaded_mail_is_counted_in_bytes() {
+    let c = Cache::in_memory().unwrap();
+    for (uid, body) in [(1, "hello"), (2, "café 📬"), (3, "東京")] {
+        c.save_body(1, "INBOX", uid, body);
+    }
+    assert_eq!(c.downloaded_size(), (21, 0));
+}
+
+/// Removing downloads makes the files smaller at once, though the workers
+/// keep their connections open (#903).
+#[test]
+fn compact_shrinks_the_files_while_a_worker_is_connected() {
+    let dir = std::env::temp_dir().join(format!("hylki-compact-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let db = dir.join("cache.db");
+    let open = || Cache::open_at(&db, super::at_rest::Protection::Plain).unwrap();
+    let on_disk = || -> u64 {
+        ["cache.db", "cache.db-wal"]
+            .iter()
+            .filter_map(|f| std::fs::metadata(dir.join(f)).ok())
+            .map(|m| m.len())
+            .sum()
+    };
+    let (c, worker) = (open(), open());
+    let body = "x".repeat(100_000);
+    for uid in 0..100 {
+        c.save_body(1, "INBOX", uid, &body);
+    }
+    assert!(worker.load_body(1, "INBOX", 1).is_some());
+    let before = on_disk();
+    c.remove_downloaded(None, &[]).unwrap();
+    c.compact().unwrap();
+    let after = on_disk();
+    drop((c, worker));
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert!(before > 10_000_000);
+    assert!(after < 1_000_000, "{after} bytes left");
+}
+
 /// The cache holds message bodies, attachment bytes and the address book, so
 /// it should be no more readable than `accounts.toml` is.
 ///
