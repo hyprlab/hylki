@@ -9056,6 +9056,16 @@ msgstr ""
 "A conta continua compartilhada, mas apenas para leitura e preparação de "
 "mensagens. Lixeira e Spam voltam a ficar ocultos."
 
+msgid "Attachment Reminder"
+msgstr "Lembrete de anexo"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Ao enviar, pede confirmação se a mensagem contiver uma destas palavras e não "
+"tiver anexos."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11442,19 +11452,6 @@ msgstr ""
 
 msgid "Ask before sending without a subject"
 msgstr "Perguntar antes de enviar sem assunto"
-
-msgid "Attachment Reminder"
-msgstr "Lembrete de anexo"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Ao enviar, pede confirmação se a mensagem contiver uma destas palavras e não "
-"tiver anexos."
-
-msgid "Words, separated by commas"
-msgstr "Palavras separadas por vírgulas"
 
 msgid "Read Receipts"
 msgstr "Confirmações de leitura"

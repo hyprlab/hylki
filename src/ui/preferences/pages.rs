@@ -11,6 +11,7 @@
 
 mod appearance;
 mod assistants;
+mod attachment_words;
 mod backup;
 mod composing;
 mod conversations;

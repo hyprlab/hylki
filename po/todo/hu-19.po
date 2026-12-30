@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Encrypt"
+msgstr ""
+
+msgid "Classic layout"
+msgstr ""
+
 msgid "Show accounts"
 msgstr ""
 
@@ -316,10 +322,4 @@ msgid "Labels"
 msgstr ""
 
 msgid "Remove from Favorites"
-msgstr ""
-
-msgid "Add to Favorites"
-msgstr ""
-
-msgid "Delete Old Messages…"
 msgstr ""

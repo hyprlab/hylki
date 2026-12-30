@@ -137,6 +137,12 @@ msgstr ""
 msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
 msgstr ""
 
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid "Send asks first when the message mentions one of these words and nothing is attached."
+msgstr ""
+
 msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
 msgstr ""
 
@@ -307,10 +313,4 @@ msgid "Beside each folder's unread count."
 msgstr ""
 
 msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Show unified section"
 msgstr ""

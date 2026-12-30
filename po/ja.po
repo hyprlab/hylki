@@ -8853,6 +8853,16 @@ msgstr ""
 "アカウントの共有は続きますが、許可する操作はメッセージの閲覧と作成に戻りま"
 "す。ごみ箱と迷惑メールは再び非表示になります。"
 
+msgid "Attachment Reminder"
+msgstr "添付忘れの確認"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"本文に次のいずれかの単語があり、添付ファイルがないときは、送信前に確認しま"
+"す。"
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11208,19 +11218,6 @@ msgstr ""
 
 msgid "Ask before sending without a subject"
 msgstr "件名を入力せずに送信するときに確認する"
-
-msgid "Attachment Reminder"
-msgstr "添付忘れの確認"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"本文に次のいずれかの単語があり、添付ファイルがないときは、送信前に確認しま"
-"す。"
-
-msgid "Words, separated by commas"
-msgstr "単語（カンマ区切り）"
 
 msgid "Read Receipts"
 msgstr "開封確認"

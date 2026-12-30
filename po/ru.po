@@ -8900,6 +8900,16 @@ msgid ""
 "and Junk are hidden again."
 msgstr ""
 
+msgid "Attachment Reminder"
+msgstr "Напоминание о вложении"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Отправить сначала спрашивает, когда в сообщении упоминается одно из этих "
+"слов и ничего не прикреплено."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11206,19 +11216,6 @@ msgstr ""
 
 msgid "Ask before sending without a subject"
 msgstr ""
-
-msgid "Attachment Reminder"
-msgstr "Напоминание о вложении"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Отправить сначала спрашивает, когда в сообщении упоминается одно из этих "
-"слов и ничего не прикреплено."
-
-msgid "Words, separated by commas"
-msgstr "Слова, разделенные запятыми"
 
 msgid "Read Receipts"
 msgstr ""

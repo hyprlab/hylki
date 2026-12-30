@@ -157,7 +157,7 @@ impl AppModel {
             PrefOutput::SetAttachmentKeywords(words) => {
                 // Read again at each Send, so open composers follow it. The
                 // default list is not stored, so a longer one reaches it.
-                let custom = words != crate::mail::attachment_reminder::DEFAULT_KEYWORDS;
+                let custom = !crate::mail::attachment_reminder::is_default(&words);
                 pref!(self.attachment_keywords = custom.then_some(words));
             }
             PrefOutput::SetUndoSend(secs) => {

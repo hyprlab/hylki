@@ -2840,6 +2840,27 @@ textview.console-view text selection {
   border-color: @accent_color;
   background: alpha(@accent_bg_color, 0.08);
 }
+/* A word of the attachment reminder, in Settings. */
+.word-chip {
+  padding: 3px 4px 3px 12px;
+  border-radius: 999px;
+  background: alpha(currentColor, 0.08);
+}
+.word-chip:dir(rtl) {
+  padding: 3px 12px 3px 4px;
+}
+.word-chip > button {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+}
+.word-chip > button image {
+  -gtk-icon-size: 12px;
+}
+.word-chip.found {
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+}
 .toolbar-chip {
   padding: 6px 10px;
   border-radius: 8px;

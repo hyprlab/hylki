@@ -8505,6 +8505,14 @@ msgid ""
 "and Junk are hidden again."
 msgstr "账户仍会保持共享，但仅限于读取和准备邮件。垃圾邮件和垃圾箱将再次隐藏。"
 
+msgid "Attachment Reminder"
+msgstr "附件提醒"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr "当邮件提到这些词之一且没有附加任何内容时，发送前会先询问。"
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -10758,17 +10766,6 @@ msgstr "会有通知提供恢复该邮件的选项。无论何种情况，Ctrl+Z
 
 msgid "Ask before sending without a subject"
 msgstr "发送无主题邮件前询问"
-
-msgid "Attachment Reminder"
-msgstr "附件提醒"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr "当邮件提到这些词之一且没有附加任何内容时，发送前会先询问。"
-
-msgid "Words, separated by commas"
-msgstr "词语，以逗号分隔"
 
 msgid "Read Receipts"
 msgstr "阅读回执"

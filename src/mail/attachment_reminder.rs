@@ -56,22 +56,30 @@ fn div_end(html: &str, start: usize) -> usize {
     html.len()
 }
 
-/// The keywords in a comma-separated `list`, trimmed and lowercased, the
-/// empty ones left out.
-pub(crate) fn keywords(list: &str) -> Vec<String> {
-    list.split(',')
-        .map(|k| k.trim().to_lowercase())
+/// The words in a comma-separated `list` as they were written, trimmed, the
+/// empty ones left out. A Chinese or Japanese comma separates them too.
+pub(crate) fn words(list: &str) -> Vec<String> {
+    list.split([',', '，', '、'])
+        .map(str::trim)
         .filter(|k| !k.is_empty())
+        .map(str::to_string)
         .collect()
 }
 
-/// `list` as Settings stores and shows it: one ", " between keywords.
-pub(crate) fn normalized(list: &str) -> String {
-    list.split(',')
-        .map(str::trim)
-        .filter(|k| !k.is_empty())
-        .collect::<Vec<_>>()
-        .join(", ")
+/// The keywords in a comma-separated `list`, lowercased to be looked for.
+pub(crate) fn keywords(list: &str) -> Vec<String> {
+    words(list).iter().map(|k| k.to_lowercase()).collect()
+}
+
+/// Whether `list` holds the default words and no others, in any order.
+pub(crate) fn is_default(list: &str) -> bool {
+    let sorted = |list| {
+        let mut k = keywords(list);
+        k.sort();
+        k.dedup();
+        k
+    };
+    sorted(list) == sorted(DEFAULT_KEYWORDS)
 }
 
 /// The first word of `text` that one of `keywords` starts, as written in
@@ -271,9 +279,22 @@ mod tests {
     }
 
     #[test]
-    fn the_list_is_normalized() {
+    fn the_list_is_split_into_words() {
+        assert_eq!(words(" Attach ,, Allegat "), vec!["Attach", "Allegat"]);
         assert_eq!(keywords(" Attach ,, Allegat "), vec!["attach", "allegat"]);
-        assert_eq!(normalized(" attach ,,allegat , "), "attach, allegat");
-        assert_eq!(normalized(DEFAULT_KEYWORDS), DEFAULT_KEYWORDS);
+        assert_eq!(words("附件，附上、随附"), vec!["附件", "附上", "随附"]);
+        assert_eq!(words(DEFAULT_KEYWORDS).join(", "), DEFAULT_KEYWORDS);
+    }
+
+    #[test]
+    fn the_default_list_is_known_in_any_order() {
+        let mut list = words(DEFAULT_KEYWORDS);
+        let first = list.remove(0);
+        assert!(!is_default(&list.join(", ")));
+        list.push(first);
+        assert!(is_default(&list.join(", ")));
+        list.push("faktura".into());
+        assert!(!is_default(&list.join(", ")));
+        assert!(!is_default(""));
     }
 }

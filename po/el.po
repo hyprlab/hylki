@@ -9250,6 +9250,16 @@ msgstr ""
 "Ο λογαριασμός παραμένει προσβάσιμος στους πράκτορες, αλλά μόνο για ανάγνωση "
 "και προετοιμασία μηνυμάτων. Ο Κάδος και τα Ανεπιθύμητα αποκρύπτονται ξανά."
 
+msgid "Attachment Reminder"
+msgstr "Υπενθύμιση συνημμένου"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Πριν από την αποστολή, εμφανίζεται ερώτηση όταν το μήνυμα περιέχει μία από "
+"αυτές τις λέξεις και δεν υπάρχει συνημμένο."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11699,19 +11709,6 @@ msgstr ""
 
 msgid "Ask before sending without a subject"
 msgstr "Ερώτηση πριν από την αποστολή χωρίς θέμα"
-
-msgid "Attachment Reminder"
-msgstr "Υπενθύμιση συνημμένου"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Πριν από την αποστολή, εμφανίζεται ερώτηση όταν το μήνυμα περιέχει μία από "
-"αυτές τις λέξεις και δεν υπάρχει συνημμένο."
-
-msgid "Words, separated by commas"
-msgstr "Λέξεις, διαχωρισμένες με κόμμα"
 
 msgid "Read Receipts"
 msgstr "Επιβεβαιώσεις ανάγνωσης"

@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Save a copy of replies in"
+msgstr ""
+
+msgid "For Gmail and others that file sent mail themselves."
+msgstr ""
+
 msgid "Hidden folders are not synced. Hide one from its right-click menu in the sidebar."
 msgstr ""
 
@@ -239,15 +245,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid "Send asks first when the message mentions one of these words and nothing is attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -321,4 +318,7 @@ msgid "The font below replaces the sender’s."
 msgstr ""
 
 msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
+msgid "Plain Text"
 msgstr ""

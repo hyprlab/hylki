@@ -9141,6 +9141,16 @@ msgstr ""
 "Le compte reste partagé, mais uniquement pour lire et préparer des messages. "
 "Corbeille et Indésirables sont de nouveau masqués."
 
+msgid "Attachment Reminder"
+msgstr "Rappel de pièce jointe"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"L’envoi demande d’abord confirmation lorsque le message contient l’un de ces "
+"mots et qu’aucune pièce n’est jointe."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11545,19 +11555,6 @@ msgstr ""
 
 msgid "Ask before sending without a subject"
 msgstr "Demander avant d’envoyer sans objet"
-
-msgid "Attachment Reminder"
-msgstr "Rappel de pièce jointe"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"L’envoi demande d’abord confirmation lorsque le message contient l’un de ces "
-"mots et qu’aucune pièce n’est jointe."
-
-msgid "Words, separated by commas"
-msgstr "Mots, séparés par des virgules"
 
 msgid "Read Receipts"
 msgstr "Accusés de lecture"

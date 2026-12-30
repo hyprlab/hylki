@@ -9200,6 +9200,16 @@ msgstr ""
 "Das Konto bleibt freigegeben, jedoch nur zum Lesen und Vorbereiten von "
 "Nachrichten. »Papierkorb« und »Spam« sind wieder ausgeblendet."
 
+msgid "Attachment Reminder"
+msgstr "Erinnerung an Anhänge"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Vor dem Senden nachfragen, wenn die Nachricht eines dieser Wörter enthält "
+"und kein Anhang beigefügt ist."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11643,19 +11653,6 @@ msgstr ""
 
 msgid "Ask before sending without a subject"
 msgstr "Vor dem Senden ohne Betreff nachfragen"
-
-msgid "Attachment Reminder"
-msgstr "Erinnerung an Anhänge"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Vor dem Senden nachfragen, wenn die Nachricht eines dieser Wörter enthält "
-"und kein Anhang beigefügt ist."
-
-msgid "Words, separated by commas"
-msgstr "Wörter, getrennt durch Kommas"
 
 msgid "Read Receipts"
 msgstr "Lesebestätigungen"

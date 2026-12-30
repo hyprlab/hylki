@@ -8809,6 +8809,16 @@ msgid ""
 "and Junk are hidden again."
 msgstr ""
 
+msgid "Attachment Reminder"
+msgstr "Ek Hatırlatıcısı"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"İletide bu sözcüklerden biri geçiyor ve hiçbir şey eklenmemişse Gönder önce "
+"sorar."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11082,19 +11092,6 @@ msgstr "Bir bildirim iletiyi geri sunar. Ctrl+Z her iki durumda da çalışır."
 
 msgid "Ask before sending without a subject"
 msgstr ""
-
-msgid "Attachment Reminder"
-msgstr "Ek Hatırlatıcısı"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"İletide bu sözcüklerden biri geçiyor ve hiçbir şey eklenmemişse Gönder önce "
-"sorar."
-
-msgid "Words, separated by commas"
-msgstr "Virgülle ayrılmış sözcükler"
 
 msgid "Read Receipts"
 msgstr ""

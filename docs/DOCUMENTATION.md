@@ -1984,12 +1984,13 @@ When what you wrote mentions an attachment and nothing is attached,
 or forward and the signature are not looked at, and a file uploaded to the
 cloud or a picture put in the text counts as an attachment.
 
-**Settings → Composing → Attachment Reminder** lists the words looked for,
-separated by commas. A word in the message counts when it starts with one
+**Settings → Composing → Attachment Reminder** shows the words looked for.
+**Add a word** takes one, or several separated by commas, and the × on a
+word removes it. A word in the message counts when it starts with one
 of them, whatever its case: "attach" covers "attached" and "attachment",
 "allegat" covers "allegato" and "allegati". A Chinese or Japanese word
 counts anywhere in the text. The default list covers the languages Hylki
-is translated into; the button beside the list puts it back. An empty
+is translated into; the button above the list puts it back. An empty
 list never asks.
 
 ### Snoozing mail

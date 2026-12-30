@@ -9081,6 +9081,16 @@ msgstr ""
 "La cuenta sigue compartida, pero solo para leer y preparar mensajes. "
 "Papelera y Correo no deseado se vuelven a ocultar."
 
+msgid "Attachment Reminder"
+msgstr "Recordatorio de archivos adjuntos"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Antes de enviar, se mostrará un aviso si el mensaje menciona alguna de estas "
+"palabras y no tiene ningún archivo adjunto."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11467,19 +11477,6 @@ msgstr "Un aviso permite recuperar el mensaje. Ctrl+Z funciona en ambos casos."
 
 msgid "Ask before sending without a subject"
 msgstr "Preguntar antes de enviar sin asunto"
-
-msgid "Attachment Reminder"
-msgstr "Recordatorio de archivos adjuntos"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Antes de enviar, se mostrará un aviso si el mensaje menciona alguna de estas "
-"palabras y no tiene ningún archivo adjunto."
-
-msgid "Words, separated by commas"
-msgstr "Palabras separadas por comas"
 
 msgid "Read Receipts"
 msgstr "Confirmaciones de lectura"

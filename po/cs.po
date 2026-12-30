@@ -9051,6 +9051,16 @@ msgstr ""
 "Účet zůstane sdílený, ale pouze pro čtení a přípravu zpráv. Koš a Nevyžádaná "
 "pošta budou opět skryté."
 
+msgid "Attachment Reminder"
+msgstr "Připomenutí přílohy"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Před odesláním se aplikace zeptá, pokud zpráva obsahuje některé z těchto "
+"slov a nic není připojeno."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11392,19 +11402,6 @@ msgstr "Oznámení nabídne zprávu vrátit. Ctrl+Z funguje v obou případech."
 
 msgid "Ask before sending without a subject"
 msgstr "Zeptat se před odesláním bez předmětu"
-
-msgid "Attachment Reminder"
-msgstr "Připomenutí přílohy"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Před odesláním se aplikace zeptá, pokud zpráva obsahuje některé z těchto "
-"slov a nic není připojeno."
-
-msgid "Words, separated by commas"
-msgstr "Slova oddělená čárkami"
 
 msgid "Read Receipts"
 msgstr "Potvrzení o přečtení"

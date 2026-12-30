@@ -8810,6 +8810,16 @@ msgid ""
 "and Junk are hidden again."
 msgstr ""
 
+msgid "Attachment Reminder"
+msgstr "Herinnering bijlage"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Verzenden vraagt eerst wanneer het bericht een van deze woorden vermeldt en "
+"er niets bijgevoegd is."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11116,19 +11126,6 @@ msgstr "Een bericht biedt het bericht terug. Ctrl+Z werkt in beide richtingen."
 
 msgid "Ask before sending without a subject"
 msgstr ""
-
-msgid "Attachment Reminder"
-msgstr "Herinnering bijlage"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Verzenden vraagt eerst wanneer het bericht een van deze woorden vermeldt en "
-"er niets bijgevoegd is."
-
-msgid "Words, separated by commas"
-msgstr "Woorden, gescheiden door komma's"
 
 msgid "Read Receipts"
 msgstr ""

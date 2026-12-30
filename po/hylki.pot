@@ -8447,6 +8447,14 @@ msgid ""
 "and Junk are hidden again."
 msgstr ""
 
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -10665,17 +10673,6 @@ msgid "A notice offers the message back. Ctrl+Z works either way."
 msgstr ""
 
 msgid "Ask before sending without a subject"
-msgstr ""
-
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-msgid "Words, separated by commas"
 msgstr ""
 
 msgid "Read Receipts"

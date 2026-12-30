@@ -8855,6 +8855,16 @@ msgstr ""
 "Kontoen forbliver delt, men kun til læsning og klargøring af meddelelser. "
 "Papirkurv og Spam skjules igen."
 
+msgid "Attachment Reminder"
+msgstr "Påmindelse om vedhæftede filer"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Der spørges inden afsendelse, når meddelelsen indeholder et af disse ord, og "
+"ingen fil er vedhæftet."
+
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
 "OAuth client secrets and OpenPGP keys are not included."
@@ -11186,19 +11196,6 @@ msgstr ""
 
 msgid "Ask before sending without a subject"
 msgstr "Spørg før afsendelse uden emne"
-
-msgid "Attachment Reminder"
-msgstr "Påmindelse om vedhæftede filer"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Der spørges inden afsendelse, når meddelelsen indeholder et af disse ord, og "
-"ingen fil er vedhæftet."
-
-msgid "Words, separated by commas"
-msgstr "Ord, adskilt med komma"
 
 msgid "Read Receipts"
 msgstr "Kvitteringer for læsning"
