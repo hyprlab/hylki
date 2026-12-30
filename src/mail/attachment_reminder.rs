@@ -5,11 +5,14 @@
 /// The words looked for when the user has not changed them, in the
 /// languages the app is translated into. Each one matches at the start of
 /// a word, so "attach" covers "attached" and "attachment", and "allegat"
-/// covers "allegato" and "allegati".
+/// covers "allegato" and "allegati"; a Chinese or Japanese one matches
+/// anywhere.
 pub(crate) const DEFAULT_KEYWORDS: &str = "attach, enclos, allegat, allego, anhang, anhäng, \
 angehängt, angehangen, angefügt, anbei, beigefügt, beiliegend, beigelegt, in der anlage, \
 als anlage, siehe anlage, adjunt, ci-joint, pièce jointe, pièces jointes, bijlage, \
-bijgevoegd, anexo, anexa, załącz, csatol, συνημμέν, вложен, прикреп, прилага";
+bijgevoegd, anexo, anexa, załącz, csatol, συνημμέν, вложен, прикреп, прилага, \
+příloh, příloz, přilož, přiklád, vedhæft, vedlagt, vedlægg, bilag, ekte, ekli, ekinde, \
+添付, 別添, 同封, 附件, 附上, 随附";
 
 /// The start of the message's own signature block in the editor's HTML.
 const SIGNATURE: &str = "<div class=\"hylki-sig\"";
@@ -88,9 +91,21 @@ pub(crate) fn mentioned(text: &str, keywords: &[String]) -> Option<String> {
 fn mentioned_in_line(line: &str, keywords: &[String]) -> Option<String> {
     keywords.iter().find_map(|keyword| {
         line.match_indices(keyword.as_str())
-            .find(|(at, _)| starts_word(line, *at))
-            .map(|(at, _)| word_at(line, at, keyword.len()))
+            .find(|(at, _)| unspaced(keyword) || starts_word(line, *at))
+            .map(|(at, _)| {
+                if unspaced(keyword) {
+                    keyword.clone()
+                } else {
+                    word_at(line, at, keyword.len())
+                }
+            })
     })
+}
+
+/// Whether `keyword` is Chinese or Japanese, written without spaces: where
+/// a word starts and ends in the text can't be told.
+fn unspaced(keyword: &str) -> bool {
+    keyword.starts_with(|c| matches!(c, '\u{3040}'..='\u{30ff}' | '\u{3400}'..='\u{9fff}'))
 }
 
 /// Whether byte `at` of `line` is the start of a word.
@@ -217,6 +232,36 @@ mod tests {
             mentioned("Отчёт во вложении.", &defaults()).as_deref(),
             Some("вложении")
         );
+    }
+
+    #[test]
+    fn czech_danish_and_turkish_are_in_the_default_list() {
+        let k = defaults();
+        for (text, word) in [
+            ("Smlouva je v příloze.", "příloze"),
+            ("Přikládám fakturu.", "přikládám"),
+            ("Přiložený soubor", "přiložený"),
+            ("Se den vedhæftede fil.", "vedhæftede"),
+            ("Kontrakten er vedlagt.", "vedlagt"),
+            ("Ekteki dosyaya bakın.", "ekteki"),
+            ("Sözleşme ektedir.", "ektedir"),
+            ("Ekli dosya", "ekli"),
+        ] {
+            assert_eq!(mentioned(text, &k).as_deref(), Some(word));
+        }
+    }
+
+    #[test]
+    fn chinese_and_japanese_match_inside_a_sentence() {
+        let k = defaults();
+        for (text, word) in [
+            ("请查收附件，谢谢。", "附件"),
+            ("现随信附上合同。", "附上"),
+            ("資料を添付しますのでご確認ください。", "添付"),
+        ] {
+            assert_eq!(mentioned(text, &k).as_deref(), Some(word));
+        }
+        assert_eq!(mentioned("附近的餐厅", &k), None);
     }
 
     #[test]
