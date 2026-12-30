@@ -222,6 +222,38 @@ CREATE TABLE IF NOT EXISTS account_storage (
     content    INTEGER NOT NULL CHECK (content BETWEEN 0 AND 4),
     files      INTEGER NOT NULL
 );
+-- Keep the message identity across refreshes. Only successfully indexed
+-- files get a part, so a failed sibling can be retried independently.
+CREATE TABLE IF NOT EXISTS document_accounts (account_id INTEGER PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS documents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id INTEGER NOT NULL,
+    folder_path TEXT NOT NULL,
+    uid INTEGER NOT NULL,
+    complete INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (account_id, folder_path, uid),
+    FOREIGN KEY (account_id, folder_path, uid) REFERENCES bodies
+        ON UPDATE CASCADE ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS document_parts (
+    id INTEGER PRIMARY KEY,
+    document_id INTEGER NOT NULL REFERENCES documents ON DELETE CASCADE,
+    digest BLOB NOT NULL,
+    ocr INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (document_id, digest)
+);
+CREATE TABLE IF NOT EXISTS document_queue (
+    document_id INTEGER NOT NULL REFERENCES documents ON DELETE CASCADE,
+    digest BLOB NOT NULL,
+    data BLOB NOT NULL,
+    UNIQUE (document_id, digest)
+);
+CREATE VIRTUAL TABLE IF NOT EXISTS document_text USING fts5(
+    text, content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2'
+);
+CREATE TRIGGER IF NOT EXISTS document_part_gone AFTER DELETE ON document_parts BEGIN
+    DELETE FROM document_text WHERE rowid = old.id;
+END;
 -- The words of each body on disk, for search (#509), by the body's rowid.
 -- No copy of the text is kept; a body that goes takes its row with it.
 CREATE VIRTUAL TABLE IF NOT EXISTS body_text USING fts5(
@@ -290,7 +322,8 @@ CREATE TABLE IF NOT EXISTS pgp_peers (
 /// Every table whose rows belong to one account, by `account_id`. An account's
 /// id is its place in the account list, so `Cache::claim_accounts` moves
 /// these rows when the places change.
-pub(super) const ACCOUNT_TABLES: [&str; 17] = [
+pub(super) const ACCOUNT_TABLES: [&str; 18] = [
+    "document_accounts",
     "account_storage",
     "folders",
     "imap_hierarchy",

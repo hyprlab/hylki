@@ -123,6 +123,60 @@ END
 table body_text_idx
 CREATE TABLE 'body_text_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
 
+table document_accounts
+CREATE TABLE document_accounts (account_id INTEGER PRIMARY KEY)
+
+trigger document_part_gone
+CREATE TRIGGER document_part_gone AFTER DELETE ON document_parts BEGIN
+    DELETE FROM document_text WHERE rowid = old.id;
+END
+
+table document_parts
+CREATE TABLE document_parts (
+    id INTEGER PRIMARY KEY,
+    document_id INTEGER NOT NULL REFERENCES documents ON DELETE CASCADE,
+    digest BLOB NOT NULL,
+    ocr INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (document_id, digest)
+)
+
+table document_queue
+CREATE TABLE document_queue (
+    document_id INTEGER NOT NULL REFERENCES documents ON DELETE CASCADE,
+    digest BLOB NOT NULL,
+    data BLOB NOT NULL,
+    UNIQUE (document_id, digest)
+)
+
+table document_text
+CREATE VIRTUAL TABLE document_text USING fts5(
+    text, content='', contentless_delete=1, tokenize='unicode61 remove_diacritics 2'
+)
+
+table document_text_config
+CREATE TABLE 'document_text_config'(k PRIMARY KEY, v) WITHOUT ROWID
+
+table document_text_data
+CREATE TABLE 'document_text_data'(id INTEGER PRIMARY KEY, block BLOB)
+
+table document_text_docsize
+CREATE TABLE 'document_text_docsize'(id INTEGER PRIMARY KEY, sz BLOB, origin INTEGER)
+
+table document_text_idx
+CREATE TABLE 'document_text_idx'(segid, term, pgno, PRIMARY KEY(segid, term)) WITHOUT ROWID
+
+table documents
+CREATE TABLE documents (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    account_id INTEGER NOT NULL,
+    folder_path TEXT NOT NULL,
+    uid INTEGER NOT NULL,
+    complete INTEGER NOT NULL DEFAULT 0,
+    UNIQUE (account_id, folder_path, uid),
+    FOREIGN KEY (account_id, folder_path, uid) REFERENCES bodies
+        ON UPDATE CASCADE ON DELETE CASCADE
+)
+
 table draft_copies
 CREATE TABLE draft_copies (
     account_id  INTEGER NOT NULL,
@@ -333,6 +387,15 @@ index sqlite_autoindex_attachments_checked_1
 
 
 index sqlite_autoindex_bodies_1
+
+
+index sqlite_autoindex_document_parts_1
+
+
+index sqlite_autoindex_document_queue_1
+
+
+index sqlite_autoindex_documents_1
 
 
 index sqlite_autoindex_draft_copies_1

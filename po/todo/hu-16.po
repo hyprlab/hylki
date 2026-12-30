@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
 msgid "In {folder}"
 msgstr ""
 
@@ -324,10 +330,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "This will be kept in the GnuPG keyring. The passphrase is asked for when the key is used."
-msgstr ""
-
-msgid "Ask Again"
-msgstr ""
-
-msgid "All keys"
 msgstr ""

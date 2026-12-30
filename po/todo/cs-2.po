@@ -292,6 +292,12 @@ msgstr ""
 msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "{n} version"
 msgid_plural "{n} versions"
 msgstr[0] ""
@@ -314,10 +320,4 @@ msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
 msgid "Invite People…"
-msgstr ""
-
-msgid "Could not delete “{title}”: {calendar} kept it"
-msgstr ""
-
-msgid "{service} meeting"
 msgstr ""

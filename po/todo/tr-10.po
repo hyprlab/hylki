@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
 msgid "Network"
 msgstr ""
 
@@ -320,17 +326,11 @@ msgstr ""
 msgid "Keep attached files"
 msgstr ""
 
-msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
+msgid "Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."
 msgstr ""
 
-msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
+msgid "Search text in images and PDFs"
 msgstr ""
 
-msgid "Older version"
-msgstr ""
-
-msgid "Newer version"
-msgstr ""
-
-msgid "Version {n} of {total}"
+msgid "Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."
 msgstr ""

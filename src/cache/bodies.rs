@@ -90,6 +90,10 @@ impl Cache {
         // copies deleted words that are still in the index segments.
         self.conn
             .execute("INSERT INTO body_text(body_text) VALUES ('optimize')", [])?;
+        self.conn.execute(
+            "INSERT INTO document_text(document_text) VALUES ('optimize')",
+            [],
+        )?;
         // In WAL mode the smaller database stays in the log until a checkpoint.
         self.conn.execute_batch("VACUUM")?;
         // A reader holding the old snapshot reports busy in the first column.
@@ -224,8 +228,20 @@ impl Cache {
         })
     }
 
-    /// Store a message's rendered body, and its words for search (#509).
+    #[cfg(test)]
     pub(crate) fn save_body(&self, account_id: u32, folder_path: &str, uid: u32, body: &str) {
+        self.save_download(account_id, folder_path, uid, body, &[]);
+    }
+
+    /// Store a message's rendered body, and its words for search (#509).
+    pub(crate) fn save_download(
+        &self,
+        account_id: u32,
+        folder_path: &str,
+        uid: u32,
+        body: &str,
+        items: &[Attachment],
+    ) {
         let run = || -> rusqlite::Result<()> {
             let content = self.storage(account_id, folder_path)?.0;
             if content == OfflineContent::List {
@@ -246,23 +262,39 @@ impl Cache {
             if self.storage(account_id, folder_path)?.0 != content {
                 return Ok(());
             }
-            // A replaced row is deleted without its trigger firing, so the
-            // old words go here.
-            if let Some(old) = self.body_rowid(account_id, folder_path, uid) {
-                tx.execute("DELETE FROM body_text WHERE rowid = ?1", [old])?;
-            }
-            tx.execute(
-                "INSERT OR REPLACE INTO bodies (account_id, folder_path, uid, body, retained) VALUES (?1, ?2, ?3, ?4, ?5)",
+            // REPLACE would cascade through the file index, including files
+            // whose local copies have already been removed.
+            let rowid = tx.query_row(
+                "INSERT INTO bodies (account_id, folder_path, uid, body, retained)
+                 VALUES (?1, ?2, ?3, ?4, ?5)
+                 ON CONFLICT(account_id, folder_path, uid) DO UPDATE SET
+                     body=excluded.body, retained=excluded.retained
+                 RETURNING rowid",
                 params![account_id, folder_path, uid, html, content as u32],
+                |r| r.get(0),
             )?;
-            self.index_body(tx.last_insert_rowid(), body)?;
+            tx.execute("DELETE FROM body_text WHERE rowid = ?1", [rowid])?;
+            self.index_body(rowid, body)?;
+            tx.execute(
+                "DELETE FROM body_images WHERE account_id=?1 AND folder_path=?2 AND uid=?3",
+                params![account_id, folder_path, uid],
+            )?;
             if let Some(images) = packed {
                 images.save(&tx, account_id, folder_path, uid)?;
             }
-            tx.commit()
+            let job = if !items.is_empty() || super::inline_images::SOURCE.is_match(body) {
+                self.document_job(account_id, folder_path, uid)?
+            } else {
+                None
+            };
+            tx.commit()?;
+            if let Some(id) = job {
+                self.queue_documents(id, body, items)?;
+            }
+            Ok(())
         };
         if let Err(e) = run() {
-            tracing::warn!("cache save_body failed: {e}");
+            tracing::warn!("cache save_download failed: {e}");
         }
     }
 
@@ -427,6 +459,28 @@ impl Cache {
             tracing::warn!("cache load_attachments failed: {e}");
             Vec::new()
         })
+    }
+
+    /// Files fetched separately, after the message body was opened.
+    pub(crate) fn save_fetched_attachments(
+        &self,
+        account_id: u32,
+        path: &str,
+        uid: u32,
+        items: &[Attachment],
+    ) {
+        self.save_attachments(account_id, path, uid, items);
+        if !items.is_empty() {
+            let result = self.document_job(account_id, path, uid).and_then(|job| {
+                if let Some(id) = job {
+                    self.queue_documents(id, "", items)?;
+                }
+                Ok(())
+            });
+            if let Err(e) = result {
+                tracing::warn!("cache: could not index fetched attachments: {e}");
+            }
+        }
     }
 
     pub(crate) fn save_attachments(

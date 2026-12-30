@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "No Tasks"
+msgstr ""
+
 msgid "Delete “{task}”?"
 msgstr ""
 
@@ -330,10 +336,4 @@ msgid "Filters run on each Inbox as it syncs. The first one that moves or delete
 msgstr ""
 
 msgid "Run every filter over the mail already in your inboxes"
-msgstr ""
-
-msgid "Keys are managed under Encryption in the sidebar."
-msgstr ""
-
-msgid "Encrypt when every recipient has a key"
 msgstr ""

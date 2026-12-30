@@ -199,6 +199,12 @@ msgstr ""
 msgid "Remove {name}? Its folders and the mail in them stay on this computer, in {dir}, and come back if it is added again."
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "“All accounts” means those in All Inboxes."
 msgstr ""
 
@@ -320,10 +326,4 @@ msgid "Try other words."
 msgstr ""
 
 msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
-msgstr ""
-
-msgid "Mark as Completed"
 msgstr ""

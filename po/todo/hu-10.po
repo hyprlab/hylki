@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "After a number of times"
+msgstr ""
+
+msgid "Last day"
+msgstr ""
+
 msgid "Times"
 msgstr ""
 
@@ -335,10 +341,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Every weekday"
-msgstr ""
-
-msgid "the {nth} {day}"
-msgstr ""
-
-msgid "{every} on {days}"
 msgstr ""

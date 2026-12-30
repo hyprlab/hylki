@@ -16,6 +16,13 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+#. ---- identity fields ----
+msgid "Identity"
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
 msgid "Another book moves the contact there when saved."
 msgstr ""
 
@@ -330,10 +337,4 @@ msgid "Select this row without opening it"
 msgstr ""
 
 msgid "Move to a folder"
-msgstr ""
-
-msgid "Undo the last action"
-msgstr ""
-
-msgid "Show the plain text or the formatted text"
 msgstr ""

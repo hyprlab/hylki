@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "The Send menu turns it off for one message."
+msgstr ""
+
 msgid "Encrypt when possible"
 msgstr ""
 
@@ -119,7 +125,13 @@ msgstr ""
 msgid "Keep attached files"
 msgstr ""
 
-msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
+msgid "Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid "Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."
 msgstr ""
 
 msgid "Copy mail to On This Computer"
@@ -309,16 +321,4 @@ msgid "Composer"
 msgstr ""
 
 msgid "Off opens new messages in their own window."
-msgstr ""
-
-msgid "Keep compose windows above the main window"
-msgstr ""
-
-msgid "Off folds them behind a button."
-msgstr ""
-
-msgid "Composer appearance"
-msgstr ""
-
-msgid "Formatting"
 msgstr ""

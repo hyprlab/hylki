@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "OpenPGP key from the keyserver keys.openpgp.org."
+msgstr ""
+
+msgid "Cannot Merge an Encrypted Message"
+msgstr ""
+
 msgid "Each message would need its recipient’s key. Turn off encryption to merge."
 msgstr ""
 
@@ -316,10 +322,4 @@ msgid "Collapse every message of the conversation"
 msgstr ""
 
 msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
 msgstr ""

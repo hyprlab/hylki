@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Ask Again"
+msgstr ""
+
+msgid "All keys"
+msgstr ""
+
 msgid "Not trusted"
 msgstr ""
 
@@ -313,10 +319,4 @@ msgid "Save the CalDAV Account?"
 msgstr ""
 
 msgid "See message lists"
-msgstr ""
-
-msgid "Senders, subjects, dates, previews and folders."
-msgstr ""
-
-msgid "Read message text"
 msgstr ""

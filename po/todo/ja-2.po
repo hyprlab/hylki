@@ -47,6 +47,12 @@ msgstr ""
 msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "Answered up to {date}. Later dates keep your old answer."
 msgstr ""
 
@@ -143,7 +149,13 @@ msgstr ""
 msgid "Keep attached files"
 msgstr ""
 
-msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
+msgid "Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid "Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."
 msgstr ""
 
 msgid "Calendar accounts need Evolution Data Server, which is not running."

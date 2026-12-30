@@ -335,6 +335,7 @@ fn keep_from_original(account: &mut AccountConfig, orig: &AccountConfig, automat
         kept.avatar = account.avatar.clone();
         kept.gravatar = account.gravatar;
         kept.in_unified = account.in_unified;
+        kept.search_documents = account.search_documents;
         kept.empty_junk_days = account.empty_junk_days;
         kept.empty_trash_days = account.empty_trash_days;
         kept.folder_sort = account.folder_sort;

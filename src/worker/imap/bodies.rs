@@ -184,16 +184,28 @@ pub(super) async fn load_raw(
     fetch_raw_message(session, uid).await?.bytes(uid)
 }
 
-/// The whole message for the reader, or `None` if it left the folder.
-/// A text-only fetch would need BODYSTRUCTURE, which some servers return
-/// in forms the parser rejects. The full message also lets the reader
-/// verify the sender and deliver the files without a second fetch.
+/// Leave the bytes intact for both rendering and local document search.
+/// A vanished message is distinct from a failed download.
 pub(super) async fn load_body(
     session: &mut ImapSession,
     path: &str,
     uid: u32,
 ) -> Result<Option<Vec<u8>>, async_imap::error::Error> {
     select_for_read(session, path).await?;
+
+    // Fetch the whole message (PEEK so \Seen isn't set) and extract the body with
+    // mail-parser. We deliberately avoid a BODYSTRUCTURE-based "text part only"
+    // fast path: some servers (iCloud) return structures our IMAP parser rejects,
+    // which would fail the fetch and corrupt the session.
+    // The whole message is in hand, so the sender check rides along for free
+    // rather than costing a second fetch. The paperclip is guessed from
+    // BODYSTRUCTURE (or, on servers whose structure we can't parse, from the
+    // top-level Content-Type), and both guesses miss shapes like Apple Mail's
+    // inline PDF nested under an alternative (issue #9). The whole message is
+    // in hand here, so the guess can be replaced with fact, at no extra
+    // network cost. A server that hands nothing over is an error, not an
+    // empty message (#226): shown as one, it read as the message being
+    // blank, and was cached as such.
     match fetch_raw_message(session, uid).await? {
         Raw::Gone => Ok(None),
         raw => raw.bytes(uid).map(Some),

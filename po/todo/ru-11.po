@@ -13,6 +13,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Could not mark {len} message as not spam: {e}"
+msgid_plural "Could not mark {len} messages as not spam: {e}"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
+msgstr ""
+
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
@@ -156,7 +167,13 @@ msgstr ""
 msgid "Keep attached files"
 msgstr ""
 
-msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
+msgid "Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid "Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."
 msgstr ""
 
 msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."
@@ -322,16 +339,4 @@ msgid "Plain Text"
 msgstr ""
 
 msgid "Always display in plain text"
-msgstr ""
-
-msgid "Check for updates"
-msgstr ""
-
-msgid "Asks the server this copy was installed from, once a day."
-msgstr ""
-
-msgid "A GNOME-native email client built with Rust and libadwaita."
-msgstr ""
-
-msgid "Email;Mail;IMAP;Calendar;CalDAV;"
 msgstr ""

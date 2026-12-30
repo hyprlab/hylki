@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "The server’s address is usually enough. Two-step verification needs an app password."
+msgstr ""
+
+msgid "Such as cloud.example.org. With two-step verification, make an app password in Nextcloud under Settings → Security."
+msgstr ""
+
 msgid "Use an app password with access to contacts and calendars, made in Fastmail under Settings → Privacy & Security."
 msgstr ""
 
@@ -342,10 +348,4 @@ msgid "Add a contact with the + button, or import vCard or CSV files. The addres
 msgstr ""
 
 msgid "Search contacts (Ctrl+F)"
-msgstr ""
-
-msgid "Place pictures where the cursor is and attach the other files"
-msgstr ""
-
-msgid "One Color"
 msgstr ""

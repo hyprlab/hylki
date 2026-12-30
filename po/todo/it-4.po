@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "After a number of times"
+msgstr ""
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
 msgid "URL"
 msgstr ""
 
@@ -323,10 +329,4 @@ msgid "Contact files"
 msgstr ""
 
 msgid "Add a contact with the + button, or import vCard or CSV files. The address books of your online accounts are listed here too."
-msgstr ""
-
-msgid "Import All…"
-msgstr ""
-
-msgid "{sender}, {subject}, {date}"
 msgstr ""

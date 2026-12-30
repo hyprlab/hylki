@@ -181,7 +181,15 @@ pub(in crate::worker) fn cache_rewritten(
     uid: u32,
     raw: &[u8],
 ) {
-    let items = extract_attachments(raw);
+    let items = if crate::mail::protected::waits_for_open(raw) {
+        extract_attachments(raw)
+    } else {
+        let (body, check, items) = super::render::render_raw(raw, None);
+        if super::render::body_cacheable(&check) {
+            c.save_download(account_id, path, uid, &body, &items);
+        }
+        items
+    };
     c.save_attachments(account_id, path, uid, &items);
     c.set_has_attachment(account_id, path, uid, !items.is_empty());
     let metas: Vec<crate::models::AttachmentMeta> = items

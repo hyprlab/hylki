@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
+msgstr ""
+
+msgid "{account} is set up more than once. Settings → Accounts can change this later."
+msgstr ""
+
 msgid "Calendars Show Twice"
 msgstr ""
 
@@ -314,10 +320,4 @@ msgid "Turn the classic layout on or off"
 msgstr ""
 
 msgid "Turn Focus Mode on or off"
-msgstr ""
-
-msgid "Turn fullscreen on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
 msgstr ""

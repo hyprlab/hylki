@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Lock"
+msgstr ""
+
+msgid "Verified"
+msgstr ""
+
 msgid "Check mark"
 msgstr ""
 
@@ -338,10 +344,4 @@ msgid "Encrypt by default"
 msgstr ""
 
 msgid "Mail to people who ask for the same is encrypted."
-msgstr ""
-
-msgid "Certificates are listed under Encryption in the sidebar."
-msgstr ""
-
-msgid "The Send menu turns it off for one message."
 msgstr ""

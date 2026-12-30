@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Scale wide messages to fit the reading pane"
+msgstr ""
+
+msgid "Off fills the pane edge to edge."
+msgstr ""
+
+msgid "Open messages in one window"
+msgstr ""
+
+msgid "A sidebar switches between them. Off opens a window for each."
+msgstr ""
+
 msgid "Find bar position"
 msgstr ""
 

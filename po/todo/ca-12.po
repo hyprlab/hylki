@@ -14,6 +14,14 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Repeats every {n} year"
+msgid_plural "Repeats every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Canceled"
+msgstr ""
+
 msgid "Organized by {name}"
 msgstr ""
 
@@ -310,10 +318,4 @@ msgid "Are you free at noon? There is a new place by the station."
 msgstr ""
 
 msgid "Top of the message"
-msgstr ""
-
-msgid "Bottom of the message"
-msgstr ""
-
-msgid "Needs Sushi, the GNOME file previewer."
 msgstr ""

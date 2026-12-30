@@ -16,6 +16,19 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Open Anyway"
+msgstr ""
+
+#. No Flatseal toggle can help here: portal access is not a
+#. permission, and the failure is inside the portal's own launcher.
+#. Offer the steps that actually work.
+msgid ""
+"The desktop portal reported: {error}\n"
+"\n"
+"• Download the file, then open it from Files\n"
+"• Updating “xdg-desktop-portal” and logging back in may fix direct opening"
+msgstr ""
+
 msgid "Unknown"
 msgstr ""
 
@@ -324,10 +337,4 @@ msgid "End repeat"
 msgstr ""
 
 msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Last day"
 msgstr ""

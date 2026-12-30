@@ -42,7 +42,10 @@ impl Cache {
     }
 
     pub(crate) fn configure_storage(&self, accounts: &[AccountConfig]) -> Result<()> {
-        if self.set_storage(accounts)? {
+        let reduce = self.set_storage(accounts)?;
+        if accounts.iter().any(|a| a.search_documents) && crate::documents::available() {
+            super::documents::backfill(reduce);
+        } else if reduce {
             std::thread::spawn(|| {
                 let result = Cache::open().and_then(|c| c.finish_reduction());
                 if let Err(e) = result {
@@ -53,7 +56,7 @@ impl Cache {
         Ok(())
     }
 
-    fn finish_reduction(&self) -> Result<()> {
+    pub(super) fn finish_reduction(&self) -> Result<()> {
         // Only one pass may clear the pending flag at a time.
         static CLEANUP: std::sync::Mutex<()> = std::sync::Mutex::new(());
         let _guard = CLEANUP.lock().unwrap_or_else(|e| e.into_inner());
@@ -80,11 +83,18 @@ impl Cache {
     fn set_storage(&self, accounts: &[AccountConfig]) -> Result<bool> {
         let tx = self.conn.unchecked_transaction()?;
         tx.execute("DELETE FROM account_storage", [])?;
+        tx.execute("DELETE FROM document_accounts", [])?;
         let mut reduce = false;
         for (account, id) in accounts.iter().zip(1_u32..) {
+            let local = matches!(account.protocol, Protocol::Pop3 | Protocol::Local);
+            if account.search_documents
+                && (local || account.offline_content != Some(OfflineContent::List))
+            {
+                tx.execute("INSERT INTO document_accounts VALUES (?1)", [id])?;
+            }
             // A POP3 server may have removed its copy. Local mail, the
             // outbox and independently saved draft copies are never reduced.
-            if matches!(account.protocol, Protocol::Pop3 | Protocol::Local) {
+            if local {
                 continue;
             }
             if let Some(content) = account.offline_content {
@@ -94,6 +104,9 @@ impl Cache {
                 )?;
                 reduce |= content < OfflineContent::Images || !account.offline_attachments;
             }
+        }
+        if tx.execute("DELETE FROM documents WHERE account_id NOT IN (SELECT account_id FROM document_accounts)", [])? > 0 {
+            tx.execute("INSERT OR IGNORE INTO pending_compaction VALUES (1)", [])?;
         }
         tx.commit()?;
         Ok(reduce || self.compaction_pending()?)
@@ -242,6 +255,65 @@ mod tests {
         }])
         .unwrap();
         c.finish_reduction().unwrap();
+    }
+
+    #[test]
+    fn document_words_follow_the_copy_and_late_results_cannot_restore_them() {
+        let c = Cache::in_memory().unwrap();
+        let mut account = crate::config::blank_account();
+        account.offline_content = Some(OfflineContent::Search);
+        account.search_documents = true;
+        c.set_storage(&[account.clone()]).unwrap();
+        add_folder(&c, "INBOX", FolderKind::Inbox);
+        add_msg(&c, "INBOX", 3, "Ann", "topic", 100);
+        c.save_body(1, "INBOX", 3, "receipt");
+        c.save_body(2, "INBOX", 3, "other");
+        assert_eq!(c.document_job(2, "INBOX", 3).unwrap(), None);
+        let id = c.document_job(1, "INBOX", 3).unwrap().unwrap();
+        c.relocate_message(1, "INBOX", 3, "Saved", 7);
+        c.save_document_text(id, b"file", "receipt blueberry", true)
+            .unwrap();
+        assert_eq!(c.find_body_text("receipt", 10).len(), 1);
+        assert_eq!(c.find_body_text("blueberry", 10)[0].2, 7);
+
+        c.save_body(1, "Saved", 7, "replacement");
+        assert_eq!(c.find_body_text("blueberry", 10).len(), 1);
+        c.delete_body(1, "Saved", 7);
+        c.save_document_text(id, b"late", "blueberry", true)
+            .unwrap();
+        assert!(c.find_body_text("blueberry", 10).is_empty());
+        c.save_body(1, "Saved", 7, "replacement");
+        let new = c.document_job(1, "Saved", 7).unwrap().unwrap();
+        assert_ne!(new, id);
+        account.search_documents = false;
+        c.set_storage(&[account]).unwrap();
+        c.save_document_text(new, b"file", "blueberry", true)
+            .unwrap();
+        assert!(c.find_body_text("blueberry", 10).is_empty());
+        assert_eq!(c.find_body_text("replacement", 10).len(), 1);
+    }
+
+    #[test]
+    fn a_late_document_result_tracks_its_account_when_an_id_is_reused() {
+        let c = Cache::in_memory().unwrap();
+        c.claim_accounts(&[(1, "a@x".into()), (2, "b@x".into())])
+            .unwrap();
+        let mut account = crate::config::blank_account();
+        account.search_documents = true;
+        c.set_storage(&[account.clone(), account]).unwrap();
+        c.save_body(1, "INBOX", 7, "first");
+        c.save_body(2, "INBOX", 7, "second");
+        let first = c.document_job(1, "INBOX", 7).unwrap().unwrap();
+        let second = c.document_job(2, "INBOX", 7).unwrap().unwrap();
+        c.claim_accounts(&[(1, "b@x".into())]).unwrap();
+        c.save_document_text(first, b"file", "removed", true)
+            .unwrap();
+        c.save_document_text(second, b"file", "kept", true).unwrap();
+        assert!(c.find_body_text("removed", 10).is_empty());
+        assert_eq!(c.find_body_text("kept", 10), c.find_body_text("second", 10));
+        assert_eq!(c.find_body_text("kept", 10)[0].0, 1);
+        c.remove_downloaded(None, &[]).unwrap();
+        assert!(c.find_body_text("kept", 10).is_empty());
     }
 
     #[test]

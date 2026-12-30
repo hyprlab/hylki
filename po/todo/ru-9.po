@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Sequoia’s key store"
+msgstr ""
+
+msgid "Sequoia’s certificate store"
+msgstr ""
+
 msgid "Kept by"
 msgstr ""
 
@@ -309,10 +315,4 @@ msgid "Installed. Needs nautilus-python and a restart of Files."
 msgstr ""
 
 msgid "Includes search data for messages without a saved body."
-msgstr ""
-
-msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
 msgstr ""

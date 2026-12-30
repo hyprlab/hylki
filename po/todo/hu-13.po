@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "{language} (the quoted message)"
+msgstr ""
+
+msgid "Other Languages"
+msgstr ""
+
 msgid "Translate into"
 msgstr ""
 
@@ -316,11 +322,4 @@ msgid "Move"
 msgstr ""
 
 msgid "Add message text"
-msgstr ""
-
-#. ---- identity fields ----
-msgid "Identity"
-msgstr ""
-
-msgid "Organization"
 msgstr ""

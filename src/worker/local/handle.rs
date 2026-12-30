@@ -312,7 +312,7 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
             Ok(raw) => {
                 let (items, cacheable) = attachments_of(&raw);
                 if let Some(c) = self.cache.as_ref().filter(|_| cacheable) {
-                    c.save_attachments(account_id, &path, uid, &items);
+                    c.save_fetched_attachments(account_id, &path, uid, &items);
                 }
                 (self.emit)(WorkerEvent::Attachments {
                     path,

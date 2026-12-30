@@ -381,6 +381,9 @@ pub(crate) struct AccountConfig {
     /// Whether that mail's attachments are kept too.
     #[serde(default, skip_serializing_if = "is_false")]
     pub(crate) offline_attachments: bool,
+    /// Index local image and PDF text, independently of keeping the files.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub(crate) search_documents: bool,
     /// Every message is copied to On This Computer too (#552), into a
     /// folder named after the account.
     #[serde(default, skip_serializing_if = "is_false")]
@@ -798,6 +801,7 @@ pub(crate) fn blank_account() -> AccountConfig {
         offline_mail: Default::default(),
         offline_content: None,
         offline_attachments: false,
+        search_documents: false,
         copy_to_local: false,
         pgp_key: None,
         in_unified: true,

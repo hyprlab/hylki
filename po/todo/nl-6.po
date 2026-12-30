@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "More Details…"
+msgstr ""
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
 msgid "Type what and when, then press Enter."
 msgstr ""
 
@@ -336,10 +342,4 @@ msgid "Show reminders"
 msgstr ""
 
 msgid "Automatic leaves them to the desktop where it shows them."
-msgstr ""
-
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
 msgstr ""

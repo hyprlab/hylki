@@ -41,6 +41,10 @@ impl<E: Emit> ImapWorker<E> {
         // for an unmetered one (#442).
         let net = crate::desktop::power::reaches(&self.account.imap_host);
         let ahead = net && !crate::desktop::power::saving_data();
+        let paused = ahead
+            && self.account.search_documents
+            && (!self.prefetch.bodies.is_empty() || !self.prefetch.files.is_empty())
+            && self.cache.as_ref().is_some_and(|c| c.documents_busy());
         if self.text_search.is_some() && net {
             // A search the user is waiting on (#509), before anything done
             // ahead of them.
@@ -55,7 +59,7 @@ impl<E: Emit> ImapWorker<E> {
                 Some(_) => self.search_server_folder().await,
                 None => self.connect_or_wait().await,
             }
-        } else if !self.prefetch.bodies.is_empty() && ahead {
+        } else if !self.prefetch.bodies.is_empty() && ahead && !paused {
             self.prefetch_one_body().await
         } else if let (true, true, Some(session)) =
             (self.folder_refresh_due, net, self.session.as_mut())
@@ -72,7 +76,7 @@ impl<E: Emit> ImapWorker<E> {
             Idle::Again
         } else if self.sweep_due && self.session.is_some() && net {
             self.sweep_unread().await
-        } else if !self.prefetch.files.is_empty() && ahead {
+        } else if !self.prefetch.files.is_empty() && ahead && !paused {
             self.prefetch
                 .run_one(
                     &mut self.session,
@@ -133,6 +137,11 @@ impl<E: Emit> ImapWorker<E> {
                 self.connect_or_wait().await
             } else {
                 self.keep_offline_batch().await
+            }
+        } else if paused {
+            tokio::select! {
+                work = self.wait_for_request() => work,
+                _ = tokio::time::sleep(std::time::Duration::from_secs(5)) => Idle::Again,
             }
         } else if self.push_enabled && self.session.is_some() && self.idle_folder.is_some() && net {
             self.idle_on_folder().await

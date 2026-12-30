@@ -3,7 +3,6 @@
 
 use std::sync::atomic::{AtomicBool, Ordering};
 
-use crate::models::{Attachment, SenderCheck};
 use crate::worker::render::attachments::extract_attachments;
 use crate::worker::render::body::extract_plain;
 use crate::worker::{extract_body, wrap_plain, WorkerEvent};
@@ -45,24 +44,19 @@ pub(crate) fn render_attached(raw: &[u8]) -> String {
 }
 
 /// What a raw message renders to: body HTML, the sender check (carrying the
-/// OpenPGP or S/MIME verdict, #133, when the message had any), and whether it has
-/// attachments. An encrypted message is decrypted through the user's GnuPG
+/// OpenPGP or S/MIME verdict, #133, when the message had any), and its files.
+/// An encrypted message is decrypted through the user's GnuPG
 /// here, which may raise the agent's passphrase prompt — so this runs only
 /// for an explicit open, never for the background prefetch. `mailbox` is the
 /// address of the account the message came to, `None` for a file.
 pub(crate) fn render_raw(
     raw: &[u8],
     mailbox: Option<&str>,
-) -> (String, SenderCheck, bool) {
-    let (body, check, files) = render_with_attachments(raw, mailbox);
-    (body, check, !files.is_empty())
-}
-
-/// Keep the files we already decode for the paperclip when a download needs both.
-pub(super) fn render_with_attachments(
-    raw: &[u8],
-    mailbox: Option<&str>,
-) -> (String, SenderCheck, Vec<Attachment>) {
+) -> (
+    String,
+    crate::models::SenderCheck,
+    Vec<crate::models::Attachment>,
+) {
     let mut check = crate::mail::verify::check_sender(raw);
     let prefer_plain = PREFER_PLAIN.load(Ordering::Relaxed);
     match crate::mail::protected::unwrap_message(raw) {
@@ -138,7 +132,7 @@ fn pgp_notice(status: &crate::models::PgpStatus) -> String {
 /// keyring as it stood the first time, for ever. S/MIME needs no such care
 /// (#847): what is cached is that the signature fits, and how its
 /// certificate stands is looked up each time (see `mail::smime::standing`).
-pub(super) fn body_cacheable(check: &SenderCheck) -> bool {
+pub(super) fn body_cacheable(check: &crate::models::SenderCheck) -> bool {
     check.pgp.as_ref().is_none_or(status_cacheable)
 }
 
@@ -168,11 +162,12 @@ pub(super) fn deliver_body(
             return;
         }
     };
-    let (body, check, has) = render_raw(&raw, Some(mailbox));
+    let (body, check, items) = render_raw(&raw, Some(mailbox));
+    let has = !items.is_empty();
     let files = files_found(cache, (account_id, path, uid), message_id, &check, has);
     if let Some(c) = cache {
         if body_cacheable(&check) {
-            c.save_body(account_id, path, uid, &body);
+            c.save_download(account_id, path, uid, &body, &items);
         }
         c.save_sender_check(account_id, path, uid, &check);
     }

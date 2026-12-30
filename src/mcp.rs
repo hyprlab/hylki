@@ -26,7 +26,7 @@ mod activity;
 mod content;
 mod draft;
 mod organize;
-mod pdf;
+pub(crate) mod pdf;
 mod relay;
 mod saved;
 mod server;

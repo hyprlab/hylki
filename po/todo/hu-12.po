@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid ""
+"Upload large files and send a link instead of attaching them.\n"
+"\n"
+"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile."
+msgstr ""
+
+msgid "Files already uploaded and links sent stay active on the provider’s service."
+msgstr ""
+
 msgid "links expire after {n} day"
 msgid_plural "links expire after {n} days"
 msgstr[0] ""
@@ -312,10 +321,4 @@ msgid "Show Original"
 msgstr ""
 
 msgid "Show Translation"
-msgstr ""
-
-msgid "{language} (the quoted message)"
-msgstr ""
-
-msgid "Other Languages"
 msgstr ""

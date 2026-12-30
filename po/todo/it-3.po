@@ -157,6 +157,12 @@ msgstr ""
 msgid "Edit the signature’s HTML source"
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr ""
 
@@ -319,10 +325,4 @@ msgid "Time zone"
 msgstr ""
 
 msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Others who share the calendar see only that you are busy."
 msgstr ""

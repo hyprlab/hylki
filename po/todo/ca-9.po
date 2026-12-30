@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Due {date}"
+msgstr ""
+
+msgid "Due Today"
+msgstr ""
+
 msgid "Due Tomorrow"
 msgstr ""
 
@@ -316,10 +322,4 @@ msgid "OpenPGP key passed on in someone else’s encrypted mail."
 msgstr ""
 
 msgid "OpenPGP key published by their mail domain (WKD)."
-msgstr ""
-
-msgid "OpenPGP key from the keyserver keys.openpgp.org."
-msgstr ""
-
-msgid "Cannot Merge an Encrypted Message"
 msgstr ""

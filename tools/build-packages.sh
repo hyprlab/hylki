@@ -191,6 +191,7 @@ Maintainer: Hyprlab <hyprlab@proton.me>
 Installed-Size: $(du -sk --exclude=DEBIAN "$pkg" | cut -f1)
 Depends: $deps
 Recommends: gnome-keyring, gnupg, gpgsm, python3-nautilus
+Suggests: bubblewrap, tesseract-ocr, tesseract-ocr-eng
 Conflicts: veem, vireo
 Replaces: veem, vireo
 Homepage: https://hylki.hyprlab.co

@@ -294,6 +294,18 @@ impl Cache {
             let _ = conn.execute(sql, []);
         }
         conn.execute_batch(SCHEMA)?;
+        // Earlier previews indexed all files together. Keep those terms even
+        // when their original downloads have already been removed.
+        if conn
+            .prepare("SELECT 1 FROM sqlite_master WHERE type='trigger' AND name='document_gone'")?
+            .exists([])?
+        {
+            conn.execute_batch("BEGIN;
+                INSERT INTO document_parts(id,document_id,digest)
+                    SELECT id,id,x'' FROM documents JOIN document_text ON document_text.rowid=documents.id;
+                DROP TRIGGER document_gone;
+                COMMIT;")?;
+        }
         clean_on_startup(conn);
         Self::repair_rows_from(conn, version);
         let _ = conn.execute_batch(&format!("PRAGMA user_version = {SCHEMA_VERSION};"));
@@ -628,7 +640,8 @@ fn drop_stale_tables(conn: &Connection, version: i64) {
 /// each is added in place rather than dropping the message index, which
 /// would cost every user a full re-sync; the error when a column is already
 /// there is the expected outcome, not a problem.
-const ADDED_COLUMNS: [&str; 26] = [
+const ADDED_COLUMNS: [&str; 27] = [
+    "ALTER TABLE documents ADD COLUMN complete INTEGER NOT NULL DEFAULT 0",
     "ALTER TABLE bodies ADD COLUMN retained INTEGER NOT NULL DEFAULT 4",
     // The list preview.
     "ALTER TABLE messages ADD COLUMN preview TEXT NOT NULL DEFAULT ''",

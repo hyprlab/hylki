@@ -359,9 +359,28 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
     )));
     content.set_list_factory(Some(&non_ellipsizing_factory()));
     content.set_factory(Some(&non_ellipsizing_factory()));
-    content.connect_selected_notify(|row| {
+    let documents = widgets.form.search_documents_row.clone();
+    let available = crate::documents::available();
+    if !available {
+        // Allow erasure even when the reader has since been uninstalled.
+        documents.connect_active_notify(|row| row.set_sensitive(row.is_active()));
+        documents.set_subtitle(&i18n(
+            "The isolated document reader is unavailable. Turn off search to erase indexed words.",
+        ));
+    } else if !crate::documents::has_ocr() {
+        documents.set_subtitle(&i18n(
+            "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words.",
+        ));
+    }
+    content.connect_selected_notify(move |row| {
         if let Some(choice) = OfflineContent::ALL.get(row.selected() as usize) {
             row.set_subtitle(&choice.description());
+            if *choice == OfflineContent::List {
+                documents.set_active(false);
+            }
+            documents.set_sensitive(
+                *choice != OfflineContent::List && (available || documents.is_active()),
+            );
         }
     });
     content.set_selected(OfflineContent::default() as u32);

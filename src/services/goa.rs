@@ -74,6 +74,7 @@ impl GoaMailAccount {
             offline_mail: Default::default(),
             offline_content: None,
             offline_attachments: false,
+            search_documents: false,
             copy_to_local: false,
             pgp_key: None,
             in_unified: true,

@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Import All…"
+msgstr ""
+
+msgid "{sender}, {subject}, {date}"
+msgstr ""
+
 msgid "Move down the list without opening"
 msgstr ""
 
@@ -314,10 +320,4 @@ msgid "The account stays shared, but only for reading and preparing messages. Tr
 msgstr ""
 
 msgid "Replaces everything in place. Do not remove accounts first: that deletes their passwords."
-msgstr ""
-
-msgid "Off, a conversation’s messages show only in the reading pane."
-msgstr ""
-
-msgid "In the one-line list, under the message each one answers."
 msgstr ""

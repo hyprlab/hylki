@@ -401,7 +401,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
             Ok(raw) => {
                 let (items, cacheable) = attachments_of(&raw);
                 if let Some(c) = cache.as_ref().filter(|_| cacheable) {
-                    c.save_attachments(account_id, &path, uid, &items);
+                    c.save_fetched_attachments(account_id, &path, uid, &items);
                 }
                 emit(WorkerEvent::Attachments {
                     path: path.to_string(),

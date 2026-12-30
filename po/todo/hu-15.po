@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Undo the last action"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
 msgid "Load remote content"
 msgstr ""
 
@@ -319,10 +325,4 @@ msgid "Forwarded"
 msgstr ""
 
 msgid "Snoozed until {when}"
-msgstr ""
-
-msgid "Fold replies"
-msgstr ""
-
-msgid "Show replies"
 msgstr ""

@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Event saved"
+msgstr ""
+
+msgid "Moved to {calendar}"
+msgstr ""
+
 msgid "This calendar is read-only."
 msgstr ""
 
@@ -318,10 +324,4 @@ msgid "Evolution Data Server will not allow this to be deleted. You can instead 
 msgstr ""
 
 msgid "Open Settings"
-msgstr ""
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
 msgstr ""

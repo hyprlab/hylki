@@ -9,7 +9,7 @@ use regex::Regex;
 use rusqlite::{params, Connection, OptionalExtension, Result};
 use sha2::{Digest, Sha256};
 
-static SOURCE: LazyLock<Regex> = LazyLock::new(|| {
+pub(super) static SOURCE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r#"(?i-u)\bsrc\s*=\s*["']data:image/[-a-z0-9.+]+;base64,"#).unwrap()
 });
 

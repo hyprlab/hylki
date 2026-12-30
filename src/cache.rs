@@ -15,6 +15,7 @@ mod addresses;
 mod assistant;
 pub(crate) mod at_rest;
 mod bodies;
+mod documents;
 mod draft_copies;
 mod flags;
 mod gallery;

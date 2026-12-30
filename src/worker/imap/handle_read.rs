@@ -26,8 +26,8 @@ use crate::worker::imap::wire::{exam, fetch_uids, search_uids, sel, uid_set};
 use crate::worker::imap::{BODY_FETCH_BATCH, FIRST_PAGE, SCAN_CHUNK, SCAN_SPLIT_BUDGET};
 use crate::worker::preempt::{interrupt_read_for_reader, take_attachment_load};
 use crate::worker::render::attachments::attachments_of;
-use crate::worker::render::{body_cacheable, render_with_attachments};
-use crate::worker::{is_system_keyword, MailRequest, WorkerEvent};
+use crate::worker::render::body_cacheable;
+use crate::worker::{is_system_keyword, render_raw, MailRequest, WorkerEvent};
 
 impl<E: Emit> ImapWorker<E> {
     /// A folder's list (`LoadMessages`, or a quiet `SyncFolder` when
@@ -347,7 +347,7 @@ impl<E: Emit> ImapWorker<E> {
                 let (items, cacheable) = attachments_of(&raw);
                 if let Some(c) = cache.as_ref() {
                     if cacheable {
-                        c.save_attachments(account_id, &path, uid, &items);
+                        c.save_fetched_attachments(account_id, &path, uid, &items);
                     }
                 }
                 emit(WorkerEvent::Attachments {
@@ -721,12 +721,12 @@ impl<E: Emit> ImapWorker<E> {
     fn deliver_body(&mut self, path: &str, message_id: u32, uid: u32, raw: &[u8]) {
         let account_id = self.account_id;
         let emit = &self.emit;
-        let (body, check, items) = render_with_attachments(raw, Some(&self.account.email));
+        let (body, check, items) = render_raw(raw, Some(&self.account.email));
         let has_attachments = !items.is_empty();
         let cacheable = body_cacheable(&check);
         if let Some(c) = self.cache.as_ref() {
             if cacheable {
-                c.save_body(account_id, path, uid, &body);
+                c.save_download(account_id, path, uid, &body, &items);
             }
             c.save_sender_check(account_id, path, uid, &check);
             c.set_has_attachment(account_id, path, uid, has_attachments);

@@ -19,6 +19,10 @@ Recommends:     gnome-keyring
 Recommends:     nautilus-python
 # S/MIME mail is read, signed and encrypted through gpgsm, a package of its own.
 Recommends:     gnupg2-smime
+# Optional local document search. Other OCR languages use the system packs.
+Suggests:       bubblewrap
+Suggests:       tesseract
+Suggests:       tesseract-langpack-eng
 
 # Renamed from "veem" in 1.6.0 and from "vireo" in 1.35.0 — upgrades
 # replace the old package; user data carries over on first start.

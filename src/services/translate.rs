@@ -36,7 +36,7 @@ mod detect;
 mod in_place;
 mod services;
 
-pub(crate) use detect::{detect, differs};
+pub(crate) use detect::{detect, differs, language_code};
 use in_place::InPlace;
 pub(crate) use services::check;
 use services::{batches, chunk, deepl, google, libre, microsoft, prepare_blocks};

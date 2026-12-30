@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Close Others"
+msgstr ""
+
+msgid "Wrong passphrase. Try again."
+msgstr ""
+
 msgid "Enter the passphrase of your key to decrypt this message."
 msgstr ""
 
@@ -315,10 +321,4 @@ msgid "Projects"
 msgstr ""
 
 msgid "Envelope"
-msgstr ""
-
-msgid "Paper plane"
-msgstr ""
-
-msgid "Paperclip"
 msgstr ""

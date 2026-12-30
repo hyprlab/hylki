@@ -59,18 +59,16 @@ pub(crate) struct ReadMessage {
 pub(crate) struct Rendered {
     body: String,
     check: SenderCheck,
-    has_attachment: bool,
     attachments: Vec<Attachment>,
 }
 
 impl Rendered {
     fn of(raw: &[u8]) -> Self {
-        let (body, check, has_attachment) = crate::worker::render_raw(raw, None);
+        let (body, check, attachments) = crate::worker::render_raw(raw, None);
         Rendered {
             body,
             check,
-            has_attachment,
-            attachments: crate::worker::attachments_of(raw).0,
+            attachments,
         }
     }
 }
@@ -263,13 +261,12 @@ impl AppModel {
         let Rendered {
             body,
             mut check,
-            has_attachment,
             attachments,
         } = rendered;
         // A file's sender checks were made by nobody this account knows:
         // it could be anyone's, headers and all.
         self.vouchers.gate(None, &mut check);
-        m.has_attachment = has_attachment;
+        m.has_attachment = !attachments.is_empty();
         m.body = body.clone();
         let key = body_key(m);
         self.body_cache.insert(key, body);

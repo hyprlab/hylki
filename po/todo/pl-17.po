@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "This message is in {language}."
+msgstr ""
+
+msgid "Could not unsubscribe: {why}"
+msgstr ""
+
 msgid "Open Messages"
 msgstr ""
 
@@ -309,10 +315,4 @@ msgid "Bottom of the message"
 msgstr ""
 
 msgid "Ctrl+0 returns to the default."
-msgstr ""
-
-msgid "Needs Sushi, the GNOME file previewer."
-msgstr ""
-
-msgid "Same as reading pane zoom"
 msgstr ""

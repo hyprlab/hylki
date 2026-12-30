@@ -13,6 +13,12 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Creating the {service} meeting…"
+msgstr ""
+
+msgid "Could not update the {service} meeting of “{title}”: {e}"
+msgstr ""
+
 msgid "Could not delete the {service} meeting of “{title}”: {e}"
 msgstr ""
 
@@ -353,10 +359,4 @@ msgid "Saturday"
 msgstr ""
 
 msgid "Week view shows"
-msgstr ""
-
-msgid "All seven days"
-msgstr ""
-
-msgid "Monday to Friday"
 msgstr ""

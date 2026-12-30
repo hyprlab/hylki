@@ -13,8 +13,7 @@ use crate::worker::imap::retry::load_raw_retry;
 use crate::worker::imap::{ImapSession, PREFETCH_BODY_LIMIT, PREFETCH_LIMIT};
 use crate::worker::lane::CachedBody;
 use crate::worker::offline::Offline;
-use crate::worker::render::render_with_attachments;
-use crate::worker::WorkerEvent;
+use crate::worker::{render_raw, WorkerEvent};
 
 type Key = (String, u32);
 
@@ -133,7 +132,7 @@ impl Prefetch {
         // Skip protected mail without prompting. Copy to On This Computer
         // can still save its raw bytes.
         let rendered = (!crate::mail::protected::waits_for_open(&raw))
-            .then(|| render_with_attachments(&raw, Some(&account.email)))
+            .then(|| render_raw(&raw, Some(&account.email)))
             .filter(|(_, check, _)| crate::worker::render::body_cacheable(check));
         let Some((html, check, items)) = rendered else {
             self.tried.insert(key.clone());
@@ -144,7 +143,7 @@ impl Prefetch {
         };
         let has = !items.is_empty();
         if let Some(c) = cache {
-            c.save_body(id, path, uid, &html);
+            c.save_download(id, path, uid, &html, &items);
             c.save_sender_check(id, path, uid, &check);
             c.set_has_attachment(id, path, uid, has);
             if files {

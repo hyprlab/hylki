@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Not in {source}"
+msgstr ""
+
+msgid "{n} row has no address and is left out."
+msgid_plural "{n} rows have no address and are left out."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Send {n} Message"
 msgid_plural "Send {n} Messages"
 msgstr[0] ""
@@ -330,10 +339,4 @@ msgid "Translated by {service}."
 msgstr ""
 
 msgid "Showing the original."
-msgstr ""
-
-msgid "This message is in {language}."
-msgstr ""
-
-msgid "Could not unsubscribe: {why}"
 msgstr ""

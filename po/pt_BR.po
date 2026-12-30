@@ -4248,6 +4248,17 @@ msgstr "Seguir as Configurações"
 msgid "On"
 msgstr "Ativado"
 
+msgid ""
+"The isolated document reader is unavailable. Turn off search to erase "
+"indexed words."
+msgstr ""
+
+msgid ""
+"Only digital PDF text is searchable. To search images and scans, install "
+"Tesseract and a language pack. Then restart Hylki. Turn off search to erase "
+"indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr "Aberta com {email}, que precisa de acesso a ela no Exchange."
 
@@ -11087,8 +11098,16 @@ msgid "Keep attached files"
 msgstr ""
 
 msgid ""
-"Keep files listed as attachments for offline use. This includes photos "
-"listed as files."
+"Keep attached files and photos for offline use. Turn this off to save space. "
+"Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid ""
+"Read text on this device with Tesseract and Poppler. The search index can "
+"contain private words. Turn this off to erase these words."
 msgstr ""
 
 msgid "Copy mail to On This Computer"

@@ -17,7 +17,12 @@ pub(crate) fn detect(html: &str) -> Option<String> {
     if !info.is_reliable() {
         return None;
     }
-    let code = match info.lang().code() {
+    Some(language_code(info.lang().code()).to_string())
+}
+
+/// Map three-letter language codes to the codes used by the interface.
+pub(crate) fn language_code(code: &str) -> &str {
+    match code {
         "ara" => "ar",
         "bul" => "bg",
         "cat" => "ca",
@@ -56,8 +61,7 @@ pub(crate) fn detect(html: &str) -> Option<String> {
         "ukr" => "uk",
         "vie" => "vi",
         other => other,
-    };
-    Some(code.to_string())
+    }
 }
 
 /// Whether a message in `detected` is worth offering to translate into

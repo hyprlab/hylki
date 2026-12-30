@@ -17,6 +17,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Off, a conversation’s messages show only in the reading pane."
+msgstr ""
+
+msgid "In the one-line list, under the message each one answers."
+msgstr ""
+
 msgid "While it is on, the message list and the reader follow this page in place of their own settings. Ctrl+Shift+F or the main menu turns it on."
 msgstr ""
 
@@ -240,7 +246,13 @@ msgstr ""
 msgid "Keep attached files"
 msgstr ""
 
-msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
+msgid "Keep attached files and photos for offline use. Turn this off to save space. Hylki keeps indexed words after it removes local copies."
+msgstr ""
+
+msgid "Search text in images and PDFs"
+msgstr ""
+
+msgid "Read text on this device with Tesseract and Poppler. The search index can contain private words. Turn this off to erase these words."
 msgstr ""
 
 msgid "Evolution’s On This Computer, Dovecot and other Maildir trees."
@@ -316,7 +328,4 @@ msgid "Open messages in one window"
 msgstr ""
 
 msgid "A sidebar switches between them. Off opens a window for each."
-msgstr ""
-
-msgid "The header’s switch still changes the open message."
 msgstr ""

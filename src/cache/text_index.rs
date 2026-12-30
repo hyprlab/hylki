@@ -9,7 +9,7 @@ use std::fmt::Write;
 use std::sync::LazyLock;
 
 use regex::Regex;
-use rusqlite::{params, OptionalExtension};
+use rusqlite::params;
 
 use super::Cache;
 
@@ -235,19 +235,6 @@ impl Cache {
         Ok(())
     }
 
-    /// The `bodies` row of a message, if its body is on disk.
-    pub(super) fn body_rowid(&self, account_id: u32, folder_path: &str, uid: u32) -> Option<i64> {
-        self.conn
-            .query_row(
-                "SELECT rowid FROM bodies WHERE account_id = ?1 AND folder_path = ?2 AND uid = ?3",
-                params![account_id, folder_path, uid],
-                |r| r.get(0),
-            )
-            .optional()
-            .ok()
-            .flatten()
-    }
-
     /// Index up to `batch` bodies past rowid `after` that have no row in
     /// the index yet: ones saved by an earlier build. Returns the last
     /// rowid indexed, to go on from, or `None` once there are no more.
@@ -297,10 +284,14 @@ impl Cache {
         let run = || -> rusqlite::Result<Vec<BodyHit>> {
             let mut stmt = self.conn.prepare(
                 "SELECT b.account_id, b.folder_path, b.uid, COALESCE(m.message_id, '') \
-                 FROM body_text t JOIN bodies b ON b.rowid = t.rowid \
+                 FROM (SELECT account_id, folder_path, uid FROM body_text t \
+                       JOIN bodies ON bodies.rowid = t.rowid WHERE body_text MATCH ?1 \
+                       UNION SELECT account_id, folder_path, uid FROM document_text t \
+                       JOIN document_parts p ON p.id = t.rowid \
+                       JOIN documents ON documents.id = p.document_id WHERE document_text MATCH ?1) b \
                  LEFT JOIN messages m ON m.account_id = b.account_id \
                    AND m.folder_path = b.folder_path AND m.uid = b.uid \
-                 WHERE body_text MATCH ?1 LIMIT ?2",
+                 LIMIT ?2",
             )?;
             let rows = stmt.query_map(params![query, limit as i64], |r| {
                 Ok((r.get(0)?, r.get(1)?, r.get(2)?, r.get(3)?))

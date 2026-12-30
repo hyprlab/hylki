@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
 msgid "{every} on day {days}"
 msgstr ""
 
@@ -328,13 +334,4 @@ msgid "Uploads, links and expiry work. OneDrive for Business links take no passw
 msgstr ""
 
 msgid "Uploads, links and passwords work. Link expiry is not available, so it is off for this account."
-msgstr ""
-
-msgid ""
-"Upload large files and send a link instead of attaching them.\n"
-"\n"
-"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile."
-msgstr ""
-
-msgid "Files already uploaded and links sent stay active on the provider’s service."
 msgstr ""

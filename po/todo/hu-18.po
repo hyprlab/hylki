@@ -16,6 +16,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Senders, subjects, dates, previews and folders."
+msgstr ""
+
+msgid "Read message text"
+msgstr ""
+
 msgid "Search on the mail server"
 msgstr ""
 
@@ -308,10 +314,4 @@ msgid "Off, a narrow list scrolls sideways."
 msgstr ""
 
 msgid "No telemetry is collected and no analytics are sent."
-msgstr ""
-
-msgid "Pre-load remote content for the next messages"
-msgstr ""
-
-msgid "Remove trackers from links"
 msgstr ""

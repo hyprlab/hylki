@@ -4246,6 +4246,14 @@ and local accounts keep whole messages because they can hold the only copy.
 The settings in `accounts.toml` are `offline_mail`, `offline_content` and
 `offline_attachments`.
 
+**Search text in images and PDFs** uses Poppler for PDF text and Tesseract
+for scans and images. Install Tesseract and the language packs you need
+with your system package manager. Hylki processes files on this device.
+With **Keep attached files** off, Hylki can keep temporary copies in the
+mail cache until indexing finishes. You can then search for words in a file
+even if you need a connection to open it. Turn off document search to erase
+the queued files and their search terms for that account.
+
 ### Offline and metered connections
 
 Hylki follows the desktop's network status (GNetworkMonitor, through the

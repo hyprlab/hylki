@@ -223,6 +223,12 @@ msgstr ""
 msgid "Remove {name}? It can be added again under Shared Mailboxes. Mail on the server is not affected."
 msgstr ""
 
+msgid "The isolated document reader is unavailable. Turn off search to erase indexed words."
+msgstr ""
+
+msgid "Only digital PDF text is searchable. To search images and scans, install Tesseract and a language pack. Then restart Hylki. Turn off search to erase indexed words."
+msgstr ""
+
 msgid "Opened with {email}, which needs access to it in Exchange."
 msgstr ""
 
@@ -320,10 +326,4 @@ msgid "Delete only this event, this and the ones after it, or every event in the
 msgstr ""
 
 msgid "Answer a Repeating Event?"
-msgstr ""
-
-msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Only This Event"
 msgstr ""
