@@ -61,7 +61,7 @@
   Moving the mouse or pressing a key brings them back at once. Turn it on and
   set the minutes in **Settings → Holo Mode**, or click the three waves under the
   light and dark switch at any time. The screen is not blanked or
-  locked for lack of input while Holo Mode is on.
+  locked for lack of input while you are in Holo Mode.
 - **New: from an icon to its settings.** Right-click **Calendars**, **Contacts** or
   **Holo Mode** in the sidebar to go to its page in Settings.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A

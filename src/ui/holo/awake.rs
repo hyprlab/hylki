@@ -1,7 +1,7 @@
-//! Who is looking. The screen stays on while the mode does: one looks at it
-//! without touching anything, which to the system is nobody there. And the
-//! place stands still while one is busy in another app or cannot see it, so
-//! that the card has nothing to do.
+//! Who is looking. While someone is, the screen stays on: one looks at it
+//! without touching anything, which to the system is nobody there. While one
+//! is busy in another app or cannot see it, the place stands still, so that
+//! the card has nothing to do, and the screen may go dark.
 
 use std::cell::Cell;
 use std::rc::Rc;
@@ -44,14 +44,15 @@ impl HoloStage {
         let window = inner.root.root().and_downcast::<gtk::Window>();
         // Minimized or covered up there is nothing to look at.
         let seen = window.as_ref().is_some_and(|w| w.is_mapped() && !w.is_suspended());
-        self.keep_awake(window.as_ref(), seen);
-        self.keep_watch(seen);
+        let watched = seen && in_use();
+        self.keep_awake(window.as_ref(), watched);
+        self.keep_watch(seen, watched);
     }
 
     /// Keep the screen on, or no longer.
-    fn keep_awake(&self, window: Option<&gtk::Window>, seen: bool) {
+    fn keep_awake(&self, window: Option<&gtk::Window>, watched: bool) {
         let inner = &self.0;
-        let wanted = seen && inner.state.get() == State::On;
+        let wanted = watched && inner.state.get() == State::On;
         let app = relm4::main_application();
         match inner.awake.cookie.get() {
             None if wanted => {
@@ -71,9 +72,8 @@ impl HoloStage {
 
     /// Let the place come to rest when nobody looks, and back to life when
     /// someone does.
-    fn keep_watch(&self, seen: bool) {
+    fn keep_watch(&self, seen: bool, watched: bool) {
         let inner = &self.0;
-        let watched = seen && in_use();
         let was = inner.awake.watched.replace(watched);
         if inner.state.get() == State::Off {
             return;

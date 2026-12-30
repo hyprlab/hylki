@@ -3213,8 +3213,8 @@ typed into a reply is written there. Hylki waits while a menu, a dialog or
 Settings is open. The timer is off until you turn it on.
 
 While Holo Mode is on, the system does not blank or lock the screen for lack of
-input. It may again when the mode ends, or while the window is minimized or
-completely covered.
+input. It may again when the mode ends, while you work in another app, or while
+the window is minimized or completely covered.
 
 Three settings under **Background Rendering**, and in the drawer with the themes, decide how much work the scene is for
 the graphics card. Messages, arrows and drawers always have every pixel of the
