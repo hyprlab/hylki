@@ -20,25 +20,27 @@
            font-size:2.5rem; font-weight:800; line-height:1; }
   /* The foot is as tall as the header, so the middle is the window's. */
   main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
-         padding:24px 24px 98px; text-align:center; }
+         padding:24px 24px 98px; text-align:center;
+         animation:rise .5s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes rise { from { opacity:0; transform:translateY(14px) scale(.98); } }
   .art { position:relative; width:clamp(150px, 34vmin, 260px); margin-bottom:26px;
-         animation:floaty 6s ease-in-out infinite; }
+         animation:pop .5s .12s cubic-bezier(.2,1.4,.4,1) both, floaty 6s .62s ease-in-out infinite; }
   .art img { display:block; width:100%; height:auto; }
+  /* `scale`, not `transform`: the float moves the same element. */
+  @keyframes pop { from { scale:.4; opacity:0; } }
   @keyframes floaty { 50% { transform:translateY(-10px); } }
   .badge { position:absolute; right:4%; bottom:5%; width:25%; aspect-ratio:1; border-radius:50%;
            display:grid; place-items:center;
-           background:var(--__OUTCOME__); box-shadow:0 0 0 6px var(--bg);
-           animation:pop .45s .15s cubic-bezier(.2,1.4,.4,1) both; }
-  @keyframes pop { from { transform:scale(.4); opacity:0; } }
+           background:var(--__OUTCOME__); box-shadow:0 0 0 6px var(--bg); }
   .badge svg { width:56%; height:56%; }
-  .badge path { stroke-dasharray:30; stroke-dashoffset:30; animation:draw .4s .45s ease forwards; }
+  .badge path { stroke-dasharray:30; stroke-dashoffset:30; animation:draw .45s .45s ease forwards; }
   @keyframes draw { to { stroke-dashoffset:0; } }
   h1 { font-size:clamp(2.2rem, 5.4vw, 3.6rem); font-weight:800; line-height:1.15;
        margin-bottom:18px; }
   p  { max-width:620px; font-size:clamp(1.05rem, 2.2vw, 1.24rem); line-height:1.6;
        text-wrap:balance; }
   @media (prefers-reduced-motion: reduce) {
-    .art, .badge, .badge path { animation:none; }
+    main, .art, .badge path { animation:none; }
     .badge path { stroke-dashoffset:0; }
   }
 </style>
