@@ -205,8 +205,8 @@ modules:
     sources:
       - type: git
         url: https://github.com/hyprlab/hylki.git
-        tag: v2.4.0-beta.4
-        commit: 90395168e30827930debfeb0ba2b956a09d7bbed
+        tag: v2.4.0-beta.5
+        commit: 843caefba70a4f56c10ad9b7cf7b5caa4e357d2c
       # Vendored crate sources for the offline Flatpak build. Generate with:
       #   flatpak-cargo-generator.py Cargo.lock -o cargo-sources.json
       - cargo-sources.json
