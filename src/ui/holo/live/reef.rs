@@ -43,15 +43,26 @@ pub(super) fn lane(y: f32) -> f32 {
     0.8 * (y * 0.27 + 0.6).sin()
 }
 
-/// How high the bottom lies; the surface is at 0.
 /// Where one sees it from.
 pub(super) const EYE: [f32; 3] = [0.0, 0.0, -6.9];
 
+/// How high the bottom lies; the surface is at 0.
 pub(super) fn bed(x: f32, y: f32) -> f32 {
+    lies(x, y, 1.0) - 9.0 * step(20.0, 40.0, y)
+}
+
+/// The same where it does not fall away at the end of the reef: the walls run
+/// out there, and the sand goes on until the water hides it.
+fn plain(x: f32, y: f32) -> f32 {
+    lies(x, y, 1.0 - step(19.0, 36.0, y))
+}
+
+/// With walls of so much of their height.
+fn lies(x: f32, y: f32, high: f32) -> f32 {
     let off = (x - lane(y)).abs();
-    let wall = step(1.5 + 0.10 * y, 5.0 + 0.16 * y, off);
+    let wall = high * step(1.5 + 0.10 * y, 5.0 + 0.16 * y, off);
     let lumps = rough(x * 0.42, y * 0.42, 7, 4, 0.55);
-    -10.1 + wall * (4.0 + 2.2 * lumps) + 0.9 * lumps * step(1.0, 3.0, off) + 0.06 * rough(x, y, 9, 2, 0.5) - 9.0 * step(20.0, 40.0, y)
+    -10.1 + wall * (4.0 + 2.2 * lumps) + 0.9 * lumps * step(1.0, 3.0, off) + 0.06 * rough(x, y, 9, 2, 0.5)
 }
 
 /// From here on the plain make of everything will do, but for a few
@@ -96,9 +107,9 @@ const CHOSEN: [(usize, f32, f32, f32, f32, usize); 18] = [
     (CLAM, -0.95, 4.0, 0.62, 0.5, 0),
 ];
 
-/// How high the reef is with all that stands there, and of what. `shape` says
+/// How high the reef is with all that stands on `bed`, and of what. `shape` says
 /// which make of a kind is seen at a place.
-pub(super) fn ground<'a>(shape: impl Fn(usize, &Place) -> &'a Shape, all: &[(usize, Place)]) -> Ground {
+pub(super) fn ground<'a>(bed: fn(f32, f32) -> f32, shape: impl Fn(usize, &Place) -> &'a Shape, all: &[(usize, Place)]) -> Ground {
     let make = |kind: usize| match kind {
         ROCKS..CLAM => Make::Stone,
         FAN_A | FAN_B | TREE | ANEMONE | FEATHERS | URCHIN => Make::Soft,
@@ -114,11 +125,13 @@ pub(super) fn grow() -> (Crowd, Ground) {
     });
     let mut found: Vec<Vec<Place>> = (0..2 * KINDS).map(|_| Vec::new()).collect();
     let mut all = Vec::new();
-    settle(&near, |kind, place| {
+    settle(&near, |kind, mut place| {
+        let [x, y, ..] = place[0];
+        place[0][2] += plain(x, y) - bed(x, y);
         found[made(kind, place[0][1], place[1][0])].push(place);
         all.push((kind, place));
     });
-    let ground = ground(|kind, _| &far[kind].shape, &all);
+    let ground = ground(plain, |kind, _| &far[kind].shape, &all);
     let mut crowd = Crowd::default();
     for (kind, mut run) in near.into_iter().chain(far).zip(found) {
         run.sort_by(|a, b| a[0][1].total_cmp(&b[0][1]));
@@ -315,10 +328,10 @@ impl Built {
             let crowd = s.spawn(grow);
             let leaves = s.spawn(colony::branches);
             let sand = Shape::sheet(220, 200, |s, t| {
-                let y = 0.5 + 45.0 * t.powf(1.6);
+                let y = 0.5 + 79.5 * t.powf(1.9);
                 let s = s * 2.0 - 1.0;
                 let x = lane(y) + s * (0.35 + 0.65 * s * s) * (7.0 + 1.6 * y);
-                ([x, y, bed(x, y)], faces(bed, x, y, 0.08), [1.0, 0.0, 0.0, 0.0])
+                ([x, y, plain(x, y)], faces(plain, x, y, 0.08), [1.0, 0.0, 0.0, 0.0])
             });
             let (crowd, ground) = crowd.join().expect("the corals");
             let from = From::new(&eye(1.0));
@@ -519,6 +532,11 @@ mod tests {
     fn the_lane_is_free_and_the_reef_stays_under_water() {
         for y in [3.0, 8.0, 16.0] {
             assert!(bed(lane(y), y) < -9.0 && bed(lane(y) + 9.0, y) > -9.0, "{y}");
+            assert_eq!(bed(1.0, y), plain(1.0, y));
+        }
+        // The sand goes on where the reef ends, and never climbs up again.
+        for (x, y) in [(0.0, 30.0), (20.0, 40.0), (-50.0, 60.0), (90.0, 79.0)] {
+            assert!((-10.6..-8.9).contains(&plain(x, y)), "{x} {y}: {}", plain(x, y));
         }
         let (crowd, _) = grow();
         assert_eq!(crowd.kinds.len(), crowd.places.runs.len());

@@ -251,6 +251,7 @@ fn grow() -> (Crowd, Ground) {
         found[if y < all && seen { kind } else if y < some && seen { growth::ALL + kind } else { growth::ALL + KINDS + kind }].push(place);
     });
     let ground = ground(
+        bed,
         |kind, place| {
             let (y, (all, some)) = (place[0][1], reach(kind));
             let kinds = if y < all { &near } else if y < some { &plain } else { &far };

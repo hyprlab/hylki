@@ -79,9 +79,10 @@ vec3 crust(vec3 p, out float high) {
 
 void main() {
     vec3 off = vAt - uEye, dir = normalize(off), n = normalize(vFaces);
-    if (dot(n, dir) > 0.0) n = -n;
-    float far = length(off), pixel = far / uSize.y;
     int how = vHue < 0.0 ? -1 : int(vTint.y + 0.5);
+    // The bed has but one side. Where it turns away it is no darker.
+    if (how >= 0 && dot(n, dir) > 0.0) n = -n;
+    float far = length(off), pixel = far / uSize.y;
     vec3 base, bump = vec3(0.0);
     float open = 1.0, through = 0.0, gloss = 0.0, round_ = 0.0;
     if (how < 0) {
@@ -213,5 +214,7 @@ void main() {
     // The sand throws some back up.
     light += base * vec3(0.18, 0.24, 0.24) * max(-n.z, 0.0) * open;
     if (gloss > 0.0) light += gloss * vec3(1.3, 1.5, 1.4) * pow(max(dot(reflect(dir, n), LIGHT), 0.0), 24.0) * sun;
+    // What is far is lost in the blue, long before the sand ends.
+    light *= exp(-pow(far / 27.0, 3.0));
     oColor = vec4(shown(watery(light, off)), 1.0);
 }
