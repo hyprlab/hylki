@@ -437,10 +437,9 @@ mod tests {
                 assert!((0.0..13.0).contains(&p[6]) && p[6].fract() < 0.91, "{n}: {p:?}");
             }
         }
-        // What a card has to draw of it, in faces.
-        let faces: Vec<usize> = crowd.kinds.iter().zip(&crowd.places.runs).map(|(k, r)| k.order.len() / 3 * r.1 as usize).collect();
-        let faces: usize = faces.iter().sum();
-        assert!((1_000_000..2_600_000).contains(&faces), "{faces}");
+        // What a card has to draw of it, in faces, were all of it in the picture.
+        let faces = Sorted::new(&crowd, From::new(&glade::eye(1.0)), upright).faces();
+        assert!((700_000..1_600_000).contains(&faces), "{faces}");
     }
 
     #[test]

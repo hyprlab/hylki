@@ -307,7 +307,8 @@ pub(super) fn spruce(seed: u32, h: Habit, seen: Seen) -> Shape {
 }
 
 /// A tall pine: a bare bole with scales of bark, limbs that died long ago,
-/// and its crown far up.
+/// and its crown far up, of bare boughs: the few needles there is room for
+/// would hang on their ends like flags.
 pub(super) fn pine(is: Bole, seen: Seen) -> Shape {
     let Bole { seed, high, r, .. } = is;
     let bent = move |z: f32| is.mid(z)[0];
@@ -335,12 +336,31 @@ pub(super) fn pine(is: Bole, seen: Seen) -> Shape {
         let z = high * mix(0.60, 0.985, t);
         let long = mix(3.0, 0.7, t * t) * dice.between(0.6, 1.1) * high / 18.0;
         let path = bend([bent(z), 0.0, z], n as f32 * 2.4 + dice.roll(), mix(0.05, 0.9, t), 0.55, long, 5, &mut dice);
-        shape.tube(&path, &[0.045, 0.036, 0.028, 0.02, 0.014, 0.008], 4, |_| [what(SPRUCE, 0.5), 0.0, 0.5, 0.0]);
-        for i in 0..if seen == Seen::Far { 3 } else { 6 } {
-            let (at, _) = along(&path, 0.42 + 0.56 * dice.roll().max(i as f32 / 6.0));
-            let turn = dice.roll() * TAU;
-            let little = bend(at, turn, dice.between(0.0, 0.5), 0.5, dice.between(0.45, 0.85), 3, &mut dice);
-            bough(&mut shape, &mut dice, &little, 0.9, 1.15, 0.9, Seen::Row);
+        let wood = [what(SPRUCE, 0.5), 0.0, 0.5, 0.0];
+        shape.tube(&path, &[0.045, 0.036, 0.028, 0.021, 0.015, 0.008], 4, |_| wood);
+        // On the farthest it would be a point wide.
+        if seen != Seen::Far {
+            pillow(&mut shape, &mut dice, &path[1..], |t| (0.034 * (1.1 - 0.8 * t), 0.034 * (1.1 - 0.7 * t)), 4, 0.9);
+        }
+        let twigs = if seen == Seen::Far { 4 } else { 8 };
+        for i in 0..twigs {
+            // To one side and the other, and shorter toward the end.
+            let t = (0.24 + 0.70 * (i as f32 + dice.roll()) / twigs as f32).min(0.95);
+            let (at, ahead) = along(&path, t);
+            let side = if i % 2 == 0 { 1.0 } else { -1.0 };
+            let turn = ahead[1].atan2(ahead[0]) + side * dice.between(0.45, 1.05);
+            let l = long * mix(0.46, 0.17, t) * dice.between(0.6, 1.2);
+            let little = bend(at, turn, dice.between(0.05, 0.55), 0.35, l, 3, &mut dice);
+            shape.tube(&little, &[0.017, 0.013, 0.009, 0.005], 3, |_| wood);
+            if seen != Seen::Far {
+                let (at, _) = along(&little, dice.between(0.35, 0.7));
+                let end = bend(at, turn - side * dice.between(0.5, 1.0), dice.between(0.1, 0.6), 0.3, 0.5 * l, 2, &mut dice);
+                shape.tube(&end, &[0.010, 0.008, 0.004], 3, |_| wood);
+            }
+            // From farther off that is less than a point.
+            if seen == Seen::Near && dice.roll() < 0.6 {
+                pillow(&mut shape, &mut dice, &little[..3], |t| (0.016 * (1.1 - 0.6 * t), 0.018 * (1.1 - 0.7 * t)), 3, 0.9);
+            }
         }
     }
     shape

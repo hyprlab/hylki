@@ -56,8 +56,13 @@ float powder(vec3 dir, float far) {
     return in_ * exp(-x * x / (wide * wide)) * smoothstep(0.24, 0.66, veil) * grains * 0.62 * smoothstep(6.0, 2.0, since) * smoothstep(0.0, 0.15, since);
 }
 
+// Each point of that picture starts its steps elsewhere, which only shows no
+// more once those around it are taken together.
 float shaft() {
-    float c = textureLod(uGlow, gl_FragCoord.xy / uSize, 0.0).r;
+    vec2 at = gl_FragCoord.xy / uSize, one = 1.0 / vec2(textureSize(uGlow, 0));
+    float c = 0.0;
+    for (int i = 0; i < 4; i++) c += textureLod(uGlow, at + one * (vec2(i & 1, i >> 1) * 2.0 - 1.0), 0.0).r;
+    c *= 0.25;
     return c * c * 32.0;
 }
 
