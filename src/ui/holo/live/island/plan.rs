@@ -4,6 +4,7 @@
 
 use std::f32::consts::TAU;
 
+use super::super::kept::keeps;
 use super::super::beach::{litter, screw, shrub};
 use super::super::garden::{Garden, WEDGE};
 use super::super::islet::{self, land};
@@ -239,6 +240,7 @@ pub(super) struct Reef {
     pub(super) rock: Shape,
     pub(super) dark: Vec<f32>,
 }
+keeps!(Reef { crowd, rock, dark });
 
 pub(super) fn reef() -> Reef {
     let (garden, finer) = std::thread::scope(|s| {

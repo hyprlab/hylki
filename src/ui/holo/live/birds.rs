@@ -3,6 +3,7 @@
 //! wings when they are spread, and flock.rs moves them. A bird faces along x,
 //! its left is along y.
 
+use super::kept::keeps;
 use super::conifers::what;
 use super::plants::ball;
 use super::wings;
@@ -297,6 +298,7 @@ pub(super) struct Body {
     /// What bends, in place of its torso, its neck and its head.
     pub(super) skin: Shape,
 }
+keeps!(Body { parts, skin });
 
 pub(super) fn build(kind: Kind) -> Body {
     let mut dice = Dice::new(kind as u32 * 77 + 5);

@@ -12,6 +12,7 @@ use std::sync::Arc;
 
 use glow::HasContext;
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms};
 use super::birds::{self, Body, Kind};
 use super::casts::{Casts, Parts, CASTS};
@@ -72,6 +73,7 @@ pub(super) struct Built {
     /// The snow over all of it, then the ice.
     land: [Shape; 2],
     sparks: Vec<f32>,
+    banks: Vec<glade::Bank>,
     /// Boughs that now and then let go of their snow.
     laden: Vec<V3>,
     birds: Vec<Bird>,
@@ -81,6 +83,7 @@ pub(super) struct Built {
     skins: Vec<u8>,
     twigs: Vec<u8>,
 }
+keeps!(Built { drawn, met, banks, land, sparks, laden, bodies, block, skins, twigs; birds });
 
 /// Where crystals lie that flash in the sun: anywhere on the land, more of
 /// them where more of it is seen.
@@ -115,14 +118,14 @@ impl Built {
             let mut snow = lies.sheet((900, 1060));
             let sparks = sparks(&snow);
             snow.put(&banks(&lies, 6), [0.0; 3], 0.0, 1.0);
-            let wood = glade::wood(&planted.drawn, &planted.feet, stands);
-            let laden = glade::laden(&wood);
-            let birds = flock::gather(&wood, &Lawn::new(&wood), flock::any());
+            let banks = glade::banked(&planted.feet);
+            let laden = glade::laden(&glade::wood(&planted.drawn, banks.clone(), stands));
             let done = "part of the wood";
-            Self {
+            let mut all = Self {
                 sparks,
                 land: [snow, ice.join().expect(done)],
-                birds,
+                birds: Vec::new(),
+                banks,
                 laden,
                 drawn: planted.drawn,
                 met: planted.met,
@@ -130,8 +133,16 @@ impl Built {
                 block: block.join().expect(done),
                 skins: skins.join().expect(done),
                 twigs: twigs.join().expect(done),
-            }
+            };
+            all.let_birds_in();
+            all
         })
+    }
+
+    /// Who is there, and where each of them goes: another way every time.
+    pub(super) fn let_birds_in(&mut self) {
+        let wood = glade::wood(&self.drawn, self.banks.clone(), stands);
+        self.birds = flock::gather(&wood, &Lawn::new(&wood), flock::any());
     }
 
     /// How many shapes the wood is as rays meet it: those of the birds come
@@ -516,7 +527,7 @@ impl Set for Firs {
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let planted = plan::plant();
-    let wood = glade::wood(&planted.drawn, &planted.feet, stands);
+    let wood = glade::wood(&planted.drawn, glade::banked(&planted.feet), stands);
     flock::gather(&wood, &Lawn::new(&wood), seed)
 }
 

@@ -1,6 +1,7 @@
 //! The birds of the plain winter wood: the same as in the fine one, and lit as
 //! everything here is.
 
+use super::super::kept::keeps;
 use super::super::super::gl::{Gl, Program, Uniforms};
 use super::super::birds::{self, Body, Kind};
 use super::super::casts::{put, Parts};
@@ -17,17 +18,23 @@ pub(super) struct Built {
     pub(super) flock: Vec<Bird>,
     bodies: Vec<Body>,
 }
+keeps!(Built { bodies; flock });
 
 impl Built {
     /// `by` is how far off a feather may be, seen from as near as they come.
-    pub(super) fn new(wood: &Wood, seed: u32, by: f32) -> Self {
+    pub(super) fn new(by: f32) -> Self {
         let mut bodies = Kind::ALL.map(birds::build).to_vec();
         let mut all: Vec<&mut Shape> = bodies.iter_mut().flat_map(|b| b.parts.iter_mut().chain([&mut b.skin])).collect();
         let thin = side_by_side(all.len(), |n| thinned(&*all[n], |_, _| by));
         for (shape, thin) in all.iter_mut().zip(thin) {
             **shape = thin;
         }
-        Self { flock: gather(wood, &Lawn::new(wood), seed), bodies }
+        Self { flock: Vec::new(), bodies }
+    }
+
+    /// Who is there, and where each of them goes.
+    pub(super) fn let_in(&mut self, wood: &Wood, seed: u32) {
+        self.flock = gather(wood, &Lawn::new(wood), seed);
     }
 }
 

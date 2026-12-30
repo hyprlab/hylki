@@ -19,6 +19,7 @@ use glow::HasContext;
 pub(in crate::ui) use card::able;
 use card::{Ids, Shares};
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms};
 use super::clouds::{self, SIDE};
 use super::colony::{self, FAN_A, FAN_B, KINDS, LEAF_SIDE, ROCKS};
@@ -154,6 +155,7 @@ pub(super) struct Built {
     leaves: Vec<u8>,
     skins: Vec<u8>,
 }
+keeps!(Built { ground, crowd, bed, animals, block, leaves, skins });
 
 impl Built {
     pub(super) fn new() -> Self {

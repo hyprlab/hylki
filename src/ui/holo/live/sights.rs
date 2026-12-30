@@ -4,6 +4,7 @@
 
 use std::sync::Arc;
 
+use super::kept::keeps;
 use super::super::gl::{Gl, Mesh, Table, Uniforms};
 use super::eye::Eye;
 use super::shape::{dot, sub, Shape, PARTS, POINT, V3};
@@ -88,12 +89,14 @@ struct Run {
     /// place, its middle, and how far it reaches from there.
     places: Vec<(f32, Place, V3, f32)>,
 }
+keeps!(Run { of, places });
 
 /// What stands there, off the card.
 pub(super) struct Sorted {
     kinds: Vec<Shape>,
     runs: Arc<Vec<Run>>,
 }
+keeps!(Sorted { kinds, runs });
 
 /// The middle of a shape and how far it reaches.
 fn round(shape: &Shape) -> (V3, f32) {

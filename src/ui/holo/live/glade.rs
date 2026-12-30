@@ -231,9 +231,16 @@ pub(super) fn built<T: Send>(laid: &Laid, one: fn(Grows) -> T) -> Vec<T> {
     })
 }
 
+/// Where the snow is banked up: the middle, and how far around.
+pub(super) type Bank = (f32, f32, f32);
+
+pub(super) fn banked(feet: &[Foot]) -> Vec<Bank> {
+    feet.iter().map(Foot::around).collect()
+}
+
 /// What the animals know of it.
-pub(super) fn wood<'a>(crowd: &'a Crowd, feet: &[Foot], turned: fn(&Place) -> [f32; 12]) -> Wood<'a> {
-    Wood { crowd, turned, ground, dry: |x, y| ashore(x, y) > 0.42, limbs: &LIMBS, owls: &[3, 4], trees: &TREES, flats: &FLATS, banks: feet.iter().map(Foot::around).collect() }
+pub(super) fn wood<'a>(crowd: &'a Crowd, banks: Vec<Bank>, turned: fn(&Place) -> [f32; 12]) -> Wood<'a> {
+    Wood { crowd, turned, ground, dry: |x, y| ashore(x, y) > 0.42, limbs: &LIMBS, owls: &[3, 4], trees: &TREES, flats: &FLATS, banks }
 }
 
 /// Where the snow comes from that boughs let go of.

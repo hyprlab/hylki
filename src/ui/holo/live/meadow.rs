@@ -5,6 +5,7 @@
 
 use glow::HasContext;
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::eye::Eye;
 use super::flutter::{Drawn, Flutter, Made, WINGED};
@@ -69,6 +70,7 @@ pub(super) struct Built {
     block: Vec<u8>,
     flies: Made,
 }
+keeps!(Built { field, land, lit, block, flies });
 
 /// A table of the land, read in between its cells.
 pub(super) struct Grid<'a>(pub(super) &'a [f32]);

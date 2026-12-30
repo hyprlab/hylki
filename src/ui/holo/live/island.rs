@@ -14,6 +14,7 @@ use std::sync::Arc;
 
 use glow::HasContext;
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Picture, Program, Table, Uniforms};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
@@ -78,6 +79,7 @@ pub(super) struct Built {
     block: Vec<u8>,
     skins: Vec<u8>,
 }
+keeps!(Built { plants, reef, land, water, heights, block, skins });
 
 impl Built {
     pub(super) fn new() -> Self {

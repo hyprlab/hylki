@@ -30,6 +30,7 @@ mod hopper;
 mod island;
 mod islet;
 mod joints;
+mod kept;
 mod jungle;
 mod lagoon;
 mod leaves;
@@ -83,22 +84,22 @@ pub(super) struct Built(Parts);
 
 enum Parts {
     Space(space::Built),
-    Meadow(meadow::Built),
+    Meadow(Arc<meadow::Built>),
     FineMeadow(Arc<pasture::Built>),
     UltraMeadow(Arc<pasture::Built>),
     Bliss(bliss::Built),
-    Lagoon(lagoon::Built),
+    Lagoon(Arc<lagoon::Built>),
     FineIsland(Arc<island::Built>),
     UltraIsland(Arc<island::Built>),
     Vapor(vapor::Built),
     Rain(rain::Built),
-    Forest(forest::Built),
+    Forest(Arc<forest::Built>),
     FineForest(Arc<jungle::Built>),
     UltraForest(Arc<jungle::Built>),
-    Reef(reef::Built),
+    Reef(Arc<reef::Built>),
     FineReef(Arc<ultra::Built>),
     UltraReef(Arc<ultra::Built>),
-    Winter(winter::Built),
+    Winter(Arc<winter::Built>),
     FineWinter(Arc<firs::Built>),
     UltraWinter(Arc<firs::Built>),
 }
@@ -131,26 +132,93 @@ impl Site {
     pub(super) fn build(self) -> Built {
         Built(match self {
             Site::Space => Parts::Space(space::Built::new()),
-            Site::Meadow => Parts::Meadow(meadow::Built::new()),
+            Site::Meadow => Parts::Meadow(Arc::new(meadow::Built::new())),
             Site::FineMeadow => Parts::FineMeadow(Arc::new(pasture::Built::new())),
             Site::UltraMeadow => Parts::UltraMeadow(Arc::new(pasture::Built::new())),
             Site::Bliss => Parts::Bliss(bliss::Built::new()),
-            Site::Lagoon => Parts::Lagoon(lagoon::Built::new()),
+            Site::Lagoon => Parts::Lagoon(Arc::new(lagoon::Built::new())),
             Site::FineIsland => Parts::FineIsland(Arc::new(island::Built::new())),
             Site::UltraIsland => Parts::UltraIsland(Arc::new(island::Built::new())),
-            Site::Snowfall => Parts::Winter(winter::Built::new()),
+            Site::Snowfall => Parts::Winter(Arc::new(winter::Built::new())),
             Site::FineSnowfall => Parts::FineWinter(Arc::new(firs::Built::new())),
             Site::UltraSnowfall => Parts::UltraWinter(Arc::new(firs::Built::new())),
             Site::Vaporwave => Parts::Vapor(vapor::Built::new()),
             Site::Rain => Parts::Rain(rain::Built::new()),
-            Site::Forest => Parts::Forest(forest::Built::new()),
+            Site::Forest => Parts::Forest(Arc::new(forest::Built::new())),
             Site::FineForest => Parts::FineForest(Arc::new(jungle::Built::new())),
             Site::UltraForest => Parts::UltraForest(Arc::new(jungle::Built::new())),
-            Site::Reef => Parts::Reef(reef::Built::new()),
+            Site::Reef => Parts::Reef(Arc::new(reef::Built::new())),
             Site::FineReef => Parts::FineReef(Arc::new(ultra::Built::new())),
             Site::UltraReef => Parts::UltraReef(Arc::new(ultra::Built::new())),
         })
     }
+
+    /// The same, from the disk if it was built before. If not it is kept for
+    /// the next time, unless it takes no time anyway.
+    pub(super) fn fetch(self) -> Built {
+        let from = Instant::now();
+        let kept = self.kept();
+        let is_kept = kept.is_some();
+        let built = kept.map_or_else(|| self.build(), Built);
+        tracing::debug!(target: "hylki::holo", "{self:?} {} in {:.2} s", if is_kept { "read" } else { "built" }, from.elapsed().as_secs_f32());
+        if !is_kept {
+            built.keep();
+        }
+        built
+    }
+
+    fn kept(self) -> Option<Parts> {
+        Some(match self {
+            Site::Meadow => Parts::Meadow(kept::fetch("meadow")?),
+            Site::FineMeadow => Parts::FineMeadow(kept::fetch("pasture")?),
+            Site::UltraMeadow => Parts::UltraMeadow(kept::fetch("pasture")?),
+            Site::Lagoon => Parts::Lagoon(kept::fetch("lagoon")?),
+            Site::FineIsland => Parts::FineIsland(kept::fetch("island")?),
+            Site::UltraIsland => Parts::UltraIsland(kept::fetch("island")?),
+            Site::Snowfall => {
+                let mut wood: winter::Built = kept::fetch("winter")?;
+                wood.let_birds_in();
+                Parts::Winter(Arc::new(wood))
+            }
+            Site::FineSnowfall | Site::UltraSnowfall => {
+                let mut wood: firs::Built = kept::fetch("firs")?;
+                wood.let_birds_in();
+                let wood = Arc::new(wood);
+                if self == Site::FineSnowfall { Parts::FineWinter(wood) } else { Parts::UltraWinter(wood) }
+            }
+            Site::Forest => Parts::Forest(kept::fetch("forest")?),
+            Site::FineForest => Parts::FineForest(kept::fetch("jungle")?),
+            Site::UltraForest => Parts::UltraForest(kept::fetch("jungle")?),
+            Site::Reef => Parts::Reef(kept::fetch("reef")?),
+            Site::FineReef => Parts::FineReef(kept::fetch("garden")?),
+            Site::UltraReef => Parts::UltraReef(kept::fetch("garden")?),
+            Site::Space | Site::Bliss | Site::Vaporwave | Site::Rain => return None,
+        })
+    }
+}
+
+impl Built {
+    /// Under the names `Site::kept` has.
+    fn keep(&self) {
+        match &self.0 {
+            Parts::Meadow(b) => kept::keep("meadow", b.clone()),
+            Parts::FineMeadow(b) | Parts::UltraMeadow(b) => kept::keep("pasture", b.clone()),
+            Parts::Lagoon(b) => kept::keep("lagoon", b.clone()),
+            Parts::FineIsland(b) | Parts::UltraIsland(b) => kept::keep("island", b.clone()),
+            Parts::Winter(b) => kept::keep("winter", b.clone()),
+            Parts::FineWinter(b) | Parts::UltraWinter(b) => kept::keep("firs", b.clone()),
+            Parts::Forest(b) => kept::keep("forest", b.clone()),
+            Parts::FineForest(b) | Parts::UltraForest(b) => kept::keep("jungle", b.clone()),
+            Parts::Reef(b) => kept::keep("reef", b.clone()),
+            Parts::FineReef(b) | Parts::UltraReef(b) => kept::keep("garden", b.clone()),
+            Parts::Space(_) | Parts::Bliss(_) | Parts::Vapor(_) | Parts::Rain(_) => {}
+        }
+    }
+}
+
+/// Clear away the scenes on disk that are of no more use, off this thread.
+pub(crate) fn tidy_scenes() {
+    std::thread::spawn(kept::tidy);
 }
 
 /// Let the window go first from now on, on this thread and those it starts: a
@@ -441,7 +509,7 @@ impl World {
             tracing::info!(target: "hylki::holo", "a picture takes {:.1} ms, a lighter scene takes its place", self.cost.ms);
             self.lighter = Some(std::thread::spawn(move || {
                 step_back();
-                site.build()
+                site.fetch()
             }));
             return Ok(false);
         }

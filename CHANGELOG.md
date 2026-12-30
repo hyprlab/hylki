@@ -46,7 +46,8 @@
   the whole mode off, with its button and shortcut.
   A computer that is too slow for a scene shows a picture of it. To save power, a
   scene comes to rest while you work in another app or cannot see the window, and
-  slowly comes back to life when you return.
+  slowly comes back to life when you return. The scenes that take a while to put
+  together are kept on disk, up to 1 GB of them, and come up at once the next time.
 - **New: Ultra quality for Holo Mode, with ray tracing.** For strong graphics
   cards, and for **Coral Reef**, **Rainforest**, **Lagoon**, **Winter Woods** and
   **Meadow** so far:

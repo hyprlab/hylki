@@ -5,7 +5,8 @@
 use std::f32::consts::TAU;
 
 use super::limbs::{limb_at, Limb};
-use super::shape::{add, dot, step, sub, times, unit, Dice, POINT, V3};
+use super::shape::{add, dot, step, sub, times, unit, Dice, Shape, POINT, V3};
+use super::sights::side_by_side;
 use super::stand::{Crowd, Place};
 
 /// What a place is to a bird.
@@ -80,35 +81,49 @@ pub(super) fn rests(wood: &Wood, all: &[V3]) -> Vec<f32> {
     for ((x, y), some) in cells {
         field[(y - first.1) as usize * wide + (x - first.0) as usize] = some;
     }
-    for (kind, (from, count)) in wood.crowd.kinds.iter().zip(&wood.crowd.places.runs) {
-        let points = kind.points.as_chunks::<POINT>().0;
-        let reach = points.iter().map(|p| p[0].hypot(p[1])).fold(0.0, f32::max);
-        for place in &wood.crowd.places.all[*from as usize..(from + count) as usize] {
+    // What stands near enough, in shares that take about as long.
+    const SHARES: usize = 48;
+    let mut near: [Vec<(&Shape, [f32; 12])>; SHARES] = std::array::from_fn(|_| Vec::new());
+    let mut count = 0;
+    for (kind, (from, many)) in wood.crowd.kinds.iter().zip(&wood.crowd.places.runs) {
+        let reach = kind.points.as_chunks::<POINT>().0.iter().map(|p| p[0].hypot(p[1])).fold(0.0, f32::max);
+        for place in &wood.crowd.places.all[*from as usize..(from + many) as usize] {
             let m = (wood.turned)(place);
             let r = reach * place[1][0];
-            if m[3] + r < across.0 || m[3] - r > across.1 || m[7] + r < along.0 || m[7] - r > along.1 {
-                continue;
+            if m[3] + r >= across.0 && m[3] - r <= across.1 && m[7] + r >= along.0 && m[7] - r <= along.1 {
+                near[count % SHARES].push((kind, m));
+                count += 1;
             }
-            let at: Vec<V3> = points.iter().map(|p| std::array::from_fn(|r| m[4 * r] * p[0] + m[4 * r + 1] * p[1] + m[4 * r + 2] * p[2] + m[4 * r + 3])).collect();
-            for t in kind.order.as_chunks::<3>().0 {
-                let [a, b, c] = t.map(|i| at[i as usize]);
-                let (low, high) = ([0, 1].map(|k: usize| a[k].min(b[k]).min(c[k])), [0, 1].map(|k: usize| a[k].max(b[k]).max(c[k])));
-                let xs = (cell(low[0]) - first.0).max(0)..=(cell(high[0]) - first.0).min(wide as i32 - 1);
-                let ys = (cell(low[1]) - first.1).max(0)..=(cell(high[1]) - first.1).min(deep as i32 - 1);
-                for n in ys.flat_map(|y| xs.clone().map(move |x| (x, y))).flat_map(|(x, y)| &field[y as usize * wide + x as usize]) {
-                    let [x, y, from] = all[*n as usize];
-                    let all_ = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-                    let v = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / all_;
-                    let w = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / all_;
-                    if v >= 0.0 && w >= 0.0 && v + w <= 1.0 {
-                        let z = a[2] + (b[2] - a[2]) * v + (c[2] - a[2]) * w;
-                        if z < from && z > best[*n as usize] {
-                            best[*n as usize] = z;
-                        }
+        }
+    }
+    let on = |(kind, m): &(&Shape, [f32; 12]), best: &mut [f32]| {
+        let at: Vec<V3> = kind.points.as_chunks::<POINT>().0.iter().map(|p| std::array::from_fn(|r| m[4 * r] * p[0] + m[4 * r + 1] * p[1] + m[4 * r + 2] * p[2] + m[4 * r + 3])).collect();
+        for t in kind.order.as_chunks::<3>().0 {
+            let [a, b, c] = t.map(|i| at[i as usize]);
+            let (low, high) = ([0, 1].map(|k: usize| a[k].min(b[k]).min(c[k])), [0, 1].map(|k: usize| a[k].max(b[k]).max(c[k])));
+            let xs = (cell(low[0]) - first.0).max(0)..=(cell(high[0]) - first.0).min(wide as i32 - 1);
+            let ys = (cell(low[1]) - first.1).max(0)..=(cell(high[1]) - first.1).min(deep as i32 - 1);
+            for n in ys.flat_map(|y| xs.clone().map(move |x| (x, y))).flat_map(|(x, y)| &field[y as usize * wide + x as usize]) {
+                let [x, y, from] = all[*n as usize];
+                let all_ = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+                let v = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / all_;
+                let w = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / all_;
+                if v >= 0.0 && w >= 0.0 && v + w <= 1.0 {
+                    let z = a[2] + (b[2] - a[2]) * v + (c[2] - a[2]) * w;
+                    if z < from && z > best[*n as usize] {
+                        best[*n as usize] = z;
                     }
                 }
             }
         }
+    };
+    let found = side_by_side(SHARES, |n| {
+        let mut best = best.clone();
+        near[n].iter().for_each(|one| on(one, &mut best));
+        best
+    });
+    for some in found {
+        best.iter_mut().zip(some).for_each(|(best, z)| *best = best.max(z));
     }
     best
 }

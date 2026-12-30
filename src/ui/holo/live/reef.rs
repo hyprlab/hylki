@@ -5,6 +5,7 @@ use std::f32::consts::{PI, TAU};
 
 use glow::HasContext;
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::clouds::{self, SIDE};
 use super::eye::Eye;
@@ -320,6 +321,7 @@ pub(super) struct Built {
     block: Vec<u8>,
     leaves: Vec<u8>,
 }
+keeps!(Built { sorted, rough, ground, bed, animals, block, leaves });
 
 impl Built {
     pub(super) fn new() -> Self {

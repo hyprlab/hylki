@@ -3199,6 +3199,13 @@ graphics card than the others when **Quality** is **High** or **Ultra**, or when
 **Automatic** has chosen **High**. Their pictures always have a graphics card
 icon in the corner, which says **Ultra mode compatible**.
 
+The first time you use one of these five, it takes up to a few seconds to put
+together. Hylki then keeps it in `~/.cache/hylki/scenes/`, so that it comes up in a
+fraction of that from then on. Such a scene takes 20 to 240 MB there and all of
+them together at most 1 GB. Those you have not used for the longest go first, any
+goes after two months, and a new version of Hylki makes its own. None are kept on
+a disk with less than 10 GB free. You can delete the folder at any time.
+
 The background stands still with power saver on. It also comes to rest while you
 work in another app and while the window is minimized or completely covered, so
 that it takes no work from the graphics card. When you come back it slowly starts
@@ -4425,7 +4432,7 @@ own keychain, never in plain files.
 **Where things live.** Settings are TOML files in `~/.config/hylki/`
 (`accounts.toml`, `privacy.toml`, `filters.toml`, `tags.toml` and friends), the
 mail index and cached messages in `~/.local/share/hylki/cache.db`, the web
-views' caches in `~/.cache/hylki/`, and account pictures in
+views' caches and [Holo Mode](#holo-mode)'s scenes in `~/.cache/hylki/`, and account pictures in
 `~/.local/share/avatars/`. A Flatpak install keeps the same layout under
 `~/.var/app/co.hyprlab.Hylki/`. Nothing else on the computer is written to, and
 `./uninstall.sh --purge` (or removing those directories) takes it all away.

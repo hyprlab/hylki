@@ -3,6 +3,8 @@
 
 use std::f32::consts::TAU;
 
+use super::kept::keeps;
+
 pub(super) type V3 = [f32; 3];
 
 pub(super) fn add(a: V3, b: V3) -> V3 {
@@ -152,6 +154,7 @@ pub(super) struct Shape {
     pub(super) points: Vec<f32>,
     pub(super) order: Vec<u32>,
 }
+keeps!(Shape { points, order });
 
 impl Shape {
     pub(super) fn len(&self) -> usize {

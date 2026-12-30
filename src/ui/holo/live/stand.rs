@@ -1,6 +1,7 @@
 //! Things that stand in many places: each kind is built once, and a table
 //! on the card says where all of them are.
 
+use super::kept::keeps;
 use super::super::gl::{Gl, Kept, Mesh, Table, Uniforms};
 use super::shape::{cross, unit, Shape, PARTS};
 
@@ -38,6 +39,7 @@ pub(super) struct Places {
     /// The first of a kind, and how many.
     pub(super) runs: Vec<(i32, i32)>,
 }
+keeps!(Places { all, runs });
 
 impl Places {
     pub(super) fn add(&mut self, run: impl IntoIterator<Item = Place>) {
@@ -82,6 +84,7 @@ pub(super) struct Crowd {
     pub(super) kinds: Vec<Shape>,
     pub(super) places: Places,
 }
+keeps!(Crowd { kinds, places });
 
 impl Crowd {
     pub(super) fn add(&mut self, kind: Shape, run: impl IntoIterator<Item = Place>) {

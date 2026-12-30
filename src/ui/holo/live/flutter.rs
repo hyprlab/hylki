@@ -7,6 +7,7 @@ pub(super) mod scales;
 
 use std::f32::consts::{PI, TAU};
 
+use super::kept::keeps;
 use super::super::gl::{Gl, Mesh, Table, Uniforms};
 use super::shape::{add, cross, dot, mix, step, sub, times, unit, Dice, PARTS, V3};
 use scales::Sort;
@@ -29,6 +30,7 @@ pub(super) struct Seat {
     pub(super) own: f32,
     pub(super) gives: f32,
 }
+keeps!(Seat { at, foot, own, gives });
 
 /// A value that is drawn after another as if by a spring that never swings
 /// past it.
@@ -430,6 +432,7 @@ pub(super) struct Made {
     shapes: Vec<super::shape::Shape>,
     sheets: Vec<u8>,
 }
+keeps!(Made { shapes, sheets });
 
 impl Made {
     pub(super) fn new() -> Self {

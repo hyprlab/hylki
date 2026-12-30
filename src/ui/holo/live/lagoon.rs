@@ -6,6 +6,7 @@ use std::f32::consts::TAU;
 
 use glow::HasContext;
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::beach::{litter, palm, screw, shrub, thicket, FAR, NEAR};
 use super::eye::Eye;
@@ -87,6 +88,7 @@ pub(super) struct Built {
     heights: Vec<f32>,
     block: Vec<u8>,
 }
+keeps!(Built { sand, islet, water, heads, plants, rough, rock, corals, dark, heights, block });
 
 /// The palms, the thicket behind them and what lies before it.
 fn plant() -> Crowd {

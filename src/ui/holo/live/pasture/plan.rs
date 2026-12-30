@@ -4,6 +4,7 @@
 
 use std::f32::consts::TAU;
 
+use super::super::kept::keeps;
 use super::super::meadow::{land, spot, CELLS};
 use super::super::mountains::{foothills, mountains};
 use super::super::shape::{faces, rough, step, Dice, Shape, POINT, V3};
@@ -102,6 +103,7 @@ pub(in super::super) struct Field {
     /// The flowers a butterfly can sit on.
     pub(in super::super) seats: Vec<Seat>,
 }
+keeps!(Field { crowd, part, solid, seats });
 
 /// Leaning as the ground does, in the one number a place has for it.
 fn leaned(n: V3) -> f32 {

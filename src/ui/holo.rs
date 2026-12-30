@@ -67,6 +67,7 @@ pub(crate) use mails::SHOWN;
 use camera::Layout;
 use draw::{Look, Painter};
 use page::Inks;
+pub(crate) use live::tidy_scenes;
 pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
 pub(crate) use slip::Marks;

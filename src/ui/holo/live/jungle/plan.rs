@@ -4,6 +4,7 @@
 
 use std::f32::consts::TAU;
 
+use super::super::kept::keeps;
 use super::super::forest::{brook, ground, in_log, FALLEN, FALLEN_SIZE};
 use super::super::leaves::{self, Fine};
 use super::super::shape::{dot, faces, rough, step, times, unit, Dice, Shape, POINT, V3};
@@ -134,6 +135,7 @@ pub(super) struct Planted {
     /// Which of the kinds stop a ray.
     pub(super) solid: Vec<bool>,
 }
+keeps!(Planted { crowd, solid });
 
 /// The large trees near by: where, how they are turned, and which trunk.
 const TREES: [(f32, f32, f32, usize); 3] = [(-3.9, 8.2, 0.0, 0), (4.9, 9.6, 1.0, 0), (2.9, 7.9, 0.0, 1)];

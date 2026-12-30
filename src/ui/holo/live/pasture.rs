@@ -10,6 +10,7 @@ use std::sync::Arc;
 
 use glow::HasContext;
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Kept, Mesh, Program, Table, Uniforms};
 use super::casts::{Casts, CASTS};
 use super::clouds::{self, SIDE};
@@ -64,6 +65,7 @@ pub(super) struct Built {
     block: Vec<u8>,
     flies: Made,
 }
+keeps!(Built { field, soil, range, tables, block, flies });
 
 impl Built {
     pub(super) fn new() -> Self {

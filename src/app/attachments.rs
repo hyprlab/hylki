@@ -618,9 +618,10 @@ impl AppModel {
 
 /// Downloaded mail past Settings → System → Keep downloaded mail goes
 /// a little after start, once the first syncs are under way, and
-/// every six hours after (#394).
+/// every six hours after (#394). So do Holo Mode's scenes of an older version.
 pub(super) fn schedule_download_prune() {
     gtk::glib::timeout_add_seconds_local_once(120, || {
+        crate::ui::holo::tidy_scenes();
         prune_downloads(config::load_privacy().keep_downloads_days);
         gtk::glib::timeout_add_seconds_local(6 * 3600, || {
             prune_downloads(config::load_privacy().keep_downloads_days);

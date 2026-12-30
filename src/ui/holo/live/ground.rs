@@ -1,6 +1,7 @@
 //! How high the reef is at a place, and whether that is bare stone and sand
 //! there or something that lives.
 
+use super::kept::keeps;
 use super::shape::{mix, unit, Shape, V3};
 use super::stand::{stands, Place};
 
@@ -34,6 +35,7 @@ pub(super) struct Ground {
     /// How much lives round about: 0 to 1.
     wild: Vec<f32>,
 }
+keeps!(Ground { high, tall, about, lids, soft, bare, wild });
 
 impl Ground {
     const FROM: V2 = [-8.6, 2.0];

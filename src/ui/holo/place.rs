@@ -141,7 +141,7 @@ impl Place {
                 let made = std::thread::spawn(move || {
                     super::live::step_back();
                     let photo = photo.then(|| photo::develop(site)).flatten();
-                    photo.map_or_else(|| Made::Scene(site.build()), Made::Photo)
+                    photo.map_or_else(|| Made::Scene(site.fetch()), Made::Photo)
                 });
                 made.join().unwrap_or_else(|why| std::panic::resume_unwind(why))
             })

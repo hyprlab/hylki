@@ -5,6 +5,7 @@ mod haunts;
 
 use glow::HasContext;
 
+use super::kept::keeps;
 use super::super::gl::{Canvas, Gl, Mesh, Program, Table, Uniforms};
 use super::bare::{beech, berried, birch, boulder, bush, fallen, pebble, straw, stump};
 use super::boles::{BIRCH, BOULDER, FAR_PINE, MID_BIRCH, MID_PINE, PINE, STONE, STUMP, THIN_BIRCH};
@@ -147,6 +148,9 @@ fn creek() -> Shape {
 }
 
 pub(super) struct Built {
+    /// All that stands there as it was planted, which the birds go by.
+    crowd: Crowd,
+    banks: Vec<glade::Bank>,
     sorted: Sorted,
     /// The same for the sun, for the creek and for how far off all is.
     rough: Crowd,
@@ -157,19 +161,29 @@ pub(super) struct Built {
     birds: haunts::Built,
     block: Vec<u8>,
 }
+keeps!(Built { crowd, banks, sorted, rough, ground, creek, laden, birds, block });
 
 impl Built {
     pub(super) fn new() -> Self {
         std::thread::scope(|s| {
             let block = s.spawn(clouds::block);
             let (crowd, crowns, feet) = plant();
-            let wood = glade::wood(&crowd, &feet, upright);
-            let (laden, birds) = (glade::laden(&wood), haunts::Built::new(&wood, any(), From::new(&glade::eye(1.0)).off(1.0)));
+            let banks = glade::banked(&feet);
+            let laden = glade::laden(&glade::wood(&crowd, banks.clone(), upright));
+            let birds = s.spawn(|| haunts::Built::new(From::new(&glade::eye(1.0)).off(1.0)));
             let from = From::new(&glade::eye(1.0));
             let (land, creek) = (s.spawn(move || from.ground(&snow(&crowns, &feet))), creek());
             let (sorted, rough) = both(&crowd, from, upright, 0.6 * SHADED[2] / SHADE_SIDE as f32);
-            Self { sorted, rough, ground: land.join().expect("the snow"), creek, laden, birds, block: block.join().expect("the block") }
+            let done = "part of the wood";
+            let mut all = Self { sorted, rough, ground: land.join().expect(done), creek, laden, birds: birds.join().expect(done), block: block.join().expect(done), crowd, banks };
+            all.let_birds_in();
+            all
         })
+    }
+
+    /// Another way every time.
+    pub(super) fn let_birds_in(&mut self) {
+        self.birds.let_in(&glade::wood(&self.crowd, self.banks.clone(), upright), any());
     }
 }
 
@@ -417,7 +431,8 @@ impl Set for Winter {
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let (crowd, _, feet) = plant();
-    haunts::Built::new(&glade::wood(&crowd, &feet, upright), seed, 1e-4).flock
+    let wood = glade::wood(&crowd, glade::banked(&feet), upright);
+    super::flock::gather(&wood, &super::perches::Lawn::new(&wood), seed)
 }
 
 #[cfg(test)]
