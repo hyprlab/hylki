@@ -1403,6 +1403,7 @@ answered in it as in the Day view.
 
 The header switches between **Day**, **Week**, **Month**, **Year** and
 **List**, and **Today**, the arrows and the keys below move through them.
+In Month a notch of the mouse wheel or a swipe on a touchpad turns one month.
 The calendar button in the header opens the calendars, grouped by account,
 each with a check that shows or hides it here; the button is tinted while
 any is hidden, and **Show All** brings them back. With the account rail

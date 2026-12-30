@@ -75,7 +75,42 @@ struct Month {
     occs: Rc<Vec<Occ>>,
     items: Vec<Item>,
     drag: Option<Drag>,
-    wheel: f64,
+    turn: Turn,
+}
+
+/// How far, in pixels, two fingers move on a touchpad before the month turns.
+const SWIPE_TURN: f64 = 24.0;
+
+/// What scrolling over the month adds up to. A wheel turns a month a notch. A
+/// touchpad reports pixels, dozens of times in one swipe, so a swipe turns one
+/// month however long it is, and the next turn takes another swipe.
+#[derive(Default)]
+struct Turn {
+    sum: f64,
+    swiped: bool,
+}
+
+impl Turn {
+    /// The fingers were put down.
+    fn begin(&mut self) {
+        *self = Self::default();
+    }
+
+    /// The months to turn for a scroll of `dy`: 1, -1 or 0.
+    fn scroll(&mut self, unit: gtk::gdk::ScrollUnit, dy: f64) -> i32 {
+        let wheel = unit == gtk::gdk::ScrollUnit::Wheel;
+        if !wheel && self.swiped {
+            return 0;
+        }
+        self.sum += dy;
+        if self.sum.abs() < if wheel { 1.0 } else { SWIPE_TURN } {
+            return 0;
+        }
+        let step = self.sum.signum() as i32;
+        self.sum = 0.0;
+        self.swiped = !wheel;
+        step
+    }
 }
 
 #[derive(Clone)]
@@ -490,7 +525,7 @@ impl MonthGrid {
             occs: Rc::new(Vec::new()),
             items: Vec::new(),
             drag: None,
-            wheel: 0.0,
+            turn: Turn::default(),
         }));
         let root = gtk::Box::new(gtk::Orientation::Vertical, 0);
         root.add_css_class("calendar-month");
@@ -778,25 +813,18 @@ impl MonthGrid {
         crate::ui::context_menu::hold_for_menu(&self.body, &menu);
         self.body.add_controller(menu);
 
-        // The wheel turns the months.
-        let scroll = gtk::EventControllerScroll::new(
-            gtk::EventControllerScrollFlags::VERTICAL | gtk::EventControllerScrollFlags::KINETIC,
-        );
+        // The wheel, or a swipe on a touchpad, turns the months.
+        let scroll = gtk::EventControllerScroll::new(gtk::EventControllerScrollFlags::VERTICAL);
         let this = self.clone();
-        scroll.connect_scroll(move |_, _, dy| {
-            let step = {
+        scroll.connect_scroll_begin(move |_| this.model.borrow_mut().turn.begin());
+        let this = self.clone();
+        scroll.connect_scroll(move |c, _, dy| {
+            let (step, month) = {
                 let mut m = this.model.borrow_mut();
-                m.wheel += dy;
-                if m.wheel.abs() >= 1.0 {
-                    let s = m.wheel.signum() as i32;
-                    m.wheel = 0.0;
-                    Some((s, m.month))
-                } else {
-                    None
-                }
+                (m.turn.scroll(c.unit(), dy), m.month)
             };
-            if let Some((s, month)) = step {
-                this.emit(Act::Show(super::ctx::add_months(month, s), None));
+            if step != 0 {
+                this.emit(Act::Show(super::ctx::add_months(month, step), None));
             }
             glib::Propagation::Stop
         });
@@ -807,6 +835,26 @@ impl MonthGrid {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use gtk::gdk::ScrollUnit::{Surface, Wheel};
+
+    #[test]
+    fn a_swipe_turns_one_month() {
+        let mut turn = Turn::default();
+        for (dy, step) in [(8.0, 1), (-15.0, -1)] {
+            turn.begin();
+            assert_eq!((0..40).map(|_| turn.scroll(Surface, dy)).sum::<i32>(), step);
+        }
+        turn.begin();
+        assert_eq!(turn.scroll(Surface, 3.0), 0, "a touch is not a swipe");
+    }
+
+    #[test]
+    fn each_wheel_notch_turns_a_month() {
+        let mut turn = Turn::default();
+        assert_eq!((0..3).map(|_| turn.scroll(Wheel, 1.0)).sum::<i32>(), 3);
+        // A high-resolution wheel reports parts of a notch.
+        assert_eq!((0..8).map(|_| turn.scroll(Wheel, -0.25)).sum::<i32>(), -2);
+    }
 
     #[test]
     #[ignore = "needs a display"]

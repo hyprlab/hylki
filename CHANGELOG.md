@@ -225,6 +225,9 @@
   when you opened it again and saved. It turned into a Google (Gmail) one.
 - **Fixed: Save did nothing on a Custom (OAuth) account with no email address**.
   The address is now marked as missing.
+- **Fixed: a swipe on a touchpad skipped months in the calendar** (#920,
+  reported by rsx-xp). In the Month view a swipe now turns one month, however
+  long it is. A mouse wheel still turns one month a notch.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.
