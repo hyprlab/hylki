@@ -429,7 +429,7 @@ fn it_turns_back_from_where_it_is() {
     run(&mut s, 2000.0);
     let l = layout();
     s.calm.set(true);
-    relaxing(&mut s, 1200.0);
+    relaxing(&mut s, 800.0);
     let front = |s: &Scene| s.placed(&l).last().map(|(_, p)| (p.rect.y, p.pose.alpha)).unwrap();
     let was = front(&s);
     s.calm.set(false);

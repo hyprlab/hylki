@@ -20,16 +20,16 @@ use super::{HoloStage, State};
 
 /// How long a sheet takes to sink away, how long each waits for the one
 /// before it, and how long the first lets the controls go ahead.
-const SINK_MS: f32 = 2100.0;
+const SINK_MS: f32 = 1900.0;
 const SINK_GAP_MS: f32 = 150.0;
-const SINK_AFTER_MS: f32 = 500.0;
+const SINK_AFTER_MS: f32 = 200.0;
 /// The same on the way back, where the one in front waits for nothing.
 const RISE_MS: f32 = 540.0;
 const RISE_GAP_MS: f32 = 24.0;
 /// The last sheet that falls. Those behind it melt away where they are.
 const FALLING: f32 = 3.5;
 /// How long the controls take to fade away.
-pub(super) const FADE_MS: f32 = 1100.0;
+pub(super) const FADE_MS: f32 = 900.0;
 /// How much later than the first tile of the wall the last one goes, as a
 /// part of the time one takes.
 const LATE: f32 = 0.45;
