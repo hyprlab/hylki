@@ -16,7 +16,8 @@ use crate::worker::imap::flag_sync::refresh_flags;
 use crate::worker::imap::folders::{cached_folder_kind, imap_storage_quota, list_folders};
 use crate::worker::imap::keywords::refresh_keywords;
 use crate::worker::imap::prefetch::{
-    folder_is_gallery, prefetch_status, queue_attachment_prefetch, queue_body_prefetch,
+    folder_is_gallery, prefetch_since, prefetch_status, queue_attachment_prefetch,
+    queue_body_prefetch,
 };
 use crate::worker::imap::retry::{
     load_bodies_retry, load_body_retry, load_messages_retry, load_raw_retry, load_source_retry,
@@ -189,13 +190,21 @@ impl<E: Emit> ImapWorker<E> {
             });
         }
         // Pre-download recent bodies so opening them is instant.
-        queue_body_prefetch(&mut self.body_prefetch, path, messages, &self.body_emitted);
+        let since = prefetch_since(&self.account);
+        queue_body_prefetch(
+            &mut self.body_prefetch,
+            path,
+            messages,
+            since,
+            &self.body_emitted,
+        );
         // Queue background attachment pre-downloads for recent
         // messages that have them — older ones download on demand.
         queue_attachment_prefetch(
             &mut self.prefetch,
             path,
             messages,
+            since,
             cache.as_ref(),
             account_id,
         );

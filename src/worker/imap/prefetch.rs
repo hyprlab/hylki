@@ -105,6 +105,21 @@ pub(super) async fn run_one_prefetch(
     }
 }
 
+/// Match the age cleanup in `prune_downloads`: a quiet folder's newest
+/// messages can be older than both the global and the account's period.
+pub(super) fn prefetch_since(account: &AccountConfig) -> i64 {
+    let days = crate::config::load_privacy().keep_downloads_days;
+    if days == 0 {
+        return i64::MIN;
+    }
+    let now = crate::datefmt::now();
+    let before = now - i64::from(days) * 86_400;
+    account
+        .offline_mail
+        .since(now)
+        .map_or(before, |since| since.min(before))
+}
+
 /// Queue the newest messages for background body prefetch, so opening new mail is
 /// instant. The prefetch both caches the body on disk *and* pushes it to the UI's
 /// in-memory cache (see [`run_one_body_prefetch`]), so a click needs no round-trip.
@@ -113,11 +128,15 @@ pub(super) fn queue_body_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
     path: &str,
     messages: &[Message],
+    since: i64,
     emitted: &std::collections::HashSet<(String, u32)>,
 ) {
     let mut recent: Vec<&Message> = messages.iter().collect();
     recent.sort_by_key(|m| std::cmp::Reverse(m.uid)); // newest first
     for m in recent.into_iter().take(PREFETCH_BODY_LIMIT) {
+        if m.timestamp < since {
+            continue;
+        }
         let key = (path.to_string(), m.uid);
         if emitted.contains(&key) {
             continue;
@@ -156,13 +175,14 @@ pub(super) fn queue_attachment_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
     path: &str,
     messages: &[Message],
+    since: i64,
     cache: Option<&Cache>,
     account_id: u32,
 ) {
     let mut recent: Vec<&Message> = messages.iter().collect();
     recent.sort_by_key(|m| std::cmp::Reverse(m.uid)); // newest first
     for m in recent.into_iter().take(PREFETCH_LIMIT) {
-        if !m.has_attachment {
+        if !m.has_attachment || m.timestamp < since {
             continue;
         }
         // Skip messages we've already fetched attachments for — including ones
@@ -296,7 +316,7 @@ mod tests {
     fn attachment_prefetch_never_requeues_a_message_it_already_tried() {
         let msgs = vec![flagged_message(2383), flagged_message(2372)];
         let mut queue = std::collections::VecDeque::new();
-        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, None, 7);
+        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, i64::MIN, None, 7);
         assert_eq!(
             queue.len(),
             2,
@@ -310,7 +330,7 @@ mod tests {
         assert!(attachment_prefetch_tried(7, "INBOX", 2383));
 
         // The resync that follows sees the same rows: 2383 must stay out.
-        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, None, 7);
+        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, i64::MIN, None, 7);
         assert_eq!(
             queue.iter().map(|(_, u)| *u).collect::<Vec<_>>(),
             vec![2372]
