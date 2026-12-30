@@ -5,7 +5,7 @@ use gtk::{gdk, glib};
 use crate::config::{HoloQuality, HoloSettings, HoloTheme};
 
 use super::gl::{Gl, Program, Uniforms};
-use super::live::{Built, Moment, Site, World};
+use super::live::{Built, Moment, Pace, Site, World};
 use super::photo::{self, Photo};
 
 /// What a place is made of, on its way to the card.
@@ -210,9 +210,9 @@ impl Room {
         self.world.as_ref().map_or(self.photo.is_some(), |world| world.stands_still(moment))
     }
 
-    /// Whether its card has time for about 60 pictures of it a second.
-    pub(super) fn is_quick(&self, moment: Moment) -> bool {
-        self.world.as_ref().is_some_and(|world| world.is_quick(moment))
+    /// How many pictures of it there are a second.
+    pub(super) fn pace(&self, moment: Moment) -> Pace {
+        self.world.as_ref().map_or(Pace::default(), |world| world.pace(moment))
     }
 
     /// Get the photo, if it is to show and is not there.
@@ -272,6 +272,7 @@ mod tests {
             let of = |quality| Place::of(&HoloSettings { theme, quality, ..Default::default() });
             assert_eq!(of(HoloQuality::Auto).lighter(), of(HoloQuality::Medium));
             assert_eq!(of(HoloQuality::High) != of(HoloQuality::Medium), theme.is_heavy());
+            assert_eq!(of(HoloQuality::High60), of(HoloQuality::High));
         }
     }
 }

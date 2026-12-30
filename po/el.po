@@ -8690,10 +8690,16 @@ msgstr ""
 msgid "Native"
 msgstr "Προσωρινή αποδοχή: {subject}"
 
-msgid "Medium"
-msgstr "Μεσαίο"
+msgid "Medium (60fps cap)"
+msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -12208,6 +12214,9 @@ msgstr "Αποστολή ως συνημμένο αντί για σύνδεσμ�
 
 msgid "Small"
 msgstr "Μικρό"
+
+msgid "Medium"
+msgstr "Μεσαίο"
 
 msgid "Large"
 msgstr "Μεγάλο"

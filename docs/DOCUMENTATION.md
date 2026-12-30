@@ -3225,7 +3225,8 @@ screen.
   of the screen, and **1440p**, **1080p**, **720p** and **540p** as many lines as
   they say, but never more than the window. On a window taller than it is wide
   they count across.
-- **Quality:** how much there is in the scene, such as stars, grass and leaves.
+- **Quality:** how much there is in the scene, such as stars, grass and leaves,
+  and how many frames a second it is drawn at most.
   **Automatic** is **High**, except on a graphics card that is very slow, where it
   is **Medium**. **High** draws **Coral Reef** with finer corals and animals, and
   sunlight that the waves gather into a moving net; **Rainforest** with the
@@ -3234,12 +3235,22 @@ screen.
   **Winter Woods** with every twig and its needles, furrowed bark and softer
   shadows; and **Meadow** with every blade and petal, seed heads and taller clouds.
   **Medium** has less of everything, and a simpler
-  reef, forest, island, wood and meadow. It moves at about 60 frames a second where
-  the card has the time, the others at about 30. **Ultra** has those five as on **High** with smoother
+  reef, forest, island, wood and meadow. **Ultra** has those five as on **High** with smoother
   shadows and finer waves, and ray tracing. It is for a strong graphics card and never picked by
   **Automatic**. The other themes look the same on **Ultra** as on **High**. With
   **Resolution** on automatic the scene gets fewer lines when the card cannot keep
   up.
+
+  | Choice | Frames a second |
+  | --- | --- |
+  | **Automatic** | about 30, or up to 60 where it is **Medium** |
+  | **Medium (60fps cap)** | up to about 60 |
+  | **High (30fps cap)** | about 30 |
+  | **High (60fps cap)** | up to about 60, for about twice the work |
+  | **Ultra (no cap)** | as many as the screen shows and the card can draw |
+
+  Both kinds of **High** look the same apart from that. A card that has no time for
+  60 goes down to about 30.
 - **Ray tracing:** in **Ultra**, shadows, the light that things throw on each
   other and what is mirrored in water and on wet leaves are traced on the graphics
   card. It is on by default and can only be changed while **Quality** is

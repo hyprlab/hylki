@@ -7698,10 +7698,16 @@ msgstr ""
 msgid "Native"
 msgstr "暂定"
 
-msgid "Medium"
-msgstr "中"
+msgid "Medium (60fps cap)"
+msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -10846,6 +10852,9 @@ msgstr "改为作为附件发送"
 
 msgid "Small"
 msgstr "小"
+
+msgid "Medium"
+msgstr "中"
 
 msgid "Large"
 msgstr "大"

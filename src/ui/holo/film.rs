@@ -16,6 +16,7 @@ use gtk::{gdk, glib, graphene};
 use super::camera::{under_edge, Layout, Rect, DEEPEST};
 use super::draw::{Arrow, Look, Painter, ReelView, View, WallView, DESK};
 use super::lift;
+use super::live::Pace;
 use super::page::{self, Inks};
 use super::pane::Pane;
 use super::scene::{Key, Phase, Scene};
@@ -54,10 +55,14 @@ fn rect_of(r: &graphene::Rect) -> Rect {
 }
 
 /// Whether a place that was drawn `ago` is to be drawn with this frame, one
-/// `frame` after the last: the closest to 60 a second where it is quick, or to
-/// 30, of however many the screen shows. They never come quite on time.
-fn is_due(ago: i64, frame: i64, quick: bool) -> bool {
-    ago + frame / 2 >= if quick { QUICK_FRAME_US } else { DRIFT_FRAME_US }
+/// `frame` after the last: the closest to 30 or 60 a second of however many
+/// the screen shows, or every one. They never come quite on time.
+fn is_due(ago: i64, frame: i64, pace: Pace) -> bool {
+    match pace {
+        Pace::Thirty => ago + frame / 2 >= DRIFT_FRAME_US,
+        Pace::Sixty => ago + frame / 2 >= QUICK_FRAME_US,
+        Pace::Free => true,
+    }
 }
 
 /// How much slower than life the film runs, for looking at it.
@@ -684,7 +689,7 @@ impl HoloStage {
         // One place turning into another has every frame, and so has flying.
         let flying = inner.scene.borrow().flying();
         draw |= flying || inner.scene.borrow().turning();
-        draw |= alive && is_due(now - inner.drawn.get(), now - last, self.is_quick());
+        draw |= alive && is_due(now - inner.drawn.get(), now - last, self.pace());
 
         if !moving {
             // Pages of sheets long walked past would pile up on the card.
@@ -893,13 +898,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn a_quick_place_moves_at_60_on_any_screen() {
+    fn a_place_keeps_its_pace_on_any_screen() {
         // How many pictures a second there are of so many frames.
-        let shown = |hertz: i64, quick: bool| {
+        let shown = |hertz: i64, pace: Pace| {
             let at = |n: i64| n * 1_000_000 / hertz;
             let mut drawn = 0;
             (1..=hertz).filter(|n| {
-                let due = is_due(at(*n) - drawn, at(*n) - at(*n - 1), quick);
+                let due = is_due(at(*n) - drawn, at(*n) - at(*n - 1), pace);
                 if due {
                     drawn = at(*n);
                 }
@@ -907,10 +912,11 @@ mod tests {
             }).count()
         };
         for (hertz, pictures) in [(50, 50), (60, 60), (75, 75), (120, 60), (144, 72), (165, 55), (240, 60)] {
-            assert_eq!(shown(hertz, true), pictures, "{hertz}");
+            assert_eq!(shown(hertz, Pace::Sixty), pictures, "{hertz}");
+            assert_eq!(shown(hertz, Pace::Free), hertz as usize);
         }
-        assert_eq!((shown(60, false), shown(120, false)), (30, 30));
+        assert_eq!((shown(60, Pace::Thirty), shown(120, Pace::Thirty)), (30, 30));
         // One that comes a little early is still the one.
-        assert!(is_due(29_800, 14_900, false) && !is_due(14_900, 14_900, false));
+        assert!(is_due(29_800, 14_900, Pace::Thirty) && !is_due(14_900, 14_900, Pace::Thirty));
     }
 }

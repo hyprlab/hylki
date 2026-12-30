@@ -10,7 +10,7 @@ use gtk::graphene;
 
 use crate::config::{HoloQuality, HoloSettings, HoloTheme};
 
-use super::live::{self, Hues, Moment, Wants};
+use super::live::{self, Hues, Moment, Pace, Wants};
 use super::place::{Made, Place};
 use super::{HoloEvent, HoloStage, State};
 
@@ -176,10 +176,10 @@ impl HoloStage {
         self.with_painter(|p| p.stands_still(place, moment)).unwrap_or(false)
     }
 
-    /// Whether there is time for about 60 pictures of the place a second.
-    pub(super) fn is_quick(&self) -> bool {
+    /// How many pictures of the place there are a second.
+    pub(super) fn pace(&self) -> Pace {
         let (place, moment) = (self.0.scene.borrow().stands_in(), self.moment());
-        self.with_painter(|p| p.is_quick(place, moment)).unwrap_or(false)
+        self.with_painter(|p| p.pace(place, moment)).unwrap_or_default()
     }
 
     /// Put the next part of the place on the card that the first frame

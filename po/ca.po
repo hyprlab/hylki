@@ -8690,10 +8690,16 @@ msgstr ""
 msgid "Native"
 msgstr "Provisional: {subject}"
 
-msgid "Medium"
-msgstr "Mitjana"
+msgid "Medium (60fps cap)"
+msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -12171,6 +12177,9 @@ msgstr "Envia com a adjunt en lloc d'això"
 
 msgid "Small"
 msgstr "Petita"
+
+msgid "Medium"
+msgstr "Mitjana"
 
 msgid "Large"
 msgstr "Gran"

@@ -7623,10 +7623,16 @@ msgstr ""
 msgid "Native"
 msgstr ""
 
-msgid "Medium"
+msgid "Medium (60fps cap)"
 msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -10716,6 +10722,9 @@ msgid "Send as Attachment Instead"
 msgstr ""
 
 msgid "Small"
+msgstr ""
+
+msgid "Medium"
 msgstr ""
 
 msgid "Large"

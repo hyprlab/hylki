@@ -99,7 +99,11 @@ pub(crate) enum HoloQuality {
     /// Also what was saved as one lower that there once was.
     #[serde(alias = "low")]
     Medium,
+    /// At 30 pictures a second, which is easy on the card.
     High,
+    /// The same at 60.
+    #[serde(rename = "high-60")]
+    High60,
     /// All there is, for a card with power to spare.
     Ultra,
 }
@@ -191,6 +195,16 @@ mod tests {
         for (name, quality) in [("auto", HoloQuality::Auto), ("low", HoloQuality::Medium), ("medium", HoloQuality::Medium)] {
             let holo: HoloSettings = toml::from_str(&format!("theme = \"reef\"\nquality = \"{name}\"")).unwrap();
             assert_eq!((holo.theme, holo.quality), (HoloTheme::Reef, quality));
+        }
+    }
+
+    #[test]
+    fn both_kinds_of_high_are_saved_by_their_own_name() {
+        for (name, quality) in [("high", HoloQuality::High), ("high-60", HoloQuality::High60)] {
+            let holo = HoloSettings { quality, ..Default::default() };
+            let text = toml::to_string(&holo).unwrap();
+            assert!(text.contains(&format!("quality = \"{name}\"")), "{text}");
+            assert_eq!(toml::from_str::<HoloSettings>(&text).unwrap(), holo);
         }
     }
 

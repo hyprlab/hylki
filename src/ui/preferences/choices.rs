@@ -72,12 +72,13 @@ pub(in crate::ui) const HOLO_RESOLUTIONS: &[(&str, HoloResolution)] = &[
     ("540p", HoloResolution::P540),
 ];
 
-/// How much there is in it.
+/// How much there is in it, and how many pictures of it a second at most.
 pub(in crate::ui) const HOLO_QUALITIES: &[(&str, HoloQuality)] = &[
     (i18n_noop("Automatic"), HoloQuality::Auto),
-    (i18n_noop("Medium"), HoloQuality::Medium),
-    (i18n_noop("High"), HoloQuality::High),
-    (i18n_noop("Ultra"), HoloQuality::Ultra),
+    (i18n_noop("Medium (60fps cap)"), HoloQuality::Medium),
+    (i18n_noop("High (30fps cap)"), HoloQuality::High),
+    (i18n_noop("High (60fps cap)"), HoloQuality::High60),
+    (i18n_noop("Ultra (no cap)"), HoloQuality::Ultra),
 ];
 
 /// The value at row `index` of a combo with these choices, past the end the

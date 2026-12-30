@@ -14,7 +14,7 @@ use super::gl::{Canvas, Gl, Mesh, Picture, Program, Uniforms};
 use super::lamp::{self, LampLook};
 use super::waves::{self, Trio};
 use super::lift::{self, Heading};
-use super::live::{fit, Hues, Moment, Wants};
+use super::live::{fit, Hues, Moment, Pace, Wants};
 use super::place::{Made, Place, Room};
 use super::scene::{Key, Placed, Scene, Wave};
 use super::shove::Bend;
@@ -391,9 +391,9 @@ impl Painter {
         self.rooms.iter().any(|r| r.place == place && r.stands_still(moment))
     }
 
-    /// Whether there is time for about 60 pictures of `place` a second.
-    pub(super) fn is_quick(&self, place: Place, moment: Moment) -> bool {
-        self.rooms.iter().any(|r| r.place == place && r.is_quick(moment))
+    /// How many pictures of `place` there are a second.
+    pub(super) fn pace(&self, place: Place, moment: Moment) -> Pace {
+        self.rooms.iter().find(|r| r.place == place).map_or(Pace::default(), |r| r.pace(moment))
     }
 
     /// Clear every place off the card but this one.

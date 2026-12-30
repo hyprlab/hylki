@@ -8694,10 +8694,16 @@ msgstr ""
 msgid "Native"
 msgstr "Условно принято: {subject}"
 
-msgid "Medium"
-msgstr "Средний"
+msgid "Medium (60fps cap)"
+msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -12176,6 +12182,9 @@ msgstr "Отправить вложением"
 
 msgid "Small"
 msgstr "Маленький"
+
+msgid "Medium"
+msgstr "Средний"
 
 msgid "Large"
 msgstr "Большой"

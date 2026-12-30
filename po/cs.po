@@ -8371,10 +8371,16 @@ msgstr ""
 msgid "Native"
 msgstr "Nezávazně"
 
-msgid "Medium"
-msgstr "Střední"
+msgid "Medium (60fps cap)"
+msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -11683,6 +11689,9 @@ msgstr "Odeslat raději jako přílohu"
 
 msgid "Small"
 msgstr "Malá"
+
+msgid "Medium"
+msgstr "Střední"
 
 msgid "Large"
 msgstr "Velká"

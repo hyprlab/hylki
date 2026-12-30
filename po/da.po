@@ -8293,10 +8293,16 @@ msgstr ""
 msgid "Native"
 msgstr "Foreløbig"
 
-msgid "Medium"
-msgstr "Mellem"
+msgid "Medium (60fps cap)"
+msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -11631,6 +11637,9 @@ msgstr "Send som vedhæftet fil i stedet"
 
 msgid "Small"
 msgstr "Lille"
+
+msgid "Medium"
+msgstr "Mellem"
 
 msgid "Large"
 msgstr "Stor"

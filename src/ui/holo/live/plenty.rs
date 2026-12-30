@@ -14,8 +14,8 @@ pub(super) const TOO_HEAVY: f32 = 3.0 * BUDGET;
 /// A card slower than this, with as little as there is, gets a picture that
 /// stands still.
 const TOO_SLOW: f32 = 45.0;
-/// One of Medium that takes no longer than this comes with every frame of a
-/// screen that shows 60 a second, and leaves the window room for its own work.
+/// One that takes no longer than this can come with every frame of a screen
+/// that shows 60 a second, and leaves the window room for its own work.
 const QUICK: f32 = 10.0;
 /// The lines a picture has at most by itself, however many the screen has.
 const LINES: f32 = 1080.0;
@@ -38,6 +38,18 @@ pub(super) struct Cost {
     pub(super) slow: bool,
 }
 
+/// How many pictures of a place at rest there are at most.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub(in crate::ui::holo) enum Pace {
+    /// About 30 a second.
+    #[default]
+    Thirty,
+    /// About 60 a second.
+    Sixty,
+    /// One with every frame of the screen.
+    Free,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Plenty {
     /// The picture's pixels, a side, of the window's.
@@ -46,8 +58,7 @@ pub(super) struct Plenty {
     pub(super) detail: f32,
     /// One picture is all there is time for.
     pub(super) still: bool,
-    /// There is time for about 60 a second.
-    pub(super) quick: bool,
+    pub(super) pace: Pace,
 }
 
 /// How much of everything Medium has.
@@ -57,7 +68,7 @@ const MEDIUM: f32 = 0.60;
 const LEAST: f32 = 0.5;
 
 /// What a card that is no card at all has to make do with.
-pub(super) const POOR: Plenty = Plenty { scale: 0.4, detail: 0.12, still: true, quick: false };
+pub(super) const POOR: Plenty = Plenty { scale: 0.4, detail: 0.12, still: true, pace: Pace::Thirty };
 
 /// Of the window's pixels a side, for so many lines at most. On a window that
 /// stands upright they run the other way.
@@ -68,7 +79,7 @@ fn fitted((w, h): (i32, i32), lines: f32) -> f32 {
 impl Plenty {
     /// Everything there is: what the card is tried with.
     pub(super) fn all(size: (i32, i32)) -> Self {
-        Self { scale: fitted(size, LINES), detail: 1.0, still: false, quick: false }
+        Self { scale: fitted(size, LINES), detail: 1.0, still: false, pace: Pace::Thirty }
     }
 
     /// For a card that is too slow for any more, whatever is asked for.
@@ -100,7 +111,14 @@ impl Plenty {
         Self {
             scale: scale * finer,
             detail,
-            quick: detail < 1.0 && ms <= QUICK,
+            pace: match wants.quality {
+                HoloQuality::Ultra => Pace::Free,
+                // By itself it is as easy on the card as it can be.
+                HoloQuality::High => Pace::Thirty,
+                HoloQuality::Auto if detail == 1.0 => Pace::Thirty,
+                _ if ms <= QUICK => Pace::Sixty,
+                _ => Pace::Thirty,
+            },
             // Who chose both wants it to move all the same.
             still: (by_itself || wants.quality == HoloQuality::Auto) && ms > TOO_SLOW,
         }
@@ -142,7 +160,7 @@ mod tests {
         use HoloResolution as R;
         let slow = Cost { ms: 60.0, pixels: FULL_HD, slow: false };
         for (resolution, scale) in [(R::Native, 1.0), (R::P1440, 2.0 / 3.0), (R::P1080, 0.5), (R::P720, 1.0 / 3.0), (R::P540, 0.25)] {
-            for (quality, detail) in [(Q::Medium, MEDIUM), (Q::High, 1.0)] {
+            for (quality, detail) in [(Q::Medium, MEDIUM), (Q::High, 1.0), (Q::High60, 1.0)] {
                 for cost in [quick(), slow] {
                     let plenty = Plenty::of(wants(resolution, quality), cost, FOUR_K);
                     assert!((plenty.scale - scale).abs() < 1e-5);
@@ -158,21 +176,32 @@ mod tests {
     }
 
     #[test]
-    fn medium_moves_at_60_where_there_is_time() {
+    fn it_moves_as_fast_as_its_quality_says() {
         use HoloQuality as Q;
         use HoloResolution as R;
         let cost = |ms| Cost { ms, pixels: FULL_HD, slow: false };
-        let quick = |resolution, quality, ms| Plenty::of(wants(resolution, quality), cost(ms), (1920, 1080)).quick;
-        assert!(quick(R::Auto, Q::Medium, 2.0) && quick(R::Native, Q::Medium, 2.0));
-        // A slower card has fewer pixels first, and then fewer pictures.
-        assert!(quick(R::Auto, Q::Medium, 30.0) && !quick(R::Native, Q::Medium, 30.0));
-        assert!(!quick(R::Auto, Q::Medium, 80.0));
-        for quality in [Q::Auto, Q::High, Q::Ultra] {
-            assert!(!quick(R::Auto, quality, 2.0), "{quality:?}");
+        let pace = |resolution, quality, ms| Plenty::of(wants(resolution, quality), cost(ms), (1920, 1080)).pace;
+        for quality in [Q::Medium, Q::High60] {
+            assert_eq!((pace(R::Auto, quality, 2.0), pace(R::Native, quality, 2.0)), (Pace::Sixty, Pace::Sixty), "{quality:?}");
+            // A slower card has fewer pixels first, and then fewer pictures.
+            assert_eq!((pace(R::Auto, quality, 25.0), pace(R::Native, quality, 25.0)), (Pace::Sixty, Pace::Thirty), "{quality:?}");
+            assert_eq!(pace(R::Auto, quality, 80.0), Pace::Thirty, "{quality:?}");
+        }
+        for ms in [2.0, 30.0, 80.0] {
+            assert_eq!((pace(R::Auto, Q::Auto, ms), pace(R::Auto, Q::High, ms), pace(R::Auto, Q::Ultra, ms)), (Pace::Thirty, Pace::Thirty, Pace::Free));
         }
         // Automatic is Medium on a slow card.
-        assert!(Plenty::of(Wants::default(), Cost { slow: true, ..cost(22.0) }, (1920, 1080)).quick);
-        assert!(!Plenty::poor((1920, 1080)).quick);
+        assert_eq!(Plenty::of(Wants::default(), Cost { slow: true, ..cost(22.0) }, (1920, 1080)).pace, Pace::Sixty);
+        assert_eq!(Plenty::poor((1920, 1080)).pace, Pace::Thirty);
+    }
+
+    #[test]
+    fn the_two_kinds_of_high_look_the_same() {
+        for ms in [2.0, 20.0, 60.0] {
+            let of = |quality| Plenty::of(wants(HoloResolution::Auto, quality), Cost { ms, pixels: FULL_HD, slow: false }, FOUR_K);
+            let (high, faster) = (of(HoloQuality::High), of(HoloQuality::High60));
+            assert_eq!(Plenty { pace: high.pace, ..faster }, high);
+        }
     }
 
     #[test]

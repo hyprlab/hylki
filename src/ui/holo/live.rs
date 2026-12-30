@@ -74,7 +74,7 @@ use glow::HasContext;
 use super::gl::{Canvas, Gl, Uniforms};
 use crate::config::HoloQuality;
 use eye::Eye;
-pub(super) use plenty::Wants;
+pub(super) use plenty::{Pace, Wants};
 use plenty::{Cost, Plenty, BUDGET, POOR, TOO_HEAVY};
 pub(in crate::ui) use ultra::able as traces_rays;
 
@@ -469,10 +469,11 @@ impl World {
             // The wind and the waves do with fewer pictures than frames, what
             // flies past does not.
             let rests = self.stands_still(moment);
-            let rest = match self.set.is_fine() {
-                true => FINE_REST_MS,
-                false if self.is_quick(moment) => QUICK_REST_MS,
-                false => REST_MS,
+            let rest = match self.pace(moment) {
+                Pace::Free => 0,
+                _ if self.set.is_fine() => FINE_REST_MS,
+                Pace::Sixty => QUICK_REST_MS,
+                Pace::Thirty => REST_MS,
             };
             let slow = gone < rest && last.travel == moment.travel;
             if same && (rests || last == moment || slow) {
@@ -491,9 +492,10 @@ impl World {
         self.tries == TRIES && (self.poor || (self.plenty(moment).still && !is_able()))
     }
 
-    /// Whether there is time for about 60 pictures a second.
-    pub(super) fn is_quick(&self, moment: Moment) -> bool {
-        self.tries == TRIES && self.plenty(moment).quick
+    /// How many pictures a second it is for, now that the card has been
+    /// tried.
+    pub(super) fn pace(&self, moment: Moment) -> Pace {
+        if self.tries == TRIES { self.plenty(moment).pace } else { Pace::default() }
     }
 
     fn plenty(&self, moment: Moment) -> Plenty {

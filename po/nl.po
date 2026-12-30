@@ -8577,10 +8577,16 @@ msgstr ""
 msgid "Native"
 msgstr "Voorlopig: {subject}"
 
-msgid "Medium"
-msgstr "Middelmatig"
+msgid "Medium (60fps cap)"
+msgstr ""
 
-msgid "Ultra"
+msgid "High (30fps cap)"
+msgstr ""
+
+msgid "High (60fps cap)"
+msgstr ""
+
+msgid "Ultra (no cap)"
 msgstr ""
 
 msgid "Aug 23, 2026"
@@ -12046,6 +12052,9 @@ msgstr "In plaats daarvan als bijlage verzenden"
 
 msgid "Small"
 msgstr "Klein"
+
+msgid "Medium"
+msgstr "Middelmatig"
 
 msgid "Large"
 msgstr "Groot"
