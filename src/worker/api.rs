@@ -862,6 +862,8 @@ pub(crate) enum WorkerEvent {
     HasAttachments {
         path: String,
         message_id: u32,
+        /// Files discovered while reading the body, and whether they may go to disk.
+        found: Option<(Vec<crate::models::Attachment>, bool)>,
     },
     Sent,
     /// The worker is done with the `MailRequest::Send` carrying `ticket`:

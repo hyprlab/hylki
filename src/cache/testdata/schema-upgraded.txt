@@ -356,3 +356,6 @@ index sqlite_autoindex_sender_checks_1
 
 table sqlite_sequence
 CREATE TABLE sqlite_sequence(name,seq)
+
+table word_backfill
+CREATE TABLE word_backfill("last" INT)

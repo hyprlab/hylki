@@ -208,6 +208,7 @@ impl AppModel {
                 account_id,
                 path,
                 message_id,
+                found,
             } => {
                 // The mirror of NoAttachments: a message whose structure didn't
                 // advertise its attachments (an inline PDF, say — issue #9) is
@@ -229,6 +230,12 @@ impl AppModel {
                     if let Some(cached) = self.attachment_cache.get(&body_key(&message)).cloned() {
                         self.attachments = cached;
                         self.sync_attachment_drawer();
+                    } else if let Some((items, cacheable)) = found {
+                        if let Some(c) = self.cache.as_ref().filter(|_| cacheable) {
+                            c.save_attachments(account_id, &path, message.uid, &items);
+                            c.mark_attachments_checked(account_id, &path, message.uid);
+                        }
+                        self.on_attachments_arrived(account_id, path, message_id, items, sender);
                     } else if let Some(path) = self.resolve_folder_path(&message) {
                         self.attachments_loading = true;
                         self.send_to(

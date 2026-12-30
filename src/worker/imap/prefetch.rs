@@ -9,8 +9,8 @@ use crate::models::Message;
 use crate::worker::imap::connect::connect_and_list;
 use crate::worker::imap::retry::load_raw_retry;
 use crate::worker::imap::{ImapSession, PREFETCH_BODY_LIMIT, PREFETCH_LIMIT};
-use crate::worker::render::attachments::attachments_of;
-use crate::worker::{render_raw, WorkerEvent};
+use crate::worker::render::render_with_attachments;
+use crate::worker::WorkerEvent;
 
 /// Messages the attachment prefetch has already tried this session, as
 /// (account, folder path, uid). A message the prefetch cannot finish — OpenPGP
@@ -72,8 +72,8 @@ pub(super) async fn run_one_prefetch(
                     emit(WorkerEvent::Status(prefetch_status(prefetch.len())));
                     return;
                 }
-                let (body, check, _) = render_raw(&raw, Some(&account.email));
-                let (attachments, _) = attachments_of(&raw);
+                let (body, check, attachments) =
+                    render_with_attachments(&raw, Some(&account.email));
                 emit(WorkerEvent::SenderChecked {
                     path: path.to_string(),
                     message_id: uid,
@@ -105,6 +105,21 @@ pub(super) async fn run_one_prefetch(
     }
 }
 
+/// Match the age cleanup in `prune_downloads`: a quiet folder's newest
+/// messages can be older than both the global and the account's period.
+pub(super) fn prefetch_since(account: &AccountConfig) -> i64 {
+    let days = crate::config::load_privacy().keep_downloads_days;
+    if days == 0 {
+        return i64::MIN;
+    }
+    let now = crate::datefmt::now();
+    let before = now - i64::from(days) * 86_400;
+    account
+        .offline_mail
+        .since(now)
+        .map_or(before, |since| since.min(before))
+}
+
 /// Queue the newest messages for background body prefetch, so opening new mail is
 /// instant. The prefetch both caches the body on disk *and* pushes it to the UI's
 /// in-memory cache (see [`run_one_body_prefetch`]), so a click needs no round-trip.
@@ -113,11 +128,15 @@ pub(super) fn queue_body_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
     path: &str,
     messages: &[Message],
+    since: i64,
     emitted: &std::collections::HashSet<(String, u32)>,
 ) {
     let mut recent: Vec<&Message> = messages.iter().collect();
     recent.sort_by_key(|m| std::cmp::Reverse(m.uid)); // newest first
     for m in recent.into_iter().take(PREFETCH_BODY_LIMIT) {
+        if m.timestamp < since {
+            continue;
+        }
         let key = (path.to_string(), m.uid);
         if emitted.contains(&key) {
             continue;
@@ -156,13 +175,14 @@ pub(super) fn queue_attachment_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
     path: &str,
     messages: &[Message],
+    since: i64,
     cache: Option<&Cache>,
     account_id: u32,
 ) {
     let mut recent: Vec<&Message> = messages.iter().collect();
     recent.sort_by_key(|m| std::cmp::Reverse(m.uid)); // newest first
     for m in recent.into_iter().take(PREFETCH_LIMIT) {
-        if !m.has_attachment {
+        if !m.has_attachment || m.timestamp < since {
             continue;
         }
         // Skip messages we've already fetched attachments for — including ones
@@ -186,6 +206,7 @@ pub(super) fn queue_attachment_prefetch(
 /// cache is warm and clicking the message renders instantly with no round-trip.
 pub(super) async fn run_one_body_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
+    attachments: &mut std::collections::VecDeque<(String, u32)>,
     session: &mut Option<ImapSession>,
     account: &AccountConfig,
     account_id: u32,
@@ -233,6 +254,15 @@ pub(super) async fn run_one_body_prefetch(
         return;
     };
     {
+        // Both queues fetch the whole message. Fulfil a pending file request
+        // from this read, leaving files outside the prefetch window on demand.
+        let pending = attachments
+            .iter()
+            .position(|(p, u)| p == &path && *u == uid);
+        if let Some(i) = pending {
+            attachments.remove(i);
+            note_attachment_prefetch_tried(account_id, &path, uid);
+        }
         // Encrypted and OpenPGP mail (#133) is left for an explicit open: nothing of it is
         // cached or pushed ahead, and rendering it here would decrypt in the
         // background — a passphrase prompt out of nowhere.
@@ -240,11 +270,16 @@ pub(super) async fn run_one_body_prefetch(
             emitted.insert((path, uid));
             return;
         }
-        let (body, check, has_attachments) = render_raw(&raw, Some(&account.email));
+        let (body, check, files) = render_with_attachments(&raw, Some(&account.email));
+        let has_attachments = !files.is_empty();
         if let Some(c) = cache {
             c.save_body(account_id, &path, uid, &body);
             c.save_sender_check(account_id, &path, uid, &check);
             c.set_has_attachment(account_id, &path, uid, has_attachments);
+            if pending.is_some() && !c.attachments_checked(account_id, &path, uid) {
+                c.save_attachments(account_id, &path, uid, &files);
+                c.mark_attachments_checked(account_id, &path, uid);
+            }
         }
         emit(WorkerEvent::Body {
             message_id: uid,
@@ -260,6 +295,12 @@ pub(super) async fn run_one_body_prefetch(
         // paperclip corrects itself before the message is ever opened.
         if has_attachments {
             emit(WorkerEvent::HasAttachments {
+                found: None,
+                path: path.to_string(),
+                message_id: uid,
+            });
+        } else if pending.is_some() {
+            emit(WorkerEvent::NoAttachments {
                 path: path.to_string(),
                 message_id: uid,
             });
@@ -296,7 +337,7 @@ mod tests {
     fn attachment_prefetch_never_requeues_a_message_it_already_tried() {
         let msgs = vec![flagged_message(2383), flagged_message(2372)];
         let mut queue = std::collections::VecDeque::new();
-        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, None, 7);
+        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, i64::MIN, None, 7);
         assert_eq!(
             queue.len(),
             2,
@@ -310,7 +351,7 @@ mod tests {
         assert!(attachment_prefetch_tried(7, "INBOX", 2383));
 
         // The resync that follows sees the same rows: 2383 must stay out.
-        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, None, 7);
+        queue_attachment_prefetch(&mut queue, "INBOX", &msgs, i64::MIN, None, 7);
         assert_eq!(
             queue.iter().map(|(_, u)| *u).collect::<Vec<_>>(),
             vec![2372]

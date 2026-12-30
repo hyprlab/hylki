@@ -42,6 +42,9 @@ pub(super) fn prepare_text_search() {
                 return;
             };
             let t = std::time::Instant::now();
+            if let Err(e) = cache.update_word_breaks() {
+                tracing::warn!("search: could not update word breaks: {e}");
+            }
             let mut after = 0;
             loop {
                 match cache.index_missing_bodies(after, 100) {
