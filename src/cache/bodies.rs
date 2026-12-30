@@ -21,7 +21,7 @@ impl Cache {
                 .max(0) as u64
         };
         (
-            sum("SELECT COALESCE(SUM(length(body)), 0) FROM bodies"),
+            sum("SELECT COALESCE(SUM(octet_length(body)), 0) FROM bodies"),
             sum("SELECT COALESCE(SUM(length(data)), 0) FROM attachments"),
         )
     }
@@ -80,7 +80,9 @@ impl Cache {
     /// Give the space freed by `remove_downloaded` back to the disk. Fails
     /// harmlessly while a worker is writing; the space is then reused.
     pub(crate) fn compact(&self) -> rusqlite::Result<()> {
-        self.conn.execute_batch("VACUUM")
+        // In WAL mode the smaller database stays in the log until a checkpoint.
+        self.conn
+            .execute_batch("VACUUM; PRAGMA wal_checkpoint(TRUNCATE)")
     }
 
     pub(crate) fn load_body(&self, account_id: u32, folder_path: &str, uid: u32) -> Option<String> {
