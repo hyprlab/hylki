@@ -6,9 +6,10 @@
 /// languages the app is translated into. Each one matches at the start of
 /// a word, so "attach" covers "attached" and "attachment", and "allegat"
 /// covers "allegato" and "allegati".
-pub(crate) const DEFAULT_KEYWORDS: &str = "attach, enclos, allegat, allego, anhang, angehängt, \
-beigefügt, adjunt, ci-joint, pièce jointe, pièces jointes, bijlage, bijgevoegd, anexo, anexa, \
-załącz, csatol, συνημμέν, вложен, прикреп, прилага";
+pub(crate) const DEFAULT_KEYWORDS: &str = "attach, enclos, allegat, allego, anhang, anhäng, \
+angehängt, angehangen, angefügt, anbei, beigefügt, beiliegend, beigelegt, in der anlage, \
+als anlage, siehe anlage, adjunt, ci-joint, pièce jointe, pièces jointes, bijlage, \
+bijgevoegd, anexo, anexa, załącz, csatol, συνημμέν, вложен, прикреп, прилага";
 
 /// The start of the message's own signature block in the editor's HTML.
 const SIGNATURE: &str = "<div class=\"hylki-sig\"";
@@ -189,6 +190,25 @@ mod tests {
             without_signature("<p>Hi</p><div class=\"hylki-sig\">attached"),
             "<p>Hi</p>"
         );
+    }
+
+    /// "Anlage" alone is also a plant or an investment, so it only counts
+    /// in the phrases that mean an attachment.
+    #[test]
+    fn german_is_in_the_default_list() {
+        let k = defaults();
+        for (text, word) in [
+            ("Anbei die Rechnung.", "anbei"),
+            ("Die Anhänge folgen.", "anhänge"),
+            ("Ich habe die Datei angehangen.", "angehangen"),
+            ("Die Datei ist angefügt.", "angefügt"),
+            ("Beiliegend der Vertrag.", "beiliegend"),
+            ("In der Anlage der Vertrag.", "in der anlage"),
+            ("Den Vertrag sende ich als Anlage.", "als anlage"),
+        ] {
+            assert_eq!(mentioned(text, &k).as_deref(), Some(word));
+        }
+        assert_eq!(mentioned("Die Anlage läuft wieder.", &k), None);
     }
 
     #[test]

@@ -228,6 +228,10 @@
 - **Fixed: a swipe on a touchpad skipped months in the calendar** (#920,
   reported by rsx-xp). In the Month view a swipe now turns one month, however
   long it is. A mouse wheel still turns one month a notch.
+- **The attachment reminder knows more German words** (#919, reported by
+  Noxis73): "anbei", "Anhänge", "beiliegend", "in der Anlage" and others. A list
+  you changed in Settings → Composing stays as it is; the button beside it
+  brings in the new words.
 
 - **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
   translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.
