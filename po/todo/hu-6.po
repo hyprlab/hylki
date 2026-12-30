@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid "Read and search offline with formatting and images included in the message."
+msgstr ""
+
+msgid "Newest messages"
+msgstr ""
+
+msgid "Last week"
+msgstr ""
+
+msgid "Last month"
+msgstr ""
+
+msgid "Last year"
+msgstr ""
+
+msgid "All mail"
+msgstr ""
+
+msgid "With sent mail"
+msgstr ""
+
+msgid "Folder of the original"
+msgstr ""
+
 msgid "Folder of the original, not the Inbox"
 msgstr ""
 
@@ -296,34 +323,3 @@ msgid "{n} minute ago"
 msgid_plural "{n} minutes ago"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "an hour ago"
-msgstr ""
-
-msgid "{n} hour ago"
-msgid_plural "{n} hours ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} day ago"
-msgid_plural "{n} days ago"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Queued {ago}"
-msgstr ""
-
-msgid "(no recipients)"
-msgstr ""
-
-msgid "No read receipt yet"
-msgstr ""
-
-msgid "{who}, {when}"
-msgstr ""
-
-msgid "Read by {count} of {total}"
-msgstr ""
-
-msgid "Encrypted with S/MIME; could not be decrypted"
-msgstr ""

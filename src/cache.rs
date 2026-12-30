@@ -29,6 +29,7 @@ mod owners;
 mod outbox;
 mod pgp_peers;
 mod reply_times;
+mod retention;
 mod schema;
 mod sent_copies;
 mod smart;
@@ -38,6 +39,7 @@ mod threads;
 
 pub(crate) use addresses::AddressScope;
 pub(crate) use assistant::{MailScope, ScopedFolder};
+pub(crate) use bodies::REDUCED_BODY;
 pub(crate) use gallery::*;
 pub(crate) use local_copies::CopyKey;
 pub(crate) use messages::*;

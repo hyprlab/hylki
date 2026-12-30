@@ -90,8 +90,11 @@ CREATE TABLE IF NOT EXISTS bodies (
     folder_path TEXT NOT NULL,
     uid         INTEGER NOT NULL,
     body        TEXT NOT NULL,
+    retained    INTEGER NOT NULL DEFAULT 4,
     PRIMARY KEY (account_id, folder_path, uid)
 );
+-- A covering index avoids reading large bodies to check their offline level.
+CREATE INDEX IF NOT EXISTS body_levels ON bodies (account_id, folder_path, uid, retained);
 -- Snapshot the upper bound once. A fresh cache has no old bodies.
 CREATE TABLE IF NOT EXISTS inline_backfill AS
     SELECT rowid AS last FROM bodies ORDER BY rowid DESC LIMIT 1;
@@ -212,6 +215,13 @@ CREATE TABLE IF NOT EXISTS account_owner (
     account_id INTEGER PRIMARY KEY,
     email      TEXT    NOT NULL
 );
+-- A reduction can finish just before the app quits or a writer blocks VACUUM.
+CREATE TABLE IF NOT EXISTS pending_compaction (id INTEGER PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS account_storage (
+    account_id INTEGER PRIMARY KEY,
+    content    INTEGER NOT NULL CHECK (content BETWEEN 0 AND 4),
+    files      INTEGER NOT NULL
+);
 -- The words of each body on disk, for search (#509), by the body's rowid.
 -- No copy of the text is kept; a body that goes takes its row with it.
 CREATE VIRTUAL TABLE IF NOT EXISTS body_text USING fts5(
@@ -280,7 +290,8 @@ CREATE TABLE IF NOT EXISTS pgp_peers (
 /// Every table whose rows belong to one account, by `account_id`. An account's
 /// id is its place in the account list, so `Cache::claim_accounts` moves
 /// these rows when the places change.
-pub(super) const ACCOUNT_TABLES: [&str; 16] = [
+pub(super) const ACCOUNT_TABLES: [&str; 17] = [
+    "account_storage",
     "folders",
     "imap_hierarchy",
     "refs_repair",

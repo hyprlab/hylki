@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Birth day"
+msgstr ""
+
 msgid "Groups"
 msgstr ""
 
@@ -341,7 +344,4 @@ msgid "Disable"
 msgstr ""
 
 msgid "Turn Focus Mode Off"
-msgstr ""
-
-msgid "Create a folder inside {name}."
 msgstr ""

@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Preview before printing"
+msgstr ""
+
+msgid "Compose in a window"
+msgstr ""
+
+msgid "New message from a template"
+msgstr ""
+
+msgid "Show the keyboard shortcuts"
+msgstr ""
+
+msgid "Command palette: search actions, folders and tags"
+msgstr ""
+
+msgid "Command palette, actions only"
+msgstr ""
+
+msgid "Open a message or mbox file"
+msgstr ""
+
 msgid "Turn conversation grouping on or off"
 msgstr ""
 
@@ -298,35 +325,4 @@ msgid "Fold replies"
 msgstr ""
 
 msgid "Show replies"
-msgstr ""
-
-msgid "In {folder}"
-msgstr ""
-
-msgid "Last 7 days"
-msgstr ""
-
-msgid "Last 14 days"
-msgstr ""
-
-msgid "Older"
-msgstr ""
-
-msgid "{n} conversation selected"
-msgid_plural "{n} conversations selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} message selected"
-msgid_plural "{n} messages selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Verification code:"
-msgstr ""
-
-msgid "Puts the code on the clipboard"
-msgstr ""
-
-msgid "Not sent:"
 msgstr ""

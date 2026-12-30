@@ -14,7 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Could not load the formatted message."
+msgid "Back"
 msgstr ""
 
 msgid "Forwarded message"
@@ -372,11 +372,11 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-msgid "Newest messages"
+msgid "Message list only"
 msgstr ""
 
-msgid "Last week"
+msgid "Message list and body search"
 msgstr ""
 
-msgid "Last month"
+msgid "Formatted text"
 msgstr ""

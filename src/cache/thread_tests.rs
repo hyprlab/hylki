@@ -390,6 +390,17 @@ fn a_body_cached_under_one_gmail_label_answers_for_the_others() {
         c.load_body(1, "INBOX", 42).as_deref(),
         Some("the real body")
     );
+    // Upgrading one label suffices even when the other still holds plain text.
+    c.conn
+        .execute(
+            "INSERT INTO bodies VALUES (1, 'INBOX', 42, 'old text', 2)",
+            [],
+        )
+        .unwrap();
+    assert_eq!(
+        c.load_body(1, "INBOX", 42).as_deref(),
+        Some("the real body")
+    );
     // The copy that actually holds it still answers directly.
     assert_eq!(
         c.load_body(1, "[Gmail]/All Mail", 900).as_deref(),
@@ -425,7 +436,7 @@ fn attachments_fetched_under_one_label_count_as_fetched_for_the_others() {
     let c = Cache::in_memory().unwrap();
     add_threaded(&c, "INBOX", 42, 500, "same@x", "");
     add_threaded(&c, "Work", 7, 500, "same@x", "");
-    c.mark_attachments_checked(1, "Work", 7);
+    c.save_attachments(1, "Work", 7, &[]);
 
     assert!(c.attachments_checked(1, "INBOX", 42));
 }
@@ -436,7 +447,7 @@ fn another_message_being_fetched_does_not_count_as_this_one() {
     let c = Cache::in_memory().unwrap();
     add_threaded(&c, "INBOX", 42, 500, "mine@x", "");
     add_threaded(&c, "Work", 7, 500, "someone-else@x", "");
-    c.mark_attachments_checked(1, "Work", 7);
+    c.save_attachments(1, "Work", 7, &[]);
 
     assert!(!c.attachments_checked(1, "INBOX", 42));
 }

@@ -6,7 +6,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use crate::models::{Attachment, SenderCheck};
 use crate::worker::render::attachments::extract_attachments;
 use crate::worker::render::body::extract_plain;
-use crate::worker::{extract_body, wrap_plain};
+use crate::worker::{extract_body, wrap_plain, WorkerEvent};
 
 pub(super) mod attachments;
 pub(super) mod body;
@@ -29,7 +29,13 @@ fn reader_body(raw: &[u8], prefer_plain: bool) -> String {
             return plain;
         }
     }
-    extract_body(raw)
+    // The reader uses this prefix only for a reduced copy from disk.
+    // A sender must not be able to trigger repeated requests for the original.
+    let mut html = extract_body(raw);
+    if html.starts_with(crate::cache::REDUCED_BODY) {
+        html.insert(0, ' ');
+    }
+    html
 }
 
 /// The body of a message attached to another (#778), which is shown without
@@ -136,29 +142,78 @@ pub(super) fn body_cacheable(check: &SenderCheck) -> bool {
     check.pgp.as_ref().is_none_or(status_cacheable)
 }
 
+/// A message opened from its raw bytes. A protected body stays in the
+/// reader, but the sender verdict and any corrected paperclip still travel
+/// with it.
+pub(super) fn deliver_body(
+    raw: Result<Vec<u8>, String>,
+    cache: Option<&crate::cache::Cache>,
+    (account_id, mailbox): (u32, &str),
+    path: &str,
+    uid: u32,
+    message_id: u32,
+    emit: &impl Fn(WorkerEvent),
+) {
+    let raw = match raw {
+        Ok(raw) => raw,
+        Err(e) => {
+            emit(WorkerEvent::BodyFailed {
+                path: path.to_string(),
+                message_id,
+            });
+            emit(WorkerEvent::net_error(crate::i18n::i18n_f(
+                "Could not load message: {e}",
+                &[("e", &e)],
+            )));
+            return;
+        }
+    };
+    let (body, check, has) = render_raw(&raw, Some(mailbox));
+    let files = files_found(cache, (account_id, path, uid), message_id, &check, has);
+    if let Some(c) = cache {
+        if body_cacheable(&check) {
+            c.save_body(account_id, path, uid, &body);
+        }
+        c.save_sender_check(account_id, path, uid, &check);
+    }
+    emit(WorkerEvent::Body {
+        message_id,
+        path: path.to_string(),
+        body,
+    });
+    emit(WorkerEvent::SenderChecked {
+        message_id,
+        path: path.to_string(),
+        check,
+    });
+    if let Some(files) = files {
+        emit(files);
+    }
+}
+
 /// What to say of the files in a message opened out of its encryption or
 /// signature, which the list could only guess at from the outside; kept in
 /// the cache too. `None` for any other message.
-pub(super) fn files_found(
+fn files_found(
     cache: Option<&crate::cache::Cache>,
     (account_id, path, uid): (u32, &str, u32),
     message_id: u32,
-    check: &SenderCheck,
+    check: &crate::models::SenderCheck,
     has: bool,
-) -> Option<crate::worker::WorkerEvent> {
+) -> Option<WorkerEvent> {
     check.pgp.as_ref()?;
     if let Some(c) = cache {
         c.set_has_attachment(account_id, path, uid, has);
     }
     let path = path.to_string();
     Some(if has {
-        crate::worker::WorkerEvent::HasAttachments {
+        WorkerEvent::HasAttachments {
             path,
             message_id,
             found: None,
         }
     } else {
-        crate::worker::WorkerEvent::NoAttachments { path, message_id }
+        WorkerEvent::NoAttachments { path, message_id }
     })
 }
 

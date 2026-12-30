@@ -79,6 +79,9 @@ msgstr ""
 msgid "Show Formatted Text"
 msgstr ""
 
+msgid "Could not load the formatted message."
+msgstr ""
+
 msgid "That is not a web address."
 msgstr ""
 
@@ -328,7 +331,4 @@ msgid "Messages in “{name}” older than this move to Trash. Starred messages 
 msgstr ""
 
 msgid "On Gmail they lose their other labels too."
-msgstr ""
-
-msgid "Delete Old Messages"
 msgstr ""

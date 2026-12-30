@@ -123,6 +123,33 @@ msgctxt "group by"
 msgid "Participants"
 msgstr ""
 
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid "Keep message details and previews. Remove cached bodies and their search data."
+msgstr ""
+
+msgid "Keep a searchable index of message text. Connect to read messages. The index can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid "Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid "Read and search offline with formatting and images included in the message."
+msgstr ""
+
 #. First, where a banner cut short still shows it. Hidden with the
 #. rest of the content: GNOME draws notifications on the lock screen.
 msgid "Verification code: {code}"
@@ -295,31 +322,4 @@ msgid "The S/MIME certificate for {address} has been revoked."
 msgstr ""
 
 msgid "The S/MIME certificate for {address} was issued by {issuer}, which is not trusted on this computer."
-msgstr ""
-
-msgid "The certificate that issued the S/MIME certificate for {address} is missing. Import your certificate authority’s certificates with gpgsm."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}, valid until {date}."
-msgstr ""
-
-msgid "S/MIME certificate from {issuer}."
-msgstr ""
-
-msgid "The certificate directory could not be asked: {error}"
-msgstr ""
-
-msgid "gpgsm did not encrypt the message: {error}"
-msgstr ""
-
-msgid "Whether the certificate has been revoked could not be checked."
-msgstr ""
-
-msgid "gpgsm did not sign the message."
-msgstr ""
-
-msgid "Nothing here proves this came from {from}, or that it did not."
-msgstr ""
-
-msgid "The sender’s name says “{claimed}” but the address is {from}"
 msgstr ""

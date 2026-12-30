@@ -6,7 +6,7 @@ use futures::TryStreamExt;
 
 use super::{ensured, After, Emit, ImapWorker};
 use crate::i18n::{i18n, i18n_f};
-use crate::models::{Attachment, KeywordFinding, Message};
+use crate::models::{KeywordFinding, Message};
 use crate::worker::chores::imap_old_query;
 use crate::worker::imap::backfill::Backfill;
 use crate::worker::imap::bodies::settle_missing_bodies;
@@ -14,10 +14,7 @@ use crate::worker::imap::connect::connect;
 use crate::worker::imap::flag_sync::refresh_flags;
 use crate::worker::imap::folders::{cached_folder_kind, imap_storage_quota, list_folders};
 use crate::worker::imap::keywords::refresh_keywords;
-use crate::worker::imap::prefetch::{
-    folder_is_gallery, prefetch_since, prefetch_status, queue_attachment_prefetch,
-    queue_body_prefetch,
-};
+use crate::worker::imap::prefetch::{folder_is_gallery, prefetch_status};
 use crate::worker::imap::retry::{
     load_body_retry, load_messages_retry, load_raw_retry, load_raws_retry, load_source_retry,
 };
@@ -87,7 +84,9 @@ impl<E: Emit> ImapWorker<E> {
         }
         // However it went, this folder has been to the server (#198).
         (self.emit)(WorkerEvent::FolderSynced { folder_id });
-        (self.emit)(WorkerEvent::Status(prefetch_status(self.prefetch.len())));
+        (self.emit)(WorkerEvent::Status(prefetch_status(
+            self.prefetch.files.len(),
+        )));
         After::Done
     }
 
@@ -188,24 +187,13 @@ impl<E: Emit> ImapWorker<E> {
                 failures: 0,
             });
         }
-        // Pre-download recent bodies so opening them is instant.
-        let since = prefetch_since(&self.account);
-        queue_body_prefetch(
-            &mut self.body_prefetch,
-            path,
-            messages,
-            since,
-            &self.body_emitted,
-        );
-        // Queue background attachment pre-downloads for recent
-        // messages that have them — older ones download on demand.
-        queue_attachment_prefetch(
-            &mut self.prefetch,
-            path,
-            messages,
-            since,
-            cache.as_ref(),
+        self.prefetch.queue(
+            &self.account,
             account_id,
+            path,
+            messages,
+            cache.as_ref(),
+            false,
         );
     }
 
@@ -242,17 +230,16 @@ impl<E: Emit> ImapWorker<E> {
                 }
                 emit(WorkerEvent::Gone {
                     message_id,
-                    path: path.clone(),
+                    path,
                     uid,
                 });
-                emit(WorkerEvent::Body {
-                    message_id,
-                    path,
-                    body: i18n("This message was moved or deleted on the server."),
-                });
+                emit(WorkerEvent::error(i18n(
+                    "This message was moved or deleted on the server.",
+                )));
             }
             Ok(Some(raw)) => self.deliver_body(&path, message_id, uid, &raw),
             Err(e) => {
+                emit(WorkerEvent::BodyFailed { path, message_id });
                 emit(WorkerEvent::net_error(i18n_f(
                     "Could not load message: {e}",
                     &[("e", &(e).to_string())],
@@ -315,7 +302,12 @@ impl<E: Emit> ImapWorker<E> {
     }
 
     /// A message's raw source for the source view.
-    pub(super) async fn on_load_source(&mut self, message_id: u32, path: String, uid: u32) -> After {
+    pub(super) async fn on_load_source(
+        &mut self,
+        message_id: u32,
+        path: String,
+        uid: u32,
+    ) -> After {
         let account = &self.account;
         let session = &mut self.session;
         let emit = &self.emit;
@@ -345,12 +337,24 @@ impl<E: Emit> ImapWorker<E> {
         path: String,
         uid: u32,
     ) -> After {
+        let account_id = self.account_id;
         let account = &self.account;
+        let cache = &self.cache;
         let session = &mut self.session;
         let emit = &self.emit;
         match load_raw_retry(session, account, &path, uid).await {
             Ok(raw) => {
-                self.deliver_attachments(&path, message_id, uid, attachments_of(&raw));
+                let (items, cacheable) = attachments_of(&raw);
+                if let Some(c) = cache.as_ref() {
+                    if cacheable {
+                        c.save_attachments(account_id, &path, uid, &items);
+                    }
+                }
+                emit(WorkerEvent::Attachments {
+                    path: path.to_string(),
+                    message_id,
+                    items,
+                });
             }
             Err(e) => {
                 emit(WorkerEvent::net_error(i18n_f(
@@ -741,7 +745,12 @@ impl<E: Emit> ImapWorker<E> {
         // about the files from this event. Give it the bytes as well.
         let requested =
             take_attachment_load(&mut self.rx, &mut self.backlog, path, uid, message_id);
-        let mut files = Some((items, cacheable));
+        if cacheable && (requested || has_attachments) {
+            if let Some(c) = &self.cache {
+                c.save_attachments(account_id, path, uid, &items);
+            }
+        }
+        let mut files = Some(items);
         emit(if has_attachments {
             WorkerEvent::HasAttachments {
                 path: path.to_string(),
@@ -754,26 +763,12 @@ impl<E: Emit> ImapWorker<E> {
                 message_id,
             }
         });
-        if let Some(files) = files.filter(|_| requested) {
-            self.deliver_attachments(path, message_id, uid, files);
+        if let Some(items) = files.filter(|_| requested) {
+            emit(WorkerEvent::Attachments {
+                path: path.to_string(),
+                message_id,
+                items,
+            });
         }
-    }
-
-    fn deliver_attachments(
-        &self,
-        path: &str,
-        message_id: u32,
-        uid: u32,
-        (items, cacheable): (Vec<Attachment>, bool),
-    ) {
-        if let Some(c) = self.cache.as_ref().filter(|_| cacheable) {
-            c.save_attachments(self.account_id, path, uid, &items);
-            c.mark_attachments_checked(self.account_id, path, uid);
-        }
-        (self.emit)(WorkerEvent::Attachments {
-            path: path.to_string(),
-            message_id,
-            items,
-        });
     }
 }

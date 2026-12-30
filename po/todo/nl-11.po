@@ -14,7 +14,49 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Only the recipients see the subject. Others see “…”."
+msgstr ""
+
+msgid "Certificates are listed under Encryption in the sidebar."
+msgstr ""
+
+msgid "The Send menu turns it off for one message."
+msgstr ""
+
+msgid "Encrypt when possible"
+msgstr ""
+
+msgid "When every recipient has a certificate."
+msgstr ""
+
+msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
+msgstr ""
+
+msgid "Certificate directory"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Incoming protocol"
+msgstr ""
+
+msgid "SMTP server (optional)"
+msgstr ""
+
+msgid "SMTP port (default 587)"
+msgstr ""
+
 msgid "Delete signature"
+msgstr ""
+
+msgid "Keep on this device"
+msgstr ""
+
+msgid "Keep attached files"
+msgstr ""
+
+msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
 msgstr ""
 
 msgid "Their mail is moved to Trash on arrival. A domain, such as “example.com”, blocks every address in it."

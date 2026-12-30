@@ -16,6 +16,39 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Find bar position"
+msgstr ""
+
+msgid "Space shows pictures and PDFs in Sushi"
+msgstr ""
+
+msgid "Message Header"
+msgstr ""
+
+msgid "Show account in message header"
+msgstr ""
+
+msgid "The account a message is in, above its subject."
+msgstr ""
+
+msgid "Off shows the icons alone."
+msgstr ""
+
+msgid "Show Light / Dark Mode switch"
+msgstr ""
+
+msgid "Shown in the message header and the composer."
+msgstr ""
+
+msgid "Fonts and Colors"
+msgstr ""
+
+msgid "The font below replaces the sender’s."
+msgstr ""
+
+msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
 msgid "Plain Text"
 msgstr ""
 

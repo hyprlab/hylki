@@ -124,6 +124,33 @@ msgctxt "group by"
 msgid "Participants"
 msgstr ""
 
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid "Keep message details and previews. Remove cached bodies and their search data."
+msgstr ""
+
+msgid "Keep a searchable index of message text. Connect to read messages. The index can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid "Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid "Read and search offline with formatting and images included in the message."
+msgstr ""
+
 msgid "gpg-agent could not ask for the passphrase, and no-allow-loopback-pinentry in gpg-agent.conf keeps it from being asked for here."
 msgstr ""
 
@@ -300,31 +327,4 @@ msgid "Signed by {signer} with a revoked certificate"
 msgstr ""
 
 msgid "S/MIME-signed; the signature could not be checked"
-msgstr ""
-
-msgid "Signed, certificate not trusted"
-msgstr ""
-
-msgid "Signed, certificate expired"
-msgstr ""
-
-msgid "Signed, certificate revoked"
-msgstr ""
-
-msgid "S/MIME"
-msgstr ""
-
-msgid "Encrypted, and signed by {signer}, whose key is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "Signed by {signer}, whose key is not for the sender’s address {addr}"
-msgstr ""
-
-msgid "{email} has no access to {address}. Your organization gives access to a shared mailbox in Exchange."
-msgstr ""
-
-msgid "Microsoft 365 could not be reached. Try again later."
-msgstr ""
-
-msgid "sign in to Zoom again in Settings → Calendars"
 msgstr ""

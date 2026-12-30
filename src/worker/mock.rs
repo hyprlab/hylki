@@ -226,6 +226,11 @@ pub(super) async fn run_mock(
                 message_id,
                 ref path,
                 ..
+            }
+            | MailRequest::LoadOriginal {
+                message_id,
+                ref path,
+                ..
             } => {
                 let body = backend
                     .message(message_id)

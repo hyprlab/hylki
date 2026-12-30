@@ -259,6 +259,33 @@ msgctxt "group by"
 msgid "Participants"
 msgstr ""
 
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid "Keep message details and previews. Remove cached bodies and their search data."
+msgstr ""
+
+msgid "Keep a searchable index of message text. Connect to read messages. The index can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid "Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid "Read and search offline with formatting and images included in the message."
+msgstr ""
+
 msgid "Newest messages"
 msgstr ""
 
@@ -325,32 +352,4 @@ msgid "~/.gnupg is read-only in Hylki’s sandbox, so GnuPG cannot save the key.
 msgstr ""
 
 msgid "certifies"
-msgstr ""
-
-msgid "signs"
-msgstr ""
-
-msgid "encrypts"
-msgstr ""
-
-msgid "authenticates"
-msgstr ""
-
-msgid "No usage set"
-msgstr ""
-
-msgid "The signing key is not for {addr}, the address this message is from, so the signature does not show who sent it."
-msgstr ""
-
-msgid "The passphrase prompt was cancelled. Open the message again to decrypt it."
-msgstr ""
-
-#. gpg counts it as a missing key too.
-msgid "Wrong passphrase, so the message was not decrypted."
-msgstr ""
-
-msgid "Signing key {id} came with the sender’s mail or from their domain, not from your keyring; check its fingerprint with the sender before trusting it."
-msgstr ""
-
-msgid "OpenPGP v{version}"
 msgstr ""

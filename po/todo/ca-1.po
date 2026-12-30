@@ -205,6 +205,9 @@ msgstr ""
 msgid "Snooze"
 msgstr ""
 
+msgid "Could not load the formatted message."
+msgstr ""
+
 msgid "That is not a web address."
 msgstr ""
 
@@ -321,7 +324,4 @@ msgid "It was changed somewhere else."
 msgstr ""
 
 msgid "It is not on the server any more."
-msgstr ""
-
-msgid "The server sent Hylki on to {address}, which is not secure."
 msgstr ""

@@ -177,11 +177,11 @@ pub(super) fn fts_term(term: &str) -> Option<String> {
 }
 
 impl Cache {
-    /// Revisit older bodies on the background indexing thread. Keep their
-    /// words searchable until the new index entries are ready.
+    /// Revisit original HTML only. Retention indexes each original before
+    /// discarding it. Plain copies can contain literal angle brackets.
     pub(crate) fn update_word_breaks(&self) -> rusqlite::Result<()> {
         let mut next = self.conn.prepare(
-            "SELECT rowid, body FROM bodies WHERE rowid <= (SELECT last FROM word_backfill)
+            "SELECT rowid, body FROM bodies WHERE retained >= 3 AND rowid <= (SELECT last FROM word_backfill)
              ORDER BY rowid DESC LIMIT 100",
         )?;
         loop {
@@ -215,7 +215,7 @@ impl Cache {
                 // Cleanup or a replacement may have won during extraction.
                 tx.execute(
                     "INSERT OR REPLACE INTO body_text (rowid, text)
-                     SELECT rowid, ?1 FROM bodies WHERE rowid = ?2 AND body = ?3",
+                     SELECT rowid, ?1 FROM bodies WHERE rowid = ?2 AND body = ?3 AND retained >= 3",
                     params![words, id, body],
                 )?;
             }

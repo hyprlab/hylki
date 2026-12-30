@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Enter the passphrase of your key to decrypt this message."
+msgstr ""
+
+msgid "Enter the passphrase of your key to sign this message."
+msgstr ""
+
+msgid "Passphrase Needed"
+msgstr ""
+
+msgid "Unlock"
+msgstr ""
+
+msgid "Remember passphrase"
+msgstr ""
+
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
@@ -193,6 +220,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
+msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
+msgstr ""
+
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
 msgstr ""
 
@@ -208,8 +241,6 @@ msgstr ""
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 
@@ -290,38 +321,4 @@ msgid "Paper plane"
 msgstr ""
 
 msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
-msgstr ""
-
-msgid "Bookmark"
-msgstr ""
-
-msgid "Conversation"
-msgstr ""
-
-#. People and places.
-msgid "Person"
-msgstr ""
-
-msgid "People"
-msgstr ""
-
-msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
-msgstr ""
-
-msgid "Travel"
 msgstr ""

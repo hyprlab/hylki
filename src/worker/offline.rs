@@ -260,7 +260,6 @@ pub(super) fn keep(
     if attachments {
         let (files, _) = attachments_of(raw);
         cache.save_attachments(account_id, path, uid, &files);
-        cache.mark_attachments_checked(account_id, path, uid);
     }
     true
 }

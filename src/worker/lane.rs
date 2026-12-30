@@ -111,25 +111,25 @@ fn answer_from_cache(
     match req {
         MailRequest::LoadBody {
             message_id,
-            path,
+            ref path,
+            uid,
+        }
+        | MailRequest::LoadOriginal {
+            message_id,
+            ref path,
             uid,
         } => {
-            if serve_cached_body(c, account_id, &path, uid, message_id, emit) {
-                None
+            let mode = if matches!(req, MailRequest::LoadOriginal { .. }) {
+                CachedBody::Original
             } else {
-                Some(MailRequest::LoadBody {
-                    message_id,
-                    path,
-                    uid,
-                })
-            }
+                CachedBody::Fallback
+            };
+            (!mode.serve(Some(c), account_id, path, (message_id, uid), emit)).then_some(req)
         }
         MailRequest::LoadBodies { items, path } => {
             let items: Vec<(u32, u32)> = items
                 .into_iter()
-                .filter(|(message_id, uid)| {
-                    !serve_cached_body(c, account_id, &path, *uid, *message_id, emit)
-                })
+                .filter(|&item| !CachedBody::Fallback.serve(Some(c), account_id, &path, item, emit))
                 .collect();
             if items.is_empty() {
                 None
@@ -197,37 +197,52 @@ fn answer_from_cache(
     }
 }
 
-/// Emit a message's cached body (and its cached sender check, if any).
-/// Returns false when the cache has no body for it.
-pub(super) fn serve_cached_body(
-    cache: &Cache,
-    account_id: u32,
-    path: &str,
-    uid: u32,
-    message_id: u32,
-    emit: &impl Fn(WorkerEvent),
-) -> bool {
-    let Some(body) = cache.load_body(account_id, path, uid) else {
-        return false;
-    };
-    // A blank cached by an earlier build for a message the server would not
-    // hand over (#226) is a miss, so the message is asked for again.
-    if body == "(empty message)" {
-        return false;
-    }
-    emit(WorkerEvent::Body {
-        message_id,
-        path: path.to_string(),
-        body,
-    });
-    if let Some(check) = cache.load_sender_check(account_id, path, uid) {
-        emit(WorkerEvent::SenderChecked {
-            path: path.to_string(),
+pub(super) enum CachedBody {
+    Fallback,
+    Current,
+    Original,
+}
+
+impl CachedBody {
+    /// Emit a message's cached body (and its cached sender check, if any).
+    /// Only the lane shows a partial fallback. A worker seeing the same miss
+    /// continues to the server without emitting that copy a second time.
+    pub(super) fn serve(
+        self,
+        cache: Option<&Cache>,
+        account_id: u32,
+        path: &str,
+        (message_id, uid): (u32, u32),
+        emit: &impl Fn(WorkerEvent),
+    ) -> bool {
+        let Some(cache) = cache else { return false };
+        let Some((body, current)) = cache.reader_body(account_id, path, uid) else {
+            return false;
+        };
+        // A blank cached by an earlier build for a message the server would not
+        // hand over (#226) is a miss, so the message is asked for again.
+        let usable = match self {
+            CachedBody::Fallback => true,
+            CachedBody::Current => current,
+            CachedBody::Original => !body.starts_with(crate::cache::REDUCED_BODY),
+        };
+        if !usable || body == "(empty message)" {
+            return false;
+        }
+        emit(WorkerEvent::Body {
             message_id,
-            check,
+            path: path.to_string(),
+            body,
         });
+        if let Some(check) = cache.load_sender_check(account_id, path, uid) {
+            emit(WorkerEvent::SenderChecked {
+                path: path.to_string(),
+                message_id,
+                check,
+            });
+        }
+        current
     }
-    true
 }
 
 /// Assemble a conversation from the cache across every folder of the account:

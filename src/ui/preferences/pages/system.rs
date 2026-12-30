@@ -208,7 +208,7 @@ impl SystemPage {
                             set_valign: gtk::Align::Center,
                             add_css_class: "destructive-action",
                             // Kept current by update_view.
-                            set_sensitive: model.storage.is_some_and(|(b, f, _)| b + f > 0),
+                            set_sensitive: model.storage.is_some_and(|s| s.removable()),
                             connect_clicked => PrefInput::RemoveDownloads,
                         },
                     },
@@ -375,7 +375,7 @@ impl SystemPage {
     pub(in crate::ui::preferences) fn update_view(&self, model: &Preferences) {
         self.storage_row.set_subtitle(&storage_text(model.storage));
         self.storage_remove_btn
-            .set_sensitive(model.storage.is_some_and(|(b, f, _)| b + f > 0));
+            .set_sensitive(model.storage.is_some_and(|s| s.removable()));
         self.nautilus_row
             .set_subtitle(&nautilus_status_text(&model.nautilus));
         self.nautilus_remove_btn.set_visible(

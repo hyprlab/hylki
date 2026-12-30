@@ -16,6 +16,40 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
+msgstr ""
+
+msgid "Heart"
+msgstr ""
+
+msgid "Smile"
+msgstr ""
+
+msgid "Network"
+msgstr ""
+
+msgid "Globe"
+msgstr ""
+
+msgid "Airplane"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
 msgid "Food"
 msgstr ""
 
@@ -177,6 +211,15 @@ msgid "Certificates come with signed mail. An organization’s LDAP directory ca
 msgstr ""
 
 msgid "Certificate directory"
+msgstr ""
+
+msgid "Keep on this device"
+msgstr ""
+
+msgid "Keep attached files"
+msgstr ""
+
+msgid "Keep files listed as attachments for offline use. This includes photos listed as files."
 msgstr ""
 
 msgid "Older version"

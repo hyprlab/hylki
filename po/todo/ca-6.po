@@ -14,6 +14,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "The server’s answer could not be read."
+msgstr ""
+
+msgid "Nothing answers at that address. Check that the server is running."
+msgstr ""
+
+msgid "The server’s name could not be found."
+msgstr ""
+
+msgid "The server’s address is not valid."
+msgstr ""
+
+msgid "The server could not be reached: {e}"
+msgstr ""
+
+msgid "The server did not accept the username and key."
+msgstr ""
+
+msgid "The message is too long for the server."
+msgstr ""
+
+msgid "The server refused the request (error {code})."
+msgstr ""
+
+msgid "LanguageTool is not available for this computer."
+msgstr ""
+
 msgid "LanguageTool stopped unexpectedly."
 msgstr ""
 
@@ -300,31 +327,4 @@ msgid "Checking the copy"
 msgstr ""
 
 msgid "Encrypting Stored Mail"
-msgstr ""
-
-msgid "Decrypting Stored Mail"
-msgstr ""
-
-msgid "Store Unencrypted…"
-msgstr ""
-
-msgid "Reset Cache…"
-msgstr ""
-
-msgid "Keyring Unavailable"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring, and the keyring is locked or did not answer. Unlock it, then try again."
-msgstr ""
-
-msgid "Mail Cache Key Missing"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted, and the keyring no longer holds its key. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
-msgstr ""
-
-msgid "Mail Cache Cannot Be Unlocked"
-msgstr ""
-
-msgid "The key in the keyring does not open the mail kept on this computer. If the keyring was replaced, restore the old one and try again. Otherwise reset the cache to download your mail again."
 msgstr ""

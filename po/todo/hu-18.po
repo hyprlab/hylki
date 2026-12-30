@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Search on the mail server"
+msgstr ""
+
+msgid "Finds mail not downloaded yet."
+msgstr ""
+
+msgid "Read attachments"
+msgstr ""
+
+msgid "Agents can also save copies, which are kept for a day."
+msgstr ""
+
+msgid "Prepare messages"
+msgstr ""
+
+msgid "Each opens in a window for you to check and send."
+msgstr ""
+
+msgid "Add and remove stars"
+msgstr ""
+
+msgid "Add and remove tags"
+msgstr ""
+
+msgid "Move and archive"
+msgstr ""
+
 msgid "See open conversation"
 msgstr ""
 
@@ -287,32 +314,4 @@ msgid "Pre-load remote content for the next messages"
 msgstr ""
 
 msgid "Remove trackers from links"
-msgstr ""
-
-msgid "Off hides the banner. Remote content stays blocked."
-msgstr ""
-
-msgid "Sends a hash of the sender’s address to Gravatar."
-msgstr ""
-
-msgid "Send read receipts"
-msgstr ""
-
-#. Not "On This Computer": that names an account kind.
-msgid "Stored Mail"
-msgstr ""
-
-msgid "Encrypt stored mail"
-msgstr ""
-
-msgid "Encrypt Stored Mail?"
-msgstr ""
-
-msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
-msgstr ""
-
-msgid "Encrypt"
-msgstr ""
-
-msgid "Classic layout"
 msgstr ""

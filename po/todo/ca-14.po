@@ -14,6 +14,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Disabled when sidebar is expanded"
+msgstr ""
+
+msgid "Show the sidebar when hovering its button"
+msgstr ""
+
+msgid "Unread dots instead of counts on rail"
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
+msgid "Show message totals"
+msgstr ""
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "A count turns gray once you have looked at the folder."
+msgstr ""
+
+msgid "Show unified section"
+msgstr ""
+
 msgid "Snoozed"
 msgstr ""
 
@@ -42,6 +69,12 @@ msgid "With “Ask each time”, the desktop asks before each link."
 msgstr ""
 
 msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
+msgid "Remove downloaded bodies, their search data and attached files from this computer. The message list stays. Syncing can download the mail again. Mail on the server stays unchanged."
 msgstr ""
 
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
@@ -82,8 +115,6 @@ msgstr ""
 msgid "Could not read the task lists: {e}"
 msgstr ""
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr ""
 
@@ -290,37 +321,4 @@ msgid "Verified"
 msgstr ""
 
 msgid "Check mark"
-msgstr ""
-
-msgid "Information"
-msgstr ""
-
-msgid "Warning"
-msgstr ""
-
-msgid "Question"
-msgstr ""
-
-msgid "Symbols"
-msgstr ""
-
-msgid "App language ({language})"
-msgstr ""
-
-msgid "✓ {email} added"
-msgstr ""
-
-msgid "✓ {email} connected and added"
-msgstr ""
-
-msgid "{email} (incoming server): {e}"
-msgstr ""
-
-msgid "{email} (outgoing server): {e}"
-msgstr ""
-
-msgid "✓ {email} signed in and added"
-msgstr ""
-
-msgid "Setting up takes about a minute."
 msgstr ""

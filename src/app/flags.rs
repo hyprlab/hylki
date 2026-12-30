@@ -339,7 +339,7 @@ impl AppModel {
     /// Fill a message's body from the cache if it isn't already loaded, so
     /// reply/forward from the context menu can quote it when available.
     pub(super) fn with_cached_body(&self, mut m: Message) -> Message {
-        if m.body.is_empty() {
+        if m.body.is_empty() || m.body.starts_with(crate::cache::REDUCED_BODY) {
             if let Some(b) = self.body_cache.get(&body_key(&m)) {
                 m.body = b.clone();
             }

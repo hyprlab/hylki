@@ -29,6 +29,62 @@ impl Default for PrintOptions {
     }
 }
 
+/// What stays on disk after a message has been read. Values also identify
+/// the representation of an existing row when the user changes this choice.
+#[derive(
+    Clone,
+    Copy,
+    Debug,
+    Default,
+    PartialEq,
+    Eq,
+    PartialOrd,
+    Ord,
+    serde::Serialize,
+    serde::Deserialize,
+)]
+#[serde(rename_all = "snake_case")]
+pub(crate) enum OfflineContent {
+    List = 0,
+    Search = 1,
+    Plain = 2,
+    Formatted = 3,
+    #[default]
+    Images = 4,
+}
+
+impl OfflineContent {
+    pub(crate) const ALL: [Self; 5] = [
+        Self::List,
+        Self::Search,
+        Self::Plain,
+        Self::Formatted,
+        Self::Images,
+    ];
+
+    pub(crate) fn label(self) -> String {
+        use crate::i18n::i18n;
+        match self {
+            Self::List => i18n("Message list only"),
+            Self::Search => i18n("Message list and body search"),
+            Self::Plain => i18n("Plain text"),
+            Self::Formatted => i18n("Formatted text"),
+            Self::Images => i18n("Formatted text with embedded images"),
+        }
+    }
+
+    pub(crate) fn description(self) -> String {
+        use crate::i18n::i18n;
+        match self {
+            Self::List => i18n("Keep message details and previews. Remove cached bodies and their search data."),
+            Self::Search => i18n("Keep a searchable index of message text. Connect to read messages. The index can reveal private words."),
+            Self::Plain => i18n("Read and search offline. Remove formatting and embedded images."),
+            Self::Formatted => i18n("Read and search offline. Keep links and formatting. Remove embedded images."),
+            Self::Images => i18n("Read and search offline with formatting and images included in the message."),
+        }
+    }
+}
+
 /// How much of an account's mail is kept on disk ahead of being opened
 /// (#536). `Newest` is the newest messages of each folder, as before; the
 /// others keep every message of the period, or all of it, so it opens with

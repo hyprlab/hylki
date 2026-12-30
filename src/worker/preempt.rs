@@ -19,6 +19,7 @@ fn is_reader_load(req: &MailRequest) -> bool {
     matches!(
         req,
         MailRequest::LoadBody { .. }
+            | MailRequest::LoadOriginal { .. }
             | MailRequest::LoadBodies { .. }
             | MailRequest::LoadSource { .. }
             | MailRequest::LoadAttachments { download: true, .. }
@@ -178,6 +179,7 @@ fn let_opened_folder_in(queue: &mut Vec<MailRequest>, waiting: &mut Option<Insta
 fn reads(req: &MailRequest) -> Option<(&str, Vec<u32>)> {
     match req {
         MailRequest::LoadBody { path, uid, .. }
+        | MailRequest::LoadOriginal { path, uid, .. }
         | MailRequest::LoadSource { path, uid, .. }
         | MailRequest::LoadAttachments { path, uid, .. }
         | MailRequest::ExportRaw { path, uid, .. } => Some((path, vec![*uid])),

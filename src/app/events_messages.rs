@@ -134,6 +134,7 @@ impl AppModel {
         uid: u32,
         sender: ComponentSender<Self>,
     ) {
+        self.cancel_copies(account_id, &path, message_id);
         // A conversation member the cache still listed turned out to
         // be gone from the server (#257): take it out of the open
         // conversation rather than show it as a blank card.
@@ -161,14 +162,20 @@ impl AppModel {
         self.forget_threads(account_id);
         self.message_list
             .emit(MessageListInput::RecheckThreadSummaries(account_id));
-        if self.current_thread.len() != before {
+        if self.current_thread.len() != before
+            || opened.is_some_and(|(a, id, fid)| {
+                a == account_id && id == message_id && folder == Some(fid)
+            })
+        {
             if self.current_thread.len() > 1 {
                 self.queue_thread_render(&sender);
             } else {
                 // Nothing left to make a conversation of.
                 self.current_thread.clear();
                 let current = self.current.clone();
-                let loading = current.as_ref().is_some_and(|c| c.body.is_empty());
+                let loading = current
+                    .as_ref()
+                    .is_some_and(|c| c.id != message_id && c.body.is_empty());
                 self.show_message(current, loading);
             }
         }

@@ -16,6 +16,33 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Translate into"
+msgstr ""
+
+msgid "Not Translated"
+msgstr ""
+
+msgid "This message is set to be encrypted, so its text is not sent for translation."
+msgstr ""
+
+msgid "Nothing to Translate Yet"
+msgstr ""
+
+msgid "Write something first, or select the text to translate."
+msgstr ""
+
+msgid "Could Not Translate"
+msgstr ""
+
+msgid "Save to Templates"
+msgstr ""
+
+msgid "More ways to save"
+msgstr ""
+
+msgid "Keep a copy in Templates to start new messages from"
+msgstr ""
+
 msgid "Save as Template"
 msgstr ""
 
@@ -296,31 +323,4 @@ msgid "Identity"
 msgstr ""
 
 msgid "Organization"
-msgstr ""
-
-msgid "Another book moves the contact there when saved."
-msgstr ""
-
-msgid "Directory"
-msgstr ""
-
-msgid "S/MIME Certificates"
-msgstr ""
-
-msgid "Members"
-msgstr ""
-
-msgid "No email address"
-msgstr ""
-
-msgid "No one is in this group yet."
-msgstr ""
-
-msgid "Changed in the app it came from"
-msgstr ""
-
-msgid "Its members are listed by contact, which cannot be edited here."
-msgstr ""
-
-msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
 msgstr ""

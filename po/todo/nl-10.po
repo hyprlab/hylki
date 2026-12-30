@@ -14,6 +14,41 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Delete “{task}”?"
+msgstr ""
+
+msgid "Its subtask is deleted too."
+msgid_plural "Its {n} subtasks are deleted too."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Show or hide favorites"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
 msgid "Important"
 msgstr ""
 
@@ -301,37 +336,4 @@ msgid "Keys are managed under Encryption in the sidebar."
 msgstr ""
 
 msgid "Encrypt when every recipient has a key"
-msgstr ""
-
-msgid "Only the recipients see the subject. Others see “…”."
-msgstr ""
-
-msgid "Certificates are listed under Encryption in the sidebar."
-msgstr ""
-
-msgid "The Send menu turns it off for one message."
-msgstr ""
-
-msgid "Encrypt when possible"
-msgstr ""
-
-msgid "When every recipient has a certificate."
-msgstr ""
-
-msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
-msgstr ""
-
-msgid "Certificate directory"
-msgstr ""
-
-msgid "Display name"
-msgstr ""
-
-msgid "Incoming protocol"
-msgstr ""
-
-msgid "SMTP server (optional)"
-msgstr ""
-
-msgid "SMTP port (default 587)"
 msgstr ""

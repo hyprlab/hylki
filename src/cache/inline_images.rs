@@ -131,7 +131,7 @@ impl super::Cache {
         let mut next = self.conn.prepare(
             "SELECT rowid, account_id, folder_path, uid, body FROM bodies
              WHERE rowid <= (SELECT last FROM inline_backfill)
-               AND octet_length(body) >= 1024 AND body LIKE '%;base64,%'
+               AND retained = 4 AND octet_length(body) >= 1024 AND body LIKE '%;base64,%'
              ORDER BY rowid DESC LIMIT 1",
         )?;
         while let Some((row, account, path, uid, html)) = next
@@ -152,7 +152,7 @@ impl super::Cache {
             if !packed.images.is_empty()
                 && tx.execute(
                     "UPDATE bodies SET body = ?1 WHERE rowid = ?2 AND account_id = ?3
-                 AND folder_path = ?4 AND uid = ?5 AND body = ?6",
+                 AND folder_path = ?4 AND uid = ?5 AND body = ?6 AND retained = 4",
                     params![packed.html, row, account, path, uid, html],
                 )? == 1
             {
@@ -262,7 +262,7 @@ mod tests {
         for uid in [1, 2] {
             c.conn
                 .execute(
-                    "INSERT INTO bodies VALUES (1, 'INBOX', ?1, ?2)",
+                    "INSERT INTO bodies (account_id, folder_path, uid, body) VALUES (1, 'INBOX', ?1, ?2)",
                     params![uid, html],
                 )
                 .unwrap();

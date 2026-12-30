@@ -17,6 +17,7 @@ pub(super) fn sample_account() -> AccountConfig {
         empty_trash_days: 0,
         clean_lists_days: 0,
         offline_mail: Default::default(),
+        offline_content: None,
         offline_attachments: false,
         copy_to_local: false,
         pgp_key: None,

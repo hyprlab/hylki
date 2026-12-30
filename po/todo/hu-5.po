@@ -341,23 +341,23 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
-msgid "Newest messages"
+msgid "Message list only"
 msgstr ""
 
-msgid "Last week"
+msgid "Message list and body search"
 msgstr ""
 
-msgid "Last month"
+msgid "Formatted text"
 msgstr ""
 
-msgid "Last year"
+msgid "Formatted text with embedded images"
 msgstr ""
 
-msgid "All mail"
+msgid "Keep message details and previews. Remove cached bodies and their search data."
 msgstr ""
 
-msgid "With sent mail"
+msgid "Keep a searchable index of message text. Connect to read messages. The index can reveal private words."
 msgstr ""
 
-msgid "Folder of the original"
+msgid "Read and search offline. Remove formatting and embedded images."
 msgstr ""

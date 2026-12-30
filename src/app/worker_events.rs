@@ -272,15 +272,18 @@ pub(super) fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
             message_id,
             path,
             body,
-        } => {
-            let body = crate::desktop::legacy::current_markup(body);
-            AppMsg::Body {
-                account_id,
-                message_id,
-                path,
-                body,
-            }
-        }
+        } => AppMsg::Body {
+            account_id,
+            message_id,
+            path,
+            body: Some(crate::desktop::legacy::current_markup(body)),
+        },
+        WorkerEvent::BodyFailed { message_id, path } => AppMsg::Body {
+            account_id,
+            message_id,
+            path,
+            body: None,
+        },
         WorkerEvent::SenderChecked {
             path,
             message_id,

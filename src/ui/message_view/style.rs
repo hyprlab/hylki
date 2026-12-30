@@ -260,7 +260,13 @@ pub(super) fn inject_csp(html: &str, allow_remote: bool, dark: bool) -> String {
     // Capped at the card instead; a message that sizes its images keeps its
     // own rules, which come later. No `height:auto`: that would stretch a
     // spacer image whose `height` attribute is all that keeps it thin.
-    let image_fit = "img{max-width:100%;}";
+    // Suppress broken image icons for intentionally omitted pictures.
+    // Leave descriptions visible when the sender supplied them.
+    let image_fit = if html.contains("data:,") {
+        r#"img{max-width:100%;}img[src="data:,"]:is(:not([alt]),[alt=""]){display:none!important;}"#
+    } else {
+        "img{max-width:100%;}"
+    };
     // The frame's own document must never scroll: WebKit latches a wheel
     // gesture to the innermost scrollable area under the pointer, and a
     // frame document that can scroll sideways (a message wider than the

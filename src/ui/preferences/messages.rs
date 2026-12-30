@@ -300,11 +300,7 @@ pub(crate) enum PrefInput {
     /// Settings → System → Storage (#394): measure what downloaded mail
     /// takes up, off the main thread, and the answer.
     MeasureStorage,
-    StorageMeasured {
-        bodies: u64,
-        files: u64,
-        total: u64,
-    },
+    StorageMeasured(super::system::Storage),
     RemoveDownloads,
     RemoveDownloadsNow,
     ChangeKeepDownloads(u32),

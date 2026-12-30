@@ -433,6 +433,9 @@ msgstr "打印…"
 msgid "New Message"
 msgstr "新邮件"
 
+msgid "Could not load the formatted message."
+msgstr "无法加载格式化的邮件。"
+
 msgid "That is not a web address."
 msgstr "这不是有效的网址。"
 
@@ -1455,6 +1458,9 @@ msgstr "移除所有标签"
 msgid "Send the message you are writing"
 msgstr "发送正在撰写的邮件"
 
+#. Save Draft, Save as Template and Delete Draft are not here:
+#. the Save Draft button and its arrow stay in the header at
+#. any width.
 msgid "Attach files"
 msgstr "添加附件"
 
@@ -1855,9 +1861,6 @@ msgstr "按发件人、主题或账户搜索"
 
 msgid "(no subject)"
 msgstr "（无主题）"
-
-msgid "Could not load the formatted message."
-msgstr "无法加载格式化的邮件。"
 
 msgid "Forwarded message"
 msgstr "转发的邮件"
@@ -2421,6 +2424,42 @@ msgstr "截止日期"
 
 msgid "Date"
 msgstr "日期"
+
+msgid "Message list only"
+msgstr ""
+
+msgid "Message list and body search"
+msgstr ""
+
+msgid "Plain text"
+msgstr "纯文本"
+
+msgid "Formatted text"
+msgstr ""
+
+msgid "Formatted text with embedded images"
+msgstr ""
+
+msgid ""
+"Keep message details and previews. Remove cached bodies and their search "
+"data."
+msgstr ""
+
+msgid ""
+"Keep a searchable index of message text. Connect to read messages. The index "
+"can reveal private words."
+msgstr ""
+
+msgid "Read and search offline. Remove formatting and embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline. Keep links and formatting. Remove embedded images."
+msgstr ""
+
+msgid ""
+"Read and search offline with formatting and images included in the message."
+msgstr ""
 
 msgid "Newest messages"
 msgstr "最新邮件"
@@ -5085,6 +5124,7 @@ msgstr "日历中不显示任务时禁用"
 msgid "Off removes it from the sidebar and stops its reminders."
 msgstr "关闭后它会从侧边栏移除，并停止提醒。"
 
+#. Rendered as Pango markup — a bare "&" breaks it.
 msgid "Appearance"
 msgstr "外观"
 
@@ -5566,9 +5606,6 @@ msgstr "Markdown"
 
 msgid "HTML source"
 msgstr "HTML 源码"
-
-msgid "Plain text"
-msgstr "纯文本"
 
 msgid "Format as you type; it is sent as HTML"
 msgstr "边输入边设置格式；以 HTML 发送"
@@ -9032,14 +9069,17 @@ msgid ""
 "list."
 msgstr "邮件 {bodies}，附件 {files}。合计 {total}，包含邮件列表。"
 
+msgid "Includes search data for messages without a saved body."
+msgstr ""
+
 msgid "Could Not Install the Extension"
 msgstr "无法安装扩展"
 
 msgid ""
-"Mail and attachments on this computer are removed and fetched again when "
-"opened. Nothing on the server changes."
+"Remove downloaded bodies, their search data and attached files from this "
+"computer. The message list stays. Syncing can download the mail again. Mail "
+"on the server stays unchanged."
 msgstr ""
-"此计算机上的邮件和附件将被移除，并在打开时重新获取。服务器上的内容不会改变。"
 
 msgid ""
 "Mail in the folders of a POP3 account, other than the inbox, is kept: it may "
@@ -9217,8 +9257,6 @@ msgstr "插入"
 msgid "Could not read the task lists: {e}"
 msgstr "无法读取任务列表：{e}"
 
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
 msgid "All Tasks"
 msgstr "所有任务"
 
@@ -9826,9 +9864,6 @@ msgstr "正在同步…"
 msgid "Could not fetch mail: {e}"
 msgstr "无法收取邮件：{e}"
 
-msgid "Could not load message: {e}"
-msgstr "无法加载邮件：{e}"
-
 msgid "Could not load attachments: {e}"
 msgstr "无法加载附件：{e}"
 
@@ -9946,6 +9981,9 @@ msgstr "无法加载 {path}：{e}"
 
 msgid "This message was moved or deleted on the server."
 msgstr "此邮件已在服务器上被移动或删除。"
+
+msgid "Could not load message: {e}"
+msgstr "无法加载邮件：{e}"
 
 msgid "Could not load conversation: {e}"
 msgstr "无法加载会话：{e}"
@@ -10388,11 +10426,16 @@ msgstr "保留邮件缓存"
 msgid "Leaves out Trash, Junk and Drafts."
 msgstr "不包括垃圾箱、垃圾邮件和草稿。"
 
-msgid "Include attachments"
-msgstr "包含附件"
+msgid "Keep on this device"
+msgstr ""
 
-msgid "Can consume a lot of hard drive space."
-msgstr "可能占用大量硬盘空间。"
+msgid "Keep attached files"
+msgstr ""
+
+msgid ""
+"Keep files listed as attachments for offline use. This includes photos "
+"listed as files."
+msgstr ""
 
 msgid "Copy mail to On This Computer"
 msgstr "将邮件复制到“本机”"
@@ -11183,6 +11226,3 @@ msgstr "GNOME 联系人集成、自选语言和时钟，以及保存在系统密
 
 msgid "The unified inbox in light mode"
 msgstr "浅色模式下的统一收件箱"
-
-msgid "Hyprlab"
-msgstr "Hyprlab"

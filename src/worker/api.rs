@@ -112,6 +112,13 @@ pub(crate) enum MailRequest {
         path: String,
         uid: u32,
     },
+    /// A forward or an edited copy needs the original, even if the reader
+    /// has a plain or image-free copy.
+    LoadOriginal {
+        message_id: u32,
+        path: String,
+        uid: u32,
+    },
     /// Load several messages' bodies from one folder in a single IMAP fetch.
     ///
     /// Opening a conversation needs every member's body at once. Asked for one
@@ -810,6 +817,11 @@ pub(crate) enum WorkerEvent {
         path: String,
         body: String,
     },
+    /// A waiting copy must stop even if another open later succeeds.
+    BodyFailed {
+        path: String,
+        message_id: u32,
+    },
     /// A message the cache listed is no longer in `path` on the server; its
     /// cached row has been dropped.
     Gone {
@@ -862,8 +874,8 @@ pub(crate) enum WorkerEvent {
     HasAttachments {
         path: String,
         message_id: u32,
-        /// Files discovered while reading the body, and whether they may go to disk.
-        found: Option<(Vec<crate::models::Attachment>, bool)>,
+        /// Files discovered while reading the body.
+        found: Option<Vec<crate::models::Attachment>>,
     },
     Sent,
     /// The worker is done with the `MailRequest::Send` carrying `ticket`:
