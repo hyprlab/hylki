@@ -183,6 +183,8 @@ impl AppModel {
             self.holo.told = (stack, accounts);
             return;
         }
+        // First the list, which goes to where the one in front is on it.
+        self.sync_guest_wall(&stage);
         let told = (stack, accounts);
         if told != self.holo.told {
             stage.set_stack(&told.0, told.1.clone());
@@ -195,7 +197,6 @@ impl AppModel {
         }
         self.holo.up_front = up_front;
         stage.set_beside(self.with_shelf(|s| s.has_beside()) == Some(true));
-        self.sync_guest_wall(&stage);
         if self.with_shelf(|s| s.is_ready()) == Some(true) {
             stage.guest_ready();
         }

@@ -42,6 +42,8 @@ pub(super) struct Listing {
     /// is to be once it is this one.
     stowed: Cell<bool>,
     stows: Cell<Option<(Key, Instant)>>,
+    /// The card that was clicked: the list stays as it is for that one.
+    clicked: Cell<Option<Key>>,
     /// The wall is to come up once the list has gone.
     to_wall: Cell<bool>,
     /// Where the pointer is, and whether the slip pointed at is its choice.
@@ -64,6 +66,7 @@ impl Listing {
             wanted: Cell::default(),
             stowed: Cell::default(),
             stows: Cell::default(),
+            clicked: Cell::default(),
             to_wall: Cell::default(),
             at: Cell::default(),
             by_pointer: Cell::default(),
@@ -292,7 +295,12 @@ impl HoloStage {
         reel.turn_to(front, open);
         if reel.shows() {
             let column = self.column();
-            reel.show(open, &column);
+            // Where it is it was seen well enough to be clicked, and among
+            // cards that have all moved it would have to be looked for.
+            let clicked = listing.clicked.take().is_some_and(|key| front == Some(key));
+            if !(clicked && column.cards()) {
+                reel.show(open, &column);
+            }
             if self.still_life() {
                 reel.finish(&column);
             }
@@ -479,6 +487,7 @@ impl HoloStage {
         if self.0.scene.borrow().front() == Some(key) {
             listing.stowed.set(true);
         } else {
+            listing.clicked.set(Some(key));
             if !split {
                 listing.stows.set(Some((key, Instant::now())));
             }
