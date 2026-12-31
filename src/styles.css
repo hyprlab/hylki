@@ -1780,13 +1780,20 @@ headerbar box.list-tools.compact button {
   background-color: @window_bg_color;
 }
 
-/* The buttons of a sheet in Holo Mode: no higher than the switch beside them,
-   or the message would sit lower on its sheet than in the window. */
+/* The buttons of a sheet in Holo Mode: no higher than the account chip beside
+   them, or the message would sit lower on its sheet than in the window. They
+   fade in once the sheet lies still. */
+.sheet-acts {
+  transition: opacity 420ms cubic-bezier(0.33, 0, 0.2, 1);
+}
+.sheet-acts.veiled {
+  opacity: 0;
+}
 .sheet-acts button {
   min-width: 30px;
   min-height: 30px;
   padding: 0;
-  margin: -4px 0;
+  margin: -7px 0;
   border-radius: 9px;
 }
 .sheet-acts button:not(:hover) {

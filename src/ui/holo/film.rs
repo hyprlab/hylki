@@ -408,6 +408,20 @@ impl HoloStage {
         self.wake();
     }
 
+    /// The reader looks different in `ms`: its sheet is to wear that too, for
+    /// when it is all there is to see of the message.
+    pub(crate) fn reader_changes(&self, ms: u64) {
+        let this = self.clone();
+        let front = self.0.scene.borrow().front();
+        glib::timeout_add_local_once(Duration::from_millis(ms), move || {
+            let now = this.0.scene.borrow().front();
+            if let Some(key) = now.filter(|_| now == front && this.lies_still()) {
+                this.keep_face(key, false, Lay::Soon);
+                this.wake();
+            }
+        });
+    }
+
     /// The reader has the message it was given: its sheet wears that at
     /// once, on its way to the front as it may still be.
     pub(super) fn reader_ready(&self) {

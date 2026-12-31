@@ -19,6 +19,8 @@ pub(crate) struct SheetActs {
     /// It is still being written, so there is no one to answer.
     pub(crate) draft: bool,
     pub(crate) starred: bool,
+    /// They have their place but do not show yet: the sheet is still flying.
+    pub(crate) veiled: bool,
 }
 
 #[derive(Clone)]
@@ -103,9 +105,17 @@ impl SheetRow {
 
     pub(super) fn set(&self, acts: Option<SheetActs>) {
         self.says.set(acts);
+        // First, so that they do not fade out as they are put up.
+        let veiled = acts.is_some_and(|a| a.veiled);
+        self.row.set_can_target(!veiled);
+        if veiled {
+            self.row.add_css_class("veiled");
+        } else {
+            self.row.remove_css_class("veiled");
+        }
         self.row.set_visible(acts.is_some());
         self.listen();
-        let Some(SheetActs { draft, starred }) = acts else { return };
+        let Some(SheetActs { draft, starred, .. }) = acts else { return };
         self.answers.set_visible(!draft);
         // The icon says how it is, as on the toolbar, and the words what a
         // click does.

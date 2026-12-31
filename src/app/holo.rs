@@ -65,6 +65,10 @@ pub(crate) enum HoloMsg {
 const ROWS_MS: u128 = 6000;
 const LOOK_MS: u64 = 40;
 
+/// How long the buttons on a sheet take to fade in, a little over what the
+/// style sheet says.
+const ACTS_MS: u64 = 500;
+
 /// How much of a body is looked through for the page's first lines.
 const BODY_LIMIT: usize = 60_000;
 
@@ -81,6 +85,8 @@ pub(crate) struct Holo {
     pub(super) reading: bool,
     /// The buttons the front sheet was last given.
     acts: Option<SheetActs>,
+    /// They wait for the first sheet to lie still.
+    veiled: bool,
     /// What the stage was last told.
     told: (Vec<(Key, i32)>, Accounts),
     /// The list was asked to open its first message, since none was.
@@ -222,6 +228,10 @@ impl AppModel {
             HoloEvent::TakenOver if self.holo.on => {
                 holo_came();
                 self.holo.reading = true;
+                // Nothing in the window moves for the buttons: its picture is
+                // taken by now, and the reader is out of sight on its sheet.
+                self.message_view.emit(MessageViewInput::SetThemeSwitchShown(false));
+                self.sync_sheet_acts();
                 // With the reading pane off nothing was open, only selected.
                 if self.pane() == config::ReadingPane::Off {
                     self.open_selected();
@@ -284,8 +294,12 @@ impl AppModel {
                 // Only until the mode ends: it always comes on as the window is.
                 hold_for_holo(Some(dark), self.app_theme);
             }
-            HoloEvent::DeskReady => self.to_desk_composer(ComposeInput::FocusInitial),
+            HoloEvent::DeskReady => {
+                self.unveil_sheet_acts();
+                self.to_desk_composer(ComposeInput::FocusInitial);
+            }
             HoloEvent::Settled => {
+                self.unveil_sheet_acts();
                 self.lend_sidebar();
                 self.look_ahead();
                 // So that Space and Page Down scroll it.
@@ -377,8 +391,13 @@ impl AppModel {
         self.holo.since = on.then(Instant::now);
         self.holo.answer = None;
         self.holo.stepped = false;
-        self.message_view.emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(!on)));
-        self.sync_sheet_acts();
+        self.holo.veiled = on;
+        // On the way in the header stays as it is until the stage has taken
+        // the window over.
+        if !on {
+            self.message_view.emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch_on(true)));
+            self.sync_sheet_acts();
+        }
         if let Some(action) = &self.holo.action {
             action.set_state(&on.to_variant());
         }
@@ -583,18 +602,30 @@ impl AppModel {
     /// The buttons on the sheet of `m`.
     pub(super) fn sheet_acts(&self, m: &Message) -> SheetActs {
         let kind = self.folder_kind(m.account_id, m.folder_id);
-        SheetActs { draft: matches!(kind, Some(FolderKind::Drafts | FolderKind::Templates)), starred: m.starred }
+        SheetActs { draft: matches!(kind, Some(FolderKind::Drafts | FolderKind::Templates)), starred: m.starred, veiled: false }
     }
 
     /// The front sheet's as its message is now. A message that is still to be
     /// sent has its own in the panel.
     fn sync_sheet_acts(&mut self) {
-        let shows = self.holo.on && !self.showing_outbox;
+        let shows = self.holo.on && self.holo.reading && !self.showing_outbox;
         let target = self.reply_target().or_else(|| self.current.as_ref().map(std::borrow::Cow::Borrowed));
-        let acts = target.filter(|_| shows).map(|m| self.sheet_acts(&m));
+        let veiled = self.holo.veiled;
+        let acts = target.filter(|_| shows).map(|m| SheetActs { veiled, ..self.sheet_acts(&m) });
         if acts != self.holo.acts {
             self.holo.acts = acts;
             self.message_view.emit(MessageViewInput::SetSheetActs(acts));
+        }
+    }
+
+    /// The way in is over: the buttons fade in.
+    fn unveil_sheet_acts(&mut self) {
+        if !std::mem::take(&mut self.holo.veiled) {
+            return;
+        }
+        self.sync_sheet_acts();
+        if let Some(stage) = &self.holo.stage {
+            stage.reader_changes(ACTS_MS);
         }
     }
 
