@@ -822,7 +822,10 @@ fn narrow_remote_alert(bar: &gtk::Box, buttons: &gtk::Box) {
             }
         }
     };
-    bar.connect_realize(move |bar| {
+    // Once in the window, not when first drawn: until a message has remote
+    // content the bar is not shown, but the reader still counts its width,
+    // and one row of it drew the whole reader past a phone's edge.
+    bar.connect_root_notify(move |bar| {
         let Some(root) = bar.root() else {
             return;
         };

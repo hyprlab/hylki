@@ -8,6 +8,9 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **Fixed: messages were cut off at a phone's edge until one with remote
+  content had been opened** (#728), in languages with longer labels than
+  English. A message begun before that had its Send button past the edge.
 
 ## 2.4.0 — 2026-12-31
 
