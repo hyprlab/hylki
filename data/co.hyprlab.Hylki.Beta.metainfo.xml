@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.0-beta.7" date="2026-12-31" type="development">
+      <description>
+        <p>Mail with attachments is downloaded once instead of twice. A custom sign-in reaches Microsoft 365 over IMAP, a touchpad swipe turns one month at a time in the calendar, and the attachment reminder knows more German words and five more languages. Its words and the ones added to the spell checker are now lists in Settings.</p>
+      </description>
+    </release>
     <release version="2.4.0-beta.6" date="2026-12-30" type="development">
       <description>
         <p>Contacts of Outlook.com and Microsoft 365 accounts show their names, and saving one keeps its name. Search no longer finds a message by the words of a deleted one, and downloaded mail that was removed frees its space and is not downloaded again. The page a browser sign-in ends on has a new look, and French and German are updated.</p>
