@@ -8,6 +8,7 @@ use crate::worker::compose::build::restore_msgid_case;
 use crate::worker::lane::{related_from_cache, serve_cached_body, thread_summaries_with_members};
 use crate::worker::outbox::{delete_queued, emit_outbox, schedule_send, send_failed};
 use crate::worker::preempt::yield_to_queued_reader;
+use crate::worker::previews::no_previews;
 use crate::worker::{offline_text, MailRequest, WorkerEvent};
 
 impl<E: Emit> ImapWorker<E> {
@@ -215,6 +216,9 @@ impl<E: Emit> ImapWorker<E> {
                 }),
             });
         }
+        if let MailRequest::LoadPreviews { path, uids, .. } = &req {
+            no_previews(path, uids, emit);
+        }
         // The next look finds the old mail (#842).
         if let MailRequest::FindOld { gen, .. } = &req {
             emit(WorkerEvent::OldFound {
@@ -353,6 +357,7 @@ impl<E: Emit> ImapWorker<E> {
                 uid,
                 download: _,
             } => self.on_load_attachments(message_id, path, uid).await,
+            MailRequest::LoadPreviews { path, uids, .. } => self.on_load_previews(path, uids).await,
             MailRequest::SetSeen { path, uid, seen } => self.on_set_seen(path, uid, seen).await,
             MailRequest::SetFlags {
                 path,

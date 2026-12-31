@@ -5,6 +5,7 @@
 //! wall, and one live widget for whichever is in front.
 
 use std::hash::{DefaultHasher, Hash, Hasher};
+use std::ops::Range;
 use std::rc::Rc;
 
 use gtk::prelude::*;
@@ -110,6 +111,8 @@ pub(crate) trait Shelved {
     }
     /// The end of the list is near.
     fn want_more(&self) {}
+    /// These are in view, on the wall or in the list.
+    fn in_view(&self, _seen: Range<usize>) {}
     /// What the panel at the right offers for the one in front.
     fn actions(&self) -> Vec<ActionGroup>;
     /// The menu of one of them.
@@ -202,6 +205,7 @@ impl HoloStage {
         }
         inner.over.set(None);
         inner.browse.forget_pick();
+        inner.browse.seen.replace(0..0);
         self.forget_ahead();
         inner.deeper.update_property(&[gtk::accessible::Property::Label(&lives.words[0])]);
         inner.nearer.update_property(&[gtk::accessible::Property::Label(&lives.words[1])]);

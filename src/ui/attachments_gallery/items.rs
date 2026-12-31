@@ -253,6 +253,21 @@ impl AttachmentsGallery {
         }
     }
 
+    /// Draw one cell of the grid again, the rest and the scroll untouched.
+    pub(super) fn rebuild_cell(&self, at: usize, sender: &ComponentSender<Self>) {
+        let (Some(was), Some(item)) = (self.flow.child_at_index(at as i32), self.item_at(at)) else {
+            return;
+        };
+        let deleting = self.deleting.contains(&key_of(item));
+        let cell = build_cell(at, item, self.cell_width(), deleting, sender);
+        let had_focus = was.has_focus();
+        self.flow.remove(&was);
+        self.flow.insert(&cell, at as i32);
+        if had_focus {
+            cell.grab_focus();
+        }
+    }
+
     fn rebuild_table(&mut self, sender: &ComponentSender<Self>) {
         while let Some(row) = self.table.first_child() {
             self.table.remove(&row);

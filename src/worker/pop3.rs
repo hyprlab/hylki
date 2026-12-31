@@ -22,6 +22,7 @@ use crate::worker::outbox::{
     delete_queued, drop_superseded_outbox, emit_outbox, note_answered, send_failed,
 };
 use crate::worker::pop3::client::Pop3;
+use crate::worker::previews::previewed;
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, files_found};
 use crate::worker::smtp::{send_smtp, smtp_refused};
@@ -244,6 +245,12 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
             } => {
                 self.on_load_attachments(message_id, path, uid, download)
                     .await
+            }
+            MailRequest::LoadPreviews { path, uids, .. } => {
+                for uid in uids {
+                    let raw = pop3_fetch_raw(account, uid).await;
+                    previewed(cache.as_ref(), account_id, &path, uid, raw, emit);
+                }
             }
 
             MailRequest::SetSeen { path, uid, seen } => {

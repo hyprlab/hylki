@@ -24,6 +24,7 @@ pub(super) fn outlives_worker(msg: &AppMsg) -> bool {
 
 pub(super) fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
     match event {
+        WorkerEvent::Previewed { path, uid, items } => AppMsg::Previewed { account_id, folder_path: path, uid, items },
         WorkerEvent::AttachmentsScanned {
             folder_path,
             added,

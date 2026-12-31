@@ -294,6 +294,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 self.on_load_attachments(message_id, path, uid, download)
                     .await
             }
+            MailRequest::LoadPreviews { path, uids, .. } => self.on_load_previews(path, uids).await,
             MailRequest::SetSeen { path, uid, seen } => self.on_set_seen(path, uid, seen).await,
             MailRequest::SetFlags {
                 path,

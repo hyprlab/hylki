@@ -8,6 +8,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::models::KeywordFinding;
 use crate::worker::lane::{related_from_cache, thread_summaries_with_members};
 use crate::worker::outbox::{delete_queued, emit_outbox, send_failed};
+use crate::worker::previews::previewed;
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, files_found};
 use crate::worker::{render_raw, MailRequest, OutgoingMessage, SeenMarks, WorkerEvent};
@@ -57,6 +58,12 @@ impl<E: Fn(WorkerEvent)> LocalWorker<E> {
                 uid,
                 ..
             } => self.on_load_attachments(message_id, path, uid),
+            MailRequest::LoadPreviews { path, uids, .. } => {
+                for uid in uids {
+                    let raw = self.store.read(&path, uid).map_err(|e| e.to_string());
+                    previewed(self.cache.as_ref(), account_id, &path, uid, raw, emit);
+                }
+            }
             MailRequest::ExportRaw {
                 token, path, uid, ..
             } => {

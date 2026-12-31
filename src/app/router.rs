@@ -93,6 +93,8 @@ impl AppModel {
             | AppMsg::Tasks(..)) => self.on_side_panel(msg),
             msg @ (AppMsg::ShowAttachments
             | AppMsg::GalleryFetch { .. }
+            | AppMsg::GalleryPreviews { .. }
+            | AppMsg::Previewed { .. }
             | AppMsg::AttachmentsScanned { .. }
             | AppMsg::GalleryLoad(..)
             | AppMsg::OpenAttachmentMessage { .. }) => self.on_gallery(msg),

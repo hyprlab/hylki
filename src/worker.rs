@@ -42,6 +42,7 @@ mod outbox;
 mod pop3;
 mod preempt;
 mod preview;
+mod previews;
 mod reconcile;
 mod render;
 pub(crate) mod send_journal;

@@ -84,7 +84,7 @@ pub(super) async fn load_messages_retry(
 /// Run a read on the session, and once more on a fresh login if it fails
 /// (typically a server-dropped idle connection). On success the (possibly
 /// new) session is stored back; on failure it is dropped.
-async fn with_one_retry<T>(
+pub(super) async fn with_one_retry<T>(
     session: &mut Option<ImapSession>,
     account: &AccountConfig,
     mut read: impl AsyncFnMut(&mut ImapSession) -> Result<T, async_imap::error::Error>,

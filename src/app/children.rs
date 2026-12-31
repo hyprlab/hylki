@@ -234,6 +234,7 @@ fn gallery_output_msg(out: GalleryOutput) -> AppMsg {
             folder_path,
             uid,
         },
+        GalleryOutput::Previews { account_id, folder_path, uids } => AppMsg::GalleryPreviews { account_id, folder_path, uids },
         GalleryOutput::DeleteFromServer {
             account_id,
             folder_path,

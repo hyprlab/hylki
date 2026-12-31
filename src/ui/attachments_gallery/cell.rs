@@ -10,7 +10,7 @@ use crate::models::GalleryItem;
 
 use super::labels::folder_label;
 use super::{
-    icon_color_class, icon_for, spawn_thumbnail_render, thumbnail_spinner, thumbnail_texture,
+    icon_color_class, icon_for, spawn_thumbnail_render, thumbnail_texture,
     AttachmentsGallery, GalleryInput, RatioBox, Thumbnail,
 };
 
@@ -86,8 +86,9 @@ pub(super) fn build_cell(
     child.upcast()
 }
 
-/// A cell's picture: the thumbnail when it is ready, a spinner while a
-/// worker renders it (replaced in place when it lands), else the type icon.
+/// A cell's picture: the thumbnail once it is ready, and until then, or if
+/// there is none, the type icon. That was there while the file was on its way
+/// too, so that each card changes once and not twice.
 fn thumbnail(item: &GalleryItem) -> gtk::Box {
     let thumb_holder = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     thumb_holder.add_css_class("gallery-thumb");
@@ -102,7 +103,7 @@ fn thumbnail(item: &GalleryItem) -> gtk::Box {
         Thumbnail::Ready(tex) => thumb_holder.append(&gallery_picture(&tex)),
         Thumbnail::Fallback => thumb_holder.append(&gallery_icon(&item.name)),
         Thumbnail::Pending => {
-            thumb_holder.append(&thumbnail_spinner());
+            thumb_holder.append(&gallery_icon(&item.name));
             let holder = thumb_holder.downgrade();
             let name = item.name.clone();
             let data = item.data.clone().unwrap_or_default();

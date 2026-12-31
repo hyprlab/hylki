@@ -639,6 +639,18 @@ Sushi is a package of the system: `sushi` in Fedora and Arch, `gnome-sushi`
 in Debian and Ubuntu. The Flatpak reaches it on the session bus as
 `org.gnome.NautilusPreviewer`.
 
+### Previews in Attachments
+
+The pictures and PDFs in **Attachments** show what is in them. A file that is not
+on the computer yet is fetched once its thumbnail comes into view, with those a
+little further on after that, and the icon of its kind stands in for it until it
+is there. A file over 6 MB keeps the icon until you open it. The list view has
+no thumbnails, so it fetches nothing. What is fetched is
+kept as if you had opened it (see [Storage](#storage)), but nothing is marked
+read. Offline, and on a metered connection when Settings asks to
+[save data there](#offline-and-metered-connections), only files that are already on
+the computer have a preview.
+
 ### File versions in Attachments
 
 **Group file versions**, the switch under the sort order, or without the
@@ -4261,8 +4273,8 @@ Importance** quick filter lists only mail marked high.
 
 ### Storage
 
-Messages and attachments that have been opened, or fetched ahead for the
-newest mail in each folder, are kept on the computer so they open at once and
+Messages and attachments that have been opened, fetched ahead for the newest
+mail in each folder, or shown in Attachments, are kept on the computer so they open at once and
 offline. **Settings → System → Storage** shows what they take up.
 **Remove…** clears them all; **Keep downloaded mail** (Always, a year, 90 days
 or 30 days) removes older ones a couple of minutes after Hylki starts and
@@ -4305,8 +4317,8 @@ Refresh then tries the servers anyway for a minute.
 **Settings → General → Save data on metered connections**, on by default,
 holds back the work done ahead of you while the connection is metered:
 downloading the newest messages and attachments, indexing older mail for
-search, watching folders other than the Inbox, and fetching sender logos and
-Gravatar pictures. New mail still arrives, and whatever you open is
+search, previews in Attachments, watching folders other than the Inbox, and
+fetching sender logos and Gravatar pictures. New mail still arrives, and whatever you open is
 fetched. It all resumes once the connection is no longer metered. Stored as
 `metered_save_data` in `privacy.toml`.
 

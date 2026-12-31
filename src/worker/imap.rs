@@ -59,6 +59,7 @@ mod namespace;
 mod offline;
 mod prefetch;
 mod preview_fetch;
+mod previews;
 mod retry;
 pub(super) mod send;
 mod server_search;
@@ -288,6 +289,8 @@ struct ImapWorker<E> {
     /// interrupted. Counted from the idle ladder, after queued reader
     /// requests.
     sweep_due: bool,
+    /// When files were last brought for the gallery's screen.
+    previewed_at: Option<Instant>,
     folder_refresh_due: bool,
     /// Set after prefetching; triggers one re-sync (to catch mail that
     /// arrived while the connection was busy) before settling into the long

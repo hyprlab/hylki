@@ -265,6 +265,10 @@ pub(super) async fn run_mock(
                     text: Some(text),
                 });
             }
+            // The app has the demo's files (`AppModel::ask_previews`).
+            MailRequest::LoadPreviews { path, uids, .. } => {
+                crate::worker::previews::no_previews(&path, &uids, &emit)
+            }
             MailRequest::LoadAttachments {
                 message_id,
                 ref path,

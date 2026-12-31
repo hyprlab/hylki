@@ -5,7 +5,7 @@
 //! the same reads, though no mutation. The count the Empty Trash question
 //! asks for overtakes queued list syncs and refresh ticks, and interrupts
 //! nothing. So does a move, a delete or an erase, with the `Settle` behind
-//! it.
+//! it, and so do the files the gallery shows.
 
 use tokio::sync::mpsc;
 
@@ -71,9 +71,16 @@ fn takes_mail_out(req: &MailRequest) -> bool {
     )
 }
 
+/// The files behind the cards on the gallery's screen. They pass the lists,
+/// and the scan that describes the whole archive, a folder at a time. Whoever
+/// opens a message goes before them.
+fn is_previews(req: &MailRequest) -> bool {
+    matches!(req, MailRequest::LoadPreviews { .. })
+}
+
 /// What moves up the queue past the list syncs and refresh ticks before it.
 fn jumps_queue(req: &MailRequest) -> bool {
-    goes_first(req) || is_empty_count(req) || takes_mail_out(req)
+    goes_first(req) || is_empty_count(req) || takes_mail_out(req) || is_previews(req)
 }
 
 /// A folder list fetch: work the reader's loads may go ahead of.
@@ -91,13 +98,17 @@ fn is_list_load(req: &MailRequest) -> bool {
 /// So are the star, read and tag checks of a view: they change flags in the
 /// index, never what a body fetch returns, and one queued behind a run of
 /// drafts fetched ahead kept a message on its spinner for 100 s (#680).
+/// And so are the gallery's scan of the archive, which only describes what
+/// messages hold, and the files it shows.
 fn can_yield_to_reader(req: &MailRequest) -> bool {
     is_list_load(req)
+        || is_previews(req)
         || matches!(
             req,
             MailRequest::RefreshUnread
                 | MailRequest::RefreshFlags { .. }
                 | MailRequest::RefreshKeywords { .. }
+                | MailRequest::ScanAttachments { .. }
                 | MailRequest::ExportRaw {
                     for_reader: false,
                     ..
@@ -168,7 +179,9 @@ fn may_overtake(reader: &MailRequest, ahead: &MailRequest) -> bool {
 /// draft's bytes fetched for a move to another account among them, keeps
 /// its place before it.
 fn overtakes(req: &MailRequest, ahead: &MailRequest) -> bool {
-    if takes_mail_out(req) {
+    if is_previews(req) {
+        !is_previews(ahead) && can_yield_to_reader(ahead)
+    } else if takes_mail_out(req) {
         is_list_load(ahead)
             || matches!(
                 ahead,

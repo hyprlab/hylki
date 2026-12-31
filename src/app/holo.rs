@@ -282,6 +282,9 @@ impl AppModel {
             HoloEvent::Open(key) if !self.mail_on_screen() => self.open_guest(key),
             HoloEvent::Tiles(range) if !self.mail_on_screen() => self.on_guest_tiles(range),
             HoloEvent::Mails if !self.mail_on_screen() => {}
+            HoloEvent::InView(seen) => {
+                self.with_shelf(|s| s.in_view(seen));
+            }
             HoloEvent::Step(delta) => {
                 self.holo.ahead.heading = delta.signum();
                 self.message_list.emit(MessageListInput::StepConversation(delta));

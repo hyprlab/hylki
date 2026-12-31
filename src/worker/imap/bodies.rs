@@ -71,7 +71,7 @@ pub(super) async fn load_source(
 /// it: `BODY[]` or `RFC822` as asked, or the header and text as two items,
 /// which is what a server that will not hand over `BODY[]` (#226) can
 /// still be asked for, joined back into one message.
-fn raw_of(f: &Fetch) -> Option<Vec<u8>> {
+pub(super) fn raw_of(f: &Fetch) -> Option<Vec<u8>> {
     if let Some(b) = f.body() {
         return Some(b.to_vec());
     }

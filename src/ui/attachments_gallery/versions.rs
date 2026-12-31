@@ -138,7 +138,7 @@ impl AttachmentsGallery {
     }
 
     /// Draw one row of the table again, the rest and the scroll untouched.
-    fn rebuild_row(&self, index: usize, sender: &ComponentSender<Self>) {
+    pub(super) fn rebuild_row(&self, index: usize, sender: &ComponentSender<Self>) {
         if !self.view_table {
             return;
         }

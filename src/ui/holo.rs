@@ -110,6 +110,8 @@ pub(crate) enum HoloEvent {
     /// The wall of all messages wants to know what is on the list, and is to
     /// be told as that changes, or needs it no more.
     Browse(bool),
+    /// These of the list are in view now, in the list or on the wall.
+    InView(std::ops::Range<usize>),
     /// It wants these of the list, counted in conversations.
     Tiles(std::ops::Range<usize>),
     /// The messages are to hang in a list, or to stand in a stack.

@@ -6,6 +6,7 @@ use tokio::sync::mpsc;
 
 use crate::cache::Cache;
 use crate::models::{FolderKind, Message};
+use crate::worker::previews::{no_previews, serve_previews};
 use crate::worker::{MailRequest, WorkerEvent};
 
 /// The fast lane in front of an account's worker: everything the disk cache
@@ -167,6 +168,14 @@ fn answer_from_cache(
                     download,
                 })
             }
+        }
+        MailRequest::LoadPreviews { path, mut uids, download } => {
+            serve_previews(c, account_id, &path, &mut uids, emit);
+            if !download {
+                no_previews(&path, &uids, emit);
+                uids.clear();
+            }
+            (!uids.is_empty()).then_some(MailRequest::LoadPreviews { path, uids, download })
         }
         MailRequest::LoadRelated { message_id, ids }
             if protocol != Some(crate::config::Protocol::Pop3) =>

@@ -30,6 +30,10 @@ const ASK: usize = 30;
 const BUDGET: Duration = Duration::from_millis(6);
 /// The message picked is waited for this long before the wall goes.
 const PATIENCE: Duration = Duration::from_millis(900);
+/// Those in view count once they have kept still for so long, or if nothing
+/// was told for this long.
+const STILL: Duration = Duration::from_millis(110);
+const UNTOLD: Duration = Duration::from_millis(450);
 /// A notch of the wheel, in rows.
 const NOTCH: f64 = 0.55;
 
@@ -40,6 +44,11 @@ pub(super) struct Browse {
     pub(super) hint: gtk::Label,
     /// Which of the controls that is for, as the layout counts them.
     pub(super) hinted: std::cell::Cell<usize>,
+    /// Those in view, as the app was last told, and when; and those that are,
+    /// since when.
+    pub(super) seen: std::cell::RefCell<Range<usize>>,
+    told_at: std::cell::Cell<Option<Instant>>,
+    seeing: std::cell::RefCell<Option<(Range<usize>, Instant)>>,
     /// Tiles asked for and not come yet.
     asked: std::cell::RefCell<Range<usize>>,
     /// The message picked, and since when.
@@ -69,6 +78,9 @@ impl Browse {
             hint,
             hinted: std::cell::Cell::new(2),
             bar,
+            seen: Default::default(),
+            told_at: Default::default(),
+            seeing: Default::default(),
             asked: Default::default(),
             picked: Default::default(),
             at: Default::default(),
@@ -139,6 +151,7 @@ impl HoloStage {
     fn leave_list(&self) {
         *self.0.wall.borrow_mut() = Wall::default();
         self.0.browse.bar.set_visible(false);
+        self.0.browse.seen.replace(0..0);
         self.0.browse.asked.replace(0..0);
         self.0.browse.picked.set(None);
         self.with_painter(|p| {
@@ -293,6 +306,31 @@ impl HoloStage {
         (plan.visible(at, wall.total, 0.0), plan.visible(at, wall.total, beyond))
     }
 
+    /// Tell the app which are in view once those are others, but not of all
+    /// that only fly past. Whether it still is to be told.
+    pub(super) fn tell_seen(&self, seen: &Range<usize>) -> bool {
+        let browse = &self.0.browse;
+        if seen.is_empty() || *browse.seen.borrow() == *seen {
+            return false;
+        }
+        let since = {
+            let mut seeing = browse.seeing.borrow_mut();
+            match &*seeing {
+                Some((was, since)) if was == seen => *since,
+                _ => seeing.insert((seen.clone(), Instant::now())).1,
+            }
+        };
+        let first = browse.seen.borrow().is_empty();
+        let late = browse.told_at.get().is_none_or(|at| at.elapsed() > UNTOLD);
+        if !first && !late && since.elapsed() < STILL {
+            return true;
+        }
+        browse.seen.replace(seen.clone());
+        browse.told_at.set(Some(Instant::now()));
+        self.emit(HoloEvent::InView(seen.clone()));
+        false
+    }
+
     /// Ask for tiles that are not known, those in view first.
     pub(super) fn ask_tiles(&self, seen: &Range<usize>, all: &Range<usize>) -> bool {
         if !self.0.browse.asked.borrow().is_empty() {
@@ -414,6 +452,7 @@ impl HoloStage {
             }
             return (draw || swinging || showed, false);
         }
+        let untold = self.tell_seen(&seen);
         let asking = self.ask_tiles(&seen, &all);
         self.ask_mails(&seen);
         let (set, more) = self.set_thumbs(&plan, &seen, &all);
@@ -427,7 +466,7 @@ impl HoloStage {
             }
         }
         let moving = inner.wall.borrow().moving();
-        (draw || swinging, asking || more || moving || inner.browse.picked.get().is_some())
+        (draw || swinging, asking || untold || more || moving || inner.browse.picked.get().is_some())
     }
 
     /// The wall goes once the stack is where the message picked puts it, and

@@ -8,12 +8,14 @@ use crate::ui::attachments_gallery::{GalleryAccount, GalleryFolder, GalleryInput
 use crate::ui::message_list::MessageListInput;
 use crate::worker::MailRequest;
 
+use super::demo::demo_mode;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::AppModelWidgets;
 
-/// Largest cached attachment whose bytes ride along with a gallery page, so a
-/// thumbnail or preview is instant. Anything bigger is fetched when opened.
+/// Largest cached attachment whose bytes ride along with the versions of a
+/// file. A page has none: the gallery asks for the files that are on screen,
+/// which are read away from the main thread.
 const GALLERY_DATA_CAP: i64 = 6 * 1024 * 1024;
 
 impl AppModel {
@@ -87,6 +89,19 @@ impl AppModel {
         }
     }
 
+    /// Have the files of these messages come for their pictures.
+    fn ask_previews(&self, account_id: u32, path: String, uids: Vec<u32>) {
+        if let Some(cache) = self.cache.as_ref().filter(|_| demo_mode()) {
+            for uid in uids {
+                let items = cache.load_attachments(account_id, &path, uid);
+                self.gallery.emit(GalleryInput::Previewed { account_id, path: path.clone(), uid, items });
+            }
+            return;
+        }
+        let download = !crate::desktop::power::saving_data();
+        self.send_to(account_id, MailRequest::LoadPreviews { path, uids, download });
+    }
+
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_gallery(&mut self, msg: AppMsg) {
         match msg {
@@ -127,6 +142,14 @@ impl AppModel {
                     },
                 );
                 self.gallery.emit(GalleryInput::SetFetching(true));
+            }
+
+            AppMsg::GalleryPreviews { account_id, folder_path, uids } => self.ask_previews(account_id, folder_path, uids),
+
+            AppMsg::Previewed { account_id, folder_path: path, uid, items } => {
+                if self.showing_gallery {
+                    self.gallery.emit(GalleryInput::Previewed { account_id, path, uid, items });
+                }
             }
 
             AppMsg::AttachmentsScanned {
@@ -171,7 +194,7 @@ impl AppModel {
                     sort: req.sort,
                     limit: req.limit,
                     offset: req.offset,
-                    data_cap: GALLERY_DATA_CAP,
+                    data_cap: if req.versions_of.is_some() { GALLERY_DATA_CAP } else { 0 },
                     group_versions: req.group_versions,
                 };
                 if let Some(key) = req.versions_of {

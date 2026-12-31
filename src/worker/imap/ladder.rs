@@ -2,6 +2,8 @@
 //! waiting, in priority order. Each rung does one bounded piece of work and
 //! returns, so the next request is never kept waiting for long.
 
+use std::time::Duration;
+
 use super::backfill::{restore_interrupted_backfill, run_one_backfill, run_one_refs_repair};
 use super::connect::connect_and_list;
 use super::folders::refresh_folder_names;
@@ -18,6 +20,9 @@ use super::watch::watch_changed_folders;
 use super::{Emit, ImapWorker, UNREAD_SWEEP_MIN};
 use crate::worker::preempt::interrupt_read_for_reader;
 use crate::worker::{MailRequest, WorkerEvent};
+
+/// How long nothing else is begun after files were brought for the gallery.
+const NEXT_PREVIEWS: Duration = Duration::from_millis(600);
 
 /// What a rung of the idle ladder came back with.
 pub(super) enum Idle {
@@ -38,6 +43,13 @@ impl<E: Emit> ImapWorker<E> {
     /// download (#536), the IDLE resync, IDLE
     /// itself, and otherwise a plain wait for the next request.
     pub(super) async fn idle(&mut self) -> Idle {
+        // Whoever scrolls through the gallery asks for the next files in a
+        // moment: a large message begun now would be in their way.
+        if let Some(left) = self.previewed_at.take().and_then(|at| NEXT_PREVIEWS.checked_sub(at.elapsed())) {
+            if let Ok(next) = tokio::time::timeout(left, self.rx.recv()).await {
+                return next.map_or(Idle::Stop, Idle::Request);
+            }
+        }
         // Offline, the queues keep for when the network is back; on
         // a metered connection the work done ahead of the user waits
         // for an unmetered one (#442).

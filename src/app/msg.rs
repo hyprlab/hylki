@@ -171,6 +171,19 @@ pub(crate) enum AppMsg {
         folder_path: String,
         uid: u32,
     },
+    /// It shows files of these messages and has no pictures of them.
+    GalleryPreviews {
+        account_id: u32,
+        folder_path: String,
+        uids: Vec<u32>,
+    },
+    /// The files of one of those, or none if they could not be had.
+    Previewed {
+        account_id: u32,
+        folder_path: String,
+        uid: u32,
+        items: Vec<Attachment>,
+    },
     /// A chunk of a folder's attachments was described by the scan.
     AttachmentsScanned {
         account_id: u32,

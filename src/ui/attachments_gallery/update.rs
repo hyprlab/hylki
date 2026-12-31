@@ -18,7 +18,7 @@ impl AttachmentsGallery {
     /// next offset appends to it.
     pub(super) fn on_page(
         &mut self,
-        items: Vec<GalleryItem>,
+        mut items: Vec<GalleryItem>,
         total: u32,
         offset: u32,
         sender: &ComponentSender<Self>,
@@ -26,7 +26,11 @@ impl AttachmentsGallery {
         let was = self.previewed();
         if offset == 0 {
             // The first page of a fresh query replaces everything.
+            self.keep_files(&mut items);
             self.all_items = items;
+            if self.all_items.is_empty() {
+                self.coming = Default::default();
+            }
         } else if offset as usize == self.all_items.len() {
             self.all_items.extend(items);
         } else {
@@ -59,22 +63,7 @@ impl AttachmentsGallery {
         items: Vec<crate::models::Attachment>,
         sender: &ComponentSender<Self>,
     ) {
-        let mut touched = false;
-        let versions = self.versions.lists.values_mut().flatten();
-        for row in self.all_items.iter_mut().chain(versions).filter(|i| {
-            i.account_id == account_id && i.folder_path == path && i.uid == uid && i.data.is_none()
-        }) {
-            // Match on the name rather than the index: the scan numbers
-            // parts as the server describes them and the fetch numbers
-            // them as the parser finds them, which need not agree.
-            if let Some(found) = items.iter().find(|a| a.name == row.name) {
-                row.data = Some(found.data.clone());
-                row.size = found.data.len() as u64;
-                row.downloaded = true;
-                touched = true;
-            }
-        }
-        if touched {
+        if !self.fill(&(account_id, path, uid), &items).is_empty() {
             self.rebuild_view(sender);
             if self.preview.is_some() {
                 self.staged.hold();

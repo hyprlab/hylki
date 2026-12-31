@@ -80,6 +80,10 @@
   had when you exit.
 - **New: from an icon to its settings.** Right-click **Calendars**, **Contacts** or
   **Holo Mode** in the sidebar to go to its page in Settings.
+- **New: previews in Attachments for files you have not opened.** Pictures and PDFs
+  showed only an icon until their message had been opened once. Now they are fetched
+  as they scroll into view, up to 6 MB each, and kept on the computer. On a metered
+  connection they wait, unless you turned that off.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the
   whole message, left it no margin and still ran out of view. It wraps now, in

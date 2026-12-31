@@ -96,6 +96,7 @@ impl<E: Emit> ImapWorker<E> {
             sweep_baseline: HashMap::new(),
             sweep_pending: Vec::new(),
             sweep_due: true,
+            previewed_at: None,
             folder_refresh_due: false,
             pending_resync: false,
             use_envelope,

@@ -17,6 +17,7 @@ use crate::i18n::i18n;
 use crate::models::{GalleryItem, GallerySort};
 
 mod cell;
+mod coming;
 mod items;
 mod labels;
 mod lightbox;
@@ -39,7 +40,7 @@ pub(crate) use msg::{FileKey, GalleryInput, GalleryOutput, GalleryRequest};
 use crate::ui::attachment_io::open_bytes;
 use crate::ui::thumbnails::{
     icon_color_class, icon_for, is_pdf_name, lightbox_pdf_texture, spawn_thumbnail_render,
-    texture_from, thumb_cache_key, thumbnail_spinner, thumbnail_texture, Thumbnail, PDF_PREVIEWS,
+    texture_from, thumb_cache_key, thumbnail_texture, Thumbnail, PDF_PREVIEWS,
 };
 use ratio_box::RatioBox;
 pub(crate) use scope::{GalleryAccount, GalleryFolder};
@@ -146,6 +147,8 @@ pub(crate) struct AttachmentsGallery {
     version_bar: lightbox::VersionBar,
     /// The lightbox as Holo Mode takes it onto its front sheet.
     staged: staged::Staged,
+    /// The files on their way for what is on screen.
+    coming: coming::Coming,
 }
 
 #[relm4::component(pub(crate))]
@@ -829,6 +832,7 @@ impl Component for AttachmentsGallery {
             versions: versions::Versions::load(),
             version_bar: lightbox::VersionBar::new(&sender),
             staged: staged::Staged::new(&sender),
+            coming: Default::default(),
         };
         let flow = &model.flow;
         let table = &model.table;
@@ -838,6 +842,7 @@ impl Component for AttachmentsGallery {
         side::wire(&widgets);
         phone::wire(&widgets, &sender);
         model.staged.wire(&widgets);
+        coming::wire(&widgets, &sender);
         lightbox::wire(
             &widgets.preview_picture,
             &widgets.preview_ground,
@@ -936,7 +941,10 @@ impl Component for AttachmentsGallery {
             GalleryInput::Next => self.step(1, &sender),
             GalleryInput::Staged { on, seen } => self.on_staged(on, seen, widgets, &sender),
             GalleryInput::Picked(i) => self.on_picked(i, &sender),
-            GalleryInput::Thumbnail(key, there) => self.on_thumbnail(key, there),
+            GalleryInput::Thumbnail(key, under) => self.on_thumbnail(key, under),
+            GalleryInput::InView(seen) => self.on_in_view(seen),
+            GalleryInput::Look => self.look(),
+            GalleryInput::Previewed { account_id, path, uid, items } => self.on_previewed((account_id, path, uid), &items, &sender),
             // There it stays.
             GalleryInput::ClosePreview if self.staged.on => return,
             GalleryInput::ClosePreview => {
@@ -963,6 +971,7 @@ impl Component for AttachmentsGallery {
             GalleryInput::ShowcaseSearch(text) => self.on_showcase_search(text, widgets),
             GalleryInput::ShowcaseFolders => self.on_showcase_folders(widgets),
         }
+        self.bring(&sender);
         self.sync_version_bar();
         self.update_view(widgets, sender.clone());
         self.tell_stage(&sender);

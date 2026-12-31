@@ -18,6 +18,7 @@ use crate::worker::jmap::push::{jmap_deliver_body, serve_cached};
 use crate::worker::jmap::wire::{
     args, call, jmap_call, jmap_session, jmap_storage_quota, CAP_CORE, CAP_MAIL, CAP_QUOTA,
 };
+use crate::worker::previews::{no_previews, previewed};
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::{blocking, WorkerEvent};
 
@@ -428,6 +429,18 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 "Could not load attachments: {e}",
                 &[("e", &e)],
             ))),
+        }
+    }
+
+    /// The files of messages the gallery shows.
+    pub(super) async fn on_load_previews(&mut self, path: String, uids: Vec<u32>) {
+        let Some(s) = jmap_session(&self.account, &mut self.state, &|_| {}).await else {
+            no_previews(&path, &uids, &self.emit);
+            return;
+        };
+        for uid in uids {
+            let raw = jmap_fetch_raw(&s, &mut self.state, &path, uid).await;
+            previewed(self.cache.as_ref(), self.account_id, &path, uid, raw, &self.emit);
         }
     }
 

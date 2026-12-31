@@ -43,8 +43,21 @@ pub(crate) enum GalleryInput {
     Staged { on: bool, seen: bool },
     /// A file was picked there.
     Picked(usize),
-    /// The thumbnail of a file on its wall was drawn, or could not be.
-    Thumbnail((u32, u32), bool),
+    /// The thumbnail of a file on its wall was drawn and is kept under this
+    /// number, or could not be.
+    Thumbnail((u32, u32), Option<u64>),
+    /// These of the list are on its screen.
+    InView(std::ops::Range<usize>),
+    /// The grid or the table was scrolled, or filled.
+    Look,
+    /// The files of a message came for their pictures; none if they could
+    /// not be had.
+    Previewed {
+        account_id: u32,
+        path: String,
+        uid: u32,
+        items: Vec<crate::models::Attachment>,
+    },
     /// The window went into the phone layout, or out of it (#728).
     Phone(bool),
     /// The search and the footer's controls move to the sidebar (beside
@@ -204,6 +217,13 @@ pub(crate) enum GalleryOutput {
         account_id: u32,
         folder_path: String,
         uid: u32,
+    },
+    /// Bring the files of these messages, which are on screen: each is
+    /// answered with [`GalleryInput::Previewed`].
+    Previews {
+        account_id: u32,
+        folder_path: String,
+        uids: Vec<u32>,
     },
     /// Take an attachment out of its message on the server (#289); the app
     /// asks first.

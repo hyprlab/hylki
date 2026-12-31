@@ -125,6 +125,15 @@ pub(crate) enum MailRequest {
         uid: u32,
         download: bool,
     },
+    /// The files of messages of one folder, for their pictures in the gallery.
+    /// Each message is answered with a [`WorkerEvent::Previewed`] as it comes,
+    /// one that could not be had too. Without `download` only those on this
+    /// computer are.
+    LoadPreviews {
+        path: String,
+        uids: Vec<u32>,
+        download: bool,
+    },
     /// Mark a message as spam: tag `$Junk` (so the server filter can learn) and
     /// move it to the Junk folder.
     MarkSpam {
@@ -550,6 +559,13 @@ pub(crate) enum KeyringRead {
 #[allow(clippy::large_enum_variant)]
 #[derive(Debug)]
 pub(crate) enum WorkerEvent {
+    /// The files of a message [`MailRequest::LoadPreviews`] asked for; none if
+    /// they could not be had.
+    Previewed {
+        path: String,
+        uid: u32,
+        items: Vec<crate::models::Attachment>,
+    },
     /// A batch of a folder's attachments was described (not downloaded).
     /// `remaining` is how many of its messages are still unscanned.
     AttachmentsScanned {

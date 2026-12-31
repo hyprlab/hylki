@@ -697,3 +697,37 @@ fn a_body_overtakes_a_sweeps_chunks() {
         Some(MailRequest::SetFlags { ref uids, .. }) if uids[0] == 500
     ));
 }
+
+/// The gallery's pictures go before the lists and the scan of the archive,
+/// but never before the message someone opened, nor before a move.
+#[test]
+fn files_for_the_gallery_pass_the_scan_and_yield_to_the_reader() {
+    let previews = |uid: u32| MailRequest::LoadPreviews {
+        path: "INBOX".into(),
+        uids: vec![uid],
+        download: true,
+    };
+    let scan = || MailRequest::ScanAttachments { folder_path: "Archive".into() };
+    let (tx, mut rx) = mpsc::unbounded_channel();
+    for req in [move_of(7), scan(), previews(1), previews(2), body()] {
+        tx.send(req).unwrap();
+    }
+    let mut backlog = std::collections::VecDeque::new();
+    let first = reorder_reader_loads(scan(), &mut rx, &mut backlog);
+    assert!(matches!(first, MailRequest::LoadBody { .. }));
+    let what: Vec<&str> = backlog
+        .iter()
+        .map(|r| match r {
+            MailRequest::ScanAttachments { .. } => "scan",
+            MailRequest::MoveMessage { .. } => "move",
+            MailRequest::LoadPreviews { .. } => "files",
+            _ => "other",
+        })
+        .collect();
+    assert_eq!(what, ["scan", "move", "files", "files", "scan"]);
+    let asked: Vec<u32> = backlog
+        .iter()
+        .filter_map(|r| if let MailRequest::LoadPreviews { uids, .. } = r { Some(uids[0]) } else { None })
+        .collect();
+    assert_eq!(asked, vec![1, 2], "in the order they were asked for");
+}

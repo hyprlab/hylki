@@ -13,6 +13,7 @@ use crate::worker::graph::messages::graph_old_ids;
 use crate::worker::graph::ops::graph_fetch_raw;
 use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
+use crate::worker::previews::previewed;
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, files_found};
 use crate::worker::{blocking, render_raw, WorkerEvent};
@@ -376,6 +377,15 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 "Could not load attachments: {e}",
                 &[("e", &(e).to_string())],
             ))),
+        }
+    }
+
+    /// The files of messages the gallery shows.
+    pub(super) async fn on_load_previews(&mut self, path: String, uids: Vec<u32>) {
+        let quiet = |_: WorkerEvent| {};
+        for uid in uids {
+            let raw = graph_fetch_raw(&self.account, &mut self.state, &path, uid, &quiet).await;
+            previewed(self.cache.as_ref(), self.account_id, &path, uid, raw, &self.emit);
         }
     }
 

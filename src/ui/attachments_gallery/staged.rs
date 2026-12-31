@@ -4,6 +4,7 @@
 
 use std::cell::RefCell;
 use std::collections::HashMap;
+use std::ops::Range;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -80,6 +81,15 @@ impl Staged {
         self.on
     }
 
+    /// A file is here again: if its thumbnail is not, it is drawn anew.
+    pub(super) fn came(&self, item: &GalleryItem) {
+        let mut drawn = self.drawn.borrow_mut();
+        let key = sheet_key(item);
+        if matches!(drawn.get(&key), Some(Drawn::Under(under)) if known_thumbnail(*under).is_none()) {
+            drawn.remove(&key);
+        }
+    }
+
     /// The file in front is about to be another, or to look different.
     pub(super) fn hold(&self) {
         if self.on {
@@ -139,15 +149,8 @@ impl AttachmentsGallery {
         }
     }
 
-    pub(super) fn on_thumbnail(&self, key: Key, there: bool) {
-        let under = self.item_of(key).and_then(|i| i.data.as_ref()).map(|d| thumb_cache_key(d));
-        let drawn = under.filter(|_| there).map_or(Drawn::Never, Drawn::Under);
-        self.staged.drawn.borrow_mut().insert(key, drawn);
-    }
-
-    fn item_of(&self, key: Key) -> Option<&GalleryItem> {
-        let at = self.staged.keys.borrow().iter().position(|k| *k == key)?;
-        self.item_at(at)
+    pub(super) fn on_thumbnail(&self, key: Key, under: Option<u64>) {
+        self.staged.drawn.borrow_mut().insert(key, under.map_or(Drawn::Never, Drawn::Under));
     }
 
     /// The file on the sheet, for after the list has changed.
@@ -197,7 +200,6 @@ impl AttachmentsGallery {
     }
 
     fn picture(&self, item: &GalleryItem) -> Option<gdk::Texture> {
-        let data = item.data.as_ref()?;
         let key = sheet_key(item);
         let drawn = self.staged.drawn.borrow().get(&key).copied();
         let there = match drawn {
@@ -208,13 +210,14 @@ impl AttachmentsGallery {
         if there.is_some() {
             return there;
         }
+        let data = item.data.as_ref()?;
         let (now, picture) = match thumbnail_texture(&item.name, data) {
             Thumbnail::Ready(picture) => (Drawn::Under(thumb_cache_key(data)), Some(picture)),
             Thumbnail::Fallback => (Drawn::Never, None),
             Thumbnail::Pending => {
-                let input = self.staged.input.clone();
+                let (input, under) = (self.staged.input.clone(), thumb_cache_key(data));
                 spawn_thumbnail_render(&item.name, data.clone(), move |picture| {
-                    let _ = input.send(GalleryInput::Thumbnail(key, picture.is_some()));
+                    let _ = input.send(GalleryInput::Thumbnail(key, picture.map(|_| under)));
                 });
                 (Drawn::Waits, None)
             }
@@ -283,7 +286,8 @@ impl Shelved for AttachmentsGallery {
     fn mark_at(&self, index: usize) -> u64 {
         let drawn = self.key_at(index).and_then(|k| self.staged.drawn.borrow().get(&k).copied());
         let drawn = drawn.filter(|d| !matches!(d, Drawn::Waits));
-        self.item_at(index).map_or(0, |i| mark_of((&i.name, i.size, i.data.is_some(), drawn)))
+        // Once there is a thumbnail the file itself can come and go.
+        self.item_at(index).map_or(0, |i| mark_of((&i.name, i.size, drawn, drawn.is_none() && i.data.is_some())))
     }
 
     fn page_at(&self, index: usize) -> Option<Page> {
@@ -324,6 +328,10 @@ impl Shelved for AttachmentsGallery {
 
     fn want_more(&self) {
         let _ = self.staged.input.send(GalleryInput::LoadMore);
+    }
+
+    fn in_view(&self, seen: Range<usize>) {
+        let _ = self.staged.input.send(GalleryInput::InView(seen));
     }
 
     fn actions(&self) -> Vec<ActionGroup> {

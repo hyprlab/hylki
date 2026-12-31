@@ -353,6 +353,12 @@ impl HoloStage {
             draw |= self.point_at_slip();
         }
         let (seen, all) = self.slips_wanted(&column);
+        let walled = self.0.wall.borrow().shows();
+        let clear = {
+            let wall = self.0.wall.borrow();
+            column.clear(listing.reel.borrow().rests_at(wall.open, wall.total, &column), wall.total)
+        };
+        let untold = !walled && self.tell_seen(&clear);
         let asking = self.ask_tiles(&seen, &all);
         let (set, more) = self.set_slips(&column, &seen, &all);
         draw |= set | self.with_painter(|p| p.bring_slips(ms)).unwrap_or(false);
@@ -362,7 +368,7 @@ impl HoloStage {
             self.show_controls();
         }
         let moving = listing.reel.borrow().moving();
-        (draw || swinging, asking || more || moving || listing.stows.get().is_some())
+        (draw || swinging, asking || untold || more || moving || listing.stows.get().is_some())
     }
 
     /// The slips in view, and those there is a use for soon.

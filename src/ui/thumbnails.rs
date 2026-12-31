@@ -82,8 +82,8 @@ impl TextureCache {
     }
 }
 
-/// Pixel bytes the thumbnail cache may hold: 360px-wide renders, so a few
-/// hundred of them.
+/// Pixel bytes the thumbnail cache may hold: 720px-wide renders, so some
+/// sixty of them.
 const THUMB_CACHE_BUDGET: u64 = 96 * 1024 * 1024;
 /// Pixel bytes the lightbox PDF cache may hold: 1600px-wide pages, so a
 /// dozen or so.
@@ -158,6 +158,17 @@ mod texture_cache_tests {
             (px * 4) as usize,
         )
         .upcast()
+    }
+
+    #[test]
+    fn a_photo_is_kept_no_larger_than_a_thumbnail() {
+        let small = shrunk(&texture(3000)).expect("it is larger");
+        assert_eq!((small.width(), small.height()), (720, 720));
+        assert!(shrunk(&texture(700)).is_none());
+        let pixels = |w: i32, h: i32| f64::from(w) * f64::from(h) * thumb_scale(w, h).powi(2);
+        assert!(pixels(1080, 9000) <= THUMB_MOST_PIXELS + 1.0, "a long screenshot");
+        assert!(pixels(9000, 800) <= THUMB_MOST_PIXELS + 1.0, "a panorama");
+        assert_eq!(thumb_scale(4000, 1000), 0.48, "a wide one keeps its height");
     }
 
     #[test]
@@ -302,7 +313,7 @@ pub(super) fn spawn_thumbnail_render(
     glib::spawn_future_local(async move {
         let tex = gtk::gio::spawn_blocking(move || {
             if image {
-                texture_from(&data)
+                texture_from(&data).map(|full| shrunk(&full).unwrap_or(full))
             } else {
                 pdf_page_texture(&data, THUMB_RENDER_WIDTH)
             }
@@ -333,6 +344,49 @@ pub(super) fn thumbnail_spinner() -> gtk::Spinner {
 /// Width thumbnails render at: sharp in a grid of one to a row on a usual
 /// window, still cheap to cache.
 const THUMB_RENDER_WIDTH: f64 = 720.0;
+/// The least height a wide picture is shrunk to, and the most pixels any is
+/// left with, however long and narrow.
+const THUMB_LEAST_HEIGHT: f64 = 480.0;
+const THUMB_MOST_PIXELS: f64 = 1_200_000.0;
+
+/// How much smaller a picture of this size is kept as a thumbnail.
+fn thumb_scale(width: i32, height: i32) -> f64 {
+    let (w, h) = (f64::from(width.max(1)), f64::from(height.max(1)));
+    (THUMB_RENDER_WIDTH / w)
+        .max(THUMB_LEAST_HEIGHT / h)
+        .min((THUMB_MOST_PIXELS / (w * h)).sqrt())
+        .min(1.0)
+}
+
+/// A picture at the size of a thumbnail; `None` if it is no larger. A
+/// photo's twelve million pixels are 48 MB, and two of them filled the cache
+/// and pushed each other out of it.
+fn shrunk(full: &gdk::Texture) -> Option<gdk::Texture> {
+    use gtk::gdk_pixbuf::{Colorspace, InterpType, Pixbuf};
+
+    let (width, height) = (full.width(), full.height());
+    let scale = thumb_scale(width, height);
+    if scale >= 1.0 {
+        return None;
+    }
+    let mut downloader = gdk::TextureDownloader::new(full);
+    downloader.set_format(gdk::MemoryFormat::R8g8b8a8);
+    let (pixels, stride) = downloader.download_bytes();
+    let pixbuf = Pixbuf::from_bytes(&pixels, Colorspace::Rgb, true, 8, width, height, stride as i32);
+    let size = |of: i32| ((f64::from(of) * scale).round() as i32).max(1);
+    let small = pixbuf.scale_simple(size(width), size(height), InterpType::Bilinear)?;
+    Some(
+        gdk::MemoryTexture::new(
+            small.width(),
+            small.height(),
+            gdk::MemoryFormat::R8g8b8a8,
+            &small.read_pixel_bytes(),
+            small.rowstride() as usize,
+        )
+        .upcast(),
+    )
+}
+
 /// Width the lightbox renders a PDF page at: sharp on a large window without
 /// tripping the decoder's pixel ceiling (A4 portrait at 1600 ≈ 3.6M pixels).
 const PREVIEW_RENDER_WIDTH: f64 = 1600.0;

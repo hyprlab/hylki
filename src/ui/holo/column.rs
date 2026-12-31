@@ -27,6 +27,8 @@ pub(super) const PILED: f32 = 8.0;
 /// far each lies behind the one on it.
 const LANDS: f32 = 0.30;
 const BEHIND: f32 = 21.0;
+/// How deep a slip lies on a pile when there is not much to see of it.
+const HIDDEN: f32 = 0.7;
 /// How much further a pile looks out that spreads.
 const SPREAD: f32 = 0.55;
 /// How far the list is turned to the one who reads it: slips each for itself,
@@ -138,6 +140,16 @@ impl Column {
         let from = (scroll / row - more).floor().max(0.0) as usize;
         let to = ((scroll + f64::from(self.list.h)) / row + more).ceil().max(0.0) as usize;
         (from * self.across).min(total)..(to * self.across).min(total)
+    }
+
+    /// The slips that hang free between the piles, for all to see.
+    pub(super) fn clear(&self, scroll: f64, total: usize) -> Range<usize> {
+        let rows = self.rows(total);
+        let seen = self.visible(scroll, total, 0.0);
+        let past = |i: &usize| self.place(self.cell(*i).0 as f64, scroll, rows).1;
+        let from = seen.clone().find(|i| past(i) > -HIDDEN).unwrap_or(seen.start);
+        let to = seen.clone().rev().find(|i| past(i) < HIDDEN).map_or(seen.end, |i| i + 1);
+        from..to.max(from)
     }
 
     /// The slip whose place that is, `aside` from the first of its row: turned
@@ -278,5 +290,22 @@ mod tests {
         let (_, column) = at(1400.0, 900.0);
         assert_eq!((column.rows(0), column.rows(1), column.rows(3), column.rows(4)), (0, 1, 1, 2));
         assert_eq!(column.visible(0.0, 4, 0.0), 0..4);
+    }
+
+    #[test]
+    fn those_on_the_piles_are_not_in_the_clear() {
+        for (w, h) in [(420.0, 800.0), (1400.0, 900.0), (3440.0, 1400.0)] {
+            let (_, column) = at(w, h);
+            let most = column.most(column.rows(400));
+            for scroll in [0.0, most * 0.4, most] {
+                let (clear, seen) = (column.clear(scroll, 400), column.visible(scroll, 400, 0.0));
+                assert!(seen.start <= clear.start && clear.end <= seen.end && !clear.is_empty(), "{clear:?} {seen:?}");
+                let rows = clear.len().div_ceil(column.across) as f32;
+                assert!(rows <= (column.list.h / column.row()).ceil() + 1.0, "{w} {scroll}: {clear:?}");
+            }
+            assert_eq!((column.clear(0.0, 400).start, column.clear(most, 400).end), (0, 400));
+            assert_eq!(column.clear(0.0, 2), 0..2);
+            assert_eq!(column.clear(0.0, 0), 0..0);
+        }
     }
 }

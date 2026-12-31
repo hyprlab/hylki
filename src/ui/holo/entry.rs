@@ -50,6 +50,7 @@ impl HoloStage {
         inner.state.set(State::Loading);
         inner.accounts.replace(accounts);
         inner.stack.replace(stack);
+        inner.browse.seen.replace(0..0);
         inner.shown.set(0.0);
         inner.controls.set(0.0);
         inner.paused.set(false);
