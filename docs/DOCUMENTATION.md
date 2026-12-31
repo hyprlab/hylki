@@ -3142,7 +3142,7 @@ opens it and puts the list away again. <kbd>Esc</kbd> puts it away too.
 The mode also takes in the other views of the window. Start it while one of them
 is on screen, or click **Attachments**, **Calendars** or **Contacts** in the rail
 of the drawer at the left, whose other column then has that view's search, filters or
-calendars. **List**, **Stack** and **Grid**, the arrows, the keys and the wheel
+calendars. The icons, the arrows, the keys and the wheel
 work as they do for messages, a right-click opens the menu the item has in
 the window, and the drawer at the right has its actions. Picking an account or a
 folder goes back to the mail. When the mode ends the window shows what was in
@@ -3155,13 +3155,14 @@ front.
   picked in the drawer apply at once.
 - **Calendars** has a sheet for each day, week, month or year, whichever view is
   picked at the top of the one in front, and for each month in the **List** view. What
-  is to come is deeper in the stack, and what has been comes back out. In the
-  grid each of them says how many events there are and shows them. In place of
-  **List** there is **Events**: a panel beside the sheet with the events of the
+  is to come is behind it, and what has been comes back out. There are two icons here
+  and not three, **Events** and **Grid**. In the
+  grid each sheet says how many events there are and shows them. **Events**, which
+  the calendar begins with, has a panel beside the sheet with the events of the
   day, week, month or year in front, one under the other, which begins at today.
   Click one for its details, with **Edit** under them, and right-click it for its
-  menu. In a narrow window the panel lies over the sheet, and
-  <kbd>Esc</kbd> or **Events** puts it away. The **List** view, which lists the events
+  menu. In a narrow window **Events** brings the panel up over the sheet, and
+  <kbd>Esc</kbd> or another click puts it away. The **List** view, which lists the events
   itself, has no panel: **Events** goes from there to the month.
   The sheet in front is the calendar itself: click, drag and type in it as in the
   window. What a search finds is on a sheet of its own.

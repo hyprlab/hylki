@@ -843,10 +843,10 @@ impl Painter {
             (6, view.waves.level(), view.kept, 0.0, hue),
             (1, view.nearer.stance.level, view.arrows, 5.0, hue),
         ] {
-            if shown <= 0.0 {
+            let (mut rect, bend) = (view.layout.controls()[i], view.bends[i]);
+            if shown <= 0.0 || rect.w < 1.0 {
                 continue;
             }
-            let (mut rect, bend) = (view.layout.controls()[i], view.bends[i]);
             // Leaning it needs more room than it has.
             let more = if bend == Bend::default() { 1.0 } else { 1.5 };
             let grow = 0.5 * (more - 1.0) * rect.w;

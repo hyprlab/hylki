@@ -104,7 +104,9 @@ impl Set {
         let one = |on: bool| f32::from(u8::from(on));
         let mut changed = toward(&mut self.level, one(at.is_some()), ms / 190.0);
         changed |= toward(&mut self.pressed, one(pressed), ms / 80.0);
-        changed |= std::mem::replace(&mut self.open, open) != open;
+        // At its own pace where that changes at once, as from one view to
+        // another.
+        changed |= toward(&mut self.open, open, if still { 1.0 } else { ms / 260.0 });
         if let Some(at) = at {
             changed |= std::mem::replace(&mut self.at, at) != at;
             self.on = on_face(&turn_x(self.pitch(1.0)), at);

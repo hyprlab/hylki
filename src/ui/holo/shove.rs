@@ -90,7 +90,7 @@ impl Shove {
             let one = &mut self.all[i];
             one.goes = push.open && (one.goes || push.there || still);
             let middle = |r: &Rect| r.x + r.w / 2.0;
-            let (off, less) = if one.goes { (middle(&to[i]) - middle(&rest[i]), 1.0 - to[i].w / rest[i].w) } else { (0.0, 0.0) };
+            let (off, less) = if one.goes { (middle(&to[i]) - middle(&rest[i]), 1.0 - to[i].w / rest[i].w.max(0.1)) } else { (0.0, 0.0) };
             // The last to be hit is the last to come back.
             let (stiff, calm) = if push.open { HELD } else { BACK };
             let slow = 1.0 + 0.09 * late as f32;
@@ -210,7 +210,7 @@ impl Inner {
         let clear = self.wall.borrow().is_up() || self.scene.borrow().writing || !layout.beside();
         let (_, wide, _, _) = self.panel.drawer().widget().measure(gtk::Orientation::Horizontal, -1);
         let edge = layout.width - wide as f32;
-        (!clear && layout.deeper.x + layout.deeper.w.max(3.0 * layout.sheaf.w) > edge - TIGHT).then_some(edge)
+        (!clear && layout.deeper.x + layout.deeper.w.max(layout.row()) > edge - TIGHT).then_some(edge)
     }
 }
 

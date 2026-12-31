@@ -294,7 +294,7 @@ impl Inner {
         let layout = if self.scene.borrow().writing { Layout::writing(w, h, most) } else { Layout::cut(w, h, most) };
         let one = |up: bool| f32::from(u8::from(up));
         let layout = match self.lives.borrow().beside {
-            Some(_) => layout.before_pane(one(self.beside.is_up())),
+            Some(_) => layout.in_pair(1.0).before_pane(one(self.beside.is_up())),
             None => layout.before_list(one(self.listing.reel.borrow().is_up())),
         };
         layout.before_wall(one(self.wall.borrow().is_up()))
@@ -553,6 +553,7 @@ impl HoloStage {
     fn layout(&self) -> Layout {
         let stage = &self.0.stage;
         let layout = self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32);
+        let layout = layout.in_pair(self.0.beside.pair());
         let layout = if self.has_pane() {
             layout.before_pane(self.0.beside.shown())
         } else {

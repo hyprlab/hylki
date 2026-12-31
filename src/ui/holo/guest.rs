@@ -208,8 +208,15 @@ impl HoloStage {
         inner.beside.strike();
         inner.beside.hold(lives.beside.as_ref().map(|b| &b.pane));
         if lives.beside.is_some() {
-            // There is no list to leave as it came.
+            // There is no list to leave as it came. What would lie over the
+            // sheet does so when it is asked for.
             self.strike_reel();
+            inner.listing.stow(true);
+        }
+        // Nor a stack to go back to from the pane.
+        inner.sheaf.button.set_visible(lives.beside.is_none());
+        if inner.state.get() == State::Off {
+            inner.beside.settle_pair(lives.beside.is_some());
         }
         inner.lives.replace(lives);
         inner.slabs.button.update_property(&[gtk::accessible::Property::Label(&self.list_name())]);

@@ -31,12 +31,11 @@
   from the handle on the left, or start the mode while it is on screen. The files
   of **Attachments** hang side by side with their previews, and the one you pick
   comes to the front in full. In **Calendars** every day, week, month or year is a
-  sheet, with what is coming behind the one in view; **Grid** shows them side by
-  side with their events. In **Contacts** each person has a sheet, and cards are
-  opened, edited and written to there. All three have the stack and the grid, and
-  their own actions behind the handle on the right. Attachments and Contacts have
-  the list too, and Calendars has **Events** in its place: the events of the day,
-  week, month or year in front, beside it.
+  sheet, with its events listed beside it and what is coming behind it; **Grid**
+  shows them side by side with their events. In **Contacts** each person has a sheet, and cards are
+  opened, edited and written to there. All three have the grid and
+  their own actions behind the handle on the right, and Attachments and Contacts
+  the list and the stack too.
 - **New: seven themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
   thousands of stars and thin clouds of gas that slowly change shape and go
   through the colors of your accounts, which you fly further into with every

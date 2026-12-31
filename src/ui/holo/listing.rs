@@ -71,10 +71,6 @@ impl Listing {
         }
     }
 
-    pub(super) fn is_wanted(&self) -> bool {
-        self.wanted.get()
-    }
-
     pub(super) fn is_stowed(&self) -> bool {
         self.stowed.get()
     }
@@ -311,7 +307,7 @@ impl HoloStage {
         let on = inner.state.get() == State::On;
         self.sync_list();
         // The one of the three stands that shows how the messages do.
-        let listed = listing.reel.borrow().shown().max(inner.beside.shown());
+        let listed = if self.pane_leads() { 1.0 } else { listing.reel.borrow().shown().max(inner.beside.shown()) };
         let rest = 1.0 - inner.wall.borrow().shown();
         let mut swinging = false;
         for (slabs, up) in [(&inner.slabs, listed * rest), (&inner.sheaf, (1.0 - listed) * rest)] {

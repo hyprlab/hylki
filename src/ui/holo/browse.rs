@@ -210,7 +210,7 @@ impl HoloStage {
     /// Which of the three views is up, for those who cannot see it.
     pub(super) fn tell_view(&self) {
         let inner = &self.0;
-        let (wall, list) = (self.wall_up(), self.list_up() || inner.beside.is_up());
+        let (wall, list) = (self.wall_up(), self.list_up() || self.pane_leads() || inner.beside.is_up());
         for (button, on) in [(&inner.slabs.button, list && !wall), (&inner.sheaf.button, !list && !wall), (&inner.cubes, wall)] {
             let on = if on { gtk::AccessibleTristate::True } else { gtk::AccessibleTristate::False };
             button.update_state(&[gtk::accessible::State::Pressed(on)]);

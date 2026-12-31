@@ -1,6 +1,6 @@
 //! A pane that a view has beside its sheet where the others have the list:
-//! the events of the days on it, for the calendar. The stack makes room for
-//! it and stays a stack. In a window too narrow for both it lies over the
+//! the events of the days on it, for the calendar. It is always there, so such
+//! a view has two icons and not three: the pane's and the wall's. In a window too narrow for both it lies over the
 //! sheet.
 
 use std::cell::Cell;
@@ -12,7 +12,7 @@ use gtk::{gdk, glib};
 use super::camera::{smooth, Layout};
 use super::draw::Lay;
 use super::film::to;
-use super::{HoloEvent, HoloStage, State};
+use super::{HoloStage, State};
 
 /// How long it takes to come and to go, and to give way to the scene alone.
 const COME_MS: f32 = 460.0;
@@ -41,6 +41,8 @@ pub(super) struct Seat {
     at: Cell<f32>,
     /// How much of it is left with only the scene to be seen.
     kept: Cell<f32>,
+    /// How far the icon of the stack has gone for it.
+    pair: Cell<f32>,
 }
 
 impl Seat {
@@ -49,7 +51,7 @@ impl Seat {
         seat.add_css_class("holo-beside");
         seat.set_overflow(gtk::Overflow::Hidden);
         seat.set_visible(false);
-        Self { seat, apt: Cell::default(), up: Cell::default(), at: Cell::default(), kept: Cell::new(1.0) }
+        Self { seat, apt: Cell::default(), up: Cell::default(), at: Cell::default(), kept: Cell::new(1.0), pair: Cell::default() }
     }
 
     pub(super) fn is_up(&self) -> bool {
@@ -59,6 +61,14 @@ impl Seat {
     /// How far the sheet has made room for it, 0 to 1.
     pub(super) fn shown(&self) -> f32 {
         smooth(0.0, 1.0, self.at.get())
+    }
+
+    pub(super) fn pair(&self) -> f32 {
+        smooth(0.0, 1.0, self.pair.get())
+    }
+
+    pub(super) fn settle_pair(&self, gone: bool) {
+        self.pair.set(f32::from(u8::from(gone)));
     }
 
     pub(super) fn flying(&self) -> bool {
@@ -119,7 +129,6 @@ impl HoloStage {
         let to = inner.state.get() == State::On
             && self.has_pane()
             && pane.apt.get()
-            && inner.listing.is_wanted()
             && !inner.scene.borrow().writing
             && (self.has_room_beside() || !inner.listing.is_stowed());
         if to == pane.is_up() {
@@ -158,23 +167,21 @@ impl HoloStage {
         Layout::cut(stage.width().max(1) as f32, stage.height().max(1) as f32, most).before_pane(1.0).split
     }
 
+    /// The view has a pane, with room for it: that is how it stands while the
+    /// wall is down.
+    pub(super) fn pane_leads(&self) -> bool {
+        self.has_pane() && self.has_room_beside()
+    }
+
     /// The first icon, for a view that has a pane.
     pub(super) fn toggle_beside(&self) {
         let inner = &self.0;
-        let listing = &inner.listing;
         if !self.wall_up() && inner.beside.is_up() {
-            if self.has_room_beside() {
-                self.emit(HoloEvent::List(false));
-            } else {
-                self.stow_beside();
-            }
+            self.stow_beside();
             return;
         }
         self.lower_wall();
-        listing.stow(false);
-        if !listing.is_wanted() {
-            self.emit(HoloEvent::List(true));
-        }
+        inner.listing.stow(false);
         if !inner.beside.apt.get() {
             let bring = inner.lives.borrow().beside.as_ref().map(|b| b.bring.clone());
             if let Some(bring) = bring {
@@ -204,15 +211,16 @@ impl HoloStage {
         let inner = &self.0;
         self.sync_beside();
         let pane = &inner.beside;
-        if !pane.up.get() && pane.at.get() == 0.0 {
-            return false;
-        }
         if inner.paused.get() {
             return false;
         }
+        let still = self.still_life();
+        let closed = to(&pane.pair, f32::from(u8::from(self.has_pane())), if still { 1.0 } else { ms / GO_MS });
+        if !pane.up.get() && pane.at.get() == 0.0 {
+            return closed;
+        }
         let up = pane.up.get();
         let kept = f32::from(u8::from(!self.relaxed()));
-        let still = self.still_life();
         let part = |over: f32| if still { 1.0 } else { ms / over };
         let moved = to(&pane.at, f32::from(u8::from(up)), part(if up { COME_MS } else { GO_MS }))
             | to(&pane.kept, kept, part(YIELD_MS));
@@ -224,7 +232,7 @@ impl HoloStage {
         if !up && pane.at.get() == 0.0 {
             pane.seat.set_visible(false);
         }
-        moved
+        moved | closed
     }
 
     pub(super) fn show_beside(&self) {

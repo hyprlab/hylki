@@ -115,17 +115,23 @@ pub(super) struct Layout {
     /// front sheet and not in its place.
     pub(super) list: Rect,
     pub(super) split: bool,
+    /// How far the slabs for the stack have gone from between the other two,
+    /// for a view that has none to go back to.
+    pub(super) pair: f32,
 }
 
 /// The arrows, the three that say how the messages stand (in a list, in the
 /// stack or on the wall), the switch and the waves, at the right of `paper` or
-/// in a row under it.
-fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 7] {
+/// in a row under it. The stack's have no size left with `pair` at 1.
+fn controls(width: f32, height: f32, paper: &Rect, wide: bool, pair: f32) -> [Rect; 7] {
     if !wide {
-        let side = ((width - 24.0 - 6.0 * CLOSE) / 7.0).min(76.0);
+        let many = 7.0 - pair;
+        let side = ((width - 24.0 - (many - 1.0) * CLOSE) / many).min(76.0);
         let y = height - EXIT - side;
-        let x = width / 2.0 - 3.5 * side - 3.0 * CLOSE;
-        return std::array::from_fn(|i| Rect::new(x + i as f32 * (side + CLOSE), y, side, side));
+        let x = width / 2.0 - many / 2.0 * side - (many - 1.0) / 2.0 * CLOSE;
+        let of = |i: f32| Rect::new(x + i * (side + CLOSE), y, side, side);
+        let sheaf = shrunk(of(3.0 - pair / 2.0), pair);
+        return [of(0.0), of(1.0), of(2.0), sheaf, of(4.0 - pair), of(5.0 - pair), of(6.0 - pair)];
     }
     // One above the other, smaller in a low window.
     let clear = height - 24.0;
@@ -134,16 +140,25 @@ fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 7] {
     // Halfway between the message and the window's edge, and clear of the
     // handle there.
     let (from, room) = (paper.x + paper.w, width - paper.x - paper.w);
+    // Two are as large as three would be.
     let small = side.min(((room - 2.0 * HANDLE) / 3.0).max(SMALLEST.min((room - HANDLE - CLOSE) / 3.0))).floor();
-    let middle = (from + room / 2.0).min(width - HANDLE - 1.5 * small);
+    let many = 3.0 - pair;
+    let middle = (from + room / 2.0).min(width - HANDLE - many / 2.0 * small);
     let y = (paper.y + paper.h * 0.5 - all / 2.0).min(height - 12.0 - all).max(12.0);
     let row = |i: f32| y + i * (side + CLOSE);
     let one = |i: f32| Rect::new(middle - side / 2.0, row(i), side, side);
     // Side by side, the stack in the middle. Their pictures leave room enough
     // between them.
-    let left = (middle - 1.5 * small).round();
+    let left = (middle - many / 2.0 * small).round();
     let of = |i: f32| Rect::new(left + i * small, row(2.0) + (side - small) / 2.0, small, small);
-    [one(0.0), one(1.0), of(0.0), of(1.0), of(2.0), one(3.0), one(4.0)]
+    let sheaf = shrunk(of(1.0 - pair / 2.0), pair);
+    [one(0.0), one(1.0), of(0.0), sheaf, of(2.0 - pair), one(3.0), one(4.0)]
+}
+
+/// `r` with so much of its size gone, around its middle.
+fn shrunk(r: Rect, gone: f32) -> Rect {
+    let (w, h) = (r.w * (1.0 - gone), r.h * (1.0 - gone));
+    Rect::new(r.x + (r.w - w) / 2.0, r.y + (r.h - h) / 2.0, w, h)
 }
 
 impl Layout {
@@ -167,7 +182,7 @@ impl Layout {
             paper_w,
             (height - top.round() - bottom).max(1.0),
         );
-        let [deeper, nearer, slabs, sheaf, cubes, lamp, waves] = controls(width, height, &paper, wide);
+        let [deeper, nearer, slabs, sheaf, cubes, lamp, waves] = controls(width, height, &paper, wide, 0.0);
         // Before the front sheet, over the controls where those are under it.
         let list_w = paper_w.min(620.0).round();
         let foot = if wide { height - EXIT - 24.0 } else { deeper.y - 10.0 };
@@ -189,7 +204,19 @@ impl Layout {
             waves,
             list,
             split: false,
+            pair: 0.0,
         }
+    }
+
+    /// With the slabs for the stack `t` of the way gone, and the others closer
+    /// together for it.
+    pub(super) fn in_pair(mut self, t: f32) -> Self {
+        if t > 0.0 {
+            let paper = Self::cut(self.width, self.height, self.most).paper;
+            self.pair = t;
+            self = self.with_controls(controls(self.width, self.height, &paper, self.beside(), t));
+        }
+        self
     }
 
     /// The window with the list of messages up: beside the open one, which has
@@ -249,13 +276,18 @@ impl Layout {
     pub(super) fn squeezed(&self, edge: f32) -> [Rect; 7] {
         let from = self.paper.x + self.paper.w;
         let room = edge - from - 2.0 * TIGHT;
-        let small = self.sheaf.w.min(room / 3.0).max(SMALLEST.min(self.sheaf.w)).floor();
+        let many = 3.0 - self.pair;
+        let small = self.slabs.w.min(room / many).max(SMALLEST.min(self.slabs.w)).floor();
         // Without that much room they are pushed in under the message.
-        let middle = ((from + edge) / 2.0).min(edge - TIGHT - 1.5 * small);
+        let middle = ((from + edge) / 2.0).min(edge - TIGHT - many / 2.0 * small);
         let mut all = self.controls();
         for (i, r) in all.iter_mut().enumerate() {
-            let side = if (2..5).contains(&i) { small } else { r.w.min(room.max(SMALLEST)) };
-            let off = if (2..5).contains(&i) { (i as f32 - 3.0) * small } else { 0.0 };
+            let side = match i {
+                3 => small * (1.0 - self.pair),
+                2 | 4 => small,
+                _ => r.w.min(room.max(SMALLEST)),
+            };
+            let off = if (2..5).contains(&i) { (i as f32 - 3.0) * (1.0 - self.pair / 2.0) * small } else { 0.0 };
             *r = Rect::new((middle + off - side / 2.0).round(), r.y + (r.h - side) / 2.0, side, side);
         }
         all
@@ -264,7 +296,12 @@ impl Layout {
     /// How much of the controls is left to see there.
     pub(super) fn squeezed_in(&self, edge: f32) -> f32 {
         let room = edge - self.paper.x - self.paper.w - 2.0 * TIGHT;
-        smooth(0.45, 0.95, room / (3.0 * SMALLEST))
+        smooth(0.45, 0.95, room / ((3.0 - self.pair) * SMALLEST))
+    }
+
+    /// How wide the row of those side by side is.
+    pub(super) fn row(&self) -> f32 {
+        (3.0 - self.pair) * self.slabs.w
     }
 
     pub(super) fn with_controls(mut self, all: [Rect; 7]) -> Self {
@@ -289,10 +326,11 @@ impl Layout {
         if t > 0.0 {
             let wide = self.width >= WIDE;
             let (width, height, low) = (self.width, self.height, self.cubes.y);
-            // All seven one above the other, smaller in a low window.
-            let side = if wide { self.deeper.w.min((height - 24.0 - 6.0 * CLOSE) / 7.0) } else { self.cubes.w };
+            let last = 6.0 - self.pair;
+            // All of them one above the other, smaller in a low window.
+            let side = if wide { self.deeper.w.min((height - 24.0 - last * CLOSE) / (last + 1.0)) } else { self.cubes.w };
             let to = |i: f32| {
-                let off = (i - 3.0) * (side + CLOSE) - side / 2.0;
+                let off = (i - last / 2.0) * (side + CLOSE) - side / 2.0;
                 if wide {
                     Rect::new(width - side - 20.0, height / 2.0 + off, side, side)
                 } else {
@@ -300,10 +338,18 @@ impl Layout {
                     Rect::new(width / 2.0 + off, low, side, side)
                 }
             };
-            let ends = [&mut self.deeper, &mut self.slabs, &mut self.sheaf, &mut self.cubes, &mut self.lamp, &mut self.waves, &mut self.nearer];
-            for (i, own) in ends.into_iter().enumerate() {
-                *own = own.lerp(&to(i as f32), t);
+            let gone = self.pair;
+            for (own, i) in [
+                (&mut self.deeper, 0.0),
+                (&mut self.slabs, 1.0),
+                (&mut self.cubes, 3.0 - gone),
+                (&mut self.lamp, 4.0 - gone),
+                (&mut self.waves, 5.0 - gone),
+                (&mut self.nearer, last),
+            ] {
+                *own = own.lerp(&to(i), t);
             }
+            self.sheaf = self.sheaf.lerp(&shrunk(to(2.0 - gone / 2.0), gone), t);
             // The lower arrow has all the others to pass on its way to the
             // end: it goes round them, and nearer than they are.
             let out = (std::f32::consts::PI * t.clamp(0.0, 1.0)).sin();
@@ -576,6 +622,37 @@ mod tests {
     fn a_sheet_is_gone_once_it_has_passed() {
         assert_eq!(pose_at(-1.0).alpha, 0.0);
         assert_eq!(pose_at(DEEPEST as f32).alpha, 0.0);
+    }
+
+    /// Without the stack's the others close up around the middle, and none
+    /// lies on another on the way there.
+    #[test]
+    fn two_icons_have_the_middle_that_three_had() {
+        for w in [360.0, 700.0, 860.0, 1100.0, 1400.0, 1920.0, 3440.0] {
+            let three = Layout::cut(w, 900.0, 1240.0);
+            assert_eq!(three.in_pair(0.0), three);
+            for t in [0.4, 1.0] {
+                let two = three.in_pair(t);
+                let edge = w - 300.0;
+                for all in [two.controls(), two.before_wall(1.0).controls(), two.squeezed(edge)] {
+                    let left: Vec<Rect> = all.into_iter().filter(|r| r.w > 0.0).collect();
+                    assert_eq!(left.len(), if t < 1.0 { 7 } else { 6 }, "{w}");
+                    if all == two.squeezed(edge) && two.squeezed_in(edge) < 1.0 {
+                        continue;
+                    }
+                    for (i, a) in left.iter().enumerate() {
+                        assert!(a.x >= 0.0 && a.x + a.w <= w && a.y >= 0.0 && a.y + a.h <= 900.0, "{w}: {a:?}");
+                        assert!(left[i + 1..].iter().all(|b| a.clip(b).is_none_or(|c| c.w < 0.01 || c.h < 0.01)), "{w}: {a:?}");
+                    }
+                }
+            }
+            let two = three.in_pair(1.0);
+            assert_eq!(two.sheaf.w, 0.0);
+            if two.beside() {
+                let middle = |a: &Rect, b: &Rect| (a.x + b.x + b.w) / 2.0;
+                assert!((middle(&two.slabs, &two.cubes) - middle(&two.lamp, &two.lamp)).abs() <= 1.0, "{w}");
+            }
+        }
     }
 
     #[test]
