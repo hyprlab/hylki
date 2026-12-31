@@ -1,5 +1,6 @@
 //! What the composer is told, and what it tells its host.
 
+use super::host::HeaderFold;
 use super::translate::TranslateHow;
 use super::types::{Field, OwnMail, SigPlace};
 use crate::config::ComposeFormat;
@@ -27,7 +28,7 @@ pub(crate) enum ComposeInput {
     ShowFields(bool),
     /// The pane crossed its width breakpoint: fold the toolbar into the ⋯
     /// menu, or spread it out again.
-    SetNarrow(bool),
+    SetFold(HeaderFold),
     /// The folded toolbar's ⋯ button: the actions as a menu.
     OverflowMenu,
     /// Cloud attachments (#144): pick files to upload and share.

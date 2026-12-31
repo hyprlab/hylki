@@ -90,6 +90,11 @@ pub(crate) struct Compose {
     /// Send and the fields chevron folds into the ⋯ menu (like the reader's
     /// header), so the window controls at the end never leave the canvas.
     pub(super) narrow: bool,
+    /// Narrower still, a phone's width with longer labels than English: the
+    /// save actions fold into the ⋯ menu too and Cancel is an icon.
+    pub(super) tight: bool,
+    /// The breakpoint of `tight`, set once the narrow header is measured.
+    pub(super) tight_fold: adw::Breakpoint,
     /// A recipient/subject field was edited since open (body edits are tracked
     /// separately by the editor itself). Used for save-if-dirty.
     pub(super) fields_dirty: bool,

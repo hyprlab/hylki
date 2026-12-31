@@ -8,6 +8,10 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **Fixed: Send was past the edge of a phone's screen** (#624, #728) in
+  languages with longer labels than English, and with large text. A composer
+  too narrow for Cancel, Save Draft and Send side by side now has Cancel as an
+  icon, and Save Draft, Save as Template and Delete Draft in its ⋯ menu.
 
 ## 2.4.0 — 2026-12-31
 

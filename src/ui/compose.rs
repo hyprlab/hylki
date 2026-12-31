@@ -43,7 +43,7 @@ mod types;
 use cloud::not_signed_in;
 pub(crate) use format::forget_zoom;
 use format::{markdown_body, session_zoom, theme_switch, zoom_chip, SHOWCASE_PLAIN_LOG};
-use host::{fold_on_first_map, set_toggle_icon, size_for_host, COMPOSE_MIN_WIDTH};
+use host::{fold_on_first_map, set_toggle_icon, size_for_host, tight_fold, COMPOSE_MIN_WIDTH};
 pub(crate) use keys::{composer_key, BodyEdit};
 pub(crate) use merge_fields::FieldTarget;
 pub(crate) use messages::{ComposeInput, ComposeOutput};
@@ -94,15 +94,27 @@ impl Component for Compose {
 
                         pack_start = &gtk::Button {
                             set_label: &i18n("Cancel"),
+                            #[watch]
+                            set_visible: !model.tight,
                             connect_clicked => ComposeInput::Cancel,
                         },
-                        // Save Draft stays, label and all, however narrow the
-                        // pane: it is the one action worth a click in a hurry.
+                        pack_start = &gtk::Button {
+                            set_icon_name: "window-close-symbolic",
+                            set_tooltip_text: Some(i18n("Cancel").as_str()),
+                            #[watch]
+                            set_visible: model.tight,
+                            connect_clicked => ComposeInput::Cancel,
+                        },
+                        // Save Draft stays, label and all, until the pane is
+                        // too narrow for it and Send both: it is the one
+                        // action worth a click in a hurry.
                         // Save as Template (#360) beside it, as Send Later
                         // is beside Send; a template being edited has the
                         // one way to be saved.
                         pack_start = &gtk::Box {
                             add_css_class: "linked",
+                            #[watch]
+                            set_visible: !model.tight,
                             gtk::Button {
                                 set_label: &if model.template { i18n("Save Template") } else { i18n("Save Draft") },
                                 set_tooltip_text: Some(
@@ -593,6 +605,8 @@ impl Component for Compose {
             fields_shown: crate::config::load_privacy().reply_fields,
             custom_from: false,
             narrow: false,
+            tight: false,
+            tight_fold: tight_fold(),
             // Files handed in from outside are something to lose: closing
             // asks first, as it would once the user had attached them.
             fields_dirty: handed_files,
@@ -689,11 +703,10 @@ impl Component for Compose {
             &widgets.toolbar_root,
             &widgets.header,
             &widgets.editor_holder,
-            model.windowed,
-            model.decorations,
+            model.window_controls(),
         );
 
-        fold_on_first_map(&root, &widgets, &sender);
+        fold_on_first_map(&root, &widgets, &model, &sender);
 
         model.show_initial_rows(&widgets, &prefill);
 
@@ -787,7 +800,7 @@ impl Component for Compose {
                         .set_visible(!(self.compact && !self.windowed) || on);
                 }
 
-                ComposeInput::SetNarrow(narrow) => self.on_set_narrow(narrow, widgets, root),
+                ComposeInput::SetFold(fold) => self.on_set_fold(fold, widgets, root),
 
                 ComposeInput::OverflowMenu => self.on_overflow_menu(widgets, &sender),
 
