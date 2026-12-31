@@ -18,7 +18,7 @@ uniform highp sampler3D uBlock;
 uniform float uSecs;
 out vec4 oColor;
 
-const float PI = 3.14159265;
+const float PI = 3.14159265, SPREADS = 0.35;
 
 vec3 unfold(vec2 e) {
     vec3 v = vec3(e, 1.0 - abs(e.x) - abs(e.y));
@@ -100,6 +100,18 @@ vec3 water(ivec2 at, vec4 place, vec3 dir, float far) {
     gFar = far;
     float lost = max(base.r, 1e-5), deep = faces.z, front = faces.w, heave = base.b, cosine = max(-dir.z, 0.001);
     vec2 slope = -n.xy / n.z;
+    // Where the ripples are as fine as the points, this one mirrors one thing
+    // and the next another, and they break up into dashes. How much they
+    // lean differently from here to there makes it rough as well.
+    vec2 apart = vec2(0.0);
+    for (int i = -1; i < 2; i += 2) {
+        ivec2 q = at + ivec2(0, i);
+        if (texelFetch(uPlace, q, 0).w < 2.95) continue;
+        vec3 beside = unfold(texelFetch(uFaces, q, 0).xy);
+        vec2 d = -beside.xy / beside.z - slope;
+        apart += d * d;
+    }
+    lost += SPREADS * (apart.x + apart.y);
 
     // Down through it: how the skin leans moves what is seen below, by about
     // a quarter of that for each meter it is down.

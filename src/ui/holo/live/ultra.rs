@@ -431,7 +431,7 @@ impl Reef {
             shade: Shade::new(gl, SHADE)?,
             beasts: Shade::new(gl, SHADE / 2)?,
             sheets: None,
-            settle: Settle::new(gl, &Film { vivid: 1.12, bright: 1.85, crisp: 0.55, flows: false })?,
+            settle: Settle::new(gl, &Film { vivid: 1.12, bright: 1.85, crisp: 0.55, flows: false, grows: false })?,
             tracer: Tracer::default(),
             guests: Guests::new(built.ground.clone()),
             places: [table()?, table()?],

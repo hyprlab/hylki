@@ -100,9 +100,24 @@ void main() {
     vec3 around_ = 0.25 * (squeezed(textureLod(uWas, uv + one, 0.0).rgb) + squeezed(textureLod(uWas, uv - one, 0.0).rgb) + squeezed(textureLod(uWas, uv + vec2(one.x, -one.y), 0.0).rgb) + squeezed(textureLod(uWas, uv + vec2(-one.x, one.y), 0.0).rgb));
     float bright = length(mean) + 0.03, other = length(around_) + 0.03, pieces = 0.35 * length(wide) / bright;
     float stirs = max(smoothstep(0.12, 0.32, length(mean - around_) / bright - pieces), smoothstep(0.05, 0.16, length(mean / bright - around_ / other) - pieces)) * smoothstep(0.5, 0.1, pace);
-    if (FLOWS && place.w > 2.9) stirs = 1.0;
+    bool flows = FLOWS && place.w > 2.9;
+    if (flows) {
+        // Waves go on where their surface stays. Near by they go a point or
+        // more from one picture to the next, and what was is of little use.
+        // Farther off a point takes in more of the water than they cross.
+        vec3 off = place.xyz - uEye;
+        float covers = dot(off, off) / (max(abs(off.z), 0.1) * float(size.y));
+        stirs = mix(1.0, 0.28, smoothstep(0.015, 0.20, covers));
+        now = soft;
+    }
     vec3 was = clamp(squeezed(before(uv, vec2(size))), mean - wide, mean + wide);
     vec3 settled = mix(was, mix(now, soft, 0.6 * stirs), max(0.075 + 0.10 * min(pace, 1.0), 0.75 * stirs));
     vec3 bare = mix(soft, clamp(thin.rgb, mean - wide, mean + wide), 0.6 * thin.a);
+    if (GROWS && place.w >= 1.0 && place.w < 2.0) {
+        // Blades finer than a point: which of them it shows is another one
+        // each time, but all of them there sway much alike. The faster they
+        // do, the less it goes back, or it would smear them.
+        bare = mix(was, soft, 0.28 + 0.22 * smoothstep(1.0, 4.0, pace));
+    }
     oColor = vec4(loosened(mix(bare, settled, kept)), 1.0);
 }

@@ -19,6 +19,9 @@ void main() {
     float far = length(off), o = vShore.x, y = vAt.y;
     vec2 p = vAt.xy;
     float deep = vAt.z - bed(p);
+    // How much of the water a point of the picture takes in the long way, for
+    // what is finer than that along the foam.
+    float covers = max(length(dFdx(p)), length(dFdy(p)));
     if (deep < 0.0) discard;
     bool shallows = o < 24.0 && far < 260.0;
     // Gusts ruffle it here and leave it smooth there, and in the shallows
@@ -43,7 +46,7 @@ void main() {
         // Foam: on a wave from where it falls over, trailing off behind it,
         // and as the edge of what runs up the sand.
         vec2 w = wave_at(o, y), now = turn_of(y);
-        float ragged = textureLod(uBlock, vec3(p / 3.1, 0.02 * uSecs), 0.0).g - 0.45, large = textureLod(uBlock, vec3(p / 9.0, 0.03 * uSecs), 0.0).b - 0.45;
+        float ragged = textureLod(uBlock, vec3(p / 3.1, 0.02 * uSecs), log2(covers * 64.0 / 3.1) - 0.5).g - 0.45, large = textureLod(uBlock, vec3(p / 9.0, 0.03 * uSecs), log2(covers * 64.0 / 9.0) - 0.5).b - 0.45;
         float falls = smoothstep(5.6, 2.6, o + 5.0 * ragged - 2.4 * (strength(w.x, y) - 0.6) + 4.0 * large);
         float top = falls * smoothstep(-0.040, -0.008, w.y + 0.02 * ragged) * smoothstep(0.055, 0.004, w.y + 0.11 * ragged);
         float behind = falls * step(0.0, w.y) * exp(-w.y * 6.0) * 0.62;

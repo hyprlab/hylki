@@ -302,7 +302,7 @@ impl Firs {
             programs: Programs::new(gl)?,
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
             sheets: None,
-            settle: Settle::new(gl, &Film { vivid: 1.08, bright: 0.95, crisp: 0.75, flows: false })?,
+            settle: Settle::new(gl, &Film { vivid: 1.08, bright: 0.95, crisp: 0.75, flows: false, grows: false })?,
             tracer: Tracer::default(),
             secs: None,
             taken: 0,

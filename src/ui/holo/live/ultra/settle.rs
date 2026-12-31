@@ -197,25 +197,27 @@ pub(in super::super) struct Settle {
 }
 
 /// How a scene's picture is taken: how much color is put back, how bright it
-/// is, how much is made of its edges, and whether there is water with waves,
-/// which goes on where its surface stays.
+/// is, how much is made of its edges, whether there is water with waves, which
+/// goes on where its surface stays, and whether it is all grass that sways,
+/// finer than a point.
 pub(in super::super) struct Film {
     pub(in super::super) vivid: f32,
     pub(in super::super) bright: f32,
     pub(in super::super) crisp: f32,
     pub(in super::super) flows: bool,
+    pub(in super::super) grows: bool,
 }
 
 impl Settle {
     pub(in super::super) fn new(gl: &Gl, film: &Film) -> Result<Self, String> {
-        let flows = format!("const bool FLOWS = {};\n", film.flows);
+        let moves = format!("const bool FLOWS = {}, GROWS = {};\n", film.flows, film.grows);
         let film = format!("const float VIVID = {:.3}, BRIGHT = {:.3}, CRISP = {:.3};\n", film.vivid, film.bright, film.crisp);
         let over = |name, parts: &[&str]| program(gl, name, &[include_str!("page.vert")], parts);
         Ok(Self {
             gather: over("gathered light", &[include_str!("gather.frag")])?,
             smooth: over("smoothed light", &[include_str!("smooth.frag")])?,
             add: over("one on the other", &["in vec2 vUv;\nuniform highp sampler2D uNow;\nout vec4 oColor;\nvoid main() {\n    oColor = vec4(textureLod(uNow, vUv, 0.0).rgb, 0.0);\n}\n"])?,
-            resolve: over("edges", &[&flows, include_str!("resolve.frag")])?,
+            resolve: over("edges", &[&moves, include_str!("resolve.frag")])?,
             finish: over("the picture", &[&film, include_str!("finish.frag")])?,
         })
     }
