@@ -3170,7 +3170,7 @@ front.
   and across. The search, the type, the account and the order
   picked in the drawer apply at once.
 - **Calendars** has a sheet for each day, week, month or year, whichever view is
-  picked at the top of the one in front, and for each month in the **List** view. What
+  picked at the top of the one in front. What
   is to come is behind it, and what has been comes back out. There are two icons here
   and not three, **Events** and **Grid**. In the
   grid each sheet says how many events there are and shows them. **Events**, which
@@ -3178,8 +3178,9 @@ front.
   day, week, month or year in front, one under the other, which begins at today.
   Click one for its details, with **Edit** under them, and right-click it for its
   menu. In a narrow window **Events** brings the panel up over the sheet, and
-  <kbd>Esc</kbd> or another click puts it away. The **List** view, which lists the events
-  itself, has no panel: **Events** goes from there to the month.
+  <kbd>Esc</kbd> or another click puts it away. With the panel there is no **List**
+  view in the mode: from that one it comes on with the month, and the window has the
+  list again afterward unless you picked another view.
   The sheet in front is the calendar itself: click, drag and type in it as in the
   window. What a search finds is on a sheet of its own.
 - **Contacts** has a sheet for each contact and group in the list, with the

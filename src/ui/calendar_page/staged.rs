@@ -36,6 +36,10 @@ pub(super) struct Staged {
     /// In its header, of no use on a sheet.
     beside: Vec<gtk::Widget>,
     views: gtk::Stack,
+    toggle: adw::ToggleGroup,
+    /// The segment for the list while the view is on a sheet: the events are
+    /// beside that already.
+    list: RefCell<Option<adw::Toggle>>,
     /// The view and the time it was last filled for.
     filled: Cell<Option<(View, NaiveDate)>>,
     /// The number of the sheet in front, and how far the numbers of the view
@@ -52,7 +56,7 @@ pub(super) struct Staged {
 
 impl Staged {
     /// Make `pane` one that can be taken along.
-    pub(super) fn new(home: &gtk::Box, pane: &adw::ToolbarView, views: &gtk::Stack, beside: Vec<gtk::Widget>, events: Events, input: relm4::Sender<CalendarInput>) -> Self {
+    pub(super) fn new(home: &gtk::Box, pane: &adw::ToolbarView, (views, toggle): (&gtk::Stack, &adw::ToggleGroup), beside: Vec<gtk::Widget>, events: Events, input: relm4::Sender<CalendarInput>) -> Self {
         let swap = ReaderSwap::new();
         swap.host().set_hexpand(true);
         swap.set_pane(pane);
@@ -64,6 +68,8 @@ impl Staged {
             input,
             beside,
             views: views.clone(),
+            toggle: toggle.clone(),
+            list: RefCell::default(),
             filled: Cell::default(),
             sheet: Cell::default(),
             edition: Cell::default(),
@@ -230,11 +236,11 @@ impl CalendarPage {
         match self.view {
             View::Day => vec![first],
             View::Week => ctx::days(first, if self.prefs.work_week { 5 } else { 7 }),
-            View::Month => {
+            View::Month | View::Agenda => {
                 let (from, weeks) = super::month::MonthGrid::span(first, self.ctx.borrow().week_start);
                 ctx::days(from, weeks as i64 * 7)
             }
-            View::Year | View::Agenda => ctx::days(first, (further(self.view, first, 1) - first).num_days()),
+            View::Year => ctx::days(first, (further(self.view, first, 1) - first).num_days()),
         }
     }
 
@@ -244,17 +250,47 @@ impl CalendarPage {
         (first, self.days_from(first))
     }
 
-    /// Something is to be beside the sheet that this does not say itself: not
-    /// so of what a search found, or of the days as a list.
-    pub(super) fn bring_beside(&self, sender: &relm4::ComponentSender<Self>) {
+    /// Whether `view` can be picked where the page is.
+    pub(super) fn has_view(&self, view: View) -> bool {
+        view != View::Agenda || self.staged.list.borrow().is_none()
+    }
+
+    /// On a sheet there is no list to pick, and whoever had it has the month
+    /// there. The window has it again, unless another was picked meanwhile.
+    pub(super) fn on_staged(&mut self, on: bool) {
+        if on != self.staged.list.borrow().is_none() {
+            return;
+        }
+        let toggle = self.staged.toggle.clone();
+        if on {
+            if self.view == View::Agenda {
+                self.view = View::Month;
+                self.show_view();
+            }
+            let list = toggle.toggle_by_name("agenda");
+            if let Some(list) = &list {
+                toggle.remove(list);
+            }
+            self.staged.list.replace(list);
+        } else {
+            if let Some(list) = self.staged.list.take() {
+                toggle.add(list);
+            }
+            if self.view != self.prefs.view {
+                self.view = self.prefs.view;
+                self.show_view();
+            }
+        }
+    }
+
+    /// The events are to be beside the sheet, which they are not of what a
+    /// search found.
+    pub(super) fn bring_beside(&self) {
         if !self.search.is_empty() {
             let entry = self.parts.search_bar.child().and_then(|c| c.first_child());
             if let Some(entry) = entry.and_downcast::<gtk::SearchEntry>() {
                 entry.set_text("");
             }
-        }
-        if self.view == View::Agenda {
-            sender.input(CalendarInput::View(View::Month));
         }
     }
 
@@ -276,15 +312,11 @@ impl CalendarPage {
         if ctx.standing(occ).faded() || ctx.past(occ) {
             color.set_alpha(0.5);
         }
-        let when = match self.view {
-            View::Agenda => format!("{} · {}", fmt(day, "%a %-d"), time_of(occ)),
-            _ => time_of(occ),
-        };
         let what = occ.comp.summary.trim();
         Event {
             color,
             hours: (!occ.all_day).then(|| hours(day, occ.start, occ.end)),
-            when,
+            when: time_of(occ),
             what: if what.is_empty() { i18n("Untitled") } else { what.to_string() },
         }
     }
@@ -295,7 +327,7 @@ impl CalendarPage {
         let occs = self.events(first.min(dates[0]), last);
         let mut on: BTreeMap<NaiveDate, Vec<Event>> = BTreeMap::new();
         // A month has days of others at its ends, which it says nothing of.
-        let within = |d: NaiveDate| self.view != View::Month || month_of(d) == first;
+        let within = |d: NaiveDate| !matches!(self.view, View::Month | View::Agenda) || month_of(d) == first;
         let (mut count, mut named) = (0u32, Vec::new());
         for occ in &occs {
             let (from, to) = (occ.first_day.max(dates[0]), occ.last_day.min(last));
@@ -313,24 +345,14 @@ impl CalendarPage {
             }
         }
         let now = today();
-        let days: Vec<Day> = match self.view {
-            // One after the other, each with its day.
-            View::Agenda => vec![Day {
-                date: first,
-                today: false,
-                inside: true,
-                events: on.into_values().flatten().collect(),
-            }],
-            _ => dates
-                .iter()
-                .map(|d| Day { date: *d, today: *d == now, inside: within(*d), events: on.remove(d).unwrap_or_default() })
-                .collect(),
-        };
+        let days: Vec<Day> = dates
+            .iter()
+            .map(|d| Day { date: *d, today: *d == now, inside: within(*d), events: on.remove(d).unwrap_or_default() })
+            .collect();
         let (shape, heads) = match self.view {
             View::Day => (Shape::Day, vec![ctx::weekday_short(first)]),
-            View::Agenda => (Shape::List, Vec::new()),
             View::Week => (Shape::Week, dates.iter().map(|d| ctx::weekday_short(*d)).collect()),
-            View::Month => (Shape::Month, dates.iter().take(7).map(|d| ctx::weekday_short(*d)).collect()),
+            View::Month | View::Agenda => (Shape::Month, dates.iter().take(7).map(|d| ctx::weekday_short(*d)).collect()),
             View::Year => (Shape::Year, (0..12).map(|m| ctx::month_name(add_months(first, m))).collect()),
         };
         let badge = match self.view {
@@ -418,13 +440,14 @@ impl Shelved for CalendarPage {
     }
 
     fn has_beside(&self) -> bool {
-        self.search.is_empty() && self.view != View::Agenda
+        self.search.is_empty()
     }
 
     fn staged(&self, on: bool, _seen: bool) {
         for w in &self.staged.beside {
             w.set_visible(!on);
         }
+        let _ = self.staged.input.send(CalendarInput::Staged(on));
         // Its keys come before the mail's there too.
         let views = self.staged.views.clone();
         glib::idle_add_local_once(move || {
@@ -514,7 +537,6 @@ impl Shelved for CalendarPage {
                     view(i18n("Week"), View::Week),
                     view(i18n("Month"), View::Month),
                     view(i18n("Year"), View::Year),
-                    view(i18n("List"), View::Agenda),
                 ],
             ),
             group(false, vec![entry(i18n("Refresh"), "view-refresh-symbolic", || CalendarInput::Reload)]),

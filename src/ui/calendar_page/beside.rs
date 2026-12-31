@@ -253,7 +253,8 @@ impl super::CalendarPage {
     /// The panel says what the sheet beside it has, if it is there.
     pub(super) fn fill_beside(&self) {
         let events = &self.staged.events;
-        if !events.root.is_mapped() || !self.search.is_empty() {
+        // Back in the window as a list, it still fades with the sheet's own.
+        if !events.root.is_mapped() || !self.search.is_empty() || self.view == super::View::Agenda {
             return;
         }
         let (first, mut days) = self.days_in_view();

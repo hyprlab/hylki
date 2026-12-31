@@ -128,6 +128,8 @@ pub(crate) enum CalendarInput {
     /// In Holo Mode, the events beside the sheet came on screen, or are to.
     FillBeside,
     BringBeside,
+    /// The view went onto a sheet there, or came back.
+    Staged(bool),
     DeleteSelected,
     OpenSelected,
     Prefs(CalendarPrefs),
@@ -393,7 +395,7 @@ impl Component for CalendarPage {
             CalendarInput::Side(a) => self.on_side(a, &sender),
             CalendarInput::Ask(a) => self.on_ask(a, &sender),
             CalendarInput::View(v) => {
-                if self.view != v {
+                if self.view != v && self.has_view(v) {
                     self.view = v;
                     self.prefs.view = v;
                     CalendarPrefs::update(|p| p.view = v);
@@ -442,7 +444,8 @@ impl Component for CalendarPage {
             CalendarInput::QuickAdd(text) => self.quick_add(&text, &sender),
             CalendarInput::NewEvent => self.new_event_now(&sender),
             CalendarInput::FillBeside => self.fill_beside(),
-            CalendarInput::BringBeside => self.bring_beside(&sender),
+            CalendarInput::BringBeside => self.bring_beside(),
+            CalendarInput::Staged(on) => self.on_staged(on),
             CalendarInput::NewEventOn(day) => self.new_event_on(day, &sender),
             CalendarInput::DeleteSelected => {
                 if self.ctx.borrow().selected.is_some() {
@@ -666,7 +669,7 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     let beside = vec![sidebar_btn.upcast(), tasks_btn.clone().upcast()];
     let events = beside::Events::new(ctx.clone(), sender.input_sender());
     connect_keys(&events.root, sender, &search_bar);
-    let staged = staged::Staged::new(root, &main, &views, beside, events, sender.input_sender().clone());
+    let staged = staged::Staged::new(root, &main, (&views, &toggle), beside, events, sender.input_sender().clone());
     let phone = phone::PhoneBar::new(&header, &toggle, &main);
 
     connect_keys(staged.swap.host(), sender, &search_bar);
