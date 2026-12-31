@@ -34,6 +34,10 @@ vec3 disc(vec3 dir, float covers) {
     return vec3(60.0, 54.0, 44.0) * smoothstep(0.999880, 0.999940, dot(dir, SUN)) * pow(1.0 - 0.8 * covers, 2.0);
 }
 
+// What the butterflies leave of the sun: resolve.frag is told, as nothing
+// under a shadow that goes by is to keep it.
+float gCast = 1.0;
+
 vec3 lit(ivec2 at, vec4 place, vec3 dir, float far) {
     vec4 base = texelFetch(uBase, at, 0), faces = texelFetch(uFaces, at, 0);
     vec4 sun = texelFetch(uSunNow, at, 0), light = texelFetch(uLightNow, at, 0);
@@ -51,7 +55,8 @@ vec3 lit(ivec2 at, vec4 place, vec3 dir, float far) {
     float deep = smoothstep(48.0, 80.0, far) * step(far, 1200.0);
     vec3 beam = SUNBEAM * sun.r * mix(1.0, 0.20 + 0.80 * open, deep);
     beam *= far < 1200.0 ? sunny(place.xy) * cloudless(place.xy, uSecs) : cloudless(place.xy * 0.24 + 900.0, uSecs);
-    if (far < 16.0) beam *= past_birds(place.xyz, 0.0022, 6.2831853 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))));
+    if (far < 16.0) gCast = past_birds(place.xyz, 0.0022, 6.2831853 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))));
+    beam *= gCast;
     vec3 thin = through_leaf(base.rgb, base.g > base.r * 1.12 && base.g > base.b * 1.6) * through;
     // Light that goes through a blade is thrown on ahead: seen against the
     // sun they glow.
@@ -85,4 +90,6 @@ void main() {
     float far = length(off);
     dir = off / far;
     oColor = vec4(through_air(lit(at, place, dir, far), dir, far, max(place.z, 0.0)), 1.0);
+    // Only now: `lit` is what fills it in.
+    oColor.a = gCast;
 }

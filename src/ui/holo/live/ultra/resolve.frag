@@ -68,9 +68,29 @@ float same(vec2 uv, vec2 size, vec4 place, float pace, out vec4 thin) {
     return sum;
 }
 
+// How little the picture before is good for at `uv` as an animal was there,
+// or right beside that: none of it, unless that has hardly moved since.
+float flown(ivec2 at, vec2 uv, vec2 size) {
+    ivec2 mid = ivec2(uv * size), most = ivec2(size) - 1;
+    bool was = false;
+    for (int i = 0; i < 25 && !was; i++) {
+        float w = texelFetch(uPlaceWas, clamp(mid + ivec2(i % 5, i / 5) - 2, ivec2(0), most), 0).w;
+        was = w >= 2.0 && w < 2.9;
+    }
+    if (!was) return 0.0;
+    float slow = 1e3;
+    for (int i = 0; i < 25; i++) {
+        ivec2 q = clamp(at + ivec2(i % 5, i / 5) - 2, ivec2(0), most);
+        float w = texelFetch(uPlace, q, 0).w;
+        if (w >= 2.0 && w < 2.9) slow = min(slow, length(texelFetch(uFaces, q, 0).xy * size));
+    }
+    return smoothstep(0.3, 1.2, slow);
+}
+
 void main() {
     ivec2 at = ivec2(gl_FragCoord.xy), size = textureSize(uNow, 0);
-    vec3 now = squeezed(texelFetch(uNow, at, 0).rgb), sum = vec3(0.0), squares = vec3(0.0), soft = vec3(0.0);
+    vec4 is = texelFetch(uNow, at, 0);
+    vec3 now = squeezed(is.rgb), sum = vec3(0.0), squares = vec3(0.0), soft = vec3(0.0);
     vec2 shift = 0.5 * uShift * vec2(size);
     float all = 0.0;
     for (int i = 0; i < 9; i++) {
@@ -87,7 +107,7 @@ void main() {
     vec4 place = texelFetch(uPlace, at, 0);
     vec2 moves = texelFetch(uFaces, at, 0).xy, uv = vUv - moves;
     if (uFresh > 0.5 || any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
-        oColor = vec4(loosened(soft), 1.0);
+        oColor = vec4(loosened(soft), is.a);
         return;
     }
     vec3 mean = sum / 9.0, wide = sqrt(max(squares / 9.0 - mean * mean, 0.0)) * 1.35 + 0.002;
@@ -119,5 +139,14 @@ void main() {
         // do, the less it goes back, or it would smear them.
         bare = mix(was, soft, 0.28 + 0.22 * smoothstep(1.0, 4.0, pace));
     }
-    oColor = vec4(loosened(mix(bare, settled, kept)), 1.0);
+    vec3 c = mix(bare, settled, kept);
+    if (GROWS) {
+        // Wings beat faster than anything they are made of could be found
+        // again, and what they were before is not to keep a trace of them.
+        // They are large enough to do without.
+        if (place.w >= 2.0 && place.w < 2.9) c = mix(c, soft, smoothstep(0.3, 1.2, pace));
+        // Nor is their shadow, which the light has marked.
+        else c = mix(c, soft, max(flown(at, uv, vec2(size)), smoothstep(0.10, 0.40, abs(is.a - textureLod(uWas, uv, 0.0).a))));
+    }
+    oColor = vec4(loosened(c), is.a);
 }
