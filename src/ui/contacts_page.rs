@@ -31,6 +31,7 @@ pub(crate) use menus::{book_label_factory, choose_contact_files};
 pub(crate) use rows::dragged_contacts;
 pub(crate) use types::*;
 
+mod staged;
 mod update_edit;
 mod update_groups;
 mod update_list;
@@ -260,10 +261,13 @@ impl Component for ContactsPage {
                 },
 
                 #[wrap(Some)]
-                #[name = "detail_overlay"]
-                set_end_child = &gtk::Overlay {
+                #[name = "detail_home"]
+                set_end_child = &gtk::Box {
                     #[watch]
                     set_visible: !model.phone || model.reading,
+
+                    #[name = "detail_overlay"]
+                    gtk::Overlay {
                     // The app mounts its contacts compose slot over this in
                     // init, so "New message" slides down right here.
                     #[wrap(Some)]
@@ -274,13 +278,16 @@ impl Component for ContactsPage {
                         add_css_class: "flat",
                         set_show_start_title_buttons: false,
                         // Back to the list, on a phone.
-                        pack_start = &gtk::Button {
-                            set_icon_name: "go-previous-symbolic",
-                            set_tooltip_text: Some(i18n("Back").as_str()),
-                            add_css_class: "flat",
-                            #[watch]
-                            set_visible: model.phone,
-                            connect_clicked => ContactsPageInput::PhonePage(false),
+                        #[name = "way_back"]
+                        pack_start = &gtk::Box {
+                            gtk::Button {
+                                set_icon_name: "go-previous-symbolic",
+                                set_tooltip_text: Some(i18n("Back").as_str()),
+                                add_css_class: "flat",
+                                #[watch]
+                                set_visible: model.phone,
+                                connect_clicked => ContactsPageInput::PhonePage(false),
+                            },
                         },
                         // Top-left of the card pane: edit the shown contact.
                         #[name = "edit_btn"]
@@ -316,6 +323,7 @@ impl Component for ContactsPage {
                                 set_margin_end: 18,
                             },
                         },
+                    },
                     },
                     },
                 },
@@ -364,6 +372,14 @@ impl Component for ContactsPage {
             decoding: std::collections::HashSet::new(),
             phone: false,
             reading: false,
+            staged: staged::Staged {
+                swap: crate::ui::reader_swap::ReaderSwap::new(),
+                home: gtk::Box::default(),
+                list: gtk::Box::default().upcast(),
+                input: sender.input_sender().clone(),
+                people: Vec::new(),
+                keys: Default::default(),
+            },
         };
         let widgets = view_output!();
         crate::ui::context_menu::sheet_on_phone(&widgets.filter_btn);
@@ -374,6 +390,18 @@ impl Component for ContactsPage {
             });
         }
         crate::ui::cover_slot::mount(&widgets.detail_overlay, &compose_slot, None);
+        // The card is a pane that Holo Mode can take along.
+        widgets.detail_home.remove(&widgets.detail_overlay);
+        let host = model.staged.swap.host();
+        host.set_hexpand(true);
+        host.set_vexpand(true);
+        model.staged.swap.set_pane(&widgets.detail_overlay);
+        widgets.detail_home.append(host);
+        model.staged.home = widgets.detail_home.clone();
+        // A sheet of the stage's has no list to go back to.
+        let (home, way_back) = (widgets.detail_home.clone(), widgets.way_back.clone());
+        host.connect_parent_notify(move |h| way_back.set_visible(h.parent().as_ref() == Some(home.upcast_ref())));
+        model.staged.list = widgets.list_content.clone().upcast();
 
         // Delete on the list asks to remove the contact being looked at. The
         // controller sits on the list, not the page, so Delete inside the
@@ -471,6 +499,13 @@ impl Component for ContactsPage {
             }
             ContactsPageInput::Query(q) if q.to_lowercase() == self.query => Flow::Continue(()),
             ContactsPageInput::Query(q) => self.on_query(widgets, sender.clone(), q),
+            ContactsPageInput::Pick(idx) => {
+                self.select_row_for(idx);
+                if let Some(pos) = self.row_map.iter().position(|&i| i == Some(idx)) {
+                    widgets.list.scroll_to(pos as u32, gtk::ListScrollFlags::NONE, None);
+                }
+                Flow::Break(())
+            }
             ContactsPageInput::SetSearch(text) => self.on_set_search(widgets, text),
             ContactsPageInput::FocusSearch => self.on_focus_search(widgets, sender.clone()),
             ContactsPageInput::CloseSearch => self.on_close_search(widgets, sender.clone()),
@@ -595,7 +630,8 @@ impl Component for ContactsPage {
             // bindings above (the "Loading Contacts…" / "No Contacts" face) only
             // ever hold their `init` values, and an empty address book looked
             // like a load that never finished.
-            self.update_view(widgets, sender);
+            self.update_view(widgets, sender.clone());
         }
+        self.tell_stage(&sender);
     }
 }

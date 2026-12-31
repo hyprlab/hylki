@@ -2,7 +2,7 @@
 //! together again, and the sheets walking through the stack. No drawing
 //! here, only where everything stands at a moment.
 
-use super::camera::{pose_at, smooth, Layout, Pose, Rect, DEEPEST};
+use super::camera::{pose_at, smooth, Layout, Pose, Rect, DEEPEST, MAIL_WIDE};
 use super::lift;
 use super::place::Place;
 use super::relax::{drifts, sink, Calm};
@@ -62,6 +62,9 @@ pub(super) struct Sheet {
     /// How far it has sunk away for the place alone to be seen, 0 to 1 at an
     /// even pace.
     pub(super) away: f32,
+    /// It was cut to another width than sheets are now, which it keeps: so
+    /// many times that of the front one.
+    cut: f32,
 }
 
 /// The sheet a message is being written on.
@@ -122,6 +125,8 @@ pub(super) struct Placed {
 
 pub(super) struct Scene {
     pub(super) phase: Phase,
+    /// How wide a sheet gets.
+    pub(super) most: f32,
     /// The window's clock: 0 whole, `TURN_MS` the room.
     pub(super) at: f32,
     /// The window comes apart, or together, slowly for the fun of it.
@@ -247,7 +252,13 @@ impl Sheet {
     fn place(&self, layout: &Layout) -> Placed {
         // Standing back for a sheet in front; one already past stays past.
         let mut pose = pose_at(self.slot + layout.back * smooth(-1.0, 0.0, self.slot));
-        let mut rect = layout.paper;
+        let home = if self.cut == 1.0 {
+            layout.paper
+        } else {
+            let p = layout.paper;
+            Rect::new(p.x + p.w * (1.0 - self.cut) / 2.0, p.y, p.w * self.cut, p.h)
+        };
+        let mut rect = home;
         let t = self.arrived;
         let e = ease(t);
         let mut paper = 1.0;
@@ -258,7 +269,7 @@ impl Sheet {
                     // A row swings out past the front sheet's near side and
                     // goes round behind it, where it can be seen to go.
                     let up = if front { 190.0 } else { -260.0 };
-                    rect = origin.lerp(&layout.paper, e);
+                    rect = origin.lerp(&home, e);
                     if !front {
                         let side = if origin.x + origin.w / 2.0 > layout.width * 0.62 { 1.0 } else { -1.0 };
                         rect.x += side * 0.36 * layout.width * hump(t);
@@ -301,6 +312,7 @@ impl Scene {
     pub(super) fn new() -> Self {
         Self {
             phase: Phase::Gone,
+            most: MAIL_WIDE,
             at: 0.0,
             slowly: false,
             sheets: Vec::new(),
@@ -327,9 +339,23 @@ impl Scene {
         }
     }
 
+    /// One of sheets at most so wide.
+    pub(super) fn of(most: f32) -> Self {
+        Self { most, ..Self::new() }
+    }
+
     /// The window as it is laid out at this moment.
     pub(super) fn layout(&self, width: f32, height: f32) -> Layout {
-        Layout::between(width, height, self.aside)
+        Layout::between(width, height, self.most, self.aside)
+    }
+
+    /// Sheets are cut to another width from now on, `times` as wide as those
+    /// there are.
+    pub(super) fn cut(&mut self, most: f32, times: f32) {
+        self.most = most;
+        for s in &mut self.sheets {
+            s.cut /= times;
+        }
     }
 
     /// How far the way is cleared for writing, 0 to 1.
@@ -522,6 +548,7 @@ impl Scene {
                 leaving: None,
                 raised: 0.0,
                 away: 0.0,
+                cut: 1.0,
             })
             .collect();
     }
@@ -584,6 +611,7 @@ impl Scene {
                 leaving: None,
                 raised: 0.0,
                 away: self.calm.begins(),
+                cut: 1.0,
             });
             if !at_end {
                 late += ARRIVE_GAP_MS;

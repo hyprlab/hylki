@@ -1254,6 +1254,16 @@ msgstr "Trier"
 msgid "New Message from Template…"
 msgstr "Nouveau message à partir d’un modèle…"
 
+msgid "Next message"
+msgstr "Message suivant"
+
+msgid "Previous message"
+msgstr "Message précédent"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Afficher le total des messages"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Harper n’a pas pu démarrer : {e}"
@@ -4171,6 +4181,24 @@ msgstr "Dossiers à inclure"
 msgid "Group file versions"
 msgstr "Grouper les versions d’un même fichier"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Taille du texte"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Précédent"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Actions par glissement"
+
+msgid "Loading attachments…"
+msgstr "Chargement des pièces jointes…"
+
+msgid "No matching attachments"
+msgstr "Aucune pièce jointe correspondante"
+
 msgid "File"
 msgstr "Fichier"
 
@@ -4180,14 +4208,8 @@ msgstr "Rechercher par expéditeur, objet, type, nom de fichier…"
 msgid "Sort and filter attachments"
 msgstr "Trier et filtrer les pièces jointes"
 
-msgid "Loading attachments…"
-msgstr "Chargement des pièces jointes…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Les pièces jointes de vos boîtes de réception apparaîtront ici."
-
-msgid "No matching attachments"
-msgstr "Aucune pièce jointe correspondante"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5017,6 +5039,39 @@ msgstr "Actualiser"
 msgid "Delete Calendar…"
 msgstr "Supprimer l’agenda…"
 
+#, fuzzy
+msgid "No Events"
+msgstr "Nouveaux événements"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importer des événements"
+msgstr[1] "Importer des événements"
+
+#, fuzzy
+msgid "Week {n}"
+msgstr "Semaine"
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Afficher le total des messages"
+
+msgid "Day"
+msgstr "Jour"
+
+msgid "Week"
+msgstr "Semaine"
+
+msgid "Month"
+msgstr "Mois"
+
+msgid "Year"
+msgstr "Année"
+
+msgid "List"
+msgstr "Liste"
+
 msgid "Overdue since {date}"
 msgstr "En retard depuis le {date}"
 
@@ -5046,21 +5101,6 @@ msgstr "Nouvel événement (Ctrl+N)"
 
 msgid "Search Events (Ctrl+F)"
 msgstr "Rechercher des événements (Ctrl+F)"
-
-msgid "Day"
-msgstr "Jour"
-
-msgid "Week"
-msgstr "Semaine"
-
-msgid "Month"
-msgstr "Mois"
-
-msgid "Year"
-msgstr "Année"
-
-msgid "List"
-msgstr "Liste"
 
 msgid "Search events"
 msgstr "Rechercher des événements"
@@ -6633,6 +6673,21 @@ msgstr "Avec entreprise"
 msgid "Not in a Group"
 msgstr "Sans groupe"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Nouveau contact"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Résultat précédent"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Afficher la conversation"
+
+msgid "Loading Contacts…"
+msgstr "Chargement des contacts…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6719,9 +6774,6 @@ msgstr[1] "{n} contacts seront supprimés de vos carnets d’adresses."
 
 msgid "New contact or group"
 msgstr "Nouveau contact ou groupe"
-
-msgid "Loading Contacts…"
-msgstr "Chargement des contacts…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
@@ -6867,12 +6919,6 @@ msgstr "Rédaction"
 
 msgid "Everything else"
 msgstr "Tout le reste"
-
-msgid "Next message"
-msgstr "Message suivant"
-
-msgid "Previous message"
-msgstr "Message précédent"
 
 msgid "Move down the list without opening"
 msgstr "Descendre dans la liste sans ouvrir"
@@ -7178,10 +7224,6 @@ msgstr "Afficher uniquement ce type"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Barre latérale"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Afficher le total des messages"
 
 #, fuzzy
 msgid "Show themes"
@@ -11813,6 +11855,38 @@ msgstr "La boîte de réception unifiée en mode clair"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Jour suivant"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Jour précédent"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "La semaine dernière"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Précédent"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Résultat suivant"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Résultat précédent"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Jour suivant"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Jour précédent"
 
 #, fuzzy
 #~ msgid "Show the background"

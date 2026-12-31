@@ -1249,6 +1249,16 @@ msgstr "Sırala"
 msgid "New Message from Template…"
 msgstr "Şablondan Yeni İleti…"
 
+msgid "Next message"
+msgstr "Sonraki ileti"
+
+msgid "Previous message"
+msgstr "Önceki ileti"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "İletiyi Göster"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Harper başlatılamadı: {e}"
@@ -4237,6 +4247,24 @@ msgstr "Taranacak klasörler"
 msgid "Group file versions"
 msgstr "İletileri konuşmaya göre grupla"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Metin boyutu"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Önceki"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Kaydırma eylemleri"
+
+msgid "Loading attachments…"
+msgstr "Ekler yükleniyor…"
+
+msgid "No matching attachments"
+msgstr "Eşleşen ek bulunamadı"
+
 msgid "File"
 msgstr "Dosya"
 
@@ -4247,14 +4275,8 @@ msgstr "Gönderen, konu, tür veya dosya adına göre ara…"
 msgid "Sort and filter attachments"
 msgstr "Kişileri sırala ve filtrele"
 
-msgid "Loading attachments…"
-msgstr "Ekler yükleniyor…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Gelen kutularınızdaki ekler burada görüntülenecek."
-
-msgid "No matching attachments"
-msgstr "Eşleşen ek bulunamadı"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5177,6 +5199,38 @@ msgid "Delete Calendar…"
 msgstr "Klasörü Sil…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Yeni Etkinlik"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Şuraya içe aktar"
+msgstr[1] "Şuraya içe aktar"
+
+msgid "Week {n}"
+msgstr ""
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "İletiyi Göster"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr "Yıl"
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "{date} tarihinden itibaren"
 
@@ -5213,21 +5267,6 @@ msgstr "Yeni Etkinlik"
 #, fuzzy
 msgid "Search Events (Ctrl+F)"
 msgstr "Kişilerde ara (Ctrl+F)"
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr "Yıl"
-
-msgid "List"
-msgstr ""
 
 #, fuzzy
 msgid "Search events"
@@ -6842,6 +6881,21 @@ msgstr "Şirket Bilgisi Var"
 msgid "Not in a Group"
 msgstr "Herhangi Bir Grupta Değil"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Yeni Kişi"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Önceki eşleşme"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Konuşmayı göster"
+
+msgid "Loading Contacts…"
+msgstr "Kişiler Yükleniyor…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6925,9 +6979,6 @@ msgstr[1] "{n} kişi adres defterlerinizden kaldırılacak."
 
 msgid "New contact or group"
 msgstr "Yeni kişi veya grup"
-
-msgid "Loading Contacts…"
-msgstr "Kişiler Yükleniyor…"
 
 #, fuzzy
 msgid ""
@@ -7084,12 +7135,6 @@ msgstr "Yazma"
 
 msgid "Everything else"
 msgstr "Diğer İşlemler"
-
-msgid "Next message"
-msgstr "Sonraki ileti"
-
-msgid "Previous message"
-msgstr "Önceki ileti"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7413,10 +7458,6 @@ msgstr "Yalnızca bu türü göster"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Kenar Çubuğu"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "İletiyi Göster"
 
 #, fuzzy
 msgid "Show themes"
@@ -12170,6 +12211,38 @@ msgstr "Açık kipte birleşik gelen kutusu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Sonraki eşleşme"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Önceki"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Geçen hafta"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Önceki"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Sonraki eşleşme"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Önceki eşleşme"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Sonraki eşleşme"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Önceki"
 
 #, fuzzy
 #~ msgid "Show the background"

@@ -269,7 +269,12 @@ impl ListRow {
     }
 
     /// The entry the bound line shows.
-    fn idx(&self) -> Option<usize> {
+    /// Where the row is in `within`, if it is on screen.
+    pub(super) fn place(&self, within: &gtk::Widget) -> Option<gtk::graphene::Rect> {
+        Some(&self.root).filter(|r| r.is_mapped())?.compute_bounds(within)
+    }
+
+    pub(super) fn idx(&self) -> Option<usize> {
         self.line
             .borrow()
             .as_ref()

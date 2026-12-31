@@ -162,6 +162,10 @@ impl ContactsPage {
             widgets.page_stack.set_visible_child_name("none");
         }
         self.render_detail(widgets, &sender);
+        // A sheet has something on it.
+        if let Some(first) = self.staged.people.first().filter(|_| self.staged.on() && self.selected.is_none()) {
+            self.select_row_for(*first);
+        }
         Flow::Continue(())
     }
 
@@ -407,7 +411,7 @@ impl ContactsPage {
         x: f64,
         y: f64,
     ) -> Flow {
-        let entries = self.row_menu(idx, &sender);
+        let entries = self.row_menu(idx, sender.input_sender());
         if !entries.is_empty() {
             show_context_menu(&widgets.list, x, y, entries);
         }

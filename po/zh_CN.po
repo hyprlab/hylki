@@ -1176,6 +1176,16 @@ msgstr "排序"
 msgid "New Message from Template…"
 msgstr "从模板新建邮件…"
 
+msgid "Next message"
+msgstr "下一封邮件"
+
+msgid "Previous message"
+msgstr "上一封邮件"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "显示邮件总数"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "无法启动 Harper：{e}"
@@ -3849,6 +3859,24 @@ msgstr "要获取的文件夹"
 msgid "Group file versions"
 msgstr "将各版本归为一组"
 
+#, fuzzy
+msgid "Next file"
+msgstr "文字大小"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "上一个"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "滑动手势操作"
+
+msgid "Loading attachments…"
+msgstr "正在加载附件…"
+
+msgid "No matching attachments"
+msgstr "没有匹配的附件"
+
 msgid "File"
 msgstr "文件"
 
@@ -3858,14 +3886,8 @@ msgstr "按发件人、主题、类型、文件名搜索…"
 msgid "Sort and filter attachments"
 msgstr "排序和筛选附件"
 
-msgid "Loading attachments…"
-msgstr "正在加载附件…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "来自你收件箱的附件将在此显示。"
-
-msgid "No matching attachments"
-msgstr "没有匹配的附件"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -4643,6 +4665,38 @@ msgstr "刷新"
 msgid "Delete Calendar…"
 msgstr "删除日历…"
 
+#, fuzzy
+msgid "No Events"
+msgstr "新事件"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "事件"
+
+#, fuzzy
+msgid "Week {n}"
+msgstr "周"
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "显示邮件总数"
+
+msgid "Day"
+msgstr "日"
+
+msgid "Week"
+msgstr "周"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Year"
+msgstr "年份"
+
+msgid "List"
+msgstr "列表"
+
 msgid "Overdue since {date}"
 msgstr "自 {date} 起已逾期"
 
@@ -4672,21 +4726,6 @@ msgstr "新建事件（Ctrl+N）"
 
 msgid "Search Events (Ctrl+F)"
 msgstr "搜索事件（Ctrl+F）"
-
-msgid "Day"
-msgstr "日"
-
-msgid "Week"
-msgstr "周"
-
-msgid "Month"
-msgstr "月"
-
-msgid "Year"
-msgstr "年份"
-
-msgid "List"
-msgstr "列表"
 
 msgid "Search events"
 msgstr "搜索事件"
@@ -6140,6 +6179,21 @@ msgstr "有公司"
 msgid "Not in a Group"
 msgstr "不在群组中"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "新建联系人"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "上一个匹配项"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "显示会话"
+
+msgid "Loading Contacts…"
+msgstr "正在加载联系人…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6204,9 +6258,6 @@ msgstr[0] "这将从你的地址簿中移除 {n} 个联系人。"
 
 msgid "New contact or group"
 msgstr "新建联系人或群组"
-
-msgid "Loading Contacts…"
-msgstr "正在加载联系人…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
@@ -6341,12 +6392,6 @@ msgstr "撰写"
 
 msgid "Everything else"
 msgstr "其他所有操作"
-
-msgid "Next message"
-msgstr "下一封邮件"
-
-msgid "Previous message"
-msgstr "上一封邮件"
 
 msgid "Move down the list without opening"
 msgstr "向下移动选中行而不打开"
@@ -6638,10 +6683,6 @@ msgstr "仅显示此类型"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "侧边栏"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "显示邮件总数"
 
 #, fuzzy
 msgid "Show themes"
@@ -10996,6 +11037,38 @@ msgstr "浅色模式下的统一收件箱"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "后一天"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "前一天"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "上周"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "上一个"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "下一个匹配项"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "上一个匹配项"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "后一天"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "前一天"
 
 #, fuzzy
 #~ msgid "Show the background"

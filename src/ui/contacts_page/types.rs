@@ -318,10 +318,14 @@ pub(crate) struct ContactsPage {
     /// `reading` says it is the contact's, not the list's.
     pub(super) phone: bool,
     pub(super) reading: bool,
+    /// The card, which Holo Mode takes onto its front sheet.
+    pub(super) staged: super::staged::Staged,
 }
 
 #[derive(Debug)]
 pub(crate) enum ContactsPageInput {
+    /// Show the entry at this index, and it alone.
+    Pick(usize),
     /// Fresh EDS read: replace everything (keeps the selection when possible).
     SetContacts(Vec<ContactDetails>),
     /// The page was just opened; a read is on its way.
@@ -452,6 +456,8 @@ pub(crate) enum ContactsPageInput {
 
 #[derive(Debug)]
 pub(crate) enum ContactsPageOutput {
+    /// The list or the card changed while the card is on Holo Mode's sheet.
+    Restaged,
     /// Start a message to this address, or these (a group).
     Compose(String),
     /// Start a message with these recipients in Bcc: a group that hides

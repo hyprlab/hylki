@@ -214,6 +214,7 @@ fn attachment_drawer_output_msg(out: crate::ui::attachment_drawer::DrawerOutput)
 /// What the gallery reports, as the message it means here.
 fn gallery_output_msg(out: GalleryOutput) -> AppMsg {
     match out {
+        GalleryOutput::Restaged => AppMsg::Holo(super::holo::HoloMsg::Look),
         GalleryOutput::OpenMessage {
             account_id,
             folder_path,
@@ -253,6 +254,7 @@ fn gallery_output_msg(out: GalleryOutput) -> AppMsg {
 /// What the contacts page reports, as the message it means here.
 fn contacts_page_output_msg(out: ContactsPageOutput) -> AppMsg {
     match out {
+        ContactsPageOutput::Restaged => AppMsg::Holo(super::holo::HoloMsg::Look),
         ContactsPageOutput::Compose(email) => AppMsg::ComposeTo(email),
         ContactsPageOutput::ComposeBcc(field) => AppMsg::ComposeBcc(field),
         ContactsPageOutput::ToggleSidebar => AppMsg::ToggleSidebar,

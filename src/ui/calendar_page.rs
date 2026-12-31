@@ -46,6 +46,7 @@ mod quick;
 mod reminders;
 mod repeat;
 mod side;
+mod staged;
 mod task_view;
 mod year;
 
@@ -122,6 +123,7 @@ pub(crate) enum CalendarInput {
     Search(String),
     QuickAdd(String),
     NewEvent,
+    NewEventOn(NaiveDate),
     DeleteSelected,
     OpenSelected,
     Prefs(CalendarPrefs),
@@ -169,6 +171,8 @@ impl From<Cmd> for CalendarInput {
 
 #[derive(Debug)]
 pub(crate) enum CalendarOutput {
+    /// In Holo Mode, what is on its sheets is something else.
+    Restaged,
     ToggleSidebar,
     /// The pointer rested on the sidebar button.
     SidebarButtonRest([f32; 4]),
@@ -273,6 +277,8 @@ pub(crate) struct CalendarPage {
     imports: Vec<Incoming>,
     /// The task panel's tasks, shown in the views with the setting on.
     tasks: std::sync::Arc<crate::ui::task_panel::Feed>,
+    /// The view as Holo Mode takes it onto its front sheet.
+    staged: staged::Staged,
 }
 
 impl Component for CalendarPage {
@@ -306,7 +312,7 @@ impl Component for CalendarPage {
                 let _ = input.send(CalendarInput::Act(a));
             }),
         }));
-        let parts = build(&root, &ctx, &prefs, &sender);
+        let (parts, staged) = build(&root, &ctx, &prefs, &sender);
         let today = chrono::Local::now().date_naive();
         let mut model = CalendarPage {
             backend: crate::calendar::store::backend(),
@@ -336,6 +342,7 @@ impl Component for CalendarPage {
             enabled: crate::config::load_privacy().show_calendar,
             imports: Vec::new(),
             tasks: std::sync::Arc::default(),
+            staged,
         };
         reminders::start(&sender);
         model.show_view();
@@ -430,6 +437,7 @@ impl Component for CalendarPage {
             }
             CalendarInput::QuickAdd(text) => self.quick_add(&text, &sender),
             CalendarInput::NewEvent => self.new_event_now(&sender),
+            CalendarInput::NewEventOn(day) => self.new_event_on(day, &sender),
             CalendarInput::DeleteSelected => {
                 if self.ctx.borrow().selected.is_some() {
                     self.on_ask(Ask::Delete, &sender);
@@ -471,11 +479,12 @@ impl Component for CalendarPage {
                 self.names = names;
             }
         }
+        self.tell_stage(&sender);
     }
 }
 
 /// Build the page: the views under their header.
-fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &ComponentSender<CalendarPage>) -> Parts {
+fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &ComponentSender<CalendarPage>) -> (Parts, staged::Staged) {
     let input = sender.input_sender().clone();
     let side = Side::new(move |a| {
         let _ = input.send(CalendarInput::Side(a));
@@ -648,12 +657,13 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     main.add_top_bar(&search_bar);
     main.set_content(Some(&toasts));
     main.set_hexpand(true);
-    root.append(&main);
+    let beside = vec![sidebar_btn.upcast(), tasks_btn.clone().upcast()];
+    let staged = staged::Staged::new(root, &main, &views, beside, sender.input_sender().clone());
     let phone = phone::PhoneBar::new(&header, &toggle, &main);
 
-    connect_keys(root, sender, &search_bar);
+    connect_keys(staged.swap.host(), sender, &search_bar);
     let panel = panel::DayPanel::new(ctx.clone(), prefs.hour_height, sender);
-    Parts {
+    let parts = Parts {
         title,
         views,
         grid,
@@ -671,12 +681,13 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
         side_search: gtk::Box::new(gtk::Orientation::Vertical, 0),
         search_btn,
         tasks_btn,
-    }
+    };
+    (parts, staged)
 }
 
 /// The calendar's keys: Ctrl+1 to Ctrl+5 for the views, T for today, the
 /// arrows and Page Up and Down to move, Delete, Enter, Ctrl+N, Ctrl+F.
-fn connect_keys(root: &gtk::Box, sender: &ComponentSender<CalendarPage>, bar: &gtk::SearchBar) {
+fn connect_keys(root: &impl IsA<gtk::Widget>, sender: &ComponentSender<CalendarPage>, bar: &gtk::SearchBar) {
     use gtk::gdk::{Key, ModifierType};
     let keys = gtk::EventControllerKey::new();
     let s = sender.input_sender().clone();
@@ -701,7 +712,8 @@ fn connect_keys(root: &gtk::Box, sender: &ComponentSender<CalendarPage>, bar: &g
                 Key::_4 | Key::KP_4 => send(CalendarInput::View(View::Year)),
                 Key::_5 | Key::KP_5 => send(CalendarInput::View(View::Agenda)),
                 Key::n | Key::N => send(CalendarInput::NewEvent),
-                Key::f | Key::F => {
+                // Out of sight in Holo Mode's drawer, the app brings it up.
+                Key::f | Key::F if bar.is_mapped() => {
                     bar.set_search_mode(true);
                     gtk::glib::Propagation::Stop
                 }
@@ -777,6 +789,7 @@ impl CalendarPage {
 
     /// Switch the stack and the header to the current view, and fill it.
     fn show_view(&mut self) {
+        self.hold();
         let (child, name) = match self.view {
             View::Day => ("grid", "day"),
             View::Week => ("grid", "week"),
@@ -802,7 +815,6 @@ impl CalendarPage {
     /// meetings left out unless the settings keep them, and those deleted
     /// as a guest.
     fn occurrences(&mut self, from: i64, to: i64) -> Vec<Occ> {
-        let me = self.ctx.borrow().me.clone();
         let mut out = Vec::new();
         for (uid, l) in self.loaded.iter_mut() {
             if self.hidden.contains(uid) {
@@ -810,6 +822,11 @@ impl CalendarPage {
             }
             out.extend(l.book.occurrences(uid, &mut l.zones, from, to));
         }
+        self.in_order(out, from, to)
+    }
+
+    fn in_order(&self, mut out: Vec<Occ>, from: i64, to: i64) -> Vec<Occ> {
+        let me = self.ctx.borrow().me.clone();
         out.extend(self.task_occs(from, to));
         out.retain(|o| self.prefs.shows(o, &me));
         out.sort_by(|a, b| {
@@ -819,6 +836,7 @@ impl CalendarPage {
     }
 
     fn refresh_view_mut(&mut self) {
+        self.on_fill();
         self.parts.title.set_label(&self.title());
         let (first, n) = self.span();
         let from = crate::calendar::time::day_start(first);

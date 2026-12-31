@@ -1250,6 +1250,16 @@ msgstr "Sorteren"
 msgid "New Message from Template…"
 msgstr "Nieuw bericht van sjabloon…"
 
+msgid "Next message"
+msgstr "Volgend bericht"
+
+msgid "Previous message"
+msgstr "Vorig bericht"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Toon bericht"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Harper kan niet worden gestart: {e}"
@@ -4244,6 +4254,24 @@ msgstr "Mappen waaruit je kunt halen"
 msgid "Group file versions"
 msgstr "Groepeer berichten op gesprek"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Tekstgrootte"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Vorige"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Veeg acties"
+
+msgid "Loading attachments…"
+msgstr "Bijlagen laden…"
+
+msgid "No matching attachments"
+msgstr "Geen overeenkomende bijlagen"
+
 msgid "File"
 msgstr "Bestand"
 
@@ -4254,14 +4282,8 @@ msgstr "Zoek op afzender, onderwerp, type, bestandsnaam…"
 msgid "Sort and filter attachments"
 msgstr "Sorteer en filter contacten"
 
-msgid "Loading attachments…"
-msgstr "Bijlagen laden…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Bijlagen uit je inbox verschijnen hier."
-
-msgid "No matching attachments"
-msgstr "Geen overeenkomende bijlagen"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5186,6 +5208,38 @@ msgid "Delete Calendar…"
 msgstr "Map verwijderen…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Nieuw evenement"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importeren in"
+msgstr[1] "Importeren in"
+
+msgid "Week {n}"
+msgstr ""
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Toon bericht"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr "Jaar"
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "Sinds {date}"
 
@@ -5222,21 +5276,6 @@ msgstr "Nieuw evenement"
 #, fuzzy
 msgid "Search Events (Ctrl+F)"
 msgstr "Contacten zoeken (Ctrl+F)"
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr "Jaar"
-
-msgid "List"
-msgstr ""
 
 #, fuzzy
 msgid "Search events"
@@ -6842,6 +6881,21 @@ msgstr "Heeft bedrijf"
 msgid "Not in a Group"
 msgstr "Niet in een groep"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Nieuw contact"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Vorige overeenkomst"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Gesprek tonen"
+
+msgid "Loading Contacts…"
+msgstr "Contacten laden…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6928,9 +6982,6 @@ msgstr[1] "Hiermee worden {n} contacten uit je adresboeken verwijderd."
 
 msgid "New contact or group"
 msgstr "Nieuw contact of groep"
-
-msgid "Loading Contacts…"
-msgstr "Contacten laden…"
 
 #, fuzzy
 msgid ""
@@ -7087,12 +7138,6 @@ msgstr "Schrijven"
 
 msgid "Everything else"
 msgstr "Al het andere"
-
-msgid "Next message"
-msgstr "Volgend bericht"
-
-msgid "Previous message"
-msgstr "Vorig bericht"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7417,10 +7462,6 @@ msgstr "Toon alleen dit type"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Zijbalk"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Toon bericht"
 
 #, fuzzy
 msgid "Show themes"
@@ -12220,6 +12261,38 @@ msgstr "De uniforme inbox in lichte modus"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Volgende overeenkomst"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Vorige"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Vorige week"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Vorige"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Volgende overeenkomst"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Vorige overeenkomst"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Volgende overeenkomst"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Vorige"
 
 #, fuzzy
 #~ msgid "Show the background"

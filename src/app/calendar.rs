@@ -153,6 +153,7 @@ impl AppModel {
             _ => unreachable!("not routed to on_calendar"),
         };
         match out {
+            CalendarOutput::Restaged => sender.input(AppMsg::Holo(super::holo::HoloMsg::Look)),
             CalendarOutput::ToggleSidebar => sender.input(AppMsg::ToggleSidebar),
             CalendarOutput::SidebarButtonRest(w) => sender.input(AppMsg::SidebarButtonRest(w)),
             CalendarOutput::Notice { text, error } => {

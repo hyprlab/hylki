@@ -1158,6 +1158,15 @@ msgstr ""
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "Next message"
+msgstr ""
+
+msgid "Previous message"
+msgstr ""
+
+msgid "Show message actions"
+msgstr ""
+
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr ""
 
@@ -3815,6 +3824,21 @@ msgstr ""
 msgid "Group file versions"
 msgstr ""
 
+msgid "Next file"
+msgstr ""
+
+msgid "Previous file"
+msgstr ""
+
+msgid "Show file actions"
+msgstr ""
+
+msgid "Loading attachments…"
+msgstr ""
+
+msgid "No matching attachments"
+msgstr ""
+
 msgid "File"
 msgstr ""
 
@@ -3824,13 +3848,7 @@ msgstr ""
 msgid "Sort and filter attachments"
 msgstr ""
 
-msgid "Loading attachments…"
-msgstr ""
-
 msgid "Attachments from your inboxes will appear here."
-msgstr ""
-
-msgid "No matching attachments"
 msgstr ""
 
 msgid ""
@@ -4616,6 +4634,35 @@ msgstr ""
 msgid "Delete Calendar…"
 msgstr ""
 
+msgid "No Events"
+msgstr ""
+
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Week {n}"
+msgstr ""
+
+msgid "Show calendar actions"
+msgstr ""
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
 msgid "Overdue since {date}"
 msgstr ""
 
@@ -4644,21 +4691,6 @@ msgid "New Event (Ctrl+N)"
 msgstr ""
 
 msgid "Search Events (Ctrl+F)"
-msgstr ""
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr ""
-
-msgid "List"
 msgstr ""
 
 msgid "Search events"
@@ -6069,6 +6101,18 @@ msgstr ""
 msgid "Not in a Group"
 msgstr ""
 
+msgid "Next contact"
+msgstr ""
+
+msgid "Previous contact"
+msgstr ""
+
+msgid "Show contact actions"
+msgstr ""
+
+msgid "Loading Contacts…"
+msgstr ""
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6136,9 +6180,6 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "New contact or group"
-msgstr ""
-
-msgid "Loading Contacts…"
 msgstr ""
 
 msgid ""
@@ -6280,12 +6321,6 @@ msgid "Writing"
 msgstr ""
 
 msgid "Everything else"
-msgstr ""
-
-msgid "Next message"
-msgstr ""
-
-msgid "Previous message"
 msgstr ""
 
 msgid "Move down the list without opening"
@@ -6566,9 +6601,6 @@ msgid "Show only the scene"
 msgstr ""
 
 msgid "Show sidebar"
-msgstr ""
-
-msgid "Show message actions"
 msgstr ""
 
 msgid "Show themes"

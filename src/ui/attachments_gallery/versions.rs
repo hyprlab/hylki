@@ -78,11 +78,13 @@ impl AttachmentsGallery {
         let Some(at) = self.all_items.iter().position(|i| i.version_key == key) else {
             return;
         };
+        let was = self.previewed();
         let Some(newest) = items.last() else {
             self.all_items.remove(at);
             self.total = self.total.saturating_sub(1);
             self.preview = None;
             self.rebuild_view(sender);
+            self.preview_again(was, sender);
             return;
         };
         let row = &self.all_items[at];
@@ -169,6 +171,7 @@ impl AttachmentsGallery {
         if item.versions > 1 && !self.versions.lists.contains_key(&item.version_key) {
             self.request_versions(&item.version_key, sender);
         }
+        self.staged.hold();
         self.preview = Some(index);
         self.versions.shown = version;
         self.refresh_preview(sender);
@@ -204,6 +207,7 @@ impl AttachmentsGallery {
             .previewed_versions()
             .is_some_and(|(list, at)| to != at && to < list.len());
         if there {
+            self.staged.hold();
             self.versions.shown = Some(to);
             self.refresh_preview(sender);
         }

@@ -30,8 +30,10 @@ impl AppModel {
             self.end_mails();
             return;
         }
-        // The list puts its rows on screen as it is scrolled down to them.
-        self.message_list.emit(MessageListInput::ShowWholeList);
+        if self.mail_on_screen() {
+            // The list puts its rows on screen as it is scrolled down to them.
+            self.message_list.emit(MessageListInput::ShowWholeList);
+        }
         let s = self.self_sender.clone();
         gtk::glib::timeout_add_local_once(Duration::from_millis(WHOLE_MS), move || {
             let _ = s.send(AppMsg::Holo(HoloMsg::Look));

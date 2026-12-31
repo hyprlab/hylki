@@ -265,6 +265,11 @@ pub(super) fn thumb_cache_key(data: &[u8]) -> u64 {
     h.finish()
 }
 
+/// The one kept under the [`thumb_cache_key`] `key`, if it still is.
+pub(super) fn known_thumbnail(key: u64) -> Option<gdk::Texture> {
+    THUMB_CACHE.with(|c| c.borrow().get(&key).cloned()).flatten()
+}
+
 /// A grid-cell thumbnail for any attachment type that has one — a decoded
 /// image or a PDF's first page — answered from the render cache, or `Pending`
 /// until a worker produces it.
@@ -477,6 +482,19 @@ pub(super) fn icon_color_class(name: &str) -> &'static str {
         "ics" => "ftype-calendar",
         _ => "ftype-generic",
     }
+}
+
+/// The same tints on a light ground and on a dark one, for what is drawn
+/// without a stylesheet. `None` where the icon is as grey as the rest.
+pub(super) fn icon_colors(name: &str) -> Option<[gdk::RGBA; 2]> {
+    let kind = icon_color_class(name).strip_prefix("ftype-")?;
+    let [light, dark] = match FTYPE_PALETTE.iter().find(|c| c.kind == kind) {
+        Some(c) => [c.light, c.dark],
+        // The error color's.
+        None if kind == "pdf" => ["#c30000", "#ff938c"],
+        None => return None,
+    };
+    Some([gdk::RGBA::parse(light).ok()?, gdk::RGBA::parse(dark).ok()?])
 }
 
 #[cfg(test)]

@@ -1306,6 +1306,16 @@ msgstr "Ordena"
 msgid "New Message from Template…"
 msgstr "Missatge nou a partir d'una plantilla…"
 
+msgid "Next message"
+msgstr "Missatge següent"
+
+msgid "Previous message"
+msgstr "Missatge anterior"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Mostra al missatge"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "No s'ha pogut contactar amb el servei: {e}"
@@ -4323,6 +4333,24 @@ msgstr "Carpetes d'on extreure"
 msgid "Group file versions"
 msgstr "Agrupa els missatges per conversa"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Mida del text"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Anterior"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Accions de lliscament"
+
+msgid "Loading attachments…"
+msgstr "S'estan carregant els adjunts…"
+
+msgid "No matching attachments"
+msgstr "No hi ha adjunts coincidents"
+
 msgid "File"
 msgstr "Fitxer"
 
@@ -4333,14 +4361,8 @@ msgstr "Cerca per remitent, assumpte, tipus, nom de fitxer…"
 msgid "Sort and filter attachments"
 msgstr "Ordena i filtra contactes"
 
-msgid "Loading attachments…"
-msgstr "S'estan carregant els adjunts…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Els adjunts de les teves bústies d'entrada apareixeran aquí."
-
-msgid "No matching attachments"
-msgstr "No hi ha adjunts coincidents"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5255,6 +5277,38 @@ msgid "Delete Calendar…"
 msgstr "Suprimeix la carpeta…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Contacte nou"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importa una signatura"
+msgstr[1] "Importa una signatura"
+
+msgid "Week {n}"
+msgstr ""
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Mostra al missatge"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr "Any"
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "caduca el {date}"
 
@@ -5290,21 +5344,6 @@ msgstr "Contacte nou"
 #, fuzzy
 msgid "Search Events (Ctrl+F)"
 msgstr "Cerca contactes (Ctrl+F)"
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr "Any"
-
-msgid "List"
-msgstr ""
 
 #, fuzzy
 msgid "Search events"
@@ -6928,6 +6967,21 @@ msgstr "Té empresa"
 msgid "Not in a Group"
 msgstr "No és en cap grup"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Contacte nou"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Coincidència anterior"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Mostra la conversa"
+
+msgid "Loading Contacts…"
+msgstr "S'estan carregant els contactes…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -7014,9 +7068,6 @@ msgstr[1] "Això eliminarà {n} contactes de les teves llibretes d'adreces."
 
 msgid "New contact or group"
 msgstr "Contacte o grup nou"
-
-msgid "Loading Contacts…"
-msgstr "S'estan carregant els contactes…"
 
 #, fuzzy
 msgid ""
@@ -7173,12 +7224,6 @@ msgstr "Escriptura"
 
 msgid "Everything else"
 msgstr "Tota la resta"
-
-msgid "Next message"
-msgstr "Missatge següent"
-
-msgid "Previous message"
-msgstr "Missatge anterior"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7503,10 +7548,6 @@ msgstr "Mostra només aquest tipus"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Barra lateral"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Mostra al missatge"
 
 #, fuzzy
 msgid "Show themes"
@@ -12345,6 +12386,38 @@ msgstr "La bústia d'entrada unificada en mode clar"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Coincidència següent"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Anterior"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Cognom"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Anterior"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Coincidència següent"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Coincidència anterior"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Coincidència següent"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Anterior"
 
 #, fuzzy
 #~ msgid "Show the background"

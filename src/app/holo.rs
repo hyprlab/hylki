@@ -12,7 +12,7 @@ use crate::i18n::i18n;
 use crate::mail::verification_code::html_to_text;
 use crate::ui::compose::{Compose, ComposeInput};
 use crate::ui::context_menu::MenuEntry;
-use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, Key, HoloEvent, HoloStage, Measured, Page};
+use crate::ui::holo::{Accounts, ActionGroup, DeskEnd, HoloEvent, HoloStage, Key, Leaf, Lives, Page, MAIL_WIDE};
 use crate::ui::message_list::{MessageListInput, Stacked};
 use crate::ui::message_view::{MessageViewInput, SheetActs};
 use crate::ui::preferences::PrefInput;
@@ -28,6 +28,7 @@ use crate::models::{FolderKind, Message};
 mod ahead;
 mod answers;
 mod mails;
+mod shelf;
 mod size;
 mod wall;
 
@@ -76,6 +77,16 @@ const BODY_LIMIT: usize = 60_000;
 pub(crate) struct Holo {
     /// Set in init.
     stage: Option<HoloStage>,
+    /// What the stage takes from the window for the mail, likewise.
+    mail: Option<Lives>,
+    /// The window's sidebar, for the pieces it comes apart into.
+    frame: Option<gtk::glib::WeakRef<gtk::Widget>>,
+    /// The view of the window the stage has on its sheets.
+    shelf: shelf::Shelf,
+    /// What it has in front is a form, or the like.
+    up_front: bool,
+    /// Header bars on the front sheet that are without the window's buttons.
+    bars: Vec<shelf::Bar>,
     pub(super) on: bool,
     pub(super) settings: config::HoloSettings,
     /// The menu's check item.
@@ -129,8 +140,8 @@ impl AppModel {
             return;
         };
         widgets.peek_split.set_content(None::<&gtk::Widget>);
+        self.holo.frame = widgets.sidebar_split.sidebar().map(|w| w.downgrade());
         let probe = self.message_list.model().row_probe();
-        let reader = self.reader_swap.host().clone();
         let cuts: Vec<gtk::glib::WeakRef<gtk::Widget>> = [
             widgets.sidebar_split.sidebar(),
             Some(widgets.list_header.clone().upcast()),
@@ -142,24 +153,21 @@ impl AppModel {
         .flatten()
         .map(|w: gtk::Widget| w.downgrade())
         .collect();
-        let measure = move |within: &gtk::Widget| Measured {
-            reader: Some(&reader).filter(|r| r.is_mapped()).and_then(|r| r.compute_bounds(within)),
-            rows: probe.rows(within),
-            panes: cuts
-                .iter()
-                .filter_map(|w| w.upgrade().filter(|w| w.is_mapped())?.compute_bounds(within))
-                .collect(),
-        };
         let s = sender.input_sender().clone();
-        let stage = HoloStage::new(
-            &panes,
-            &widgets.reader_content_box,
-            &self.reader_swap,
-            measure,
-            move |event| {
-                let _ = s.send(AppMsg::Holo(HoloMsg::Stage(event)));
-            },
-        );
+        let mail = Lives {
+            swap: self.reader_swap.clone(),
+            home: widgets.reader_content_box.clone(),
+            most: MAIL_WIDE,
+            words: [i18n("Next message"), i18n("Previous message")],
+            actions: i18n("Show message actions"),
+            wall: false,
+            rows: std::rc::Rc::new(move |within| probe.rows(within)),
+            cuts,
+        };
+        let stage = HoloStage::new(&panes, mail.clone(), move |event| {
+            let _ = s.send(AppMsg::Holo(HoloMsg::Stage(event)));
+        });
+        self.holo.mail = Some(mail);
         widgets.peek_split.set_content(Some(stage.root()));
         root.add_controller(stage.key_controller());
         root.add_controller(keep_key_from_preview());
@@ -193,7 +201,7 @@ impl AppModel {
             HoloMsg::DrawnAhead(whole) => self.on_drawn_ahead(whole),
             HoloMsg::LookMails => self.on_look_mails(),
             HoloMsg::MailDrawn(reader) => self.on_mail_drawn(reader),
-            HoloMsg::Act(item) if self.holo.on => self.on_sheet_act(item, sender),
+            HoloMsg::Act(item) if self.holo.on && self.mail_on_screen() => self.on_sheet_act(item, sender),
             HoloMsg::SheetMenu(x, y) if self.holo.on => {
                 if let Some((key, _)) = self.holo.told.0.iter().find(|(_, place)| *place == 0) {
                     self.open_card_menu(*key, (x, y));
@@ -227,13 +235,14 @@ impl AppModel {
             }
             HoloEvent::TakenOver if self.holo.on => {
                 holo_came();
+                self.take_up();
                 self.holo.reading = true;
                 // Nothing in the window moves for the buttons: its picture is
                 // taken by now, and the reader is out of sight on its sheet.
                 self.message_view.emit(MessageViewInput::SetThemeSwitchShown(false));
                 self.sync_sheet_acts();
                 // With the reading pane off nothing was open, only selected.
-                if self.pane() == config::ReadingPane::Off {
+                if self.pane() == config::ReadingPane::Off && self.mail_on_screen() {
                     self.open_selected();
                 }
                 self.compose_onto_desk();
@@ -265,6 +274,12 @@ impl AppModel {
             HoloEvent::Browse(false) => self.on_browse(false),
             HoloEvent::Menu(key, at) => self.open_card_menu(key, at),
             _ if !self.holo.on => {}
+            HoloEvent::Step(delta) if !self.mail_on_screen() => {
+                self.with_shelf(|s| s.step(delta));
+            }
+            HoloEvent::Open(key) if !self.mail_on_screen() => self.open_guest(key),
+            HoloEvent::Tiles(range) if !self.mail_on_screen() => self.on_guest_tiles(range),
+            HoloEvent::Mails if !self.mail_on_screen() => {}
             HoloEvent::Step(delta) => {
                 self.holo.ahead.heading = delta.signum();
                 self.message_list.emit(MessageListInput::StepConversation(delta));
@@ -304,7 +319,8 @@ impl AppModel {
                 self.look_ahead();
                 // So that Space and Page Down scroll it.
                 let in_drawer = self.holo.stage.as_ref().is_some_and(HoloStage::drawer_has_keys);
-                if !in_drawer && !self.holo_writes() && !crate::ui::keymap::focus_is_text(&self.window) {
+                let reads = self.mail_on_screen() && !self.holo_writes();
+                if !in_drawer && reads && !crate::ui::keymap::focus_is_text(&self.window) {
                     self.message_view.emit(MessageViewInput::FocusBody);
                 }
                 self.answer_front(sender);
@@ -315,7 +331,11 @@ impl AppModel {
 
     /// The list makes it, as it does for its rows.
     fn open_card_menu(&self, key: Key, at: (f64, f64)) {
-        self.message_list.emit(MessageListInput::CardMenu { key, at });
+        if self.mail_on_screen() {
+            self.message_list.emit(MessageListInput::CardMenu { key, at });
+        } else {
+            self.open_guest_menu(key, at);
+        }
     }
 
     fn show_holo_sidebar(&mut self, by_keys: bool) {
@@ -362,6 +382,22 @@ impl AppModel {
         panel.set_content(None::<&gtk::Widget>);
         stage.set_side(self.peek_sidebar.widget(), self.holo_sidebar_width());
         self.peek_sidebar.emit(SidebarInput::SetGlass(true));
+        self.sync_module_sidebars();
+    }
+
+    /// Whether the floating sidebar is the drawer's.
+    pub(super) fn holo_has_sidebar(&self) -> bool {
+        self.holo.on && self.holo.stage.as_ref().is_some_and(HoloStage::has_side)
+    }
+
+    /// The search of a view beside the mail is in the drawer.
+    pub(super) fn show_module_search(&mut self) {
+        if self.holo.on && !self.mail_on_screen() {
+            self.lend_sidebar();
+            if let Some(stage) = &self.holo.stage {
+                stage.search_side();
+            }
+        }
     }
 
     fn take_back_sidebar(&self) {
@@ -419,7 +455,7 @@ impl AppModel {
             self.holo_is(false);
             return;
         }
-        if !self.mail_on_screen() {
+        if !self.shelf_has_any() {
             self.return_to_mail(sender);
         }
         // A sent reply still on its way into the conversation lands at once.
@@ -452,11 +488,14 @@ impl AppModel {
             return;
         }
         self.holo_is(false);
+        // For the window's sidebar to be whole in the picture taken of it.
+        self.sync_module_sidebars();
         self.compose_off_desk();
         // It takes its picture of the message before that is cleared.
         if let Some(stage) = &self.holo.stage {
             stage.leave();
         }
+        self.give_back();
         hold_for_holo(None, self.app_theme);
         if std::mem::take(&mut self.holo.reading) && self.pane() == config::ReadingPane::Off {
             self.blank_reader();
@@ -467,15 +506,17 @@ impl AppModel {
         !(self.showing_gallery || self.showing_contacts || self.showing_calendar)
     }
 
-    /// Bring the stage in line with the app: the stack with the list, and
-    /// the mode off once something else needs the window.
+    /// Bring the stage in line with the app: the stack with the list, or with
+    /// what the window shows in its place.
     pub(super) fn sync_holo(&mut self) {
         if !self.holo.on {
             return;
         }
         let Some(stage) = self.holo.stage.clone() else { return };
+        self.sync_shelf();
         if !self.mail_on_screen() {
-            self.leave_holo();
+            self.sync_sheet_acts();
+            self.sync_guest();
             return;
         }
         let (before, after) = HoloStage::REACH;
@@ -519,12 +560,7 @@ impl AppModel {
             .iter()
             .map(|s| ((s.message.account_id, s.message.id), s.place))
             .collect();
-        let accounts: Accounts = self
-            .accounts
-            .iter()
-            .filter_map(|a| Some((a.id, gtk::gdk::RGBA::parse(self.account_color(a.id)).ok()?)))
-            .collect();
-        let told = (keys, accounts);
+        let told = (keys, self.holo_accounts());
         if told == self.holo.told {
             return;
         }
@@ -566,6 +602,10 @@ impl AppModel {
     pub(super) fn sync_holo_actions(&self, sender: &ComponentSender<Self>) {
         use ToolbarItem as T;
         let Some(stage) = &self.holo.stage else { return };
+        if let Some(groups) = self.with_shelf(|s| s.actions()) {
+            stage.set_actions(groups);
+            return;
+        }
         let has_current = self.current.is_some();
         let group = |closes: bool, entries: Vec<MenuEntry>| ActionGroup { closes, entries };
         if self.showing_outbox {
@@ -608,7 +648,7 @@ impl AppModel {
     /// The front sheet's as its message is now. A message that is still to be
     /// sent has its own in the panel.
     fn sync_sheet_acts(&mut self) {
-        let shows = self.holo.on && self.holo.reading && !self.showing_outbox;
+        let shows = self.holo.on && self.holo.reading && !self.showing_outbox && self.mail_on_screen();
         let target = self.reply_target().or_else(|| self.current.as_ref().map(std::borrow::Cow::Borrowed));
         let veiled = self.holo.veiled;
         let acts = target.filter(|_| shows).map(|m| SheetActs { veiled, ..self.sheet_acts(&m) });
@@ -658,7 +698,7 @@ impl AppModel {
     /// The reader is about to show a message, or none: said before it does,
     /// while it still has the last one.
     pub(super) fn holo_reader_holds(&self, message: bool) {
-        if let Some(stage) = self.holo.stage.as_ref().filter(|_| self.holo.on) {
+        if let Some(stage) = self.holo.stage.as_ref().filter(|_| self.holo.on && self.mail_on_screen()) {
             stage.set_empty(!message);
         }
     }
@@ -697,7 +737,7 @@ impl AppModel {
 
     /// Whether a composer opened now goes on a sheet of its own.
     pub(super) fn holo_desk(&self) -> bool {
-        self.holo.on && self.holo.stage.as_ref().is_some_and(HoloStage::up) && self.mail_on_screen()
+        self.holo.on && self.holo.stage.as_ref().is_some_and(HoloStage::up)
     }
 
     /// Whether there is a composer on such a sheet.
@@ -800,6 +840,7 @@ impl AppModel {
                 .unwrap_or(gtk::gdk::RGBA::BLACK),
             face: crate::ui::message_view::faces::known_texture(&address),
             marks: s.marks,
+            leaf: Leaf::Mail,
         }
     }
 }

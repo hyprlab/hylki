@@ -38,6 +38,13 @@ pub(super) fn key_of(item: &GalleryItem) -> FileKey {
 
 #[derive(Debug)]
 pub(crate) enum GalleryInput {
+    /// The lightbox went onto Holo Mode's front sheet, or comes back from
+    /// there, `seen` if it was in front of everything.
+    Staged { on: bool, seen: bool },
+    /// A file was picked there.
+    Picked(usize),
+    /// The thumbnail of a file on its wall was drawn, or could not be.
+    Thumbnail((u32, u32), bool),
     /// The window went into the phone layout, or out of it (#728).
     Phone(bool),
     /// The search and the footer's controls move to the sidebar (beside
@@ -180,6 +187,9 @@ pub(crate) enum GalleryInput {
 
 #[derive(Debug)]
 pub(crate) enum GalleryOutput {
+    /// The files or the one in the lightbox changed while that is on Holo
+    /// Mode's sheet.
+    Restaged,
     /// Open the source message of an attachment in the reader.
     OpenMessage {
         account_id: u32,

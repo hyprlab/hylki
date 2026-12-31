@@ -3137,6 +3137,32 @@ In a window narrower than 1060 pixels there is no room for both: there the icon
 shows the list in place of the message, and a click or <kbd>Enter</kbd> on a slip
 opens it and puts the list away again. <kbd>Esc</kbd> puts it away too.
 
+#### Attachments, Calendars and Contacts in Holo Mode
+
+The mode also takes in the other views of the window. Start it while one of them
+is on screen, or click **Attachments**, **Calendars** or **Contacts** in the rail
+of the drawer at the left, whose other column then has that view's search, filters or
+calendars. **List**, **Stack** and **Grid**, the arrows, the keys and the wheel
+work as they do for messages, a right-click opens the menu the item has in
+the window, and the drawer at the right has its actions. Picking an account or a
+folder goes back to the mail. When the mode ends the window shows what was in
+front.
+
+- **Attachments** begins with the grid, which has a tile for each file: its preview or
+  the icon of its kind, its name, sender, date and size. A click brings the file to
+  the front, where it is shown as large as the sheet allows, with **Open** and
+  **Go to Message** under it. The search, the type, the account and the order
+  picked in the drawer apply at once.
+- **Calendars** has a sheet for each day, week, month or year, whichever view is
+  picked at the top of the one in front, and for each month in the **List** view. What
+  is to come is deeper in the stack, and what has been comes back out. In the
+  list and the grid each of them says how many events there are and shows them.
+  The sheet in front is the calendar itself: click, drag and type in it as in the
+  window. What a search finds is on a sheet of its own.
+- **Contacts** has a sheet for each contact and group in the list, with the
+  card on it. New contacts and changes are written on the sheet too, and
+  a message to someone on one beside it.
+
 #### Writing in Holo Mode
 
 A reply, a forward or a new message is written on a sheet of its own beside the
@@ -3284,9 +3310,8 @@ the colors of your accounts.
 leaves the account rail, the menu item is greyed out, and the shortcut and the
 command palette no longer start it.
 
-The paper has the light or dark look of the theme. Going to the calendar,
-Contacts or Attachments ends the mode. It is never saved: Hylki always starts
-with the ordinary window. With animations turned off in the desktop's settings
+The paper has the light or dark look of the theme. The mode is never saved:
+Hylki always starts with the ordinary window. With animations turned off in the desktop's settings
 nothing flies, and each view simply takes the place of the one before. The mode
 needs OpenGL 3.2 or OpenGL ES 3.0.
 

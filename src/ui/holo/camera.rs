@@ -75,11 +75,17 @@ const WITH_LIST: f32 = 1060.0;
 const BESIDE_HANDLE: f32 = 46.0;
 const BESIDE_LIST: f32 = 42.0;
 
+/// How wide the front sheet gets for a message: more would make lines too
+/// long to read.
+pub(crate) const MAIL_WIDE: f32 = 860.0;
+
 /// The window laid out for the mode.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) struct Layout {
     pub(super) width: f32,
     pub(super) height: f32,
+    /// How wide the front sheet gets.
+    pub(super) most: f32,
     /// Where the lines of depth meet.
     pub(super) vanish: (f32, f32),
     /// The front sheet.
@@ -136,13 +142,19 @@ fn controls(width: f32, height: f32, paper: &Rect, wide: bool) -> [Rect; 7] {
 }
 
 impl Layout {
+    #[cfg(test)]
     pub(super) fn new(width: f32, height: f32) -> Self {
+        Self::cut(width, height, MAIL_WIDE)
+    }
+
+    /// With sheets of at most this width.
+    pub(super) fn cut(width: f32, height: f32, most: f32) -> Self {
         let wide = width >= WIDE;
         // The stack rises above the front sheet and needs the room there.
         let top = (height * 0.21).clamp(76.0, 210.0);
         let bottom = if wide { 58.0 } else { EXIT + 88.0 };
         let side = if wide { (width * 0.20).clamp(172.0, 250.0) } else { 16.0 };
-        let paper_w = (width - 2.0 * side).clamp(1.0, 860.0).round();
+        let paper_w = (width - 2.0 * side).clamp(1.0, most).round();
         // Whole pixels: the live message is laid out on this rectangle.
         let paper = Rect::new(
             ((width - paper_w) / 2.0).round(),
@@ -158,6 +170,7 @@ impl Layout {
         Self {
             width,
             height,
+            most,
             vanish: (width / 2.0, (top * 0.12).round()),
             paper,
             desk: Rect::new(paper.x, paper.y, paper.w, (height - paper.y - if wide { 24.0 } else { EXIT + 8.0 }).max(1.0)),
@@ -176,8 +189,8 @@ impl Layout {
 
     /// The window with the list of messages up: beside the open one, which has
     /// the height the stack no longer needs.
-    fn listing(width: f32, height: f32) -> Self {
-        let mut layout = Self::new(width, height);
+    fn listing(width: f32, height: f32, most: f32) -> Self {
+        let mut layout = Self::cut(width, height, most);
         if width < WITH_LIST {
             return layout;
         }
@@ -196,7 +209,7 @@ impl Layout {
     /// With the list of messages `t` of the way up, which is looked at from
     /// its middle.
     pub(super) fn before_list(mut self, t: f32) -> Self {
-        let to = Self::listing(self.width, self.height);
+        let to = Self::listing(self.width, self.height, self.most);
         (self.list, self.split) = (to.list, to.split);
         if t > 0.0 {
             self.paper = if t >= 1.0 { to.paper } else { self.paper.lerp(&to.paper, t) };
@@ -282,8 +295,8 @@ impl Layout {
     }
 
     /// The window with a message being written in it.
-    pub(super) fn writing(width: f32, height: f32) -> Self {
-        let mut layout = Self::new(width, height);
+    pub(super) fn writing(width: f32, height: f32, most: f32) -> Self {
+        let mut layout = Self::cut(width, height, most);
         if width < SIDE_BY_SIDE {
             layout.back = 1.0;
             return layout;
@@ -300,10 +313,10 @@ impl Layout {
     }
 
     /// On the way from the one to the other, `t` from 0 to 1.
-    pub(super) fn between(width: f32, height: f32, t: f32) -> Self {
-        let mut layout = Self::new(width, height);
+    pub(super) fn between(width: f32, height: f32, most: f32, t: f32) -> Self {
+        let mut layout = Self::cut(width, height, most);
         if t > 0.0 {
-            let to = Self::writing(width, height);
+            let to = Self::writing(width, height, most);
             layout.paper = layout.paper.lerp(&to.paper, t);
             layout.back = to.back * t;
             layout.vanish.0 += (to.vanish.0 - layout.vanish.0) * t;
@@ -496,13 +509,13 @@ mod tests {
     #[test]
     fn a_message_being_written_has_room_beside_the_other_or_in_front() {
         for w in [420.0, 900.0, 1119.0, 1120.0, 1400.0, 3000.0] {
-            let l = Layout::writing(w, 900.0);
+            let l = Layout::writing(w, 900.0, MAIL_WIDE);
             assert!(l.desk.x >= 0.0 && l.desk.x + l.desk.w <= w, "{w}");
             assert_eq!(l.paper.clip(&l.desk).is_none(), l.back == 0.0, "{w}");
             assert_eq!(l.paper.x.fract() + l.paper.w.fract() + l.desk.x.fract(), 0.0);
         }
-        assert_eq!(Layout::between(1400.0, 900.0, 0.0), Layout::new(1400.0, 900.0));
-        assert_eq!(Layout::between(1400.0, 900.0, 1.0).paper, Layout::writing(1400.0, 900.0).paper);
+        assert_eq!(Layout::between(1400.0, 900.0, MAIL_WIDE, 0.0), Layout::new(1400.0, 900.0));
+        assert_eq!(Layout::between(1400.0, 900.0, MAIL_WIDE, 1.0).paper, Layout::writing(1400.0, 900.0, MAIL_WIDE).paper);
     }
 
     /// The message is as large with the list beside it as there is room for,

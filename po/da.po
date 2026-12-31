@@ -1236,6 +1236,16 @@ msgstr "Sortér"
 msgid "New Message from Template…"
 msgstr "Ny meddelelse fra skabelon…"
 
+msgid "Next message"
+msgstr "Næste meddelelse"
+
+msgid "Previous message"
+msgstr "Forrige meddelelse"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Vis samlet antal meddelelser"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Harper kunne ikke startes: {e}"
@@ -4147,6 +4157,24 @@ msgstr "Mapper, der hentes fra"
 msgid "Group file versions"
 msgstr "Gruppér meddelelser efter samtale"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Tekststørrelse"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Forrige"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Strygehandlinger"
+
+msgid "Loading attachments…"
+msgstr "Indlæser vedhæftede filer…"
+
+msgid "No matching attachments"
+msgstr "Ingen matchende vedhæftede filer"
+
 msgid "File"
 msgstr "Fil"
 
@@ -4156,14 +4184,8 @@ msgstr "Søg efter afsender, emne, type eller filnavn…"
 msgid "Sort and filter attachments"
 msgstr "Sortér og filtrer vedhæftede filer"
 
-msgid "Loading attachments…"
-msgstr "Indlæser vedhæftede filer…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Vedhæftede filer fra dine indbakker vises her."
-
-msgid "No matching attachments"
-msgstr "Ingen matchende vedhæftede filer"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -4999,6 +5021,39 @@ msgid "Delete Calendar…"
 msgstr "Slet kalender…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Nye begivenheder"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importér begivenheder"
+msgstr[1] "Importér begivenheder"
+
+#, fuzzy
+msgid "Week {n}"
+msgstr "Uge"
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Vis samlet antal meddelelser"
+
+msgid "Day"
+msgstr "Dag"
+
+msgid "Week"
+msgstr "Uge"
+
+msgid "Month"
+msgstr "Måned"
+
+msgid "Year"
+msgstr "År"
+
+msgid "List"
+msgstr "Liste"
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "Siden {date}"
 
@@ -5033,21 +5088,6 @@ msgstr "Ny begivenhed (Ctrl+N)"
 
 msgid "Search Events (Ctrl+F)"
 msgstr "Søg i begivenheder (Ctrl+F)"
-
-msgid "Day"
-msgstr "Dag"
-
-msgid "Week"
-msgstr "Uge"
-
-msgid "Month"
-msgstr "Måned"
-
-msgid "Year"
-msgstr "År"
-
-msgid "List"
-msgstr "Liste"
 
 msgid "Search events"
 msgstr "Søg i begivenheder"
@@ -6605,6 +6645,21 @@ msgstr "Har virksomhed"
 msgid "Not in a Group"
 msgstr "Ikke i en gruppe"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Ny kontakt"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Forrige forekomst"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Vis samtale"
+
+msgid "Loading Contacts…"
+msgstr "Indlæser kontakter…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6683,9 +6738,6 @@ msgstr[1] "Dette fjerner {n} kontakter fra dine adressebøger."
 
 msgid "New contact or group"
 msgstr "Ny kontakt eller gruppe"
-
-msgid "Loading Contacts…"
-msgstr "Indlæser kontakter…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
@@ -6836,12 +6888,6 @@ msgstr "Skrivning"
 
 msgid "Everything else"
 msgstr "Øvrige handlinger"
-
-msgid "Next message"
-msgstr "Næste meddelelse"
-
-msgid "Previous message"
-msgstr "Forrige meddelelse"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7158,10 +7204,6 @@ msgstr "Vis kun denne type"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Sidepanel"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Vis samlet antal meddelelser"
 
 #, fuzzy
 msgid "Show themes"
@@ -11799,6 +11841,38 @@ msgstr "Den samlede indbakke i lys tilstand"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Næste dag"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Forrige dag"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Seneste uge"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Forrige"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Næste forekomst"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Forrige forekomst"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Næste dag"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Forrige dag"
 
 #, fuzzy
 #~ msgid "Show the background"

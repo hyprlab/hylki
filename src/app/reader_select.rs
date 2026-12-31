@@ -6,7 +6,6 @@ use relm4::prelude::*;
 use crate::config;
 use crate::models::{thread_ids, Message, ThreadSummary};
 use crate::ui::compose::ComposeInput;
-use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::keymap::focus_in_compose;
 use crate::ui::message_list::{DateBound, MessageListInput, QuickFilters};
 use crate::ui::message_view::MessageViewInput;
@@ -183,10 +182,8 @@ impl AppModel {
                     .filter(|r| r.window.is_none() && focus_in_compose(&self.window));
                 if let Some(r) = compose {
                     r.controller.emit(ComposeInput::Find);
-                } else if self.showing_contacts {
-                    self.contacts_page.emit(ContactsPageInput::FocusSearch);
                 } else if self.open_module_search() {
-                    // The gallery's or the calendar's own.
+                    // Contacts', the gallery's or the calendar's own.
                 } else if self.reader_has_focus() && self.current.is_some() {
                     self.message_view.emit(MessageViewInput::OpenFind);
                 } else {

@@ -1263,6 +1263,16 @@ msgstr "Seřadit"
 msgid "New Message from Template…"
 msgstr "Nová zpráva ze šablony…"
 
+msgid "Next message"
+msgstr "Další zpráva"
+
+msgid "Previous message"
+msgstr "Předchozí zpráva"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Zobrazit celkové počty zpráv"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Harper se nepodařilo spustit: {e}"
@@ -4198,6 +4208,24 @@ msgstr "Složky pro načítání"
 msgid "Group file versions"
 msgstr "Seskupovat zprávy podle konverzací"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Velikost textu"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Předchozí"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Akce přejetím"
+
+msgid "Loading attachments…"
+msgstr "Načítání příloh…"
+
+msgid "No matching attachments"
+msgstr "Žádné odpovídající přílohy"
+
 msgid "File"
 msgstr "Soubor"
 
@@ -4207,14 +4235,8 @@ msgstr "Hledat podle odesílatele, předmětu, typu, názvu souboru…"
 msgid "Sort and filter attachments"
 msgstr "Seřadit a filtrovat přílohy"
 
-msgid "Loading attachments…"
-msgstr "Načítání příloh…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Zde se zobrazí přílohy z vašich složek doručené pošty."
-
-msgid "No matching attachments"
-msgstr "Žádné odpovídající přílohy"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5061,6 +5083,40 @@ msgstr "Obnovit"
 msgid "Delete Calendar…"
 msgstr "Smazat kalendář…"
 
+#, fuzzy
+msgid "No Events"
+msgstr "Nové události"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importovat události"
+msgstr[1] "Importovat události"
+msgstr[2] "Importovat události"
+
+#, fuzzy
+msgid "Week {n}"
+msgstr "Týden"
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Zobrazit celkové počty zpráv"
+
+msgid "Day"
+msgstr "Den"
+
+msgid "Week"
+msgstr "Týden"
+
+msgid "Month"
+msgstr "Měsíc"
+
+msgid "Year"
+msgstr "Rok"
+
+msgid "List"
+msgstr "Seznam"
+
 msgid "Overdue since {date}"
 msgstr "Po termínu od {date}"
 
@@ -5090,21 +5146,6 @@ msgstr "Nová událost (Ctrl+N)"
 
 msgid "Search Events (Ctrl+F)"
 msgstr "Hledat události (Ctrl+F)"
-
-msgid "Day"
-msgstr "Den"
-
-msgid "Week"
-msgstr "Týden"
-
-msgid "Month"
-msgstr "Měsíc"
-
-msgid "Year"
-msgstr "Rok"
-
-msgid "List"
-msgstr "Seznam"
 
 msgid "Search events"
 msgstr "Hledat události"
@@ -6664,6 +6705,21 @@ msgstr "Má společnost"
 msgid "Not in a Group"
 msgstr "Není ve skupině"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Nový kontakt"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Předchozí výskyt"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Zobrazit konverzaci"
+
+msgid "Loading Contacts…"
+msgstr "Načítání kontaktů…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6750,9 +6806,6 @@ msgstr[2] "Tímto odeberete {n} kontaktů z vašich adresářů."
 
 msgid "New contact or group"
 msgstr "Nový kontakt nebo skupina"
-
-msgid "Loading Contacts…"
-msgstr "Načítání kontaktů…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
@@ -6911,12 +6964,6 @@ msgstr "Psaní"
 
 msgid "Everything else"
 msgstr "Vše ostatní"
-
-msgid "Next message"
-msgstr "Další zpráva"
-
-msgid "Previous message"
-msgstr "Předchozí zpráva"
 
 msgid "Move down the list without opening"
 msgstr "Posunout se v seznamu dolů bez otevření"
@@ -7224,10 +7271,6 @@ msgstr "Zobrazit pouze tento typ"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Postranní panel"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Zobrazit celkové počty zpráv"
 
 #, fuzzy
 msgid "Show themes"
@@ -11856,6 +11899,38 @@ msgstr "Sjednocená doručená pošta ve světlém režimu"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Následující den"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Předchozí den"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Poslední týden"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Předchozí"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Další výskyt"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Předchozí výskyt"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Následující den"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Předchozí den"
 
 #, fuzzy
 #~ msgid "Show the background"

@@ -1215,6 +1215,16 @@ msgstr "並べ替え"
 msgid "New Message from Template…"
 msgstr "テンプレートから新規メッセージを作成…"
 
+msgid "Next message"
+msgstr "次のメッセージ"
+
+msgid "Previous message"
+msgstr "前のメッセージ"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "メッセージの総数を表示する"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Harperを起動できませんでした（{e}）。"
@@ -4079,6 +4089,24 @@ msgstr "取得元のフォルダー"
 msgid "Group file versions"
 msgstr "メッセージをスレッドごとにまとめる"
 
+#, fuzzy
+msgid "Next file"
+msgstr "文字サイズ"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "前へ"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "スワイプ操作"
+
+msgid "Loading attachments…"
+msgstr "添付ファイルを読み込み中…"
+
+msgid "No matching attachments"
+msgstr "条件に一致する添付ファイルはありません"
+
 msgid "File"
 msgstr "ファイル"
 
@@ -4088,14 +4116,8 @@ msgstr "差出人、件名、種類、ファイル名などで検索…"
 msgid "Sort and filter attachments"
 msgstr "添付ファイルの並べ替えと絞り込み"
 
-msgid "Loading attachments…"
-msgstr "添付ファイルを読み込み中…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "各受信トレイの添付ファイルがここに表示されます。"
-
-msgid "No matching attachments"
-msgstr "条件に一致する添付ファイルはありません"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -4907,6 +4929,38 @@ msgstr "更新"
 msgid "Delete Calendar…"
 msgstr "カレンダーを削除…"
 
+#, fuzzy
+msgid "No Events"
+msgstr "新しい予定"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "予定をインポート"
+
+#, fuzzy
+msgid "Week {n}"
+msgstr "週"
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "メッセージの総数を表示する"
+
+msgid "Day"
+msgstr "日"
+
+msgid "Week"
+msgstr "週"
+
+msgid "Month"
+msgstr "月"
+
+msgid "Year"
+msgstr "年"
+
+msgid "List"
+msgstr "一覧"
+
 msgid "Overdue since {date}"
 msgstr "期限：{date}（期限切れ）"
 
@@ -4936,21 +4990,6 @@ msgstr "新しい予定（Ctrl+N）"
 
 msgid "Search Events (Ctrl+F)"
 msgstr "予定を検索（Ctrl+F）"
-
-msgid "Day"
-msgstr "日"
-
-msgid "Week"
-msgstr "週"
-
-msgid "Month"
-msgstr "月"
-
-msgid "Year"
-msgstr "年"
-
-msgid "List"
-msgstr "一覧"
 
 msgid "Search events"
 msgstr "予定を検索"
@@ -6485,6 +6524,21 @@ msgstr "会社名あり"
 msgid "Not in a Group"
 msgstr "グループ未所属"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "新しい連絡先"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "前の一致"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "スレッドを表示"
+
+msgid "Loading Contacts…"
+msgstr "連絡先を読み込み中…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -6550,9 +6604,6 @@ msgstr[0] "アドレス帳から{n}件の連絡先を削除します。"
 
 msgid "New contact or group"
 msgstr "新しい連絡先またはグループ"
-
-msgid "Loading Contacts…"
-msgstr "連絡先を読み込み中…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
@@ -6693,12 +6744,6 @@ msgstr "メッセージの作成"
 
 msgid "Everything else"
 msgstr "その他の操作"
-
-msgid "Next message"
-msgstr "次のメッセージ"
-
-msgid "Previous message"
-msgstr "前のメッセージ"
 
 msgid "Move down the list without opening"
 msgstr "メッセージを開かずに次の行に移動"
@@ -7006,10 +7051,6 @@ msgstr "この種類だけを表示"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "サイドバー"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "メッセージの総数を表示する"
 
 #, fuzzy
 msgid "Show themes"
@@ -11607,6 +11648,38 @@ msgstr "ライトモードの統合受信トレイ"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "次の日"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "前の日"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "過去1週間"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "前へ"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "次の一致"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "前の一致"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "次の日"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "前の日"
 
 #, fuzzy
 #~ msgid "Show the background"

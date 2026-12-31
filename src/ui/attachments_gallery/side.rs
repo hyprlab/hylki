@@ -17,7 +17,8 @@ pub(super) struct SideSlots {
     search_row: gtk::Box,
     /// Everything but the status: each control under its caption.
     root: gtk::Box,
-    view: gtk::Box,
+    /// How the window lays the files out: gone while Holo Mode does that.
+    pub(super) view: gtk::Box,
     account: gtk::Box,
     kind: gtk::Box,
     sort: gtk::Box,
@@ -64,7 +65,7 @@ impl SideSlots {
             if std::ptr::eq(b, &sort) {
                 root.append(&versions);
             }
-            if std::ptr::eq(b, &account) {
+            if std::ptr::eq(b, &account) || std::ptr::eq(b, &view) {
                 // No choice with one account, as the footer has it.
                 b.bind_property("visible", &caption, "visible")
                     .sync_create()

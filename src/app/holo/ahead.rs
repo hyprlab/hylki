@@ -96,7 +96,7 @@ impl AppModel {
         let Some(stage) = self.holo.stage.clone().filter(|_| self.holo.on && self.holo.reading) else {
             return;
         };
-        if self.holo.ahead.drawing.is_some() || self.showing_outbox || self.holo_writes() {
+        if self.holo.ahead.drawing.is_some() || self.showing_outbox || !self.mail_on_screen() || self.holo_writes() {
             return;
         }
         // It asks again when they are back.

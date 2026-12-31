@@ -25,6 +25,7 @@ mod phone;
 mod ratio_box;
 mod scope;
 mod side;
+mod staged;
 mod table;
 mod update;
 mod versions;
@@ -143,6 +144,8 @@ pub(crate) struct AttachmentsGallery {
     /// What is known of files' versions, when they are grouped (#841).
     versions: versions::Versions,
     version_bar: lightbox::VersionBar,
+    /// The lightbox as Holo Mode takes it onto its front sheet.
+    staged: staged::Staged,
 }
 
 #[relm4::component(pub(crate))]
@@ -626,12 +629,15 @@ impl Component for AttachmentsGallery {
             },
 
             // Lightbox overlay, shown while previewing an item.
-            #[name = "preview_ground"]
+            #[name = "preview_home"]
             add_overlay = &gtk::Box {
-                add_css_class: "gallery-lightbox",
-                set_orientation: gtk::Orientation::Vertical,
                 #[watch]
                 set_visible: model.preview.is_some(),
+
+                #[name = "preview_ground"]
+                gtk::Box {
+                add_css_class: "gallery-lightbox",
+                set_orientation: gtk::Orientation::Vertical,
 
                 // Top bar: title + close.
                 gtk::CenterBox {
@@ -646,6 +652,7 @@ impl Component for AttachmentsGallery {
                     },
                     set_center_widget: Some(model.version_bar.widget()),
                     #[wrap(Some)]
+                    #[name = "preview_close"]
                     set_end_widget = &gtk::Button {
                         set_icon_name: "window-close-symbolic",
                         set_tooltip_text: Some(i18n("Close").as_str()),
@@ -661,6 +668,7 @@ impl Component for AttachmentsGallery {
                     set_vexpand: true,
                     set_spacing: 8,
 
+                    #[name = "preview_back"]
                     gtk::Button {
                         set_icon_name: "go-previous-symbolic",
                         set_tooltip_text: Some(i18n("Previous").as_str()),
@@ -726,18 +734,10 @@ impl Component for AttachmentsGallery {
                         },
 
                         #[watch]
-                        set_visible_child_name: if model.preview_texture.is_some() {
-                            "image"
-                        } else if !model.preview_failed
-                            && model.current().is_some_and(|i| is_pdf_name(&i.name) && i.data.is_some())
-                        {
-                            // A PDF whose full-size render is still on its way.
-                            "rendering"
-                        } else {
-                            "file"
-                        },
+                        set_visible_child_name: model.shows(),
                     },
 
+                    #[name = "preview_on"]
                     gtk::Button {
                         set_icon_name: "go-next-symbolic",
                         set_tooltip_text: Some(i18n("Next").as_str()),
@@ -778,6 +778,7 @@ impl Component for AttachmentsGallery {
                         },
                     },
                 },
+                },
             },
         }
     }
@@ -793,7 +794,7 @@ impl Component for AttachmentsGallery {
         for (id, path, on) in saved_folders {
             overrides.entry(id).or_default().insert(path, on);
         }
-        let model = AttachmentsGallery {
+        let mut model = AttachmentsGallery {
             all_items: Vec::new(),
             total: 0,
             loading_more: false,
@@ -827,6 +828,7 @@ impl Component for AttachmentsGallery {
             side: side::SideSlots::new(),
             versions: versions::Versions::load(),
             version_bar: lightbox::VersionBar::new(&sender),
+            staged: staged::Staged::new(&sender),
         };
         let flow = &model.flow;
         let table = &model.table;
@@ -834,25 +836,8 @@ impl Component for AttachmentsGallery {
         let widgets = view_output!();
         crate::ui::context_menu::sheet_on_phone(&widgets.folders_button);
         side::wire(&widgets);
-        phone::wire(
-            &widgets.filter_button,
-            phone::FilterParts {
-                column: widgets.filter_column.clone(),
-                table: widgets.table_toggle_btn.clone(),
-                account: widgets.account_dropdown.clone(),
-                kind: widgets.type_dropdown.clone(),
-                sort: widgets.sort_dropdown.clone(),
-                versions: widgets.versions_toggle.clone(),
-                folders: widgets.folders_button.clone(),
-                sender: sender.clone(),
-            },
-        );
-        // HYLKI_SHOWCASE_GALLERY_FILTER=1 opens the phone's filter sheet at 6 s.
-        if std::env::var_os("HYLKI_SHOWCASE_GALLERY_FILTER").is_some() {
-            let b = widgets.filter_button.clone();
-            glib::timeout_add_local_once(std::time::Duration::from_secs(6), move || b.popup());
-        }
-
+        phone::wire(&widgets, &sender);
+        model.staged.wire(&widgets);
         lightbox::wire(
             &widgets.preview_picture,
             &widgets.preview_ground,
@@ -930,18 +915,8 @@ impl Component for AttachmentsGallery {
             GalleryInput::SetAccountFilter(row) => {
                 self.on_set_account_filter(row, widgets, &sender)
             }
-            GalleryInput::SetIncludeArchive(on) => {
-                if self.include_archive != on {
-                    self.include_archive = on;
-                    self.scope_changed(&sender);
-                }
-            }
-            GalleryInput::SetIncludeOther(on) => {
-                if self.include_other != on {
-                    self.include_other = on;
-                    self.scope_changed(&sender);
-                }
-            }
+            GalleryInput::SetIncludeArchive(on) => self.on_include(on, self.include_other, &sender),
+            GalleryInput::SetIncludeOther(on) => self.on_include(self.include_archive, on, &sender),
             GalleryInput::SetFolder {
                 account_id,
                 path,
@@ -959,6 +934,11 @@ impl Component for AttachmentsGallery {
             GalleryInput::PickVersion(version) => self.pick_version(version, &sender),
             GalleryInput::Prev => self.step(-1, &sender),
             GalleryInput::Next => self.step(1, &sender),
+            GalleryInput::Staged { on, seen } => self.on_staged(on, seen, widgets, &sender),
+            GalleryInput::Picked(i) => self.on_picked(i, &sender),
+            GalleryInput::Thumbnail(key, there) => self.on_thumbnail(key, there),
+            // There it stays.
+            GalleryInput::ClosePreview if self.staged.on => return,
             GalleryInput::ClosePreview => {
                 self.preview = None;
                 self.preview_texture = None;
@@ -984,7 +964,8 @@ impl Component for AttachmentsGallery {
             GalleryInput::ShowcaseFolders => self.on_showcase_folders(widgets),
         }
         self.sync_version_bar();
-        self.update_view(widgets, sender);
+        self.update_view(widgets, sender.clone());
+        self.tell_stage(&sender);
     }
 }
 

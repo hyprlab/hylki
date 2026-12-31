@@ -23,6 +23,7 @@ impl AttachmentsGallery {
         offset: u32,
         sender: &ComponentSender<Self>,
     ) {
+        let was = self.previewed();
         if offset == 0 {
             // The first page of a fresh query replaces everything.
             self.all_items = items;
@@ -43,6 +44,9 @@ impl AttachmentsGallery {
             self.renew_versions(sender);
         }
         self.rebuild_view(sender);
+        if offset == 0 {
+            self.preview_again(was, sender);
+        }
     }
 
     /// A message's attachments arrived: fill in the bytes of every loaded
@@ -73,6 +77,7 @@ impl AttachmentsGallery {
         if touched {
             self.rebuild_view(sender);
             if self.preview.is_some() {
+                self.staged.hold();
                 self.refresh_preview(sender);
             }
         }
@@ -122,11 +127,12 @@ impl AttachmentsGallery {
         if self.all_items[at].versions > 1 {
             // The version before it takes its place, once the cache says
             // which that is.
-            self.preview = None;
+            self.preview = self.preview.filter(|_| self.staged.on);
             let of = self.all_items[at].version_key.clone();
             self.request_versions(&of, sender);
             return true;
         }
+        let was = self.previewed();
         self.all_items.remove(at);
         self.total = self.total.saturating_sub(1);
         self.preview = match self.preview {
@@ -135,6 +141,7 @@ impl AttachmentsGallery {
             p => p,
         };
         self.rebuild_view(sender);
+        self.preview_again(was, sender);
         true
     }
 
@@ -263,6 +270,15 @@ impl AttachmentsGallery {
         }
     }
 
+    /// Whether the archives, and the folders that are neither those nor the
+    /// inboxes, are gone through too.
+    pub(super) fn on_include(&mut self, archive: bool, other: bool, sender: &ComponentSender<Self>) {
+        if (self.include_archive, self.include_other) != (archive, other) {
+            (self.include_archive, self.include_other) = (archive, other);
+            self.scope_changed(sender);
+        }
+    }
+
     pub(super) fn on_set_folder(
         &mut self,
         account_id: u32,
@@ -288,6 +304,7 @@ impl AttachmentsGallery {
             .and_then(|i| i.data.as_ref())
             .is_some_and(|d| thumb_cache_key(d) == key);
         if still_current {
+            self.staged.hold();
             self.refresh_preview(sender);
         }
     }

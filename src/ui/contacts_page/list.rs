@@ -46,6 +46,7 @@ impl ContactsPage {
         self.show_count(widgets, &people);
         let lines = self.directory_lines(&grouped, &people);
         let missing = self.fill_store(&people, lines);
+        self.list_people();
 
         // Several selected together stay so while two of them are listed.
         let multi_pos: Vec<u32> = self
@@ -357,9 +358,8 @@ impl ContactsPage {
     pub(super) fn row_menu(
         &self,
         idx: usize,
-        sender: &ComponentSender<Self>,
+        s: &relm4::Sender<ContactsPageInput>,
     ) -> Vec<Vec<MenuEntry>> {
-        let s = sender.input_sender();
         if idx >= DIRECTORY {
             return self.directory_hit_menu(idx, s);
         }

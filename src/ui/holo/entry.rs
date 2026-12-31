@@ -56,6 +56,7 @@ impl HoloStage {
         let now = Instant::now();
         inner.entered.set(now);
         self.build_place();
+        self.foresee_wall();
         self.await_place(now, None);
     }
 
@@ -84,7 +85,7 @@ impl HoloStage {
         let inner = &self.0;
         inner.loaded.set(false);
         inner.raised.set(Instant::now());
-        *inner.scene.borrow_mut() = Scene::new();
+        *inner.scene.borrow_mut() = Scene::of(inner.lives.borrow().most);
         self.first_place();
         self.dress();
 
@@ -199,7 +200,7 @@ impl HoloStage {
             return;
         }
         let this = self.clone();
-        if self.0.swap.held() && since.elapsed() < READER_WAIT {
+        if self.0.swap().held() && since.elapsed() < READER_WAIT {
             glib::timeout_add_local_once(Duration::from_millis(30), move || this.photograph(since));
             return;
         }
@@ -221,7 +222,7 @@ impl HoloStage {
         {
             let mut scene = inner.scene.borrow_mut();
             let place = scene.stands_in();
-            *scene = Scene::new();
+            *scene = Scene::of(inner.lives.borrow().most);
             scene.stand_in(place);
             scene.slowly = inner.slowly.take();
             let from: Vec<(Key, i32, Option<Rect>)> =

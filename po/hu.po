@@ -1327,6 +1327,16 @@ msgstr "Rendezés"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "Next message"
+msgstr "Következő üzenet"
+
+msgid "Previous message"
+msgstr "Előző üzenet"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Megjelenítés az üzenetben"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "A fájl nem megnyitható"
@@ -4398,6 +4408,24 @@ msgstr "Mappák melyekből lekérhető"
 msgid "Group file versions"
 msgstr "Üzenetek csoportosítása beszélgetés szerint"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Text méret"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Előző"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Csúsztatási műveletek"
+
+msgid "Loading attachments…"
+msgstr "Mellékletek betöltése…"
+
+msgid "No matching attachments"
+msgstr "Nincs egyező melléklet"
+
 msgid "File"
 msgstr ""
 
@@ -4408,14 +4436,8 @@ msgstr "Keresés feladó, tárgy, típus vagy fájlnév alapján…"
 msgid "Sort and filter attachments"
 msgstr "{n} db üzenet"
 
-msgid "Loading attachments…"
-msgstr "Mellékletek betöltése…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "A beérkezett üzenetek mellékletei itt jelennek meg."
-
-msgid "No matching attachments"
-msgstr "Nincs egyező melléklet"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5332,6 +5354,38 @@ msgid "Delete Calendar…"
 msgstr "Mappa törlése…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Új névjegy"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Aláírás importálása"
+msgstr[1] "Aláírás importálása"
+
+msgid "Week {n}"
+msgstr ""
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Megjelenítés az üzenetben"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "lejár: {date}"
 
@@ -5366,21 +5420,6 @@ msgstr "Új névjegy"
 #, fuzzy
 msgid "Search Events (Ctrl+F)"
 msgstr "Névjegyek keresése"
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr ""
-
-msgid "List"
-msgstr ""
 
 #, fuzzy
 msgid "Search events"
@@ -7053,6 +7092,21 @@ msgstr ""
 msgid "Not in a Group"
 msgstr "Bal oldali csoport"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Új névjegy"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Előző találat"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Beszélgetés megjelenítése"
+
+msgid "Loading Contacts…"
+msgstr "Névjegyek betöltése…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -7125,9 +7179,6 @@ msgstr[1] ""
 #, fuzzy
 msgid "New contact or group"
 msgstr "Új névjegy"
-
-msgid "Loading Contacts…"
-msgstr "Névjegyek betöltése…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
@@ -7282,12 +7333,6 @@ msgstr "Írás:"
 
 msgid "Everything else"
 msgstr "Minden egyéb"
-
-msgid "Next message"
-msgstr "Következő üzenet"
-
-msgid "Previous message"
-msgstr "Előző üzenet"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7627,10 +7672,6 @@ msgstr "Csak ennek a típusnak a megjelenítése"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Oldalsáv"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Megjelenítés az üzenetben"
 
 #, fuzzy
 msgid "Show themes"
@@ -12563,6 +12604,38 @@ msgstr "Az egységes beérkező levelek mappa világos üzemmódban"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Következő találat"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Előző"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Vezetéknév"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Előző"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Következő találat"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Előző találat"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Következő találat"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Előző"
 
 #, fuzzy
 #~ msgid "Show the background"

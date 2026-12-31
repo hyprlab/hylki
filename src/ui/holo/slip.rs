@@ -91,7 +91,9 @@ pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, 
         disc((LEFT - DOT) / 2.0, (HIGH - DOT) / 2.0, DOT, &if open.is_some() { ink } else { page.color });
     }
     let circle = graphene::Rect::new(LEFT, (HIGH - FACE) / 2.0, FACE, FACE);
+    let signed = super::leaf::sign(widget, &snap, page, &circle, inks, &ink);
     match &page.face {
+        _ if signed => {}
         Some(face) => {
             snap.push_rounded_clip(&gsk::RoundedRect::from_rect(circle, FACE / 2.0));
             snap.append_scaled_texture(face, gsk::ScalingFilter::Trilinear, &circle);
@@ -110,8 +112,9 @@ pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, 
     let weight = if unread { pango::Weight::Bold } else { pango::Weight::Medium };
     let when = set(widget, &page.short, 11.5, if unread { pango::Weight::Semibold } else { pango::Weight::Normal }, 1, room(right) * 0.5);
     let mut to = right - wide(&when);
-    let who = |to: f32| set(widget, &page.sender, 14.0, weight, 1, room(to - 10.0));
-    let what = |to: f32| set(widget, &page.subject, 13.0, if unread { pango::Weight::Semibold } else { pango::Weight::Normal }, 1, room(to - 10.0));
+    let (first, next) = page.says();
+    let who = |to: f32| set(widget, first, 14.0, weight, 1, room(to - 10.0));
+    let what = |to: f32| set(widget, next, 13.0, if unread { pango::Weight::Semibold } else { pango::Weight::Normal }, 1, room(to - 10.0));
     // The three lines hang in the middle together.
     let lines = [high(&who(to)), high(&what(right)), 0.0];
     let how = set(widget, &page.begins, 12.0, pango::Weight::Normal, 1, room(right));

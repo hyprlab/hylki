@@ -1356,6 +1356,16 @@ msgstr "Sortuj"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "Next message"
+msgstr "Następna wiadomość"
+
+msgid "Previous message"
+msgstr "Poprzednia wiadomość"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Wyświetl w wiadomości"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Nie udało się otworzyć pliku"
@@ -4499,6 +4509,24 @@ msgstr "Katalogi źródłowe"
 msgid "Group file versions"
 msgstr "Grupowanie wiadomości w rozmowy"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Rozmiar tekstu"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Poprzedni"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Gesty przesuwania"
+
+msgid "Loading attachments…"
+msgstr "Wczytywanie załączników…"
+
+msgid "No matching attachments"
+msgstr "Brak pasujących załączników"
+
 msgid "File"
 msgstr ""
 
@@ -4509,14 +4537,8 @@ msgstr "Wyszukaj według nadawcy, tematu, typu, nazwy pliku…"
 msgid "Sort and filter attachments"
 msgstr "wiadomości: {n}"
 
-msgid "Loading attachments…"
-msgstr "Wczytywanie załączników…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "W tym miejscu będą wyświetlane załączniki ze skrzynek odbiorczych."
-
-msgid "No matching attachments"
-msgstr "Brak pasujących załączników"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5444,6 +5466,39 @@ msgid "Delete Calendar…"
 msgstr "Usuń katalog…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Nowy kontakt"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importuj podpis"
+msgstr[1] "Importuj podpis"
+msgstr[2] "Importuj podpis"
+
+msgid "Week {n}"
+msgstr ""
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Wyświetl w wiadomości"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "wygasa {date}"
 
@@ -5478,21 +5533,6 @@ msgstr "Nowy kontakt"
 #, fuzzy
 msgid "Search Events (Ctrl+F)"
 msgstr "Wyszukaj kontakty"
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr ""
-
-msgid "List"
-msgstr ""
 
 #, fuzzy
 msgid "Search events"
@@ -7168,6 +7208,21 @@ msgstr ""
 msgid "Not in a Group"
 msgstr "Lewa grupa"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Nowy kontakt"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Poprzedni wynik"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Wyświetl rozmowę"
+
+msgid "Loading Contacts…"
+msgstr "Wczytywanie kontaktów…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -7246,9 +7301,6 @@ msgstr[2] ""
 #, fuzzy
 msgid "New contact or group"
 msgstr "Nowy kontakt"
-
-msgid "Loading Contacts…"
-msgstr "Wczytywanie kontaktów…"
 
 msgid ""
 "Add a contact with the + button, or import vCard or CSV files. The address "
@@ -7411,12 +7463,6 @@ msgstr "Pisanie:"
 
 msgid "Everything else"
 msgstr "Pozostałe"
-
-msgid "Next message"
-msgstr "Następna wiadomość"
-
-msgid "Previous message"
-msgstr "Poprzednia wiadomość"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7755,10 +7801,6 @@ msgstr "Wyświetl tylko ten typ"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Panel boczny"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Wyświetl w wiadomości"
 
 #, fuzzy
 msgid "Show themes"
@@ -12709,6 +12751,38 @@ msgstr "Zbiorcza skrzynka odbiorcza w jasnym motywie"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Następny wynik"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Poprzedni"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Nazwisko"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Poprzedni"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Następny wynik"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Poprzedni wynik"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Następny wynik"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Poprzedni"
 
 #, fuzzy
 #~ msgid "Show the background"

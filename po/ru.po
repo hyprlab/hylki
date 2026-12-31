@@ -1275,6 +1275,16 @@ msgstr "Сортировать"
 msgid "New Message from Template…"
 msgstr "Новое сообщение из шаблона…"
 
+msgid "Next message"
+msgstr "Следующее сообщение"
+
+msgid "Previous message"
+msgstr "Предыдущее сообщение"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Показать сообщение"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Не удалось запустить Harper: {e}"
@@ -4297,6 +4307,24 @@ msgstr "Папки для получения сообщений"
 msgid "Group file versions"
 msgstr "Группировать сообщения по обсуждениям"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Размер текста"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Назад"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Действия свайпом"
+
+msgid "Loading attachments…"
+msgstr "Загрузка вложений…"
+
+msgid "No matching attachments"
+msgstr "Вложения не найдены"
+
 msgid "File"
 msgstr "Файл"
 
@@ -4307,14 +4335,8 @@ msgstr "Поиск по отправителю, теме, типу, имени �
 msgid "Sort and filter attachments"
 msgstr "Сортировка и фильтрация контактов"
 
-msgid "Loading attachments…"
-msgstr "Загрузка вложений…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Вложения из ваших почтовых ящиков появятся здесь."
-
-msgid "No matching attachments"
-msgstr "Вложения не найдены"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5259,6 +5281,39 @@ msgid "Delete Calendar…"
 msgstr "Удалить папку…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Новое событие"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Импортировать в"
+msgstr[1] "Импортировать в"
+msgstr[2] "Импортировать в"
+
+msgid "Week {n}"
+msgstr ""
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Показать сообщение"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr "Год"
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "С {date}"
 
@@ -5295,21 +5350,6 @@ msgstr "Новое событие"
 #, fuzzy
 msgid "Search Events (Ctrl+F)"
 msgstr "Поиск контактов (Ctrl+F)"
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr "Год"
-
-msgid "List"
-msgstr ""
 
 #, fuzzy
 msgid "Search events"
@@ -6941,6 +6981,21 @@ msgstr "Имеет компанию"
 msgid "Not in a Group"
 msgstr "Не в группе"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Новый контакт"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Предыдущее совпадение"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Показать переписку"
+
+msgid "Loading Contacts…"
+msgstr "Загрузка контактов…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -7025,9 +7080,6 @@ msgstr[2] "Контакты {n} будут удалены из адресных 
 
 msgid "New contact or group"
 msgstr "Новый контакт или группа"
-
-msgid "Loading Contacts…"
-msgstr "Загрузка контактов…"
 
 #, fuzzy
 msgid ""
@@ -7192,12 +7244,6 @@ msgstr "Составление писем"
 
 msgid "Everything else"
 msgstr "Всё остальное"
-
-msgid "Next message"
-msgstr "Следующее сообщение"
-
-msgid "Previous message"
-msgstr "Предыдущее сообщение"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7523,10 +7569,6 @@ msgstr "Показывать только этот тип"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Боковая панель"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Показать сообщение"
 
 #, fuzzy
 msgid "Show themes"
@@ -12348,6 +12390,38 @@ msgstr "Общие входящие в светлом режиме"
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Следующее совпадение"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Назад"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "На прошлой неделе"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Назад"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Следующее совпадение"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Предыдущее совпадение"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Следующее совпадение"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Назад"
 
 #, fuzzy
 #~ msgid "Show the background"

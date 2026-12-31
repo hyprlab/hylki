@@ -54,6 +54,12 @@ impl Rgba {
     }
 }
 
+impl From<Rgba> for gdk::RGBA {
+    fn from(c: Rgba) -> gdk::RGBA {
+        gdk::RGBA::new(c.r as f32, c.g as f32, c.b as f32, c.a as f32)
+    }
+}
+
 impl From<gdk::RGBA> for Rgba {
     fn from(c: gdk::RGBA) -> Rgba {
         Rgba::new(

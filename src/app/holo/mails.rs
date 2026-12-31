@@ -83,7 +83,7 @@ impl AppModel {
         let Some(stage) = self.holo.stage.clone().filter(|_| self.holo.on && self.holo.wall.on) else {
             return;
         };
-        if self.showing_outbox {
+        if self.showing_outbox || !self.mail_on_screen() {
             return;
         }
         // The message being opened goes first.

@@ -16,7 +16,7 @@ use std::rc::Rc;
 use std::time::Instant;
 
 use gtk::prelude::*;
-use gtk::{gdk, glib, graphene};
+use gtk::{gdk, glib};
 
 use crate::config::HoloTheme;
 use crate::i18n::i18n;
@@ -36,8 +36,10 @@ mod film;
 mod frost;
 mod gallery;
 mod gl;
+mod guest;
 mod handover;
 mod lamp;
+mod leaf;
 mod lift;
 mod listing;
 mod live;
@@ -65,9 +67,12 @@ mod wheel;
 pub(crate) use ahead::{AheadReader, Order};
 pub(crate) use mails::SHOWN;
 use camera::Layout;
+pub(crate) use camera::MAIL_WIDE;
 use draw::{Look, Painter};
 use page::Inks;
 pub(crate) use live::tidy_scenes;
+pub(crate) use guest::{key_of, mark_of, Lives, Shelved};
+pub(crate) use leaf::{Day, Event, Leaf, Period, Shape};
 pub(crate) use page::Page;
 pub(crate) use panel::ActionGroup;
 pub(crate) use slip::Marks;
@@ -126,14 +131,6 @@ pub(crate) enum HoloEvent {
     Failed(String),
 }
 
-/// Where the window's parts are: the open message, the rows, and the panes
-/// the rest is cut along.
-pub(crate) struct Measured {
-    pub(crate) reader: Option<graphene::Rect>,
-    pub(crate) rows: Vec<(Key, graphene::Rect)>,
-    pub(crate) panes: Vec<graphene::Rect>,
-}
-
 /// The accounts and their colors, in the sidebar's order.
 pub(crate) type Accounts = Vec<(u32, gdk::RGBA)>;
 
@@ -164,9 +161,11 @@ struct Inner {
     area: RefCell<Option<pane::Pane>>,
     /// The front sheet's face: the reader, while the mode is on.
     face: gtk::Box,
-    /// Where the reader lives otherwise.
-    home: gtk::Box,
-    swap: ReaderSwap,
+    /// What is on that sheet, and where in the window it lives otherwise:
+    /// the reader, or what another view has in its place.
+    lives: RefCell<Lives>,
+    /// Tiles that say or show something else by now.
+    renewed: RefCell<HashSet<Key>>,
     chrome: Vec<gtk::Widget>,
     strip: gtk::WindowHandle,
     deeper: gtk::Button,
@@ -272,7 +271,6 @@ struct Inner {
     drawn: Cell<i64>,
     ticking: Cell<bool>,
     last: Cell<i64>,
-    measure: Box<dyn Fn(&gtk::Widget) -> Measured>,
     emit: Rc<dyn Fn(HoloEvent)>,
 }
 
@@ -281,10 +279,15 @@ struct Inner {
 pub(crate) struct HoloStage(Rc<Inner>);
 
 impl Inner {
+    fn swap(&self) -> ReaderSwap {
+        self.lives.borrow().swap.clone()
+    }
+
     /// The window as it is laid out with all at rest and no drawer out.
     fn laid(&self, w: i32, h: i32) -> Layout {
         let (w, h) = (w.max(1) as f32, h.max(1) as f32);
-        let layout = if self.scene.borrow().writing { Layout::writing(w, h) } else { Layout::new(w, h) };
+        let most = self.lives.borrow().most;
+        let layout = if self.scene.borrow().writing { Layout::writing(w, h, most) } else { Layout::cut(w, h, most) };
         let one = |up: bool| f32::from(u8::from(up));
         layout.before_list(one(self.listing.reel.borrow().is_up())).before_wall(one(self.wall.borrow().is_up()))
     }
@@ -320,12 +323,10 @@ impl Inner {
 
 impl HoloStage {
     /// A stage over `panes`, which `root` then holds in their place.
-    /// `home` is the box the reader is in.
+    /// The mail is what lives on its front sheet to begin with.
     pub(crate) fn new(
         panes: &impl IsA<gtk::Widget>,
-        home: &gtk::Box,
-        swap: &ReaderSwap,
-        measure: impl Fn(&gtk::Widget) -> Measured + 'static,
+        lives: Lives,
         emit: impl Fn(HoloEvent) + 'static,
     ) -> Self {
         let stage = gtk::Overlay::new();
@@ -396,7 +397,6 @@ impl HoloStage {
         close.set_tooltip_text(Some(&i18n("Exit Holo Mode")));
         close.set_focus_on_click(false);
         let caption = gtk::Label::new(None);
-        caption.add_css_class("holo-caption");
         caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
         caption.set_can_target(false);
 
@@ -435,8 +435,8 @@ impl HoloStage {
             root,
             panes: panes.clone().upcast(),
             area: RefCell::default(),
-            home: home.clone(),
-            swap: swap.clone(),
+            lives: RefCell::new(lives),
+            renewed: RefCell::default(),
             chrome: vec![
                 strip.clone().upcast(),
                 close.clone().upcast(),
@@ -485,7 +485,6 @@ impl HoloStage {
             drawn: Cell::new(0),
             ticking: Cell::new(false),
             last: Cell::new(0),
-            measure: Box::new(measure),
             emit,
             stage,
             face,
@@ -519,12 +518,7 @@ impl HoloStage {
         this.wire_gallery();
         // It lies over the stack's farthest sheets.
         this.wire_area(&strip);
-        let weak = Rc::downgrade(&this.0);
-        swap.connect_revealed(move |ready, _| {
-            if let Some(inner) = weak.upgrade().filter(|i| ready && i.state.get() == State::On) {
-                HoloStage(inner).reader_ready();
-            }
-        });
+        this.listen(&this.0.lives.borrow().swap);
         this
     }
 
@@ -612,6 +606,21 @@ impl HoloStage {
             let Some(glass) = glass.upgrade() else { return };
             if !drawer::picked_row(glass.upcast_ref()).is_some_and(|row| row.grab_focus()) {
                 glass.child_focus(gtk::DirectionType::TabForward);
+            }
+        });
+    }
+
+    /// Slide it out with the keyboard in the search it has, if that shows.
+    pub(crate) fn search_side(&self) {
+        let inner = &self.0;
+        if inner.state.get() != State::On {
+            return;
+        }
+        inner.close_but(Some(&inner.side));
+        let glass = inner.glass.downgrade();
+        inner.side.open_for_keys(move || {
+            if let Some(entry) = glass.upgrade().and_then(|g| drawer::search_in(g.upcast_ref())) {
+                entry.grab_focus();
             }
         });
     }
@@ -906,6 +915,8 @@ impl HoloStage {
     pub(crate) fn set_caption(&self, text: &str) {
         if self.0.caption.label() != text {
             self.0.caption.set_label(text);
+            // Without a word in it no ground is to be seen either.
+            self.0.caption.set_css_classes(if text.is_empty() { &[] } else { &["holo-caption"] });
             // It is placed by its own width.
             self.0.stage.queue_allocate();
         }

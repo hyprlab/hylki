@@ -165,10 +165,14 @@ impl AppModel {
         self.show_attachments
     }
 
-    /// Ctrl+F in the gallery or the calendar: its own search opens, not
-    /// the message list's. False when neither is showing.
-    pub(super) fn open_module_search(&self) -> bool {
-        if self.showing_gallery {
+    /// Ctrl+F in Contacts, the gallery or the calendar: its own search opens,
+    /// not the message list's. False when none is showing.
+    pub(super) fn open_module_search(&mut self) -> bool {
+        self.show_module_search();
+        if self.showing_contacts {
+            self.contacts_page
+                .emit(crate::ui::contacts_page::ContactsPageInput::FocusSearch);
+        } else if self.showing_gallery {
             self.gallery
                 .emit(crate::ui::attachments_gallery::GalleryInput::OpenSearch);
         } else if self.showing_calendar {
@@ -181,9 +185,10 @@ impl AppModel {
 
     /// Beside the account rail the modules' controls are the sidebar's:
     /// the calendars and the gallery's footer, and each one's search under
-    /// the heading. A phone keeps them where they were.
+    /// the heading. A phone keeps them where they were, and Holo Mode has the
+    /// rail in its drawer whatever the window has.
     pub(super) fn sync_module_sidebars(&self) {
-        let on = self.account_rail_now() && !self.phone.on;
+        let on = self.account_rail_now() && !self.phone.on || self.holo_has_sidebar();
         self.calendar_page.model().set_calendars_in_sidebar(on);
         self.gallery.emit(GalleryInput::ControlsInSidebar(on));
         self.contacts_page

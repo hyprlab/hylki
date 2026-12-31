@@ -2316,6 +2316,18 @@ headerbar box.list-tools.compact button {
 .gallery-lightbox-bar .dim-label {
   color: alpha(white, 0.7);
 }
+/* On Holo Mode's front sheet the lightbox has paper for its ground. */
+.gallery-lightbox.on-sheet {
+  background: none;
+}
+.gallery-lightbox.on-sheet .gallery-lightbox-bar,
+.gallery-lightbox.on-sheet .gallery-lightbox-title,
+.gallery-lightbox.on-sheet .gallery-lightbox-file {
+  color: inherit;
+}
+.gallery-lightbox.on-sheet .gallery-lightbox-bar .dim-label {
+  color: inherit;
+}
 /* The page for an item with no picture sits on the dark ground in any theme. */
 .gallery-lightbox-file {
   color: white;
@@ -3316,6 +3328,8 @@ searchbar.sidebar-search > revealer > box {
   border: none;
   box-shadow: none;
   padding: 8px 12px 10px 12px;
+  /* The header bar's by itself, which is dark on Holo Mode's dark glass. */
+  color: inherit;
 }
 
 /* The folders the gallery pulls from: a plain list scrolling inside a

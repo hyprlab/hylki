@@ -429,6 +429,7 @@ impl ContactsPage {
         widgets: &ContactsPageWidgets,
         sender: &ComponentSender<Self>,
     ) {
+        self.staged.hold();
         self.drag.borrow_mut().multi = self.multi.clone();
         self.editor = None;
         let detail = &widgets.detail_box;
@@ -488,6 +489,7 @@ impl ContactsPage {
         widgets: &ContactsPageWidgets,
         sender: &ComponentSender<Self>,
     ) {
+        self.staged.hold();
         let detail = &widgets.detail_box;
         while let Some(child) = detail.first_child() {
             detail.remove(&child);
@@ -672,6 +674,7 @@ impl ContactsPage {
         widgets: &ContactsPageWidgets,
         sender: &ComponentSender<Self>,
     ) {
+        self.staged.hold();
         let detail = &widgets.detail_box;
         while let Some(child) = detail.first_child() {
             detail.remove(&child);

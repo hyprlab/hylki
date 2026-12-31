@@ -163,6 +163,18 @@ impl AttachmentsGallery {
         }
     }
 
+    /// The page of the lightbox for the current file.
+    pub(super) fn shows(&self) -> &'static str {
+        if self.preview_texture.is_some() {
+            "image"
+        } else if !self.preview_failed && self.current().is_some_and(|i| is_pdf_name(&i.name) && i.data.is_some()) {
+            // A PDF whose full-size render is still on its way.
+            "rendering"
+        } else {
+            "file"
+        }
+    }
+
     /// Work out what the lightbox shows for the current item: an image decodes
     /// on the spot; a PDF's first page comes from the full-size render cache,
     /// or a worker renders it now and [`GalleryInput::PreviewRendered`] circles
@@ -205,6 +217,10 @@ impl AttachmentsGallery {
     /// switching to it rebuilds it, so only one view's widgets are ever built
     /// for a given change.
     pub(super) fn rebuild_view(&mut self, sender: &ComponentSender<Self>) {
+        self.list_keys();
+        if self.staged.waits() {
+            return;
+        }
         if self.view_table {
             self.rebuild_table(sender);
         } else {
@@ -352,45 +368,10 @@ impl AttachmentsGallery {
         y: f64,
         sender: &ComponentSender<Self>,
     ) {
-        if self.item_at(index).is_none() {
+        let sections = self.file_menu(index, sender.input_sender());
+        if sections.is_empty() {
             return;
         }
-
-        // Both act on a file that was never downloaded too: they fetch it
-        // first. Greying them out would be wrong now that most of an archive's
-        // attachments are known but not held.
-        let s = sender.clone();
-        let open = MenuEntry::new(i18n("Open"), move || s.input(GalleryInput::OpenItem(index)))
-            .icon("document-open-symbolic");
-        let s = sender.clone();
-        let download = MenuEntry::new(i18n("Download…"), move || {
-            s.input(GalleryInput::DownloadItem(index))
-        })
-        .icon("folder-download-symbolic");
-        let s = sender.clone();
-        let goto = MenuEntry::new(i18n("Go to Message"), move || {
-            s.input(GalleryInput::GoToItem(index))
-        })
-        .icon("mail-unread-symbolic");
-        let s = sender.clone();
-        let delete = MenuEntry::new(i18n("Delete from Server…"), move || {
-            s.input(GalleryInput::DeleteItem(index))
-        })
-        .icon("user-trash-symbolic");
-        let mut first = vec![open, download, goto];
-        // Pictures and PDFs have the gallery's own preview, a click away.
-        if self.item_at(index).is_some_and(|item| {
-            !crate::models::is_image_name(&item.name) && !is_pdf_name(&item.name)
-        }) && crate::desktop::previewer::available()
-        {
-            let s = sender.clone();
-            let preview = MenuEntry::new(i18n("Preview"), move || {
-                s.input(GalleryInput::PreviewItem(index))
-            })
-            .icon("view-reveal-symbolic");
-            first.insert(0, preview);
-        }
-        let sections = vec![first, vec![delete]];
 
         // Anchor on the clicked cell/row itself so the click point (already
         // relative to it) needs no coordinate translation.
@@ -400,5 +381,48 @@ impl AttachmentsGallery {
             self.flow.child_at_index(index as i32).map(|c| c.upcast())
         };
         show_context_menu(source.as_ref().unwrap_or(&self.root), x, y, sections);
+    }
+
+    /// What can be done with file `index`.
+    pub(super) fn file_menu(&self, index: usize, s: &relm4::Sender<GalleryInput>) -> Vec<Vec<MenuEntry>> {
+        if self.item_at(index).is_none() {
+            return Vec::new();
+        }
+
+        // Both act on a file that was never downloaded too: they fetch it
+        // first. Greying them out would be wrong now that most of an archive's
+        // attachments are known but not held.
+        let input = s.clone();
+        let open = MenuEntry::new(i18n("Open"), move || input.emit(GalleryInput::OpenItem(index)))
+            .icon("document-open-symbolic");
+        let input = s.clone();
+        let download = MenuEntry::new(i18n("Download…"), move || {
+            input.emit(GalleryInput::DownloadItem(index))
+        })
+        .icon("folder-download-symbolic");
+        let input = s.clone();
+        let goto = MenuEntry::new(i18n("Go to Message"), move || {
+            input.emit(GalleryInput::GoToItem(index))
+        })
+        .icon("mail-unread-symbolic");
+        let input = s.clone();
+        let delete = MenuEntry::new(i18n("Delete from Server…"), move || {
+            input.emit(GalleryInput::DeleteItem(index))
+        })
+        .icon("user-trash-symbolic");
+        let mut first = vec![open, download, goto];
+        // Pictures and PDFs have the gallery's own preview, a click away.
+        if self.item_at(index).is_some_and(|item| {
+            !crate::models::is_image_name(&item.name) && !is_pdf_name(&item.name)
+        }) && crate::desktop::previewer::available()
+        {
+            let input = s.clone();
+            let preview = MenuEntry::new(i18n("Preview"), move || {
+                input.emit(GalleryInput::PreviewItem(index))
+            })
+            .icon("view-reveal-symbolic");
+            first.insert(0, preview);
+        }
+        vec![first, vec![delete]]
     }
 }

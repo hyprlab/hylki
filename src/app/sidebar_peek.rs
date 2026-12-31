@@ -163,9 +163,9 @@ impl AppModel {
     /// gallery's controls and the modules' searches, lent to both, sit in
     /// that one: the peek panel while it is open, else the docked sidebar.
     /// A phone's drawer is the peek too, but there the modules keep their
-    /// controls in their own pages.
+    /// controls in their own pages. In Holo Mode the peek is its drawer.
     pub(super) fn sync_module_holder(&self) {
-        let peek = self.sidebar_peek && !self.phone.on;
+        let peek = self.sidebar_peek && !self.phone.on || self.holo_has_sidebar();
         // The one giving them up first, so the other takes them last.
         if peek {
             self.sidebar.emit(SidebarInput::HoldModules(false));

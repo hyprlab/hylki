@@ -172,6 +172,12 @@ fn seed_attachment(
     // Insert-or-replace, not save: `save_messages` clears the folder
     // first, so seeding one message at a time would leave only the last.
     cache.upsert_messages(message.account_id, folder, std::slice::from_ref(message));
+    // HYLKI_DEMO_FILES=<folder> has contents for those it holds by name.
+    let there = std::env::var_os("HYLKI_DEMO_FILES").map(|d| std::path::Path::new(&d).join(&name));
+    if let Some(data) = there.and_then(|f| std::fs::read(f).ok()) {
+        let file = crate::models::Attachment { name: name.clone(), data: data.into() };
+        cache.save_attachments(message.account_id, folder, message.uid, &[file]);
+    }
     cache.save_attachment_meta(
         message.account_id,
         folder,

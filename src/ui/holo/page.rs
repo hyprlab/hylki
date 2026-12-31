@@ -7,6 +7,7 @@ use gtk::prelude::*;
 use gtk::{gdk, graphene, gsk, pango};
 
 use super::camera::{Rect, PAPER_EDGE};
+use super::leaf::{self, Leaf};
 use super::lift::Heading;
 use crate::ui::message_view::{ground_rgba, initial_circle, theme_grounds_for};
 
@@ -29,6 +30,39 @@ pub(crate) struct Page {
     pub(crate) color: gdk::RGBA,
     pub(crate) face: Option<gdk::Texture>,
     pub(crate) marks: super::slip::Marks,
+    /// What it is a page of.
+    pub(crate) leaf: Leaf,
+}
+
+impl Default for Page {
+    fn default() -> Self {
+        Self {
+            sender: String::new(),
+            address: String::new(),
+            subject: String::new(),
+            date: String::new(),
+            short: String::new(),
+            sent: String::new(),
+            begins: String::new(),
+            text: String::new(),
+            account: String::new(),
+            color: gdk::RGBA::TRANSPARENT,
+            face: None,
+            marks: Default::default(),
+            leaf: Leaf::Mail,
+        }
+    }
+}
+
+impl Page {
+    /// What is said first of it, and what next: of a message who sent it, of
+    /// anything else its name.
+    pub(super) fn says(&self) -> (&str, &str) {
+        match self.leaf {
+            Leaf::Mail => (&self.sender, &self.subject),
+            _ => (&self.subject, &self.sender),
+        }
+    }
 }
 
 /// The theme's colors for paper and ink.
@@ -97,6 +131,10 @@ pub(super) fn draw(
     snap.scale(scale, scale);
     let (w, h) = size;
     snap.append_color(&inks.paper, &graphene::Rect::new(0.0, 0.0, w, h));
+    if !matches!(page.leaf, Leaf::Mail) {
+        leaf::draw(widget, &snap, page, inks, size);
+        return Drawing::of(snap, size, scale);
+    }
 
     let wide = (w - 2.0 * MARGIN).max(40.0);
     let set = |text: &str, px: f32, weight: pango::Weight, lines: i32, width: f32| {
@@ -244,11 +282,12 @@ pub(super) fn strip(
     let when = set(widget, &page.date, 10.5, pango::Weight::Normal, 1, wide * 0.35);
     let taken = when.pixel_size().0 as f32;
     put(&when, left + wide - taken, 5.0, &faint(0.62));
-    let who = set(widget, &page.sender, 11.5, pango::Weight::Bold, 1, wide * 0.32);
+    let (first, next) = page.says();
+    let who = set(widget, first, 11.5, pango::Weight::Bold, 1, wide * 0.32);
     put(&who, left, 4.0, &inks.ink);
     let at = who.pixel_size().0 as f32 + 10.0;
     let room = (wide - at - taken - 16.0).max(20.0);
-    let what = set(widget, &page.subject, 11.5, pango::Weight::Normal, 1, room);
+    let what = set(widget, next, 11.5, pango::Weight::Normal, 1, room);
     put(&what, left + at, 4.0, &faint(0.78));
     render(renderer, snap, size, scale)
 }

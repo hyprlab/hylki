@@ -190,3 +190,16 @@ pub(super) fn picked_row(widget: &gtk::Widget) -> Option<gtk::ListBoxRow> {
     }
     None
 }
+
+/// The search field under `widget` that is on screen.
+pub(super) fn search_in(widget: &gtk::Widget) -> Option<gtk::SearchEntry> {
+    let mut child = widget.first_child();
+    while let Some(c) = child {
+        let entry = c.downcast_ref::<gtk::SearchEntry>().filter(|e| e.is_mapped()).cloned();
+        if let Some(entry) = entry.or_else(|| search_in(&c)) {
+            return Some(entry);
+        }
+        child = c.next_sibling();
+    }
+    None
+}

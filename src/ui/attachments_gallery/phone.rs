@@ -12,27 +12,42 @@ use relm4::ComponentSender;
 
 use crate::i18n::i18n;
 
-use super::{AttachmentsGallery, GalleryInput};
+use super::{AttachmentsGallery, AttachmentsGalleryWidgets, GalleryInput};
 
-#[derive(Clone)]
-pub(super) struct FilterParts {
-    pub(super) column: gtk::Box,
-    pub(super) table: gtk::ToggleButton,
-    pub(super) account: gtk::DropDown,
-    pub(super) kind: gtk::DropDown,
-    pub(super) sort: gtk::DropDown,
-    pub(super) versions: gtk::ToggleButton,
-    pub(super) folders: gtk::MenuButton,
-    pub(super) sender: ComponentSender<AttachmentsGallery>,
+struct FilterParts {
+    column: gtk::Box,
+    table: gtk::ToggleButton,
+    account: gtk::DropDown,
+    kind: gtk::DropDown,
+    sort: gtk::DropDown,
+    versions: gtk::ToggleButton,
+    folders: gtk::MenuButton,
+    sender: ComponentSender<AttachmentsGallery>,
 }
 
 /// Wire the filter button: its sheet is filled as it opens.
-pub(super) fn wire(button: &gtk::MenuButton, parts: FilterParts) {
+pub(super) fn wire(widgets: &AttachmentsGalleryWidgets, sender: &ComponentSender<AttachmentsGallery>) {
+    let parts = FilterParts {
+        column: widgets.filter_column.clone(),
+        table: widgets.table_toggle_btn.clone(),
+        account: widgets.account_dropdown.clone(),
+        kind: widgets.type_dropdown.clone(),
+        sort: widgets.sort_dropdown.clone(),
+        versions: widgets.versions_toggle.clone(),
+        folders: widgets.folders_button.clone(),
+        sender: sender.clone(),
+    };
+    let button = &widgets.filter_button;
     crate::ui::context_menu::sheet_on_phone_with(button, move |sheet| {
         if sheet {
             fill(&parts);
         }
     });
+    // HYLKI_SHOWCASE_GALLERY_FILTER=1 opens the sheet at 6 s.
+    if std::env::var_os("HYLKI_SHOWCASE_GALLERY_FILTER").is_some() {
+        let b = button.clone();
+        glib::timeout_add_local_once(std::time::Duration::from_secs(6), move || b.popup());
+    }
 }
 
 fn fill(p: &FilterParts) {

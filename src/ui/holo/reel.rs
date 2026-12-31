@@ -367,7 +367,8 @@ impl Reel {
     /// `now` where one is by now.
     pub(super) fn tell(&mut self, total: usize, open: usize, was: &[(Key, usize)], now: impl Fn(Key) -> Option<usize>, column: &Column) {
         let row = f64::from(column.row());
-        let first = self.total == 0;
+        // The first that is told of it, or another folder or view altogether.
+        let new = self.total == 0 || !was.is_empty() && was.iter().all(|(k, _)| now(*k).is_none());
         // Scrolled down the list stays where it is when something is put in
         // above what one looks at.
         let middle = self.scroll + f64::from(column.list.h) / 2.0;
@@ -391,7 +392,7 @@ impl Reel {
             let left = was.iter().any(|(k, _)| *k == out.key) && known.is_none();
             out.index = if left { None } else { known.or(out.index) };
         }
-        if first && total > 0 {
+        if new && total > 0 {
             self.jump_to(open, column);
         }
     }
@@ -943,6 +944,9 @@ mod tests {
         reel.tell(102, 52, &was, |k| Some(k.1 as usize + 2), &column);
         assert!((reel.hangs(52, key(50), &column).rect.y - before).abs() < 0.01);
         assert!(!reel.moving());
+        // Of another list altogether the open one is looked at.
+        reel.tell(200, 150, &was, |_| None, &column);
+        assert_eq!(reel.scroll, column.centered(150, 200));
     }
 
     #[test]

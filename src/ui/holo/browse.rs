@@ -53,6 +53,10 @@ pub(super) struct Browse {
 }
 
 impl Browse {
+    pub(super) fn forget_pick(&self) {
+        self.picked.set(None);
+    }
+
     pub(super) fn new() -> Self {
         let bar = gtk::Scrollbar::new(gtk::Orientation::Vertical, Some(&gtk::Adjustment::default()));
         bar.add_css_class("holo-bar");
@@ -152,9 +156,11 @@ impl HoloStage {
         }
     }
 
-    fn raise_wall(&self) {
+    pub(super) fn raise_wall(&self) {
         let inner = &self.0;
-        let rest = inner.scene.borrow().phase == Phase::Rest;
+        // The window may still be coming apart: its parts then go where they
+        // hang on the wall.
+        let rest = matches!(inner.scene.borrow().phase, Phase::Rest | Phase::In);
         if inner.state.get() != State::On || !rest || self.writing() || !self.clear_for_wall() {
             return;
         }
@@ -179,7 +185,7 @@ impl HoloStage {
     }
 
     /// Back to the stack.
-    pub(super) fn lower_wall(&self) {
+    pub(crate) fn lower_wall(&self) {
         let inner = &self.0;
         if !self.wall_up() {
             return;
@@ -321,7 +327,7 @@ impl HoloStage {
                 let wall = inner.wall.borrow();
                 let Some(tile) = wall.tile(index) else { continue };
                 let has = inner.painter.borrow().as_ref().is_none_or(|p| p.has_thumb(tile.key, width));
-                if has && !inner.mails.is_new(tile.key) {
+                if has && !inner.mails.is_new(tile.key) && !inner.renewed.borrow().contains(&tile.key) {
                     continue;
                 }
                 (tile.key, tile.page.clone())
@@ -329,6 +335,7 @@ impl HoloStage {
             if set && since.elapsed() > BUDGET {
                 return (true, true);
             }
+            inner.renewed.borrow_mut().remove(&key);
             let size = (PAPER, PAPER * plan.tile.1 / width);
             let finer = width * LARGER / PAPER * scale;
             let texture = page::draw(inner.stage.upcast_ref(), &page, &inks, inner.mails.take(key).as_ref(), size, finer).render(&renderer);

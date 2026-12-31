@@ -265,7 +265,7 @@ pub(crate) enum MenuAnchor {
 
 /// [`show_context_menu_with_header`], handing back the menu for a caller
 /// that needs to know when it closes.
-pub(super) fn show_context_menu_popover(
+pub(crate) fn show_context_menu_popover(
     parent: &impl IsA<gtk::Widget>,
     x: f64,
     y: f64,

@@ -1304,6 +1304,16 @@ msgstr "Ταξινόμηση"
 msgid "New Message from Template…"
 msgstr "Νέο μήνυμα από πρότυπο…"
 
+msgid "Next message"
+msgstr "Επόμενο μήνυμα"
+
+msgid "Previous message"
+msgstr "Προηγούμενο μήνυμα"
+
+#, fuzzy
+msgid "Show message actions"
+msgstr "Εμφάνιση στο μήνυμα"
+
 #, fuzzy
 msgid "Holo Mode needs OpenGL, which could not be started: {error}"
 msgstr "Δεν ήταν δυνατή η εκκίνηση του Harper: {e}"
@@ -4315,6 +4325,24 @@ msgstr "Φάκελοι άντλησης"
 msgid "Group file versions"
 msgstr "Ομαδοποίηση μηνυμάτων κατά συζήτηση"
 
+#, fuzzy
+msgid "Next file"
+msgstr "Μέγεθος κειμένου"
+
+#, fuzzy
+msgid "Previous file"
+msgstr "Προηγούμενο"
+
+#, fuzzy
+msgid "Show file actions"
+msgstr "Ενέργειες σάρωσης"
+
+msgid "Loading attachments…"
+msgstr "Φόρτωση συνημμένων…"
+
+msgid "No matching attachments"
+msgstr "Δεν υπάρχουν συνημμένα που να ταιριάζουν"
+
 msgid "File"
 msgstr "Αρχείο"
 
@@ -4325,14 +4353,8 @@ msgstr "Αναζήτηση κατά αποστολέα, θέμα, τύπο, όν
 msgid "Sort and filter attachments"
 msgstr "Ταξινόμηση και φιλτράρισμα επαφών"
 
-msgid "Loading attachments…"
-msgstr "Φόρτωση συνημμένων…"
-
 msgid "Attachments from your inboxes will appear here."
 msgstr "Τα συνημμένα από τα εισερχόμενά σας θα εμφανίζονται εδώ."
-
-msgid "No matching attachments"
-msgstr "Δεν υπάρχουν συνημμένα που να ταιριάζουν"
 
 msgid ""
 "Try a different search, or check which accounts and folders the footer is "
@@ -5229,6 +5251,38 @@ msgid "Delete Calendar…"
 msgstr "Διαγραφή φακέλου…"
 
 #, fuzzy
+msgid "No Events"
+msgstr "Νέο συμβάν"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Εισαγωγή υπογραφής"
+msgstr[1] "Εισαγωγή υπογραφής"
+
+msgid "Week {n}"
+msgstr ""
+
+#, fuzzy
+msgid "Show calendar actions"
+msgstr "Εμφάνιση στο μήνυμα"
+
+msgid "Day"
+msgstr ""
+
+msgid "Week"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Year"
+msgstr "Έτος"
+
+msgid "List"
+msgstr ""
+
+#, fuzzy
 msgid "Overdue since {date}"
 msgstr "Από {date}"
 
@@ -5264,21 +5318,6 @@ msgstr "Νέο συμβάν"
 #, fuzzy
 msgid "Search Events (Ctrl+F)"
 msgstr "Αναζήτηση επαφών (Ctrl+F)"
-
-msgid "Day"
-msgstr ""
-
-msgid "Week"
-msgstr ""
-
-msgid "Month"
-msgstr ""
-
-msgid "Year"
-msgstr "Έτος"
-
-msgid "List"
-msgstr ""
 
 #, fuzzy
 msgid "Search events"
@@ -6939,6 +6978,21 @@ msgstr "Έχει εταιρεία"
 msgid "Not in a Group"
 msgstr "Δεν ανήκει σε ομάδα"
 
+#, fuzzy
+msgid "Next contact"
+msgstr "Νέα επαφή"
+
+#, fuzzy
+msgid "Previous contact"
+msgstr "Προηγούμενη αντιστοιχία"
+
+#, fuzzy
+msgid "Show contact actions"
+msgstr "Εμφάνιση συζήτησης"
+
+msgid "Loading Contacts…"
+msgstr "Φόρτωση επαφών…"
+
 msgid ""
 "This will remove the group {name} from your address book locally and on the "
 "server. The contacts are not removed."
@@ -7025,9 +7079,6 @@ msgstr[1] "Αυτό θα αφαιρέσει {n} επαφές από τους κ�
 
 msgid "New contact or group"
 msgstr "Νέα επαφή ή ομάδα"
-
-msgid "Loading Contacts…"
-msgstr "Φόρτωση επαφών…"
 
 #, fuzzy
 msgid ""
@@ -7183,12 +7234,6 @@ msgstr "Σύνταξη"
 
 msgid "Everything else"
 msgstr "Όλα τα υπόλοιπα"
-
-msgid "Next message"
-msgstr "Επόμενο μήνυμα"
-
-msgid "Previous message"
-msgstr "Προηγούμενο μήνυμα"
 
 #, fuzzy
 msgid "Move down the list without opening"
@@ -7516,10 +7561,6 @@ msgstr "Εμφάνιση μόνο αυτού του τύπου"
 #, fuzzy
 msgid "Show sidebar"
 msgstr "Πλευρική στήλη"
-
-#, fuzzy
-msgid "Show message actions"
-msgstr "Εμφάνιση στο μήνυμα"
 
 #, fuzzy
 msgid "Show themes"
@@ -12383,6 +12424,38 @@ msgstr "Τα ενοποιημένα εισερχόμενα σε φωτεινή �
 
 msgid "Hyprlab"
 msgstr "Hyprlab"
+
+#, fuzzy
+#~ msgid "Next day"
+#~ msgstr "Επόμενη αντιστοιχία"
+
+#, fuzzy
+#~ msgid "Previous day"
+#~ msgstr "Προηγούμενο"
+
+#, fuzzy
+#~ msgid "Next week"
+#~ msgstr "Την προηγούμενη εβδομάδα"
+
+#, fuzzy
+#~ msgid "Previous week"
+#~ msgstr "Προηγούμενο"
+
+#, fuzzy
+#~ msgid "Next month"
+#~ msgstr "Επόμενη αντιστοιχία"
+
+#, fuzzy
+#~ msgid "Previous month"
+#~ msgstr "Προηγούμενη αντιστοιχία"
+
+#, fuzzy
+#~ msgid "Next year"
+#~ msgstr "Επόμενη αντιστοιχία"
+
+#, fuzzy
+#~ msgid "Previous year"
+#~ msgstr "Προηγούμενο"
 
 #, fuzzy
 #~ msgid "Show the background"

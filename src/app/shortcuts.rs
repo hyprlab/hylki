@@ -9,7 +9,6 @@ use crate::config;
 use crate::i18n::i18n;
 use crate::models::{FolderKind, Message};
 use crate::ui::compose::ComposeInput;
-use crate::ui::contacts_page::ContactsPageInput;
 use crate::ui::message_list::{BulkAction, MessageListInput, RowAction};
 use crate::ui::message_view::MessageViewInput;
 use crate::ui::preferences::PrefOutput;
@@ -60,9 +59,6 @@ impl AppModel {
                 } else {
                     self.message_list.emit(MessageListInput::FocusList);
                 }
-            }
-            Shortcut::Search if self.showing_contacts => {
-                self.contacts_page.emit(ContactsPageInput::FocusSearch)
             }
             Shortcut::Search if self.open_module_search() => {}
             Shortcut::Search => self.message_list.emit(MessageListInput::FocusSearch),

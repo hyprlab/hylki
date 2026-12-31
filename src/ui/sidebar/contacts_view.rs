@@ -63,6 +63,7 @@ impl Sidebar {
         let target = self
             .rail_last
             .get(&scope)
+            .filter(|_| !self.glass)
             .filter(|sel| self.rail_sel_listed(sel))
             .cloned()
             .or_else(|| self.rail_default(scope));
@@ -70,7 +71,7 @@ impl Sidebar {
         self.contacts_view = false;
         self.set_panel_shown(None);
         self.rebuild(widgets, sender);
-        if self.mirror {
+        if self.mirror && !self.glass {
             return;
         }
         if let Some(sel) = target {

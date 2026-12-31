@@ -211,8 +211,10 @@ pub(crate) fn still_of_part(
     // GTK lays widgets out at the next frame and will not draw one that is
     // waiting for it ("snapshot without a current allocation"): something
     // in the pane often has, just before a click. Lay it out now, at the
-    // size it has (the host gives it all its room), as that frame would.
-    pane.allocate(pane.width(), pane.height(), -1, None);
+    // size it has (the host gives it all its room), as that frame would. Its
+    // own width and height are without its padding.
+    let whole = pane.compute_bounds(pane).unwrap_or(*part);
+    pane.allocate(whole.width() as i32, whole.height() as i32, -1, None);
     let snapshot = gtk::Snapshot::new();
     snapshot.scale(scale, scale);
     host.snapshot_child(pane, &snapshot);

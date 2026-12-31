@@ -83,7 +83,8 @@ impl Listing {
 impl HoloStage {
     pub(super) fn column(&self) -> Column {
         let stage = &self.0.stage;
-        Column::new(&Layout::new(stage.width().max(1) as f32, stage.height().max(1) as f32).before_list(1.0))
+        let most = self.0.lives.borrow().most;
+        Column::new(&Layout::cut(stage.width().max(1) as f32, stage.height().max(1) as f32, most).before_list(1.0))
     }
 
     /// Whether the list is up, so that the keys and arrows go up and down it.
@@ -257,9 +258,10 @@ impl HoloStage {
 
     /// What an arrow does that leads so far.
     pub(super) fn way_name(&self, way: i32) -> String {
+        let [next, before] = self.0.lives.borrow().words.clone();
         match (self.wall_up(), way > 0) {
-            (false, true) => i18n("Next message"),
-            (false, false) => i18n("Previous message"),
+            (false, true) => next,
+            (false, false) => before,
             (true, true) => i18n("Scroll down"),
             (true, false) => i18n("Scroll up"),
         }

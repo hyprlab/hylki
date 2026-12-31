@@ -99,20 +99,19 @@ impl HoloStage {
     pub(super) fn cut_up(&self, front: Option<Key>, keys: &[Key]) -> (Vec<Rect>, Vec<(Key, Option<Rect>)>) {
         let panes = &self.0.panes;
         let whole = Rect::new(0.0, 0.0, panes.width() as f32, panes.height() as f32);
-        let m = (self.0.measure)(panes);
+        let lives = self.0.lives.borrow().clone();
+        let (reader, rows) = (lives.place(panes), (lives.rows)(panes));
         let places: Vec<(Key, Option<Rect>)> = keys
             .iter()
             .map(|key| {
-                let at = if Some(*key) == front {
-                    m.reader.as_ref()
-                } else {
-                    m.rows.iter().find(|(k, _)| k == key).map(|(_, r)| r)
-                };
+                let row = || rows.iter().find(|(k, _)| k == key).map(|(_, r)| r);
+                // What is in front may only be a row there too.
+                let at = reader.as_ref().filter(|_| Some(*key) == front).or_else(row);
                 (*key, at.map(rect_of).and_then(|r| r.clip(&whole)))
             })
             .collect();
         let holes: Vec<Rect> = places.iter().filter_map(|(_, r)| *r).collect();
-        let cuts: Vec<Rect> = m.panes.iter().map(rect_of).collect();
+        let cuts: Vec<Rect> = lives.panes(panes).iter().map(rect_of).collect();
         (pieces::cut(whole, &cuts, &holes), places)
     }
 
@@ -261,6 +260,7 @@ impl HoloStage {
         inner.panes.set_can_focus(false);
         self.move_reader(true);
         self.begin_list();
+        self.begin_wall();
         self.begin_desk();
         self.arm();
         self.look_around();
@@ -268,16 +268,10 @@ impl HoloStage {
         self.wake();
     }
 
-    fn move_reader(&self, onto_sheet: bool) {
-        let host = self.0.swap.host();
-        let to = if onto_sheet { &self.0.face } else { &self.0.home };
-        if host.parent().as_ref() == Some(to.upcast_ref()) {
-            return;
-        }
-        if let Some(from) = host.parent().and_downcast::<gtk::Box>() {
-            from.remove(host);
-        }
-        to.append(host);
+    pub(super) fn move_reader(&self, onto_sheet: bool) {
+        let lives = self.0.lives.borrow();
+        let to = if onto_sheet { &self.0.face } else { &lives.home };
+        lives.move_to(to);
     }
 
     /// The list as it is now, with the open conversation at place 0.
@@ -359,7 +353,7 @@ impl HoloStage {
         if inner.shown.get() < 0.99 && !arriving && !sure {
             return;
         }
-        let Some(still) = inner.swap.picture() else { return };
+        let Some(still) = inner.swap().picture() else { return };
         self.lay_still(key, &still, how);
         // Good until it has gone: opened again it is not where it was
         // scrolled to, and a page drawn ahead takes over.
@@ -439,8 +433,8 @@ impl HoloStage {
             }
             let inner = &this.0;
             let front = inner.scene.borrow().front();
-            if front == Some(key) && !inner.empty.get() && inner.shown.get() == 0.0 && !inner.swap.held() && this.lies_still() {
-                if let Some(still) = inner.swap.picture() {
+            if front == Some(key) && !inner.empty.get() && inner.shown.get() == 0.0 && !inner.swap().held() && this.lies_still() {
+                if let Some(still) = inner.swap().picture() {
                     this.lay_still(key, &still, Lay::Fade);
                     inner.front_first.set(false);
                     inner.turned_at.set(Some(Instant::now() + 2 * NEXT_TURNS));
@@ -530,7 +524,7 @@ impl HoloStage {
                 if at < FACE_AT_MS {
                     continue;
                 }
-                if !inner.swap.held() {
+                if !inner.swap().held() {
                     self.keep_face(key, false, Lay::Soon);
                     if has(Painter::has_page) {
                         return true;
@@ -737,14 +731,14 @@ impl HoloStage {
         let mut coming = false;
         if settled && !inner.empty.get() && inner.shown.get() < 1.0 {
             coming = true;
-            if !inner.swap.held() && inner.changed.get().elapsed().as_millis() > REST_MS {
+            if !inner.swap().held() && inner.changed.get().elapsed().as_millis() > REST_MS {
                 // Its sheet turns light or dark with it, edge and all, and
                 // the next one a moment after.
                 if self.waits_for_front() {
                     inner.front_first.set(false);
                     inner.turned_at.set(Some(Instant::now() + 2 * NEXT_TURNS));
                     let front = inner.scene.borrow().front();
-                    if let (Some(key), Some(still)) = (front, inner.swap.picture()) {
+                    if let (Some(key), Some(still)) = (front, inner.swap().picture()) {
                         self.lay_still(key, &still, Lay::Fade);
                     }
                 }
@@ -767,7 +761,7 @@ impl HoloStage {
         if inner.reface.get().is_some_and(|at| at.elapsed() > Duration::from_millis(260)) {
             inner.reface.set(None);
             let front = inner.scene.borrow().front();
-            if let Some(key) = front.filter(|_| on_top && !inner.swap.held()) {
+            if let Some(key) = front.filter(|_| on_top && !inner.swap().held()) {
                 self.keep_face(key, true, Lay::Soon);
                 draw = true;
             }
@@ -844,7 +838,7 @@ impl HoloStage {
         let since = Instant::now();
         glib::timeout_add_local(Duration::from_millis(SETTLE_MS), move || {
             // The reader may be going back to the app's own colors.
-            if this.0.swap.held() && since.elapsed() < Duration::from_millis(350) {
+            if this.0.swap().held() && since.elapsed() < Duration::from_millis(350) {
                 return glib::ControlFlow::Continue;
             }
             let (panes, this) = (this.0.panes.clone(), this.clone());
@@ -911,7 +905,8 @@ impl HoloStage {
         inner.worn_out.borrow_mut().clear();
         inner.reface.set(None);
         inner.over.set(None);
-        *inner.scene.borrow_mut() = Scene::new();
+        *inner.scene.borrow_mut() = Scene::of(inner.lives.borrow().most);
+        inner.renewed.borrow_mut().clear();
     }
 
     /// How many conversations each way the stage has a use for.
