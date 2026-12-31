@@ -286,10 +286,9 @@ impl HoloStage {
     }
 
     /// Sheets that say something else by now. The one in front shows that
-    /// itself.
+    /// itself, but its name is what is left to see of it behind the next.
     pub(crate) fn renew_pages(&self, pages: Vec<(Key, Page)>) {
-        let front = self.0.scene.borrow().front();
-        self.0.stale.borrow_mut().extend(pages.iter().map(|p| p.0).filter(|k| Some(*k) != front));
+        self.0.stale.borrow_mut().extend(pages.iter().map(|p| p.0));
         self.add_pages(pages);
         self.wake();
     }

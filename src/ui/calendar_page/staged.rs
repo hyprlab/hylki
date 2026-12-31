@@ -38,6 +38,9 @@ pub(super) struct Staged {
     views: gtk::Stack,
     /// The view and the time it was last filled for.
     filled: Cell<Option<(View, NaiveDate)>>,
+    /// The number of the sheet in front, and how far the numbers of the view
+    /// are off from those that its days, weeks, months or years have.
+    sheet: Cell<(i32, i32)>,
     /// Goes up as the events do or their looks change, and what a sheet says
     /// with them.
     edition: Cell<u64>,
@@ -62,6 +65,7 @@ impl Staged {
             beside,
             views: views.clone(),
             filled: Cell::default(),
+            sheet: Cell::default(),
             edition: Cell::default(),
             news: Cell::default(),
             zones: RefCell::default(),
@@ -114,6 +118,20 @@ fn between(view: View, from: NaiveDate, to: NaiveDate) -> i32 {
         View::Month | View::Agenda => months,
         View::Year => to.year() - from.year(),
     }
+}
+
+/// Which one it is that begins with `first`, of all there are of its kind.
+fn number(view: View, first: NaiveDate) -> i32 {
+    let some = NaiveDate::from_ymd_opt(2001, 1, 1).unwrap_or_default();
+    between(view, begins(view, some, first.weekday()), first)
+}
+
+/// The sheet in front, `was` its number and what they were off by, once it is
+/// for the `now`th of its kind. Those of another view go on from it: the
+/// sheets stay the same ones, and only what is on them changes.
+fn sheet(was: (i32, i32), now: i32, same_view: bool) -> (i32, i32) {
+    let (front, off) = was;
+    if same_view { (now - off, off) } else { (front, now - front) }
 }
 
 /// From the first listed to the last, counted from today's.
@@ -170,7 +188,12 @@ impl CalendarPage {
         let staged = &self.staged;
         staged.news.set(true);
         let now = self.shows();
-        if staged.filled.replace(now) == now {
+        let was = staged.filled.replace(now);
+        if let Some((view, first)) = now {
+            let same = was.is_none_or(|(before, _)| before == view);
+            staged.sheet.set(sheet(staged.sheet.get(), number(view, first), same));
+        }
+        if was == now {
             // The same is filled again for something in it.
             staged.edition.set(staged.edition.get() + 1);
             staged.zones.borrow_mut().clear();
@@ -423,11 +446,12 @@ impl Shelved for CalendarPage {
     }
 
     fn key_at(&self, index: usize) -> Option<Key> {
-        self.first_at(index).map(|first| key_of(("days", self.view as u8, first)))
+        self.first_at(index).map(|first| key_of(("days", number(self.view, first) - self.staged.sheet.get().1)))
     }
 
-    fn mark_at(&self, _index: usize) -> u64 {
-        mark_of((self.staged.edition.get(), today()))
+    fn mark_at(&self, index: usize) -> u64 {
+        // Of another view the same sheet has something else on it.
+        mark_of((self.staged.edition.get(), today(), self.view as u8, self.first_at(index)))
     }
 
     fn page_at(&self, index: usize) -> Option<Page> {
@@ -545,6 +569,22 @@ mod tests {
                 assert_eq!(begins(view, there, Weekday::Mon), there, "{view:?} {n}");
             }
         }
+    }
+
+    #[test]
+    fn another_view_goes_on_from_the_sheet_in_front() {
+        let now = d(2026, 12, 31);
+        let of = |view, day| number(view, begins(view, day, Weekday::Sun));
+        for view in [View::Day, View::Week, View::Month, View::Year] {
+            assert_eq!(of(view, further(view, now, 3)) - of(view, now), 3, "{view:?}");
+        }
+        let day = sheet((0, 0), of(View::Day, now), true);
+        let week = sheet(day, of(View::Week, now), false);
+        assert_eq!(week.0, day.0);
+        // Two weeks on it is the second behind that.
+        let on = sheet(week, of(View::Week, now + Duration::days(14)), true);
+        assert_eq!(on.0, week.0 + 2);
+        assert_eq!(sheet(on, of(View::Day, now), false).0, on.0);
     }
 
     #[test]
