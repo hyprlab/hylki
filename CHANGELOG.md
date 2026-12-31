@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 2.4.0 — 2026-12-31
+
+Everything from 2.4.0-beta.1 to 2.4.0-beta.7 except Zoom meetings, which stay in
+the beta until Zoom has approved Hylki's app. People can be invited from an
+event and their answers show on it, events in Google calendars have colors, and
+the message list can be grouped by sender. Contacts of online accounts sync
+without Evolution, a PDF attachment is previewed whole, filters run with a key
+in an order you choose and can move mail into another account, and every
+shortcut is in the command palette. Big deletes on Yahoo and AOL and names of
+Outlook contacts are fixed.
+
 - **Read a whole PDF in the preview** (#880, asked for by macthecadillac). The
   preview of an attached PDF showed its first page only. It now shows every
   page, one under another, wide enough to read, with the page number below.
@@ -173,12 +184,6 @@
   the unread dot mark all of it too.
 - **Fixed: specks of old text in the message list** after switching folders or
   removing mail.
-- **Zoom meetings for calendar events** (#898, asked for by johanneskoester).
-  With a Zoom account connected in Settings → Calendars → Online Meetings, the
-  event editor has a **Zoom meeting** switch. It creates the meeting on Save and
-  puts the link and the passcode in the event, before the invitations go out.
-  The meeting is renamed, moved and deleted with its event. Events that repeat
-  keep one link.
 - **Fixed: a browser sign-in could fail before you finished it** when the browser
   opened another connection to Hylki first.
 - **Filters can be reordered** (#895, asked for by tledford4). Drag them in
@@ -244,8 +249,8 @@
 - **Returned receipts**, in Settings → Composing, now says that its choice is
   about the receipt message.
 
-- **Translations:** French (PR #901 by frenchy82), 3347 of 3382 strings
-  translated; German (PR #911 by Samuel Edlmeier), 3382 of 3382.
+- **Translations:** French (PR #901 by frenchy82), 3345 of 3361 strings
+  translated; German (PR #911 by Samuel Edlmeier), 3360 of 3361.
 
 ## 2.3.2 — 2026-12-26
 

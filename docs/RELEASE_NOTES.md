@@ -2,6 +2,80 @@
 
 Hylki (formerly Vireo) is a GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.4.0
+
+### New features:
+
+- Invite people from an event - (#899)
+- Answers to your invitations show on the event - (#899)
+- Moving a meeting asks everyone again - (#899)
+- Colors for events in Google calendars - (#756)
+- Group the message list by sender or participants - (#900)
+- A menu on the headings of the message list - (#900)
+- Contacts of your online accounts without Evolution or GNOME Contacts - (#882)
+- Add to Contacts opens the complete contact form - (#894)
+- A padlock on the address books you can't change - (#894)
+- A whole PDF in the attachment preview - (#880)
+- Ctrl+Y and Apply Filters in the command palette run your filters - (#888)
+- Filters that run only when you apply them - (#888)
+- Filters that move mail into another account - (#895)
+- Drag filters into the order they run in - (#895)
+- Stop Processing keeps later filters away from a message - (#895)
+- Every shortcut in the command palette
+- The next messages stay in sight as you move by keyboard by @glemco - (#864)
+- View Source in the View menu of a message - (#887)
+- The attachment reminder in Czech, Danish, Turkish, Japanese and Chinese
+- The attachment reminder's words as a list to add to and remove from
+- The spell checker's added words in the same kind of list
+- The page a browser sign-in ends on looks like hylki.app
+- Long lists in Settings scroll while you drag a row
+- Installing Hylki again starts it like a new install
+- Ready-made builds for Arch packagers by @bjesus - (#889)
+
+### Fixes:
+
+- part of a big delete or move coming back on Yahoo and AOL - (#896)
+- Delete Folder losing mail from a big folder on Yahoo and AOL - (#896)
+- mail to someone named twice refused by Yahoo and AOL - (#896)
+- refused mail tried again and again on Yahoo and AOL - (#896)
+- Archive, Delete and Spam on a conversation taking only its first message
+- the message list's total wrong after removing a conversation
+- specks of old text in the message list
+- mail with attachments downloaded twice by @madmoh - (#906)
+- some attachments in a conversation not shown
+- a search finding a message by the words of a deleted one by @madmoh - (#904)
+- old mail downloaded again after its cleanup by @madmoh - (#905)
+- removed downloads not freeing all of their space by @madmoh - (#903)
+- too small a size shown for downloaded mail by @madmoh - (#903)
+- Custom (OAuth) not signing in to Microsoft 365 over IMAP - (#917)
+- a custom Google account losing its client ID
+- a browser sign-in failing before you finished it
+- Outlook contacts showing a phone number or address instead of a name - (#902)
+- saving an Outlook contact replacing its name - (#902)
+- a renamed contact keeping its old name in Outlook's list - (#902)
+- Open Online Accounts doing nothing on Linux Mint - (#882)
+- This and Following on a Google calendar answering every date
+- a touchpad swipe skipping months in the calendar - (#920)
+- an invitee left out when you saved without pressing Enter
+- the wrong invitee removed from an event
+- someone taken off a meeting not told
+- invitations to part of a repeating event sent with the wrong dates
+- the note of an event or task from plain text on one long line
+- a signature that is only a picture not saved - (#893)
+- an imported signature lost without a question
+- German words the attachment reminder missed - (#919)
+- one failed download in Attachments stopping every later one - (#880)
+- Apply Now taking a minute and a half on some accounts - (#888)
+- typing after Ctrl+Shift+K searching everything
+- Esc not closing the command palette
+- folder names flashing when an account reconnected by @yukionr - (#891)
+- the sidebar half there before the first account
+
+### Translations:
+
+- French by @frenchy82 - (#901)
+- German by @samuel-edlmeier - (#911)
+
 ## What's new in 2.3.2
 
 ### Fixes:

@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.0" date="2026-12-31">
+      <description>
+        <p>Invite people from an event and see their answers on it, color events in Google calendars, and group the message list by sender. Contacts of online accounts sync without Evolution, a PDF attachment is previewed whole, and filters can be put in order, run with a key and move mail into another account. Fixes big deletes on Yahoo and AOL and the names of Outlook contacts.</p>
+      </description>
+    </release>
     <release version="2.3.2" date="2026-12-26">
       <description>
         <p>A security fix for IMAP accounts: a crafted link to a message can no longer change or delete your mail. Undo and snoozed mail coming back match the exact message.</p>
