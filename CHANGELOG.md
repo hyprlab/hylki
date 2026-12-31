@@ -8,6 +8,8 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **Fixed: large text drew the window past a phone's edge** (#728). At a text
+  size of 1.5 the closed sidebar still asked for more than the screen has.
 
 ## 2.4.0 — 2026-12-31
 

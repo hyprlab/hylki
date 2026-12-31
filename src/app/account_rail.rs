@@ -99,10 +99,13 @@ impl AppModel {
 
     /// The floating sidebar's width: the docked one's, so pinning it open
     /// moves nothing, but the usual one in the phone layout, where a wider
-    /// drawer would cover the page it opens over.
+    /// drawer would cover the page it opens over. It grows with the text no
+    /// further than a phone is wide: the window counts it, open or not, and
+    /// everything was drawn past the edge.
     pub(super) fn peek_sidebar_width(&self) -> f64 {
         if self.phone.on {
             self.usual_sidebar_width()
+                .min(super::phone::PHONE_DRAWER_WIDTH)
         } else {
             self.sidebar_width()
         }
