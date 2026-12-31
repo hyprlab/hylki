@@ -183,6 +183,7 @@ pub(super) fn gallery_item(row: &rusqlite::Row) -> rusqlite::Result<crate::model
         account_id: row.get(0)?,
         folder_path: row.get(1)?,
         uid: row.get(2)?,
+        index: row.get(3)?,
         name: row.get(4)?,
         size: row.get::<_, i64>(5)?.max(0) as u64,
         from_name: row.get(6)?,

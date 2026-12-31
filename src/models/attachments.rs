@@ -201,6 +201,8 @@ pub(crate) struct GalleryItem {
     /// listing; empty for a folder no longer listed.
     pub(crate) folder_name: String,
     pub(crate) uid: u32,
+    /// Which of the message's files it is. Two can have the same name.
+    pub(crate) index: u32,
     pub(crate) name: String,
     /// Size in bytes as the server declared it, decoded.
     pub(crate) size: u64,

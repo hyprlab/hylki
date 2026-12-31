@@ -134,6 +134,7 @@ mod tests {
                 f => f.rsplit('/').next().unwrap_or(f).to_string(),
             },
             uid: 1,
+            index: 0,
             name: name.into(),
             size,
             from_name: from.into(),

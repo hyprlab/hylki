@@ -11,8 +11,8 @@ use adw::prelude::*;
 use gtk::gdk;
 use relm4::ComponentSender;
 
-use super::msg::key_of as file_key;
-use super::{AttachmentsGallery, AttachmentsGalleryWidgets, FileKey, GalleryInput, GalleryOutput};
+use super::msg::{row_key, RowKey};
+use super::{AttachmentsGallery, AttachmentsGalleryWidgets, GalleryInput, GalleryOutput};
 use crate::i18n::i18n;
 use crate::models::GalleryItem;
 use crate::ui::context_menu::MenuEntry;
@@ -81,15 +81,6 @@ impl Staged {
         self.on
     }
 
-    /// A file is here again: if its thumbnail is not, it is drawn anew.
-    pub(super) fn came(&self, item: &GalleryItem) {
-        let mut drawn = self.drawn.borrow_mut();
-        let key = sheet_key(item);
-        if matches!(drawn.get(&key), Some(Drawn::Under(under)) if known_thumbnail(*under).is_none()) {
-            drawn.remove(&key);
-        }
-    }
-
     /// The file in front is about to be another, or to look different.
     pub(super) fn hold(&self) {
         if self.on {
@@ -99,7 +90,7 @@ impl Staged {
 }
 
 fn sheet_key(item: &GalleryItem) -> Key {
-    key_of(("file", file_key(item)))
+    key_of(("file", row_key(item)))
 }
 
 impl AttachmentsGallery {
@@ -154,13 +145,13 @@ impl AttachmentsGallery {
     }
 
     /// The file on the sheet, for after the list has changed.
-    pub(super) fn previewed(&self) -> Option<(FileKey, usize)> {
+    pub(super) fn previewed(&self) -> Option<(RowKey, usize)> {
         let at = self.preview.filter(|_| self.staged.on)?;
-        Some((file_key(self.item_at(at)?), at))
+        Some((row_key(self.item_at(at)?), at))
     }
 
     /// Keep that on the sheet, or have what took its place there.
-    pub(super) fn preview_again(&mut self, was: Option<(FileKey, usize)>, sender: &ComponentSender<Self>) {
+    pub(super) fn preview_again(&mut self, was: Option<(RowKey, usize)>, sender: &ComponentSender<Self>) {
         if !self.staged.on {
             return;
         }
@@ -171,7 +162,7 @@ impl AttachmentsGallery {
             return;
         };
         let (key, at) = was.map_or((None, 0), |(key, at)| (Some(key), at));
-        let now = self.all_items.iter().position(|i| Some(file_key(i)) == key);
+        let now = self.all_items.iter().position(|i| Some(row_key(i)) == key);
         match now {
             Some(now) if self.preview_texture.is_some() => self.preview = Some(now),
             _ => self.show_preview(now.unwrap_or(at).min(last), None, sender),
@@ -210,7 +201,13 @@ impl AttachmentsGallery {
         if there.is_some() {
             return there;
         }
-        let data = item.data.as_ref()?;
+        let Some(data) = item.data.as_ref() else {
+            // It was let go. The page without it is another one than that
+            // with it, or nobody would ask again once the file is here: the
+            // thumbnail may be back before, for another file just like it.
+            self.staged.drawn.borrow_mut().remove(&key);
+            return None;
+        };
         let (now, picture) = match thumbnail_texture(&item.name, data) {
             Thumbnail::Ready(picture) => (Drawn::Under(thumb_cache_key(data)), Some(picture)),
             Thumbnail::Fallback => (Drawn::Never, None),

@@ -84,6 +84,8 @@
   showed only an icon until their message had been opened once. Now they are fetched
   as they scroll into view, up to 6 MB each, and kept on the computer. On a metered
   connection they wait, unless you turned that off.
+- **Fixed: files of the same name in one message.** When a message had two files with
+  one name, such as `image.png`, Attachments could show and open the first for both.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A
   string with no place to break, such as the links in GitHub's mail, shrank the
   whole message, left it no margin and still ran out of view. It wraps now, in

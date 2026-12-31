@@ -10,6 +10,7 @@ use relm4::ComponentSender;
 use crate::models::GalleryItem;
 
 use super::labels::versions_text;
+use super::msg::row_key;
 use super::{build_row, key_of, AttachmentsGallery, GalleryOutput, GalleryRequest};
 
 /// What the gallery knows of its files' versions.
@@ -88,7 +89,7 @@ impl AttachmentsGallery {
             return;
         };
         let row = &self.all_items[at];
-        let changed = key_of(row) != key_of(newest) || row.versions as usize != items.len();
+        let changed = row_key(row) != row_key(newest) || row.versions as usize != items.len();
         if changed {
             let several = items.len() > 1;
             self.all_items[at] = GalleryItem {

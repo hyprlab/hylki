@@ -1,6 +1,8 @@
 //! The gallery's message handlers: the arms of `update_with_view` that do
 //! more than call one method.
 
+use std::collections::HashSet;
+
 use adw::prelude::*;
 use gtk::glib;
 use relm4::ComponentSender;
@@ -8,6 +10,7 @@ use relm4::ComponentSender;
 use crate::models::{GalleryItem, GallerySort};
 
 use super::cell::fade_out;
+use super::msg::{row_key, RowKey};
 use super::{
     key_of, thumb_cache_key, AttachmentsGallery, AttachmentsGalleryWidgets, FileKey,
     GalleryAccount, GalleryInput, GalleryOutput, SEARCH_DEBOUNCE_MS,
@@ -32,7 +35,10 @@ impl AttachmentsGallery {
                 self.coming = Default::default();
             }
         } else if offset as usize == self.all_items.len() {
-            self.all_items.extend(items);
+            // Files found since the page before moved the others down: some
+            // of these are listed already.
+            let listed: HashSet<RowKey> = self.all_items.iter().map(row_key).collect();
+            self.all_items.extend(items.into_iter().filter(|i| !listed.contains(&row_key(i))));
         } else {
             // A page for a query that has since changed: its offset no
             // longer lines up with what is loaded, so appending it

@@ -24,7 +24,8 @@ pub(crate) struct GalleryRequest {
     pub(crate) versions_of: Option<String>,
 }
 
-/// One attachment in the gallery: account, folder, message UID, file name.
+/// One attachment as the app tells of it: account, folder, message UID, file
+/// name. Two files of one message can share it.
 pub(crate) type FileKey = (u32, String, u32, String);
 
 pub(super) fn key_of(item: &GalleryItem) -> FileKey {
@@ -34,6 +35,14 @@ pub(super) fn key_of(item: &GalleryItem) -> FileKey {
         item.uid,
         item.name.clone(),
     )
+}
+
+/// One attachment in the gallery, told from another of the same name in its
+/// message.
+pub(super) type RowKey = (FileKey, u32);
+
+pub(super) fn row_key(item: &GalleryItem) -> RowKey {
+    (key_of(item), item.index)
 }
 
 #[derive(Debug)]

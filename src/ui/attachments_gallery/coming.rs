@@ -16,7 +16,8 @@ use adw::prelude::*;
 use gtk::glib;
 use relm4::ComponentSender;
 
-use super::{is_pdf_name, key_of, AttachmentsGallery, AttachmentsGalleryWidgets, FileKey, GalleryInput, GalleryOutput};
+use super::msg::{row_key, RowKey};
+use super::{is_pdf_name, AttachmentsGallery, AttachmentsGalleryWidgets, GalleryInput, GalleryOutput};
 use crate::models::{Attachment, GalleryItem};
 
 /// The largest that is brought without being asked for.
@@ -60,6 +61,14 @@ fn mail_of(item: &GalleryItem) -> Mail {
 fn wanted(item: &GalleryItem) -> bool {
     let shows = item.is_image() || is_pdf_name(&item.name);
     item.data.is_none() && item.size <= LARGEST && (shows || item.downloaded)
+}
+
+/// Which of the files of its message it is. The scan numbers them as the
+/// server describes the message and the fetch as the parser finds them, which
+/// need not agree: then the name decides.
+fn file_of<'a>(item: &GalleryItem, files: &'a [Attachment]) -> Option<&'a Attachment> {
+    let same = |a: &&Attachment| a.name == item.name;
+    files.get(item.index as usize).filter(same).or_else(|| files.iter().find(same))
 }
 
 #[derive(Default)]
@@ -294,11 +303,8 @@ impl AttachmentsGallery {
         let of_it = |i: &GalleryItem| {
             i.data.is_none() && (i.account_id, &i.folder_path, i.uid) == (mail.0, &mail.1, mail.2)
         };
-        // Match on the name rather than the index: the scan numbers parts as
-        // the server describes them and the fetch numbers them as the parser
-        // finds them, which need not agree.
         let give = |row: &mut GalleryItem| {
-            let found = items.iter().find(|a| a.name == row.name);
+            let found = file_of(row, items);
             if let Some(found) = found {
                 row.data = Some(found.data.clone());
                 row.size = found.data.len() as u64;
@@ -315,21 +321,18 @@ impl AttachmentsGallery {
                 filled.push(at);
             }
         }
-        for at in &filled {
-            self.staged.came(&self.all_items[*at]);
-        }
         filled
     }
 
     /// The list was read anew: what is known of its files stays.
     pub(super) fn keep_files(&self, items: &mut [GalleryItem]) {
-        let mut held: HashMap<FileKey, Arc<[u8]>> =
-            self.all_items.iter().filter_map(|i| Some((key_of(i), i.data.clone()?))).collect();
+        let mut held: HashMap<RowKey, Arc<[u8]>> =
+            self.all_items.iter().filter_map(|i| Some((row_key(i), i.data.clone()?))).collect();
         if held.is_empty() {
             return;
         }
         for item in items.iter_mut().filter(|i| i.data.is_none()) {
-            item.data = held.remove(&key_of(item));
+            item.data = held.remove(&row_key(item));
         }
     }
 
@@ -363,6 +366,7 @@ mod tests {
             folder_path: folder.into(),
             folder_name: folder.into(),
             uid,
+            index: 0,
             name: name.into(),
             size,
             downloaded: false,
@@ -462,6 +466,17 @@ mod tests {
         let items: Vec<_> = (0..5).map(|i| item(1, "INBOX", 7, &format!("{i}.png"), 10)).collect();
         let mut coming = Coming { seen: 0..5, ..Default::default() };
         assert_eq!(coming.next(&items, None, Instant::now()), vec![(1, "INBOX".to_string(), vec![7])]);
+    }
+
+    #[test]
+    fn files_of_one_name_are_told_apart() {
+        let file = |name: &str, data: &[u8]| Attachment { name: name.into(), data: data.to_vec().into() };
+        let files = [file("image.png", b"a"), file("image.png", b"b"), file("c.pdf", b"c")];
+        let row = |index, name| GalleryItem { index, ..item(1, "INBOX", 7, name, 1) };
+        let got = |index, name| file_of(&row(index, name), &files).map(|f| f.data.to_vec());
+        assert_eq!((got(0, "image.png"), got(1, "image.png")), (Some(b"a".to_vec()), Some(b"b".to_vec())));
+        assert_eq!((got(3, "c.pdf"), got(0, "d.pdf")), (Some(b"c".to_vec()), None), "numbered another way");
+        assert_ne!(row_key(&row(0, "image.png")), row_key(&row(1, "image.png")));
     }
 
     #[test]
