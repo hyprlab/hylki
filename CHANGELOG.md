@@ -8,6 +8,9 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **Fixed: the reader was wider than a phone** (#728) with large text, or with a
+  long account address. The remote content bar's buttons stack where they do not
+  fit, and the address is shortened in its middle.
 
 ## 2.4.0 — 2026-12-31
 

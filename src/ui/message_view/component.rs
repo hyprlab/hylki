@@ -93,6 +93,7 @@ impl Component for MessageView {
                         gtk::Image { set_icon_name: Some("code-symbolic") },
                         gtk::Label {
                             set_label: &i18n("Message Source"),
+                            set_ellipsize: gtk::pango::EllipsizeMode::End,
                             set_hexpand: true,
                             set_halign: gtk::Align::Start,
                             set_xalign: 0.0,
@@ -274,6 +275,9 @@ impl Component for MessageView {
                                 set_visible: model.account_chip_shown,
                                 #[watch]
                                 set_label: model.account_name.as_deref().unwrap_or_default(),
+                                // A long address gives way to the switches
+                                // rather than push them off a phone (#728).
+                                set_ellipsize: gtk::pango::EllipsizeMode::Middle,
                                 add_css_class: "account-chip",
                                 add_css_class: "hylki-account-chip",
                             },
@@ -795,6 +799,10 @@ impl Component for MessageView {
     }
 }
 
+/// What the narrow remote content bar has for its buttons in a 360 pixel
+/// window, inside its padding and past the shield.
+const NARROW_BUTTONS_WIDTH: i32 = 300;
+
 /// The remote content bar in two rows on a phone: the words, then the
 /// buttons, lined up under the words. Read from the window's class, which
 /// the phone layout sets, so a message's own window keeps one row.
@@ -813,6 +821,12 @@ fn narrow_remote_alert(bar: &gtk::Box, buttons: &gtk::Box) {
             };
             bar.set_orientation(along);
             bar.set_spacing(spacing);
+            // Side by side, or one under the other where long labels or
+            // large text make the pair wider than a phone.
+            buttons.set_orientation(gtk::Orientation::Horizontal);
+            if phone && buttons.measure(gtk::Orientation::Horizontal, -1).1 > NARROW_BUTTONS_WIDTH {
+                buttons.set_orientation(gtk::Orientation::Vertical);
+            }
             buttons.set_halign(halign);
             buttons.set_margin_start(indent);
             if phone {
