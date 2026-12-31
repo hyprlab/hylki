@@ -22,7 +22,7 @@ const FADE_MS: f32 = 320.0;
 /// of a message from its slip to the middle and back.
 const PULL: f32 = 16.0;
 const CLOSE_UP: f32 = 9.0;
-const UNFOLD: f32 = 15.0;
+const UNFOLD: f32 = 23.5;
 /// The most of a way that is seen to be scrolled, and how far round the list
 /// the slips are known, in heights of it.
 const FARTHEST: f32 = 0.8;
