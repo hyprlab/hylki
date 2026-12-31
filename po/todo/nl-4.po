@@ -92,30 +92,6 @@ msgstr ""
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
 
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
-
-msgid "Zoom did not say whose account it is."
-msgstr ""
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
-
-msgid "the answer had no meeting in it"
-msgstr ""
-
-msgid "the meeting no longer exists"
-msgstr ""
-
-msgid "Join {service} Meeting: {link}"
-msgstr ""
-
-msgid "Meeting ID: {id}"
-msgstr ""
-
-msgid "Passcode: {code}"
-msgstr ""
-
 msgid "This text is too long to send for translation."
 msgstr ""
 
@@ -327,3 +303,29 @@ msgstr ""
 
 msgid "No Events Found"
 msgstr ""
+
+msgid "Try other words."
+msgstr ""
+
+msgid "Tomorrow"
+msgstr ""
+
+msgid "Mark as Not Completed"
+msgstr ""
+
+msgid "Mark as Completed"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Loading the calendar list"
+msgstr ""
+
+msgid "Could not read the calendars: {e}"
+msgstr ""
+
+msgid "Loading calendar: {names}"
+msgid_plural "Loading calendars: {names}"
+msgstr[0] ""
+msgstr[1] ""

@@ -14,32 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Try other words."
-msgstr ""
-
-msgid "Tomorrow"
-msgstr ""
-
-msgid "Mark as Not Completed"
-msgstr ""
-
-msgid "Mark as Completed"
-msgstr ""
-
-msgid "Overdue"
-msgstr ""
-
-msgid "Loading the calendar list"
-msgstr ""
-
-msgid "Could not read the calendars: {e}"
-msgstr ""
-
-msgid "Loading calendar: {names}"
-msgid_plural "Loading calendars: {names}"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid "Could not save the change to {calendar}: {e}"
 msgstr ""
 
@@ -56,9 +30,6 @@ msgid "Event"
 msgstr ""
 
 msgid "Location"
-msgstr ""
-
-msgid "{service} meeting"
 msgstr ""
 
 msgid "Time zone"
@@ -257,21 +228,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr ""
 
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
-
 msgid "Previous Day"
 msgstr ""
 
@@ -327,4 +283,60 @@ msgid "Every Weekday"
 msgstr ""
 
 msgid "Every Week"
+msgstr ""
+
+msgid "Every 2 Weeks"
+msgstr ""
+
+msgid "Every Month"
+msgstr ""
+
+msgid "Every Year"
+msgstr ""
+
+msgid "last"
+msgstr ""
+
+msgid "second to last"
+msgstr ""
+
+msgid "{list} and {last}"
+msgstr ""
+
+msgid "Every day"
+msgid_plural "Every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every week"
+msgid_plural "Every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every month"
+msgid_plural "Every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every year"
+msgid_plural "Every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every hour"
+msgid_plural "Every {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every minute"
+msgid_plural "Every {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every second"
+msgid_plural "Every {n} seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Every weekday"
 msgstr ""

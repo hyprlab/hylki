@@ -30,16 +30,6 @@ pub(crate) enum Span {
     AllDay { first: NaiveDate, last: NaiveDate },
 }
 
-/// What saving a draft does about its online meeting (#898).
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
-pub(crate) enum Online {
-    /// Nothing: it has none, or keeps the one it has.
-    #[default]
-    Leave,
-    Make,
-    Drop,
-}
-
 /// An event or task as the editor leaves it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub(crate) struct Draft {
@@ -63,7 +53,6 @@ pub(crate) struct Draft {
     /// Its own color (RFC 7986 `COLOR`); `None` draws it in its calendar's.
     pub(crate) color: Option<String>,
     pub(crate) completed: bool,
-    pub(crate) online: Online,
 }
 
 impl Draft {
@@ -87,7 +76,6 @@ impl Draft {
             categories: Vec::new(),
             color: None,
             completed: false,
-            online: Online::Leave,
         }
     }
 
@@ -135,7 +123,6 @@ impl Draft {
             categories: c.categories.clone(),
             color: c.color.clone(),
             completed: c.status == Status::Completed,
-            online: Online::Leave,
         }
     }
 

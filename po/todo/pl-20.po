@@ -14,68 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Heading 1"
-msgstr ""
-
-msgid "Heading 2"
-msgstr ""
-
-msgid "Heading 3"
-msgstr ""
-
-msgid "Preformatted"
-msgstr ""
-
-msgid "Decrease indent"
-msgstr ""
-
-msgid "Increase indent"
-msgstr ""
-
-msgid "Insert emoji"
-msgstr ""
-
-msgid "Insert picture"
-msgstr ""
-
-msgid "Paragraph style"
-msgstr ""
-
-msgid "Font"
-msgstr ""
-
-msgid "Font size"
-msgstr ""
-
-msgid "Text color"
-msgstr ""
-
-msgid "Highlight"
-msgstr ""
-
-msgid "No highlight"
-msgstr ""
-
-msgid "Fewer formatting tools"
-msgstr ""
-
-msgid "More formatting tools"
-msgstr ""
-
-msgid "Pictures"
-msgstr ""
-
-msgid "Insert Picture"
-msgstr ""
-
-msgid "Could not read the task lists: {e}"
-msgstr ""
-
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
-msgid "All Tasks"
-msgstr ""
-
 msgid "Next due {date}"
 msgstr ""
 
@@ -323,4 +261,66 @@ msgid "Symbols"
 msgstr ""
 
 msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
+msgstr ""
+
+msgid "Region (empty for a global resource)"
+msgstr ""
+
+msgid "Translates a greeting to test the service."
+msgstr ""
+
+msgid "App language ({language})"
+msgstr ""
+
+msgid "Offer to translate"
+msgstr ""
+
+msgid "Messages in another language show a Translate button. The language is detected on this computer."
+msgstr ""
+
+msgid "Key (if the server asks for one)"
+msgstr ""
+
+msgid "It works: “{sent}” came back as “{back}”."
+msgstr ""
+
+msgid "Sign In"
+msgstr ""
+
+msgid "The sign-in window was closed."
+msgstr ""
+
+msgid "✓ {email} added"
+msgstr ""
+
+msgid "✓ {email} connected and added"
+msgstr ""
+
+msgid "{email} (incoming server): {e}"
+msgstr ""
+
+msgid "{email} (outgoing server): {e}"
+msgstr ""
+
+msgid "✓ {email} signed in and added"
+msgstr ""
+
+msgid "Setting up takes about a minute."
+msgstr ""
+
+msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
+msgstr ""
+
+msgid "A few popular choices. Everything can be changed later in Settings."
+msgstr ""
+
+msgid ""
+"To report a problem or ask for a feature,\n"
+"open an issue on <a href=\"{url}\">GitHub</a>."
+msgstr ""
+
+msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
+msgstr ""
+
+msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
 msgstr ""

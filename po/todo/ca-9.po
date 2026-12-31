@@ -14,70 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Month"
-msgstr ""
-
-msgid "List"
-msgstr ""
-
-msgid "Search events"
-msgstr ""
-
-msgid "No Calendars"
-msgstr ""
-
-msgid "Calendars set up on this computer show here."
-msgstr ""
-
-msgid "No events in the next 60 days."
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Could not sign in: {e}"
-msgstr ""
-
-msgid "{n} hour"
-msgid_plural "{n} hours"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} hours"
-msgstr ""
-
-msgid "{n} minute"
-msgid_plural "{n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Tasks"
-msgstr ""
-
-msgid "Show tasks in the calendar"
-msgstr ""
-
-msgid "Each task with a due date, on its day beside the events."
-msgstr ""
-
-msgid "Show completed tasks"
-msgstr ""
-
-msgid "Show overdue tasks on today"
-msgstr ""
-
 msgid "Disabled when tasks are not shown in the calendar"
 msgstr ""
 
@@ -323,3 +259,65 @@ msgstr ""
 
 msgid "OpenPGP Key"
 msgstr ""
+
+msgid "In Sequoia’s key store"
+msgstr ""
+
+msgid "{names} cannot be read. It was moved or deleted after it was attached. Remove it, or attach it again from where it is now."
+msgstr ""
+
+msgid "“{addr}” is a mail merge field. Send with Mail Merge…, in the menu beside Send."
+msgstr ""
+
+msgid "Send Now"
+msgstr ""
+
+msgid "Mail Merge…"
+msgstr ""
+
+msgid "Request a read receipt"
+msgstr ""
+
+msgid "Not every mail app sends one."
+msgstr ""
+
+msgid "High"
+msgstr ""
+
+msgid "Low"
+msgstr ""
+
+msgid "Insert signature"
+msgstr ""
+
+msgid "Sign with S/MIME"
+msgstr ""
+
+msgid "Encrypt with S/MIME"
+msgstr ""
+
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "Encrypted with S/MIME. The subject is not encrypted."
+msgstr ""
+
+msgid "The original was encrypted. This message will be sent unencrypted."
+msgstr ""
+
+msgid "Mail sent with OpenPGP is not signed with S/MIME."
+msgstr ""
+
+msgid "This message is encrypted with OpenPGP."
+msgstr ""
+
+msgid "The subject is not encrypted."
+msgstr ""
+
+msgid "Cannot Encrypt With S/MIME"
+msgstr ""
+
+msgid "Remove Recipient"
+msgid_plural "Remove Recipients"
+msgstr[0] ""
+msgstr[1] ""

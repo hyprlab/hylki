@@ -16,30 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
-msgstr ""
-
-msgid "From address"
-msgstr ""
-
-msgid "To or Cc"
-msgstr ""
-
-msgid "Reply-To address"
-msgstr ""
-
-msgid "Message body"
-msgstr ""
-
-msgid "Sender is in Contacts"
-msgstr ""
-
-msgid "Sender is not in Contacts"
-msgstr ""
-
-msgid "only when you apply filters"
-msgstr ""
-
 msgid "Searched on the server; nothing is downloaded."
 msgstr ""
 
@@ -329,4 +305,28 @@ msgid "File"
 msgstr ""
 
 msgid "Sort and filter attachments"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
+msgstr ""
+
+msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
+msgstr ""
+
+msgid "Checking the copy"
+msgstr ""
+
+msgid "Encrypting Stored Mail"
+msgstr ""
+
+msgid "Decrypting Stored Mail"
+msgstr ""
+
+msgid "Store Unencrypted…"
+msgstr ""
+
+msgid "Reset Cache…"
 msgstr ""

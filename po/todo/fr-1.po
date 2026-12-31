@@ -35,30 +35,6 @@ msgctxt "group by"
 msgid "Participants"
 msgstr ""
 
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
-
-msgid "Zoom did not say whose account it is."
-msgstr ""
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
-
-msgid "the answer had no meeting in it"
-msgstr ""
-
-msgid "the meeting no longer exists"
-msgstr ""
-
-msgid "Join {service} Meeting: {link}"
-msgstr ""
-
-msgid "Meeting ID: {id}"
-msgstr ""
-
-msgid "Passcode: {code}"
-msgstr ""
-
 msgid "Stop Processing"
 msgstr ""
 
@@ -69,42 +45,6 @@ msgid "Filters below this one skip the message."
 msgstr ""
 
 msgid "Invite People…"
-msgstr ""
-
-msgid "{service} meeting"
-msgstr ""
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "LDAP directories need Evolution Data Server, which is not running."

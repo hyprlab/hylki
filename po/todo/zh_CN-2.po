@@ -14,68 +14,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-msgid "Run only when you apply filters"
-msgstr ""
-
-msgid "Could Not Open Online Accounts"
-msgstr ""
-
-msgid "Open Online Accounts from your apps. If it is not there, install the gnome-online-accounts-gtk package."
-msgstr ""
-
-msgid "Set Alias"
-msgstr ""
-
-msgid "Shown here instead of “{name}”. Leave it empty to use that name."
-msgstr ""
-
-msgid "Answered up to {date}. Later dates keep your old answer."
-msgstr ""
-
-msgid "Invite People…"
-msgstr ""
-
-msgid "{service} meeting"
-msgstr ""
-
-msgid "Import {n} Event"
-msgid_plural "Import {n} Events"
-msgstr[0] ""
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
-
 msgid "Set Alias…"
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."

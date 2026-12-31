@@ -14,72 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "{email} (incoming server): {e}"
-msgstr ""
-
-msgid "{email} (outgoing server): {e}"
-msgstr ""
-
-msgid "✓ {email} signed in and added"
-msgstr ""
-
-msgid "Setting up takes about a minute."
-msgstr ""
-
-msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
-msgstr ""
-
-msgid "A few popular choices. Everything can be changed later in Settings."
-msgstr ""
-
-msgid ""
-"To report a problem or ask for a feature,\n"
-"open an issue on <a href=\"{url}\">GitHub</a>."
-msgstr ""
-
-msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
-msgstr ""
-
-msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
-msgstr ""
-
-msgid "Could not send “{subject}”: {e}. It is in the Outbox."
-msgstr ""
-
-msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
-msgstr ""
-
-msgid "The draft is not an encrypted message."
-msgstr ""
-
-msgid "The draft could not be decrypted."
-msgstr ""
-
-msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
-msgstr ""
-
-msgid "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
-msgstr ""
-
-msgid "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt."
-msgstr ""
-
-msgid "Could not mark {len} message as not spam: {e}"
-msgid_plural "Could not mark {len} messages as not spam: {e}"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "the folder it goes in is gone"
-msgstr ""
-
-#. Signed in through Hylki's own Microsoft app (#329) rather
-#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
-msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
-msgstr ""
-
 #. Nothing wrong with the sign-in: the network or the keyring
 #. was not ready, at login most often (#790). The bar clears
 #. at the next sync that gets through.
@@ -333,4 +267,68 @@ msgid "Shown from {place}"
 msgstr ""
 
 msgid "Add Account"
+msgstr ""
+
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "CalDAV Server"
+msgstr ""
+
+msgid "Look again for calendars"
+msgstr ""
+
+msgid "Add a CalDAV server"
+msgstr ""
+
+msgid "No accounts with calendars"
+msgstr ""
+
+msgid "From Your Mail Accounts"
+msgstr ""
+
+msgid "Their calendars are not added yet."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not running."
+msgstr ""
+
+msgid "Calendar accounts need Evolution Data Server, which is not installed."
+msgstr ""
+
+msgid "Show its calendars"
+msgstr ""
+
+msgid "Show its calendars and task lists"
+msgstr ""
+
+msgid "A CardDAV account in Settings → Contacts"
+msgstr ""
+
+msgid "Kept by Evolution Data Server, set up in Evolution or GNOME Calendar"
+msgstr ""
+
+msgid "Looking for calendars…"
+msgstr ""
+
+msgid "{n} calendar"
+msgid_plural "{n} calendars"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Drag buttons between the groups."
+msgstr ""
+
+msgid "Always fold the right group into ⋯"
 msgstr ""

@@ -14,69 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "last"
-msgstr ""
-
-msgid "second to last"
-msgstr ""
-
-msgid "{list} and {last}"
-msgstr ""
-
-msgid "Every day"
-msgid_plural "Every {n} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every week"
-msgid_plural "Every {n} weeks"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every month"
-msgid_plural "Every {n} months"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every year"
-msgid_plural "Every {n} years"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every hour"
-msgid_plural "Every {n} hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every minute"
-msgid_plural "Every {n} minutes"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every second"
-msgid_plural "Every {n} seconds"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Every weekday"
-msgstr ""
-
-msgid "the {nth} {day}"
-msgstr ""
-
-msgid "{every} on {days}"
-msgstr ""
-
-msgid "{every} on day {days}"
-msgstr ""
-
 msgid "{rule}, once"
 msgid_plural "{rule}, {n} times"
 msgstr[0] ""
@@ -186,24 +123,6 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -351,4 +270,78 @@ msgid "Each file gets its own password, shown to you to pass on."
 msgstr ""
 
 msgid "The upload dialog can change them for one message."
+msgstr ""
+
+msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
+msgstr ""
+
+msgid "OneDrive signs in through the online account above. No password needed."
+msgstr ""
+
+msgid "Link expiry and passwords need Microsoft 365 or OneDrive for Business. A free personal OneDrive refuses links with either set."
+msgstr ""
+
+msgid "Days. 0 keeps links forever. Needs Microsoft 365 or OneDrive for Business."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on. Needs Microsoft 365 or OneDrive for Business."
+msgstr ""
+
+msgid "Each file gets its own password, shown to you to pass on. Paid Dropbox plans only."
+msgstr ""
+
+msgid ""
+"Dropbox needs an app registered to you:\n"
+"1. At dropbox.com/developers/apps, press Create app.\n"
+"2. Choose Scoped access, then App folder or Full Dropbox.\n"
+"3. Give it a name no one else has used and press Create app.\n"
+"4. On Permissions, tick account_info.read, files.content.write and sharing.write, then press Submit.\n"
+"5. On Settings, under OAuth 2, add the redirect URI {uri} and press Add.\n"
+"6. Copy the App key into the field above.\n"
+"Development status is enough. Leave the field empty to use this build’s own key, if it has one."
+msgstr ""
+
+msgid "Fill in the server URL, email and password first."
+msgstr ""
+
+msgid "Uploads and plain links work. Link expiry and passwords need a Microsoft 365 subscription, so both are off for this account."
+msgstr ""
+
+msgid "Uploads, links and expiry work. OneDrive for Business links take no password, so that is off for this account."
+msgstr ""
+
+msgid "Uploads, links and passwords work. Link expiry is not available, so it is off for this account."
+msgstr ""
+
+msgid ""
+"Upload large files and send a link instead of attaching them.\n"
+"\n"
+"Supported providers: Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile."
+msgstr ""
+
+msgid "Files already uploaded and links sent stay active on the provider’s service."
+msgstr ""
+
+msgid "links expire after {n} day"
+msgid_plural "links expire after {n} days"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "Verification Code"
+msgstr ""
+
+msgid "Code copied"
+msgstr ""
+
+msgid "The code could not be copied"
+msgstr ""
+
+msgid "Command Palette"
+msgstr ""
+
+msgid "Type an action, a folder or a tag, or > for actions only"
+msgstr ""
+
+msgid "An AI agent prepared this message. Check who it goes to before you send it."
 msgstr ""

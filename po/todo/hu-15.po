@@ -16,66 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Turn conversation grouping on or off"
-msgstr ""
-
-msgid "Collapse or expand the sidebar"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Show the console (when Console mode is on in Settings)"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Turn Focus Mode on or off"
-msgstr ""
-
-msgid "Turn fullscreen on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
-msgstr ""
-
-msgid "Show or hide the task panel"
-msgstr ""
-
-msgid "Zoom the message in"
-msgstr ""
-
-msgid "Zoom the message out"
-msgstr ""
-
-msgid "Reset the message zoom"
-msgstr ""
-
-msgid "Show the status bar (also: long-press Refresh)"
-msgstr ""
-
-msgid "The number keys add and remove tags."
-msgstr ""
-
-msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr ""
-
-msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
-
-msgid "This key is not editable."
-msgstr ""
-
-msgid "Text fields and the composer need this key."
-msgstr ""
-
-msgid "Later today ({time})"
-msgstr ""
-
-msgid "Saturday morning ({time})"
-msgstr ""
-
 msgid "Unsnooze"
 msgstr ""
 
@@ -329,4 +269,72 @@ msgid "Puts the code on the clipboard"
 msgstr ""
 
 msgid "Not sent:"
+msgstr ""
+
+msgid "The actions above the list apply to all of them."
+msgstr ""
+
+msgid "Show Message"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Always Allow Sender"
+msgstr ""
+
+msgid "Show this message in light or dark mode. Other messages are not affected."
+msgstr ""
+
+msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Show quoted text"
+msgstr ""
+
+msgid "Hide quoted text"
+msgstr ""
+
+msgid "Copy Address"
+msgstr ""
+
+msgid "Click to open this message"
+msgstr ""
+
+msgid "Repeats every {n} day"
+msgid_plural "Repeats every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} week"
+msgid_plural "Repeats every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} month"
+msgid_plural "Repeats every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} year"
+msgid_plural "Repeats every {n} years"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Canceled"
+msgstr ""
+
+msgid "Organized by {name}"
+msgstr ""
+
+msgid "Tells the organizer you will be there"
+msgstr ""
+
+msgid "Tells the organizer you might be there"
 msgstr ""

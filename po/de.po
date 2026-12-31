@@ -3578,30 +3578,6 @@ msgstr ""
 "{reason} Bei Kontoverwaltung durch eine Organisation kann ein Administrator "
 "Hylki für alle unter {link} freigeben"
 
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr "In »Einstellungen → Kalender« erneut bei Zoom anmelden"
-
-msgid "Zoom did not say whose account it is."
-msgstr "Zoom hat nicht angegeben, um wessen Konto es sich handelt."
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr "Anmeldung konnte nicht im Schlüsselbund gespeichert werden: {e}"
-
-msgid "the answer had no meeting in it"
-msgstr "Die Antwort enthielt kein Meeting."
-
-msgid "the meeting no longer exists"
-msgstr "Das Meeting existiert nicht mehr."
-
-msgid "Join {service} Meeting: {link}"
-msgstr "An {service}-Meeting teilnehmen: {link}"
-
-msgid "Meeting ID: {id}"
-msgstr "Meeting-ID: {id}"
-
-msgid "Passcode: {code}"
-msgstr "Passwort: {code}"
-
 msgid "The service’s answer could not be read."
 msgstr "Die Antwort des Dienstes konnte nicht verarbeitet werden."
 
@@ -4971,9 +4947,6 @@ msgstr "Termin"
 msgid "Location"
 msgstr "Ort"
 
-msgid "{service} meeting"
-msgstr "{service}-Meeting"
-
 msgid "Time zone"
 msgstr "Zeitzone"
 
@@ -5199,24 +5172,6 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "Zu den Einstellungen"
-
-msgid "Creating the {service} meeting…"
-msgstr "Erstelle das {service}-Meeting…"
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-"Das {service}-Meeting für »{title}« konnte nicht aktualisiert werden: {e}"
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr "Das {service}-Meeting für »{title}« konnte nicht entfernt werden: {e}"
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-"Der Termin wurde nicht gespeichert. Das {service}-Meeting konnte nicht "
-"erstellt werden: {e}"
-
-msgid "its account is no longer connected"
-msgstr "Das zugehörige Konto ist nicht mehr verbunden"
 
 msgid "Previous Day"
 msgstr "Vorheriger Tag"
@@ -5461,30 +5416,6 @@ msgstr "Auf diesem Gerät eingerichtete Kalender werden hier angezeigt."
 
 msgid "No events in the next 60 days."
 msgstr "Keine Termine in den nächsten 60 Tagen."
-
-msgid "Online Meetings"
-msgstr "Online-Meetings"
-
-msgid "{service} public client ID"
-msgstr "Öffentliche Client-ID für {service}"
-
-msgid "The ID is from an app you create at {site}."
-msgstr "Die ID stammt aus einer App, die unter {site} erstellt wird."
-
-msgid "Connected as {who}."
-msgstr "Angemeldet als {who}."
-
-msgid "Disconnect"
-msgstr "Trennen"
-
-msgid "Connect…"
-msgstr "Verbinden…"
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Warten auf die Anmeldung im Browser…"
-
-msgid "Could not sign in: {e}"
-msgstr "Anmeldung fehlgeschlagen: {e}"
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5805,6 +5736,9 @@ msgstr ""
 "erlaubt die Nutzung mit dem eigenen Konto. Wird das Feld leer gelassen, "
 "kommt der eigene Schlüssel dieses Builds zum Einsatz, sofern vorhanden."
 
+msgid "Connected as {who}."
+msgstr "Angemeldet als {who}."
+
 msgid "Choose an online account first."
 msgstr "Zuerst ein Online-Konto auswählen"
 
@@ -5813,6 +5747,9 @@ msgstr "Anmeldung läuft…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Zuerst den App-Schlüssel einer Dropbox-App eingeben"
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Warten auf die Anmeldung im Browser…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr "Bitte die Server-URL, E-Mail und das Passwort ausfüllen"

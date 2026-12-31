@@ -13,7 +13,6 @@ use super::ctx::{Act, Anchor};
 use super::data::Undo;
 use super::editor::{self, Outcome};
 use super::inspect::{self, Ask};
-use super::online::Saving;
 use super::quick::{self, NewEvent};
 use super::side::SideAct;
 use super::{find_occ, CalendarInput, CalendarOutput, CalendarPage};
@@ -267,7 +266,7 @@ impl CalendarPage {
         d
     }
 
-    pub(super) fn save_new(&mut self, draft: Draft, calendar: &str, sender: &ComponentSender<Self>) {
+    fn save_new(&mut self, draft: Draft, calendar: &str, sender: &ComponentSender<Self>) {
         let node = edit::create(&draft);
         let uid = node.text("UID");
         let attendees = !draft.attendees.is_empty();
@@ -350,7 +349,7 @@ impl CalendarPage {
         self.save_new(d, &calendar, sender);
     }
 
-    pub(super) fn open_editor(&mut self, draft: Draft, calendar: &str, existing: Option<(Occ, Option<Arc<Comp>>)>, invite: bool, sender: &ComponentSender<Self>) {
+    fn open_editor(&mut self, draft: Draft, calendar: &str, existing: Option<(Occ, Option<Arc<Comp>>)>, invite: bool, sender: &ComponentSender<Self>) {
         let writable = existing
             .as_ref()
             .is_none_or(|(o, _)| self.ctx.borrow().can_change(o));
@@ -362,9 +361,7 @@ impl CalendarPage {
         }
         let s = sender.input_sender().clone();
         let parent = self.parts.views.clone();
-        // `calendar` is another where an edit that moves it is opened again.
-        let original_cal = existing.as_ref().map_or(calendar, |(o, _)| &o.key.calendar).to_string();
-        let online = self.online_choice(&draft, existing.as_ref().map(|(o, _)| o));
+        let original_cal = calendar.to_string();
         let is_existing = existing.is_some();
         let organizers = self.organizers(&calendars);
         editor::open(
@@ -376,7 +373,6 @@ impl CalendarPage {
             writable,
             invite,
             organizers,
-            online,
             move |outcome| {
                 let _ = s.send(CalendarInput::EditorDone {
                     outcome,
@@ -397,17 +393,11 @@ impl CalendarPage {
         sender: &ComponentSender<Self>,
     ) {
         match (outcome, existing) {
-            (Outcome::Save { draft, calendar }, None) => {
-                if let Some(Saving::New { draft, calendar }) = self.meeting_first(Saving::New { draft: *draft, calendar }, sender) {
-                    self.save_new(draft, &calendar, sender);
-                }
-            }
+            (Outcome::Save { draft, calendar }, None) => self.save_new(*draft, &calendar, sender),
             (Outcome::Save { draft, calendar }, Some((occ, master))) => {
                 let draft = *draft;
                 if calendar != was_cal {
-                    if let Some(Saving::Move { occ, draft, to }) = self.meeting_first(Saving::Move { occ, draft, to: calendar }, sender) {
-                        self.move_calendar(&occ, &draft, &was_cal, &to, sender);
-                    }
+                    self.move_calendar(&occ, &draft, &was_cal, &calendar, sender);
                     return;
                 }
                 let series = master.as_ref().is_some_and(|m| m.repeats());
@@ -422,7 +412,7 @@ impl CalendarPage {
                         )));
                     });
                 } else {
-                    self.save_edit(occ, master, draft, Scope::All, sender);
+                    self.apply_edit(&occ, master, &draft, Scope::All, sender);
                 }
             }
             (Outcome::Delete, Some((occ, _))) => self.delete(&occ.key, sender),
@@ -433,21 +423,13 @@ impl CalendarPage {
     /// Which occurrences a change covers, answered.
     pub(super) fn scope_done(&mut self, s: Scoped, sender: &ComponentSender<Self>) {
         match s {
-            Scoped::Edit(occ, master, draft, scope) => self.save_edit(occ, master, *draft, scope, sender),
+            Scoped::Edit(occ, master, draft, scope) => self.apply_edit(&occ, master, &draft, scope, sender),
             Scoped::Remove(occ, master, scope) => self.apply_remove(&occ, master, scope, sender),
             Scoped::Answer(occ, status, scope) => self.apply_answer(&occ, &status, scope, sender),
         }
     }
 
-    /// An edit saved, its online meeting made first where it asks for one.
-    fn save_edit(&mut self, occ: Occ, master: Option<Arc<Comp>>, draft: Draft, scope: Scope, sender: &ComponentSender<Self>) {
-        let saving = Saving::Edit { occ, master, draft, scope };
-        if let Some(Saving::Edit { occ, master, draft, scope }) = self.meeting_first(saving, sender) {
-            self.apply_edit(&occ, master, &draft, scope, sender);
-        }
-    }
-
-    pub(super) fn apply_edit(&mut self, occ: &Occ, master: Option<Arc<Comp>>, draft: &Draft, scope: Scope, sender: &ComponentSender<Self>) {
+    fn apply_edit(&mut self, occ: &Occ, master: Option<Arc<Comp>>, draft: &Draft, scope: Scope, sender: &ComponentSender<Self>) {
         let cal = occ.key.calendar.clone();
         let (draft, _) = &self.asking_again(occ, master.as_deref(), draft, scope);
         let Some(l) = self.loaded.get_mut(&cal) else {
@@ -471,7 +453,7 @@ impl CalendarPage {
 
     /// An edit that also moves the event to another calendar: the whole
     /// series goes, its edit made, and leaves the first calendar.
-    pub(super) fn move_calendar(&mut self, occ: &Occ, draft: &Draft, from: &str, to: &str, sender: &ComponentSender<Self>) {
+    fn move_calendar(&mut self, occ: &Occ, draft: &Draft, from: &str, to: &str, sender: &ComponentSender<Self>) {
         let master = self.master(&occ.key);
         let (draft, moved) = &self.asking_again(occ, master.as_deref(), draft, Scope::All);
         let Some(l) = self.loaded.get_mut(from) else {
@@ -623,7 +605,6 @@ impl CalendarPage {
         d.repeat = None;
         d.attendees.clear();
         d.organizer = None;
-        Self::own_meeting(&mut d);
         let cal = if self.ctx.borrow().writable.contains(&key.calendar) {
             key.calendar.clone()
         } else {

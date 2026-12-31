@@ -16,66 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Encrypt"
-msgstr ""
-
-msgid "Classic layout"
-msgstr ""
-
-msgid "Show accounts"
-msgstr ""
-
-msgid "Show New Message button"
-msgstr ""
-
-msgid "Refresh button position"
-msgstr ""
-
-msgid "Show folders on long press in rail"
-msgstr ""
-
-msgid "Disabled when sidebar is expanded"
-msgstr ""
-
-msgid "Off starts every launch folded up."
-msgstr ""
-
-msgid "Show the sidebar when hovering its button"
-msgstr ""
-
-msgid "Unread dots instead of counts on rail"
-msgstr ""
-
-msgid "Dragging a folder switches to Custom Order."
-msgstr ""
-
-msgid "Fold accounts with one click"
-msgstr ""
-
-msgid "Off, only the chevron or a double click folds an account."
-msgstr ""
-
-msgid "Show message totals"
-msgstr ""
-
-msgid "Beside each folder's unread count."
-msgstr ""
-
-msgid "Show unread counts on Trash and Junk"
-msgstr ""
-
-msgid "Highlight only new unread mail"
-msgstr ""
-
-msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Shown only with more than one account."
-msgstr ""
-
-msgid "Show unified section"
-msgstr ""
-
 msgid "Snoozed"
 msgstr ""
 
@@ -324,4 +264,65 @@ msgid "Show or hide labels"
 msgstr ""
 
 msgid "Labels ({len})"
+msgstr ""
+
+msgid "Labels"
+msgstr ""
+
+msgid "Remove from Favorites"
+msgstr ""
+
+msgid "Add to Favorites"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Show each smart folder"
+msgstr ""
+
+msgid "Show each address book"
+msgstr ""
+
+msgid "Edit Smart Folder…"
+msgstr ""
+
+msgid "Delete Smart Folder…"
+msgstr ""
+
+msgid "Downloads"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paper plane"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Important"
+msgstr ""
+
+msgid "Bookmark"
+msgstr ""
+
+msgid "Conversation"
+msgstr ""
+
+#. People and places.
+msgid "Person"
+msgstr ""
+
+msgid "People"
 msgstr ""

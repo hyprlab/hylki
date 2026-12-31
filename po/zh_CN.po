@@ -3276,30 +3276,6 @@ msgid ""
 msgstr ""
 "{reason} 如果你的组织管理你的账户，管理员可以在 {link} 为所有人批准 Hylki"
 
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
-
-msgid "Zoom did not say whose account it is."
-msgstr ""
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
-
-msgid "the answer had no meeting in it"
-msgstr ""
-
-msgid "the meeting no longer exists"
-msgstr ""
-
-msgid "Join {service} Meeting: {link}"
-msgstr ""
-
-msgid "Meeting ID: {id}"
-msgstr ""
-
-msgid "Passcode: {code}"
-msgstr ""
-
 msgid "The service’s answer could not be read."
 msgstr "无法读取服务的响应。"
 
@@ -4570,9 +4546,6 @@ msgstr "事件"
 msgid "Location"
 msgstr "地点"
 
-msgid "{service} meeting"
-msgstr ""
-
 msgid "Time zone"
 msgstr "时区"
 
@@ -4785,21 +4758,6 @@ msgstr "Evolution Data Server 不允许删除它。你可以改为在设置中�
 
 msgid "Open Settings"
 msgstr "打开设置"
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
 
 msgid "Previous Day"
 msgstr "前一天"
@@ -5028,30 +4986,6 @@ msgstr "在此电脑上设置的日历会显示在这里。"
 
 msgid "No events in the next 60 days."
 msgstr "未来 60 天内没有事件。"
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Connected as {who}."
-msgstr "已连接为 {who}。"
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "正在等待你在浏览器中完成登录…"
-
-msgid "Could not sign in: {e}"
-msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5334,6 +5268,9 @@ msgstr ""
 "6. 将 App key 复制到上面的字段中。\n"
 "开发状态就足够了。留空该字段可使用此版本自带的密钥（如果有）。"
 
+msgid "Connected as {who}."
+msgstr "已连接为 {who}。"
+
 msgid "Choose an online account first."
 msgstr "请先选择一个在线账户。"
 
@@ -5342,6 +5279,9 @@ msgstr "正在登录…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "请先输入 Dropbox 应用的 App key。"
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "正在等待你在浏览器中完成登录…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr "请先填写服务器 URL、电子邮件和密码。"

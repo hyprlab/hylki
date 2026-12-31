@@ -16,66 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Plain Text"
-msgstr ""
-
-msgid "Always display in plain text"
-msgstr ""
-
-msgid "Formatted messages are not affected."
-msgstr ""
-
-msgid "A message’s text alone, without the sender’s layout, colors and fonts."
-msgstr ""
-
-msgid "Show Reader View switch in message header"
-msgstr ""
-
-msgid "The header’s switch still changes the open message."
-msgstr ""
-
-msgid "Printing"
-msgstr ""
-
-msgid "Page numbers"
-msgstr ""
-
-msgid "Date printed"
-msgstr ""
-
-msgid "Wider left margin"
-msgstr ""
-
-msgid "25 mm, so punched holes miss the text."
-msgstr ""
-
-msgid "Renderer"
-msgstr ""
-
-msgid "Try OpenGL or Software on older graphics. Applies after a restart."
-msgstr ""
-
-msgid "Closing the window hides it. Quit from Background Apps."
-msgstr ""
-
-msgid "Starts hidden."
-msgstr ""
-
-msgid "Start fullscreen"
-msgstr ""
-
-msgid "To use on GNOME, install an AppIndicator extension."
-msgstr ""
-
-msgid "To use on GNOME, install a dock extension such as Dash to Dock."
-msgstr ""
-
-msgid "Press Ctrl+? to list all shortcuts."
-msgstr ""
-
-msgid "Gmail keys"
-msgstr ""
-
 msgid "Swaps the single-key shortcuts for Gmail equivalents."
 msgstr ""
 

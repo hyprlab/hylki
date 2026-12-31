@@ -167,17 +167,6 @@ pub(crate) fn run_flow_as(
     exchange_code(settings, &request, &code)
 }
 
-/// [`run_flow`] with nothing but what OAuth asks for, answered at `path` on
-/// any loopback port.
-pub(crate) fn run_flow_at(settings: &OAuthSettings, path: &str) -> Result<FlowResult, String> {
-    let listener = TcpListener::bind("127.0.0.1:0").map_err(|e| e.to_string())?;
-    let port = listener.local_addr().map_err(|e| e.to_string())?.port();
-    let request = Authorization::new(settings, &format!("http://127.0.0.1:{port}/{path}"), "")?;
-    open_uri(&request.url);
-    let code = wait_for_code(&listener, &request.state, LONG_WAIT)?;
-    exchange_code(settings, &request, &code)
-}
-
 /// One authorization request: the address to open, and what checks and
 /// redeems its answer.
 pub(crate) struct Authorization {
@@ -203,18 +192,13 @@ impl Authorization {
         let verifier = crate::rng::token(64).map_err(entropy)?;
         let state = crate::rng::token(24).map_err(entropy)?;
         let challenge = pkce_challenge(&verifier);
-        // Where the app's registration sets the scopes (Zoom), none are asked for.
-        let scope = if settings.scopes.trim().is_empty() {
-            String::new()
-        } else {
-            format!("&scope={}", crate::encoding::percent::encode(&settings.scopes))
-        };
         let url = format!(
-            "{base}?response_type=code&client_id={cid}&redirect_uri={redir}{scope}\
+            "{base}?response_type=code&client_id={cid}&redirect_uri={redir}&scope={scope}\
              &code_challenge={chal}&code_challenge_method=S256&state={st}{extra}",
             base = settings.auth_url,
             cid = crate::encoding::percent::encode(&settings.client_id),
             redir = crate::encoding::percent::encode(redirect),
+            scope = crate::encoding::percent::encode(&settings.scopes),
             chal = crate::encoding::percent::encode(&challenge),
             st = crate::encoding::percent::encode(&state),
         );
@@ -294,9 +278,7 @@ fn bind_fixed_port(port: u16) -> Result<TcpListener, String> {
     ))
 }
 
-/// How long the browser may take. A forgotten password or a code by mail
-/// needs the long one, for a sign-in that can be started again meanwhile.
-const LONG_WAIT: Duration = Duration::from_secs(20 * 60);
+/// How long the browser may take.
 const WAIT: Duration = Duration::from_secs(300);
 
 /// Accept the browser redirect and return the authorization code, validating the
@@ -588,32 +570,6 @@ mod tests {
         let fresh = bind_fixed_port(port).expect("takes the port over");
         assert_eq!(fresh.local_addr().unwrap().port(), port);
         assert!(waiter.join().unwrap().starts_with("GET /?cancel=1 "));
-    }
-
-    /// Zoom's app says what it may do, so its sign-in names no scopes (#898).
-    #[test]
-    fn a_sign_in_without_scopes_leaves_them_out() {
-        let mut s = OAuthSettings {
-            auth_url: "https://zoom.us/oauth/authorize".into(),
-            client_id: "abc".into(),
-            ..Default::default()
-        };
-        let url = |s: &OAuthSettings| {
-            Authorization::new(s, "http://127.0.0.1:5/callback", "")
-                .unwrap()
-                .url
-        };
-        let bare = url(&s);
-        assert!(
-            bare.contains("redirect_uri=http%3A%2F%2F127.0.0.1%3A5%2Fcallback&code_challenge="),
-            "{bare}"
-        );
-        s.scopes = "a b".into();
-        assert!(
-            url(&s).contains("%2Fcallback&scope=a%20b&code_challenge="),
-            "{}",
-            url(&s)
-        );
     }
 
     #[test]

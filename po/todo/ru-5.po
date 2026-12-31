@@ -13,30 +13,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
-msgid "Answer for only this event, this and the ones after it, or every event in the series."
-msgstr ""
-
-msgid "Only This Event"
-msgstr ""
-
-msgid "This and Following"
-msgstr ""
-
-msgid "All Events"
-msgstr ""
-
-msgid "Edit…"
-msgstr ""
-
-msgid "Details…"
-msgstr ""
-
-msgid "Duplicate"
-msgstr ""
-
-msgid "Invite People…"
-msgstr ""
-
 msgid "Email Attendees"
 msgstr ""
 
@@ -89,9 +65,6 @@ msgid "Event"
 msgstr ""
 
 msgid "Location"
-msgstr ""
-
-msgid "{service} meeting"
 msgstr ""
 
 msgid "Time zone"
@@ -293,21 +266,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr ""
 
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
-
 msgid "Previous Day"
 msgstr ""
 
@@ -327,4 +285,52 @@ msgstr[1] ""
 msgstr[2] ""
 
 msgid "Nothing Coming Up"
+msgstr ""
+
+msgid "More Details…"
+msgstr ""
+
+msgid "Lunch with Sam tomorrow at 12:30"
+msgstr ""
+
+msgid "Type what and when, then press Enter."
+msgstr ""
+
+msgid "New Event…"
+msgstr ""
+
+msgid "In {n} hour"
+msgid_plural "In {n} hours"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "In {n} minute"
+msgid_plural "In {n} minutes"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid "{when}, at {time}"
+msgstr ""
+
+msgid "Now, until {time}"
+msgstr ""
+
+msgid "Every Day"
+msgstr ""
+
+msgid "Every Weekday"
+msgstr ""
+
+msgid "Every Week"
+msgstr ""
+
+msgid "Every 2 Weeks"
+msgstr ""
+
+msgid "Every Month"
+msgstr ""
+
+msgid "Every Year"
 msgstr ""

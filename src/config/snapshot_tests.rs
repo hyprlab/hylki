@@ -471,19 +471,6 @@ fn unsubscribed_and_invites_toml() {
 }
 
 #[test]
-fn online_meetings_toml() {
-    pin_round_trip::<OnlineMeetingsFile>(
-        "online_meetings.toml",
-        "[[accounts]]\nservice = \"zoom\"\nclient_id = \"abc\"\nuser = \"ada@example.org\"\n\n\
-         [[meetings]]\nservice = \"zoom\"\nuser = \"ada@example.org\"\nid = \"123\"\n\
-         link = \"https://zoom.us/j/123\"\nnote = \"Join\"\ntopic = \"Sync\"\nstart = 1700000000\n\
-         minutes = 30\nunused_since = 1700000001\n\n\
-         [[meetings]]\nservice = \"zoom\"\nuser = \"ada@example.org\"\nid = \"124\"\n\
-         link = \"https://zoom.us/j/124\"\ntopic = \"Weekly\"\n",
-    );
-}
-
-#[test]
 fn settings_bundle() {
     let bundle = SettingsBundle {
         version: 1,

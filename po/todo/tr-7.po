@@ -14,68 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Send Now"
-msgstr ""
-
-msgid "Insert signature"
-msgstr ""
-
-msgid "Sign with S/MIME"
-msgstr ""
-
-msgid "Encrypt with S/MIME"
-msgstr ""
-
-msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "Encrypted with S/MIME. The subject is not encrypted."
-msgstr ""
-
-msgid "The original was encrypted. This message will be sent unencrypted."
-msgstr ""
-
-msgid "Mail sent with OpenPGP is not signed with S/MIME."
-msgstr ""
-
-msgid "This message is encrypted with OpenPGP."
-msgstr ""
-
-msgid "The subject is not encrypted."
-msgstr ""
-
-msgid "Cannot Encrypt With S/MIME"
-msgstr ""
-
-msgid "Remove Recipient"
-msgid_plural "Remove Recipients"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Send Unencrypted"
-msgstr ""
-
-msgid "Send Without a Subject?"
-msgstr ""
-
-msgid "The message has no subject."
-msgstr ""
-
-msgid "This book has no groups. Group names stay on each contact."
-msgstr ""
-
-msgid "Rename a book here, or switch it off to leave it out."
-msgstr ""
-
-msgid "Use this address book"
-msgstr ""
-
-msgid "Online calendars need Evolution Data Server."
-msgstr ""
-
-msgid "Its calendars show in Calendar."
-msgstr ""
-
 msgid "LDAP directories need Evolution Data Server, which is not running."
 msgstr ""
 
@@ -321,3 +259,71 @@ msgstr ""
 
 msgid "Maildir folders, or folders of mail files"
 msgstr ""
+
+msgid "Microsoft 365 and POP3 accounts cannot take imported mail."
+msgstr ""
+
+msgid "Untagged"
+msgstr ""
+
+msgid "Select Group"
+msgstr ""
+
+msgid "Collapse All Groups"
+msgstr ""
+
+msgid "Expand All Groups"
+msgstr ""
+
+msgid "Started by {name}"
+msgstr ""
+
+msgid "Fold replies"
+msgstr ""
+
+msgid "Show replies"
+msgstr ""
+
+msgid "Verification code:"
+msgstr ""
+
+msgid "Puts the code on the clipboard"
+msgstr ""
+
+msgid "Not sent:"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Always Allow Sender"
+msgstr ""
+
+msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
+msgstr ""
+
+msgid "Message zoom. Click or press Ctrl+0 to go back to the default."
+msgstr ""
+
+msgid "Message zoom. Click to go back to the default."
+msgstr ""
+
+msgid "Repeats every {n} day"
+msgid_plural "Repeats every {n} days"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} week"
+msgid_plural "Repeats every {n} weeks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} month"
+msgid_plural "Repeats every {n} months"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Repeats every {n} year"
+msgid_plural "Repeats every {n} years"
+msgstr[0] ""
+msgstr[1] ""

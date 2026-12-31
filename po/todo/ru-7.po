@@ -13,69 +13,6 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
-msgid "{account} is set up in {place} and in {other}. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "{account} is set up more than once. Settings → Accounts can change this later."
-msgstr ""
-
-msgid "Calendars Show Twice"
-msgstr ""
-
-msgid "Show Twice"
-msgstr ""
-
-msgid "Show Once"
-msgstr ""
-
-msgid "Files over 100 MB are uploaded in 90 MB pieces."
-msgstr ""
-
-msgid "The upload dialog can change them for one message."
-msgstr ""
-
-msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
-msgstr ""
-
-msgid "Fill in the server URL, email and password first."
-msgstr ""
-
-msgid "links expire after {n} day"
-msgid_plural "links expire after {n} days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-
-msgid "Verification Code"
-msgstr ""
-
-msgid "Code copied"
-msgstr ""
-
-msgid "The code could not be copied"
-msgstr ""
-
-msgid "Download password (leave empty to generate one)"
-msgstr ""
-
-msgid "The sign-in for {name} is not in the keyring. Open Settings → Cloud Storage, and enter it again."
-msgstr ""
-
-msgid "Show the editor in light or dark mode. The message sent is not affected."
-msgstr ""
-
-msgid "OpenPGP key from their mail (Autocrypt), not yet confirmed as theirs."
-msgstr ""
-
-msgid "Each message would need its recipient’s key. Turn off encryption to merge."
-msgstr ""
-
-msgid "Insert merge field"
-msgstr ""
-
-msgid "There is no OpenPGP key of your own for {addr}. Generate one under Settings → Encryption, or choose a key in the account’s settings."
-msgstr ""
-
 msgid "There is no OpenPGP key for {addr}. Ask them for their public key, or fetch it under Settings → Encryption."
 msgstr ""
 
@@ -326,4 +263,64 @@ msgid "Star or remove star"
 msgstr ""
 
 msgid "Mark as unread from this message on"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
+msgid "Preview before printing"
+msgstr ""
+
+msgid "Show the keyboard shortcuts"
+msgstr ""
+
+msgid "Open a message or mbox file"
+msgstr ""
+
+msgid "Turn conversation grouping on or off"
+msgstr ""
+
+msgid "Collapse or expand the sidebar"
+msgstr ""
+
+msgid "Show or hide the New Message button"
+msgstr ""
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr ""
+
+msgid "Turn the classic layout on or off"
+msgstr ""
+
+msgid "Turn Focus Mode on or off"
+msgstr ""
+
+msgid "Turn fullscreen on or off"
+msgstr ""
+
+msgid "Show or hide the day panel"
+msgstr ""
+
+msgid "Show or hide the task panel"
+msgstr ""
+
+msgid "Zoom the message in"
+msgstr ""
+
+msgid "Zoom the message out"
+msgstr ""
+
+msgid "Reset the message zoom"
+msgstr ""
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr ""
+
+msgid "The number keys add and remove tags."
 msgstr ""

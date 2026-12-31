@@ -14,33 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Location"
-msgstr ""
-
-msgid "{service} meeting"
-msgstr ""
-
-msgid "Time zone"
-msgstr ""
-
-msgid "Repeat"
-msgstr ""
-
-msgid "End repeat"
-msgstr ""
-
-msgid "On date"
-msgstr ""
-
-msgid "After a number of times"
-msgstr ""
-
-msgid "Last day"
-msgstr ""
-
-msgid "Times"
-msgstr ""
-
 msgid "Alert"
 msgstr ""
 
@@ -216,21 +189,6 @@ msgstr ""
 msgid "Open Settings"
 msgstr ""
 
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
-
 msgid "Previous Day"
 msgstr ""
 
@@ -340,3 +298,49 @@ msgid "Every second"
 msgid_plural "Every {n} seconds"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "Every weekday"
+msgstr ""
+
+msgid "the {nth} {day}"
+msgstr ""
+
+msgid "{every} on {days}"
+msgstr ""
+
+msgid "{every} on day {days}"
+msgstr ""
+
+msgid "{rule}, once"
+msgid_plural "{rule}, {n} times"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "{rule}, until {date}"
+msgstr ""
+
+msgid "Show All"
+msgstr ""
+
+msgid "Add Calendar"
+msgstr ""
+
+msgid "Calendars: {n} hidden"
+msgid_plural "Calendars: {n} hidden"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Subscriptions"
+msgstr ""
+
+msgid "Online"
+msgstr ""
+
+msgid "New Calendar…"
+msgstr ""
+
+msgid "Subscribe to Calendar…"
+msgstr ""
+
+msgid "Import Events…"
+msgstr ""

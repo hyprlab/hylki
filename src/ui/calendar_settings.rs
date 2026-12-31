@@ -14,7 +14,6 @@ use crate::i18n::{i18n, i18n_c, ni18n_f};
 use crate::ui::calendar_item::{alarm_label, ALARMS};
 
 mod accounts;
-mod online;
 
 pub(crate) use accounts::Accounts;
 
@@ -397,10 +396,8 @@ pub(crate) fn build(on: bool, hooks: Hooks) -> (gtk::Widget, Accounts, adw::Swit
     });
     other.add(&reminders);
     page.add(&other);
-    let meetings = online::group();
-    page.add(&meetings);
     // The rest only matters with the calendar on.
-    let groups = [servers, suggested, look, tasks, panel, week, day, new, other, meetings];
+    let groups = [servers, suggested, look, tasks, panel, week, day, new, other];
     for g in &groups {
         g.set_sensitive(on);
     }

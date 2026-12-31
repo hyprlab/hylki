@@ -16,72 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Groups here hold addresses, so people with no email address are left out."
-msgstr ""
-
-msgid "Group"
-msgstr ""
-
-msgid "Send as Bcc"
-msgstr ""
-
-msgid "Members do not see each other’s addresses."
-msgstr ""
-
-#. An Apple group (iCloud's) or a category (Nextcloud's) holds
-#. cards of its own book.
-msgid "Groups in this address book hold its own contacts: anyone added who is not in it yet is added to it."
-msgstr ""
-
-msgid "No label"
-msgstr ""
-
-msgid "Label"
-msgstr ""
-
-msgid "Add address"
-msgstr ""
-
-msgid "No birthday"
-msgstr ""
-
-msgid "Change Photo…"
-msgstr ""
-
-msgid "Remove Photo"
-msgstr ""
-
-msgid "Choose a Photo"
-msgstr ""
-
-msgid "In Directories"
-msgstr ""
-
-msgid "Type three letters or more to search the directory."
-msgstr ""
-
-msgid "Nobody in the directory matches."
-msgstr ""
-
-msgid "Remove from Group"
-msgstr ""
-
-msgid "Add to Group"
-msgstr ""
-
-msgid "Move to Address Book…"
-msgstr ""
-
-msgid "{n} Group Selected"
-msgid_plural "{n} Groups Selected"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "{n} Contact Selected"
-msgid_plural "{n} Contacts Selected"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid "Move to another address book"
 msgstr ""
 
@@ -336,4 +270,64 @@ msgid "Command palette, actions only"
 msgstr ""
 
 msgid "Open a message or mbox file"
+msgstr ""
+
+msgid "Turn conversation grouping on or off"
+msgstr ""
+
+msgid "Collapse or expand the sidebar"
+msgstr ""
+
+msgid "Show or hide the New Message button"
+msgstr ""
+
+msgid "Show the console (when Console mode is on in Settings)"
+msgstr ""
+
+msgid "Turn the classic layout on or off"
+msgstr ""
+
+msgid "Turn Focus Mode on or off"
+msgstr ""
+
+msgid "Turn fullscreen on or off"
+msgstr ""
+
+msgid "Show or hide the day panel"
+msgstr ""
+
+msgid "Show or hide the task panel"
+msgstr ""
+
+msgid "Zoom the message in"
+msgstr ""
+
+msgid "Zoom the message out"
+msgstr ""
+
+msgid "Reset the message zoom"
+msgstr ""
+
+msgid "Show the status bar (also: long-press Refresh)"
+msgstr ""
+
+msgid "The number keys add and remove tags."
+msgstr ""
+
+msgid "With Gmail keys, g and * start a two-key shortcut."
+msgstr ""
+
+msgid "Only a letter or a symbol can be a single-key shortcut."
+msgstr ""
+
+msgid "This key is not editable."
+msgstr ""
+
+msgid "Text fields and the composer need this key."
+msgstr ""
+
+msgid "Later today ({time})"
+msgstr ""
+
+msgid "Saturday morning ({time})"
 msgstr ""

@@ -14,70 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "A count turns gray once you have looked at the folder."
-msgstr ""
-
-msgid "Show unified section"
-msgstr ""
-
-msgid "Snoozed"
-msgstr ""
-
-msgid "Shown only while mail is snoozed."
-msgstr ""
-
-msgid "Footer"
-msgstr ""
-
-msgid "Every account’s attachments in one place."
-msgstr ""
-
-msgid "Only used when Classic Layout is enabled."
-msgstr ""
-
-msgid "Disabled when classic layout is enabled"
-msgstr ""
-
-msgid "Disabled when standard layout is enabled"
-msgstr ""
-
-msgid "Applies after app restarts."
-msgstr ""
-
-msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
-msgstr ""
-
-msgid "With “Ask each time”, the desktop asks before each link."
-msgstr ""
-
-msgid "Installed. Needs nautilus-python and a restart of Files."
-msgstr ""
-
-msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
-msgstr ""
-
-msgid "{n} word"
-msgid_plural "{n} words"
-msgstr[0] ""
-msgstr[1] ""
-
-#. Translators: words the settings search finds the Accounts page by,
-#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
-msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
-msgstr ""
-
-msgid "calendar calendars week working hours events alert reminders declined"
-msgstr ""
-
-msgid "address book vCard"
-msgstr ""
-
-msgid "System language ({language})"
-msgstr ""
-
-msgid "The picture could not be read."
-msgstr ""
-
 msgid "Could Not Print"
 msgstr ""
 
@@ -325,4 +261,70 @@ msgid "✓ {email} added"
 msgstr ""
 
 msgid "✓ {email} connected and added"
+msgstr ""
+
+msgid "{email} (incoming server): {e}"
+msgstr ""
+
+msgid "{email} (outgoing server): {e}"
+msgstr ""
+
+msgid "✓ {email} signed in and added"
+msgstr ""
+
+msgid "Setting up takes about a minute."
+msgstr ""
+
+msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
+msgstr ""
+
+msgid "A few popular choices. Everything can be changed later in Settings."
+msgstr ""
+
+msgid ""
+"To report a problem or ask for a feature,\n"
+"open an issue on <a href=\"{url}\">GitHub</a>."
+msgstr ""
+
+msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
+msgstr ""
+
+msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
+msgstr ""
+
+msgid "Could not send “{subject}”: {e}. It is in the Outbox."
+msgstr ""
+
+msgid "An encrypted message with Bcc recipients is sent from the Outbox, which could not be opened."
+msgstr ""
+
+msgid "The draft is not an encrypted message."
+msgstr ""
+
+msgid "The draft could not be decrypted."
+msgstr ""
+
+msgid "no OpenPGP key of your own for {addr}; generate one in Settings → Encryption"
+msgstr ""
+
+msgid "No S/MIME certificate for {address}. Import one with gpgsm, or turn off Sign with S/MIME in the Send menu."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} has no private key. Import the certificate together with its key (a .p12 or .pfx file) with gpgsm, or turn off Sign with S/MIME in the Send menu."
+msgstr ""
+
+msgid "The S/MIME certificate for {address} is not trusted. Add its root certificate to gpgsm’s trustlist.txt."
+msgstr ""
+
+msgid "Could not mark {len} message as not spam: {e}"
+msgid_plural "Could not mark {len} messages as not spam: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "the folder it goes in is gone"
+msgstr ""
+
+#. Signed in through Hylki's own Microsoft app (#329) rather
+#. than GNOME Online Accounts: it is Hylki's sign-in to renew.
+msgid "Microsoft did not accept the saved sign-in for {email} ({reason}). Open Hylki’s Settings → Mail Accounts and sign in to it again."
 msgstr ""

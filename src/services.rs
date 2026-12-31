@@ -14,6 +14,5 @@ pub(crate) mod inline_images;
 pub(crate) mod logo;
 pub(crate) mod ms_broker;
 pub(crate) mod oauth;
-pub(crate) mod online_meetings;
 pub(crate) mod remote_content;
 pub(crate) mod translate;

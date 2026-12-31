@@ -12,7 +12,7 @@ use chrono::{Datelike, Duration, Local, NaiveDate, NaiveDateTime, TimeZone, Week
 use super::event_color::Colors;
 use super::invitees::Invitees;
 use super::repeat::{Preset, PRESETS};
-use crate::calendar::edit::{Draft, Online, Span};
+use crate::calendar::edit::{Draft, Span};
 use crate::calendar::model::Status;
 use crate::calendar::recur::{Freq, Rule, Until};
 use crate::calendar::store::CalInfo;
@@ -44,8 +44,7 @@ fn wall_local(w: NaiveDateTime) -> chrono::DateTime<Local> {
 
 /// Open the editor over `parent`. `calendars` are those that take a new
 /// event; `calendar` is where this one is. `existing` puts Delete in it,
-/// and `invite` starts at the invitees. `online` names the service an online
-/// meeting can be made with, and says whether the event has one.
+/// and `invite` starts at the invitees.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn open(
     parent: &impl IsA<gtk::Widget>,
@@ -56,7 +55,6 @@ pub(crate) fn open(
     writable: bool,
     invite: bool,
     organizers: HashMap<String, InvitePerson>,
-    online: Option<(&'static str, bool)>,
     done: impl Fn(Outcome) + 'static,
 ) {
     let dialog = adw::Dialog::new();
@@ -103,16 +101,6 @@ pub(crate) fn open(
     place.set_title(&i18n("Location"));
     place.set_text(&draft.location);
     what.append(&place);
-    let meeting = adw::SwitchRow::new();
-    let has_meeting = online.is_some_and(|(_, has)| has);
-    if let Some((service, _)) = online {
-        meeting.set_title(&i18n_f("{service} meeting", &[("service", service)]));
-        meeting.set_active(match draft.online {
-            Online::Leave => has_meeting,
-            wish => wish == Online::Make,
-        });
-        what.append(&meeting);
-    }
     page.append(&what);
 
     // Which calendar.
@@ -513,11 +501,6 @@ pub(crate) fn open(
         };
         out.private = private.is_active();
         out.color = color_row.color();
-        out.online = match (has_meeting, meeting.is_active()) {
-            (false, true) => Online::Make,
-            (true, false) => Online::Drop,
-            _ => Online::Leave,
-        };
         out.attendees = attendees;
         let calendar = cal_uids
             .get(cal_row.selected() as usize)

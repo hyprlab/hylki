@@ -15,7 +15,6 @@ keyboard.
 - [Address books](#address-books)
 - [CardDAV accounts](#carddav-accounts)
 - [Address books without Evolution](#address-books-without-evolution)
-- [Zoom meetings](#zoom-meetings)
 - [LDAP directories](#ldap-directories)
 - [Translating messages](#translating-messages)
 - [Grammar checking](#grammar-checking)
@@ -766,14 +765,11 @@ client_id = "your-azure-application-client-id"  # public client, no secret
 
 [dropbox]
 client_id = "your-dropbox-app-key"  # public client, no secret
-
-[zoom]
-client_id = "your-zoom-public-client-id"  # public client, no secret
 ```
 
 or via the `HYLKI_GOOGLE_CLIENT_ID` / `HYLKI_GOOGLE_CLIENT_SECRET`,
-`HYLKI_MICROSOFT_CLIENT_ID` / `HYLKI_MICROSOFT_CLIENT_SECRET`,
-`HYLKI_DROPBOX_CLIENT_ID` and `HYLKI_ZOOM_CLIENT_ID` environment variables.
+`HYLKI_MICROSOFT_CLIENT_ID` / `HYLKI_MICROSOFT_CLIENT_SECRET` and
+`HYLKI_DROPBOX_CLIENT_ID` environment variables.
 
 **Bundling a Google client at build time** (for maintainers): set the env vars
 during the build and they're compiled in via `option_env!`:
@@ -1450,8 +1446,7 @@ deleted event can be put back with **Undo** in the notice that follows.
 The editor has the title, place, calendar, its color, start and end, **Repeat** (every
 day, weekday, week, two weeks, month or year, or **Custom…** for every so
 many days, weeks, months or years, on chosen weekdays, or on the first or
-last Tuesday of the month), how a repeat ends, a
-[Zoom meeting](#zoom-meetings) with an account connected, two alerts, whether the time
+last Tuesday of the month), how a repeat ends, two alerts, whether the time
 shows as busy or free, the status, **Private**, the people invited, a link
 and notes. Moving an event to another calendar moves its whole series.
 An event's **Color** is its calendar's until another is picked: one of the
@@ -1492,51 +1487,6 @@ faded and struck through. **Show reminders** decides who shows an event's alerts
 leaves them to Evolution Data Server's alarm service where it runs, as it
 does on GNOME, and shows them here otherwise; **Always** and **Never** do
 what they say.
-
-### Zoom meetings
-
-With a Zoom account connected, the event editor has a **Zoom meeting** switch
-under the location. Saving with it on creates the meeting and puts the link,
-the meeting ID and the passcode in the event's notes. The link is also the
-location when there is none. The event and its invitations go out after that,
-so guests get the link. If Zoom does not create the meeting, nothing is saved
-and the editor opens again with what you typed.
-
-- Renaming or moving the event changes the meeting too.
-- An event that repeats, takes whole days or lasts over a day gets one link that
-  is open at any time, which Zoom calls a recurring meeting with no fixed time.
-- Deleting the event, or turning the switch off, deletes the meeting half a
-  minute later. **Undo** before then keeps it.
-- Duplicating the event creates a meeting for the copy.
-
-Hylki only changes and deletes meetings it created on this computer, listed in
-`~/.config/hylki/online_meetings.toml`. A Zoom link you paste into an event, or
-one another program put there, is left alone. An event you change on another
-computer or phone keeps its link, but its meeting keeps the old name and time.
-Zoom is sent the event's title, start and length, never its notes or guests.
-
-Connect the account under **Settings → Calendars → Online Meetings**: press
-**Connect…** and allow the access in your browser. The sign-in is kept in the
-keyring. **Disconnect** deletes it from there and leaves the meetings already
-created as they are. To take back the access at Zoom as well, open **My
-library** in the [Zoom App Marketplace](https://marketplace.zoom.us/) and choose
-**Remove** from the **…** menu next to Hylki.
-
-To sign in with a Zoom app of your own instead:
-
-1. Open [marketplace.zoom.us](https://marketplace.zoom.us/) signed in to your
-   Zoom account and choose **Develop → Build App → General App**.
-2. Choose **User-managed**.
-3. Turn on **Use public client OAuth** and set the **PKCE OAuth Redirect URL**
-   to `http://127.0.0.1/callback`. The **OAuth redirect URL** above it refuses
-   that address and can stay empty. Add the same address to the OAuth allow
-   list, and leave **strict mode** off.
-4. Under **Scopes**, add `meeting:write:meeting`, `meeting:update:meeting`,
-   `meeting:delete:meeting` and `user:read:user`.
-5. Put the **public client ID** in `oauth.toml`, as shown under
-   [OAuth](#oauth-google--microsoft), restart, and connect again.
-
-The app can stay unpublished, which allows your own Zoom account.
 
 ### Tasks
 

@@ -16,48 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Subscribe to Calendar…"
-msgstr ""
-
-msgid "Import Events…"
-msgstr ""
-
-msgid "Add CalDAV Account…"
-msgstr ""
-
-msgid "Show Only This Calendar"
-msgstr ""
-
-msgid "Name and Color…"
-msgstr ""
-
-msgid "Color…"
-msgstr ""
-
-msgid "Set Alias…"
-msgstr ""
-
-msgid "Delete Calendar…"
-msgstr ""
-
-msgid "Overdue since {date}"
-msgstr ""
-
-msgid "Due {date}"
-msgstr ""
-
-msgid "Due Today"
-msgstr ""
-
-msgid "Due Tomorrow"
-msgstr ""
-
-msgid "Due in a Week"
-msgstr ""
-
-msgid "No Due Date"
-msgstr ""
-
 msgid "New Task Here"
 msgstr ""
 
@@ -95,24 +53,6 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -335,4 +275,64 @@ msgid "It has no recipients yet."
 msgstr ""
 
 msgid "Bcc, hidden from the others:"
+msgstr ""
+
+msgid "In Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Outside your own domains"
+msgstr ""
+
+msgid "Not now"
+msgstr ""
+
+msgid "Accept or reject the AI agent’s suggested changes first."
+msgstr ""
+
+msgid "Wait for the translation to come back, then accept the changes."
+msgstr ""
+
+msgid "Changes suggested by an AI agent"
+msgstr ""
+
+msgid "Nothing changes until you accept them."
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "To:"
+msgstr ""
+
+msgid "Cc:"
+msgstr ""
+
+msgid "Subject:"
+msgstr ""
+
+msgid "Accepting removes this text’s formatting, links and pictures."
+msgstr ""
+
+msgid "Taken out"
+msgstr ""
+
+msgid "Added in Bcc: the other recipients will not see this address"
+msgstr ""
+
+msgid "Added, outside your own domains"
+msgstr ""
+
+msgid "Added"
+msgstr ""
+
+msgid "Send Without an Attachment?"
+msgstr ""
+
+msgid "The message mentions “{word}”, but nothing is attached."
+msgstr ""
+
+msgid "Send Anyway"
+msgstr ""
+
+msgid "The file was moved or deleted. Attach it again from where it is now."
 msgstr ""

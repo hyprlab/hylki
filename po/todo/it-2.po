@@ -326,5 +326,5 @@ msgstr ""
 msgid "Microsoft 365 could not be reached. Try again later."
 msgstr ""
 
-msgid "sign in to Zoom again in Settings → Calendars"
+msgid "Stop Processing"
 msgstr ""

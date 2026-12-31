@@ -3528,30 +3528,6 @@ msgstr ""
 "{reason} Si su organización gestiona su cuenta, un administrador puede "
 "aprobar Hylki para todos en {link}"
 
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
-
-msgid "Zoom did not say whose account it is."
-msgstr ""
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
-
-msgid "the answer had no meeting in it"
-msgstr ""
-
-msgid "the meeting no longer exists"
-msgstr ""
-
-msgid "Join {service} Meeting: {link}"
-msgstr ""
-
-msgid "Meeting ID: {id}"
-msgstr ""
-
-msgid "Passcode: {code}"
-msgstr ""
-
 msgid "The service’s answer could not be read."
 msgstr "No se pudo interpretar la respuesta del servicio."
 
@@ -4903,9 +4879,6 @@ msgstr "Evento"
 msgid "Location"
 msgstr "Ubicación"
 
-msgid "{service} meeting"
-msgstr ""
-
 msgid "Time zone"
 msgstr "Zona horaria"
 
@@ -5125,21 +5098,6 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "Abrir los ajustes"
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
 
 msgid "Previous Day"
 msgstr "Día anterior"
@@ -5380,30 +5338,6 @@ msgstr "Aquí aparecen los calendarios configurados en este equipo."
 
 msgid "No events in the next 60 days."
 msgstr "No hay eventos en los próximos 60 días."
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Connected as {who}."
-msgstr "Conectado como {who}."
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Esperando a que completes el inicio de sesión en el navegador…"
-
-msgid "Could not sign in: {e}"
-msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5715,6 +5649,9 @@ msgstr ""
 "Basta con el estado Desarrollo. Deje el campo vacío para utilizar la clave "
 "integrada en esta compilación, si existe."
 
+msgid "Connected as {who}."
+msgstr "Conectado como {who}."
+
 msgid "Choose an online account first."
 msgstr "Elija primero una cuenta en línea."
 
@@ -5723,6 +5660,9 @@ msgstr "Iniciando sesión…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Introduzca primero la clave de una aplicación de Dropbox."
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Esperando a que completes el inicio de sesión en el navegador…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""

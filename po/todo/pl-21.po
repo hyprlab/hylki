@@ -14,68 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-msgid "Region (empty for a global resource)"
-msgstr ""
-
-msgid "Translates a greeting to test the service."
-msgstr ""
-
-msgid "App language ({language})"
-msgstr ""
-
-msgid "Offer to translate"
-msgstr ""
-
-msgid "Messages in another language show a Translate button. The language is detected on this computer."
-msgstr ""
-
-msgid "Key (if the server asks for one)"
-msgstr ""
-
-msgid "It works: “{sent}” came back as “{back}”."
-msgstr ""
-
-msgid "Sign In"
-msgstr ""
-
-msgid "The sign-in window was closed."
-msgstr ""
-
-msgid "✓ {email} added"
-msgstr ""
-
-msgid "✓ {email} connected and added"
-msgstr ""
-
-msgid "{email} (incoming server): {e}"
-msgstr ""
-
-msgid "{email} (outgoing server): {e}"
-msgstr ""
-
-msgid "✓ {email} signed in and added"
-msgstr ""
-
-msgid "Setting up takes about a minute."
-msgstr ""
-
-msgid "Hylki sends no telemetry. These control what leaves your computer while you read."
-msgstr ""
-
-msgid "A few popular choices. Everything can be changed later in Settings."
-msgstr ""
-
-msgid ""
-"To report a problem or ask for a feature,\n"
-"open an issue on <a href=\"{url}\">GitHub</a>."
-msgstr ""
-
-msgid "Offline: there is no network connection. Mail syncs again once the network is back. Click to try now, or long-press for the status bar."
-msgstr ""
-
-msgid "Could not read the password for {email} from the keyring ({e}). It is tried again at the next connection."
-msgstr ""
-
 msgid "Could not send “{subject}”: {e}. It is in the Outbox."
 msgstr ""
 
@@ -344,4 +282,64 @@ msgid "Managed by GNOME Online Accounts. Its address, servers and password are c
 msgstr ""
 
 msgid "Storage"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Incoming protocol"
+msgstr ""
+
+msgid "SMTP server (optional)"
+msgstr ""
+
+msgid "SMTP port (default 587)"
+msgstr ""
+
+msgid "Sign in with an API token"
+msgstr ""
+
+msgid "For servers, like Fastmail, that take a token instead of a password."
+msgstr ""
+
+msgid "Advanced"
+msgstr ""
+
+msgid "Sign in with another app registration"
+msgstr ""
+
+msgid "Client ID"
+msgstr ""
+
+msgid "Tenant (common, organizations, consumers or an ID)"
+msgstr ""
+
+msgid "Redirect URI"
+msgstr ""
+
+msgid "Google and Microsoft sign in through GNOME Online Accounts. Sign in there, then reopen this window and switch the account on under GNOME Online Accounts."
+msgstr ""
+
+msgid "Off uses the credentials above."
+msgstr ""
+
+msgid "For shared hosting. Turn on only when the connection test says the names differ."
+msgstr ""
+
+msgid "Also in the unified Starred, Sent, Drafts, Archive, Filters and Tags."
+msgstr ""
+
+msgid "Sends gravatar.com a hash of the address."
+msgstr ""
+
+msgid "Instead of initials."
+msgstr ""
+
+msgid "Signatures"
+msgstr ""
+
+msgid "Add Signature"
+msgstr ""
+
+msgid "Delete signature"
 msgstr ""

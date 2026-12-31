@@ -16,67 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Labels"
-msgstr ""
-
-msgid "Remove from Favorites"
-msgstr ""
-
-msgid "Add to Favorites"
-msgstr ""
-
-msgid "Delete Old Messages…"
-msgstr ""
-
-msgid "Show each smart folder"
-msgstr ""
-
-msgid "Show each address book"
-msgstr ""
-
-msgid "Edit Smart Folder…"
-msgstr ""
-
-msgid "Delete Smart Folder…"
-msgstr ""
-
-msgid "Downloads"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Videos"
-msgstr ""
-
-msgid "Projects"
-msgstr ""
-
-msgid "Envelope"
-msgstr ""
-
-msgid "Paper plane"
-msgstr ""
-
-msgid "Paperclip"
-msgstr ""
-
-msgid "Important"
-msgstr ""
-
-msgid "Bookmark"
-msgstr ""
-
-msgid "Conversation"
-msgstr ""
-
-#. People and places.
-msgid "Person"
-msgstr ""
-
-msgid "People"
-msgstr ""
-
 msgid "Heart"
 msgstr ""
 
@@ -326,4 +265,70 @@ msgid "could not reach the server"
 msgstr ""
 
 msgid "This message was moved or deleted on the server."
+msgstr ""
+
+msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
+msgstr ""
+
+msgid "This server does not store tags, so they are kept on this computer only."
+msgstr ""
+
+msgid "Could not tag messages: {e}"
+msgstr ""
+
+msgid "Could not update messages: {e}"
+msgstr ""
+
+msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
+msgstr ""
+
+msgid "Could not move {len} message: {e}"
+msgid_plural "Could not move {len} messages: {e}"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "some of its messages could not be moved to Trash"
+msgstr ""
+
+msgid "IMAP connection stopped making progress"
+msgstr ""
+
+msgid "On This Computer does not keep drafts: choose another From address"
+msgstr ""
+
+msgid "Mail is not sent from On This Computer: choose another From address"
+msgstr ""
+
+msgid "Could not import {path}: {e}"
+msgstr ""
+
+msgid "A folder by that name already exists"
+msgstr ""
+
+msgid "The folder still holds mail"
+msgstr ""
+
+msgid "That is not a folder name"
+msgstr ""
+
+msgid "Could not store the message: {e}"
+msgstr ""
+
+msgid "Message sent, but saving it to On This Computer failed: {e}"
+msgstr ""
+
+msgid "Could not open the folders on this computer: {e}"
+msgstr ""
+
+msgid "Reading {n} message…"
+msgid_plural "Reading {n} messages…"
+msgstr[0] ""
+msgstr[1] ""
+
+#. A merge's message the server would not take: retrying will
+#. not help unless it is edited, or the server's limit resets.
+msgid "Send failed: {e}. The message is in the Outbox."
+msgstr ""
+
+msgid "No network connection. The message is in the Outbox and will be sent when the connection is back."
 msgstr ""

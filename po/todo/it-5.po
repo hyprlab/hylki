@@ -17,68 +17,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
-msgid "Apply filters to the folder or the selected messages"
-msgstr ""
-
-msgid "Show or hide the New Message button"
-msgstr ""
-
-msgid "Turn the classic layout on or off"
-msgstr ""
-
-msgid "Show or hide the day panel"
-msgstr ""
-
-msgid "Show or hide the task panel"
-msgstr ""
-
-msgid "Zoom the message in"
-msgstr ""
-
-msgid "Zoom the message out"
-msgstr ""
-
-msgid "The number keys add and remove tags."
-msgstr ""
-
-msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr ""
-
-msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
-
-msgid "This key is not editable."
-msgstr ""
-
-msgid "Text fields and the composer need this key."
-msgstr ""
-
-msgid "Keep Folders"
-msgstr ""
-
-msgid "Folders the account does not have are created."
-msgstr ""
-
-msgid "it could not be read"
-msgstr ""
-
-msgid "Add Mail Files"
-msgstr ""
-
-msgid "Add Mail Folders"
-msgstr ""
-
-msgid "No messages"
-msgstr ""
-
-msgid "{n} folder"
-msgid_plural "{n} folders"
-msgstr[0] ""
-msgstr[1] ""
-
-msgid "Import Mail"
-msgstr ""
-
 msgid "Add Files…"
 msgstr ""
 
@@ -320,4 +258,68 @@ msgid "Mail on this computer is encrypted at the next start, which can take a fe
 msgstr ""
 
 msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
+msgstr ""
+
+msgid "With “Ask each time”, the desktop asks before each link."
+msgstr ""
+
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "The picture could not be read."
+msgstr ""
+
+msgid "Could Not Print"
+msgstr ""
+
+msgid "Remove Link"
+msgstr ""
+
+msgid "Next due {date}"
+msgstr ""
+
+msgid "A day in the text sets the due date: “Pay rent on Friday”."
+msgstr ""
+
+msgid "Sign in to Google, Microsoft 365 or Nextcloud in GNOME Online Accounts, with Calendar switched on."
+msgstr ""
+
+msgid "Every Task List Hidden"
+msgstr ""
+
+msgid "Delete Old Messages…"
+msgstr ""
+
+msgid "Envelope"
+msgstr ""
+
+msgid "Paperclip"
+msgstr ""
+
+msgid "Spreadsheet"
+msgstr ""
+
+msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
 msgstr ""

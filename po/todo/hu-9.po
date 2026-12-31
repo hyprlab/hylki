@@ -16,30 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
-msgid "Size"
-msgstr ""
-
-msgid "Mail kept on this computer is encrypted with a key stored in the keyring. Unlock the keyring if it asks."
-msgstr ""
-
-msgid "This happens once and can take a few minutes. If you quit, your mail is left as it was."
-msgstr ""
-
-msgid "Checking the copy"
-msgstr ""
-
-msgid "Encrypting Stored Mail"
-msgstr ""
-
-msgid "Decrypting Stored Mail"
-msgstr ""
-
-msgid "Store Unencrypted…"
-msgstr ""
-
-msgid "Reset Cache…"
-msgstr ""
-
 msgid "Keyring Unavailable"
 msgstr ""
 
@@ -278,9 +254,6 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-msgid "{service} meeting"
-msgstr ""
-
 msgid "Time zone"
 msgstr ""
 
@@ -324,4 +297,32 @@ msgid "Confirmed"
 msgstr ""
 
 msgid "Tentative"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Others who share the calendar see only that you are busy."
+msgstr ""
+
+#. Who is invited.
+msgid "Invitees"
+msgstr ""
+
+msgid "URL"
+msgstr ""
+
+msgid "Notes"
+msgstr ""
+
+msgid "Every"
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "Day {n}"
+msgstr ""
+
+msgid "The {nth} {day}"
 msgstr ""

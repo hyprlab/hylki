@@ -3517,30 +3517,6 @@ msgstr ""
 "{reason} Pokud váš účet spravuje organizace, může správce schválit Hylki pro "
 "všechny na adrese {link}"
 
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
-
-msgid "Zoom did not say whose account it is."
-msgstr ""
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
-
-msgid "the answer had no meeting in it"
-msgstr ""
-
-msgid "the meeting no longer exists"
-msgstr ""
-
-msgid "Join {service} Meeting: {link}"
-msgstr ""
-
-msgid "Meeting ID: {id}"
-msgstr ""
-
-msgid "Passcode: {code}"
-msgstr ""
-
 msgid "The service’s answer could not be read."
 msgstr "Odpověď služby se nepodařilo přečíst."
 
@@ -4882,9 +4858,6 @@ msgstr "Událost"
 msgid "Location"
 msgstr "Místo"
 
-msgid "{service} meeting"
-msgstr ""
-
 msgid "Time zone"
 msgstr "Časové pásmo"
 
@@ -5107,21 +5080,6 @@ msgstr ""
 
 msgid "Open Settings"
 msgstr "Otevřít nastavení"
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
 
 msgid "Previous Day"
 msgstr "Předchozí den"
@@ -5374,30 +5332,6 @@ msgstr "Zde se zobrazují kalendáře nastavené v tomto počítači."
 
 msgid "No events in the next 60 days."
 msgstr "Žádné události v příštích 60 dnech."
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Connected as {who}."
-msgstr "Připojeno jako {who}."
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Čeká se na přihlášení v prohlížeči…"
-
-msgid "Could not sign in: {e}"
-msgstr ""
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -5702,6 +5636,9 @@ msgstr ""
 "Stav Development postačuje. Ponechte pole prázdné, pokud chcete použít "
 "vlastní klíč tohoto sestavení (je-li k dispozici)."
 
+msgid "Connected as {who}."
+msgstr "Připojeno jako {who}."
+
 msgid "Choose an online account first."
 msgstr "Nejprve vyberte účet on-line."
 
@@ -5710,6 +5647,9 @@ msgstr "Přihlašování…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Nejprve zadejte klíč aplikace Dropbox."
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Čeká se na přihlášení v prohlížeči…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr "Nejprve vyplňte URL serveru, e-mail a heslo."

@@ -3391,30 +3391,6 @@ msgstr ""
 "{reason} Als je organisatie je account beheert, kan een beheerder Hylki voor "
 "iedereen goedkeuren op {link}"
 
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
-
-msgid "Zoom did not say whose account it is."
-msgstr ""
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
-
-msgid "the answer had no meeting in it"
-msgstr ""
-
-msgid "the meeting no longer exists"
-msgstr ""
-
-msgid "Join {service} Meeting: {link}"
-msgstr ""
-
-msgid "Meeting ID: {id}"
-msgstr ""
-
-msgid "Passcode: {code}"
-msgstr ""
-
 msgid "The service’s answer could not be read."
 msgstr "Het antwoord van de dienst kon niet worden gelezen."
 
@@ -4737,9 +4713,6 @@ msgstr ""
 msgid "Location"
 msgstr ""
 
-msgid "{service} meeting"
-msgstr ""
-
 msgid "Time zone"
 msgstr ""
 
@@ -4953,21 +4926,6 @@ msgid ""
 msgstr ""
 
 msgid "Open Settings"
-msgstr ""
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
 msgstr ""
 
 msgid "Previous Day"
@@ -5208,30 +5166,6 @@ msgid "Calendars set up on this computer show here."
 msgstr ""
 
 msgid "No events in the next 60 days."
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Connected as {who}."
-msgstr "Aangesloten als {who}."
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Waiting for the sign-in in your browser…"
-msgstr "Wachten op inloggen in je browser…"
-
-msgid "Could not sign in: {e}"
 msgstr ""
 
 msgid "{n} hour"
@@ -5529,6 +5463,9 @@ msgstr ""
 "Ontwikkelingsstatus is voldoende. Laat het veld leeg om de eigen sleutel van "
 "deze build te gebruiken, als deze die heeft."
 
+msgid "Connected as {who}."
+msgstr "Aangesloten als {who}."
+
 msgid "Choose an online account first."
 msgstr "Kies eerst een online account."
 
@@ -5537,6 +5474,9 @@ msgstr "Inloggen…"
 
 msgid "Enter the app key of a Dropbox app first."
 msgstr "Voer eerst de app-sleutel van een Dropbox-app in."
+
+msgid "Waiting for the sign-in in your browser…"
+msgstr "Wachten op inloggen in je browser…"
 
 msgid "Fill in the server URL, email and password first."
 msgstr ""

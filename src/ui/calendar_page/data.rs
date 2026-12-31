@@ -211,7 +211,6 @@ impl CalendarPage {
             .collect();
         self.show_loading(&waiting);
         self.refresh();
-        self.delete_unused_meetings(sender);
     }
 
     /// The spinner stays while any calendar is still being read, and its
@@ -271,11 +270,9 @@ impl CalendarPage {
         if changes.is_empty() {
             return;
         }
-        let meetings = self.meetings_before(uid, &changes);
         if let Some(l) = self.loaded.get_mut(uid) {
             store::apply_local(&mut l.book, &changes);
         }
-        self.meetings_left(meetings, sender);
         self.undo = undo;
         self.refresh();
         let Some(cal) = self.calendars.iter().find(|c| c.uid == uid).cloned() else {
@@ -308,7 +305,6 @@ impl CalendarPage {
             // The error says it already.
             self.removing.retain(|r| r.calendar != uid);
         } else {
-            self.tell_meetings(&uid, sender);
             let now = Instant::now();
             let mut watching = false;
             for r in self.removing.iter_mut().filter(|r| r.calendar == uid && r.written.is_none()) {

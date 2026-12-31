@@ -40,7 +40,6 @@ mod mailing;
 mod manage;
 pub(crate) use import::Incoming;
 mod month;
-mod online;
 mod organizer;
 mod panel;
 mod phone;
@@ -93,9 +92,6 @@ pub(crate) enum CalendarInput {
     Written(String, Result<(), String>),
     /// Put the last change back.
     Undo,
-    Meeting(online::Answer),
-    /// Delete the online meetings no event has any more.
-    UnusedMeetings,
     /// The day panel came on screen.
     PanelShown,
     /// The day panel's day, a day back or on.
@@ -160,8 +156,6 @@ pub(crate) enum Cmd {
     Written(String, Result<(), String>),
     Changed(String),
     Reload,
-    /// About an event's online meeting (#898).
-    Meeting(online::Answer),
 }
 
 impl From<Cmd> for CalendarInput {
@@ -172,7 +166,6 @@ impl From<Cmd> for CalendarInput {
             Cmd::Written(u, r) => CalendarInput::Written(u, r),
             Cmd::Changed(u) => CalendarInput::Changed(u),
             Cmd::Reload => CalendarInput::Reload,
-            Cmd::Meeting(a) => CalendarInput::Meeting(a),
         }
     }
 }
@@ -266,8 +259,6 @@ pub(crate) struct CalendarPage {
     undo: Option<data::Undo>,
     /// Deletions to check against the next reads (#815).
     removing: Vec<data::Removing>,
-    /// Shown while an event waits for its online meeting.
-    making: Option<adw::Toast>,
     listed_at: Option<std::time::Instant>,
     /// Occurrences on screen, for the selection and the day lists.
     shown: Rc<Vec<Occ>>,
@@ -339,7 +330,6 @@ impl Component for CalendarPage {
             senders: init.senders,
             undo: None,
             removing: Vec::new(),
-            making: None,
             listed_at: None,
             shown: Rc::new(Vec::new()),
             reminded_to: None,
@@ -368,8 +358,6 @@ impl Component for CalendarPage {
             CalendarInput::Changed(uid) => self.on_changed(uid, &sender),
             CalendarInput::Written(uid, r) => self.on_written(uid, r, &sender),
             CalendarInput::Undo => self.undo_last(&sender),
-            CalendarInput::Meeting(a) => self.on_meeting(a, &sender),
-            CalendarInput::UnusedMeetings => self.delete_unused_meetings(&sender),
             CalendarInput::Tick => self.on_tick(&sender),
             CalendarInput::PanelShown => self.panel_shown(&sender),
             CalendarInput::PanelStep(n) => {

@@ -14,66 +14,6 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Press a key for “{action}”."
-msgstr ""
-
-msgid "Set Shortcut"
-msgstr ""
-
-msgid "Remove Key"
-msgstr ""
-
-msgid "Replace"
-msgstr ""
-
-msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
-msgstr ""
-
-msgid "Restore the Default Shortcuts?"
-msgstr ""
-
-msgid "Every key changed here goes back to its default."
-msgstr ""
-
-msgid "Restore"
-msgstr ""
-
-msgid "MCP"
-msgstr ""
-
-msgid "Save the CalDAV Account?"
-msgstr ""
-
-msgid "See message lists"
-msgstr ""
-
-msgid "Senders, subjects, dates, previews and folders."
-msgstr ""
-
-msgid "Read message text"
-msgstr ""
-
-msgid "Search on the mail server"
-msgstr ""
-
-msgid "Finds mail not downloaded yet."
-msgstr ""
-
-msgid "Read attachments"
-msgstr ""
-
-msgid "Agents can also save copies, which are kept for a day."
-msgstr ""
-
-msgid "Prepare messages"
-msgstr ""
-
-msgid "Each opens in a window for you to check and send."
-msgstr ""
-
-msgid "Add and remove stars"
-msgstr ""
-
 msgid "Add and remove tags"
 msgstr ""
 
@@ -313,4 +253,68 @@ msgid "Beside each folder's unread count."
 msgstr ""
 
 msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
+msgid "A count turns gray once you have looked at the folder."
+msgstr ""
+
+msgid "Show unified section"
+msgstr ""
+
+msgid "Snoozed"
+msgstr ""
+
+msgid "Shown only while mail is snoozed."
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Every account’s attachments in one place."
+msgstr ""
+
+msgid "Only used when Classic Layout is enabled."
+msgstr ""
+
+msgid "Disabled when classic layout is enabled"
+msgstr ""
+
+msgid "Disabled when standard layout is enabled"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
+msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
+msgstr ""
+
+msgid "With “Ask each time”, the desktop asks before each link."
+msgstr ""
+
+msgid "Installed. Needs nautilus-python and a restart of Files."
+msgstr ""
+
+msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
+msgstr ""
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
+#. Translators: words the settings search finds the Accounts page by,
+#. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
+msgid "mail contacts calendars address books CardDAV CalDAV LDAP directory directories Online Accounts Nextcloud iCloud Fastmail Yahoo Google Microsoft"
+msgstr ""
+
+msgid "calendar calendars week working hours events alert reminders declined"
+msgstr ""
+
+msgid "address book vCard"
+msgstr ""
+
+msgid "System language ({language})"
+msgstr ""
+
+msgid "The picture could not be read."
 msgstr ""
