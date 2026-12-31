@@ -308,6 +308,10 @@ impl HoloStage {
             scene.set_stack(stack);
             if self.still_life() {
                 scene.finish();
+            } else if self.list_covers() && scene.phase == Phase::Rest && !scene.writing {
+                // The stack walks out of sight there, and the message picked
+                // would wait for it before the reader comes up.
+                scene.finish_stack();
             }
         }
         self.turn_list(now);

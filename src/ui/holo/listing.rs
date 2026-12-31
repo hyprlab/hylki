@@ -585,6 +585,13 @@ impl HoloStage {
         !self.list_shows() || self.column().split
     }
 
+    /// Whether the list is all the way up with the message beside it: nothing
+    /// shows of the stack then.
+    pub(super) fn list_covers(&self) -> bool {
+        let reel = self.0.listing.reel.borrow();
+        reel.is_up() && !reel.flying() && self.column().split
+    }
+
     /// Whether what the list is made of can be left as it is for now.
     pub(super) fn list_flying(&self) -> bool {
         self.0.scene.borrow().phase == Phase::Rest && self.0.listing.reel.borrow().flying()
