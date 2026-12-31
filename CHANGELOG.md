@@ -33,8 +33,10 @@
   comes to the front in full. In **Calendars** every day, week, month or year is a
   sheet, with what is coming behind the one in view; **Grid** shows them side by
   side with their events. In **Contacts** each person has a sheet, and cards are
-  opened, edited and written to there. All three have the list, the stack and the
-  grid, and their own actions behind the handle on the right.
+  opened, edited and written to there. All three have the stack and the grid, and
+  their own actions behind the handle on the right. Attachments and Contacts have
+  the list too, and Calendars has **Events** in its place: the events of the day,
+  week, month or year in front, beside it.
 - **New: seven themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
   thousands of stars and thin clouds of gas that slowly change shape and go
   through the colors of your accounts, which you fly further into with every

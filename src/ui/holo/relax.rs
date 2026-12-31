@@ -267,6 +267,7 @@ impl HoloStage {
             && !dialog
             && !inner.wall.borrow().flying()
             && !inner.listing.reel.borrow().moving()
+            && !inner.beside.flying()
             && !window.is_some_and(|w| crate::ui::has_open_popover(w.upcast_ref()))
     }
 

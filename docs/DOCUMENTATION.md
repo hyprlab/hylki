@@ -3156,7 +3156,13 @@ front.
 - **Calendars** has a sheet for each day, week, month or year, whichever view is
   picked at the top of the one in front, and for each month in the **List** view. What
   is to come is deeper in the stack, and what has been comes back out. In the
-  list and the grid each of them says how many events there are and shows them.
+  grid each of them says how many events there are and shows them. In place of
+  **List** there is **Events**: a panel beside the sheet with the events of the
+  day, week, month or year in front, one under the other, which begins at today.
+  Click one for its details, with **Edit** under them, and right-click it for its
+  menu. In a narrow window the panel lies over the sheet, and
+  <kbd>Esc</kbd> or **Events** puts it away. The **List** view, which lists the events
+  itself, has no panel: **Events** goes from there to the month.
   The sheet in front is the calendar itself: click, drag and type in it as in the
   window. What a search finds is on a sheet of its own.
 - **Contacts** has a sheet for each contact and group in the list, with the

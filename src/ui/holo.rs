@@ -25,6 +25,7 @@ use crate::ui::reader_swap::ReaderSwap;
 mod ahead;
 mod arrows;
 mod awake;
+mod beside;
 mod browse;
 mod camera;
 mod cubes;
@@ -64,6 +65,7 @@ mod wall;
 mod waves;
 mod wheel;
 
+pub(crate) use beside::Beside;
 pub(crate) use ahead::{AheadReader, Order};
 pub(crate) use mails::SHOWN;
 use camera::Layout;
@@ -179,6 +181,8 @@ struct Inner {
     slabs: slabs::Slabs,
     sheaf: slabs::Slabs,
     listing: listing::Listing,
+    /// What a view has in the list's place.
+    beside: beside::Seat,
     /// The switch between light and dark sheets.
     lamp: lamp::Lamp,
     /// What leaves only the scene.
@@ -289,7 +293,11 @@ impl Inner {
         let most = self.lives.borrow().most;
         let layout = if self.scene.borrow().writing { Layout::writing(w, h, most) } else { Layout::cut(w, h, most) };
         let one = |up: bool| f32::from(u8::from(up));
-        layout.before_list(one(self.listing.reel.borrow().is_up())).before_wall(one(self.wall.borrow().is_up()))
+        let layout = match self.lives.borrow().beside {
+            Some(_) => layout.before_pane(one(self.beside.is_up())),
+            None => layout.before_list(one(self.listing.reel.borrow().is_up())),
+        };
+        layout.before_wall(one(self.wall.borrow().is_up()))
     }
 
     fn layout_to(&self, w: i32, h: i32) -> Layout {
@@ -353,6 +361,8 @@ impl HoloStage {
         let slabs = slabs::Slabs::new(list, &slabs::LIST);
         let sheaf = slabs::Slabs::new(stack, &slabs::STACK);
         let listing = listing::Listing::new();
+        let beside = beside::Seat::new();
+        beside::keep_wheel(&beside.seat);
         let lamp = lamp::Lamp::new(arrow_button(""));
         let waves = waves::Waves::new(arrow_button(&i18n("Show only the scene")));
         let handle = gtk::Button::new();
@@ -405,6 +415,7 @@ impl HoloStage {
             mails.seat().upcast_ref(),
             strip.upcast_ref(),
             face.upcast_ref(),
+            beside.seat.upcast_ref(),
             deeper.upcast_ref(),
             nearer.upcast_ref(),
             browse.bar.upcast_ref(),
@@ -495,6 +506,7 @@ impl HoloStage {
             slabs,
             sheaf,
             listing,
+            beside,
             lamp,
             waves,
             wall: RefCell::default(),
@@ -541,7 +553,12 @@ impl HoloStage {
     fn layout(&self) -> Layout {
         let stage = &self.0.stage;
         let layout = self.0.scene.borrow().layout(stage.width().max(1) as f32, stage.height().max(1) as f32);
-        let layout = layout.before_list(self.0.listing.reel.borrow().shown()).before_wall(self.0.wall.borrow().shown());
+        let layout = if self.has_pane() {
+            layout.before_pane(self.0.beside.shown())
+        } else {
+            layout.before_list(self.0.listing.reel.borrow().shown())
+        };
+        let layout = layout.before_wall(self.0.wall.borrow().shown());
         layout.with_controls(self.0.shove.borrow().places(layout.controls()))
     }
 
@@ -691,6 +708,8 @@ impl HoloStage {
             let is = |w: Option<gtk::Widget>| w.as_ref() == Some(child);
             if child == inner.face.upcast_ref::<gtk::Widget>() || child == inner.ahead.upcast_ref::<gtk::Widget>() {
                 Some(at(layout.face()))
+            } else if child == inner.beside.seat.upcast_ref::<gtk::Widget>() {
+                Some(inner.beside.place(&layout))
             } else if child == inner.mails.seat().upcast_ref::<gtk::Widget>() {
                 Some(inner.mails.place())
             } else if child == inner.desk.upcast_ref::<gtk::Widget>() {
@@ -747,7 +766,8 @@ impl HoloStage {
                 // Under the sheet, or under the arrows where those are.
                 let foot = (layout.paper.y + layout.paper.h) as i32;
                 if (layout.deeper.y as i32) <= foot {
-                    return Some(gdk::Rectangle::new((w - wide) / 2, foot + 18, wide, 24));
+                    let middle = (layout.paper.x + layout.paper.w / 2.0) as i32;
+                    return Some(gdk::Rectangle::new(middle - wide / 2, foot + 18, wide, 24));
                 }
                 // There the Exit button is beside it.
                 let exit = close.upgrade().map_or(0, |c| c.measure(gtk::Orientation::Horizontal, -1).1);
@@ -825,7 +845,7 @@ impl HoloStage {
         }
         // On one of the two sheets with a widget on them the pointer is on
         // none of the stack's.
-        for sheet in [&self.0.face, &self.0.desk] {
+        for sheet in [&self.0.face, &self.0.desk, &self.0.beside.seat] {
             let motion = gtk::EventControllerMotion::new();
             let weak = Rc::downgrade(&self.0);
             motion.connect_enter(move |_, _, _| {
@@ -893,8 +913,15 @@ impl HoloStage {
             if inner.wall.borrow().is_up() {
                 return HoloStage(inner).wall_key(key);
             }
-            if HoloStage(inner.clone()).list_up() {
-                return HoloStage(inner).list_key(key);
+            let this = HoloStage(inner.clone());
+            if this.list_up() {
+                return this.list_key(key);
+            }
+            if this.is_for_beside(focus.as_ref(), key) {
+                return glib::Propagation::Proceed;
+            }
+            if key == gdk::Key::Escape && this.stow_beside() {
+                return glib::Propagation::Stop;
             }
             // With a reply beside it the message keeps the arrows.
             let writing = inner.desk.first_child().is_some();

@@ -194,6 +194,7 @@ impl AppModel {
             stage.lower_wall();
         }
         self.holo.up_front = up_front;
+        stage.set_beside(self.with_shelf(|s| s.has_beside()) == Some(true));
         self.sync_guest_wall(&stage);
         if self.with_shelf(|s| s.is_ready()) == Some(true) {
             stage.guest_ready();

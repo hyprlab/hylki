@@ -13,6 +13,7 @@ use gtk::{glib, graphene};
 use super::page::Page;
 use super::panel::ActionGroup;
 use super::scene::Key;
+use super::beside::Beside;
 use super::{HoloStage, State};
 use crate::ui::context_menu::MenuEntry;
 use crate::ui::reader_swap::ReaderSwap;
@@ -32,6 +33,8 @@ pub(crate) struct Lives {
     /// All of it hangs on the wall to begin with, where it is looked through
     /// rather than read.
     pub(crate) wall: bool,
+    /// What it has beside its sheet in the list's place, if not that.
+    pub(crate) beside: Option<Beside>,
     /// Which of them the list beside it has on screen, and where across a
     /// widget.
     pub(crate) rows: Rc<dyn Fn(&gtk::Widget) -> Vec<(Key, graphene::Rect)>>,
@@ -98,6 +101,10 @@ pub(crate) trait Shelved {
     /// The live widget shows all of what is open.
     fn is_ready(&self) -> bool {
         true
+    }
+    /// The pane beside the sheet has something to say that this does not.
+    fn has_beside(&self) -> bool {
+        false
     }
     /// The end of the list is near.
     fn want_more(&self) {}
@@ -198,7 +205,14 @@ impl HoloStage {
         inner.nearer.update_property(&[gtk::accessible::Property::Label(&lives.words[1])]);
         inner.actions.set_tooltip_text(Some(&lives.actions));
         let most = lives.most;
+        inner.beside.strike();
+        inner.beside.hold(lives.beside.as_ref().map(|b| &b.pane));
+        if lives.beside.is_some() {
+            // There is no list to leave as it came.
+            self.strike_reel();
+        }
         inner.lives.replace(lives);
+        inner.slabs.button.update_property(&[gtk::accessible::Property::Label(&self.list_name())]);
         let paper = self.layout_to().paper;
         inner.scene.borrow_mut().cut(most, paper.w / was.max(1.0));
         inner.empty.set(false);

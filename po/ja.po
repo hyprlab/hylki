@@ -4503,6 +4503,15 @@ msgstr "完了にする"
 msgid "Overdue"
 msgstr "期限切れ"
 
+#, fuzzy
+msgid "No Events"
+msgstr "新しい予定"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "予定をインポート"
+
 msgid "Loading the calendar list"
 msgstr "カレンダーの一覧を読み込み中"
 
@@ -4930,21 +4939,16 @@ msgid "Delete Calendar…"
 msgstr "カレンダーを削除…"
 
 #, fuzzy
-msgid "No Events"
-msgstr "新しい予定"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "予定をインポート"
-
-#, fuzzy
 msgid "Week {n}"
 msgstr "週"
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "メッセージの総数を表示する"
+
+#, fuzzy
+msgid "Events"
+msgstr "予定"
 
 msgid "Day"
 msgstr "日"

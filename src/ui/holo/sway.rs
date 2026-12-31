@@ -225,7 +225,7 @@ impl HoloStage {
         let inner = &self.0;
         let on = inner.state.get() == State::On;
         // Not while they go from where they were to where they will be.
-        let (flying, listing) = (inner.wall.borrow().flying(), self.list_flying());
+        let (flying, listing) = (inner.wall.borrow().flying(), self.list_flying() || inner.beside.flying());
         let buttons = inner.controls_there();
         let over = buttons.iter().position(|b| {
             on && b.is_sensitive() && b.can_target() && b.state_flags().contains(gtk::StateFlags::PRELIGHT)
@@ -237,7 +237,8 @@ impl HoloStage {
         };
         let says = match over {
             0 | 1 => self.way_name(self.ways()[over]),
-            2..=4 => views()[over - 2].clone(),
+            2 => self.list_name(),
+            3 | 4 => views()[over - 2].clone(),
             5 => inner.lamp.name(),
             _ => i18n("Show only the scene"),
         };

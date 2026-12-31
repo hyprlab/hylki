@@ -161,6 +161,7 @@ impl AppModel {
             words: [i18n("Next message"), i18n("Previous message")],
             actions: i18n("Show message actions"),
             wall: false,
+            beside: None,
             rows: std::rc::Rc::new(move |within| probe.rows(within)),
             cuts,
         };

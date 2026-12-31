@@ -4249,6 +4249,15 @@ msgstr "标记为已完成"
 msgid "Overdue"
 msgstr "已逾期"
 
+#, fuzzy
+msgid "No Events"
+msgstr "新事件"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "事件"
+
 msgid "Loading the calendar list"
 msgstr "正在加载日历列表"
 
@@ -4666,21 +4675,16 @@ msgid "Delete Calendar…"
 msgstr "删除日历…"
 
 #, fuzzy
-msgid "No Events"
-msgstr "新事件"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "事件"
-
-#, fuzzy
 msgid "Week {n}"
 msgstr "周"
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "显示邮件总数"
+
+#, fuzzy
+msgid "Events"
+msgstr "事件"
 
 msgid "Day"
 msgstr "日"

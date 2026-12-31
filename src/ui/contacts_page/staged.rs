@@ -128,6 +128,7 @@ impl Shelved for ContactsPage {
             words: [i18n("Next contact"), i18n("Previous contact")],
             actions: i18n("Show contact actions"),
             wall: false,
+            beside: None,
             rows: Rc::new(move |within| {
                 let (Some(rows), Some(list)) = (rows.upgrade(), within_list.upgrade()) else { return Vec::new() };
                 let Some(view) = list.compute_bounds(within).filter(|_| list.is_mapped()) else { return Vec::new() };

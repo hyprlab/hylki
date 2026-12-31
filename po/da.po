@@ -4577,6 +4577,16 @@ msgstr "Markér som læst"
 msgid "Overdue"
 msgstr ""
 
+#, fuzzy
+msgid "No Events"
+msgstr "Nye begivenheder"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importér begivenheder"
+msgstr[1] "Importér begivenheder"
+
 msgid "Loading the calendar list"
 msgstr "Indlæser kalenderlisten"
 
@@ -5021,22 +5031,16 @@ msgid "Delete Calendar…"
 msgstr "Slet kalender…"
 
 #, fuzzy
-msgid "No Events"
-msgstr "Nye begivenheder"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Importér begivenheder"
-msgstr[1] "Importér begivenheder"
-
-#, fuzzy
 msgid "Week {n}"
 msgstr "Uge"
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Vis samlet antal meddelelser"
+
+#, fuzzy
+msgid "Events"
+msgstr "Begivenhed"
 
 msgid "Day"
 msgstr "Dag"

@@ -4690,6 +4690,16 @@ msgid "Overdue"
 msgstr ""
 
 #, fuzzy
+msgid "No Events"
+msgstr "Nieuw evenement"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importeren in"
+msgstr[1] "Importeren in"
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Adresboeken zoeken…"
 
@@ -5207,22 +5217,16 @@ msgstr "Vernieuwen"
 msgid "Delete Calendar…"
 msgstr "Map verwijderen…"
 
-#, fuzzy
-msgid "No Events"
-msgstr "Nieuw evenement"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Importeren in"
-msgstr[1] "Importeren in"
-
 msgid "Week {n}"
 msgstr ""
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Toon bericht"
+
+#, fuzzy
+msgid "Events"
+msgstr "Nieuw evenement"
 
 msgid "Day"
 msgstr ""

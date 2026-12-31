@@ -4629,6 +4629,17 @@ msgstr "Označit jako dokončené"
 msgid "Overdue"
 msgstr "Po termínu"
 
+#, fuzzy
+msgid "No Events"
+msgstr "Nové události"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importovat události"
+msgstr[1] "Importovat události"
+msgstr[2] "Importovat události"
+
 msgid "Loading the calendar list"
 msgstr "Načítání seznamu kalendářů"
 
@@ -5084,23 +5095,16 @@ msgid "Delete Calendar…"
 msgstr "Smazat kalendář…"
 
 #, fuzzy
-msgid "No Events"
-msgstr "Nové události"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Importovat události"
-msgstr[1] "Importovat události"
-msgstr[2] "Importovat události"
-
-#, fuzzy
 msgid "Week {n}"
 msgstr "Týden"
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Zobrazit celkové počty zpráv"
+
+#, fuzzy
+msgid "Events"
+msgstr "Událost"
 
 msgid "Day"
 msgstr "Den"

@@ -26,6 +26,7 @@ use crate::ui::keymap::{keys_tooltip, Command, Shortcut};
 
 mod actions;
 mod agenda;
+mod beside;
 mod ctx;
 mod data;
 mod editor;
@@ -124,6 +125,9 @@ pub(crate) enum CalendarInput {
     QuickAdd(String),
     NewEvent,
     NewEventOn(NaiveDate),
+    /// In Holo Mode, the events beside the sheet came on screen, or are to.
+    FillBeside,
+    BringBeside,
     DeleteSelected,
     OpenSelected,
     Prefs(CalendarPrefs),
@@ -437,6 +441,8 @@ impl Component for CalendarPage {
             }
             CalendarInput::QuickAdd(text) => self.quick_add(&text, &sender),
             CalendarInput::NewEvent => self.new_event_now(&sender),
+            CalendarInput::FillBeside => self.fill_beside(),
+            CalendarInput::BringBeside => self.bring_beside(&sender),
             CalendarInput::NewEventOn(day) => self.new_event_on(day, &sender),
             CalendarInput::DeleteSelected => {
                 if self.ctx.borrow().selected.is_some() {
@@ -658,7 +664,9 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     main.set_content(Some(&toasts));
     main.set_hexpand(true);
     let beside = vec![sidebar_btn.upcast(), tasks_btn.clone().upcast()];
-    let staged = staged::Staged::new(root, &main, &views, beside, sender.input_sender().clone());
+    let events = beside::Events::new(ctx.clone(), sender.input_sender());
+    connect_keys(&events.root, sender, &search_bar);
+    let staged = staged::Staged::new(root, &main, &views, beside, events, sender.input_sender().clone());
     let phone = phone::PhoneBar::new(&header, &toggle, &main);
 
     connect_keys(staged.swap.host(), sender, &search_bar);
@@ -876,6 +884,7 @@ impl CalendarPage {
                 self.parts.agenda.set(&occs, first, n, (&empty.0, &empty.1), None);
             }
         }
+        self.fill_beside();
     }
 
     /// Days with something on them, and the color of their first event.

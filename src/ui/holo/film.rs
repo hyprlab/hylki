@@ -384,6 +384,7 @@ impl HoloStage {
             && scene.aside() == 0.0
             && !inner.wall.borrow().flying()
             && !self.list_flying()
+            && !inner.beside.flying()
             && inner.resized.get().is_none()
             && !self.relaxed()
     }
@@ -727,6 +728,7 @@ impl HoloStage {
             && on_top
             && !inner.wall.borrow().shows()
             && self.list_holds_front()
+            && !inner.beside.flying()
             && inner.scene.borrow().front_settled();
         let mut coming = false;
         if settled && !inner.empty.get() && inner.shown.get() < 1.0 {
@@ -771,7 +773,7 @@ impl HoloStage {
         let (drawn, browsing) = self.tick_wall(film);
         draw |= drawn;
         let (drawn, listing) = self.tick_list(film);
-        draw |= drawn;
+        draw |= drawn | self.tick_beside(film);
         if draw {
             inner.drawn.set(now);
             if let Some(area) = inner.area.borrow().as_ref() {

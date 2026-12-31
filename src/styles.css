@@ -3189,6 +3189,21 @@ scrolledwindow.merge-dialog-scroll {
   border-top: 1px solid alpha(currentColor, 0.08);
   margin-top: 6px;
 }
+/* The events beside the calendar's sheet in Holo Mode. */
+.calendar-beside-head {
+  padding: 18px 20px 10px 20px;
+}
+.calendar-beside-list {
+  background: none;
+  padding: 0 10px 14px 10px;
+}
+.calendar-beside-list > row {
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+.calendar-beside-day {
+  padding: 12px 0 2px 0;
+}
 /* The day panel's Open in Calendar beside each day (#791): no taller
    than the heading it sits by. */
 .calendar-agenda-day button.calendar-agenda-open {
@@ -3394,6 +3409,11 @@ window.code-toast-window {
 .holo-desk {
   background-color: @window_bg_color;
   border-radius: 18px;
+}
+.holo-beside {
+  background-color: @window_bg_color;
+  border-radius: 18px;
+  box-shadow: 0 14px 36px 2px rgba(0, 0, 0, 0.26);
 }
 .holo-arrow,
 .holo-arrow:hover,

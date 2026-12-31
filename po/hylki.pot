@@ -4204,6 +4204,14 @@ msgstr ""
 msgid "Overdue"
 msgstr ""
 
+msgid "No Events"
+msgstr ""
+
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Loading the calendar list"
 msgstr ""
 
@@ -4634,18 +4642,13 @@ msgstr ""
 msgid "Delete Calendar…"
 msgstr ""
 
-msgid "No Events"
-msgstr ""
-
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid "Week {n}"
 msgstr ""
 
 msgid "Show calendar actions"
+msgstr ""
+
+msgid "Events"
 msgstr ""
 
 msgid "Day"

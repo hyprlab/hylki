@@ -4681,6 +4681,16 @@ msgid "Overdue"
 msgstr ""
 
 #, fuzzy
+msgid "No Events"
+msgstr "Yeni Etkinlik"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Şuraya içe aktar"
+msgstr[1] "Şuraya içe aktar"
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Kişi defterleri aranıyor…"
 
@@ -5198,22 +5208,16 @@ msgstr "Yenile"
 msgid "Delete Calendar…"
 msgstr "Klasörü Sil…"
 
-#, fuzzy
-msgid "No Events"
-msgstr "Yeni Etkinlik"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Şuraya içe aktar"
-msgstr[1] "Şuraya içe aktar"
-
 msgid "Week {n}"
 msgstr ""
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "İletiyi Göster"
+
+#, fuzzy
+msgid "Events"
+msgstr "Yeni Etkinlik"
 
 msgid "Day"
 msgstr ""

@@ -75,6 +75,11 @@ const WITH_LIST: f32 = 1060.0;
 const BESIDE_HANDLE: f32 = 46.0;
 const BESIDE_LIST: f32 = 42.0;
 
+/// The least that is left of the front sheet beside a pane of its view's: with
+/// less room than that the pane lies over it.
+const WITH_PANE: f32 = 620.0;
+const BESIDE_PANE: f32 = 26.0;
+
 /// How wide the front sheet gets for a message: more would make lines too
 /// long to read.
 pub(crate) const MAIL_WIDE: f32 = 860.0;
@@ -214,6 +219,27 @@ impl Layout {
         if t > 0.0 {
             self.paper = if t >= 1.0 { to.paper } else { self.paper.lerp(&to.paper, t) };
             self.vanish.1 += (self.height / 2.0 - self.vanish.1) * t;
+        }
+        self
+    }
+
+    /// With a pane of the view's `t` of the way there, in the list's place: as
+    /// high as the front sheet, which ends at the right where it did and keeps
+    /// the stack behind it.
+    pub(super) fn before_pane(mut self, t: f32) -> Self {
+        let wide = (self.width * 0.22).clamp(280.0, 380.0).round();
+        let to = self.paper.x + self.paper.w;
+        let x = self.paper.x.max(BESIDE_HANDLE + wide + BESIDE_PANE).ceil();
+        self.split = self.width >= WIDE && to - x >= WITH_PANE;
+        if !self.split {
+            self.list = self.paper;
+            return self;
+        }
+        self.list = Rect::new(x - BESIDE_PANE - wide, self.paper.y, wide, self.paper.h);
+        if t > 0.0 {
+            let there = Rect::new(x, self.paper.y, to - x, self.paper.h);
+            self.vanish.0 += (there.x + there.w / 2.0 - self.paper.x - self.paper.w / 2.0) * t;
+            self.paper = if t >= 1.0 { there } else { self.paper.lerp(&there, t) };
         }
         self
     }
@@ -550,5 +576,23 @@ mod tests {
     fn a_sheet_is_gone_once_it_has_passed() {
         assert_eq!(pose_at(-1.0).alpha, 0.0);
         assert_eq!(pose_at(DEEPEST as f32).alpha, 0.0);
+    }
+
+    #[test]
+    fn a_pane_has_room_beside_the_sheet_or_lies_over_it() {
+        for w in [500.0, 700.0, 1100.0, 1280.0, 1400.0, 1920.0, 2560.0, 3840.0] {
+            let was = Layout::cut(w, 900.0, 1240.0);
+            let l = was.before_pane(1.0);
+            assert_eq!(l.controls(), was.controls(), "{w}");
+            if l.split {
+                assert!(l.list.x >= BESIDE_HANDLE && l.list.x + l.list.w + BESIDE_PANE <= l.paper.x, "{w}");
+                assert!(l.paper.w >= WITH_PANE && l.paper.x + l.paper.w == was.paper.x + was.paper.w, "{w}");
+                assert_eq!((l.list.y, l.list.h), (l.paper.y, l.paper.h));
+            } else {
+                assert_eq!((l.list, l.paper), (was.paper, was.paper), "{w}");
+            }
+        }
+        assert!(Layout::cut(1400.0, 900.0, 1240.0).before_pane(0.0).split);
+        assert_eq!(Layout::cut(1400.0, 900.0, 1240.0).before_pane(0.0).paper, Layout::cut(1400.0, 900.0, 1240.0).paper);
     }
 }

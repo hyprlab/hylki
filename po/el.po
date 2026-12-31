@@ -4737,6 +4737,16 @@ msgid "Overdue"
 msgstr ""
 
 #, fuzzy
+msgid "No Events"
+msgstr "Νέο συμβάν"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Εισαγωγή υπογραφής"
+msgstr[1] "Εισαγωγή υπογραφής"
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Αναζήτηση καταλόγων διευθύνσεων…"
 
@@ -5250,22 +5260,16 @@ msgstr "Ανανέωση"
 msgid "Delete Calendar…"
 msgstr "Διαγραφή φακέλου…"
 
-#, fuzzy
-msgid "No Events"
-msgstr "Νέο συμβάν"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Εισαγωγή υπογραφής"
-msgstr[1] "Εισαγωγή υπογραφής"
-
 msgid "Week {n}"
 msgstr ""
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Εμφάνιση στο μήνυμα"
+
+#, fuzzy
+msgid "Events"
+msgstr "Νέο συμβάν"
 
 msgid "Day"
 msgstr ""

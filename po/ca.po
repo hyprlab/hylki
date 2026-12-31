@@ -4761,6 +4761,16 @@ msgid "Overdue"
 msgstr ""
 
 #, fuzzy
+msgid "No Events"
+msgstr "Contacte nou"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importa una signatura"
+msgstr[1] "Importa una signatura"
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "S'estan cercant llibretes d'adreces…"
 
@@ -5276,22 +5286,16 @@ msgstr "Actualitza"
 msgid "Delete Calendar…"
 msgstr "Suprimeix la carpeta…"
 
-#, fuzzy
-msgid "No Events"
-msgstr "Contacte nou"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Importa una signatura"
-msgstr[1] "Importa una signatura"
-
 msgid "Week {n}"
 msgstr ""
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Mostra al missatge"
+
+#, fuzzy
+msgid "Events"
+msgstr "Contacte nou"
 
 msgid "Day"
 msgstr ""

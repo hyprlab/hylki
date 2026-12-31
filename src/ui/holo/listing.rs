@@ -71,6 +71,18 @@ impl Listing {
         }
     }
 
+    pub(super) fn is_wanted(&self) -> bool {
+        self.wanted.get()
+    }
+
+    pub(super) fn is_stowed(&self) -> bool {
+        self.stowed.get()
+    }
+
+    pub(super) fn stow(&self, stowed: bool) {
+        self.stowed.set(stowed);
+    }
+
     /// Beside the list, between that and the message.
     pub(super) fn bar_place(&self, layout: &Layout) -> gdk::Rectangle {
         let (_, wide, _, _) = self.bar.measure(gtk::Orientation::Horizontal, -1);
@@ -149,12 +161,15 @@ impl HoloStage {
     pub(super) fn begin_list(&self) {
         self.0.listing.stowed.set(true);
         self.0.listing.stows.set(None);
-        if self.0.listing.wanted.get() {
+        if self.0.listing.wanted.get() && !self.has_pane() {
             self.look_at_list();
         }
     }
 
     fn toggle_list(&self) {
+        if self.has_pane() {
+            return self.toggle_beside();
+        }
         let listing = &self.0.listing;
         if self.wall_up() {
             // From one to the other, whether the list was up before or not.
@@ -208,6 +223,7 @@ impl HoloStage {
         let column = self.column();
         let to = inner.state.get() == State::On
             && listing.wanted.get()
+            && !self.has_pane()
             && !inner.scene.borrow().writing
             && (column.split || !listing.stowed.get());
         if to == self.list_up() {
@@ -295,7 +311,8 @@ impl HoloStage {
         let on = inner.state.get() == State::On;
         self.sync_list();
         // The one of the three stands that shows how the messages do.
-        let (listed, rest) = (listing.reel.borrow().shown(), 1.0 - inner.wall.borrow().shown());
+        let listed = listing.reel.borrow().shown().max(inner.beside.shown());
+        let rest = 1.0 - inner.wall.borrow().shown();
         let mut swinging = false;
         for (slabs, up) in [(&inner.slabs, listed * rest), (&inner.sheaf, (1.0 - listed) * rest)] {
             let at = slabs.at.get().filter(|_| on);
@@ -567,10 +584,15 @@ impl HoloStage {
 
     /// The list is gone with the stage.
     pub(super) fn strike_list(&self) {
-        let listing = &self.0.listing;
-        *listing.reel.borrow_mut() = Reel::default();
+        self.strike_reel();
+        self.0.beside.strike();
         self.0.slabs.strike();
         self.0.sheaf.strike();
+    }
+
+    pub(super) fn strike_reel(&self) {
+        let listing = &self.0.listing;
+        *listing.reel.borrow_mut() = Reel::default();
         listing.bar.set_visible(false);
         listing.stows.set(None);
         listing.to_wall.set(false);

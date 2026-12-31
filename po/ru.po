@@ -4747,6 +4747,17 @@ msgid "Overdue"
 msgstr ""
 
 #, fuzzy
+msgid "No Events"
+msgstr "Новое событие"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Импортировать в"
+msgstr[1] "Импортировать в"
+msgstr[2] "Импортировать в"
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Ищем адресные книги…"
 
@@ -5280,23 +5291,16 @@ msgstr "Обновить"
 msgid "Delete Calendar…"
 msgstr "Удалить папку…"
 
-#, fuzzy
-msgid "No Events"
-msgstr "Новое событие"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Импортировать в"
-msgstr[1] "Импортировать в"
-msgstr[2] "Импортировать в"
-
 msgid "Week {n}"
 msgstr ""
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Показать сообщение"
+
+#, fuzzy
+msgid "Events"
+msgstr "Новое событие"
 
 msgid "Day"
 msgstr ""

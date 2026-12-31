@@ -162,7 +162,8 @@ impl Agenda {
     }
 }
 
-fn day_heading(day: NaiveDate, open: Option<&OpenDay>) -> gtk::ListBoxRow {
+/// What a list of events has over those of `day`.
+pub(super) fn day_label(day: NaiveDate) -> gtk::Label {
     let today = chrono::Local::now().date_naive();
     let text = if day == today {
         format!("{} · {}", i18n("Today"), long_day(day))
@@ -180,6 +181,11 @@ fn day_heading(day: NaiveDate, open: Option<&OpenDay>) -> gtk::ListBoxRow {
     if day == today {
         label.add_css_class("accent");
     }
+    label
+}
+
+fn day_heading(day: NaiveDate, open: Option<&OpenDay>) -> gtk::ListBoxRow {
+    let label = day_label(day);
     let row = gtk::ListBoxRow::new();
     row.set_activatable(false);
     row.set_selectable(false);
@@ -203,17 +209,14 @@ fn day_heading(day: NaiveDate, open: Option<&OpenDay>) -> gtk::ListBoxRow {
     row
 }
 
-/// One event, as the agenda, a search or a day's list shows it.
-/// With `times`, for the month view's day popover: the time column is as
-/// wide as the widest time in that group rather than a fixed width, and
-/// the title asks for no more than a popover's width, wrapping past it.
-pub(crate) fn event_row(
+/// What an event's row says of it.
+pub(super) fn event_line(
     ctx: &Shared,
     o: &Occ,
     on: Option<NaiveDate>,
     compact: bool,
     times: Option<&gtk::SizeGroup>,
-) -> gtk::ListBoxRow {
+) -> gtk::Box {
     let c = ctx.borrow();
     let color = c.color(o);
     let standing = c.standing(o);
@@ -297,8 +300,22 @@ pub(crate) fn event_row(
         icon.set_tooltip_text(Some(&i18n("Repeats")));
         hbox.append(&icon);
     }
+    hbox
+}
+
+/// One event, as the agenda, a search or a day's list shows it.
+/// With `times`, for the month view's day popover: the time column is as
+/// wide as the widest time in that group rather than a fixed width, and
+/// the title asks for no more than a popover's width, wrapping past it.
+pub(crate) fn event_row(
+    ctx: &Shared,
+    o: &Occ,
+    on: Option<NaiveDate>,
+    compact: bool,
+    times: Option<&gtk::SizeGroup>,
+) -> gtk::ListBoxRow {
     let row = gtk::ListBoxRow::new();
-    row.set_child(Some(&hbox));
+    row.set_child(Some(&event_line(ctx, o, on, compact, times)));
     let key = o.key.clone();
     let ctx2 = ctx.clone();
     let click = gtk::GestureClick::new();

@@ -10,6 +10,7 @@ use adw::prelude::*;
 use chrono::{Datelike, Duration, NaiveDate, Timelike, Weekday};
 use gtk::{gdk, glib};
 
+use super::beside::Events;
 use super::ctx::{self, add_months, fmt, long_day, month_of, month_year, week_number, week_of, Act};
 use super::{CalendarInput, CalendarOutput, CalendarPage};
 use crate::calendar::model::Occ;
@@ -17,7 +18,7 @@ use crate::calendar::prefs::View;
 use crate::calendar::time::{day_start, local_wall, Zones};
 use crate::i18n::{i18n, i18n_f, ni18n_f};
 use crate::ui::context_menu::MenuEntry;
-use crate::ui::holo::{key_of, mark_of, ActionGroup, Day, Event, Key, Leaf, Lives, Marks, Page, Period, Shape, Shelved};
+use crate::ui::holo::{key_of, mark_of, ActionGroup, Beside, Day, Event, Key, Leaf, Lives, Marks, Page, Period, Shape, Shelved};
 use crate::ui::reader_swap::ReaderSwap;
 
 /// How wide the calendar's sheets get.
@@ -27,6 +28,8 @@ const BEYOND: i32 = 6;
 
 pub(super) struct Staged {
     pub(super) swap: ReaderSwap,
+    /// What there is on it, one under the other, for beside it.
+    pub(super) events: Events,
     /// Where the view is otherwise.
     home: gtk::Box,
     input: relm4::Sender<CalendarInput>,
@@ -46,13 +49,14 @@ pub(super) struct Staged {
 
 impl Staged {
     /// Make `pane` one that can be taken along.
-    pub(super) fn new(home: &gtk::Box, pane: &adw::ToolbarView, views: &gtk::Stack, beside: Vec<gtk::Widget>, input: relm4::Sender<CalendarInput>) -> Self {
+    pub(super) fn new(home: &gtk::Box, pane: &adw::ToolbarView, views: &gtk::Stack, beside: Vec<gtk::Widget>, events: Events, input: relm4::Sender<CalendarInput>) -> Self {
         let swap = ReaderSwap::new();
         swap.host().set_hexpand(true);
         swap.set_pane(pane);
         home.append(swap.host());
         Self {
             swap,
+            events,
             home: home.clone(),
             input,
             beside,
@@ -211,6 +215,26 @@ impl CalendarPage {
         }
     }
 
+    /// The first day of the one in view, and all that its sheet has.
+    pub(super) fn days_in_view(&self) -> (NaiveDate, Vec<NaiveDate>) {
+        let first = self.first_of(self.anchor);
+        (first, self.days_from(first))
+    }
+
+    /// Something is to be beside the sheet that this does not say itself: not
+    /// so of what a search found, or of the days as a list.
+    pub(super) fn bring_beside(&self, sender: &relm4::ComponentSender<Self>) {
+        if !self.search.is_empty() {
+            let entry = self.parts.search_bar.child().and_then(|c| c.first_child());
+            if let Some(entry) = entry.and_downcast::<gtk::SearchEntry>() {
+                entry.set_text("");
+            }
+        }
+        if self.view == View::Agenda {
+            sender.input(CalendarInput::View(View::Month));
+        }
+    }
+
     /// What there is from `first` to `last`, as the view lists it.
     fn events(&self, first: NaiveDate, last: NaiveDate) -> Vec<Occ> {
         let (from, to) = (day_start(first), day_start(last + Duration::days(1)));
@@ -293,7 +317,8 @@ impl CalendarPage {
             View::Year => [String::new(), first.year().to_string()],
         };
         let short = match self.view {
-            View::Day | View::Week => week_name(first),
+            View::Day => name_of_week(first),
+            View::Week => week_name(first),
             _ => String::new(),
         };
         let empty = i18n("No Events");
@@ -319,7 +344,7 @@ impl CalendarPage {
 
     /// A sheet's name, which the view's own title is too short for where
     /// there are many of them.
-    fn title_of(&self, first: NaiveDate, last: NaiveDate) -> String {
+    pub(super) fn title_of(&self, first: NaiveDate, last: NaiveDate) -> String {
         match self.view {
             View::Day => long_day(first),
             View::Week => {
@@ -332,7 +357,14 @@ impl CalendarPage {
     }
 }
 
-fn week_name(day: NaiveDate) -> String {
+/// The week that begins with `first` is numbered by its Thursday, or one that
+/// begins on a Sunday would have the number of the week before.
+fn week_name(first: NaiveDate) -> String {
+    let thursday = first + Duration::days(i64::from((3 + 7 - first.weekday().num_days_from_monday()) % 7));
+    name_of_week(thursday)
+}
+
+fn name_of_week(day: NaiveDate) -> String {
     i18n_f("Week {n}", &[("n", &week_number(day).to_string())])
 }
 
@@ -346,9 +378,23 @@ impl Shelved for CalendarPage {
             words: [i18n("Next"), i18n("Previous")],
             actions: i18n("Show calendar actions"),
             wall: false,
+            beside: Some(Beside {
+                pane: self.staged.events.root.clone().upcast(),
+                name: i18n("Events"),
+                bring: {
+                    let input = self.staged.input.clone();
+                    Rc::new(move || {
+                        let _ = input.send(CalendarInput::BringBeside);
+                    })
+                },
+            }),
             rows: Rc::new(|_| Vec::new()),
             cuts: vec![self.staged.swap.host().clone().upcast::<gtk::Widget>().downgrade()],
         }
+    }
+
+    fn has_beside(&self) -> bool {
+        self.search.is_empty() && self.view != View::Agenda
     }
 
     fn staged(&self, on: bool, _seen: bool) {
@@ -395,7 +441,8 @@ impl Shelved for CalendarPage {
         }
         let first = self.first_of(self.anchor);
         match self.view {
-            View::Day | View::Week => week_name(first),
+            View::Day => name_of_week(first),
+            View::Week => week_name(first),
             View::Month | View::Agenda => first.year().to_string(),
             View::Year => String::new(),
         }
@@ -513,5 +560,13 @@ mod tests {
         assert_eq!(hours(d(2026, 6, 3), start, end), (22.5, 24.0));
         assert_eq!(hours(d(2026, 6, 4), start, end), (0.0, 24.0));
         assert_eq!(hours(d(2026, 6, 5), start, end), (0.0, 6.5));
+    }
+
+    #[test]
+    fn a_week_has_the_number_of_most_of_its_days() {
+        assert_eq!(week_name(d(2026, 12, 27)), name_of_week(d(2026, 12, 31)));
+        assert_eq!(week_name(d(2026, 12, 28)), name_of_week(d(2026, 12, 31)));
+        assert_eq!(week_name(d(2026, 12, 26)), name_of_week(d(2026, 12, 31)));
+        assert_eq!(week_name(d(2027, 1, 3)), name_of_week(d(2027, 1, 7)));
     }
 }

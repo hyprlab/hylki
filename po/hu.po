@@ -4837,6 +4837,16 @@ msgid "Overdue"
 msgstr ""
 
 #, fuzzy
+msgid "No Events"
+msgstr "Új névjegy"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Aláírás importálása"
+msgstr[1] "Aláírás importálása"
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Kulcs keresése ehhez: {addr}…"
 
@@ -5353,22 +5363,16 @@ msgstr "Frissítés"
 msgid "Delete Calendar…"
 msgstr "Mappa törlése…"
 
-#, fuzzy
-msgid "No Events"
-msgstr "Új névjegy"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Aláírás importálása"
-msgstr[1] "Aláírás importálása"
-
 msgid "Week {n}"
 msgstr ""
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Megjelenítés az üzenetben"
+
+#, fuzzy
+msgid "Events"
+msgstr "Új névjegy"
 
 msgid "Day"
 msgstr ""

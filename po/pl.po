@@ -4933,6 +4933,17 @@ msgid "Overdue"
 msgstr ""
 
 #, fuzzy
+msgid "No Events"
+msgstr "Nowy kontakt"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Importuj podpis"
+msgstr[1] "Importuj podpis"
+msgstr[2] "Importuj podpis"
+
+#, fuzzy
 msgid "Loading the calendar list"
 msgstr "Wyszukiwanie klucza dla adresu {addr}…"
 
@@ -5465,23 +5476,16 @@ msgstr "Odśwież"
 msgid "Delete Calendar…"
 msgstr "Usuń katalog…"
 
-#, fuzzy
-msgid "No Events"
-msgstr "Nowy kontakt"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Importuj podpis"
-msgstr[1] "Importuj podpis"
-msgstr[2] "Importuj podpis"
-
 msgid "Week {n}"
 msgstr ""
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Wyświetl w wiadomości"
+
+#, fuzzy
+msgid "Events"
+msgstr "Nowy kontakt"
 
 msgid "Day"
 msgstr ""

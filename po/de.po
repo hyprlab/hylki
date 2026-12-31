@@ -4624,6 +4624,16 @@ msgstr "Als erledigt markieren"
 msgid "Overdue"
 msgstr "Überfällig"
 
+#, fuzzy
+msgid "No Events"
+msgstr "Neue Termine"
+
+#, fuzzy
+msgid "{n} Event"
+msgid_plural "{n} Events"
+msgstr[0] "Termin"
+msgstr[1] "Termin"
+
 msgid "Loading the calendar list"
 msgstr "Kalenderliste wird geladen"
 
@@ -5072,22 +5082,16 @@ msgid "Delete Calendar…"
 msgstr "Kalender löschen…"
 
 #, fuzzy
-msgid "No Events"
-msgstr "Neue Termine"
-
-#, fuzzy
-msgid "{n} Event"
-msgid_plural "{n} Events"
-msgstr[0] "Termin"
-msgstr[1] "Termin"
-
-#, fuzzy
 msgid "Week {n}"
 msgstr "Woche"
 
 #, fuzzy
 msgid "Show calendar actions"
 msgstr "Gesamtzahl der Nachrichten anzeigen"
+
+#, fuzzy
+msgid "Events"
+msgstr "Termin"
 
 msgid "Day"
 msgstr "Tag"
