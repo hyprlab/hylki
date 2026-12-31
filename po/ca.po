@@ -8371,9 +8371,6 @@ msgstr ""
 "No s'ha trobat cap diccionari. A Flatpak, afegeix un idioma amb: flatpak "
 "config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Afegeix una paraula"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -8680,6 +8677,14 @@ msgstr ""
 msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
 "and Junk are hidden again."
+msgstr ""
+
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
 msgstr ""
 
 msgid ""
@@ -9181,6 +9186,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Paraules afegides"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9238,6 +9249,14 @@ msgstr "No s'ha pogut eliminar l'extensió"
 msgid "Could Not Restart Files"
 msgstr "No s'han pogut reiniciar els Fitxers"
 
+msgid "Add a word"
+msgstr "Afegeix una paraula"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Una altra font…"
 
@@ -9262,9 +9281,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Oblida aquesta paraula"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -10968,17 +10984,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -10988,7 +10993,7 @@ msgstr ""
 msgid "Returned receipts"
 msgstr ""
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 
 msgid "Keep in Inbox"
@@ -11005,12 +11010,6 @@ msgstr "Fes clic dret en una paraula per veure'n correccions."
 
 msgid "Languages"
 msgstr "Idiomes"
-
-msgid "Added words"
-msgstr "Paraules afegides"
-
-msgid "Applies after app restarts."
-msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Les converses marquen cada missatge a mesura que apareix a la vista."

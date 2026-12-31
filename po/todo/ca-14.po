@@ -14,6 +14,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "A count turns gray once you have looked at the folder."
+msgstr ""
+
+msgid "Show unified section"
+msgstr ""
+
 msgid "Snoozed"
 msgstr ""
 
@@ -35,6 +41,9 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid "Inside the Flatpak sandbox, links open through the desktop’s chooser. With “Ask each time”, it asks for a browser per link and can remember the answer."
 msgstr ""
 
@@ -46,6 +55,11 @@ msgstr ""
 
 msgid "Mail in the folders of a POP3 account, other than the inbox, is kept: it may no longer be on the server."
 msgstr ""
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
 
 #. Translators: words the settings search finds the Accounts page by,
 #. separated by spaces; keep "CardDAV", "CalDAV" and "LDAP".
@@ -311,16 +325,4 @@ msgid "✓ {email} added"
 msgstr ""
 
 msgid "✓ {email} connected and added"
-msgstr ""
-
-msgid "{email} (incoming server): {e}"
-msgstr ""
-
-msgid "{email} (outgoing server): {e}"
-msgstr ""
-
-msgid "✓ {email} signed in and added"
-msgstr ""
-
-msgid "Setting up takes about a minute."
 msgstr ""

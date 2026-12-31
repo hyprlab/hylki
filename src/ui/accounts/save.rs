@@ -48,7 +48,8 @@ impl AccountsWindow {
         sender: ComponentSender<Self>,
     ) {
         let form = &widgets.form;
-        let checked: [&gtk::Widget; 5] = [
+        let checked: [&gtk::Widget; 6] = [
+            form.email_row.upcast_ref(),
             form.host_row.upcast_ref(),
             form.user_row.upcast_ref(),
             form.pass_row.upcast_ref(),
@@ -113,9 +114,16 @@ impl AccountsWindow {
             // only the server made a missing password look like a wrong
             // host name.
             let smtp = account.smtp_separate;
+            // An OAuth account signs in with its address and shows no
+            // username row to mark.
+            let user_row: &gtk::Widget = if account.oauth {
+                form.email_row.upcast_ref()
+            } else {
+                form.user_row.upcast_ref()
+            };
             let missing: [(bool, &gtk::Widget); 5] = [
                 (account.imap_host.is_empty(), form.host_row.upcast_ref()),
-                (account.username.is_empty(), form.user_row.upcast_ref()),
+                (account.username.is_empty(), user_row),
                 (!password_ok, form.pass_row.upcast_ref()),
                 (
                     smtp && account.smtp_username.is_empty(),

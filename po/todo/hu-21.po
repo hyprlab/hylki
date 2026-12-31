@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
+msgstr ""
+
+msgid "This server does not store tags, so they are kept on this computer only."
+msgstr ""
+
+msgid "Could not tag messages: {e}"
+msgstr ""
+
+msgid "Could not update messages: {e}"
+msgstr ""
+
 msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
 msgstr ""
 
@@ -318,16 +330,4 @@ msgid "Show sensitivity label names"
 msgstr ""
 
 msgid "Shows a label’s name when a message gives only its ID."
-msgstr ""
-
-msgid "Also in the right-click menu of its Folders heading."
-msgstr ""
-
-msgid "Follows the server’s own markings unless you pick a folder. Nothing already on the server moves."
-msgstr ""
-
-msgid "Save a copy of replies in"
-msgstr ""
-
-msgid "For Gmail and others that file sent mail themselves."
 msgstr ""

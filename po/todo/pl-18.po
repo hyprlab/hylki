@@ -192,6 +192,12 @@ msgstr ""
 msgid "The account stays shared, but only for reading and preparing messages. Trash and Junk are hidden again."
 msgstr ""
 
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid "Send asks first when the message mentions one of these words and nothing is attached."
+msgstr ""
+
 msgid "Accounts, preferences, filters, tags and layout, in one file. Passwords, OAuth client secrets and OpenPGP keys are not included."
 msgstr ""
 
@@ -307,10 +313,4 @@ msgid "Recognize verification codes"
 msgstr ""
 
 msgid "Mail is read on this computer. Nothing is sent anywhere."
-msgstr ""
-
-msgid "Always notify about codes"
-msgstr ""
-
-msgid "Even with desktop notifications off."
 msgstr ""

@@ -8746,9 +8746,6 @@ msgstr ""
 "Não foram encontrados dicionários. No Flatpak, adicione um idioma com: "
 "flatpak config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Adicionar uma palavra"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9066,6 +9063,16 @@ msgid ""
 msgstr ""
 "A conta continua partilhada, mas apenas para leitura e preparação de "
 "mensagens. Lixo e Lixo eletrónico voltam a ficar ocultos."
+
+msgid "Attachment Reminder"
+msgstr "Lembrete de anexo"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Ao enviar, pede confirmação se a mensagem contiver uma destas palavras e não "
+"tiver anexos."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9578,6 +9585,12 @@ msgstr "Desativado quando a disposição clássica está ativa"
 msgid "Disabled when standard layout is enabled"
 msgstr "Desativado quando a disposição padrão está ativa"
 
+msgid "Added Words"
+msgstr "Palavras adicionadas"
+
+msgid "Applies after app restarts."
+msgstr "Aplica-se depois de reiniciar a aplicação."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9640,6 +9653,14 @@ msgstr "Não foi possível remover a extensão"
 msgid "Could Not Restart Files"
 msgstr "Não foi possível reiniciar a aplicação Ficheiros"
 
+msgid "Add a word"
+msgstr "Adicionar uma palavra"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Outro tipo de letra…"
 
@@ -9669,9 +9690,6 @@ msgstr "livro de endereços vCard"
 
 msgid "System language ({language})"
 msgstr "Idioma do sistema ({language})"
-
-msgid "Forget this word"
-msgstr "Esquecer esta palavra"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11459,19 +11477,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Perguntar antes de enviar sem assunto"
 
-msgid "Attachment Reminder"
-msgstr "Lembrete de anexo"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Ao enviar, pede confirmação se a mensagem contiver uma destas palavras e não "
-"tiver anexos."
-
-msgid "Words, separated by commas"
-msgstr "Palavras separadas por vírgulas"
-
 msgid "Read Receipts"
 msgstr "Confirmações de leitura"
 
@@ -11481,7 +11486,7 @@ msgstr "Pedir confirmações de leitura"
 msgid "Returned receipts"
 msgstr "Confirmações recebidas"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr "A mensagem enviada mostra quem a leu e a confirmação fica aqui."
 
 msgid "Keep in Inbox"
@@ -11498,12 +11503,6 @@ msgstr "Clique com o botão direito numa palavra para ver correções."
 
 msgid "Languages"
 msgstr "Idiomas"
-
-msgid "Added words"
-msgstr "Palavras adicionadas"
-
-msgid "Applies after app restarts."
-msgstr "Aplica-se depois de reiniciar a aplicação."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr ""

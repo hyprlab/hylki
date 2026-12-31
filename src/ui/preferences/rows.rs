@@ -25,19 +25,6 @@ pub(super) fn widen_page(page: &gtk::Widget, max: i32) {
     }
 }
 
-/// Depth-first search for widgets with the given name under `root`.
-pub(super) fn collect_named(root: &gtk::Widget, name: &str, out: &mut Vec<gtk::Widget>) {
-    if root.widget_name() == name {
-        out.push(root.clone());
-        return;
-    }
-    let mut child = root.first_child();
-    while let Some(c) = child {
-        collect_named(&c, name, out);
-        child = c.next_sibling();
-    }
-}
-
 /// Addresses on one domain differ at the front and share the end, so the
 /// libadwaita default, which cuts the end off, left every choice reading
 /// "Jane Doe <jane.doe@exam…" (#261). The selected value shows the address

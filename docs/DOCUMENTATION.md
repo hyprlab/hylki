@@ -729,6 +729,14 @@ sign-in run in a window of Hylki's instead of the browser, so the answer
 can be caught; that window keeps nothing once it closes. Evolution's
 registration is `20460e5d-ce91-49af-a3a5-70b6be7486d1` with that redirect.
 
+An organization that has approved an app for IMAP and SMTP, and not for
+Graph, works through **Custom (OAuth)…** instead: the app's client ID, the
+servers `outlook.office365.com` (993) and `smtp.office365.com` (587), the two
+endpoints `https://login.microsoftonline.com/common/oauth2/v2.0/authorize` and
+`https://login.microsoftonline.com/common/oauth2/v2.0/token`, and the scopes
+`https://outlook.office.com/IMAP.AccessAsUser.All https://outlook.office.com/SMTP.Send offline_access`.
+The name and address are the ones typed on the account's page.
+
 An organization whose Conditional Access lets only a managed device sign in
 refuses that window and any browser but its own. On a computer enrolled with
 Microsoft's identity broker (`microsoft-identity-broker` from Intune, or
@@ -1395,6 +1403,7 @@ answered in it as in the Day view.
 
 The header switches between **Day**, **Week**, **Month**, **Year** and
 **List**, and **Today**, the arrows and the keys below move through them.
+In Month a notch of the mouse wheel or a swipe on a touchpad turns one month.
 The calendar button in the header opens the calendars, grouped by account,
 each with a check that shows or hides it here; the button is tinted while
 any is hidden, and **Show All** brings them back. With the account rail
@@ -1975,12 +1984,14 @@ When what you wrote mentions an attachment and nothing is attached,
 or forward and the signature are not looked at, and a file uploaded to the
 cloud or a picture put in the text counts as an attachment.
 
-**Settings → Composing → Attachment Reminder** lists the words looked for,
-separated by commas. A word in the message counts when it starts with one
+**Settings → Composing → Attachment Reminder** has the words looked for,
+folded under a row that counts them. **Add a word** takes one, or several
+separated by commas, and the × on a word removes it. A word in the message counts when it starts with one
 of them, whatever its case: "attach" covers "attached" and "attachment",
-"allegat" covers "allegato" and "allegati". The default list covers the
-languages Hylki is translated into; the button beside the list puts it
-back. An empty list never asks.
+"allegat" covers "allegato" and "allegati". A Chinese or Japanese word
+counts anywhere in the text. The default list covers the languages Hylki
+is translated into; the button above the list puts it back. An empty
+list never asks.
 
 ### Snoozing mail
 
@@ -2297,9 +2308,11 @@ The **Spelling Language** submenu at the bottom of the body's right-click
 menu has the same choices, ticked as they stand. A choice made there is
 saved as the setting and applies to every open composer at once.
 
-A word added under **Added words** goes into the first chosen language's
-word list. The subject accepts it at once, and the message body after a
-restart.
+**Settings → Composing → Added Words** has the words you added, there or
+with **Learn Spelling** in the composer, folded under a row that counts them. **Add a word** takes one, or
+several separated by commas, and the × on a word removes it. A new word
+goes into the first chosen language's word list. The subject accepts it at
+once, and the message body after a restart.
 
 ### Grammar checking
 

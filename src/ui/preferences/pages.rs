@@ -11,6 +11,7 @@
 
 mod appearance;
 mod assistants;
+mod attachment_words;
 mod backup;
 mod composing;
 mod conversations;
@@ -21,7 +22,9 @@ mod list;
 mod privacy;
 mod reading;
 mod sidebar;
+mod spell_words;
 mod system;
+mod word_chips;
 
 pub(super) use appearance::AppearancePage;
 pub(super) use assistants::AssistantsPage;

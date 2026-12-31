@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Ask before switching to plain text"
+msgstr ""
+
+msgid "Only when formatting, images or links would be removed."
+msgstr ""
+
+msgid "Right-clicking the editor offers both either way."
+msgstr ""
+
+msgid "Shift+Return does the other."
+msgstr ""
+
 msgid "Replies and Signatures"
 msgstr ""
 
@@ -59,15 +71,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid "Send asks first when the message mentions one of these words and nothing is attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -77,7 +80,7 @@ msgstr ""
 msgid "Returned receipts"
 msgstr ""
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 
 msgid "Keep in Inbox"
@@ -87,9 +90,6 @@ msgid "Right-click a word for corrections."
 msgstr ""
 
 msgid "Languages"
-msgstr ""
-
-msgid "Applies after app restarts."
 msgstr ""
 
 msgid "Conversations mark each message as it comes into view."

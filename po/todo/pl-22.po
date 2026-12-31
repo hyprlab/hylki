@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Display name"
+msgstr ""
+
+msgid "Incoming protocol"
+msgstr ""
+
+msgid "SMTP server (optional)"
+msgstr ""
+
+msgid "SMTP port (default 587)"
+msgstr ""
+
 msgid "Sign in with an API token"
 msgstr ""
 
@@ -309,16 +321,4 @@ msgid "Always collapsed"
 msgstr ""
 
 msgid "Always expanded"
-msgstr ""
-
-msgid "Ask before switching to plain text"
-msgstr ""
-
-msgid "Only when formatting, images or links would be removed."
-msgstr ""
-
-msgid "Right-clicking the editor offers both either way."
-msgstr ""
-
-msgid "Shift+Return does the other."
 msgstr ""

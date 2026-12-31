@@ -19,7 +19,7 @@ mod tokens;
 
 pub(crate) use flow::{microsoft_prompt, open_uri, run_flow, run_flow_as, run_flow_at, Authorization};
 pub(crate) use tokens::{
-    exchange_code, microsoft_whoami, refresh_access_token, refresh_access_token_as, RefreshError,
+    exchange_code, finish_sign_in, refresh_access_token, refresh_access_token_as, RefreshError,
 };
 
 // Built-in OAuth client credentials.

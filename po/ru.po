@@ -8589,9 +8589,6 @@ msgstr ""
 "Словари не найдены. В Flatpak добавьте язык с помощью: Flatpak config --set "
 "extra-languages <код>"
 
-msgid "Add a word"
-msgstr "Добавить слово"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -8899,6 +8896,16 @@ msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
 "and Junk are hidden again."
 msgstr ""
+
+msgid "Attachment Reminder"
+msgstr "Напоминание о вложении"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Отправить сначала спрашивает, когда в сообщении упоминается одно из этих "
+"слов и ничего не прикреплено."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9403,6 +9410,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Добавленные слова"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9459,6 +9472,15 @@ msgstr "Не удалось удалить расширение"
 msgid "Could Not Restart Files"
 msgstr "Не удалось перезапустить «Файлы»"
 
+msgid "Add a word"
+msgstr "Добавить слово"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Other Font…"
 msgstr "Другой шрифт…"
 
@@ -9483,9 +9505,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Удалить это слово"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11207,19 +11226,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr "Напоминание о вложении"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Отправить сначала спрашивает, когда в сообщении упоминается одно из этих "
-"слов и ничего не прикреплено."
-
-msgid "Words, separated by commas"
-msgstr "Слова, разделенные запятыми"
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -11229,7 +11235,7 @@ msgstr "Запрашивать уведомления о прочтении"
 msgid "Returned receipts"
 msgstr "Возвращенные квитанции"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "В отправленной почте видно, кто прочитал письмо; уведомления приходят сюда."
 
@@ -11247,12 +11253,6 @@ msgstr "Щелкните правой кнопкой мыши слово, что
 
 msgid "Languages"
 msgstr "Языки"
-
-msgid "Added words"
-msgstr "Добавленные слова"
-
-msgid "Applies after app restarts."
-msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr ""

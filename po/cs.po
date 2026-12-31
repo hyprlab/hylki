@@ -8733,9 +8733,6 @@ msgstr ""
 "Nebyly nalezeny žádné slovníky. Ve Flatpaku přidejte jazyk příkazem: flatpak "
 "config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Přidat slovo"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9050,6 +9047,16 @@ msgid ""
 msgstr ""
 "Účet zůstane sdílený, ale pouze pro čtení a přípravu zpráv. Koš a Nevyžádaná "
 "pošta budou opět skryté."
+
+msgid "Attachment Reminder"
+msgstr "Připomenutí přílohy"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Před odesláním se aplikace zeptá, pokud zpráva obsahuje některé z těchto "
+"slov a nic není připojeno."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9553,6 +9560,12 @@ msgstr "Zakázáno při zapnutém klasickém rozvržení"
 msgid "Disabled when standard layout is enabled"
 msgstr "Zakázáno při zapnutém standardním rozvržení"
 
+msgid "Added Words"
+msgstr "Přidaná slova"
+
+msgid "Applies after app restarts."
+msgstr "Projeví se po restartování aplikace."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9611,6 +9624,15 @@ msgstr "Rozšíření se nepodařilo odebrat"
 msgid "Could Not Restart Files"
 msgstr "Aplikaci Soubory se nepodařilo restartovat"
 
+msgid "Add a word"
+msgstr "Přidat slovo"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Other Font…"
 msgstr "Jiné písmo…"
 
@@ -9639,9 +9661,6 @@ msgstr "adresář vCard"
 
 msgid "System language ({language})"
 msgstr "Jazyk systému ({language})"
-
-msgid "Forget this word"
-msgstr "Zapomenout toto slovo"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11393,19 +11412,6 @@ msgstr "Oznámení nabídne zprávu vrátit. Ctrl+Z funguje v obou případech."
 msgid "Ask before sending without a subject"
 msgstr "Zeptat se před odesláním bez předmětu"
 
-msgid "Attachment Reminder"
-msgstr "Připomenutí přílohy"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Před odesláním se aplikace zeptá, pokud zpráva obsahuje některé z těchto "
-"slov a nic není připojeno."
-
-msgid "Words, separated by commas"
-msgstr "Slova oddělená čárkami"
-
 msgid "Read Receipts"
 msgstr "Potvrzení o přečtení"
 
@@ -11415,7 +11421,7 @@ msgstr "Vyžadovat potvrzení o přečtení"
 msgid "Returned receipts"
 msgstr "Vrácená potvrzení"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Odeslaná pošta zobrazuje, kdo si zprávu přečetl; potvrzení se uloží sem."
 
@@ -11433,12 +11439,6 @@ msgstr "Kliknutím pravým tlačítkem na slovo zobrazíte návrhy oprav."
 
 msgid "Languages"
 msgstr "Jazyky"
-
-msgid "Added words"
-msgstr "Přidaná slova"
-
-msgid "Applies after app restarts."
-msgstr "Projeví se po restartování aplikace."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "V konverzacích se každá zpráva označí, jakmile se zobrazí."

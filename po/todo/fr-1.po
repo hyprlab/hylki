@@ -119,6 +119,11 @@ msgstr ""
 msgid "Expand All Groups"
 msgstr ""
 
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
 msgstr ""
 

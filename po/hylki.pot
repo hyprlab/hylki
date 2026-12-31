@@ -8140,9 +8140,6 @@ msgid ""
 "extra-languages <code>"
 msgstr ""
 
-msgid "Add a word"
-msgstr ""
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -8445,6 +8442,14 @@ msgstr ""
 msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
 "and Junk are hidden again."
+msgstr ""
+
+msgid "Attachment Reminder"
+msgstr ""
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
 msgstr ""
 
 msgid ""
@@ -8933,6 +8938,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr ""
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -8986,6 +8997,14 @@ msgstr ""
 msgid "Could Not Restart Files"
 msgstr ""
 
+msgid "Add a word"
+msgstr ""
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr ""
 
@@ -9009,9 +9028,6 @@ msgid "address book vCard"
 msgstr ""
 
 msgid "System language ({language})"
-msgstr ""
-
-msgid "Forget this word"
 msgstr ""
 
 msgid "The picture could not be read."
@@ -10667,17 +10683,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -10687,7 +10692,7 @@ msgstr ""
 msgid "Returned receipts"
 msgstr ""
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 
 msgid "Keep in Inbox"
@@ -10703,12 +10708,6 @@ msgid "Right-click a word for corrections."
 msgstr ""
 
 msgid "Languages"
-msgstr ""
-
-msgid "Added words"
-msgstr ""
-
-msgid "Applies after app restarts."
 msgstr ""
 
 msgid "Conversations mark each message as it comes into view."

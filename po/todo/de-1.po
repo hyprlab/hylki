@@ -1,0 +1,23 @@
+# German translations for Hylki.
+# This file is distributed under the same license as the Hylki package.
+# Samuel Edlmeier <samuel.edlmeier@gmx.net>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hylki\n"
+"Report-Msgid-Bugs-To: https://github.com/hyprlab/hylki/issues\n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: 2026-12-24 14:25+0100\n"
+"Last-Translator: Samuel Edlmeier <samuel.edlmeier@gmx.net>\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Gtranslator 50.0\n"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""

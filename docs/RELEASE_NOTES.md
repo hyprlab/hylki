@@ -2,6 +2,24 @@
 
 Hylki (formerly Vireo) is a GNOME-native email client built with Rust and libadwaita for Wayland desktops. Privacy-first: no telemetry, remote content blocked by default, and credentials kept in the system keyring.
 
+## What's new in 2.4.0-beta.7
+
+### New features:
+
+- The attachment reminder in Czech, Danish, Turkish, Japanese and Chinese
+- The attachment reminder's words as a list to add to and remove from
+- The spell checker's added words in the same kind of list
+
+### Fixes:
+
+- mail with attachments downloaded twice by @madmoh - (#906)
+- some attachments in a conversation not shown
+- Custom (OAuth) not signing in to Microsoft 365 over IMAP - (#917)
+- a custom Google account losing its client ID
+- Save doing nothing on a custom account with no email address
+- a touchpad swipe skipping months in the calendar - (#920)
+- German words the attachment reminder missed - (#919)
+
 ## What's new in 2.4.0-beta.6
 
 ### New features:

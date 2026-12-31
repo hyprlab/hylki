@@ -14,6 +14,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
+msgstr ""
+
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
+msgid "No calendars were found on {name} yet."
+msgstr ""
+
+msgid "Found {n} calendar on {name}"
+msgid_plural "Found {n} calendars on {name}"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "CalDAV Server"
 msgstr ""
 
@@ -109,15 +123,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid "Send asks first when the message mentions one of these words and nothing is attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -127,13 +132,10 @@ msgstr ""
 msgid "Returned receipts"
 msgstr ""
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 
 msgid "Keep in Inbox"
-msgstr ""
-
-msgid "Applies after app restarts."
 msgstr ""
 
 msgid "Mark as read when moved to Trash"

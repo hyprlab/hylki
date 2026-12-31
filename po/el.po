@@ -8913,9 +8913,6 @@ msgstr ""
 "Δεν βρέθηκαν λεξικά. Στο Flatpak, προσθέστε μια γλώσσα με την εντολή: "
 "flatpak config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Προσθήκη λέξης"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -9249,6 +9246,16 @@ msgid ""
 msgstr ""
 "Ο λογαριασμός παραμένει προσβάσιμος στους πράκτορες, αλλά μόνο για ανάγνωση "
 "και προετοιμασία μηνυμάτων. Ο Κάδος και τα Ανεπιθύμητα αποκρύπτονται ξανά."
+
+msgid "Attachment Reminder"
+msgstr "Υπενθύμιση συνημμένου"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Πριν από την αποστολή, εμφανίζεται ερώτηση όταν το μήνυμα περιέχει μία από "
+"αυτές τις λέξεις και δεν υπάρχει συνημμένο."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9779,6 +9786,12 @@ msgstr "Απενεργοποιείται όταν είναι ενεργοποι�
 msgid "Disabled when standard layout is enabled"
 msgstr "Απενεργοποιείται όταν είναι ενεργοποιημένη η τυπική διάταξη"
 
+msgid "Added Words"
+msgstr "Λέξεις που προστέθηκαν"
+
+msgid "Applies after app restarts."
+msgstr "Εφαρμόζεται μετά την επανεκκίνηση της εφαρμογής."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9847,6 +9860,14 @@ msgstr "Δεν ήταν δυνατή η αφαίρεση της επέκταση
 msgid "Could Not Restart Files"
 msgstr "Δεν ήταν δυνατή η επανεκκίνηση των Αρχείων"
 
+msgid "Add a word"
+msgstr "Προσθήκη λέξης"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Άλλη γραμματοσειρά…"
 
@@ -9875,9 +9896,6 @@ msgstr "κατάλογος διευθύνσεων vCard"
 
 msgid "System language ({language})"
 msgstr "Γλώσσα συστήματος ({language})"
-
-msgid "Forget this word"
-msgstr "Να ξεχαστεί αυτή η λέξη"
 
 msgid "The picture could not be read."
 msgstr "Δεν ήταν δυνατή η ανάγνωση της εικόνας."
@@ -11700,19 +11718,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Ερώτηση πριν από την αποστολή χωρίς θέμα"
 
-msgid "Attachment Reminder"
-msgstr "Υπενθύμιση συνημμένου"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Πριν από την αποστολή, εμφανίζεται ερώτηση όταν το μήνυμα περιέχει μία από "
-"αυτές τις λέξεις και δεν υπάρχει συνημμένο."
-
-msgid "Words, separated by commas"
-msgstr "Λέξεις, διαχωρισμένες με κόμμα"
-
 msgid "Read Receipts"
 msgstr "Επιβεβαιώσεις ανάγνωσης"
 
@@ -11722,7 +11727,7 @@ msgstr "Αίτημα επιβεβαιώσεων ανάγνωσης"
 msgid "Returned receipts"
 msgstr "Επιβεβαιώσεις που ελήφθησαν"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Τα απεσταλμένα μηνύματα εμφανίζουν ποιος τα διάβασε· η επιβεβαίωση "
 "αποθηκεύεται εδώ."
@@ -11741,12 +11746,6 @@ msgstr "Κάντε δεξί κλικ σε μια λέξη για διορθώσ�
 
 msgid "Languages"
 msgstr "Γλώσσες"
-
-msgid "Added words"
-msgstr "Λέξεις που προστέθηκαν"
-
-msgid "Applies after app restarts."
-msgstr "Εφαρμόζεται μετά την επανεκκίνηση της εφαρμογής."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Οι συζητήσεις σημειώνουν κάθε μήνυμα ως αναγνωσμένο καθώς εμφανίζεται."

@@ -9,8 +9,8 @@ use crate::models::Message;
 use crate::worker::imap::connect::connect_and_list;
 use crate::worker::imap::retry::load_raw_retry;
 use crate::worker::imap::{ImapSession, PREFETCH_BODY_LIMIT, PREFETCH_LIMIT};
-use crate::worker::render::attachments::attachments_of;
-use crate::worker::{render_raw, WorkerEvent};
+use crate::worker::render::render_with_attachments;
+use crate::worker::WorkerEvent;
 
 /// Messages the attachment prefetch has already tried this session, as
 /// (account, folder path, uid). A message the prefetch cannot finish — OpenPGP
@@ -72,8 +72,8 @@ pub(super) async fn run_one_prefetch(
                     emit(WorkerEvent::Status(prefetch_status(prefetch.len())));
                     return;
                 }
-                let (body, check, _) = render_raw(&raw, Some(&account.email));
-                let (attachments, _) = attachments_of(&raw);
+                let (body, check, attachments) =
+                    render_with_attachments(&raw, Some(&account.email));
                 emit(WorkerEvent::SenderChecked {
                     path: path.to_string(),
                     message_id: uid,
@@ -202,6 +202,7 @@ pub(super) fn queue_attachment_prefetch(
 /// cache is warm and clicking the message renders instantly with no round-trip.
 pub(super) async fn run_one_body_prefetch(
     queue: &mut std::collections::VecDeque<(String, u32)>,
+    attachments: &mut std::collections::VecDeque<(String, u32)>,
     session: &mut Option<ImapSession>,
     account: &AccountConfig,
     account_id: u32,
@@ -249,6 +250,15 @@ pub(super) async fn run_one_body_prefetch(
         return;
     };
     {
+        // Both queues fetch the whole message, so files queued for download
+        // come out of this read. Any others wait until they are asked for.
+        let pending = attachments
+            .iter()
+            .position(|(p, u)| p == &path && *u == uid);
+        if let Some(i) = pending {
+            attachments.remove(i);
+            note_attachment_prefetch_tried(account_id, &path, uid);
+        }
         // Encrypted and OpenPGP mail (#133) is left for an explicit open: nothing of it is
         // cached or pushed ahead, and rendering it here would decrypt in the
         // background — a passphrase prompt out of nowhere.
@@ -256,11 +266,16 @@ pub(super) async fn run_one_body_prefetch(
             emitted.insert((path, uid));
             return;
         }
-        let (body, check, has_attachments) = render_raw(&raw, Some(&account.email));
+        let (body, check, files) = render_with_attachments(&raw, Some(&account.email));
+        let has_attachments = !files.is_empty();
         if let Some(c) = cache {
             c.save_body(account_id, &path, uid, &body);
             c.save_sender_check(account_id, &path, uid, &check);
             c.set_has_attachment(account_id, &path, uid, has_attachments);
+            if pending.is_some() && !c.attachments_checked(account_id, &path, uid) {
+                c.save_attachments(account_id, &path, uid, &files);
+                c.mark_attachments_checked(account_id, &path, uid);
+            }
         }
         emit(WorkerEvent::Body {
             message_id: uid,
@@ -276,6 +291,11 @@ pub(super) async fn run_one_body_prefetch(
         // paperclip corrects itself before the message is ever opened.
         if has_attachments {
             emit(WorkerEvent::HasAttachments {
+                path: path.to_string(),
+                message_id: uid,
+            });
+        } else if pending.is_some() {
+            emit(WorkerEvent::NoAttachments {
                 path: path.to_string(),
                 message_id: uid,
             });

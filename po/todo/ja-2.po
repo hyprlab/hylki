@@ -95,6 +95,10 @@ msgstr ""
 msgid "Expand All Groups"
 msgstr ""
 
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+
 msgid "Setting up takes about a minute."
 msgstr ""
 

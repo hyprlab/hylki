@@ -8497,9 +8497,6 @@ msgstr ""
 "Geen woordenboeken gevonden. Gebruik dit commando om in Flatpak een taal toe "
 "te voegen: flatpak config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Voeg een woord toe"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -8809,6 +8806,16 @@ msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
 "and Junk are hidden again."
 msgstr ""
+
+msgid "Attachment Reminder"
+msgstr "Herinnering bijlage"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Verzenden vraagt eerst wanneer het bericht een van deze woorden vermeldt en "
+"er niets bijgevoegd is."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9317,6 +9324,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Woorden toegevoegd"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9374,6 +9387,14 @@ msgstr "Kan de extensie niet verwijderen"
 msgid "Could Not Restart Files"
 msgstr "Kan bestanden niet opnieuw opstarten"
 
+msgid "Add a word"
+msgstr "Voeg een woord toe"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Ander lettertype…"
 
@@ -9398,9 +9419,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Vergeet dit woord"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11117,19 +11135,6 @@ msgstr "Een bericht biedt het bericht terug. Ctrl+Z werkt in beide richtingen."
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr "Herinnering bijlage"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Verzenden vraagt eerst wanneer het bericht een van deze woorden vermeldt en "
-"er niets bijgevoegd is."
-
-msgid "Words, separated by commas"
-msgstr "Woorden, gescheiden door komma's"
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -11139,7 +11144,7 @@ msgstr "Vraag leesbevestigingen aan"
 msgid "Returned receipts"
 msgstr "Geretourneerde bonnen"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Verzonden e-mail laat zien wie deze heeft gelezen; de bon gaat hierheen."
 
@@ -11157,12 +11162,6 @@ msgstr "Klik met de rechtermuisknop op een woord voor correcties."
 
 msgid "Languages"
 msgstr "Talen"
-
-msgid "Added words"
-msgstr "Woorden toegevoegd"
-
-msgid "Applies after app restarts."
-msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Gesprekken markeren elk bericht zodra het in beeld komt."

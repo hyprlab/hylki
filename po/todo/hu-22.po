@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Also in the right-click menu of its Folders heading."
+msgstr ""
+
+msgid "Follows the server’s own markings unless you pick a folder. Nothing already on the server moves."
+msgstr ""
+
+msgid "Save a copy of replies in"
+msgstr ""
+
+msgid "For Gmail and others that file sent mail themselves."
+msgstr ""
+
 msgid "Hidden folders are not synced. Hide one from its right-click menu in the sidebar."
 msgstr ""
 
@@ -239,15 +251,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr ""
-
-msgid "Send asks first when the message mentions one of these words and nothing is attached."
-msgstr ""
-
-msgid "Words, separated by commas"
-msgstr ""
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -257,7 +260,7 @@ msgstr ""
 msgid "Returned receipts"
 msgstr ""
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 
 msgid "Keep in Inbox"
@@ -267,9 +270,6 @@ msgid "Right-click a word for corrections."
 msgstr ""
 
 msgid "Languages"
-msgstr ""
-
-msgid "Applies after app restarts."
 msgstr ""
 
 msgid "Conversations mark each message as it comes into view."

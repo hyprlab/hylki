@@ -8498,9 +8498,6 @@ msgstr ""
 "Sözlük bulunamadı. Flatpak üzerinde şu komutla dil ekleyin: flatpak config --"
 "set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Sözcük ekle"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -8808,6 +8805,16 @@ msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
 "and Junk are hidden again."
 msgstr ""
+
+msgid "Attachment Reminder"
+msgstr "Ek Hatırlatıcısı"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"İletide bu sözcüklerden biri geçiyor ve hiçbir şey eklenmemişse Gönder önce "
+"sorar."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9303,6 +9310,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Eklenen sözcükler"
+
+msgid "Applies after app restarts."
+msgstr ""
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9359,6 +9372,14 @@ msgstr "Eklenti kaldırılamadı"
 msgid "Could Not Restart Files"
 msgstr "Dosyalar yeniden başlatılamadı"
 
+msgid "Add a word"
+msgstr "Sözcük ekle"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Diğer Yazı Tipi…"
 
@@ -9383,9 +9404,6 @@ msgstr ""
 
 msgid "System language ({language})"
 msgstr ""
-
-msgid "Forget this word"
-msgstr "Bu sözcüğü unut"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11083,19 +11101,6 @@ msgstr "Bir bildirim iletiyi geri sunar. Ctrl+Z her iki durumda da çalışır."
 msgid "Ask before sending without a subject"
 msgstr ""
 
-msgid "Attachment Reminder"
-msgstr "Ek Hatırlatıcısı"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"İletide bu sözcüklerden biri geçiyor ve hiçbir şey eklenmemişse Gönder önce "
-"sorar."
-
-msgid "Words, separated by commas"
-msgstr "Virgülle ayrılmış sözcükler"
-
 msgid "Read Receipts"
 msgstr ""
 
@@ -11105,7 +11110,7 @@ msgstr "Okundu bilgisi iste"
 msgid "Returned receipts"
 msgstr "Dönen okundu bilgileri"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr ""
 "Gönderilen posta kimin okuduğunu gösterir; okundu bilgisi buraya gider."
 
@@ -11123,12 +11128,6 @@ msgstr "Düzeltmeler için bir sözcüğe sağ tıklayın."
 
 msgid "Languages"
 msgstr "Diller"
-
-msgid "Added words"
-msgstr "Eklenen sözcükler"
-
-msgid "Applies after app restarts."
-msgstr ""
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "Konuşmalar, görünüme giren her iletiyi okundu olarak işaretler."

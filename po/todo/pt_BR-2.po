@@ -121,6 +121,11 @@ msgstr ""
 msgid "Show Recently Read button"
 msgstr ""
 
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "The picture could not be read."
 msgstr ""
 

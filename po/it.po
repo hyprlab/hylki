@@ -8485,9 +8485,6 @@ msgstr ""
 "Nessuna directory trovata. Su Flatpak, aggiungere una lingua con: flatpak "
 "config --set extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Aggiungi una parola"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -8798,6 +8795,16 @@ msgid ""
 "The account stays shared, but only for reading and preparing messages. Trash "
 "and Junk are hidden again."
 msgstr ""
+
+msgid "Attachment Reminder"
+msgstr "Promemoria allegato"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Viene eseguito un controllo all'invio se il messaggio contiene una di queste "
+"parole ma non ha allegati."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9305,6 +9312,12 @@ msgstr "Disabilitato quando il layout classico è attivo"
 msgid "Disabled when standard layout is enabled"
 msgstr "Disabilitato quando il layout standard è attivo"
 
+msgid "Added Words"
+msgstr "Parole aggiunte"
+
+msgid "Applies after app restarts."
+msgstr "Valido dopo il riavvio dell'app."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9363,6 +9376,14 @@ msgstr "Impossibile rimuovere l'estensione"
 msgid "Could Not Restart Files"
 msgstr "Impossibile riavviare File"
 
+msgid "Add a word"
+msgstr "Aggiungi una parola"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Altro carattere…"
 
@@ -9389,9 +9410,6 @@ msgstr "vCard rubrica"
 
 msgid "System language ({language})"
 msgstr "Lingua di sistema ({language})"
-
-msgid "Forget this word"
-msgstr "Dimentica questa parola"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11105,19 +11123,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Chiedere prima di inviare senza oggetto"
 
-msgid "Attachment Reminder"
-msgstr "Promemoria allegato"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Viene eseguito un controllo all'invio se il messaggio contiene una di queste "
-"parole ma non ha allegati."
-
-msgid "Words, separated by commas"
-msgstr "Parole, separate da virgole"
-
 msgid "Read Receipts"
 msgstr "Ricevute di Lettura"
 
@@ -11127,7 +11132,7 @@ msgstr "Ricevuta di lettura richiesta"
 msgid "Returned receipts"
 msgstr "Gestione ricevute"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr "Le email inviate mostrano chi le ha lette; la ricevuta va lì."
 
 msgid "Keep in Inbox"
@@ -11144,12 +11149,6 @@ msgstr "Tasto destro su una parola per correzioni."
 
 msgid "Languages"
 msgstr "Lingue"
-
-msgid "Added words"
-msgstr "Parole aggiunte"
-
-msgid "Applies after app restarts."
-msgstr "Valido dopo il riavvio dell'app."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr ""

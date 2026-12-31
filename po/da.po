@@ -8538,9 +8538,6 @@ msgstr ""
 "Ingen ordbøger fundet. Tilføj et sprog i Flatpak med: flatpak config --set "
 "extra-languages <code>"
 
-msgid "Add a word"
-msgstr "Tilføj et ord"
-
 msgid ""
 "Off leaves only the unified section. Toggle with Ctrl+Shift+A or the main "
 "menu."
@@ -8854,6 +8851,16 @@ msgid ""
 msgstr ""
 "Kontoen forbliver delt, men kun til læsning og klargøring af meddelelser. "
 "Papirkurv og Spam skjules igen."
+
+msgid "Attachment Reminder"
+msgstr "Påmindelse om vedhæftede filer"
+
+msgid ""
+"Send asks first when the message mentions one of these words and nothing is "
+"attached."
+msgstr ""
+"Der spørges inden afsendelse, når meddelelsen indeholder et af disse ord, og "
+"ingen fil er vedhæftet."
 
 msgid ""
 "Accounts, preferences, filters, tags and layout, in one file. Passwords, "
@@ -9365,6 +9372,12 @@ msgstr ""
 msgid "Disabled when standard layout is enabled"
 msgstr ""
 
+msgid "Added Words"
+msgstr "Tilføjede ord"
+
+msgid "Applies after app restarts."
+msgstr "Træder i kraft efter genstart."
+
 msgid ""
 "Inside the Flatpak sandbox, links open through the desktop’s chooser. With "
 "“Ask each time”, it asks for a browser per link and can remember the answer."
@@ -9425,6 +9438,14 @@ msgstr "Kunne ikke fjerne udvidelsen"
 msgid "Could Not Restart Files"
 msgstr "Kunne ikke genstarte Filer"
 
+msgid "Add a word"
+msgstr "Tilføj et ord"
+
+msgid "{n} word"
+msgid_plural "{n} words"
+msgstr[0] ""
+msgstr[1] ""
+
 msgid "Other Font…"
 msgstr "Anden skrifttype…"
 
@@ -9452,9 +9473,6 @@ msgstr "adressebog vCard"
 
 msgid "System language ({language})"
 msgstr "Systemsprog ({language})"
-
-msgid "Forget this word"
-msgstr "Glem dette ord"
 
 msgid "The picture could not be read."
 msgstr ""
@@ -11187,19 +11205,6 @@ msgstr ""
 msgid "Ask before sending without a subject"
 msgstr "Spørg før afsendelse uden emne"
 
-msgid "Attachment Reminder"
-msgstr "Påmindelse om vedhæftede filer"
-
-msgid ""
-"Send asks first when the message mentions one of these words and nothing is "
-"attached."
-msgstr ""
-"Der spørges inden afsendelse, når meddelelsen indeholder et af disse ord, og "
-"ingen fil er vedhæftet."
-
-msgid "Words, separated by commas"
-msgstr "Ord, adskilt med komma"
-
 msgid "Read Receipts"
 msgstr "Kvitteringer for læsning"
 
@@ -11209,7 +11214,7 @@ msgstr "Anmod om kvitteringer for læsning"
 msgid "Returned receipts"
 msgstr "Modtagne kvitteringer"
 
-msgid "Sent mail shows who read it; the receipt goes here."
+msgid "Sent mail shows who read it; the receipt message goes here."
 msgstr "Sendt mail viser, hvem der har læst den. Kvitteringen placeres her."
 
 msgid "Keep in Inbox"
@@ -11226,12 +11231,6 @@ msgstr "Højreklik på et ord for at få rettelser."
 
 msgid "Languages"
 msgstr "Sprog"
-
-msgid "Added words"
-msgstr "Tilføjede ord"
-
-msgid "Applies after app restarts."
-msgstr "Træder i kraft efter genstart."
 
 msgid "Conversations mark each message as it comes into view."
 msgstr "I samtaler markeres hver meddelelse som læst, når den vises."

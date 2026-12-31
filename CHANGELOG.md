@@ -1,5 +1,44 @@
 # Changelog
 
+## 2.4.0-beta.7 — 2026-12-31
+
+Mail with attachments is downloaded once, a custom sign-in reaches Microsoft 365
+over IMAP, a swipe turns one month at a time, and the attachment reminder knows
+more languages.
+
+- **Mail with attachments is downloaded once, not twice** (PR #906, by Mohammad
+  Madine), on IMAP accounts. The text and the files now come from the same
+  download, both when you open a message and in the background.
+- **Fixed: some attachments in a conversation were not shown** until you opened
+  that message on its own (IMAP). They were files the server had not reported as
+  attachments.
+- **Fixed: Custom (OAuth) could not sign in to Microsoft 365 over IMAP** (#917,
+  reported by priyanshuz). The sign-in went through in the browser, then failed
+  with "status code 401". The account also stays under Custom (OAuth) when you
+  open it again, where it used to turn into a Microsoft 365 / Outlook one.
+- **Fixed: a Custom (OAuth) account on Google's sign-in lost its client ID**
+  when you opened it again and saved. It turned into a Google (Gmail) one.
+- **Fixed: Save did nothing on a Custom (OAuth) account with no email address**.
+  The address is now marked as missing.
+- **Fixed: a swipe on a touchpad skipped months in the calendar** (#920,
+  reported by rsx-xp). In the Month view a swipe now turns one month, however
+  long it is. A mouse wheel still turns one month a notch.
+- **The attachment reminder knows more German words** (#919, reported by
+  Noxis73): "anbei", "Anhänge", "beiliegend", "in der Anlage" and others. A list
+  you changed in Settings → Composing stays as it is; the button above it
+  brings in the new words.
+- **The attachment reminder works in Czech, Danish, Turkish, Japanese and
+  Chinese**. The default list had no words for them.
+- **The attachment reminder's words are easier to see and change**. Settings →
+  Composing says how many words there are, and a click on that row shows each
+  one with a button to remove it. **Add a word** adds one, or several separated
+  by commas.
+- **The words you added to the spell checker are shown the same way**, under
+  **Added Words** in Settings → Composing. Words learned from the composer's
+  menu show up there without a restart.
+- **Returned receipts**, in Settings → Composing, now says that its choice is
+  about the receipt message.
+
 ## 2.4.0-beta.6 — 2026-12-30
 
 Contacts of Outlook.com and Microsoft 365 accounts show and keep their names,

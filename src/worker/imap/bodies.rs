@@ -7,7 +7,7 @@ use futures::TryStreamExt;
 use crate::cache::Cache;
 use crate::worker::imap::wire::{fetch_uids, search_uids, select_for_read, uid_set};
 use crate::worker::imap::ImapSession;
-use crate::worker::{render_raw, WorkerEvent};
+use crate::worker::WorkerEvent;
 
 /// Account for conversation members a body fetch came back without.
 ///
@@ -184,57 +184,23 @@ pub(super) async fn load_raw(
     fetch_raw_message(session, uid).await?.bytes(uid)
 }
 
-/// Returns the rendered body, the sender verdict, and whether the message
-/// actually carries attachments — all three from the one fetch. `None` when
-/// the folder no longer holds the message. `mailbox` is the account's address.
-pub(in crate::worker) async fn load_body(
+/// The whole message for the reader, or `None` if it left the folder. One the
+/// server hands nothing over for is an error, not an empty message (#226).
+///
+/// A text-only fetch would need BODYSTRUCTURE, which some servers (iCloud)
+/// return in forms our parser rejects. The whole message also gives the
+/// sender check and the files, which the structure can miss (#9), without a
+/// second fetch.
+pub(super) async fn load_body(
     session: &mut ImapSession,
-    mailbox: &str,
     path: &str,
     uid: u32,
-) -> Result<Option<(String, crate::models::SenderCheck, bool)>, async_imap::error::Error> {
+) -> Result<Option<Vec<u8>>, async_imap::error::Error> {
     select_for_read(session, path).await?;
-
-    // Fetch the whole message (PEEK so \Seen isn't set) and extract the body with
-    // mail-parser. We deliberately avoid a BODYSTRUCTURE-based "text part only"
-    // fast path: some servers (iCloud) return structures our IMAP parser rejects,
-    // which would fail the fetch and corrupt the session.
-    // The whole message is in hand, so the sender check rides along for free
-    // rather than costing a second fetch. The paperclip is guessed from
-    // BODYSTRUCTURE (or, on servers whose structure we can't parse, from the
-    // top-level Content-Type), and both guesses miss shapes like Apple Mail's
-    // inline PDF nested under an alternative (issue #9). The whole message is
-    // in hand here, so the guess can be replaced with fact, at no extra
-    // network cost. A server that hands nothing over is an error, not an
-    // empty message (#226): shown as one, it read as the message being
-    // blank, and was cached as such.
     match fetch_raw_message(session, uid).await? {
         Raw::Gone => Ok(None),
-        raw => Ok(Some(render_raw(&raw.bytes(uid)?, Some(mailbox)))),
+        raw => raw.bytes(uid).map(Some),
     }
-}
-
-/// Fetch several messages' bodies from one folder in a single `uid_fetch`.
-///
-/// The per-message extraction is [`load_body`]'s, applied to each response in
-/// the set: body, sender check and the attachment fact all come off the raw
-/// message that is already in hand, at no extra network cost. A UID the server
-/// doesn't answer is simply absent from the map — the caller decides what to
-/// show in its place.
-pub(super) async fn load_bodies(
-    session: &mut ImapSession,
-    mailbox: &str,
-    path: &str,
-    uids: &[u32],
-) -> Result<
-    std::collections::HashMap<u32, (String, crate::models::SenderCheck, bool)>,
-    async_imap::error::Error,
-> {
-    Ok(load_raws(session, path, uids)
-        .await?
-        .into_iter()
-        .map(|(uid, raw)| (uid, render_raw(&raw, Some(mailbox))))
-        .collect())
 }
 
 /// Several messages' raw sources from one folder in a single `uid_fetch`,
