@@ -9,7 +9,8 @@ use std::f32::consts::PI;
 use super::birds::{frame, Kind};
 use super::gait::{bearing, Eased, Foot, Others, Track, D, ROOM};
 use super::joints::{turned, Held, HOLDS};
-use super::perches::{Lawn, Spot};
+use super::lawn::Lawn;
+use super::perches::Spot;
 use super::shape::{mix, noise, step, sub, Dice, V3};
 use super::wings::{NUMBERS, SHUT};
 
@@ -82,6 +83,9 @@ struct Cardinal<'a> {
     t: f32,
     /// What it does, and until when.
     does: Does,
+    /// Where it goes on to, if that is only a corner on its way: the last
+    /// place first.
+    then: Vec<[f32; 2]>,
     until: f32,
     /// From when on it makes room for others.
     yields: f32,
@@ -133,14 +137,14 @@ impl Cardinal<'_> {
         self.others.come_near(self.stands, ROOM, (self.t, self.t + 0.8))
     }
 
-    /// Somewhere near by where nothing is in its way, rather ahead of it.
-    fn somewhere(&mut self) -> Option<[f32; 2]> {
+    /// How it gets somewhere near by, rather ahead of it.
+    fn somewhere(&mut self) -> Option<Vec<[f32; 2]>> {
         (0..26).find_map(|n| {
             let wide = if n < 12 { 1.1 } else { PI };
             let (way, far) = (self.facing + self.dice.about(wide), self.dice.between(0.10, 0.70));
             let to = self.off(way, far);
             let keeps = (to[0] - self.home[0]).hypot(to[1] - self.home[1]) < 0.75;
-            (keeps && self.lawn.is_open(self.stands, to, 0.08) && !self.others.come_near(to, 1.3 * ROOM, (self.t, self.t + 6.0))).then_some(to)
+            (keeps && !self.others.come_near(to, 1.3 * ROOM, (self.t, self.t + 6.0))).then(|| self.lawn.way(self.stands, to, 0.05)).flatten()
         })
     }
 
@@ -164,8 +168,9 @@ impl Cardinal<'_> {
             (self.does, self.until) = (Does::Looks, f32::MAX);
         } else if luck < goes {
             self.does = Does::Looks;
-            if let Some(to) = self.somewhere() {
-                (self.does, self.until, self.many) = (Does::Goes(to), f32::MAX, 12);
+            self.then = self.somewhere().unwrap_or_default();
+            if let Some(to) = self.then.pop() {
+                (self.does, self.until, self.many) = (Does::Goes(to), f32::MAX, 14);
                 self.mood = (0.4 * self.mood + 0.75 * self.dice.roll()).min(1.0);
                 self.next = self.t + self.dice.between(0.0, 0.25);
             }
@@ -191,9 +196,10 @@ impl Cardinal<'_> {
     }
 
     /// Off with it: so far, that way, and turned by so much as it goes.
-    /// Whether there is room for that.
+    /// Whether there is room for that: it does not leap over what it could not
+    /// walk through, but goes around.
     fn hops(&mut self, way: f32, long: f32, turn: f32) -> bool {
-        if !self.lawn.has_room(self.off(way, long), 0.05) {
+        if !self.lawn.is_open(self.stands, self.off(way, long), 0.045) {
             return false;
         }
         // The farther the longer it is in the air, but now flat and now high.
@@ -208,7 +214,12 @@ impl Cardinal<'_> {
 
     /// The next hop on its way there, if there is one.
     fn goes_on(&mut self, to: [f32; 2], ends: f32) {
-        let left = (to[0] - self.stands[0]).hypot(to[1] - self.stands[1]);
+        let far = |to: [f32; 2]| (to[0] - self.stands[0]).hypot(to[1] - self.stands[1]);
+        // Round a corner, and on.
+        let on = (far(to) < 0.05).then(|| self.then.pop()).flatten();
+        let to = on.unwrap_or(to);
+        self.does = Does::Goes(to);
+        let left = far(to);
         if left < 0.045 || self.many == 0 || self.t > ends {
             self.until = self.t;
             return;
@@ -223,7 +234,9 @@ impl Cardinal<'_> {
         let skips = if self.dice.roll() < 0.18 { 0.45 } else { 1.0 };
         let long = skips * mix(0.055, 0.145, self.mood) * self.dice.between(0.60, 1.40) * (1.0 - 0.50 * step(0.3, 0.9, turn.abs()));
         let long = if left < 1.5 * long { left } else { long }.clamp(0.024, 0.185);
-        if !(self.hops(way, long, turn) || self.hops(way, 0.5 * long, turn)) {
+        let shies = |by: f32| self.facing + off + by;
+        let ways = [(way, long), (way, 0.5 * long), (shies(0.0), 0.7 * long), (shies(0.5), 0.6 * long), (shies(-0.5), 0.6 * long)];
+        if !ways.into_iter().any(|(way, long)| self.hops(way, long, turn)) {
             self.until = self.t;
             return;
         }
@@ -578,6 +591,7 @@ pub(super) fn about(kind: Kind, spot: &Spot, secs: f32, seed: u32, lawn: &Lawn, 
         home: at,
         t: 0.0,
         does: Does::Looks,
+        then: Vec::new(),
         until: 0.0,
         yields: 0.9,
         mood: 0.5,

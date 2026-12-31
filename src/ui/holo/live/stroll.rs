@@ -9,7 +9,8 @@ use std::f32::consts::{PI, TAU};
 use super::birds::{frame, Kind};
 use super::gait::{bearing, Eased, Foot, Others, Track, D, ROOM};
 use super::joints::{turned, Held, HOLDS};
-use super::perches::{Lawn, Spot};
+use super::lawn::Lawn;
+use super::perches::Spot;
 use super::shape::{noise, step, sub, Dice, V3};
 use super::wings::SHUT;
 
@@ -26,6 +27,10 @@ const WALKS: [f32; 2] = [0.084, 0.136];
 const SEEKS: [f32; 2] = [0.100, 0.058];
 /// How far its bill is from the middle of its head.
 const BILL: f32 = 0.0300;
+/// How much room it takes as it goes, and how near to a corner it turns on to
+/// what is behind that.
+const GOES_BY: f32 = 0.05;
+const BOW: f32 = 0.06;
 
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Does {
@@ -44,6 +49,9 @@ struct Dove<'a> {
     t: f32,
     /// What it does, and until when.
     does: Does,
+    /// Where it goes on to, if that is only a corner on its way: the last
+    /// place first.
+    then: Vec<[f32; 2]>,
     until: f32,
     /// From when on it makes room for others.
     yields: f32,
@@ -90,14 +98,14 @@ impl Dove<'_> {
         self.others.come_near(self.at, ROOM, (self.t, self.t + 0.8))
     }
 
-    /// Somewhere near by where nothing is in its way, rather ahead of it.
-    fn somewhere(&mut self) -> Option<[f32; 2]> {
+    /// How it gets somewhere near by, rather ahead of it.
+    fn somewhere(&mut self) -> Option<Vec<[f32; 2]>> {
         (0..26).find_map(|n| {
             let wide = if n < 10 { 0.95 } else { PI };
             let (a, d) = (self.facing + self.dice.about(wide), self.dice.between(0.16, 0.75));
             let to = [self.at[0] + d * a.cos(), self.at[1] + d * a.sin()];
             let keeps = (to[0] - self.home[0]).hypot(to[1] - self.home[1]) < 0.80;
-            (keeps && self.lawn.is_open(self.at, to, 0.08) && !self.others.come_near(to, 1.3 * ROOM, (self.t, self.t + 6.0))).then_some(to)
+            (keeps && !self.others.come_near(to, 1.3 * ROOM, (self.t, self.t + 6.0))).then(|| self.lawn.way(self.at, to, GOES_BY)).flatten()
         })
     }
 
@@ -122,7 +130,8 @@ impl Dove<'_> {
         if self.t >= ends {
             self.until = f32::MAX;
         } else if luck < goes {
-            if let Some(to) = self.somewhere() {
+            self.then = self.somewhere().unwrap_or_default();
+            if let Some(to) = self.then.pop() {
                 (self.does, self.until, self.pace) = (Does::Goes(to), self.t + 9.0, self.dice.between(0.095, 0.155));
             }
         } else if luck < goes + feeds {
@@ -140,7 +149,14 @@ impl Dove<'_> {
     fn steers(&mut self) -> (f32, f32) {
         match self.does {
             Does::Goes(to) => {
-                let left = (to[0] - self.at[0]).hypot(to[1] - self.at[1]);
+                let mut left = (to[0] - self.at[0]).hypot(to[1] - self.at[1]);
+                if !self.then.is_empty() {
+                    // Round the corner without a stop.
+                    if left < BOW {
+                        self.does = self.then.pop().map_or(self.does, Does::Goes);
+                    }
+                    left = 1.0;
+                }
                 let off = bearing(self.facing, (to[1] - self.at[1]).atan2(to[0] - self.at[0]));
                 let nose = self.beside([0.10, 0.0], 0.15);
                 if left < 0.05 || self.t > self.until {
@@ -149,8 +165,11 @@ impl Dove<'_> {
                 }
                 // It never goes quite straight.
                 let strays = 1.5 * (noise(self.t * 0.75, 3.3, self.seed) - 0.5) * step(0.05, 0.25, left);
-                let turns = (1.9 * off + strays).clamp(-1.35, 1.35);
-                if !self.lawn.has_room(nose, 0.06) {
+                // It keeps off an edge on the one side by turning to the other.
+                let clear = |a: f32| self.lawn.has_room(self.beside([0.11 * a.cos(), 0.11 * a.sin()], 0.15), 0.05);
+                let shies = 1.1 * (f32::from(clear(0.6)) - f32::from(clear(-0.6)));
+                let turns = (1.9 * off + strays + shies).clamp(-1.35, 1.35);
+                if !self.lawn.has_room(nose, 0.05) {
                     if self.speed.is < 0.02 && off.abs() < 0.3 {
                         self.until = self.t;
                     }
@@ -282,6 +301,9 @@ impl Dove<'_> {
         let next = [self.at[0] + self.speed.is * mid.cos() * D, self.at[1] + self.speed.is * mid.sin() * D];
         if self.lawn.has_room(next, 0.04) {
             self.at = next;
+        } else {
+            // Up to the edge, and no farther.
+            self.speed = Eased::new(0.0);
         }
         self.facing += self.turns.is * D;
         self.minds();
@@ -373,6 +395,7 @@ pub(super) fn about(spot: &Spot, secs: f32, seed: u32, lawn: &Lawn, others: &Oth
         home: at,
         t: 0.0,
         does: Does::Looks,
+        then: Vec::new(),
         until: 0.0,
         yields: 1.4,
         at,

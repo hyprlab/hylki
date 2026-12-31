@@ -24,6 +24,7 @@ void main() {
     float open = vTint.z * (1.0 - 0.55 * vTint.x) * beside_birds(vAt, n);
     vec3 light = snowy(n, dir, open, sun, through * 0.55);
     light += crystals(vAt, dir, far, sun);
+    light *= trodden_by_birds(birds_trod(vAt.xy, dFdx(vAt.xy), dFdy(vAt.xy)));
     // Needles and scales of cones the trees let fall.
     vec2 q = vAt.xy * 17.0, cell = floor(q), h = hash2(cell);
     vec2 d = turn(h.x * TAU) * (fract(q) - 0.3 - 0.4 * h);

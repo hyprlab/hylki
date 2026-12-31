@@ -21,11 +21,12 @@ use super::eye::Eye;
 use super::flock::{self, Bird};
 use super::glade::{self, land};
 use super::joints::Pose;
-use super::perches::Lawn;
+use super::lawn::Lawn;
 use super::plumed::is_piece;
 use super::shape::{cross, dot, unit, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
 use super::stand::{stands, Crowd, Stand};
+use super::treads::{Treads, TREADS};
 use super::ultra::bake::{self, Slabs};
 use super::ultra::card::{Ids, Shares};
 use super::ultra::rays::{Follows, Rays, Thing, LIVES};
@@ -74,6 +75,7 @@ pub(super) struct Built {
     land: [Shape; 2],
     sparks: Vec<f32>,
     banks: Vec<glade::Bank>,
+    lawn: Lawn,
     /// Boughs that now and then let go of their snow.
     laden: Vec<V3>,
     birds: Vec<Bird>,
@@ -83,7 +85,7 @@ pub(super) struct Built {
     skins: Vec<u8>,
     twigs: Vec<u8>,
 }
-keeps!(Built { drawn, met, banks, land, sparks, laden, bodies, block, skins, twigs; birds });
+keeps!(Built { drawn, met, banks, lawn, land, sparks, laden, bodies, block, skins, twigs; birds });
 
 /// Where crystals lie that flash in the sun: anywhere on the land, more of
 /// them where more of it is seen.
@@ -119,13 +121,15 @@ impl Built {
             let sparks = sparks(&snow);
             snow.put(&banks(&lies, 6), [0.0; 3], 0.0, 1.0);
             let banks = glade::banked(&planted.feet);
-            let laden = glade::laden(&glade::wood(&planted.drawn, banks.clone(), stands));
+            let wood = glade::wood(&planted.drawn, banks.clone(), stands);
+            let (laden, lawn) = (glade::laden(&wood), Lawn::new(&wood, |x, y| lies.lies(x, y)));
             let done = "part of the wood";
             let mut all = Self {
                 sparks,
                 land: [snow, ice.join().expect(done)],
                 birds: Vec::new(),
                 banks,
+                lawn,
                 laden,
                 drawn: planted.drawn,
                 met: planted.met,
@@ -142,7 +146,7 @@ impl Built {
     /// Who is there, and where each of them goes: another way every time.
     pub(super) fn let_birds_in(&mut self) {
         let wood = glade::wood(&self.drawn, self.banks.clone(), stands);
-        self.birds = flock::gather(&wood, &Lawn::new(&wood), flock::any());
+        self.birds = flock::gather(&wood, &self.lawn, flock::any());
     }
 
     /// How many shapes the wood is as rays meet it: those of the birds come
@@ -201,7 +205,7 @@ impl Programs {
             open: over("open air", &[MADE, include_str!("firs/open.frag")])?,
             grow: program(gl, "wood", &stands, &[MADE, KINDS, FRAME, CUT, include_str!("firs/first.frag")])?,
             bird: program(gl, "birds", &[include_str!("firs/bird.vert")], &[MADE, KINDS, include_str!("firs/bird.frag")])?,
-            coat: over("coats", &[KINDS, AIR, TURNED, FRAME, include_str!("ultra/skin.glsl"), include_str!("firs/coat.frag")])?,
+            coat: over("coats", &[KINDS, AIR, TURNED, FRAME, TREADS, include_str!("ultra/skin.glsl"), include_str!("firs/coat.frag")])?,
             guess: over("guessed light", &[AIR, SHADES, include_str!("firs/guess.frag")])?,
             light: over("light", &[AIR, CASTS, include_str!("firs/light.frag")])?,
             beams: over("beams", &[AIR, SHADES, include_str!("firs/beams.frag")])?,
@@ -266,6 +270,7 @@ pub(super) struct Firs {
     /// The parts of each kind of bird, and the skin of one that has it.
     birds: Vec<Parts>,
     casts: Casts,
+    treads: Treads,
     square: Mesh,
     programs: Programs,
     shades: [Shade; 2],
@@ -298,6 +303,7 @@ impl Firs {
             land: [mesh(&built.land[0])?, mesh(&built.land[1])?],
             birds: built.bodies.iter().map(|b| Ok((b.parts.iter().map(mesh).collect::<Result<_, String>>()?, mesh(&b.skin)?))).collect::<Result<_, String>>()?,
             casts: Casts::new(gl, AIR)?,
+            treads: Treads::new(gl, &built.birds)?,
             square: gl.grid(1)?,
             programs: Programs::new(gl)?,
             shades: [Shade::new(gl, SHADE)?, Shade::new(gl, SHADE)?],
@@ -376,6 +382,7 @@ impl Firs {
         }
         self.stand.show(&u, 4);
         u.table("uBlock", 5, self.block).table("uSkins", 6, self.skins).table("uTwigs", 7, self.twigs);
+        self.treads.show(&u, 8, shot.frame.secs);
         sheets.coat.fill(gl, &self.square);
     }
 
@@ -510,6 +517,7 @@ impl Set for Firs {
         self.settle.close(gl);
         self.programs.close(gl);
         self.casts.close(gl);
+        self.treads.close(gl);
         for shade in self.shades {
             shade.close(gl);
         }
@@ -523,12 +531,19 @@ impl Set for Firs {
     }
 }
 
+/// The snow they go about on.
+#[cfg(test)]
+pub(super) fn lawn() -> Lawn {
+    let planted = plan::plant();
+    let lies = Snow::new(&planted.crowns, &planted.feet, true);
+    Lawn::new(&glade::wood(&planted.drawn, glade::banked(&planted.feet), stands), |x, y| lies.lies(x, y))
+}
+
 /// The birds here.
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let planted = plan::plant();
-    let wood = glade::wood(&planted.drawn, glade::banked(&planted.feet), stands);
-    flock::gather(&wood, &Lawn::new(&wood), seed)
+    flock::gather(&glade::wood(&planted.drawn, glade::banked(&planted.feet), stands), &lawn(), seed)
 }
 
 #[cfg(test)]

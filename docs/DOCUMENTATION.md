@@ -3174,7 +3174,8 @@ computer yet are not downloaded for it while Hylki
   between them, a creek that is half frozen and a trail that leads away. Snow
   drifts down, and now and then a bough lets go of its load. Red cardinals and
   brown mourning doves sit on limbs and logs, feed on the snow and fly from one
-  place to the next. An owl comes for a minute or two, close to a trunk, and is
+  place to the next. On the snow they leave faint prints, which stay for three
+  minutes and then fade. An owl comes for a minute or two, close to a trunk, and is
   gone again for longer.
 - **Rainy Window:** mountains in the mist, out of focus behind a window. Drops
   gather on the glass and flow into one another. A heavy one runs down, takes

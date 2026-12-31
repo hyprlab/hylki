@@ -7,7 +7,8 @@ use super::super::birds::{self, Body, Kind};
 use super::super::casts::{put, Parts};
 use super::super::flock::{gather, Bird};
 use super::super::joints::Pose;
-use super::super::perches::{Lawn, Wood};
+use super::super::lawn::Lawn;
+use super::super::perches::Wood;
 use super::super::shape::{Shape, PARTS};
 use super::super::sights::side_by_side;
 use super::super::sky::program;
@@ -33,8 +34,8 @@ impl Built {
     }
 
     /// Who is there, and where each of them goes.
-    pub(super) fn let_in(&mut self, wood: &Wood, seed: u32) {
-        self.flock = gather(wood, &Lawn::new(wood), seed);
+    pub(super) fn let_in(&mut self, wood: &Wood, lawn: &Lawn, seed: u32) {
+        self.flock = gather(wood, lawn, seed);
     }
 }
 

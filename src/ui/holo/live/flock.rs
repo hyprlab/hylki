@@ -10,7 +10,8 @@ use super::birds::{frame, luck, Kind};
 use super::gait::{bearing, Others, Track, ROOM};
 use super::hopper;
 use super::joints::{joined, swings, turned, Held, Pose, AT, FEET, FOLDS, HOLDS, REACH, TAILS, WINGS, YAW};
-use super::perches::{across, far, flown, is_clear, length, perches, Bend, Lawn, On, Spot, Wood};
+use super::lawn::Lawn;
+use super::perches::{across, far, flown, is_clear, length, perches, Bend, On, Spot, Wood};
 use super::shape::{add, mix, step, sub, times, Dice, V3};
 use super::stroll;
 use super::watcher;
@@ -163,11 +164,13 @@ impl Plan<'_> {
     /// Whether nobody else is near there, in that time.
     fn is_free(&self, n: usize, at: V3, (from, to): (f32, f32)) -> bool {
         self.birds.iter().enumerate().filter(|(k, _)| *k != n).all(|(_, b)| {
+            // Late in the round each of them goes back to where it began.
+            let goes_home = to > ROUND - 60.0 && b.stays[0].spot.on != On::Away;
             let far = match (b.kind, self.birds.get(n).map(|b| b.kind)) {
                 (Kind::Owl, _) | (_, Some(Kind::Owl)) => 1.1,
                 _ => 0.24,
             };
-            (0..b.stays.len()).all(|k| {
+            (!goes_home || length(sub(at, b.stays[0].spot.at)) > if b.stays[0].spot.on == On::Snow { far + 0.45 } else { far }) && (0..b.stays.len()).all(|k| {
                 let stay = &b.stays[k];
                 let left = b.stays.get(k + 1).map_or(f32::MAX, |s| s.sets_out);
                 let apart = left < from - 0.5 || stay.sets_out > to + 0.5;
@@ -374,6 +377,17 @@ impl Bird {
     /// And when it leaves that stay's.
     fn until(&self, k: usize) -> f32 {
         self.stays.get(k + 1).map_or(self.round + self.stays[0].sets_out, |s| s.sets_out)
+    }
+
+    /// How long all of it takes before it starts over.
+    pub(super) fn round(&self) -> f32 {
+        self.round
+    }
+
+    /// Its stays on the snow: when it comes down there, when it leaves, and
+    /// what it does.
+    pub(super) fn walks(&self) -> impl Iterator<Item = (f32, f32, &Track<HOLDS>)> {
+        self.stays.iter().enumerate().filter(|(_, s)| s.spot.on == On::Snow).filter_map(|(k, s)| Some((s.there, self.until(k), s.about.as_deref()?)))
     }
 
     /// How it is at a moment.

@@ -51,6 +51,8 @@ Coat ground(vec3 n, float open) {
     n = normalize(n + near * vec3(0.30 * (wave.ga - 0.45) + 0.17 * (small.ga - 0.45), 0.0));
     Coat s = snowy(n, open, 0.2, 0.62 + 0.55 * trodden + 0.45 * (1.0 - open));
     s.open *= 1.0 - 0.50 * trodden;
+    vec2 trod = birds_trod(vRest.xy, gAcross.xy / 0.55, gUp.xy / 0.55);
+    s.base *= trodden_by_birds(trod);
     // Needles and scales of cones the trees let fall.
     vec2 q = vRest.xy * 19.0, cell = floor(q);
     float h = hashed(cell), k = hashed(cell + 71.0), a = 6.2832 * h;

@@ -166,7 +166,7 @@ impl<'a> Snow<'a> {
     }
 
     /// How high it lies, but for the banks in feet.rs.
-    pub(super) fn lies(&self, x: f32, y: f32) -> f32 {
+    pub(in super::super) fn lies(&self, x: f32, y: f32) -> f32 {
         lies(self.crowns, self.pits.row(y), x, y)
     }
 

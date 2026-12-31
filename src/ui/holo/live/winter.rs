@@ -18,11 +18,14 @@ use super::glade::feet::{banks, Foot};
 use super::glade::land::{self, ground, trail, trod, Snow, SUN};
 use super::glade::{self, built, laid, Grows, BROAD, LIMBS, LITTLE, LOG, SLENDER, TALL, YOUNG};
 use super::joints::Pose;
+use super::lawn::Lawn;
 use super::limbs::limb;
+use super::perches::Wood;
 use super::shape::{step, Dice, Shape, PARTS, POINT, V3};
 use super::sky::program;
 use super::sights::{both, upright, From, Sights, Sorted};
 use super::stand::{Crowd, Stand};
+use super::treads::{Treads, TREADS};
 use super::{Frame, Ready, Set};
 
 const OVER: &str = include_str!("over.glsl");
@@ -111,6 +114,12 @@ fn sunned(x: f32, y: f32, to: f32) -> f32 {
     sun
 }
 
+/// The snow the birds go about on, as `snow` lays it down.
+fn lawn_of(wood: &Wood, crowns: &[(f32, f32, f32)], feet: &[Foot]) -> Lawn {
+    let lies = Snow::new(crowns, feet, false);
+    Lawn::new(wood, |x, y| lies.lies(x, y))
+}
+
 /// The snow on the ground with the ice on the creek, as winter.ground.frag
 /// wants it.
 fn snow(crowns: &[(f32, f32, f32)], feet: &[Foot]) -> Shape {
@@ -151,6 +160,7 @@ pub(super) struct Built {
     /// All that stands there as it was planted, which the birds go by.
     crowd: Crowd,
     banks: Vec<glade::Bank>,
+    lawn: Lawn,
     sorted: Sorted,
     /// The same for the sun, for the creek and for how far off all is.
     rough: Crowd,
@@ -161,7 +171,7 @@ pub(super) struct Built {
     birds: haunts::Built,
     block: Vec<u8>,
 }
-keeps!(Built { crowd, banks, sorted, rough, ground, creek, laden, birds, block });
+keeps!(Built { crowd, banks, lawn, sorted, rough, ground, creek, laden, birds, block });
 
 impl Built {
     pub(super) fn new() -> Self {
@@ -169,13 +179,14 @@ impl Built {
             let block = s.spawn(clouds::block);
             let (crowd, crowns, feet) = plant();
             let banks = glade::banked(&feet);
-            let laden = glade::laden(&glade::wood(&crowd, banks.clone(), upright));
+            let wood = glade::wood(&crowd, banks.clone(), upright);
+            let (laden, lawn) = (glade::laden(&wood), lawn_of(&wood, &crowns, &feet));
             let birds = s.spawn(|| haunts::Built::new(From::new(&glade::eye(1.0)).off(1.0)));
             let from = From::new(&glade::eye(1.0));
             let (land, creek) = (s.spawn(move || from.ground(&snow(&crowns, &feet))), creek());
             let (sorted, rough) = both(&crowd, from, upright, 0.6 * SHADED[2] / SHADE_SIDE as f32);
             let done = "part of the wood";
-            let mut all = Self { sorted, rough, ground: land.join().expect(done), creek, laden, birds: birds.join().expect(done), block: block.join().expect(done), crowd, banks };
+            let mut all = Self { sorted, rough, ground: land.join().expect(done), creek, laden, birds: birds.join().expect(done), block: block.join().expect(done), crowd, banks, lawn };
             all.let_birds_in();
             all
         })
@@ -183,7 +194,7 @@ impl Built {
 
     /// Another way every time.
     pub(super) fn let_birds_in(&mut self) {
-        self.birds.let_in(&glade::wood(&self.crowd, self.banks.clone(), upright), any());
+        self.birds.let_in(&glade::wood(&self.crowd, self.banks.clone(), upright), &self.lawn, any());
     }
 }
 
@@ -210,6 +221,7 @@ pub(super) struct Winter {
     flock: Vec<Bird>,
     birds: haunts::Drawn,
     casts: Casts,
+    treads: Treads,
     shade: Canvas,
     depth: Option<Canvas>,
     haze: Option<Canvas>,
@@ -243,7 +255,7 @@ impl Winter {
             square: gl.grid(1)?,
             dome: program(gl, "winter sky", &[sees], &[OVER, AIR, include_str!("winter.dome.frag")])?,
             tree: program(gl, "winter trees", &[LIGHT, include_str!("winter.vert")], &[OVER, AIR, KINDS, include_str!("winter.tree.frag")])?,
-            snow: program(gl, "winter snow", &[stands], &[OVER, AIR, include_str!("winter.ground.frag")])?,
+            snow: program(gl, "winter snow", &[stands], &[OVER, AIR, TREADS, include_str!("winter.ground.frag")])?,
             water: program(gl, "winter creek", &[stands], &[OVER, AIR, include_str!("winter.creek.frag")])?,
             far: program(gl, "winter shade", &[LIGHT, include_str!("winter.vert")], &[OVER, LIGHT, KINDS, far])?,
             level: program(gl, "winter ground", &[stands], &[OVER, LIGHT, "#define GROUND\n", far])?,
@@ -253,6 +265,7 @@ impl Winter {
             flock: built.birds.flock.clone(),
             birds: haunts::Drawn::new(gl, &built.birds)?,
             casts: Casts::new(gl, LIGHT)?,
+            treads: Treads::new(gl, &built.birds.flock)?,
             shade: gl.canvas(SHADE_SIDE, SHADE_SIDE, 1)?,
             depth: None,
             haze: None,
@@ -322,7 +335,8 @@ impl Winter {
         self.draw_wood(frame, &u, mirrored);
         // SAFETY: as above.
         unsafe { gl.raw.depth_func(glow::LESS) };
-        self.seen(frame, &self.snow, size, mirrored);
+        let u = self.seen(frame, &self.snow, size, mirrored);
+        self.treads.show(&u, 5, frame.secs);
         gl.draw(&self.ground);
     }
 }
@@ -420,6 +434,7 @@ impl Set for Winter {
         self.rough.close(gl);
         self.birds.close(gl);
         self.casts.close(gl);
+        self.treads.close(gl);
         gl.drop_table(self.block);
         for c in [Some(self.shade), self.depth, self.haze, self.mirror].into_iter().flatten() {
             gl.drop_canvas(c);
@@ -427,12 +442,18 @@ impl Set for Winter {
     }
 }
 
+/// The snow they go about on.
+#[cfg(test)]
+pub(super) fn lawn() -> Lawn {
+    let (crowd, crowns, feet) = plant();
+    lawn_of(&glade::wood(&crowd, glade::banked(&feet), upright), &crowns, &feet)
+}
+
 /// The birds here.
 #[cfg(test)]
 pub(super) fn flock(seed: u32) -> Vec<Bird> {
     let (crowd, _, feet) = plant();
-    let wood = glade::wood(&crowd, glade::banked(&feet), upright);
-    super::flock::gather(&wood, &super::perches::Lawn::new(&wood), seed)
+    super::flock::gather(&glade::wood(&crowd, glade::banked(&feet), upright), &lawn(), seed)
 }
 
 #[cfg(test)]

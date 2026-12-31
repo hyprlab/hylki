@@ -4,6 +4,7 @@
 
 use std::f32::consts::TAU;
 
+use super::lawn::Lawn;
 use super::limbs::{limb_at, Limb};
 use super::shape::{add, dot, step, sub, times, unit, Dice, Shape, POINT, V3};
 use super::sights::side_by_side;
@@ -146,52 +147,6 @@ fn roomy(wood: &Wood, spots: &[(usize, Spot)]) -> Vec<usize> {
     }).collect()
 }
 
-/// The snow near by, and where on it nothing stands.
-pub(super) struct Lawn {
-    free: Vec<bool>,
-    ground: fn(f32, f32) -> f32,
-}
-
-/// The middle of what it covers, how many squares that is, and their size.
-const FIELD: ([f32; 2], (usize, usize), f32) = ([-4.4, 3.4], (184, 200), 0.05);
-
-impl Lawn {
-    pub(super) fn new(wood: &Wood) -> Self {
-        let ([left, near], (wide, deep), size) = FIELD;
-        let all: Vec<V3> = (0..wide * deep)
-            .map(|n| {
-                let (x, y) = (left + (n % wide) as f32 * size, near + (n / wide) as f32 * size);
-                [x, y, (wood.ground)(x, y) + 0.45]
-            })
-            .collect();
-        let free = rests(wood, &all).into_iter().zip(&all).map(|(z, p)| z < p[2] - 0.45 + 0.035 && (wood.dry)(p[0], p[1]) && wood.banks.iter().all(|b| (p[0] - b.0).hypot(p[1] - b.1) > b.2)).collect();
-        Self { free, ground: wood.ground }
-    }
-
-    /// Whether something `r` large has room there.
-    pub(super) fn has_room(&self, [x, y]: [f32; 2], r: f32) -> bool {
-        let ([left, near], (wide, deep), size) = FIELD;
-        let (i, j, n) = (((x - left) / size).round() as i32, ((y - near) / size).round() as i32, (r / size).ceil() as i32);
-        (-n..=n).flat_map(|b| (-n..=n).map(move |a| (a, b))).filter(|(a, b)| a * a + b * b <= n * n).all(|(a, b)| {
-            let (i, j) = (i + a, j + b);
-            i >= 0 && j >= 0 && (i as usize) < wide && (j as usize) < deep && self.free[j as usize * wide + i as usize]
-        })
-    }
-
-    /// Whether it can go straight from one place to the other.
-    pub(super) fn is_open(&self, a: [f32; 2], b: [f32; 2], r: f32) -> bool {
-        let many = ((a[0] - b[0]).hypot(a[1] - b[1]) / 0.08).ceil().max(1.0) as usize;
-        (0..=many).all(|n| {
-            let t = n as f32 / many as f32;
-            self.has_room([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], r)
-        })
-    }
-
-    pub(super) fn high(&self, x: f32, y: f32) -> f32 {
-        (self.ground)(x, y)
-    }
-}
-
 /// All the places a wood has for birds: every part of its limbs, boughs of
 /// the spruces near by, the tops of the little ones, logs, stumps, and the
 /// open snow.
@@ -260,7 +215,7 @@ pub(super) fn perches(wood: &Wood, lawn: &Lawn, dice: &mut Dice) -> Vec<Spot> {
         // Rather where more of it is seen.
         let (x, y) = (dice.between(-3.6, 4.0), dice.between(4.3, 12.0));
         if left > 0 && x.abs() < 0.62 * y && lawn.has_room([x, y], 0.12) {
-            good.push(Spot { at: [x, y, (wood.ground)(x, y)], yaw: dice.roll() * TAU, on: On::Snow, lies: [0.0; 3] });
+            good.push(Spot { at: [x, y, lawn.high(x, y)], yaw: dice.roll() * TAU, on: On::Snow, lies: [0.0; 3] });
             left -= 1;
         }
     }
