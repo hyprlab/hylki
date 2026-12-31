@@ -43,6 +43,8 @@ pub(super) struct ReaderCompose {
     /// A draft opened by selecting its row, which the list keeps selected,
     /// by (account, id).
     pub(super) list_draft: Option<(u32, u32)>,
+    /// Begun at the list in the phone layout, which comes back when it closes.
+    pub(super) from_list: bool,
 }
 
 /// A composer's id and its component.
@@ -315,6 +317,7 @@ impl AppModel {
             None => {
                 // inline → window: unparent from the revealer, then host in a window.
                 self.clear_compose_slots();
+                self.leave_phone_composer(&r);
                 self.reader_overflow_btn
                     .set_visible(self.reader_overflow_wanted());
                 let window = self.compose_window_host(&widget, id, sender);
@@ -341,7 +344,11 @@ impl AppModel {
             }
         }
         r.controller.emit(ComposeInput::FocusInitial);
+        let inline = r.window.is_none();
         self.reader_compose = Some(r);
+        if inline {
+            self.show_phone_composer();
+        }
     }
 
     /// Tear down a composer by id (from a Close output or a window's close-request).
@@ -354,6 +361,9 @@ impl AppModel {
             return;
         }
         if let Some(r) = self.reader_compose.take_if(|r| r.id == id) {
+            if r.window.is_none() {
+                self.leave_phone_composer(&r);
+            }
             match r.window {
                 Some(window) => {
                     window.set_content(None::<&gtk::Widget>);

@@ -22,6 +22,7 @@ use relm4::prelude::*;
 use crate::config;
 use crate::i18n::i18n;
 
+use super::compose_host::ReaderCompose;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::reader_toolbar::{detach, ReaderToolbarWidgets};
@@ -191,6 +192,12 @@ impl AppModel {
         }
         // A message being written in the reader stays on screen.
         self.phone.reading = on && self.reader_compose.is_some();
+        // Over an empty reader it closes to the list, as on a window opened
+        // by a mailto: link.
+        let empty = self.current.is_none();
+        if let Some(r) = self.reader_compose.as_mut().filter(|_| on) {
+            r.from_list = empty;
+        }
         // The drawer stands in for the docked sidebar.
         if let Some(split) = &self.sidebar_split {
             split.set_show_sidebar(!on);
@@ -229,6 +236,22 @@ impl AppModel {
         if !reading {
             self.message_list
                 .emit(crate::ui::message_list::MessageListInput::ReclaimFocus);
+        }
+    }
+
+    /// The composer in the reader's slot needs the reader's page: on the
+    /// list's it would be open and out of sight. Several messages selected
+    /// in the list do not keep it there, as they do a message.
+    pub(super) fn show_phone_composer(&mut self) {
+        if self.phone.on && !self.showing_contacts {
+            self.phone.reading = true;
+        }
+    }
+
+    /// Composer `r` leaves the reader: back to the list it was begun at.
+    pub(super) fn leave_phone_composer(&mut self, r: &ReaderCompose) {
+        if r.from_list && !self.showing_contacts {
+            self.set_phone_page(false);
         }
     }
 

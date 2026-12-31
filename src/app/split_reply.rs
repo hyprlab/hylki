@@ -221,6 +221,14 @@ impl AppModel {
         // A sent reply still settling into the conversation lands at once:
         // the new composer opens over the pane as it really is.
         self.send_morph.finish();
+        // A new message begun at the list on a phone goes back there when it
+        // closes, and so does one that takes its place in the slot.
+        let from_list = focus.is_none()
+            && (!self.reader_pane_shown()
+                || self
+                    .reader_compose
+                    .as_ref()
+                    .is_some_and(|r| r.from_list && r.window.is_none()));
         // Supersede any composer already in the reader slot first.
         self.release_reader_compose();
         let (id, mut init) = self.build_compose_init(account_id, prefill, false, true);
@@ -245,7 +253,12 @@ impl AppModel {
             window: None,
             answering: focus,
             list_draft: None,
+            from_list,
         });
+        // A draft selected in the list opens its page on the tap itself.
+        if take_keys {
+            self.show_phone_composer();
+        }
         // A fresh composer has nothing to take back yet; the last one's
         // labels must not carry over into its menu.
         self.compose_history = (None, None);
@@ -388,7 +401,17 @@ impl AppModel {
         let s = slot.clone();
         gtk::glib::idle_add_local_once(move || s.set_reveal_child(true));
         if take_keys {
-            controller.emit(ComposeInput::FocusInitial);
+            // The cursor waits until the composer is drawn: on a phone its
+            // page only now takes the list's place, and a field that is not
+            // on screen yet takes no focus.
+            let compose = controller.sender().clone();
+            widget.add_tick_callback(move |bin, _| {
+                if !bin.child().is_some_and(|c| c.is_mapped()) {
+                    return gtk::glib::ControlFlow::Continue;
+                }
+                compose.emit(ComposeInput::FocusInitial);
+                gtk::glib::ControlFlow::Break
+            });
         }
     }
 }
