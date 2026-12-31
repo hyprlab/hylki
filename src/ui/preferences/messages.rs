@@ -379,6 +379,8 @@ pub(crate) enum PrefInput {
     SetHoloQuality(u32),
     ToggleHoloRayTracing(bool),
     ToggleHoloRelax(bool),
+    ToggleHoloMaximize(bool),
+    ToggleHoloRestoreSize(bool),
     /// After so many minutes.
     SetHoloRelaxAfter(u32),
     /// Holo Mode's settings changed elsewhere: follow.

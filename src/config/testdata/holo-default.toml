@@ -6,3 +6,5 @@ ray_tracing = true
 relax = false
 relax_after = 3
 list = false
+maximize = false
+restore_size = false

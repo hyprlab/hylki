@@ -9384,6 +9384,16 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Odak Modu"
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+#, fuzzy
+msgid "Window"
+msgstr "Yeni bir pencerede ileti oluştur"
+
 msgid "Relaxation timer"
 msgstr ""
 

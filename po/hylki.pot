@@ -8380,6 +8380,15 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr ""
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+msgid "Window"
+msgstr ""
+
 msgid "Relaxation timer"
 msgstr ""
 

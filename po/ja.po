@@ -8922,6 +8922,16 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "集中モード"
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+#, fuzzy
+msgid "Window"
+msgstr "別ウィンドウで返信"
+
 msgid "Relaxation timer"
 msgstr ""
 

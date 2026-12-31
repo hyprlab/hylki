@@ -8466,6 +8466,16 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "专注模式"
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+#, fuzzy
+msgid "Window"
+msgstr "在窗口中回复"
+
 msgid "Relaxation timer"
 msgstr ""
 

@@ -36,6 +36,8 @@ pub(in crate::ui::preferences) struct HoloPage {
     can_trace: Rc<Cell<Option<bool>>>,
     relax: adw::SwitchRow,
     relax_after: adw::SpinRow,
+    maximize: adw::SwitchRow,
+    restore_size: adw::SwitchRow,
 }
 
 fn combo<T>(title: &str, choices: &[(&str, T)], on_pick: impl Fn(u32) + 'static) -> adw::ComboRow {
@@ -134,6 +136,20 @@ impl HoloPage {
         theme.set_child(Some(&body));
         group.add(&theme);
 
+        let maximize = adw::SwitchRow::new();
+        maximize.set_title(&i18n("Maximize the window when entering Holo Mode"));
+        let s = sender.clone();
+        maximize.connect_active_notify(move |row| s.input(PrefInput::ToggleHoloMaximize(row.is_active())));
+        let restore_size = adw::SwitchRow::new();
+        restore_size.set_title(&i18n("Return the window to its previous size when exiting"));
+        let s = sender.clone();
+        restore_size.connect_active_notify(move |row| s.input(PrefInput::ToggleHoloRestoreSize(row.is_active())));
+        let window = adw::PreferencesGroup::new();
+        window.set_title(&i18n("Window"));
+        window.add(&maximize);
+        window.add(&restore_size);
+        page.add(&window);
+
         let relax = adw::SwitchRow::new();
         relax.set_title(&i18n("Relaxation timer"));
         let s = sender.clone();
@@ -174,7 +190,20 @@ impl HoloPage {
         page.add(&drawing);
 
         let can_trace = Rc::new(Cell::new(None));
-        let page = Self { page, enabled, theme, themes, resolution, quality, ray_tracing, can_trace, relax, relax_after };
+        let page = Self {
+            page,
+            enabled,
+            theme,
+            themes,
+            resolution,
+            quality,
+            ray_tracing,
+            can_trace,
+            relax,
+            relax_after,
+            maximize,
+            restore_size,
+        };
         page.update_view(model);
         page
     }
@@ -203,6 +232,10 @@ impl HoloPage {
         if ultra && self.can_trace.get().is_none() {
             self.ask_the_card();
         }
+        self.maximize.set_active(model.holo.maximize);
+        self.maximize.set_sensitive(on);
+        self.restore_size.set_active(model.holo.restore_size);
+        self.restore_size.set_sensitive(on);
         self.relax.set_active(model.holo.relax);
         self.relax.set_sensitive(on);
         self.relax_after.set_value(f64::from(model.holo.relax_minutes()));

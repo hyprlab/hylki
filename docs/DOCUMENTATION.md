@@ -3220,6 +3220,14 @@ included. The key or click that does so does nothing else, except that a letter
 typed into a reply is written there. Hylki waits while a menu, a dialog or
 Settings is open. The timer is off until you turn it on.
 
+Two switches under **Window** there are for its size, and off until you turn them
+on. **Maximize the window when entering Holo Mode** makes it as large as the
+screen allows before it comes apart; a window that is already maximized or
+fullscreen stays as it is. **Return the window to its previous size when exiting**
+undoes that once the window is back together, and also what you did to its size
+yourself in the meantime. Hylki then starts with the previous size the next time,
+even if you quit it in Holo Mode.
+
 While Holo Mode is on, the system does not blank or lock the screen for lack of
 input. It may again when the mode ends, while you work in another app, or while
 the window is minimized or completely covered.

@@ -65,6 +65,9 @@
   set the minutes in **Settings → Holo Mode**, or click the three waves under the
   light and dark switch at any time. The screen is not blanked or
   locked for lack of input while you are in Holo Mode.
+- **New: a larger window for Holo Mode.** Two switches in **Settings → Holo Mode**
+  maximize the window every time you enter the mode, and give it back the size it
+  had when you exit.
 - **New: from an icon to its settings.** Right-click **Calendars**, **Contacts** or
   **Holo Mode** in the sidebar to go to its page in Settings.
 - **Fixed: a very long link no longer pushes a message out of the reader.** A

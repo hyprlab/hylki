@@ -9515,6 +9515,16 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Режим фокусировки"
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+#, fuzzy
+msgid "Window"
+msgstr "Написать в окне"
+
 msgid "Relaxation timer"
 msgstr ""
 

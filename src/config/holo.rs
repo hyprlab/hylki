@@ -135,6 +135,12 @@ pub(crate) struct HoloSettings {
     /// behind it. Changed in the mode itself.
     #[serde(default)]
     pub(crate) list: bool,
+    /// The window is maximized as the mode comes on.
+    #[serde(default)]
+    pub(crate) maximize: bool,
+    /// It has the size it had before again when the mode ends.
+    #[serde(default)]
+    pub(crate) restore_size: bool,
 }
 
 /// The fewest and the most minutes that can be set.
@@ -161,6 +167,8 @@ impl Default for HoloSettings {
             relax: false,
             relax_after: default_relax_after(),
             list: false,
+            maximize: false,
+            restore_size: false,
         }
     }
 }

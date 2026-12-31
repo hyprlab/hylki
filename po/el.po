@@ -9512,6 +9512,16 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Λειτουργία συγκέντρωσης"
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+#, fuzzy
+msgid "Window"
+msgstr "Σύνταξη σε νέο παράθυρο"
+
 msgid "Relaxation timer"
 msgstr ""
 

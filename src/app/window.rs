@@ -48,9 +48,11 @@ pub(super) fn save_window_geometry(w: &adw::ApplicationWindow) {
 /// Saves a window's size and maximized state. Only the geometry: on
 /// Wayland the compositor owns placement and the monitor. A maximized
 /// window keeps the size saved before it was maximized, and a fullscreen
-/// one leaves the saved state alone: its size is the monitor's.
+/// one leaves the saved state alone: its size is the monitor's. So does one
+/// that Holo Mode gives its size back to.
 fn save_geometry(w: &gtk::Window, which: Geometry) {
-    if w.is_fullscreen() {
+    let lent = matches!(which, Geometry::Main) && super::holo::size_is_lent();
+    if w.is_fullscreen() || lent {
         return;
     }
     let maximized = w.is_maximized();

@@ -9164,6 +9164,16 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Režim soustředění"
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+#, fuzzy
+msgid "Window"
+msgstr "Odpovědět v okně"
+
 msgid "Relaxation timer"
 msgstr ""
 

@@ -28,7 +28,10 @@ use crate::models::{FolderKind, Message};
 mod ahead;
 mod answers;
 mod mails;
+mod size;
 mod wall;
+
+pub(super) use size::size_is_lent;
 
 #[derive(Debug)]
 pub(crate) enum HoloMsg {
@@ -86,6 +89,8 @@ pub(crate) struct Holo {
     /// list is due for it.
     since: Option<Instant>,
     looks: bool,
+    /// The window as it was before the mode.
+    before: Option<size::Before>,
     /// The composer that just sent its message, for the way its sheet goes.
     pub(super) sent: Option<u32>,
     /// Asked for on a card's menu, for when its message is in front.
@@ -243,6 +248,9 @@ impl AppModel {
                         }
                     }
                 }
+                if !self.holo.on {
+                    self.take_back_size();
+                }
             }
             HoloEvent::Browse(false) => self.on_browse(false),
             HoloEvent::Menu(key, at) => self.open_card_menu(key, at),
@@ -374,6 +382,10 @@ impl AppModel {
         if let Some(action) = &self.holo.action {
             action.set_state(&on.to_variant());
         }
+        // Otherwise once that has put the window together again.
+        if !on && !self.holo.stage.as_ref().is_some_and(HoloStage::up) {
+            self.take_back_size();
+        }
     }
 
     /// Whether a Light / Dark Mode switch is shown: as Settings has it, but
@@ -412,6 +424,7 @@ impl AppModel {
             stage.light_lamp(adw::StyleManager::default().is_dark());
             stage.come_slowly(slowly);
         }
+        self.lend_size();
         self.holo_is(true);
     }
 
@@ -476,6 +489,11 @@ impl AppModel {
         // The message on its way to the reader is waited for, so that it is
         // what turns into paper.
         if !stage.up() && self.current.is_none() && self.pane() != config::ReadingPane::Off {
+            return;
+        }
+        // It is the larger window that comes apart.
+        if !stage.up() && self.grows() {
+            self.look_again();
             return;
         }
         let keys: Vec<(Key, i32)> = stack
@@ -620,6 +638,7 @@ impl AppModel {
         }
         let was = std::mem::replace(&mut self.holo.settings, settings);
         config::save_holo(&settings);
+        self.sync_lent();
         if was.enabled != settings.enabled {
             self.allow_holo(settings.enabled);
         }

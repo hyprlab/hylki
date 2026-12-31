@@ -440,7 +440,7 @@ fn holo_toml() {
         let set = HoloSettings { theme, ..Default::default() };
         assert_eq!(toml::from_str::<HoloSettings>(&pretty(&set)).unwrap(), set);
     }
-    let text = "enabled = false\nresolution = \"720p\"\nquality = \"ultra\"\nray_tracing = false\nrelax = true\nrelax_after = 7";
+    let text = "enabled = false\nresolution = \"720p\"\nquality = \"ultra\"\nray_tracing = false\nrelax = true\nrelax_after = 7\nmaximize = true\nrestore_size = true";
     let set = HoloSettings {
         enabled: false,
         resolution: HoloResolution::P720,
@@ -448,6 +448,8 @@ fn holo_toml() {
         ray_tracing: false,
         relax: true,
         relax_after: 7,
+        maximize: true,
+        restore_size: true,
         ..Default::default()
     };
     assert_eq!(toml::from_str::<HoloSettings>(text).unwrap(), set);

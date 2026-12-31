@@ -715,6 +715,12 @@ impl Component for Preferences {
             PrefInput::ToggleHoloRelax(relax) => {
                 self.set_holo(crate::config::HoloSettings { relax, ..self.holo }, &sender);
             }
+            PrefInput::ToggleHoloMaximize(maximize) => {
+                self.set_holo(crate::config::HoloSettings { maximize, ..self.holo }, &sender);
+            }
+            PrefInput::ToggleHoloRestoreSize(restore_size) => {
+                self.set_holo(crate::config::HoloSettings { restore_size, ..self.holo }, &sender);
+            }
             PrefInput::SetHoloRelaxAfter(relax_after) => {
                 self.set_holo(crate::config::HoloSettings { relax_after, ..self.holo }, &sender);
             }

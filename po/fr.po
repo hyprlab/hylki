@@ -9101,6 +9101,16 @@ msgstr ""
 msgid "Use Holo Mode"
 msgstr "Mode Focus"
 
+msgid "Maximize the window when entering Holo Mode"
+msgstr ""
+
+msgid "Return the window to its previous size when exiting"
+msgstr ""
+
+#, fuzzy
+msgid "Window"
+msgstr "Répondre dans une fenêtre"
+
 msgid "Relaxation timer"
 msgstr ""
 
