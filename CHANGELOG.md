@@ -8,6 +8,8 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **Fixed: the first-run window was wider than a phone's screen** (#728) in
+  languages with longer labels than English. Back and Close were out of reach.
 
 ## 2.4.0 — 2026-12-31
 
