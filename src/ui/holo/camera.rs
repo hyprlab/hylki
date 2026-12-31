@@ -74,6 +74,11 @@ const WITH_LIST: f32 = 1060.0;
 /// and between the list and the message.
 const BESIDE_HANDLE: f32 = 46.0;
 const BESIDE_LIST: f32 = 42.0;
+/// From which widths on a list of cards has three and four of them abreast,
+/// and how wide one in the sheet's place is for three.
+const WITH_THREE: f32 = 1240.0;
+const WITH_FOUR: f32 = 2400.0;
+const THREE_IN: f32 = 480.0;
 
 /// The least that is left of the front sheet beside a pane of its view's: with
 /// less room than that the pane lies over it.
@@ -115,6 +120,8 @@ pub(super) struct Layout {
     /// front sheet and not in its place.
     pub(super) list: Rect,
     pub(super) split: bool,
+    /// How many hang side by side in it: one is a slip, more are cards.
+    pub(super) across: usize,
     /// How far the slabs for the stack have gone from between the other two,
     /// for a view that has none to go back to.
     pub(super) pair: f32,
@@ -204,6 +211,7 @@ impl Layout {
             waves,
             list,
             split: false,
+            across: 1,
             pair: 0.0,
         }
     }
@@ -220,13 +228,23 @@ impl Layout {
     }
 
     /// The window with the list of messages up: beside the open one, which has
-    /// the height the stack no longer needs.
-    fn listing(width: f32, height: f32, most: f32) -> Self {
+    /// the height the stack no longer needs. With `cards` it is a wider one of
+    /// some abreast.
+    fn listing(width: f32, height: f32, most: f32, cards: bool) -> Self {
         let mut layout = Self::cut(width, height, most);
         if width < WITH_LIST {
+            layout.across = if !cards { 1 } else if layout.list.w < THREE_IN { 2 } else { 3 };
             return layout;
         }
-        let list_w = (width * 0.235).clamp(268.0, 400.0).round();
+        let (across, least, widest) = match width {
+            _ if !cards => (1, 268.0, 400.0),
+            w if w < WITH_THREE => (2, 276.0, 330.0),
+            w if w < WITH_FOUR => (3, 350.0, 520.0),
+            _ => (4, 640.0, 760.0),
+        };
+        layout.across = across;
+        let share = if cards { 0.27 } else { 0.235 };
+        let list_w = (width * share).clamp(least, widest).round();
         let first = BESIDE_HANDLE + list_w + BESIDE_LIST;
         // The message ends at the right where it does with the stack, so that
         // the controls beside it stay where they are and a second click where
@@ -240,9 +258,9 @@ impl Layout {
 
     /// With the list of messages `t` of the way up, which is looked at from
     /// its middle.
-    pub(super) fn before_list(mut self, t: f32) -> Self {
-        let to = Self::listing(self.width, self.height, self.most);
-        (self.list, self.split) = (to.list, to.split);
+    pub(super) fn before_list(mut self, t: f32, cards: bool) -> Self {
+        let to = Self::listing(self.width, self.height, self.most, cards);
+        (self.list, self.split, self.across) = (to.list, to.split, to.across);
         if t > 0.0 {
             self.paper = if t >= 1.0 { to.paper } else { self.paper.lerp(&to.paper, t) };
             self.vanish.1 += (self.height / 2.0 - self.vanish.1) * t;
@@ -515,7 +533,7 @@ mod tests {
             for h in [300.0, 600.0, 1000.0, 1700.0] {
                 let l = Layout::new(w, h);
                 let wall = l.before_wall(1.0);
-                let listed = l.before_list(1.0);
+                let listed = l.before_list(1.0, false);
                 for l in [l, listed] {
                     let all = l.controls();
                     for r in all.into_iter().chain([l.paper, l.list]).chain(wall.controls()) {
@@ -557,7 +575,7 @@ mod tests {
     #[test]
     fn the_controls_have_the_middle_of_their_room() {
         for w in [1280.0, 1500.0, 1920.0, 2560.0, 3440.0] {
-            for l in [Layout::new(w, 900.0), Layout::new(w, 900.0).before_list(1.0)] {
+            for l in [Layout::new(w, 900.0), Layout::new(w, 900.0).before_list(1.0, false)] {
                 let from = l.paper.x + l.paper.w;
                 let middle = |r: &Rect| r.x + r.w / 2.0;
                 for r in [l.deeper, l.sheaf, l.waves] {
@@ -595,7 +613,7 @@ mod tests {
     #[test]
     fn the_list_has_room_beside_the_message_or_takes_its_place() {
         for w in [420.0, 900.0, 1059.0, 1060.0, 1280.0, 1700.0, 1920.0, 3440.0] {
-            let l = Layout::new(w, 900.0).before_list(1.0);
+            let l = Layout::new(w, 900.0).before_list(1.0, false);
             assert_eq!(l.split, w >= WITH_LIST);
             assert_eq!(l.paper.clip(&l.list).is_none(), l.split, "{w}");
             assert!(l.list.w > 260.0 && l.paper.w > 380.0, "{w}: {:?} {:?}", l.list, l.paper);
@@ -604,14 +622,14 @@ mod tests {
                 assert_eq!((l.paper.x + l.paper.w / 2.0, l.paper.w), (w / 2.0, 860.0));
             }
         }
-        assert_eq!(Layout::new(1400.0, 900.0).before_list(0.0).paper, Layout::new(1400.0, 900.0).paper);
+        assert_eq!(Layout::new(1400.0, 900.0).before_list(0.0, false).paper, Layout::new(1400.0, 900.0).paper);
     }
 
     #[test]
     fn the_same_click_brings_the_stack_back() {
         for w in [1060.0, 1280.0, 1500.0, 1920.0, 3440.0] {
             let l = Layout::new(w, 900.0);
-            assert_eq!(l.controls(), l.before_list(1.0).controls(), "{w}");
+            assert_eq!(l.controls(), l.before_list(1.0, false).controls(), "{w}");
         }
     }
 

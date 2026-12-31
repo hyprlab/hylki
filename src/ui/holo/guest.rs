@@ -33,6 +33,8 @@ pub(crate) struct Lives {
     /// All of it hangs on the wall to begin with, where it is looked through
     /// rather than read.
     pub(crate) wall: bool,
+    /// The list beside its sheet is of cards that show them, some abreast.
+    pub(crate) cards: bool,
     /// What it has beside its sheet in the list's place, if not that.
     pub(crate) beside: Option<Beside>,
     /// Which of them the list beside it has on screen, and where across a

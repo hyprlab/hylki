@@ -7,7 +7,7 @@ use gtk::prelude::*;
 use gtk::{gdk, graphene, gsk, pango};
 
 use super::page::{render, set, Inks, Page};
-use super::reel::HIGH;
+use super::column::{HIGH, WORDS};
 use crate::ui::message_view::initial_circle;
 
 /// What a row of the list says besides, which changes while it is there.
@@ -28,6 +28,8 @@ const FACE: f32 = 40.0;
 const BESIDE_FACE: f32 = 13.0;
 const DOT: f32 = 8.0;
 const ICON: f32 = 13.0;
+/// What is free round the picture on a card.
+const INSET: f32 = 6.0;
 
 /// What the open message's slip wears: the desktop's accent, as the selected
 /// row of the message list does.
@@ -48,23 +50,22 @@ impl Accent {
 
 /// What `page`'s slip was drawn from, as a number. One with an accent is that
 /// of the open message.
-pub(super) fn mark(page: &Page, open: Option<Accent>, width: f32, inks: &Inks, scale: f32) -> u64 {
+pub(super) fn mark(page: &Page, open: Option<Accent>, (width, high): (f32, f32), inks: &Inks, scale: f32) -> u64 {
     let mut h = std::hash::DefaultHasher::new();
     (&page.sender, &page.subject, &page.short, page.marks, open.is_some(), page.face.is_some()).hash(&mut h);
     page.begins.hash(&mut h);
-    [width, scale, inks.paper.red(), inks.ink.red(), page.color.red(), page.color.green(), page.color.blue()].map(f32::to_bits).hash(&mut h);
+    [width, high, scale, inks.paper.red(), inks.ink.red(), page.color.red(), page.color.green(), page.color.blue()].map(f32::to_bits).hash(&mut h);
     if let Some(Accent { ground, ink }) = open {
         [ground.red(), ground.green(), ground.blue(), ink.red()].map(f32::to_bits).hash(&mut h);
     }
     h.finish()
 }
 
-/// The slip of `page`, `width` window pixels wide, that of the `open` message
-/// or another.
-pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, open: Option<Accent>, inks: &Inks, width: f32, scale: f32) -> gdk::Texture {
+/// The slip of `page` in window pixels, that of the `open` message or another.
+pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, open: Option<Accent>, inks: &Inks, size: (f32, f32), scale: f32) -> gdk::Texture {
     let snap = gtk::Snapshot::new();
     snap.scale(scale, scale);
-    let size = (width, HIGH);
+    let width = size.0;
     // Past its edges, or the last pixels would be half paper.
     let ground = graphene::Rect::new(0.0, 0.0, size.0 + 2.0, size.1 + 2.0);
     snap.append_color(&open.map_or(inks.paper, |o| o.ground), &ground);
@@ -153,5 +154,32 @@ pub(super) fn draw(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, 
     put(&what(if to < right { to } else { right + 10.0 }), left, y, &faint(if unread { 1.0 } else { 0.86 }));
     y += lines[1] + 1.0;
     put(&how, left, y, &faint(0.60));
+    render(renderer, snap, size, scale)
+}
+
+/// The card of `page` in a list of some abreast: what it shows, and under that
+/// what it is called and who it is from.
+pub(super) fn card(widget: &gtk::Widget, renderer: &gsk::Renderer, page: &Page, open: Option<Accent>, inks: &Inks, size: (f32, f32), scale: f32) -> gdk::Texture {
+    let snap = gtk::Snapshot::new();
+    snap.scale(scale, scale);
+    let (wide, high) = size;
+    let ground = graphene::Rect::new(0.0, 0.0, wide + 2.0, high + 2.0);
+    snap.append_color(&open.map_or(inks.paper, |o| o.ground), &ground);
+    let ink = open.map_or(inks.ink, |o| o.ink);
+    let room = graphene::Rect::new(INSET, INSET, wide - 2.0 * INSET, high - WORDS - INSET);
+    super::leaf::sign(widget, &snap, page, &room, inks, &ink);
+    let put = |text: &str, px: f32, weight: pango::Weight, y: f32, strong: f32| {
+        let layout = set(widget, text, px, weight, 1, wide - 2.0 * INSET - 4.0);
+        // The end of a file's name says what it is.
+        layout.set_ellipsize(pango::EllipsizeMode::Middle);
+        snap.save();
+        snap.translate(&graphene::Point::new(INSET + 2.0, y));
+        snap.append_layout(&layout, &gdk::RGBA::new(ink.red(), ink.green(), ink.blue(), strong));
+        snap.restore();
+        layout.pixel_size().1 as f32
+    };
+    let y = high - WORDS + 5.0;
+    let line = put(&page.subject, 12.0, pango::Weight::Semibold, y, 1.0);
+    put(&page.sender, 11.0, pango::Weight::Normal, y + line, if open.is_some() { 0.88 } else { 0.62 });
     render(renderer, snap, size, scale)
 }

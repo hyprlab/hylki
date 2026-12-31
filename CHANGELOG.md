@@ -30,7 +30,8 @@
 - **New: Attachments, Calendars and Contacts in Holo Mode.** Open one of them
   from the handle on the left, or start the mode while it is on screen. The files
   of **Attachments** hang side by side with their previews, and the one you pick
-  comes to the front in full. In **Calendars** every day, week, month or year is a
+  comes to the front in full, or opens beside a scrolling grid of the others with
+  **List**. In **Calendars** every day, week, month or year is a
   sheet, with its events listed beside it and what is coming behind it; **Grid**
   shows them side by side with their events. In **Contacts** each person has a sheet, and cards are
   opened, edited and written to there. All three have the grid and

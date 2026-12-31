@@ -1,14 +1,15 @@
 //! The list of messages as a reel at the left of the open one: slips that
-//! say who wrote what when, hung one under the other. Those scrolled past an
-//! end of it are not gone: they lie there on a pile, the last on top. Where each hangs, how the sheets of the stack become them, and how
-//! the one picked unfolds into the message in the middle. No drawing here.
+//! say who wrote what when, or cards that show a file each. How it scrolls and
+//! gives to the pointer, how the sheets of the stack become slips, and how
+//! the one picked unfolds into the message in the middle. Where each hangs is
+//! the column's to say (`column`). No drawing here.
 //!
 //! What is on the list the wall knows (`wall`), which it shares that with.
 
 use std::collections::HashMap;
-use std::ops::Range;
 
-use super::camera::{smooth, Layout, Pose, Rect};
+use super::camera::{smooth, Layout, Pose};
+use super::column::{peek, Column, FREE, PILE};
 use super::scene::{ease, hump, spring, toward, Key, Placed};
 use super::sway::Swing;
 
@@ -29,154 +30,17 @@ const FARTHEST: f32 = 0.8;
 pub(super) const BEYOND: f32 = 1.0;
 /// The part of the way up the last slip waits.
 const LATEST: f32 = 0.38;
-/// How high a slip is, and what lies between two.
-pub(super) const HIGH: f32 = 84.0;
-const GAP: f32 = 17.0;
-/// What is free above and below it all.
-const FREE: f32 = 12.0;
-/// How much of a pile looks out from behind its top slip once many lie there,
-/// how soon it is nearly that, in slips, and how many are drawn.
-const PILE: f32 = 44.0;
-const SOON: f32 = 3.2;
-pub(super) const PILED: f32 = 8.0;
-/// How far off from the pile a slip begins to slow down, in slips, and how
-/// far each lies behind the one on it.
-const LANDS: f32 = 0.30;
-const BEHIND: f32 = 21.0;
-/// How stiff the springs are a pile spreads on, and how much it does, for the
-/// scrolling and for the pointer.
+/// How stiff the springs are a pile spreads on, for the scrolling and for the
+/// pointer.
 const SPREADS: (f32, f32) = (150.0, 9.0);
-const SPREAD: f32 = 0.55;
-/// How far the list is turned to the one who reads it.
-const TURNED: f32 = 0.17;
 
 /// How many slips to either side feel the pointer, how far the nearest of
 /// them make way for it, and how stiff the spring is of the one it is on.
 const FEELS: usize = 4;
+/// The same in rows of cards.
+const FEELS_ROWS: usize = 2;
 const PARTS: f32 = 7.0;
 const STIFF: f32 = 210.0;
-
-/// How the slips hang in a window.
-#[derive(Clone, Copy, Debug, PartialEq)]
-pub(super) struct Column {
-    pub(super) list: Rect,
-    /// It hangs beside the open message and not in its place.
-    pub(super) split: bool,
-    /// Where the lines of depth meet.
-    vanish: (f32, f32),
-}
-
-impl Column {
-    pub(super) fn new(layout: &Layout) -> Self {
-        Self { list: layout.list, split: layout.split, vanish: layout.vanish }
-    }
-
-    fn row(&self) -> f32 {
-        HIGH + GAP
-    }
-
-    /// How far the list can be scrolled: until the last slip lies at its foot
-    /// and nothing under it.
-    pub(super) fn most(&self, total: usize) -> f64 {
-        let all = total as f64 * f64::from(self.row()) - f64::from(GAP);
-        let room = f64::from(self.list.h - 2.0 * FREE);
-        if all <= room {
-            return 0.0;
-        }
-        // The pile over it takes some of the room, which itself goes by how
-        // far it is scrolled.
-        (0..4).fold(0.0, |most, _| all - room + f64::from(peek((most / f64::from(self.row())) as f32)))
-    }
-
-    /// The top of a slip, and how many slips past the ends of the list it is:
-    /// below 0 on the upper pile, over 0 on the lower one.
-    fn place(&self, index: f64, scroll: f64, total: usize) -> (f32, f32) {
-        let row = f64::from(self.row());
-        // How many lie on the upper pile, and how many on the lower.
-        let above = (scroll / row).max(0.0);
-        let first = f64::from(self.list.y + FREE + peek(above as f32));
-        let foot = f64::from(self.list.y + self.list.h - FREE - HIGH);
-        let below = ((first - foot) / row + (total as f64 - 1.0) - above).max(0.0);
-        let last = foot - f64::from(peek(below as f32));
-        let y = first + (index - above) * row;
-        let (up, down) = ((index - above) as f32, ((last - y) / row) as f32);
-        // With nothing on a pile yet there is nothing to come to lie on.
-        let soft = |many: f64| LANDS.min(many as f32);
-        if above > 0.0 && up < LANDS {
-            ((first + row * f64::from(landing(up, soft(above)))) as f32, up.min(0.0))
-        } else if below > 0.0 && down < LANDS {
-            ((last - row * f64::from(landing(down, soft(below)))) as f32, (-down).max(0.0))
-        } else {
-            (y as f32, 0.0)
-        }
-    }
-
-    fn centered(&self, index: usize, total: usize) -> f64 {
-        let row = f64::from(self.row());
-        let to = index as f64 * row + f64::from(HIGH / 2.0 + FREE - self.list.h / 2.0);
-        // Again with the pile there is then.
-        let to = to + f64::from(peek((to.max(0.0) / row) as f32));
-        to.clamp(0.0, self.most(total))
-    }
-
-    /// The slips in view, those on the piles too, and those `beyond` so many
-    /// heights of the list.
-    pub(super) fn visible(&self, scroll: f64, total: usize, beyond: f32) -> Range<usize> {
-        let row = f64::from(self.row());
-        let more = f64::from(PILED) + f64::from(beyond * self.list.h) / row;
-        let from = (scroll / row - more).floor().max(0.0) as usize;
-        let to = ((scroll + f64::from(self.list.h)) / row + more).ceil().max(0.0) as usize;
-        from.min(total)..to.min(total)
-    }
-
-    /// The slip whose place that is: turned to the reader, or on a pile,
-    /// which `spread`s so much. No two lie quite alike there.
-    fn hang(&self, (y, past): (f32, f32), spread: f32, chance: (f32, f32)) -> Placed {
-        let (deep, up) = (past.abs(), past.signum());
-        let on = smooth(0.0, 1.0, deep);
-        let z = -BEHIND * deep.min(PILED);
-        let out = peek(deep) * (1.0 + SPREAD * spread * smooth(0.0, 3.0, deep));
-        // Of a slip that looks smaller, the edge that looks out is the one
-        // that counts.
-        let size = Layout::scale_at(z);
-        let middle = y + HIGH / 2.0 + up * (out + (1.0 - size) * HIGH / 2.0);
-        // Farther off it would show nearer to the middle of the window: it
-        // stays in line with the others.
-        let (across, down) = self.vanish;
-        let from = |to: f32, seen: f32| to + (seen - to) / size;
-        let side = self.list.x + (1.0 - size) * self.list.w / 2.0 + 4.0 * on * chance.0;
-        let rect = Rect::new(from(across, side), from(down, middle) - HIGH / 2.0, self.list.w, HIGH);
-        let pose = Pose {
-            z,
-            tilt: up * 0.05 * on,
-            turn: if self.split { TURNED } else { 0.0 },
-            roll: 0.011 * on * chance.1,
-            alpha: 1.0 - smooth(PILED - 1.5, PILED, deep),
-            fog: 0.34 * (1.0 - (-0.30 * deep).exp()),
-            ..Pose::default()
-        };
-        Placed { rect, pose, paper: 1.0 }
-    }
-}
-
-/// How far the slip so deep in a pile looks out from under the top one. There
-/// is more to see of the first few, and the pile stops growing by and by.
-fn peek(deep: f32) -> f32 {
-    let deep = deep.max(0.0);
-    PILE * (1.0 - (-deep * deep / (deep + 0.35) / SOON).exp())
-}
-
-/// A slip on its way onto a pile, both in slips from there on, comes to lie
-/// softly.
-fn landing(off: f32, soft: f32) -> f32 {
-    if off >= soft {
-        off
-    } else if off <= -soft {
-        0.0
-    } else {
-        (off + soft).powi(2) / (4.0 * soft)
-    }
-}
 
 /// How a message's slip lies on a pile, from -1 to 1 aside and round.
 fn chance((account, uid): Key) -> (f32, f32) {
@@ -229,25 +93,26 @@ pub(super) struct Unfolded {
 #[derive(Clone, Copy, Debug, Default)]
 struct Feel {
     /// How far it has come up, how far it makes way, and how it tips, up and
-    /// down and across.
-    is: [Swing; 4],
-    to: [f32; 4],
+    /// down and across, and how far it makes way to the side.
+    is: [Swing; 5],
+    to: [f32; 5],
     /// How many slips from the pointer it was last.
     far: f32,
 }
 
 impl Feel {
-    /// With the pointer `far` slips above it, or below, and on the slip that
-    /// is `on` at `touch`.
-    fn goal(far: f32, on: bool, touch: (f32, f32)) -> [f32; 4] {
-        let away = far.abs();
+    /// With the pointer `far` slips before it and above it, or past it, and on
+    /// the slip that is `on` at `touch`.
+    fn goal(far: (f32, f32), on: bool, touch: (f32, f32)) -> [f32; 5] {
+        let away = far.0.hypot(far.1);
         if on {
-            return [1.0 - 0.10 * touch.1.abs(), 0.0, touch.1, touch.0];
+            return [1.0 - 0.10 * touch.1.abs(), 0.0, touch.1, touch.0, 0.0];
         }
+        let toward = (far.0 / away.max(0.01), far.1 / away.max(0.01));
         let past = (away - 0.5).max(0.0);
         let (up, aside) = (0.30 * (-1.3 * past).exp(), PARTS * smooth(0.3, 1.0, away) * (-0.7 * past).exp());
         // The edge toward the pointer comes along with it.
-        [up, far.signum() * aside, 0.5 * far.signum() * up, 0.0]
+        [up, toward.1 * aside, 0.5 * toward.1 * up, 0.5 * toward.0 * up, 0.5 * toward.0 * aside]
     }
 
     /// Those farther off are slower, so that it runs through the list.
@@ -287,9 +152,11 @@ pub(super) struct Reel {
     pub(super) pile: i32,
     spread: [Swing; 2],
     /// How far slips still are from where they belong since the list
-    /// changed, and how fast they get there.
-    off: HashMap<Key, (f32, f32)>,
+    /// changed, down and to the side, and how fast they get there.
+    off: HashMap<Key, [(f32, f32); 2]>,
     outs: Vec<Out>,
+    /// How they hung when it was last scrolled.
+    hung: Option<Column>,
 }
 
 impl Reel {
@@ -367,19 +234,23 @@ impl Reel {
     /// `now` where one is by now.
     pub(super) fn tell(&mut self, total: usize, open: usize, was: &[(Key, usize)], now: impl Fn(Key) -> Option<usize>, column: &Column) {
         let row = f64::from(column.row());
+        let cell = |i: usize| column.cell(i);
         // The first that is told of it, or another folder or view altogether.
         let new = self.total == 0 || !was.is_empty() && was.iter().all(|(k, _)| now(*k).is_none());
         // Scrolled down the list stays where it is when something is put in
         // above what one looks at.
         let middle = self.scroll + f64::from(column.list.h) / 2.0;
         let near = was.iter().filter_map(|(k, i)| Some((*i, now(*k)?)));
-        let pushed = near.min_by_key(|(i, _)| (*i as f64 * row - middle).abs() as u64).map_or(0.0, |(i, to)| (to as f64 - i as f64) * row);
+        let pushed = near.min_by_key(|(i, _)| (cell(*i).0 as f64 * row - middle).abs() as u64).map_or(0.0, |(i, to)| (cell(to).0 as f64 - cell(i).0 as f64) * row);
         let pushed = if self.scroll > 1.0 { pushed.max(0.0) } else { 0.0 };
         for (key, i) in was {
             let Some(to) = now(*key) else { continue };
-            let left = ((*i as f64 - to as f64) * row + pushed) as f32;
-            if left != 0.0 {
-                self.off.entry(*key).or_default().0 += left;
+            let (from, to) = (cell(*i), cell(to));
+            let left = ((from.0 as f64 - to.0 as f64) * row + pushed) as f32;
+            let aside = column.aside(from.1) - column.aside(to.1);
+            if (left, aside) != (0.0, 0.0) {
+                let off = self.off.entry(*key).or_default();
+                (off[0].0, off[1].0) = (off[0].0 + left, off[1].0 + aside);
             }
         }
         (self.total, self.open) = (total, open);
@@ -409,13 +280,28 @@ impl Reel {
     }
 
     pub(super) fn scroll_to(&mut self, to: f64, column: &Column) {
-        self.target = to.clamp(0.0, column.most(self.total));
+        self.target = to.clamp(0.0, column.most(column.rows(self.total)));
         // Of a long way only the end is gone, past slips that are known.
         let far = f64::from(FARTHEST * column.list.h);
         self.scroll = self.scroll.clamp(self.target - far, self.target + far);
     }
 
+    /// Hung another way for the window's size, it has the same in its middle.
+    pub(super) fn fit(&mut self, column: &Column) {
+        let was = self.hung.replace(*column).unwrap_or(*column);
+        let mut to = self.target;
+        if (was.across, was.row()) != (column.across, column.row()) {
+            let half = |c: &Column| f64::from(c.list.h) / 2.0;
+            let middle = (to + half(&was)) / f64::from(was.row()) * was.across as f64;
+            to = middle / column.across as f64 * f64::from(column.row()) - half(column);
+            (self.scroll, self.speed) = (to, 0.0);
+            self.off.clear();
+        }
+        self.scroll_to(to, column);
+    }
+
     pub(super) fn jump_to(&mut self, index: usize, column: &Column) {
+        self.hung = Some(*column);
         self.scroll_to(column.centered(index, self.total), column);
         (self.scroll, self.speed) = (self.target, 0.0);
     }
@@ -423,9 +309,9 @@ impl Reel {
     /// Scroll no farther than it takes for `index` and the one next to it to
     /// be in view and on no pile.
     pub(super) fn show(&mut self, index: usize, column: &Column) {
-        let row = f64::from(column.row());
+        let (row, index) = (f64::from(column.row()), column.cell(index).0);
         let top = (index as f64 - 1.0) * row;
-        let foot = (index as f64 + 1.0) * row + f64::from(2.0 * (FREE + PILE) + HIGH - column.list.h);
+        let foot = (index as f64 + 1.0) * row + f64::from(2.0 * (FREE + PILE) + column.high - column.list.h);
         self.scroll_to(self.target.min(top).max(foot.min(top)), column);
     }
 
@@ -435,10 +321,18 @@ impl Reel {
         self.scroll_to(self.target + f64::from(pile) * page, column);
     }
 
-    /// The slip a key leads to from the one it is on.
-    pub(super) fn step_from(&self, rows: i64) -> Option<usize> {
-        let last = self.total.checked_sub(1)? as i64;
-        Some((self.over.unwrap_or(self.open) as i64 + rows).clamp(0, last) as usize)
+    /// The slip the keys are on.
+    pub(super) fn stands(&self) -> Option<usize> {
+        Some(self.over.unwrap_or(self.open)).filter(|i| *i < self.total)
+    }
+
+    /// The one a key leads to that goes so far aside and down from `index`.
+    pub(super) fn led(&self, index: usize, way: (i32, i32), column: &Column) -> Option<usize> {
+        column.led(index, way, self.total)
+    }
+
+    pub(super) fn open(&self) -> usize {
+        self.open
     }
 
     // ---- Moving ----
@@ -458,13 +352,15 @@ impl Reel {
             changed = true;
         }
         for off in self.off.values_mut() {
-            spring(&mut off.0, &mut off.1, 0.0, CLOSE_UP, secs);
-            if off.0.abs() < 0.2 && off.1.abs() < 4.0 {
-                *off = (0.0, 0.0);
+            for off in off {
+                spring(&mut off.0, &mut off.1, 0.0, CLOSE_UP, secs);
+                if off.0.abs() < 0.2 && off.1.abs() < 4.0 {
+                    *off = (0.0, 0.0);
+                }
             }
             changed = true;
         }
-        self.off.retain(|_, off| *off != (0.0, 0.0));
+        self.off.retain(|_, off| *off != [(0.0, 0.0); 2]);
         for i in 0..self.outs.len() {
             let to = self.goal(self.outs[i].key, column);
             let out = &mut self.outs[i];
@@ -474,7 +370,7 @@ impl Reel {
             }
         }
         self.outs.retain(|o| o.at > 0.0 || self.front == Some(o.key));
-        changed |= self.feel(secs, &key_of);
+        changed |= self.feel(secs, column, &key_of);
         let rush = (self.speed / 1500.0).clamp(-1.0, 1.0);
         for (i, spread) in self.spread.iter_mut().enumerate() {
             let way = [-1, 1][i];
@@ -496,24 +392,27 @@ impl Reel {
 
     /// The slips give to the pointer as grass does to a hand: the one under it
     /// comes up and tips, and those round it make way.
-    fn feel(&mut self, secs: f32, key_of: &impl Fn(usize) -> Option<Key>) -> bool {
+    fn feel(&mut self, secs: f32, column: &Column, key_of: &impl Fn(usize) -> Option<Key>) -> bool {
         for feel in self.feels.values_mut() {
-            feel.to = [0.0; 4];
+            feel.to = [0.0; 5];
         }
         if let Some(over) = self.over {
-            let at = over as f32 + 0.5 * self.touch.1;
-            for i in over.saturating_sub(FEELS)..(over + FEELS + 1).min(self.total) {
+            let on = column.cell(over);
+            let (feels, aside) = if column.cards() { (FEELS_ROWS, 0.5 * self.touch.0) } else { (FEELS, 0.0) };
+            let (from, to) = (on.0.saturating_sub(feels) * column.across, (on.0 + feels + 1) * column.across);
+            for i in from..to.min(self.total) {
                 let Some(key) = key_of(i) else { continue };
-                let far = i as f32 - at;
+                let (row, place) = column.cell(i);
+                let far = (place as f32 - on.1 as f32 - aside, row as f32 - on.0 as f32 - 0.5 * self.touch.1);
                 let feel = self.feels.entry(key).or_default();
-                (feel.to, feel.far) = (Feel::goal(far, i == over, self.touch), far.abs());
+                (feel.to, feel.far) = (Feel::goal(far, i == over, self.touch), far.0.hypot(far.1));
             }
         }
         let mut moved = false;
         for feel in self.feels.values_mut() {
             moved |= feel.step(secs);
         }
-        self.feels.retain(|_, f| f.to != [0.0; 4] || f.is.iter().any(|s| s.at != 0.0 || s.speed != 0.0));
+        self.feels.retain(|_, f| f.to != [0.0; 5] || f.is.iter().any(|s| s.at != 0.0 || s.speed != 0.0));
         moved
     }
 
@@ -560,10 +459,11 @@ impl Reel {
 
     /// Where a slip hangs with no pointer near it, and how deep on a pile.
     fn hung(&self, index: usize, key: Key, column: &Column) -> (Placed, f32) {
-        let off = self.off.get(&key).map_or(0.0, |o| o.0);
-        let at = column.place(index as f64 + f64::from(off / column.row()), self.scroll, self.total);
+        let off = self.off.get(&key).map_or([0.0; 2], |o| o.map(|o| o.0));
+        let (row, place) = column.cell(index);
+        let at = column.place(row as f64 + f64::from(off[0] / column.row()), self.scroll, column.rows(self.total));
         let spread = self.spread[usize::from(at.1 > 0.0)].at.clamp(-0.6, 1.3);
-        (column.hang(at, spread, chance(key)), at.1.abs())
+        (column.hang(at, column.aside(place) + off[1], spread, chance(key)), at.1.abs())
     }
 
     /// How deep on a pile a slip is, in slips: 0 on none.
@@ -579,18 +479,24 @@ impl Reel {
         // out a little at the side.
         let free = 1.0 - smooth(0.0, 0.8, deep);
         let feel = self.feels.get(&key).copied().unwrap_or_default();
-        let [up, aside, tip, lean] = feel.is.map(|s| s.at * free);
+        let [up, aside, tip, lean, beside] = feel.is.map(|s| s.at * free);
         let shift = 9.0 * (1.0 - free) * self.openness(key);
         let open = self.openness(key) * free;
         let (near, side) = (28.0 * up * (1.0 - 0.5 * open) + 34.0 * open, 6.0 * up * (1.0 - open) + 13.0 * open);
         let flat = 1.0 - 0.55 * up.clamp(0.0, 1.0).max(open);
-        at.pose.z += near;
+        if column.cards() {
+            column.bring(&mut at, near);
+        } else {
+            at.pose.z += near;
+        }
         at.rect.y += aside;
         at.pose.tilt = at.pose.tilt * flat - 0.13 * tip;
         at.pose.turn = at.pose.turn * flat + 0.045 * lean;
         // It bows as it is moved, and hangs flat once it is there.
         at.pose.bend += (0.9 * free * feel.is[0].speed).clamp(-6.0, 6.0);
-        if column.split {
+        if column.cards() {
+            at.rect.x += beside;
+        } else if column.split {
             at.rect.x += side + shift;
         }
         at
@@ -654,7 +560,10 @@ impl Reel {
                 let (at, deep) = self.hung(*i, key, column);
                 let mut seen = layout.project_rect(&at.rect, at.pose.z);
                 // Half the gap to the next on either side is its own too.
-                (seen.y, seen.h) = (seen.y - GAP / 2.0, seen.h + GAP);
+                (seen.y, seen.h) = (seen.y - column.gap / 2.0, seen.h + column.gap);
+                if column.cards() {
+                    (seen.x, seen.w) = (seen.x - column.gap / 2.0, seen.w + column.gap);
+                }
                 deep < 0.6 && seen.contains(x, y)
             })
         })
@@ -666,13 +575,14 @@ impl Reel {
         if x < list.x || x > list.x + list.w {
             return 0;
         }
-        let past = |index: usize| column.place(index as f64, self.scroll, self.total);
-        let last = self.total.saturating_sub(1);
+        let rows = column.rows(self.total);
+        let past = |row: usize| column.place(row as f64, self.scroll, rows);
+        let last = rows.saturating_sub(1);
         let upper = peek((self.scroll / f64::from(column.row())) as f32);
         let lower = peek(past(last).1);
-        if y > list.y && y < list.y + FREE + upper - GAP / 2.0 {
+        if y > list.y && y < list.y + FREE + upper - column.gap / 2.0 {
             -1
-        } else if y < list.y + list.h && y > list.y + list.h - FREE - lower + GAP / 2.0 {
+        } else if y < list.y + list.h && y > list.y + list.h - FREE - lower + column.gap / 2.0 {
             1
         } else {
             0
@@ -690,10 +600,12 @@ impl Reel {
 
 #[cfg(test)]
 mod tests {
+    use super::super::camera::Rect;
+    use super::super::column::PILED;
     use super::*;
 
     fn at(w: f32, h: f32) -> (Layout, Column) {
-        let layout = Layout::new(w, h).before_list(1.0);
+        let layout = Layout::new(w, h).before_list(1.0, false);
         (layout, Column::new(&layout))
     }
 
@@ -771,7 +683,7 @@ mod tests {
                 .collect();
             for two in seen.windows(2) {
                 let gap = two[1].0 - two[0].1;
-                assert!((gap - GAP).abs() < 9.0, "{w}x{h}: {gap}");
+                assert!((gap - column.gap).abs() < 9.0, "{w}x{h}: {gap}");
             }
         }
     }
@@ -824,7 +736,7 @@ mod tests {
             let mut was: Option<Vec<f32>> = None;
             let mut scroll = 0.0;
             while scroll < column.most(total) {
-                let now: Vec<f32> = (0..total).map(|i| column.hang(column.place(i as f64, scroll, total), 0.0, (0.0, 0.0)).rect.y).collect();
+                let now: Vec<f32> = (0..total).map(|i| column.hang(column.place(i as f64, scroll, total), 0.0, 0.0, (0.0, 0.0)).rect.y).collect();
                 if let Some(was) = was {
                     assert!(was.iter().zip(&now).all(|(a, b)| (a - b).abs() < 3.2 && *b <= a + 0.6), "{total} at {scroll}");
                 }
@@ -866,7 +778,7 @@ mod tests {
             for scroll in [0.0, 333.0, 1000.0, 5555.0] {
                 let seen = column.visible(scroll, 400, 0.0);
                 for i in (0..400).filter(|i| !seen.contains(i)) {
-                    assert!(column.hang(column.place(i as f64, scroll, 400), 0.0, (0.0, 0.0)).pose.alpha < 0.01, "{w}x{h} {i}");
+                    assert!(column.hang(column.place(i as f64, scroll, 400), 0.0, 0.0, (0.0, 0.0)).pose.alpha < 0.01, "{w}x{h} {i}");
                 }
                 assert!(seen.len() < 60);
             }
@@ -970,6 +882,37 @@ mod tests {
             }
             assert_eq!(reel.pick(&layout, &column, |i| Some(key(i)), w - 1.0, 1.0), None);
         }
+    }
+
+    /// Cards are found where they are seen, stay there when they come nearer,
+    /// and close up over one that is gone, from one row to the next too.
+    #[test]
+    fn cards_keep_their_places_abreast() {
+        let layout = Layout::cut(1400.0, 900.0, 1060.0).before_list(1.0, true);
+        let column = Column::new(&layout);
+        let mut reel = reel(200, 100, &column);
+        let middle = |slip: &Placed| {
+            let r = layout.project_rect(&slip.rect, slip.pose.z);
+            (r.x + r.w / 2.0, r.y + r.h / 2.0)
+        };
+        for i in column.visible(reel.scroll, 200, 0.0).filter(|i| reel.deep(*i, key(*i), &column) == 0.0) {
+            let (x, y) = middle(&reel.hangs(i, key(i), &column));
+            assert_eq!(reel.pick(&layout, &column, |i| Some(key(i)), x, y), Some(i));
+            let flat = middle(&reel.hung(i, key(i), &column).0);
+            assert!((flat.0 - x).abs() < 0.01 && (flat.1 - y).abs() < 0.01, "{i}");
+        }
+        let was: Vec<(Key, usize)> = (90..110).map(|i| (key(i), i)).collect();
+        let before = reel.hangs(102, key(102), &column).rect;
+        let now = |k: Key| (k.1 != 101).then_some(k.1 as usize - usize::from(k.1 > 101));
+        reel.tell(199, 100, &was, now, &column);
+        let after = reel.hangs(101, key(102), &column).rect;
+        assert!((before.x - after.x).abs() < 4.0 && (before.y - after.y).abs() < 0.1, "{before:?} {after:?}");
+        // The window is another size: the same files are in view.
+        rest(&mut reel, &column);
+        let other = Column::new(&Layout::cut(1100.0, 900.0, 1060.0).before_list(1.0, true));
+        reel.fit(&other);
+        assert_eq!((column.across, other.across), (3, 2));
+        assert!(reel.deep(100, key(100), &other) == 0.0);
     }
 
     #[test]

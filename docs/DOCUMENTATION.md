@@ -3151,7 +3151,11 @@ front.
 - **Attachments** begins with the grid, which has a tile for each file: its preview or
   the icon of its kind, its name, sender, date and size. A click brings the file to
   the front, where it is shown as large as the sheet allows, with **Open** and
-  **Go to Message** under it. The search, the type, the account and the order
+  **Go to Message** under it. **List** has the files as cards beside the open one,
+  each with its preview, name and sender: three abreast in most windows, two in a
+  narrower one and four in a very wide one. They scroll and collect in piles as the
+  message list does, a click opens one, and the four arrow keys go up, down
+  and across. The search, the type, the account and the order
   picked in the drawer apply at once.
 - **Calendars** has a sheet for each day, week, month or year, whichever view is
   picked at the top of the one in front, and for each month in the **List** view. What

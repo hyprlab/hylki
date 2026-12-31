@@ -28,6 +28,7 @@ mod awake;
 mod beside;
 mod browse;
 mod camera;
+mod column;
 mod cubes;
 mod desk;
 mod draw;
@@ -295,7 +296,7 @@ impl Inner {
         let one = |up: bool| f32::from(u8::from(up));
         let layout = match self.lives.borrow().beside {
             Some(_) => layout.in_pair(1.0).before_pane(one(self.beside.is_up())),
-            None => layout.before_list(one(self.listing.reel.borrow().is_up())),
+            None => layout.before_list(one(self.listing.reel.borrow().is_up()), self.lives.borrow().cards),
         };
         layout.before_wall(one(self.wall.borrow().is_up()))
     }
@@ -557,7 +558,7 @@ impl HoloStage {
         let layout = if self.has_pane() {
             layout.before_pane(self.0.beside.shown())
         } else {
-            layout.before_list(self.0.listing.reel.borrow().shown())
+            layout.before_list(self.0.listing.reel.borrow().shown(), self.0.lives.borrow().cards)
         };
         let layout = layout.before_wall(self.0.wall.borrow().shown());
         layout.with_controls(self.0.shove.borrow().places(layout.controls()))

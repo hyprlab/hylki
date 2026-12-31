@@ -173,8 +173,8 @@ pub(super) fn sign(widget: &gtk::Widget, snap: &gtk::Snapshot, page: &Page, room
             match picture {
                 Some(picture) => cover(snap, picture, room),
                 None => {
-                    let size = room.width() * 0.5;
-                    pen.icon(name, size, (room.x() + size / 2.0, room.y() + size / 2.0), tint);
+                    let size = (room.width().min(room.height()) * 0.5).round();
+                    pen.icon(name, size, (room.x() + (room.width() - size) / 2.0, room.y() + (room.height() - size) / 2.0), tint);
                 }
             }
             snap.pop();

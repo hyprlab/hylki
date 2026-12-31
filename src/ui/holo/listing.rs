@@ -16,7 +16,8 @@ use crate::i18n::{i18n, i18n_c};
 use super::camera::Layout;
 use super::draw::Lay;
 use super::film::to;
-use super::reel::{Column, Reel, BEYOND, HIGH};
+use super::column::{Column, HIGH};
+use super::reel::{Reel, BEYOND};
 use super::scene::{Key, Phase};
 use super::{slip, HoloEvent, HoloStage, State};
 
@@ -91,8 +92,8 @@ impl Listing {
 impl HoloStage {
     pub(super) fn column(&self) -> Column {
         let stage = &self.0.stage;
-        let most = self.0.lives.borrow().most;
-        Column::new(&Layout::cut(stage.width().max(1) as f32, stage.height().max(1) as f32, most).before_list(1.0))
+        let (most, cards) = (self.0.lives.borrow().most, self.0.lives.borrow().cards);
+        Column::new(&Layout::cut(stage.width().max(1) as f32, stage.height().max(1) as f32, most).before_list(1.0, cards))
     }
 
     /// Whether the list is up, so that the keys and arrows go up and down it.
@@ -332,8 +333,7 @@ impl HoloStage {
         let mut draw = {
             let (mut reel, wall) = (listing.reel.borrow_mut(), inner.wall.borrow());
             // The window may have changed its size.
-            let to = reel.target();
-            reel.scroll_to(to, &column);
+            reel.fit(&column);
             let moved = reel.step(ms, &column, |i| wall.key_at(i));
             if still && moved {
                 reel.finish(&column);
@@ -383,7 +383,7 @@ impl HoloStage {
                 let wall = inner.wall.borrow();
                 let Some(tile) = wall.tile(index) else { continue };
                 let open = inner.listing.reel.borrow().is_open(tile.key).then_some(accent);
-                let mark = slip::mark(&tile.page, open, column.list.w, &inks, scale);
+                let mark = slip::mark(&tile.page, open, (column.wide, column.high), &inks, scale);
                 if inner.painter.borrow().as_ref().is_none_or(|p| p.has_slip(tile.key, mark)) {
                     continue;
                 }
@@ -392,7 +392,8 @@ impl HoloStage {
             if set && since.elapsed() > BUDGET {
                 return (true, true);
             }
-            let texture = slip::draw(inner.stage.upcast_ref(), &renderer, &page, open, &inks, column.list.w, scale);
+            let draw = if column.cards() { slip::card } else { slip::draw };
+            let texture = draw(inner.stage.upcast_ref(), &renderer, &page, open, &inks, (column.wide, column.high), scale);
             if let Some(Err(why)) = self.with_painter(|p| p.set_slip(key, &texture, mark)) {
                 tracing::warn!(target: "hylki::holo", "no slip for {key:?}: {why}");
             }
@@ -508,9 +509,12 @@ impl HoloStage {
     pub(super) fn list_key(&self, key: gdk::Key) -> glib::Propagation {
         use gdk::Key as K;
         let listing = &self.0.listing;
+        let cards = self.column().cards();
         let way = match key {
-            K::Up | K::KP_Up | K::Left | K::KP_Left => -1,
-            K::Down | K::KP_Down | K::Right | K::KP_Right => 1,
+            K::Up | K::KP_Up if cards => (0, -1),
+            K::Down | K::KP_Down if cards => (0, 1),
+            K::Up | K::KP_Up | K::Left | K::KP_Left => (-1, 0),
+            K::Down | K::KP_Down | K::Right | K::KP_Right => (1, 0),
             K::Escape if self.column().split => {
                 self.emit(HoloEvent::Back);
                 return glib::Propagation::Stop;
@@ -521,7 +525,7 @@ impl HoloStage {
                 return glib::Propagation::Stop;
             }
             K::Return | K::KP_Enter | K::space if !self.column().split => {
-                let on = listing.reel.borrow().step_from(0);
+                let on = listing.reel.borrow().stands();
                 if let Some(on) = on {
                     self.pick_slip(on);
                 }
@@ -531,13 +535,22 @@ impl HoloStage {
         };
         let column = self.column();
         if column.split {
-            self.emit(HoloEvent::Step(way));
+            let by = {
+                let reel = listing.reel.borrow();
+                let to = reel.led(reel.open(), way, &column).filter(|_| cards);
+                to.map(|to| to as i32 - reel.open() as i32)
+            };
+            // The list of messages knows best what the next one is.
+            if let Some(by) = by.or((!cards).then_some(way.0)) {
+                self.emit(HoloEvent::Step(by));
+            }
             return glib::Propagation::Stop;
         }
         listing.by_pointer.set(false);
         {
             let mut reel = listing.reel.borrow_mut();
-            reel.over = reel.step_from(i64::from(way));
+            let to = reel.stands().and_then(|on| reel.led(on, way, &column).or(Some(on)));
+            reel.over = to;
             reel.touch = (0.0, 0.0);
             if let Some(over) = reel.over {
                 reel.show(over, &column);

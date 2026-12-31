@@ -267,7 +267,7 @@ mod tests {
     /// Hit by the drawer they keep out of it, and lie beside it at last.
     #[test]
     fn the_drawer_shoves_them_aside_and_they_spring_back() {
-        let l = Layout::new(1920.0, 1080.0).before_list(1.0);
+        let l = Layout::new(1920.0, 1080.0).before_list(1.0, false);
         let mut shove = Shove::default();
         let mut flattest = 0.0_f32;
         run(&l, &mut shove, true, |s, edge| {

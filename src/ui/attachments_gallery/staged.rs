@@ -235,6 +235,7 @@ impl Shelved for AttachmentsGallery {
             words: [i18n("Next file"), i18n("Previous file")],
             actions: i18n("Show file actions"),
             wall: true,
+            cards: true,
             beside: None,
             rows: Rc::new(move |within| {
                 let (Some(flow), Some(table), Some(keys)) = (flow.upgrade(), table.upgrade(), keys.upgrade()) else {

@@ -378,6 +378,7 @@ impl Shelved for CalendarPage {
             words: [i18n("Next"), i18n("Previous")],
             actions: i18n("Show calendar actions"),
             wall: false,
+            cards: false,
             beside: Some(Beside {
                 pane: self.staged.events.root.clone().upcast(),
                 name: i18n("Events"),
