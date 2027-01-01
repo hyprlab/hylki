@@ -262,7 +262,7 @@ impl AppModel {
                 .collect();
             for keyword in keywords {
                 let m = self
-                    .shown_copy(target.account_id, target.id)
+                    .shown_copy_in(target.account_id, target.folder_id, target.id)
                     .unwrap_or_else(|| target.clone());
                 changes.entry(m.account_id).or_default().push(FlagChange {
                     kind: FlagKind::Tag(keyword.clone()),
@@ -316,7 +316,10 @@ impl AppModel {
         // The window's copies are as it opened; the flags may have moved.
         let thread: Vec<Message> = thread
             .into_iter()
-            .map(|t| self.shown_copy(t.account_id, t.id).unwrap_or(t))
+            .map(|t| {
+                self.shown_copy_in(t.account_id, t.folder_id, t.id)
+                    .unwrap_or(t)
+            })
             .collect();
         let row = |action| AppMsg::RowAction {
             action,
@@ -348,7 +351,9 @@ impl AppModel {
             }
             Shortcut::MarkRead(read) => {
                 let mut targets = match (whole, read) {
-                    (false, _) => vec![self.shown_copy(m.account_id, m.id).unwrap_or(m)],
+                    (false, _) => vec![self
+                        .shown_copy_in(m.account_id, m.folder_id, m.id)
+                        .unwrap_or(m)],
                     (true, true) => thread,
                     (true, false) => thread
                         .into_iter()

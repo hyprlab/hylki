@@ -12,6 +12,7 @@ use crate::ui::notifications::NotifyInput;
 use crate::worker::{FromFile, MailRequest, Stored};
 
 use super::demo::demo_mode;
+use super::folders::MoveItem;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::undo::{UndoEntry, UndoStep};
@@ -155,26 +156,18 @@ impl AppModel {
     /// its read and starred state, and only once the copy is stored is the
     /// original put in its own account's Trash (erased where there is
     /// none). The rows leave the list at once and come back if it fails.
-    fn transfer_messages(
-        &mut self,
-        items: Vec<(u32, u32, u32, u32)>,
-        dest_account: u32,
-        dest: String,
-    ) {
+    fn transfer_messages(&mut self, items: Vec<MoveItem>, dest_account: u32, dest: String) {
         let mut removed_ids = Vec::new();
-        let keys: HashSet<(u32, u32)> = items.iter().map(|&(a, _, _, i)| (a, i)).collect();
-        let mut cached_all = self.find_cached_messages(&keys);
+        let mut held = self.held_rows(&items);
         let mut taken: Vec<Message> = Vec::new();
         for (aid, fid, uid, id) in items {
-            let cached = cached_all.remove(&(aid, id));
-            let src = match &cached {
-                Some(m) => self.resolve_folder_path(m),
-                None => self.folder_path(aid, fid),
+            let Some(src) = self.folder_path(aid, fid) else {
+                continue;
             };
-            let Some(src) = src else { continue };
+            let cached = held.remove(&(aid, fid, uid));
             self.queue_move(Transfer {
                 src_account: aid,
-                src_folder: cached.as_ref().map_or(fid, |m| m.folder_id),
+                src_folder: fid,
                 src_path: src,
                 uid,
                 dest_account,
@@ -702,12 +695,7 @@ impl AppModel {
     /// from another account (a drag from the unified inbox, a folder of
     /// another account picked in Move To) is copied across (#265), or, where
     /// the destination cannot take it, stays put and is reported.
-    pub(super) fn drop_move(
-        &mut self,
-        dest_account: u32,
-        dest: String,
-        items: Vec<(u32, u32, u32, u32)>,
-    ) {
+    pub(super) fn drop_move(&mut self, dest_account: u32, dest: String, items: Vec<MoveItem>) {
         // Source folder → (UIDs, the rows for Undo, the UIDs to mark read).
         type Group = (Vec<u32>, Vec<Message>, Vec<u32>);
         let mut groups: HashMap<String, Group> = HashMap::new();
@@ -724,18 +712,12 @@ impl AppModel {
             foreign.len()
         };
         let moving: HashSet<(u32, u32)> = items.iter().map(|&(a, _, _, i)| (a, i)).collect();
-        let mut cached_all = self.find_cached_messages(&moving);
+        let mut held = self.held_rows(&items);
         let mut taken: Vec<Message> = Vec::with_capacity(items.len());
         for (aid, fid, uid, id) in items {
-            // Prefer the cached message: it knows its own source folder (in the
-            // unified inbox that isn't the folder the row was listed under) and
-            // lets the caches be cleaned up optimistically.
-            let cached = cached_all.remove(&(aid, id));
-            let src = match &cached {
-                Some(m) => self.resolve_folder_path(m),
-                None => self.folder_path(aid, fid),
+            let Some(src) = self.folder_path(aid, fid) else {
+                continue;
             };
-            let Some(src) = src else { continue };
             if src == dest {
                 continue; // already in that folder
             }
@@ -743,7 +725,7 @@ impl AppModel {
             slot.0.push(uid);
             // A row with no cached message is moved, but not recorded: there
             // is nothing to find it by, and nothing to put back on the list.
-            match cached {
+            match held.remove(&(aid, fid, uid)) {
                 Some(m) => {
                     slot.1.push(m.clone());
                     taken.push(m);

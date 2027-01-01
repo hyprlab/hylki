@@ -5,6 +5,16 @@
 - **Fixed: typing in a new message could archive or delete mail.** When a new
   message or a mailto: link took the place of one being written, the message
   list took the keyboard back and the letters typed next ran as its shortcuts.
+- **Fixed: Move To and a drop on a folder could move other mail than the
+  selected** (#931, reported by Dandiccf). When another folder of the account
+  had been opened and held a message with the same number on the server, that
+  message could be moved and the selected one stayed in its folder. Moves to
+  another account and of several messages picked in the reader were affected
+  too, and so were marking read and archiving from a message's own window.
+- **Fixed: after a folder was made or renamed, actions could reach another
+  folder's mail** (#931). The list on show kept naming its folder by its old
+  place among the folders, so archiving, deleting or moving a message took the
+  one with its number from the folder now in that place.
 
 ## 2.4.0 — 2026-12-31
 
