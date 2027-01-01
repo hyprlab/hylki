@@ -8,6 +8,10 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **Fixed: a new message did not show on a phone** (#728, PR #924 by Pascal
+  Garber). New Message and mailto: links opened the composer behind the list.
+  It now opens over the list with the cursor in it, and the list comes back
+  when the message is sent, saved or canceled.
 
 ## 2.4.0 — 2026-12-31
 

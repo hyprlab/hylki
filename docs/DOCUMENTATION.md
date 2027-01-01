@@ -3965,6 +3965,8 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
 - Tapping or clicking a message opens it over the list. The back button at
   the start of the reader's header, <kbd>Esc</kbd>, <kbd>Alt+←</kbd> or the
   mouse's back button go back to the list.
+- A new message opens over the list too. The list comes back when it is sent,
+  saved or canceled.
 - The reader's toolbar buttons move to a bar along its bottom edge. The
   buttons the toolbar folds into its ⋯ menu on a narrow reader stay there.
 - Menus open as a sheet from the bottom of the window in place of a

@@ -286,6 +286,8 @@ impl AppModel {
             self.open_inline_compose(m.account_id, prefill, None, !keeps_list, sender);
             if let Some(r) = self.reader_compose.as_mut() {
                 r.list_draft = Some((m.account_id, m.id));
+                // The reader holds nothing else to go back to on a phone.
+                r.from_list = true;
             }
         } else {
             self.open_compose(m.account_id, prefill, sender);
