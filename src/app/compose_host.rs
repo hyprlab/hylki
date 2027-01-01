@@ -410,7 +410,12 @@ impl AppModel {
         match msg {
             AppMsg::ComposeClosed(id) => {
                 self.close_compose(id);
-                self.message_list.emit(MessageListInput::ReclaimFocus);
+                // One that was replaced is done only now, saved or not: the
+                // keyboard is the new one's, and the list's keys would act
+                // on mail with what is typed there.
+                if self.reader_compose.as_ref().is_none_or(|r| r.window.is_some()) {
+                    self.message_list.emit(MessageListInput::ReclaimFocus);
+                }
             }
 
             AppMsg::ComposeCloseRequested(id) => {

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Fixed: typing in a new message could archive or delete mail.** When a new
+  message or a mailto: link took the place of one being written, the message
+  list took the keyboard back and the letters typed next ran as its shortcuts.
+
 ## 2.4.0 — 2026-12-31
 
 Everything from 2.4.0-beta.1 to 2.4.0-beta.7 except Zoom meetings, which stay in
