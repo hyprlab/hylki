@@ -25,6 +25,8 @@
   Draft, Save as Template and Delete Draft in its ⋯ menu.
 - **Switches are GNOME's usual size in the phone layout** (#728), easier to hit
   with a finger. On a desktop's widths they stay smaller.
+- **Fixed: the window's close button was cut off on a phone** (#728) when the
+  calendar or task panel had been dragged wide and the window then made narrow.
 
 ## 2.4.0 — 2026-12-31
 

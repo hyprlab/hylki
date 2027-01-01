@@ -268,6 +268,11 @@ impl AppModel {
         if let Some(split) = &self.sidebar_split {
             split.set_show_sidebar(!on);
         }
+        // The panel on the right is never shown on a phone, but put away it
+        // still held the window to the width it was last dragged to.
+        if let Some(frame) = self.side_panel_stack.get().and_then(|s| s.parent()) {
+            frame.set_visible(!on);
+        }
         crate::ui::cover_slot::set_floor(
             &self.reader_compose_revealer,
             if on {
