@@ -50,6 +50,15 @@
 - **Fixed: large text cut off the date above a message on a phone** (#728), and
   could put the Unsubscribe button over the words beside it. The date now goes
   under the recipients and the button under its text where they do not fit.
+- **Fixed: account names were cut to a few letters in Settings on a phone**
+  (#728), and to nothing at large text. Names and addresses go on to a second
+  line there, the provider's mark and the source badge are left to the account's
+  own page, and the buttons of a heading go under it.
+- **Fixed: large text made an account's page wider than a phone** (#728), so its
+  close button was cut off. A wide value or button goes under its title, and
+  Remove is an icon where both words do not fit.
+- **Fixed: an account's page cut short choices to a letter or three dots**, such
+  as Disabled under **Save a copy of sent mail in**, on a desktop too.
 
 ## 2.4.0 — 2026-12-31
 

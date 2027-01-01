@@ -24,6 +24,7 @@ impl AccountsPage {
     pub(in crate::ui::accounts) fn build(sender: &ComponentSender<AccountsWindow>) -> Self {
         relm4::view! {
             page = adw::PreferencesPage {
+                #[name = "mail_group"]
                 add = &adw::PreferencesGroup {
                     set_title: &i18n("Mail"),
                     set_description: Some(
@@ -113,6 +114,9 @@ impl AccountsPage {
                     },
                 },
             }
+        }
+        for group in [&mail_group, &local_group, &shared_group] {
+            crate::ui::tight::stack_heading(group);
         }
         Self {
             page,

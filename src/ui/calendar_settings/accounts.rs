@@ -255,6 +255,7 @@ impl Accounts {
         suffix.append(&refresh);
         suffix.append(&add_btn);
         group.set_header_suffix(Some(&suffix));
+        crate::ui::tight::stack_heading(&group);
         let list = gtk::ListBox::new();
         list.add_css_class("boxed-list");
         list.set_selection_mode(gtk::SelectionMode::None);
@@ -507,6 +508,8 @@ impl Accounts {
             if problem {
                 line.add_css_class("error");
             }
+            crate::ui::tight::two_lines(&title);
+            crate::ui::tight::two_lines(&line);
             vbox.append(&title);
             vbox.append(&line);
             hbox.append(&vbox);
@@ -525,7 +528,9 @@ impl Accounts {
                 badge.add_css_class("goa");
             }
             badge.set_tooltip_text(Some(&tip));
-            hbox.append(&slot(badge.upcast_ref(), &badge_widths));
+            let badge = slot(badge.upcast_ref(), &badge_widths);
+            crate::ui::tight::hide(&badge);
+            hbox.append(&badge);
             let toggle = gtk::Switch::new();
             toggle.set_valign(gtk::Align::Center);
             toggle.set_active(match r {

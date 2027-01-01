@@ -409,6 +409,7 @@ impl SimpleComponent for ContactSources {
         sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
         let widgets = view_output!();
+        crate::ui::tight::stack_heading(&widgets.books_group);
         let model = ContactSources {
             sources: Vec::new(),
             books: Vec::new(),

@@ -4,8 +4,8 @@
 
 use super::account_list::importable_goa_accounts;
 use super::form::{
-    age_labels, auto_empty_labels, left_justify_wrapping_labels, row_matches, wrap_subtitle,
-    CLEAN_LISTS_DAYS,
+    age_labels, auto_empty_labels, left_justify_wrapping_labels, row_matches, value_factory,
+    wrap_subtitle, CLEAN_LISTS_DAYS,
 };
 use super::reorder::scroll_at_edges;
 use super::*;
@@ -225,6 +225,34 @@ pub(super) fn prepare_editor_page(
         .bind_property("active", &widgets.form.directory_only_row, "sensitive")
         .sync_create()
         .build();
+    let form = &widgets.form;
+    // Every row with a value or buttons that can be too wide for a phone.
+    for row in crate::ui::tight::all::<adw::ComboRow>(form.page.upcast_ref()) {
+        if row != form.provider_row {
+            // The list that drops down keeps the look it has.
+            if row.list_factory().is_none() {
+                row.set_list_factory(row.factory().as_ref());
+            }
+            row.set_factory(Some(&value_factory()));
+        }
+        crate::ui::tight::stack_row(&row);
+    }
+    for row in [&form.circle_row, &form.emoji_row, &form.picture_row] {
+        crate::ui::tight::stack_row(row);
+    }
+    // The bar tells as much at two thirds of its width.
+    crate::ui::tight::follow(&form.quota_bar, |bar, tight| {
+        bar.set_width_request(if tight { 100 } else { 160 });
+    });
+    crate::ui::tight::spare_header(
+        &widgets.editor_header,
+        &widgets.save_btn,
+        &widgets.remove_btn,
+        "user-trash-symbolic",
+    );
+    for group in [&widgets.form.aliases_group, &widgets.form.signatures_group] {
+        crate::ui::tight::stack_heading(group);
+    }
     // Long enough for the hint, short enough that the combo's own value
     // is not what gets shortened instead.
     wrap_subtitle(&widgets.form.folder_sent_copy_row, 34);
@@ -250,6 +278,10 @@ pub(super) fn prepare_editor_page(
     }
 }
 
+/// The pixels of a provider's name that are always shown: all a phone has
+/// for it beside the mark.
+const PROVIDER_WIDTH: i32 = 220;
+
 /// The editor's combo rows: their choices and the factories that show them
 /// whole.
 pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
@@ -269,7 +301,7 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
     widgets
         .form
         .provider_row
-        .set_factory(Some(&provider_factory(gtk::pango::EllipsizeMode::None)));
+        .set_factory(Some(&provider_factory(PROVIDER_WIDTH)));
 
     // Push override choices mirror AccountConfig::push (None / Some(true)
     // / Some(false), in that order).
@@ -297,11 +329,6 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
         .form
         .folder_sort_row
         .set_list_factory(Some(&non_ellipsizing_factory()));
-    // The chosen value whole: "Follow Settings" cut to "Follow …" says nothing.
-    widgets
-        .form
-        .folder_sort_row
-        .set_factory(Some(&non_ellipsizing_factory()));
     let empty_labels = auto_empty_labels();
     let empty_labels: Vec<&str> = empty_labels.iter().map(String::as_str).collect();
     for row in [&widgets.form.empty_junk_row, &widgets.form.empty_trash_row] {
@@ -331,10 +358,6 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
         .form
         .offline_mail_row
         .set_list_factory(Some(&non_ellipsizing_factory()));
-    widgets
-        .form
-        .offline_mail_row
-        .set_factory(Some(&non_ellipsizing_factory()));
     wrap_subtitle(&widgets.form.offline_mail_row, 30);
     // Attachments ride along with a period's mail; the newest messages
     // have their own attachment download already.
@@ -357,10 +380,6 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
         .form
         .reply_copies_row
         .set_list_factory(Some(&non_ellipsizing_factory()));
-    widgets
-        .form
-        .reply_copies_row
-        .set_factory(Some(&non_ellipsizing_factory()));
 }
 
 /// Tell the combined settings window when an editor page is up: every way

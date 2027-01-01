@@ -245,33 +245,41 @@ impl Preferences {
             });
         }
         // One pane under 640sp: the sidebar first, a category on top of it.
-        let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
-            adw::BreakpointConditionLengthType::MaxWidth,
-            640.0,
-            adw::LengthUnit::Sp,
-        ));
-        narrow.add_setter(&widgets.split, "collapsed", Some(&true.to_value()));
-        // One pane, the categories' header is the window's own: it carries
-        // the close button the content's header has beside it (#728).
-        narrow.add_setter(
-            &widgets.side_header,
-            "show-end-title-buttons",
-            Some(&true.to_value()),
-        );
-        // Its switches are GNOME's size then (see styles.css).
-        let window = root.downgrade();
-        narrow.connect_apply(move |_| {
-            if let Some(w) = window.upgrade() {
-                w.add_css_class("one-pane");
-            }
-        });
-        let window = root.downgrade();
-        narrow.connect_unapply(move |_| {
-            if let Some(w) = window.upgrade() {
-                w.remove_css_class("one-pane");
-            }
-        });
-        root.add_breakpoint(narrow);
+        // Its switches are GNOME's size then (see styles.css). Under 480sp,
+        // a phone's width, the rows and headings make do with less too (see
+        // `ui::tight`). The last of the two that applies is in effect.
+        for (width, classes) in [
+            (640.0, &["one-pane"][..]),
+            (480.0, &["one-pane", crate::ui::tight::CLASS][..]),
+        ] {
+            let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
+                adw::BreakpointConditionLengthType::MaxWidth,
+                width,
+                adw::LengthUnit::Sp,
+            ));
+            narrow.add_setter(&widgets.split, "collapsed", Some(&true.to_value()));
+            // One pane, the categories' header is the window's own: it
+            // carries the close button the content's header has beside it
+            // (#728).
+            narrow.add_setter(
+                &widgets.side_header,
+                "show-end-title-buttons",
+                Some(&true.to_value()),
+            );
+            let window = root.downgrade();
+            narrow.connect_apply(move |_| {
+                if let Some(w) = window.upgrade() {
+                    classes.iter().for_each(|c| w.add_css_class(c));
+                }
+            });
+            let window = root.downgrade();
+            narrow.connect_unapply(move |_| {
+                if let Some(w) = window.upgrade() {
+                    classes.iter().for_each(|c| w.remove_css_class(c));
+                }
+            });
+            root.add_breakpoint(narrow);
+        }
     }
 
     /// The search, the close key, and the first page shown: the only one

@@ -165,9 +165,7 @@ impl Component for Welcome {
         provider_row.set_model(Some(&gtk::StringList::new(&labels)));
         // The providers' marks before their names, as in Settings.
         // Shortened where a phone at large text has no room (#728).
-        provider_row.set_factory(Some(&crate::ui::accounts::provider_factory(
-            gtk::pango::EllipsizeMode::End,
-        )));
+        provider_row.set_factory(Some(&crate::ui::accounts::provider_factory(0)));
         // Default to the plain IMAP/POP3 entry.
         let manual = wizard_providers()
             .position(|p| p.wizard_is_manual())

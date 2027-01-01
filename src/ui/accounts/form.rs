@@ -6,6 +6,7 @@ use super::providers::{
     ProviderKind,
 };
 use super::*;
+use crate::ui::tight;
 
 /// Stop a row's subtitle from squeezing out the row's value.
 ///
@@ -99,6 +100,40 @@ pub(crate) fn non_ellipsizing_factory() -> gtk::SignalListItemFactory {
     });
     factory
 }
+
+/// The factory for a `ComboRow`'s own value: whole beside a long subtitle,
+/// which the stock one lets squeeze it to a letter, and cut short only past
+/// `VALUE_WIDTH`, so that a long folder name does not hold the page wide.
+pub(super) fn value_factory() -> gtk::SignalListItemFactory {
+    let factory = gtk::SignalListItemFactory::new();
+    factory.connect_setup(|_, item| {
+        if let Some(item) = item.downcast_ref::<gtk::ListItem>() {
+            let label = gtk::Label::new(None);
+            label.set_xalign(0.0);
+            label.set_ellipsize(gtk::pango::EllipsizeMode::End);
+            // Its font is known once it is on screen.
+            label.connect_map(|label| tight::hold_width(label, VALUE_WIDTH));
+            item.set_child(Some(&label));
+        }
+    });
+    factory.connect_bind(|_, item| {
+        let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
+            return;
+        };
+        if let (Some(label), Some(s)) = (
+            item.child().and_downcast::<gtk::Label>(),
+            item.item().and_downcast::<gtk::StringObject>(),
+        ) {
+            label.set_label(&s.string());
+            tight::hold_width(&label, VALUE_WIDTH);
+        }
+    });
+    factory
+}
+
+/// The pixels of a combo row's value that are always shown: all a phone has
+/// for it under the row's title.
+const VALUE_WIDTH: i32 = 260;
 
 pub(super) fn display_name(acc: &AccountConfig) -> String {
     if acc.name.trim().is_empty() {

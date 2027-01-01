@@ -74,6 +74,7 @@ pub(crate) mod sidebar;
 pub(crate) mod symbol_chooser;
 mod theme_picker;
 pub(crate) mod thumbnails;
+pub(crate) mod tight;
 pub(crate) mod toast_countdown;
 mod tool_flow;
 mod translation_page;
