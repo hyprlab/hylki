@@ -194,14 +194,14 @@ pub(crate) fn brand_for_goa(provider: &str) -> &'static str {
 /// envelope) before its name, in the row and in the list that drops down.
 /// Shared with the welcome wizard's picker, which lists a subset by the
 /// same labels.
-pub(crate) fn provider_factory() -> gtk::SignalListItemFactory {
+pub(crate) fn provider_factory(ellipsize: gtk::pango::EllipsizeMode) -> gtk::SignalListItemFactory {
     let factory = gtk::SignalListItemFactory::new();
-    factory.connect_setup(|_, item| {
+    factory.connect_setup(move |_, item| {
         if let Some(item) = item.downcast_ref::<gtk::ListItem>() {
             let bx = gtk::Box::new(gtk::Orientation::Horizontal, 10);
             let label = gtk::Label::new(None);
             label.set_xalign(0.0);
-            label.set_ellipsize(gtk::pango::EllipsizeMode::None);
+            label.set_ellipsize(ellipsize);
             bx.append(&gtk::Image::new());
             bx.append(&label);
             item.set_child(Some(&bx));

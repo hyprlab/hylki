@@ -257,11 +257,12 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**Pascal Garber**](https://github.com/JumpLink) ([#924](https://github.com/hyprlab/hylki/pull/924),
   [#925](https://github.com/hyprlab/hylki/pull/925),
   [#926](https://github.com/hyprlab/hylki/pull/926),
+  [#927](https://github.com/hyprlab/hylki/pull/927),
   [#928](https://github.com/hyprlab/hylki/pull/928),
   [#929](https://github.com/hyprlab/hylki/pull/929)):
   a new message that shows on a phone, messages that fit its width, Send kept
-  on screen in a narrow composer, and a window and a reader that fit a phone at
-  large text.
+  on screen in a narrow composer, a welcome wizard for a narrow screen, and a
+  window and a reader that fit a phone at large text.
 
 ## Reports, design and ideas
 

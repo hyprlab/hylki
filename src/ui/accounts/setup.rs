@@ -269,7 +269,7 @@ pub(super) fn fill_editor_choices(widgets: &AccountsWindowWidgets) {
     widgets
         .form
         .provider_row
-        .set_factory(Some(&provider_factory()));
+        .set_factory(Some(&provider_factory(gtk::pango::EllipsizeMode::None)));
 
     // Push override choices mirror AccountConfig::push (None / Some(true)
     // / Some(false), in that order).

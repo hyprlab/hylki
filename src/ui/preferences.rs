@@ -51,7 +51,8 @@ use pages::{
     FocusPage,
     GeneralPage, ListPage, PrivacyPage, ReadingPage, SidebarPage, SystemPage,
 };
-use rows::{compose_font_setup, middle_ellipsize, widen_combo_value, widen_page};
+pub(crate) use rows::widen_combo_value;
+use rows::{compose_font_setup, middle_ellipsize, widen_page};
 pub(crate) use search::{scroll_to, NOT_SEARCHED};
 
 /// The tags of the Contacts and Calendars accounts' pages, which open over

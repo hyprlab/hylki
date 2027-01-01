@@ -72,7 +72,7 @@ pub(super) fn middle_ellipsize(row: &adw::ComboRow) {
 /// ("Account of the current folder") reads whole instead of trailing off.
 /// The value label is the row's only descendant label showing the
 /// selected string; nothing else in the row is touched.
-pub(super) fn widen_combo_value(row: &adw::ComboRow, extra: i32) {
+pub(crate) fn widen_combo_value(row: &adw::ComboRow, extra: i32) {
     let Some(want) = row
         .selected_item()
         .and_downcast::<gtk::StringObject>()

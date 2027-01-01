@@ -44,6 +44,9 @@
   narrow reading pane on a desktop, and with large text and long labels, such as
   the French ones, pushed the window's close button past the edge. The buttons
   now go under the words where there is no room beside them.
+- **Fixed: the welcome wizard was wider than a phone** (#728, PR #927 by Pascal
+  Garber), so the right side of every page and its close button were cut off. It
+  fits at large text too.
 
 ## 2.4.0 — 2026-12-31
 
