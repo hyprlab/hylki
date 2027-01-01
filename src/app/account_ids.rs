@@ -9,10 +9,15 @@
 use std::collections::HashMap;
 use std::hash::Hash;
 
+use relm4::ComponentController;
+
 use crate::config::AccountConfig;
+use crate::ui::compose::ComposeInput;
 use crate::worker::OutgoingMessage;
 
 use super::model::AppModel;
+use super::msg::AppMsg;
+use super::outgoing::Origin;
 use super::undo::UndoEntry;
 
 /// The id of an account that was removed: no account has it, so a request
@@ -76,6 +81,19 @@ impl NewIds {
             .collect();
     }
 
+    /// The same for what is open on screen, where an account whose address
+    /// was edited is still the one the user has in front of them: as many
+    /// accounts as before means that none was removed.
+    fn on_screen(&self, before: usize, now: usize) -> HashMap<u32, u32> {
+        let mut ids = self.0.clone();
+        if before == now {
+            for id in 1..=before as u32 {
+                ids.entry(id).or_insert(id);
+            }
+        }
+        ids
+    }
+
     fn follow_message(&self, m: &mut OutgoingMessage) {
         self.follow(&mut m.from_account_id);
         if let Some(o) = &mut m.draft_origin {
@@ -112,9 +130,30 @@ impl AppModel {
             ids.follow_message(message);
         }
         self.forget_by_account_id();
+        self.follow_on_screen(ids.on_screen(self.id_owners.len(), self.config.len()));
         // Their buttons name the message by the old id.
         for id in 1..=self.accounts.iter().map(|a| a.id).max().unwrap_or(0) {
             crate::desktop::notify::withdraw_mail(id);
+        }
+        self.id_changes.push((self.worker_generation, ids));
+    }
+
+    /// What a worker of an earlier `generation` still says about an account,
+    /// under the id the account has now.
+    pub(super) fn follow_late(&self, generation: u64, msg: &mut AppMsg) {
+        let since = self.id_changes.iter().filter(|(g, _)| *g >= generation);
+        for (_, ids) in since {
+            match msg {
+                AppMsg::Unsent {
+                    account_id,
+                    message,
+                } => {
+                    ids.follow(account_id);
+                    ids.follow_message(message);
+                }
+                AppMsg::MailImported { account_id, .. } => ids.follow(account_id),
+                _ => {}
+            }
         }
     }
 
@@ -138,6 +177,12 @@ impl AppModel {
         for o in self.outgoing.borrow_mut().iter_mut() {
             ids.follow(&mut o.account_id);
             ids.follow_message(&mut o.message);
+            if let Origin::Split((account_id, _)) = &mut o.origin {
+                ids.follow(account_id);
+            }
+        }
+        for f in self.auto_forward_tickets.values_mut() {
+            f.follow_accounts(ids);
         }
         for run in self.merges.borrow_mut().iter_mut() {
             ids.follow(&mut run.account_id);
@@ -147,6 +192,43 @@ impl AppModel {
         }
         self.auto_forwards
             .retain(|f| f.message.account_id != REMOVED);
+    }
+
+    /// The windows and questions open now. A message being written goes on,
+    /// from its own account; a message window of an account with another id
+    /// closes, as the reader empties, and a question over the main window is
+    /// answered with Cancel.
+    fn follow_on_screen(&mut self, ids: HashMap<u32, u32>) {
+        for c in self
+            .open_composers()
+            .map(|(_, c)| c)
+            .chain(self.draining_composers.iter().map(|(_, c)| c))
+        {
+            c.emit(ComposeInput::AccountsMoved(ids.clone()));
+        }
+        if let Some(r) = &mut self.reader_compose {
+            for m in [&mut r.answering, &mut r.list_draft] {
+                *m = m.and_then(|(account_id, id)| Some((*ids.get(&account_id)?, id)));
+            }
+        }
+        // A draft or a template asked for, which would open now.
+        self.pending_draft = None;
+        self.pending_draft_token = None;
+        self.pending_template_pick = None;
+        self.pending_template_insert = None;
+
+        let stale: Vec<_> = self
+            .popouts
+            .iter()
+            .filter(|((id, _), p)| !p.is_from_file() && ids.get(id) != Some(id))
+            .map(|(_, p)| p.place.clone())
+            .collect();
+        for place in stale {
+            place.close();
+        }
+        self.empty_ask = None;
+        self.old_mail.forget_asks();
+        crate::ui::dialog::cancel_questions(&self.window);
     }
 
     /// What is only remembered by account id, and read or asked for again:
@@ -242,6 +324,15 @@ mod tests {
     fn removing_the_last_account_is_a_change_too() {
         let ids = ids(&["a", "b"], &["a"]).unwrap();
         assert_eq!([1, 2].map(|i| ids.of(i)), [Some(1), None]);
+    }
+
+    #[test]
+    fn an_edited_address_is_the_same_account_on_screen() {
+        let edited = ids(&["a", "b"], &["a", "new b"]).unwrap();
+        assert_eq!(edited.of(2), None, "its server may be another one");
+        assert_eq!(edited.on_screen(2, 2), HashMap::from([(1, 1), (2, 2)]));
+        let removed = ids(&["x", "a"], &["a"]).unwrap();
+        assert_eq!(removed.on_screen(2, 1), HashMap::from([(2, 1)]));
     }
 
     #[test]

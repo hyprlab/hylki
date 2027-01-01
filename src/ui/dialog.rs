@@ -85,6 +85,20 @@ pub(crate) fn message_dialog(
     dialog
 }
 
+/// Answer every question open over `parent` with its Cancel: what it asks
+/// about is no longer what it was when it opened (#930).
+#[allow(deprecated)] // adw::MessageDialog, see the module comment
+pub(crate) fn cancel_questions(parent: &impl IsA<gtk::Window>) {
+    for window in gtk::Window::list_toplevels() {
+        let Ok(dialog) = window.downcast::<adw::MessageDialog>() else {
+            continue;
+        };
+        if dialog.is_visible() && dialog.transient_for().as_ref() == Some(parent.upcast_ref()) {
+            dialog.close();
+        }
+    }
+}
+
 /// Asks before something that cannot be undone: Cancel, which is also the
 /// default and what closing the dialog means, or the destructive
 /// `response` labelled `label`, which runs `on_confirm` once.

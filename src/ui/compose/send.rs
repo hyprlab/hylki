@@ -173,6 +173,7 @@ impl Compose {
             subject,
             from_account_id,
             from_alias,
+            account_changes: self.account_changes.len(),
         }
     }
 
@@ -180,6 +181,7 @@ impl Compose {
     /// format, the fields and the attachments, with the draft origin so a
     /// saved or sent draft replaces its predecessor.
     pub(super) fn outgoing_message(&self, fields: OutgoingFields) -> OutgoingMessage {
+        let (from_account_id, from_alias) = self.current_from(&fields);
         let OutgoingFields {
             html,
             text,
@@ -188,8 +190,7 @@ impl Compose {
             bcc,
             reply_to,
             subject,
-            from_account_id,
-            from_alias,
+            ..
         } = fields;
         let (html, text) = self.outgoing_body(html, text);
         OutgoingMessage {
@@ -450,6 +451,7 @@ impl Compose {
         // source format `html` carries the source itself, which
         // `outgoing_body` converts.
         let s = sender.clone();
+        let account_changes = self.account_changes.len();
         self.read_body_as(self.format, true, move |html, text| {
             s.input_sender()
                 .emit(ComposeInput::SendBody(OutgoingFields {
@@ -462,6 +464,7 @@ impl Compose {
                     subject: subject.clone(),
                     from_account_id,
                     from_alias: from_alias.clone(),
+                    account_changes,
                 }));
         });
     }
@@ -702,6 +705,7 @@ impl Compose {
             subject,
             from_account_id,
             from_alias,
+            account_changes,
         } = fields;
         use std::hash::{Hash, Hasher};
         let mut h = std::collections::hash_map::DefaultHasher::new();
@@ -738,6 +742,7 @@ impl Compose {
             subject,
             from_account_id,
             from_alias,
+            account_changes,
         });
         self.autosaving = true;
         self.autosave_pending = Some(hash);

@@ -42,6 +42,12 @@ pub(super) struct SentForward {
     refused: bool,
 }
 
+impl SentForward {
+    pub(super) fn follow_accounts(&mut self, ids: &super::account_ids::NewIds) {
+        ids.follow(&mut self.account_id);
+    }
+}
+
 /// A forward waiting for the body or the attachments of its message.
 pub(super) struct AutoForward {
     pub(super) message: Message,

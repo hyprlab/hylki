@@ -44,6 +44,12 @@ pub(crate) struct Compose {
     /// The account the From row has picked, which decides whether
     /// `own_mail` narrows the suggestions.
     pub(super) from_account: u32,
+    /// The accounts' new ids, for each time one was removed while this was
+    /// open: a question or a body on its way still has the old ones.
+    pub(super) account_changes: Vec<super::accounts_moved::AccountIds>,
+    /// The identity the From row was left on when the accounts changed: the
+    /// row says it changed, which it did not.
+    pub(super) from_settled: Option<super::accounts_moved::IdentityKey>,
     /// What the directories answered for the recipient being typed.
     pub(super) directory_matches: Vec<Suggestion>,
     /// Bumped on every keystroke, so a slow directory's answer to an
