@@ -21,6 +21,8 @@ use relm4::prelude::*;
 
 use crate::config;
 use crate::i18n::i18n;
+use crate::ui::context_menu::MenuEntry;
+use crate::ui::message_view::MessageViewInput;
 
 use super::compose_host::ReaderCompose;
 use super::model::AppModel;
@@ -281,6 +283,7 @@ impl AppModel {
                 super::consts::READER_MIN_WIDTH
             },
         );
+        self.sync_reader_switches();
         self.repane(was);
         self.place_reader();
         self.relayout_reader_toolbar();
@@ -341,6 +344,69 @@ impl AppModel {
                 view.set_reveal_bottom_bars(bar);
             }
         }
+    }
+
+    /// Which of Light / Dark Mode and Reader View the reader's header shows:
+    /// none on a phone, where they are in the ⋯ menu.
+    pub(super) fn sync_reader_switches(&self) {
+        let header = !self.phone.on;
+        self.message_view
+            .emit(MessageViewInput::SetThemeSwitchShown(
+                header && self.theme_switch,
+            ));
+        self.message_view
+            .emit(MessageViewInput::SetReaderSwitchShown(
+                header && self.reader_switch,
+            ));
+        // The ⋯ may have nothing else in it. A composer over the reader
+        // hides it by hand.
+        let covered = self
+            .reader_compose
+            .as_ref()
+            .is_some_and(|r| r.window.is_none());
+        if self.phone.on && !covered {
+            self.reader_overflow_btn
+                .set_visible(self.reader_overflow_wanted());
+        }
+    }
+
+    /// Whether the ⋯ menu has the reader's switches.
+    pub(super) fn switches_in_menu(&self) -> bool {
+        self.phone.on && (self.theme_switch || self.reader_switch)
+    }
+
+    /// The reader's switches as the ⋯ menu's first section, those Settings
+    /// has on.
+    pub(super) fn switch_entries(&self, sender: &ComponentSender<Self>) -> Vec<MenuEntry> {
+        if !self.switches_in_menu() {
+            return Vec::new();
+        }
+        let (flipped, reading) = self.message_view.model().switches();
+        let open = self.current.is_some();
+        let mut entries = Vec::new();
+        if self.theme_switch {
+            let view = self.message_view.sender().clone();
+            entries.push(
+                MenuEntry::new(i18n("Light / Dark Mode"), move || {
+                    view.emit(MessageViewInput::SetMessageFlipped(!flipped));
+                })
+                .icon("highlights-symbolic")
+                .switch(flipped)
+                .enabled(open),
+            );
+        }
+        if self.reader_switch {
+            let app = sender.input_sender().clone();
+            entries.push(
+                MenuEntry::new(i18n("Reader View"), move || {
+                    app.emit(AppMsg::SetReaderMode(!reading));
+                })
+                .icon("glasses-symbolic")
+                .switch(reading)
+                .enabled(open),
+            );
+        }
+        entries
     }
 
     /// Put the back button first in the reader's header, ahead of anything

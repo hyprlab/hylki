@@ -397,15 +397,13 @@ impl AppModel {
             }
             AppMsg::SetReaderSwitchShown(on) => {
                 if pref!(self.reader_switch = on) {
-                    self.message_view
-                        .emit(MessageViewInput::SetReaderSwitchShown(on));
+                    self.sync_reader_switches();
                     self.popouts_emit(|| MessageWindowInput::SetReaderSwitchShown(on));
                 }
             }
             AppMsg::SetThemeSwitchShown(on) => {
                 if pref!(self.theme_switch = on) {
-                    self.message_view
-                        .emit(MessageViewInput::SetThemeSwitchShown(on));
+                    self.sync_reader_switches();
                     self.popouts_emit(|| MessageWindowInput::SetThemeSwitchShown(on));
                     // The same row hides the composers' switch.
                     let composers = self.reader_compose.iter().map(|r| &r.controller);

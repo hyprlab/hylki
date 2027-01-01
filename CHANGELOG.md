@@ -25,6 +25,8 @@
   Draft, Save as Template and Delete Draft in its ⋯ menu.
 - **Switches are GNOME's usual size in the phone layout** (#728), easier to hit
   with a finger. On a desktop's widths they stay smaller.
+- **Light / Dark Mode and Reader View are in the ⋯ menu on a phone** (#728), in
+  place of the switches above the subject.
 - **Fixed: the window's close button was cut off on a phone** (#728) when the
   calendar or task panel had been dragged wide and the window then made narrow.
 
