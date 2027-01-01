@@ -15,6 +15,9 @@
 - **Fixed: typing in a new message could archive or delete mail.** When a new
   message or a mailto: link took the place of one being written, the message
   list took the keyboard back and the letters typed next ran as its shortcuts.
+- **Fixed: messages were cut off at a phone's edge until one with remote
+  content had been opened** (#728, PR #925 by Pascal Garber), in languages with
+  longer labels than English.
 
 ## 2.4.0 — 2026-12-31
 

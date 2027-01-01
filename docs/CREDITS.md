@@ -254,8 +254,9 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   true size of downloaded mail, with its space freed when it is removed, old
   mail that is no longer downloaded again after that, and one download for a
   message and its attachments.
-- [**Pascal Garber**](https://github.com/JumpLink) ([#924](https://github.com/hyprlab/hylki/pull/924)):
-  a new message that shows on a phone.
+- [**Pascal Garber**](https://github.com/JumpLink) ([#924](https://github.com/hyprlab/hylki/pull/924),
+  [#925](https://github.com/hyprlab/hylki/pull/925)):
+  a new message that shows on a phone, and messages that fit its width.
 
 ## Reports, design and ideas
 
