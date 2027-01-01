@@ -11,6 +11,7 @@ use std::time::{Duration, Instant};
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
+use crate::config::HoloView;
 use crate::i18n::{i18n, i18n_c};
 
 use super::camera::Layout;
@@ -36,8 +37,9 @@ const LARGER: f32 = 1.12;
 pub(super) struct Listing {
     pub(super) reel: RefCell<Reel>,
     pub(super) bar: gtk::Scrollbar,
-    /// The list is what the settings have the messages stand in.
-    wanted: Cell<bool>,
+    /// How what is there stands, of what was picked for it. The wall may be
+    /// down for something else, such as a reply.
+    wanted: Cell<HoloView>,
     /// In a window too narrow for both the message is up and not the list, or
     /// is to be once it is this one.
     stowed: Cell<bool>,
@@ -151,9 +153,29 @@ impl HoloStage {
         });
     }
 
-    /// The settings have the messages in a list, or in a stack.
-    pub(super) fn want_list(&self, wanted: bool) {
-        self.0.listing.wanted.set(wanted);
+    /// What is there is to stand like this, once it next comes up.
+    pub(crate) fn want(&self, view: HoloView) {
+        self.0.listing.wanted.set(view);
+    }
+
+    pub(super) fn wants_list(&self) -> bool {
+        self.0.listing.wanted.get().list
+    }
+
+    pub(super) fn wants_wall(&self) -> bool {
+        self.0.listing.wanted.get().grid
+    }
+
+    /// It was picked that it stands like this.
+    fn pick_view(&self, view: HoloView) {
+        if self.0.listing.wanted.replace(view) != view {
+            self.emit(HoloEvent::View(view));
+        }
+    }
+
+    /// The wall was picked, or what is under it.
+    pub(super) fn pick_wall(&self, grid: bool) {
+        self.pick_view(HoloView { grid, ..self.0.listing.wanted.get() });
     }
 
     /// The mode comes on: with the message in front where there is not room
@@ -161,7 +183,7 @@ impl HoloStage {
     pub(super) fn begin_list(&self) {
         self.0.listing.stowed.set(true);
         self.0.listing.stows.set(None);
-        if self.0.listing.wanted.get() && !self.has_pane() {
+        if self.wants_list() && !self.has_pane() {
             self.look_at_list();
         }
     }
@@ -175,18 +197,12 @@ impl HoloStage {
             // From one to the other, whether the list was up before or not.
             self.lower_wall();
             listing.stowed.set(false);
-            if !listing.wanted.get() {
-                self.emit(HoloEvent::List(true));
-            }
+            self.pick_view(HoloView { list: true, grid: false });
         } else if self.list_up() && !self.column().split {
             listing.stowed.set(true);
-        } else if self.list_up() {
-            self.emit(HoloEvent::List(false));
         } else {
             listing.stowed.set(false);
-            if !listing.wanted.get() {
-                self.emit(HoloEvent::List(true));
-            }
+            self.pick_view(HoloView { list: !self.list_up(), grid: false });
         }
         self.wake();
     }
@@ -195,9 +211,7 @@ impl HoloStage {
     fn back_to_stack(&self) {
         self.0.listing.to_wall.set(false);
         self.lower_wall();
-        if self.0.listing.wanted.get() {
-            self.emit(HoloEvent::List(false));
-        }
+        self.pick_view(HoloView::default());
         self.wake();
     }
 
@@ -222,7 +236,7 @@ impl HoloStage {
         }
         let column = self.column();
         let to = inner.state.get() == State::On
-            && listing.wanted.get()
+            && self.wants_list()
             && !self.has_pane()
             && !inner.scene.borrow().writing
             && (column.split || !listing.stowed.get());
@@ -326,7 +340,7 @@ impl HoloStage {
         }
         if !self.list_shows() {
             if listing.to_wall.take() {
-                self.toggle_wall();
+                self.raise_wall();
             }
             return (swinging, false);
         }

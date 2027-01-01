@@ -26,7 +26,7 @@
   open one stands large in the middle. Click one, or go up and down with the arrow
   keys, and it unfolds from the list. What you scroll past collects in a pile
   at the top or the bottom. Holo Mode comes on the way
-  you left it, with the list or with the stack.
+  you left it, with the list, the stack or the grid.
 - **New: Attachments, Calendars and Contacts in Holo Mode.** Open one of them
   from the handle on the left, or start the mode while it is on screen. The files
   of **Attachments** hang side by side with their previews, and the one you pick
@@ -36,7 +36,7 @@
   shows them side by side with their events. In **Contacts** each person has a sheet, and cards are
   opened, edited and written to there. All three have the grid and
   their own actions behind the handle on the right, and Attachments and Contacts
-  the list and the stack too.
+  the list and the stack too. Each keeps the layout you last picked for it.
 - **New: seven themes for Holo Mode.** They are 3D scenes drawn live: **Space**,
   thousands of stars and thin clouds of gas that slowly change shape and go
   through the colors of your accounts, which you fly further into with every

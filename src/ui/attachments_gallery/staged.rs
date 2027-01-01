@@ -43,6 +43,9 @@ pub(super) struct Staged {
     pub(super) on: bool,
     /// Someone looked at the file in it, rather than at all of them.
     picked: bool,
+    /// The file that was open as the files were left for another view: they
+    /// are all let go then, and read again on the way back.
+    left: Option<RowKey>,
     /// The grid behind it is not as the list is by now.
     behind: bool,
     /// The files listed, in order.
@@ -58,6 +61,7 @@ impl Staged {
             input: sender.input_sender().clone(),
             on: false,
             picked: false,
+            left: None,
             behind: false,
             keys: Rc::default(),
             drawn: RefCell::default(),
@@ -106,6 +110,9 @@ impl AttachmentsGallery {
         if on {
             self.staged.picked = self.preview.is_some();
             let first = self.front();
+            if first.is_some() {
+                self.staged.left = None;
+            }
             self.staged.on = true;
             if let Some(first) = first.filter(|_| self.preview.is_none()) {
                 self.show_preview(first, None, sender);
@@ -156,12 +163,17 @@ impl AttachmentsGallery {
             return;
         }
         let Some(last) = self.all_items.len().checked_sub(1) else {
+            if let Some((key, _)) = was.filter(|(_, at)| self.staged.picked || *at > 0) {
+                self.staged.left = Some(key);
+            }
             self.staged.hold();
             self.preview = None;
             self.preview_texture = None;
             return;
         };
-        let (key, at) = was.map_or((None, 0), |(key, at)| (Some(key), at));
+        let left = self.staged.left.take().filter(|_| was.is_none());
+        self.staged.picked |= left.is_some();
+        let (key, at) = was.map_or((left, 0), |(key, at)| (Some(key), at));
         let now = self.all_items.iter().position(|i| Some(row_key(i)) == key);
         match now {
             Some(now) if self.preview_texture.is_some() => self.preview = Some(now),
@@ -234,7 +246,6 @@ impl Shelved for AttachmentsGallery {
             most: WIDE,
             words: [i18n("Next file"), i18n("Previous file")],
             actions: i18n("Show file actions"),
-            wall: true,
             cards: true,
             beside: None,
             rows: Rc::new(move |within| {

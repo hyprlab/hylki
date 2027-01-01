@@ -160,7 +160,6 @@ impl AppModel {
             most: MAIL_WIDE,
             words: [i18n("Next message"), i18n("Previous message")],
             actions: i18n("Show message actions"),
-            wall: false,
             cards: false,
             beside: None,
             rows: std::rc::Rc::new(move |within| probe.rows(within)),
@@ -177,6 +176,7 @@ impl AppModel {
         stage.watch(root);
         self.holo.settings = config::load_holo();
         stage.set_settings(&self.holo.settings);
+        stage.want(self.holo.settings.views.mail);
         let action = gtk::gio::SimpleAction::new_stateful("holo-mode", None, &false.to_variant());
         let s = sender.clone();
         // The state follows the mode, which may not be able to start.
@@ -307,8 +307,10 @@ impl AppModel {
             HoloEvent::Settings => {
                 sender.input(AppMsg::ShowSettingsPage(OwnPage::Holo.id().into()));
             }
-            HoloEvent::List(list) => {
-                self.set_holo_settings(config::HoloSettings { list, ..self.holo.settings });
+            HoloEvent::View(view) => {
+                let mut settings = self.holo.settings;
+                *self.holo.shelf.view(&mut settings.views) = view;
+                self.set_holo_settings(settings);
             }
             HoloEvent::Dark(dark) => {
                 // Only until the mode ends: it always comes on as the window is.

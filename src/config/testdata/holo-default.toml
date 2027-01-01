@@ -5,6 +5,21 @@ quality = "auto"
 ray_tracing = true
 relax = false
 relax_after = 3
-list = false
 maximize = false
 restore_size = false
+
+[views.mail]
+list = false
+grid = false
+
+[views.contacts]
+list = false
+grid = false
+
+[views.attachments]
+list = false
+grid = true
+
+[views.calendar]
+list = false
+grid = false

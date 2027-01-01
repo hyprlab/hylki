@@ -127,7 +127,6 @@ impl Shelved for ContactsPage {
             most: WIDE,
             words: [i18n("Next contact"), i18n("Previous contact")],
             actions: i18n("Show contact actions"),
-            wall: false,
             cards: false,
             beside: None,
             rows: Rc::new(move |within| {

@@ -108,6 +108,34 @@ pub(crate) enum HoloQuality {
     Ultra,
 }
 
+/// How what is in the mode stands, as picked with the icons beside it.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub(crate) struct HoloView {
+    /// In a list beside the open one, rather than in a stack behind it.
+    pub(crate) list: bool,
+    /// All of it side by side, over either.
+    pub(crate) grid: bool,
+}
+
+/// Each view of the window has its own.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub(crate) struct HoloViews {
+    pub(crate) mail: HoloView,
+    pub(crate) contacts: HoloView,
+    pub(crate) attachments: HoloView,
+    pub(crate) calendar: HoloView,
+}
+
+impl Default for HoloViews {
+    fn default() -> Self {
+        let stack = HoloView::default();
+        // Files are looked through rather than read.
+        Self { mail: stack, contacts: stack, attachments: HoloView { grid: true, ..stack }, calendar: stack }
+    }
+}
+
 /// Settings → Holo Mode.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub(crate) struct HoloSettings {
@@ -131,16 +159,15 @@ pub(crate) struct HoloSettings {
     pub(crate) relax: bool,
     #[serde(default = "default_relax_after")]
     pub(crate) relax_after: u32,
-    /// The messages hang in a list beside the open one, rather than standing
-    /// behind it. Changed in the mode itself.
-    #[serde(default)]
-    pub(crate) list: bool,
     /// The window is maximized as the mode comes on.
     #[serde(default)]
     pub(crate) maximize: bool,
     /// It has the size it had before again when the mode ends.
     #[serde(default)]
     pub(crate) restore_size: bool,
+    /// Changed in the mode itself.
+    #[serde(default)]
+    pub(crate) views: HoloViews,
 }
 
 /// The fewest and the most minutes that can be set.
@@ -166,9 +193,9 @@ impl Default for HoloSettings {
             ray_tracing: true,
             relax: false,
             relax_after: default_relax_after(),
-            list: false,
             maximize: false,
             restore_size: false,
+            views: HoloViews::default(),
         }
     }
 }
@@ -214,6 +241,19 @@ mod tests {
             assert!(text.contains(&format!("quality = \"{name}\"")), "{text}");
             assert_eq!(toml::from_str::<HoloSettings>(&text).unwrap(), holo);
         }
+    }
+
+    #[test]
+    fn each_view_stands_as_it_was_left() {
+        let mut holo = HoloSettings::default();
+        assert!(holo.views.attachments.grid && !holo.views.mail.grid && !holo.views.calendar.grid);
+        holo.views.attachments.grid = false;
+        holo.views.mail.list = true;
+        holo.views.calendar.grid = true;
+        assert_eq!(toml::from_str::<HoloSettings>(&toml::to_string(&holo).unwrap()).unwrap(), holo);
+        // What is not in the file is as it is at first.
+        let some: HoloSettings = toml::from_str("[views.mail]\ngrid = true").unwrap();
+        assert_eq!(some.views, HoloViews { mail: HoloView { grid: true, list: false }, ..Default::default() });
     }
 
     #[test]

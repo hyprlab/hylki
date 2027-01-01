@@ -3142,7 +3142,7 @@ forward.
   back. A click on **Grid** shows all the messages side by side, and another one
   there goes back to the list.
 
-Holo Mode comes on the way you left it, with the list or with the stack. While
+Holo Mode comes on the way you left it, with the list, the stack or the grid. While
 something is being written the list is out of sight, as the stack is.
 
 In a window narrower than 1060 pixels there is no room for both: there the icon
@@ -3160,7 +3160,12 @@ the window, and the drawer at the right has its actions. Picking an account or a
 folder goes back to the mail. When the mode ends the window shows what was in
 front.
 
-- **Attachments** begins with the grid, which has a tile for each file: its preview or
+Messages, Attachments, Calendars and Contacts each keep the layout you last had
+them in, **List**, **Stack**, **Grid** or **Events**, and have it again when you
+come back to them, also the next time the mode comes on. Opening something from the
+grid leaves the grid for the layout under it.
+
+- **Attachments** has the grid at first, which has a tile for each file: its preview or
   the icon of its kind, its name, sender, date and size. A click brings the file to
   the front, where it is shown as large as the sheet allows, with **Open** and
   **Go to Message** under it. **List** has the files as cards beside the open one,
@@ -3174,7 +3179,7 @@ front.
   is to come is behind it, and what has been comes back out. There are two icons here
   and not three, **Events** and **Grid**. In the
   grid each sheet says how many events there are and shows them. **Events**, which
-  the calendar begins with, has a panel beside the sheet with the events of the
+  the calendar has at first, has a panel beside the sheet with the events of the
   day, week, month or year in front, one under the other, which begins at today.
   Click one for its details, with **Edit** under them, and right-click it for its
   menu. In a narrow window **Events** brings the panel up over the sheet, and

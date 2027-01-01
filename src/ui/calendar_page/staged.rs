@@ -422,7 +422,6 @@ impl Shelved for CalendarPage {
             // Of whichever view is picked by then.
             words: [i18n("Next"), i18n("Previous")],
             actions: i18n("Show calendar actions"),
-            wall: false,
             cards: false,
             beside: Some(Beside {
                 pane: self.staged.events.root.clone().upcast(),

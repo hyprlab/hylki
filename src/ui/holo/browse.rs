@@ -161,12 +161,22 @@ impl HoloStage {
         self.emit(HoloEvent::Browse(false));
     }
 
-    pub(super) fn toggle_wall(&self) {
+    fn toggle_wall(&self) {
         if self.wall_up() {
-            self.lower_wall();
+            self.leave_wall();
         } else {
             self.raise_wall();
+            // Nothing comes up over what is being written.
+            if !self.writing() {
+                self.pick_wall(true);
+            }
         }
+    }
+
+    /// Down from it to what is under it, to stay there.
+    fn leave_wall(&self) {
+        self.lower_wall();
+        self.pick_wall(false);
     }
 
     pub(super) fn raise_wall(&self) {
@@ -276,6 +286,12 @@ impl HoloStage {
         };
         if changed {
             inner.browse.asked.replace(0..0);
+            let bare = inner.wall.borrow().shows() && inner.wall.borrow().known().is_empty();
+            if bare {
+                // By the next frame, or that one has an empty wall.
+                let (seen, all) = self.wanted(&plan);
+                self.ask_tiles(&seen, &all);
+            }
             self.wake();
         }
     }
@@ -489,9 +505,10 @@ impl HoloStage {
         let key = inner.wall.borrow().tile(index).map(|t| t.key);
         let Some(key) = key.filter(|_| inner.browse.picked.get().is_none()) else { return };
         if inner.wall.borrow().open == index {
-            self.lower_wall();
+            self.leave_wall();
             return;
         }
+        self.pick_wall(false);
         inner.browse.picked.set(Some((key, Instant::now())));
         self.emit(HoloEvent::Open(key));
         self.wake();
@@ -572,7 +589,7 @@ impl HoloStage {
         let page = ((inner.stage.height() as f32 / (plan.tile.1 * 1.12)) as i64 - 1).max(1);
         let (columns, rows) = match key {
             K::Escape => {
-                self.lower_wall();
+                self.leave_wall();
                 return glib::Propagation::Stop;
             }
             K::Return | K::KP_Enter | K::space => {

@@ -18,7 +18,7 @@ use std::time::Instant;
 use gtk::prelude::*;
 use gtk::{gdk, glib};
 
-use crate::config::HoloTheme;
+use crate::config::{HoloTheme, HoloView};
 use crate::i18n::i18n;
 use crate::ui::reader_swap::ReaderSwap;
 
@@ -114,8 +114,8 @@ pub(crate) enum HoloEvent {
     InView(std::ops::Range<usize>),
     /// It wants these of the list, counted in conversations.
     Tiles(std::ops::Range<usize>),
-    /// The messages are to hang in a list, or to stand in a stack.
-    List(bool),
+    /// How what is on the stage is to stand was picked.
+    View(HoloView),
     /// Other tiles are in view, and may be without their mail.
     Mails,
     /// A theme was picked.
@@ -276,6 +276,8 @@ struct Inner {
     /// What is behind the sheets, and when it was last drawn.
     scenery: Scenery,
     drawn: Cell<i64>,
+    /// The way from where the front sheet of the view before had its place.
+    hands: Cell<Option<guest::Hands>>,
     ticking: Cell<bool>,
     last: Cell<i64>,
     emit: Rc<dyn Fn(HoloEvent)>,
@@ -497,6 +499,7 @@ impl HoloStage {
             wheel: Default::default(),
             scenery: Scenery::default(),
             drawn: Cell::new(0),
+            hands: Cell::default(),
             ticking: Cell::new(false),
             last: Cell::new(0),
             emit,
@@ -563,6 +566,7 @@ impl HoloStage {
             layout.before_list(self.0.listing.reel.borrow().shown(), self.0.lives.borrow().cards)
         };
         let layout = layout.before_wall(self.0.wall.borrow().shown());
+        let layout = self.0.hands.get().map_or(layout, |h| h.over(layout));
         layout.with_controls(self.0.shove.borrow().places(layout.controls()))
     }
 

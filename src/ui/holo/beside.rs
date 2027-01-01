@@ -181,6 +181,7 @@ impl HoloStage {
             return;
         }
         self.lower_wall();
+        self.pick_wall(false);
         inner.listing.stow(false);
         if !inner.beside.apt.get() {
             let bring = inner.lives.borrow().beside.as_ref().map(|b| b.bring.clone());

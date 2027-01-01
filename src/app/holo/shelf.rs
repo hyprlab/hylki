@@ -12,6 +12,7 @@ use super::super::calendar::window_control_headers;
 use super::super::model::AppModel;
 use super::super::msg::AppMsg;
 use super::{HoloMsg, ROWS_MS};
+use crate::config::{HoloView, HoloViews};
 use crate::ui::context_menu::show_context_menu_popover;
 use crate::ui::holo::{Accounts, HoloStage, Key, Shelved};
 
@@ -25,6 +26,18 @@ pub(crate) enum Shelf {
     People,
     Files,
     Days,
+}
+
+impl Shelf {
+    /// How it stood when it was last there.
+    pub(super) fn view(self, views: &mut HoloViews) -> &mut HoloView {
+        match self {
+            Shelf::Mail => &mut views.mail,
+            Shelf::People => &mut views.contacts,
+            Shelf::Files => &mut views.attachments,
+            Shelf::Days => &mut views.calendar,
+        }
+    }
 }
 
 /// A header bar on the front sheet, and whether it had the window's buttons
@@ -82,6 +95,7 @@ impl AppModel {
         self.holo.up_front = false;
         self.holo.wall.heads.clear();
         stage.free_keys();
+        stage.want(*now.view(&mut self.holo.settings.views));
         stage.house(lives);
         if stage.up() {
             if now == Shelf::Mail {

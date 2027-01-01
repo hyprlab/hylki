@@ -695,7 +695,7 @@ impl HoloStage {
             }
         }
         self.tick_hint();
-        draw |= self.tick_arrows(ms) | self.tick_lamp(ms) | self.tick_waves(ms) | self.tick_shove(ms);
+        draw |= self.tick_arrows(ms) | self.tick_lamp(ms) | self.tick_waves(ms) | self.tick_shove(ms) | self.tick_hands(ms);
         draw |= inner.look.borrow_mut().as_mut().is_some_and(|(look, _)| look.settle(ms));
         draw |= inner.scene.borrow_mut().raise(inner.over.get(), ms);
         let changing = self.change_place();
@@ -729,6 +729,7 @@ impl HoloStage {
             && !inner.wall.borrow().shows()
             && self.list_holds_front()
             && !inner.beside.flying()
+            && inner.hands.get().is_none()
             && inner.scene.borrow().front_settled();
         let mut coming = false;
         if settled && !inner.empty.get() && inner.shown.get() < 1.0 {
@@ -882,6 +883,7 @@ impl HoloStage {
         self.look_around();
         inner.close_but(None);
         inner.shove.take();
+        inner.hands.set(None);
         self.strike_list();
         self.strike_wall();
         while let Some(left) = inner.desk.first_child() {

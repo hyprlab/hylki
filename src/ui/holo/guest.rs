@@ -11,13 +11,41 @@ use std::rc::Rc;
 use gtk::prelude::*;
 use gtk::{glib, graphene};
 
+use super::camera::{Layout, Rect};
 use super::page::Page;
 use super::panel::ActionGroup;
-use super::scene::Key;
+use super::scene::{ease, toward, Key};
 use super::beside::Beside;
 use super::{HoloStage, State};
 use crate::ui::context_menu::MenuEntry;
 use crate::ui::reader_swap::ReaderSwap;
+
+/// How long the front sheet takes to its place in another view.
+const HANDS_MS: f32 = 620.0;
+
+/// One view takes over from another, which had its front sheet elsewhere,
+/// such as beside a list.
+#[derive(Clone, Copy)]
+pub(super) struct Hands {
+    /// How much of the way is left, 1 to 0.
+    left: f32,
+    /// That sheet, and where the lines of depth met behind it.
+    paper: Rect,
+    vanish: (f32, f32),
+}
+
+impl Hands {
+    /// `layout` with its sheet still on the way there. How wide each one is
+    /// it knows itself.
+    pub(super) fn over(&self, mut layout: Layout) -> Layout {
+        let (t, to, from) = (ease(self.left), layout.paper, self.paper);
+        let middle = from.x + from.w / 2.0 - to.x - to.w / 2.0;
+        layout.paper = Rect::new(to.x + middle * t, to.y + (from.y - to.y) * t, to.w, to.h + (from.h - to.h) * t);
+        layout.vanish.0 += (self.vanish.0 - layout.vanish.0) * t;
+        layout.vanish.1 += (self.vanish.1 - layout.vanish.1) * t;
+        layout
+    }
+}
 
 /// A view of the window, for as long as the stage shows what is in it.
 #[derive(Clone)]
@@ -31,9 +59,6 @@ pub(crate) struct Lives {
     pub(crate) words: [String; 2],
     /// What the handle at the right is called.
     pub(crate) actions: String,
-    /// All of it hangs on the wall to begin with, where it is looked through
-    /// rather than read.
-    pub(crate) wall: bool,
     /// The list beside its sheet is of cards that show them, some abreast.
     pub(crate) cards: bool,
     /// What it has beside its sheet in the list's place, if not that.
@@ -195,6 +220,7 @@ impl HoloStage {
         }
         let on = inner.state.get() == State::On;
         let was = self.layout_to().paper.w;
+        let before = self.layout();
         if on {
             let front = inner.scene.borrow().front();
             if let Some(front) = front {
@@ -213,10 +239,13 @@ impl HoloStage {
         let most = lives.most;
         inner.beside.strike();
         inner.beside.hold(lives.beside.as_ref().map(|b| &b.pane));
-        if lives.beside.is_some() {
-            // There is no list to leave as it came. What would lie over the
-            // sheet does so when it is asked for.
+        if lives.beside.is_some() || !self.wants_list() {
+            // There is no list to leave as it came, or what is in the stack
+            // would be on it first.
             self.strike_reel();
+        }
+        if lives.beside.is_some() {
+            // What would lie over the sheet does so when it is asked for.
             inner.listing.stow(true);
         }
         // Nor a stack to go back to from the pane.
@@ -229,6 +258,9 @@ impl HoloStage {
         let paper = self.layout_to().paper;
         inner.scene.borrow_mut().cut(most, paper.w / was.max(1.0));
         inner.empty.set(false);
+        if on && !self.still_life() {
+            inner.hands.set(Some(Hands { left: 1.0, paper: before.paper, vanish: before.vanish }));
+        }
         if on {
             // What is on the sheets to come is set for them to begin with.
             inner.set_for.set((paper.w, paper.h));
@@ -239,15 +271,23 @@ impl HoloStage {
         }
     }
 
+    /// Whether the front sheet was still on its way over.
+    pub(super) fn tick_hands(&self, ms: f32) -> bool {
+        let Some(mut hands) = self.0.hands.get() else { return false };
+        toward(&mut hands.left, 0.0, ms / HANDS_MS);
+        self.0.hands.set(Some(hands).filter(|h| h.left > 0.0));
+        true
+    }
+
     /// Whether what is in front is looked at, and not all of it on the wall.
     pub(crate) fn shows_front(&self) -> bool {
         !self.wall_up()
     }
 
-    /// All of it comes up on the wall, or in the stack or the list, as is
-    /// fitting for what is there now.
+    /// All of it comes up on the wall, or in the stack or the list, as it was
+    /// left when it was last there.
     pub(crate) fn hang(&self) {
-        if self.0.lives.borrow().wall {
+        if self.wants_wall() {
             self.raise_wall();
         } else {
             self.lower_wall();
@@ -257,14 +297,14 @@ impl HoloStage {
     /// The same as the window comes apart: its parts fly straight to where
     /// they hang.
     pub(super) fn begin_wall(&self) {
-        if self.0.lives.borrow().wall && !self.writing() {
+        if self.wants_wall() && !self.writing() {
             self.raise_wall();
         }
     }
 
     /// So that the wall is known by the time it comes up.
     pub(super) fn foresee_wall(&self) {
-        if self.0.lives.borrow().wall {
+        if self.wants_wall() {
             self.look_at_list();
         }
     }
