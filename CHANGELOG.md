@@ -40,6 +40,10 @@
   Garber) with large text, a long account address, or long labels such as the
   Greek ones. The remote content bar's buttons stack where they do not fit side
   by side, and the address is shortened in its middle.
+- **Fixed: the remote content bar squeezed its words into a narrow column** in a
+  narrow reading pane on a desktop, and with large text and long labels, such as
+  the French ones, pushed the window's close button past the edge. The buttons
+  now go under the words where there is no room beside them.
 
 ## 2.4.0 — 2026-12-31
 

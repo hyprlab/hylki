@@ -36,6 +36,7 @@ mod page_load;
 mod print;
 mod receipt_banner;
 mod remote;
+mod remote_bar;
 mod render;
 mod sender;
 mod size_script;
