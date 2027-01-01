@@ -592,6 +592,33 @@ impl AppModel {
         let window = root.clone();
         let enabled = self.single_key.clone();
         let gmail = self.gmail_keys.clone();
+        let covers = [
+            self.reader_compose_revealer.clone(),
+            self.contacts_compose_revealer.clone(),
+        ];
+        let splits = [
+            self.reader_split_top.clone(),
+            self.reader_split_bottom.clone(),
+        ];
+        let list: gtk::Widget = self.message_list.widget().clone().upcast();
+        let cursor_lost = {
+            let window = root.clone();
+            move || {
+                let focus = gtk::prelude::GtkWindowExt::focus(&window);
+                let in_list = focus
+                    .as_ref()
+                    .is_some_and(|f| *f == list || f.is_ancestor(&list));
+                let around = |slot: &gtk::Revealer| {
+                    focus.as_ref().is_none_or(|f| slot.is_ancestor(f))
+                };
+                // One that covers the reader leaves the list to work in. A
+                // split reply leaves the message it answers, too.
+                covers
+                    .iter()
+                    .any(|s| crate::ui::cover_slot::child(s).is_some() && !in_list)
+                    || splits.iter().any(|s| s.child().is_some() && around(s))
+            }
+        };
         let probe = self.message_list.model().selection_probe();
         // A tag key carries the rows selected as it is pressed (#416).
         let shortcut = move |action: Shortcut| match action {
@@ -609,6 +636,13 @@ impl AppModel {
             let shift = state.contains(gtk::gdk::ModifierType::SHIFT_MASK);
             if let Some(done) = modifier_key(&s, &window, keyval, state) {
                 return done;
+            }
+            // A composer loses the cursor as it takes another's place or its
+            // layout changes. The keyboard is then at the pane around it or
+            // at a button, where what is typed would archive or delete mail
+            // (#728).
+            if keyval != gtk::gdk::Key::Escape && cursor_lost() {
+                return gtk::glib::Propagation::Proceed;
             }
             if let Some(done) = always_on_key(&s, &window, keyval, shift, &shortcut) {
                 return done;
