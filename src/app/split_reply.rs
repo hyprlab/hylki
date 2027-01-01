@@ -221,6 +221,14 @@ impl AppModel {
         // A sent reply still settling into the conversation lands at once:
         // the new composer opens over the pane as it really is.
         self.send_morph.finish();
+        // A new message begun at the list on a phone goes back there when it
+        // closes, and so does one that takes its place in the slot.
+        let from_list = focus.is_none()
+            && (!self.reader_pane_shown()
+                || self
+                    .reader_compose
+                    .as_ref()
+                    .is_some_and(|r| r.from_list && r.window.is_none()));
         // Supersede any composer already in the reader slot first.
         self.release_reader_compose();
         let (id, mut init) = self.build_compose_init(account_id, prefill, false, true);
@@ -245,7 +253,12 @@ impl AppModel {
             window: None,
             answering: focus,
             list_draft: None,
+            from_list,
         });
+        // A draft selected in the list opens its page on the tap itself.
+        if take_keys {
+            self.show_phone_composer();
+        }
         // A fresh composer has nothing to take back yet; the last one's
         // labels must not carry over into its menu.
         self.compose_history = (None, None);
@@ -388,7 +401,34 @@ impl AppModel {
         let s = slot.clone();
         gtk::glib::idle_add_local_once(move || s.set_reveal_child(true));
         if take_keys {
-            controller.emit(ComposeInput::FocusInitial);
+            focus_once_shown(controller);
         }
     }
+}
+
+/// Give a composer that has just been put over the pane the cursor once it
+/// is on screen, which a phone's page only now brings it to: a field that is
+/// not drawn takes none. A narrow composer also leaves the screen for a
+/// frame as its breakpoint folds the toolbar, and loses the cursor again, so
+/// it is given each time the composer comes up while it opens.
+pub(super) fn focus_once_shown(controller: &Controller<Compose>) {
+    const OPENING: std::time::Duration = std::time::Duration::from_millis(500);
+    let compose = controller.sender().clone();
+    let shown = std::cell::Cell::new(false);
+    let since = std::cell::Cell::new(None::<std::time::Instant>);
+    controller.widget().add_tick_callback(move |bin, _| {
+        let now = bin.child().is_some_and(|c| c.is_mapped());
+        if now && !shown.get() {
+            compose.emit(ComposeInput::FocusInitial);
+            if since.get().is_none() {
+                since.set(Some(std::time::Instant::now()));
+            }
+        }
+        shown.set(now);
+        if now && since.get().is_some_and(|t| t.elapsed() > OPENING) {
+            gtk::glib::ControlFlow::Break
+        } else {
+            gtk::glib::ControlFlow::Continue
+        }
+    });
 }

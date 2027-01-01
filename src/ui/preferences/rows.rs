@@ -72,7 +72,7 @@ pub(super) fn middle_ellipsize(row: &adw::ComboRow) {
 /// ("Account of the current folder") reads whole instead of trailing off.
 /// The value label is the row's only descendant label showing the
 /// selected string; nothing else in the row is touched.
-pub(super) fn widen_combo_value(row: &adw::ComboRow, extra: i32) {
+pub(crate) fn widen_combo_value(row: &adw::ComboRow, extra: i32) {
     let Some(want) = row
         .selected_item()
         .and_downcast::<gtk::StringObject>()
@@ -176,6 +176,9 @@ pub(super) fn compose_font_setup(
         });
     }
     row.set_list_factory(Some(&list));
+    row.set_factory(Some(&crate::ui::tight::value_factory(Some(
+        crate::ui::tight::VALUE_WIDTH,
+    ))));
     fill(row, &state);
 
     row.connect_selected_notify(move |row| {
@@ -223,27 +226,10 @@ impl Preferences {
 /// the selected-value display with an ellipsizing label — and rebuilds
 /// it on every selection change, so fixing the widget after the fact
 /// doesn't stick ("Follow system" → "Follow s…"). Give every combo a
-/// plain factory whose labels never ellipsize; the short row titles
-/// yield the space instead.
+/// factory whose labels show the whole value; the short row titles yield
+/// the space instead. Only a phone is too narrow for some of them.
 pub(super) fn no_truncate(row: &adw::ComboRow) {
-    let factory = gtk::SignalListItemFactory::new();
-    factory.connect_setup(|_, item| {
-        if let Some(item) = item.downcast_ref::<gtk::ListItem>() {
-            let label = gtk::Label::new(None);
-            label.set_xalign(0.0);
-            item.set_child(Some(&label));
-        }
-    });
-    factory.connect_bind(|_, item| {
-        let Some(item) = item.downcast_ref::<gtk::ListItem>() else {
-            return;
-        };
-        if let (Some(label), Some(s)) = (
-            item.child().and_downcast::<gtk::Label>(),
-            item.item().and_downcast::<gtk::StringObject>(),
-        ) {
-            label.set_label(&s.string());
-        }
-    });
+    let factory = crate::ui::tight::value_factory(None);
     row.set_factory(Some(&factory));
+    row.set_list_factory(Some(&factory));
 }

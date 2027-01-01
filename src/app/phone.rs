@@ -21,7 +21,10 @@ use relm4::prelude::*;
 
 use crate::config;
 use crate::i18n::i18n;
+use crate::ui::context_menu::MenuEntry;
+use crate::ui::message_view::MessageViewInput;
 
+use super::compose_host::ReaderCompose;
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::reader_toolbar::{detach, ReaderToolbarWidgets};
@@ -34,6 +37,19 @@ pub(super) const PHONE_HEIGHT: i32 = 294;
 /// The reader's floor in the phone layout. Under the window's, so a border
 /// or the split's handle never pushes it past the edge.
 const PHONE_PANE_WIDTH: i32 = 320;
+/// The widest the sidebar's drawer opens: some of the page beneath it stays
+/// in sight, to tap and close it.
+pub(super) const PHONE_DRAWER_WIDTH: f64 = 320.0;
+
+/// The class of a window other than the main one at a phone's width: its
+/// switches are GNOME's size (see styles.css). Not the main window's own
+/// class, which says that menus open as sheets.
+const PHONE_WIDTH_CLASS: &str = "phone-width";
+/// The class of a window that has been wider than that.
+const HAD_ROOM_CLASS: &str = "had-room";
+/// The widest a window is at a phone's width: where Settings folds to one
+/// pane.
+const PHONE_WIDTH_MAX: i32 = 640;
 
 pub(crate) struct Phone {
     /// The window is in the phone layout.
@@ -98,6 +114,49 @@ pub(super) fn narrower_than(width: i32) -> adw::BreakpointCondition {
     )
 }
 
+/// Mark `window` as at a phone's width or not. A narrow window is, beside a
+/// main window in the phone layout (`phone`) or once it has been wider: a
+/// dialog that is small on a desktop too is not.
+fn mark_phone_width(window: &gtk::Window, phone: bool) {
+    let width = window.width();
+    if width > PHONE_WIDTH_MAX {
+        window.add_css_class(HAD_ROOM_CLASS);
+    }
+    // Before it is laid out the width is 0, and the main window's layout is
+    // the best guess.
+    if width <= PHONE_WIDTH_MAX && (phone || window.has_css_class(HAD_ROOM_CLASS)) {
+        window.add_css_class(PHONE_WIDTH_CLASS);
+    } else {
+        window.remove_css_class(PHONE_WIDTH_CLASS);
+    }
+}
+
+/// Keep every window marked as its width changes, those open now and those
+/// still to come. `phone` is the main window's layout.
+fn follow_widths(phone: Rc<Cell<bool>>) {
+    let each = move |model: &gtk::gio::ListModel, from: u32, count: u32| {
+        for w in (from..from + count).filter_map(|i| model.item(i).and_downcast::<gtk::Window>()) {
+            mark_phone_width(&w, phone.get());
+            let phone = phone.clone();
+            // A window realized again has a new surface.
+            w.connect_realize(move |w| {
+                let Some(surface) = w.surface() else {
+                    return;
+                };
+                let (window, phone) = (w.downgrade(), phone.clone());
+                surface.connect_layout(move |_, _, _| {
+                    if let Some(w) = window.upgrade() {
+                        mark_phone_width(&w, phone.get());
+                    }
+                });
+            });
+        }
+    };
+    let windows = gtk::Window::toplevels();
+    each(&windows, 0, windows.n_items());
+    windows.connect_items_changed(move |model, from, _, added| each(model, from, added));
+}
+
 impl AppModel {
     /// The reader's bottom bar, the way back, and the keys and mouse
     /// button that go back as a navigation view's do.
@@ -115,6 +174,7 @@ impl AppModel {
         // Alt+Left and the mouse's back button go back to the list from
         // a message; anywhere else they step back to the one read before.
         self.install_history_keys(root);
+        follow_widths(self.phone.laid_out.clone());
     }
 
     /// The reading pane in effect: the one beside the list in the phone
@@ -189,11 +249,34 @@ impl AppModel {
             self.window
                 .remove_css_class(crate::ui::context_menu::PHONE_CLASS);
         }
+        let windows = gtk::Window::toplevels();
+        for w in
+            (0..windows.n_items()).filter_map(|i| windows.item(i).and_downcast::<gtk::Window>())
+        {
+            mark_phone_width(&w, on);
+        }
+        // A composer's narrowest header has the window's controls only off a
+        // phone.
+        if let Some(r) = &self.reader_compose {
+            r.controller
+                .emit(crate::ui::compose::ComposeInput::PhoneLayout);
+        }
         // A message being written in the reader stays on screen.
         self.phone.reading = on && self.reader_compose.is_some();
+        // Over an empty reader it closes to the list, as on a window opened
+        // by a mailto: link.
+        let empty = self.current.is_none();
+        if let Some(r) = self.reader_compose.as_mut().filter(|_| on) {
+            r.from_list = empty;
+        }
         // The drawer stands in for the docked sidebar.
         if let Some(split) = &self.sidebar_split {
             split.set_show_sidebar(!on);
+        }
+        // The panel on the right is never shown on a phone, but put away it
+        // still held the window to the width it was last dragged to.
+        if let Some(frame) = self.side_panel_stack.get().and_then(|s| s.parent()) {
+            frame.set_visible(!on);
         }
         crate::ui::cover_slot::set_floor(
             &self.reader_compose_revealer,
@@ -203,6 +286,7 @@ impl AppModel {
                 super::consts::READER_MIN_WIDTH
             },
         );
+        self.sync_reader_switches();
         self.repane(was);
         self.place_reader();
         self.relayout_reader_toolbar();
@@ -232,6 +316,24 @@ impl AppModel {
         }
     }
 
+    /// The composer in the reader's slot needs the reader's page: on the
+    /// list's it would be open and out of sight. Several messages selected
+    /// in the list do not keep it there, as they do a message.
+    pub(super) fn show_phone_composer(&mut self) {
+        if self.phone.on && !self.showing_contacts {
+            // The drawer has a New Message of its own, and would cover it.
+            self.close_sidebar_peek();
+            self.phone.reading = true;
+        }
+    }
+
+    /// Composer `r` leaves the reader: back to the list it was begun at.
+    pub(super) fn leave_phone_composer(&mut self, r: &ReaderCompose) {
+        if r.from_list && !self.showing_contacts {
+            self.set_phone_page(false);
+        }
+    }
+
     /// The back button and the bottom bar, as the layout and Focus Mode
     /// say. Cheap enough for every update.
     pub(super) fn sync_phone_chrome(&self) {
@@ -245,6 +347,69 @@ impl AppModel {
                 view.set_reveal_bottom_bars(bar);
             }
         }
+    }
+
+    /// Which of Light / Dark Mode and Reader View the reader's header shows:
+    /// none on a phone, where they are in the ⋯ menu.
+    pub(super) fn sync_reader_switches(&self) {
+        let header = !self.phone.on;
+        self.message_view
+            .emit(MessageViewInput::SetThemeSwitchShown(
+                header && self.theme_switch,
+            ));
+        self.message_view
+            .emit(MessageViewInput::SetReaderSwitchShown(
+                header && self.reader_switch,
+            ));
+        // The ⋯ may have nothing else in it. A composer over the reader
+        // hides it by hand.
+        let covered = self
+            .reader_compose
+            .as_ref()
+            .is_some_and(|r| r.window.is_none());
+        if self.phone.on && !covered {
+            self.reader_overflow_btn
+                .set_visible(self.reader_overflow_wanted());
+        }
+    }
+
+    /// Whether the ⋯ menu has the reader's switches.
+    pub(super) fn switches_in_menu(&self) -> bool {
+        self.phone.on && (self.theme_switch || self.reader_switch)
+    }
+
+    /// The reader's switches as the ⋯ menu's first section, those Settings
+    /// has on.
+    pub(super) fn switch_entries(&self, sender: &ComponentSender<Self>) -> Vec<MenuEntry> {
+        if !self.switches_in_menu() {
+            return Vec::new();
+        }
+        let (flipped, reading) = self.message_view.model().switches();
+        let open = self.current.is_some();
+        let mut entries = Vec::new();
+        if self.theme_switch {
+            let view = self.message_view.sender().clone();
+            entries.push(
+                MenuEntry::new(i18n("Light / Dark Mode"), move || {
+                    view.emit(MessageViewInput::SetMessageFlipped(!flipped));
+                })
+                .icon("highlights-symbolic")
+                .switch(flipped)
+                .enabled(open),
+            );
+        }
+        if self.reader_switch {
+            let app = sender.input_sender().clone();
+            entries.push(
+                MenuEntry::new(i18n("Reader View"), move || {
+                    app.emit(AppMsg::SetReaderMode(!reading));
+                })
+                .icon("glasses-symbolic")
+                .switch(reading)
+                .enabled(open),
+            );
+        }
+        entries
     }
 
     /// Put the back button first in the reader's header, ahead of anything

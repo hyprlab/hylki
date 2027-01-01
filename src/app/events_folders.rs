@@ -6,7 +6,7 @@ use std::collections::HashMap;
 use relm4::prelude::*;
 
 use crate::config;
-use crate::models::Folder;
+use crate::models::{Folder, Message};
 use crate::ui::notifications::NotifyInput;
 use crate::worker::MailRequest;
 
@@ -14,7 +14,6 @@ use super::folders::{fit_to_account, keep_known_totals, merged_unread, same_fold
 use super::model::AppModel;
 use super::msg::AppMsg;
 use super::pending::{PENDING_MOVE_MAX, PENDING_SEEN_MAX, PENDING_TAG_SETTLED};
-use super::types::FolderMessages;
 
 /// Number sorted folders as their worker will, answering each old id's new
 /// one. A worker counts the folders it leaves out of the listing too (hidden
@@ -34,11 +33,14 @@ pub(super) fn renumber(folders: &mut [Folder]) -> HashMap<u32, u32> {
 /// The cached lists after `account_id`'s folders were numbered anew: each
 /// goes with its folder from the old id to the new one, and the list of a
 /// folder not in `ids` is dropped.
-fn renumbered_lists(
-    cached: HashMap<(u32, u32), FolderMessages>,
+fn renumbered_lists<L>(
+    cached: HashMap<(u32, u32), L>,
     account_id: u32,
     ids: &HashMap<u32, u32>,
-) -> HashMap<(u32, u32), FolderMessages> {
+) -> HashMap<(u32, u32), L>
+where
+    for<'a> &'a mut L: IntoIterator<Item = &'a mut Message>,
+{
     cached
         .into_iter()
         .filter_map(|((a, fid), mut list)| {
@@ -54,6 +56,23 @@ fn renumbered_lists(
             Some(((a, id), list))
         })
         .collect()
+}
+
+/// `account_id`'s messages among `rows`, each given its folder's new id.
+fn renumber_rows<'a>(
+    rows: impl IntoIterator<Item = &'a mut Message>,
+    account_id: u32,
+    ids: &HashMap<u32, u32>,
+) {
+    // 0 is no folder: a message of none, and a folder only just made.
+    for m in rows
+        .into_iter()
+        .filter(|m| m.account_id == account_id && m.folder_id != 0)
+    {
+        if let Some(&id) = ids.get(&m.folder_id) {
+            m.folder_id = id;
+        }
+    }
 }
 
 impl AppModel {
@@ -315,17 +334,18 @@ impl AppModel {
         // folders). The open folder and the cached lists follow their
         // folder by path; a list whose folder is gone is dropped.
         // The first listing has nothing to follow from.
-        if !unchanged
+        let renumbered = !unchanged
             && self
                 .folders
                 .get(&account_id)
                 .is_some_and(|old| !old.is_empty())
-        {
-            self.follow_folder_ids(account_id, &folders);
-        }
+            && self.follow_folder_ids(account_id, &folders);
         let before = self.folders.insert(account_id, folders);
         if before.is_none_or(|old| old.is_empty()) {
             self.filters_can_reach(account_id);
+        }
+        if renumbered {
+            self.refresh_list_display();
         }
         self.push_template_folders();
         // Snoozed mail (#527): the rows follow the folder ids, and an
@@ -484,16 +504,42 @@ impl AppModel {
         }
     }
 
-    /// The cached lists follow their folders from the old ids to the new.
-    pub(super) fn renumber_lists(&mut self, account_id: u32, ids: &HashMap<u32, u32>) {
+    /// The cached lists, the views and the reader's messages follow their
+    /// folders from the old ids to the new. Returns whether any id changed:
+    /// the list on show then has rows that name the wrong folder, and needs
+    /// [`Self::refresh_list_display`] once the new folders are in place, or
+    /// an action on a row took the message with its UID from another folder
+    /// (#931).
+    #[must_use]
+    pub(super) fn renumber_lists(&mut self, account_id: u32, ids: &HashMap<u32, u32>) -> bool {
         let cached = std::mem::take(&mut self.message_cache);
         self.message_cache = renumbered_lists(cached, account_id, ids);
+        let slices = std::mem::take(&mut self.unified_slices);
+        self.unified_slices = renumbered_lists(slices, account_id, ids);
+        if ids.iter().all(|(old, new)| *old == 0 || old == new) {
+            return false;
+        }
+        self.unified_unfilled = std::mem::take(&mut self.unified_unfilled)
+            .into_iter()
+            .filter_map(|(a, fid)| match a == account_id {
+                true => ids.get(&fid).map(|id| (a, *id)),
+                false => Some((a, fid)),
+            })
+            .collect();
+        let views = self.tag_view_cache.values_mut();
+        let views = views.chain(self.smart_view_cache.values_mut()).flatten();
+        let open = self.current.iter_mut().chain(&mut self.current_thread);
+        renumber_rows(views.chain(open), account_id, ids);
+        for slot in self.list_slots.iter_mut().filter(|s| s.0 == account_id) {
+            slot.1 = ids.get(&slot.1).copied().unwrap_or(slot.1);
+        }
+        true
     }
 
     /// Ids are list positions: the open folder and the cached lists
     /// follow their folder by path to its new id; a list whose folder is
     /// gone is dropped.
-    fn follow_folder_ids(&mut self, account_id: u32, folders: &[Folder]) {
+    fn follow_folder_ids(&mut self, account_id: u32, folders: &[Folder]) -> bool {
         let new_ids: HashMap<&str, u32> = folders.iter().map(|f| (f.path.as_str(), f.id)).collect();
         let ids: HashMap<u32, u32> = self
             .folders
@@ -502,7 +548,7 @@ impl AppModel {
             .flatten()
             .filter_map(|f| Some((f.id, *new_ids.get(f.path.as_str())?)))
             .collect();
-        self.renumber_lists(account_id, &ids);
+        let renumbered = self.renumber_lists(account_id, &ids);
         if let Some(sel) = self
             .selected
             .as_mut()
@@ -523,6 +569,7 @@ impl AppModel {
                 }
             }
         }
+        renumbered
     }
 
     /// Launch with "All Inboxes" already selected: UnifiedSelected
@@ -549,6 +596,7 @@ impl AppModel {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::app::types::FolderMessages;
     use crate::models::test_util::msg;
 
     #[test]
@@ -591,5 +639,13 @@ mod tests {
         assert_eq!(row((1, 5)), Some((60, 5)));
         assert_eq!(row((1, 7)), None, "its folder is gone");
         assert_eq!(row((2, 5)), Some((55, 5)), "another account's stays");
+    }
+
+    #[test]
+    fn rows_on_show_go_with_their_folders_to_new_ids() {
+        // A folder made between 5 and 6 pushed 6 to 7.
+        let mut rows = [msg(1, 5, 1), msg(1, 6, 1), msg(1, 0, 1), msg(2, 6, 1)];
+        renumber_rows(&mut rows, 1, &HashMap::from([(5, 5), (6, 7), (0, 6)]));
+        assert_eq!(rows.each_ref().map(|m| m.folder_id), [5, 7, 0, 6]);
     }
 }

@@ -65,6 +65,8 @@ impl AccountsWindow {
         }
         header.pack_end(&save_btn);
 
+        crate::ui::tight::fit(content);
+        crate::ui::tight::spare_title(&header, &save_btn);
         let view = adw::ToolbarView::new();
         view.add_top_bar(&header);
         view.set_content(Some(content));

@@ -255,11 +255,14 @@ impl Accounts {
         suffix.append(&refresh);
         suffix.append(&add_btn);
         group.set_header_suffix(Some(&suffix));
+        crate::ui::tight::stack_heading(&group);
         let list = gtk::ListBox::new();
         list.add_css_class("boxed-list");
         list.set_selection_mode(gtk::SelectionMode::None);
         let none = gtk::Label::new(Some(&i18n("No accounts with calendars")));
         none.add_css_class("dim-label");
+        none.set_wrap(true);
+        none.set_justify(gtk::Justification::Center);
         none.set_margin_top(12);
         none.set_margin_bottom(12);
         list.set_placeholder(Some(&none));
@@ -288,7 +291,9 @@ impl Accounts {
         remove_btn.add_css_class("destructive-action");
         header.pack_end(&save_btn);
         header.pack_end(&remove_btn);
+        crate::ui::tight::spare_header(&header, &save_btn, &remove_btn);
         let slot = adw::Bin::new();
+        crate::ui::tight::fit_slot(&slot);
         let clamp = adw::Clamp::new();
         clamp.set_maximum_size(640);
         clamp.set_tightening_threshold(480);
@@ -507,6 +512,8 @@ impl Accounts {
             if problem {
                 line.add_css_class("error");
             }
+            crate::ui::tight::two_lines(&title);
+            crate::ui::tight::two_lines(&line);
             vbox.append(&title);
             vbox.append(&line);
             hbox.append(&vbox);
@@ -525,7 +532,9 @@ impl Accounts {
                 badge.add_css_class("goa");
             }
             badge.set_tooltip_text(Some(&tip));
-            hbox.append(&slot(badge.upcast_ref(), &badge_widths));
+            let badge = slot(badge.upcast_ref(), &badge_widths);
+            crate::ui::tight::hide(&badge);
+            hbox.append(&badge);
             let toggle = gtk::Switch::new();
             toggle.set_valign(gtk::Align::Center);
             toggle.set_active(match r {

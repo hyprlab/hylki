@@ -158,6 +158,15 @@ pub(super) struct OldMail {
     shown: Option<Shown>,
 }
 
+impl OldMail {
+    /// The accounts changed: what was asked for them is not answered any
+    /// more. A folder that was due is looked at again when it next is.
+    pub(super) fn forget_asks(&mut self) {
+        self.asks.clear();
+        self.count = None;
+    }
+}
+
 /// The folders this is offered for. Junk and Trash have settings of their
 /// own, and the other kinds hold what was put there on purpose.
 pub(crate) fn takes_an_age(kind: FolderKind) -> bool {

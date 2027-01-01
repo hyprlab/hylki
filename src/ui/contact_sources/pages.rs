@@ -395,6 +395,8 @@ impl ContactSources {
             if s.status.as_ref().and_then(Status::problem).is_some() && s.on {
                 detail.add_css_class("error");
             }
+            crate::ui::tight::two_lines(&title);
+            crate::ui::tight::two_lines(&detail);
             vbox.append(&title);
             vbox.append(&detail);
             hbox.append(&vbox);
@@ -412,7 +414,9 @@ impl ContactSources {
                 badge.add_css_class("goa");
             }
             badge.set_tooltip_text(Some(&tip));
-            hbox.append(&slot(badge.upcast_ref(), &badge_widths));
+            let badge = slot(badge.upcast_ref(), &badge_widths);
+            crate::ui::tight::hide(&badge);
+            hbox.append(&badge);
             let toggle = gtk::Switch::new();
             toggle.set_valign(gtk::Align::Center);
             toggle.set_active(s.on);

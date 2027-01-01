@@ -519,6 +519,8 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     header.pack_start(&sidebar_btn);
     let today = gtk::Button::with_label(&i18n("Today"));
     today.set_tooltip_text(Some(&i18n("Go to today (T)")));
+    // Cut short before it pushes the window's buttons off a phone.
+    today.set_can_shrink(true);
     let s = sender.input_sender().clone();
     today.connect_clicked(move |_| {
         let _ = s.send(CalendarInput::Today);
@@ -526,6 +528,7 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     header.pack_start(&today);
     let nav = gtk::Box::new(gtk::Orientation::Horizontal, 0);
     nav.add_css_class("linked");
+    nav.set_valign(gtk::Align::Center);
     for (icon, step, tip) in [
         ("go-previous-symbolic", -1, i18n("Previous")),
         ("go-next-symbolic", 1, i18n("Next")),
@@ -665,7 +668,7 @@ fn build(root: &gtk::Box, ctx: &Shared, prefs: &CalendarPrefs, sender: &Componen
     main.set_content(Some(&toasts));
     main.set_hexpand(true);
     root.append(&main);
-    let phone = phone::PhoneBar::new(&header, &toggle, &main);
+    let phone = phone::PhoneBar::new(&header, &toggle, &nav, &title_row, &tasks_btn, &main);
 
     connect_keys(root, sender, &search_bar);
     let panel = panel::DayPanel::new(ctx.clone(), prefs.hour_height, sender);

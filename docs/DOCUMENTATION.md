@@ -2287,7 +2287,9 @@ composer shows a new message at, on screen only: Same as reading pane zoom, the
 default, follows **Settings → Reading → Default zoom**. **Settings →
 Composing → Composer appearance** draws the text of a new message light,
 dark or as the system is, on screen only; the Light / Dark Mode switch in
-the toolbar starts from it. When the composer is narrow, the
+the toolbar starts from it. A composer too narrow for its buttons folds them
+into its ⋯ menu, at the narrowest Save Draft and what its arrow holds as well,
+so Send stays on screen. When the composer is narrow, the
 toolbar wraps onto a second row, the chevron staying beside the tools it
 shows wherever the row has room for it.
 
@@ -3965,8 +3967,11 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
 - Tapping or clicking a message opens it over the list. The back button at
   the start of the reader's header, <kbd>Esc</kbd>, <kbd>Alt+←</kbd> or the
   mouse's back button go back to the list.
+- A new message opens over the list too. The list comes back when it is sent,
+  saved or canceled.
 - The reader's toolbar buttons move to a bar along its bottom edge. The
-  buttons the toolbar folds into its ⋯ menu on a narrow reader stay there.
+  buttons the toolbar folds into its ⋯ menu on a narrow reader stay there, and
+  the **Light / Dark Mode** and **Reader View** switches join them.
 - Menus open as a sheet from the bottom of the window in place of a
   popover: the main menu, the ⋯ menus, a message's menu, the list's sort
   and filter, the search's folder choice, the composer's menus and every
@@ -3976,9 +3981,14 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
   its menu.
 - The remote content bar puts its buttons under its words, so it stays
   short.
-- The attachments start folded, and the day panel is left out.
+- The attachments start folded, and the day and task panels are left out.
 - Settings opens at the main window's size, one page at a time: its list
   of categories first, each opening over it with a back button.
+  The account lists leave out the badge that says where an account comes from,
+  and the mail accounts their provider's mark, so the names have room.
+  A choice or button too wide to stand beside its title goes under it.
+- Switches are GNOME's usual size, easier to hit with a finger. Each window
+  goes by its own width: in one as wide as on a desktop they are smaller.
 
 The phone layout reads in the pane beside the list whatever **Main menu →
 Reading Pane** says: a reply or a forward opens in the reader, as it does with
@@ -3988,8 +3998,8 @@ widens.
 The other pages fit a phone too:
 
 - **Calendar**: Day, Week, Month, Year and List move to a bar along the
-  bottom edge. A narrow week names each day by its first letter or its date
-  alone.
+  bottom edge, and the arrows sit beside the title. A narrow week names its
+  days by their first letters, or by their dates alone.
 - **Contacts**: the list fills the window, and tapping a contact opens it
   over the list, with a back button, as a message opens. A new contact, an
   edit and a new message to a contact open there too.

@@ -277,6 +277,15 @@ impl AppModel {
             (o.account_id, o.message.clone(), o.sent_path.clone())
         };
         let (account_id, message, sent_path) = request;
+        // Its account was removed or switched off during the delay: nothing
+        // would ever answer for it. Its copy is in the account's Outbox.
+        if !self.workers.contains_key(&account_id) {
+            self.self_sender.emit(AppMsg::SendDone {
+                ticket,
+                sent: false,
+            });
+            return;
+        }
         self.send_to(
             account_id,
             MailRequest::Send {
@@ -616,6 +625,13 @@ impl AppModel {
         out: Box<OutgoingMessage>,
         sender: ComponentSender<Self>,
     ) {
+        // The last account was removed while it was being written: nothing
+        // would take it, so it goes back to a composer.
+        if self.effective_config().is_empty() {
+            self.notice_error(i18n("No accounts yet"));
+            self.compose_unsent(out.from_account_id, *out, &sender);
+            return;
+        }
         // A reply sent from the split pane becomes its own card in
         // the conversation, instead of sliding away (send_morph.rs):
         // its card is built now, for the composer's close to carry

@@ -301,10 +301,7 @@ impl AppModel {
         self.message_view
             .emit(MessageViewInput::SetZoomDefault(self.zoom_default));
         self.message_view.emit(MessageViewInput::SetZoom(self.zoom));
-        self.message_view
-            .emit(MessageViewInput::SetReaderSwitchShown(self.reader_switch));
-        self.message_view
-            .emit(MessageViewInput::SetThemeSwitchShown(self.theme_switch));
+        self.sync_reader_switches();
         self.message_view
             .emit(MessageViewInput::SetAccountChipShown(self.account_chip));
         self.message_view.emit(MessageViewInput::SetReaderDefault(

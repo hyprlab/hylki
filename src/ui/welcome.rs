@@ -164,7 +164,8 @@ impl Component for Welcome {
         let labels: Vec<&str> = wizard_providers().map(|p| p.wizard_label()).collect();
         provider_row.set_model(Some(&gtk::StringList::new(&labels)));
         // The providers' marks before their names, as in Settings.
-        provider_row.set_factory(Some(&crate::ui::accounts::provider_factory()));
+        // Shortened where a phone at large text has no room (#728).
+        provider_row.set_factory(Some(&crate::ui::accounts::provider_factory(0)));
         // Default to the plain IMAP/POP3 entry.
         let manual = wizard_providers()
             .position(|p| p.wizard_is_manual())

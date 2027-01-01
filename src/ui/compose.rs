@@ -8,6 +8,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::ui::recipient_row::RecipientRow;
 use crate::ui::rich_editor::{RichEditor, SourceKind};
 
+mod accounts_moved;
 mod assistant;
 mod assistant_edit;
 mod attachment_check;
@@ -43,7 +44,7 @@ mod types;
 use cloud::not_signed_in;
 pub(crate) use format::forget_zoom;
 use format::{markdown_body, session_zoom, theme_switch, zoom_chip, SHOWCASE_PLAIN_LOG};
-use host::{fold_on_first_map, set_toggle_icon, size_for_host, COMPOSE_MIN_WIDTH};
+use host::{fold_on_first_map, set_toggle_icon, size_for_host, tight_fold, COMPOSE_MIN_WIDTH};
 pub(crate) use keys::{composer_key, BodyEdit};
 pub(crate) use merge_fields::FieldTarget;
 pub(crate) use messages::{ComposeInput, ComposeOutput};
@@ -94,15 +95,27 @@ impl Component for Compose {
 
                         pack_start = &gtk::Button {
                             set_label: &i18n("Cancel"),
+                            #[watch]
+                            set_visible: !model.tight,
                             connect_clicked => ComposeInput::Cancel,
                         },
-                        // Save Draft stays, label and all, however narrow the
-                        // pane: it is the one action worth a click in a hurry.
+                        pack_start = &gtk::Button {
+                            set_icon_name: "window-close-symbolic",
+                            set_tooltip_text: Some(i18n("Cancel").as_str()),
+                            #[watch]
+                            set_visible: model.tight,
+                            connect_clicked => ComposeInput::Cancel,
+                        },
+                        // Save Draft stays, label and all, until the pane is
+                        // too narrow for it and Send both: it is the one
+                        // action worth a click in a hurry.
                         // Save as Template (#360) beside it, as Send Later
                         // is beside Send; a template being edited has the
                         // one way to be saved.
                         pack_start = &gtk::Box {
                             add_css_class: "linked",
+                            #[watch]
+                            set_visible: !model.tight,
                             gtk::Button {
                                 set_label: &if model.template { i18n("Save Template") } else { i18n("Save Draft") },
                                 set_tooltip_text: Some(
@@ -568,6 +581,8 @@ impl Component for Compose {
             graph_directories: Default::default(),
             own_mail: Default::default(),
             from_account: 0,
+            account_changes: Vec::new(),
+            from_settled: None,
             directory_matches: Vec::new(),
             directory_generation: 0,
             directory_errors_shown: std::collections::HashSet::new(),
@@ -593,6 +608,8 @@ impl Component for Compose {
             fields_shown: crate::config::load_privacy().reply_fields,
             custom_from: false,
             narrow: false,
+            tight: false,
+            tight_fold: tight_fold(),
             // Files handed in from outside are something to lose: closing
             // asks first, as it would once the user had attached them.
             fields_dirty: handed_files,
@@ -689,11 +706,10 @@ impl Component for Compose {
             &widgets.toolbar_root,
             &widgets.header,
             &widgets.editor_holder,
-            model.windowed,
-            model.decorations,
+            model.window_controls(&root),
         );
 
-        fold_on_first_map(&root, &widgets, &sender);
+        fold_on_first_map(&root, &widgets, &model, &sender);
 
         model.show_initial_rows(&widgets, &prefill);
 
@@ -787,7 +803,9 @@ impl Component for Compose {
                         .set_visible(!(self.compact && !self.windowed) || on);
                 }
 
-                ComposeInput::SetNarrow(narrow) => self.on_set_narrow(narrow, widgets, root),
+                ComposeInput::SetFold(fold) => self.on_set_fold(fold, widgets, root),
+
+                ComposeInput::PhoneLayout => self.on_phone_layout(widgets, root),
 
                 ComposeInput::OverflowMenu => self.on_overflow_menu(widgets, &sender),
 
@@ -841,9 +859,11 @@ impl Component for Compose {
                     let _ = sender.output(ComposeOutput::ToggleWindow(self.compose_id));
                 }
 
-                ComposeInput::SetDecorations(on) => self.on_set_decorations(on, widgets),
+                ComposeInput::SetDecorations(on) => self.on_set_decorations(on, widgets, root),
 
-                ComposeInput::SetWindowed(windowed) => self.on_set_windowed(windowed, widgets),
+                ComposeInput::SetWindowed(windowed) => {
+                    self.on_set_windowed(windowed, widgets, root)
+                }
 
                 ComposeInput::FocusInitial => self.focus_initial(widgets),
 
@@ -884,12 +904,9 @@ impl Component for Compose {
 
                 ComposeInput::CustomFrom(on) => self.on_custom_from(on, widgets),
 
-                ComposeInput::AccountChanged => {
-                    self.on_account_changed(widgets, &sender);
-                    self.load_own_keys(widgets, &sender);
-                    // Another From may have another key and preference.
-                    sender.input(ComposeInput::RecipientsChanged);
-                }
+                ComposeInput::AccountsMoved(ids) => self.on_accounts_moved(ids, widgets, &sender),
+
+                ComposeInput::AccountChanged => self.on_from_changed(widgets, &sender),
 
                 ComposeInput::OwnKeys {
                     generation,

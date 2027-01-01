@@ -5,6 +5,7 @@ use super::form::display_name;
 use super::providers::{brand_for_account, provider_name};
 use super::reorder::{add_reorder, move_item};
 use super::*;
+use crate::ui::tight;
 
 /// GNOME Online Accounts mail accounts not (properly) configured in Hylki.
 /// A configured entry counts when it has an IMAP host or runs over Graph — an
@@ -76,10 +77,15 @@ impl AccountsWindow {
             };
             let mark = crate::desktop::brand::mark(brand, 24, fallback);
             mark.set_tooltip_text(Some(&provider_name(brand, acc)));
-            hbox.append(&size_slot(mark.upcast_ref(), &mark_widths));
+            let mark = size_slot(mark.upcast_ref(), &mark_widths);
+            hbox.append(&mark);
 
-            let badge = source_badge(acc);
-            hbox.append(&size_slot(badge.upcast_ref(), &badge_widths));
+            let badge = size_slot(source_badge(acc).upcast_ref(), &badge_widths);
+            hbox.append(&badge);
+            // On a phone the name needs their room; the account's page says
+            // both.
+            tight::hide(&mark);
+            tight::hide(&badge);
 
             hbox.append(&enable_switch(acc, pos, sender));
 
@@ -375,6 +381,8 @@ fn account_titles(acc: &AccountConfig) -> gtk::Box {
     email.set_ellipsize(gtk::pango::EllipsizeMode::End);
     email.add_css_class("account-email");
     email.set_visible(!second.is_empty());
+    tight::two_lines(&name);
+    tight::two_lines(&email);
     vbox.append(&name);
     vbox.append(&email);
     vbox

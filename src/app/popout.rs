@@ -36,6 +36,13 @@ pub(super) struct PopOut {
     pub(super) members: Vec<(BodyKey, (u32, u32))>,
 }
 
+impl PopOut {
+    /// It shows a message of a file, which is in no account.
+    pub(super) fn is_from_file(&self) -> bool {
+        self.message.1 == FILE_FOLDER
+    }
+}
+
 /// A pop-out's attachments: those in hand per message, and the messages
 /// whose attachments are on their way.
 type PopoutAttachments = (Vec<((u32, u32), Vec<Attachment>)>, Vec<(u32, u32)>);

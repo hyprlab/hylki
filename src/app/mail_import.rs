@@ -19,6 +19,7 @@ use crate::worker::import_plan::{
 };
 use crate::worker::{FromFile, MailRequest, Stored};
 
+use super::account_ids::{NewIds, REMOVED};
 use super::model::AppModel;
 use super::msg::AppMsg;
 
@@ -216,6 +217,45 @@ impl MailImport {
         self.queue
             .retain(|i| dests[i.dest].account_id != account_id);
         self.failed += before - self.queue.len();
+    }
+
+    /// The accounts have new ids: the rest still goes to the same ones.
+    pub(super) fn follow_accounts(&mut self, ids: &NewIds) {
+        for d in &mut self.dests {
+            ids.follow(&mut d.account_id);
+        }
+    }
+
+    /// Let go of what waits for an account that is no longer `there`. One
+    /// that was removed is not counted as a failure.
+    fn let_go(&mut self, there: impl Fn(u32) -> bool) {
+        let before = self.queue.len();
+        let dests = &self.dests;
+        self.queue.retain(|i| dests[i.dest].account_id != REMOVED);
+        self.total -= before - self.queue.len();
+        for account_id in self.dests.iter().map(|d| d.account_id).collect::<Vec<_>>() {
+            if account_id == REMOVED || there(account_id) {
+                continue;
+            }
+            let failed = self.failed;
+            self.drop_queued(account_id);
+            if self.failed > failed {
+                self.error
+                    .get_or_insert_with(|| i18n("the connection to the server was restarted"));
+            }
+        }
+    }
+
+    /// A message read for an account that is not there to take it.
+    fn not_taken(&mut self, token: u64) {
+        let Some(out) = self.out.remove(&token) else {
+            return;
+        };
+        if self.dests[out.item.dest].account_id == REMOVED {
+            self.total -= 1;
+        } else {
+            self.count_failed(i18n("the connection to the server was restarted"));
+        }
     }
 
     /// The server put a folder made at `asked` at `made`.
@@ -598,7 +638,7 @@ impl AppModel {
             import.failed
         );
         let mut names: Vec<String> = Vec::new();
-        for dest in &import.dests {
+        for dest in import.dests.iter().filter(|d| d.account_id != REMOVED) {
             let name = self.account_label(dest.account_id);
             if !names.contains(&name) {
                 names.push(name);
@@ -680,6 +720,17 @@ impl AppModel {
         self.pump_import(sender);
     }
 
+    /// The workers were replaced: the mail for an account that has none now,
+    /// removed or switched off, is not imported. What the old workers still
+    /// have is answered for.
+    pub(super) fn stop_cut_off_import(&mut self, sender: &ComponentSender<Self>) {
+        let Some(import) = self.mail_import.as_mut() else {
+            return;
+        };
+        import.let_go(|id| self.workers.contains_key(&id));
+        self.pump_import(sender);
+    }
+
     /// The messages the router sends here (see `AppModel::route`).
     pub(super) fn on_mail_import(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
@@ -703,7 +754,11 @@ impl AppModel {
                     self.imported_ids.insert(id.clone());
                 }
                 if let Some((account_id, req)) = import.read(token, read) {
-                    self.send_to(account_id, req);
+                    if self.workers.contains_key(&account_id) {
+                        self.send_to(account_id, req);
+                    } else if let Some(import) = self.mail_import.as_mut() {
+                        import.not_taken(token);
+                    }
                 }
                 self.pump_import(&sender);
             }
@@ -796,6 +851,33 @@ mod tests {
         assert!(i.read(3, Ok(None)).is_none());
         assert!(i.is_over());
         assert_eq!((i.stored, i.held, i.left_out, i.done()), (1, 1, 1, 3));
+    }
+
+    #[test]
+    fn an_import_goes_on_to_the_same_accounts() {
+        let to = |account_id| Dest {
+            account_id,
+            ..dest("Work")
+        };
+        let mut i = MailImport::default();
+        i.add(to(2), sources(2));
+        i.add(to(3), sources(2));
+        i.add(to(4), sources(3));
+        i.hand_out(1);
+        // 1 and 3 were removed, and 4, now 2, is switched off.
+        i.follow_accounts(&NewIds::from_pairs([(2, 1), (4, 2)]));
+        i.let_go(|id| id == 1);
+        let Some((1, _)) = i.read(1, mail("a@x")) else {
+            panic!("not sent to the account it was for");
+        };
+        i.answered(1, &Ok(Stored::New));
+        assert_eq!(i.queue.len(), 1);
+        assert_eq!((i.total, i.stored, i.failed), (5, 1, 3));
+        // One read while its account went is let go too.
+        i.hand_out(2);
+        i.follow_accounts(&NewIds::from_pairs([]));
+        i.not_taken(2);
+        assert!(i.is_over() && i.done() == i.total);
     }
 
     #[test]

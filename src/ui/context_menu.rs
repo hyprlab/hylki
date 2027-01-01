@@ -70,6 +70,8 @@ pub(crate) struct MenuEntry {
     /// A switch that is on: the row gets the grey of a pressed toggle
     /// button, so it reads like the header button it stands in for.
     checked: bool,
+    /// On a phone's sheet the row shows `checked` as a switch.
+    switch: bool,
     /// Shown on hover in place of the label (a switch's state, say).
     tooltip: Option<String>,
     /// A dim second line under the label, as Pango markup (a key's
@@ -91,6 +93,7 @@ impl MenuEntry {
             enabled: true,
             selected: false,
             checked: false,
+            switch: false,
             tooltip: None,
             subtitle: None,
             accel: None,
@@ -110,6 +113,7 @@ impl MenuEntry {
             enabled: !empty,
             selected: false,
             checked: false,
+            switch: false,
             tooltip: None,
             subtitle: None,
             accel: None,
@@ -156,6 +160,14 @@ impl MenuEntry {
     /// Mark this entry as a switch that is on.
     pub(crate) fn checked(mut self, checked: bool) -> Self {
         self.checked = checked;
+        self
+    }
+
+    /// A switch that is `on`: as [`MenuEntry::checked`], and on a phone's
+    /// sheet, drawn as a switch.
+    pub(crate) fn switch(mut self, on: bool) -> Self {
+        self.checked = on;
+        self.switch = true;
         self
     }
 
@@ -530,6 +542,7 @@ fn build_page(
                 enabled,
                 selected,
                 checked,
+                switch: _,
                 tooltip,
                 subtitle,
                 accel,

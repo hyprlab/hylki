@@ -268,11 +268,13 @@ impl Component for AccountsWindow {
 
                     #[wrap(Some)]
                     set_child = &adw::ToolbarView {
+                        #[name = "editor_header"]
                         add_top_bar = &adw::HeaderBar {
                             // The window's close button lives here while the
                             // editor is up (the shared header hides), so it
                             // is never out of reach.
                             set_show_end_title_buttons: true,
+                            #[name = "save_btn"]
                             pack_end = &gtk::Button {
                                 set_label: &i18n("Save"),
                                 add_css_class: "suggested-action",

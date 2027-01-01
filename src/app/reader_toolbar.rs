@@ -127,11 +127,15 @@ impl AppModel {
     fn show_reader_overflow_menu(&self, sender: &ComponentSender<Self>) {
         let has_current = self.current.is_some();
         let focus = self.focus.active(config::FocusPart::ReaderToolbar);
-        let sections = if self.showing_outbox {
+        let mut sections = if self.showing_outbox {
             self.outbox_overflow_sections(has_current, focus, sender)
         } else {
             self.toolbar_overflow_sections(has_current, focus, sender)
         };
+        let switches = self.switch_entries(sender);
+        if !switches.is_empty() {
+            sections.insert(0, switches);
+        }
 
         let btn = &self.reader_overflow_btn;
         show_context_menu(btn, (btn.width() / 2) as f64, btn.height() as f64, sections);
@@ -335,7 +339,9 @@ impl AppModel {
         if self.focus.active(config::FocusPart::ReaderToolbar) {
             return true;
         }
-        self.right_group_folded() && (self.showing_outbox || !self.reader_toolbar.right.is_empty())
+        self.switches_in_menu()
+            || self.right_group_folded()
+                && (self.showing_outbox || !self.reader_toolbar.right.is_empty())
     }
 
     /// Whether the right group is in the ⋯ menu: by choice, or for want of

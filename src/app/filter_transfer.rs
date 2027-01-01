@@ -9,6 +9,7 @@ use crate::config::FilterRule;
 use crate::models::{FolderKind, Message};
 use crate::worker::MailRequest;
 
+use super::account_ids::NewIds;
 use super::filters::{rules_matching, until_stop};
 use super::model::AppModel;
 
@@ -111,6 +112,17 @@ impl FilterRetries {
         retry.failures += 1;
         retry.at = Instant::now() + wait;
         wait
+    }
+
+    /// The accounts have new ids. What is known of a removed one goes.
+    pub(super) fn follow_accounts(&mut self, ids: &NewIds) {
+        ids.rekey(&mut self.failed, |place| &mut place.0);
+        ids.rekey(&mut self.stored, |key| &mut key.0);
+        self.told = self.told.iter().filter_map(|a| ids.of(*a)).collect();
+        self.left = std::mem::take(&mut self.left)
+            .into_iter()
+            .filter_map(|(a, identity)| Some((ids.of(a)?, identity)))
+            .collect();
     }
 
     /// Whether the trouble of `dest_account` is still to be reported: a
@@ -343,5 +355,20 @@ mod tests {
         assert!(!r.has_failed(1, "INBOX", 1));
         assert!(r.to_report(2));
         assert_eq!(r.failed(place(1)), FIRST_WAIT);
+    }
+
+    #[test]
+    fn failed_moves_follow_their_accounts() {
+        let mut r = FilterRetries::default();
+        let m = msg(3, 1, 1);
+        r.failed((2, "INBOX".into(), 1));
+        r.to_report(3);
+        r.note_stored(3, "Filed", &m);
+        r.left.insert((1, "gone".into()));
+        r.follow_accounts(&NewIds::from_pairs([(2, 1), (3, 2)]));
+        assert!(r.has_failed(1, "INBOX", 1) && !r.has_failed(2, "INBOX", 1));
+        assert!(!r.to_report(2));
+        assert_eq!(r.stored_in(2, "Filed", &m).len(), 1);
+        assert!(r.stored_in(3, "Filed", &m).is_empty() && r.left.is_empty());
     }
 }

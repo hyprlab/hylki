@@ -173,7 +173,7 @@ fn build_page(
 }
 
 /// An entry's row: its icon or swatch, its label, and a chevron when it
-/// opens a submenu or a tick when it is a switch that is on.
+/// opens a submenu, or a switch or a tick when it is one that is on.
 fn build_row(
     dialog: &adw::Dialog,
     nav: &adw::NavigationView,
@@ -187,6 +187,7 @@ fn build_row(
         enabled,
         selected,
         checked,
+        switch,
         tooltip,
         subtitle,
         accel: _,
@@ -224,7 +225,18 @@ fn build_row(
         img.set_pixel_size(16);
         row.add_prefix(&img);
     }
-    if checked {
+    // Flipped by the row, so the whole of it can be tapped.
+    let switch = switch.then(|| {
+        let sw = gtk::Switch::new();
+        sw.set_active(checked);
+        sw.set_valign(gtk::Align::Center);
+        sw.set_can_target(false);
+        sw.set_focusable(false);
+        sw.update_property(&[gtk::accessible::Property::Label(&label)]);
+        row.add_suffix(&sw);
+        sw
+    });
+    if checked && switch.is_none() {
         let tick = gtk::Image::from_icon_name("object-select-symbolic");
         tick.add_css_class("accent");
         row.add_suffix(&tick);
@@ -239,6 +251,9 @@ fn build_row(
         None => {
             let dialog = dialog.downgrade();
             row.connect_activated(move |_| {
+                if let Some(sw) = &switch {
+                    sw.set_active(!checked);
+                }
                 // Closed first: an entry that opens a dialog of its own
                 // (Move To's picker) opens it over the window, not the sheet.
                 if let Some(d) = dialog.upgrade() {

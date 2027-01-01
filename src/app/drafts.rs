@@ -340,6 +340,11 @@ impl AppModel {
                 let account_id = out.from_account_id;
                 let Some((folder_id, path)) = self.drafts_target(account_id) else {
                     self.notice_error(i18n("This account has no Drafts folder."));
+                    // The last account was removed while it was being
+                    // written: its text is nowhere else.
+                    if self.effective_config().is_empty() {
+                        self.compose_unsent(account_id, *out, &sender);
+                    }
                     return;
                 };
                 self.send_to(

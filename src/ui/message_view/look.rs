@@ -76,6 +76,12 @@ impl MessageView {
         self.effective_dark() != self.theme_dark()
     }
 
+    /// What the Light / Dark Mode and the Reader View switch show, for the
+    /// phone layout's ⋯ menu, where they are instead of in the header.
+    pub(crate) fn switches(&self) -> (bool, bool) {
+        (self.message_flipped(), self.reader_mode)
+    }
+
     /// Whether cards list their own attachments (#213): by preference, and
     /// only where the drawer is not already that list — a lone message's
     /// drawer holds exactly its files, so its card repeats nothing.

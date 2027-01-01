@@ -313,6 +313,7 @@ impl ActionList {
         self.group.add(&forward);
         self.group.add(&move_to.account);
         self.group.add(&move_to.folder);
+        crate::ui::tight::fit(&self.group);
         {
             let list = self.clone();
             trash.connect_clicked(move |_| {

@@ -334,6 +334,7 @@ impl Preferences {
         let Some(slot) = &self.accounts_slot else {
             return;
         };
+        crate::ui::tight::fit(panel);
         let toasts = adw::ToastOverlay::new();
         toasts.set_child(Some(panel));
         slot.set_child(Some(&toasts));

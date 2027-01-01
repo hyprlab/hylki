@@ -849,6 +849,7 @@ impl EditorForm {
                     #[name = "hidden_empty"]
                     gtk::Label {
                         set_label: &i18n("No hidden folders."),
+                        set_wrap: true,
                         add_css_class: "dim-label",
                         set_xalign: 0.0,
                     },

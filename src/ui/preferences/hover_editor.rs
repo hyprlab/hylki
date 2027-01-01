@@ -168,6 +168,7 @@ fn sample_row() -> (gtk::Box, gtk::Box) {
     let name = gtk::Label::new(Some("Ada Lovelace"));
     name.set_xalign(0.0);
     name.set_hexpand(true);
+    name.set_ellipsize(gtk::pango::EllipsizeMode::End);
     name.add_css_class("message-sender");
     top.append(&name);
     let date = gtk::Label::new(Some(&crate::datefmt::time(crate::datefmt::now())));

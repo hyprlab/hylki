@@ -27,6 +27,7 @@ impl Preferences {
                     PrefInput::EditAccountEncryption(email)
                 }
             });
+        crate::ui::tight::fit(pgp.widget());
         self.slot("openpgp").set_child(Some(pgp.widget()));
         self.pgp_keys = Some(pgp);
     }
@@ -50,6 +51,7 @@ impl Preferences {
                     PrefInput::CloudEditorOpen(open)
                 }
             });
+        crate::ui::tight::fit(cloud.widget());
         self.slot("cloud").set_child(Some(cloud.widget()));
         self.cloud = Some(cloud);
     }
@@ -60,8 +62,9 @@ impl Preferences {
             return;
         }
         self.translation_built = true;
-        self.slot("translation")
-            .set_child(Some(&crate::ui::translation_page::build()));
+        let page = crate::ui::translation_page::build();
+        crate::ui::tight::fit(&page);
+        self.slot("translation").set_child(Some(&page));
     }
 
     /// Settings → Calendars (#715). Its first switch is Settings → Sidebar
@@ -96,6 +99,7 @@ impl Preferences {
                 }),
             },
         );
+        crate::ui::tight::fit(&calendar);
         self.slot("calendar").set_child(Some(&calendar));
         self.calendar_accounts = Some(accounts);
         self.calendar_switch = Some(calendar_switch);
@@ -120,6 +124,7 @@ impl Preferences {
                 enabled: init.contacts_enabled,
             })
             .forward(view.inner.input_sender(), PrefInput::Contacts);
+        crate::ui::tight::fit(contacts.widget());
         self.slot("contacts").set_child(Some(contacts.widget()));
         self.contacts = Some(contacts);
         self.bind_footer_switches();
@@ -245,20 +250,41 @@ impl Preferences {
             });
         }
         // One pane under 640sp: the sidebar first, a category on top of it.
-        let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
-            adw::BreakpointConditionLengthType::MaxWidth,
-            640.0,
-            adw::LengthUnit::Sp,
-        ));
-        narrow.add_setter(&widgets.split, "collapsed", Some(&true.to_value()));
-        // One pane, the categories' header is the window's own: it carries
-        // the close button the content's header has beside it (#728).
-        narrow.add_setter(
-            &widgets.side_header,
-            "show-end-title-buttons",
-            Some(&true.to_value()),
-        );
-        root.add_breakpoint(narrow);
+        // Its switches are GNOME's size then (see styles.css). Under 480sp,
+        // a phone's width, the rows and headings make do with less too (see
+        // `ui::tight`). The last of the two that applies is in effect.
+        for (width, classes) in [
+            (640.0, &["one-pane"][..]),
+            (480.0, &["one-pane", crate::ui::tight::CLASS][..]),
+        ] {
+            let narrow = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
+                adw::BreakpointConditionLengthType::MaxWidth,
+                width,
+                adw::LengthUnit::Sp,
+            ));
+            narrow.add_setter(&widgets.split, "collapsed", Some(&true.to_value()));
+            // One pane, the categories' header is the window's own: it
+            // carries the close button the content's header has beside it
+            // (#728).
+            narrow.add_setter(
+                &widgets.side_header,
+                "show-end-title-buttons",
+                Some(&true.to_value()),
+            );
+            let window = root.downgrade();
+            narrow.connect_apply(move |_| {
+                if let Some(w) = window.upgrade() {
+                    classes.iter().for_each(|c| w.add_css_class(c));
+                }
+            });
+            let window = root.downgrade();
+            narrow.connect_unapply(move |_| {
+                if let Some(w) = window.upgrade() {
+                    classes.iter().for_each(|c| w.remove_css_class(c));
+                }
+            });
+            root.add_breakpoint(narrow);
+        }
     }
 
     /// The search, the close key, and the first page shown: the only one

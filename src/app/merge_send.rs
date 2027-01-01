@@ -20,7 +20,7 @@ use super::msg::AppMsg;
 
 pub(super) struct MergeRun {
     id: u64,
-    account_id: u32,
+    pub(super) account_id: u32,
     /// The account as it was at Send: quitting parks what is left with it.
     account: AccountConfig,
     sent_path: Option<String>,

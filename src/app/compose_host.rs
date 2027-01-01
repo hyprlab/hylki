@@ -12,7 +12,7 @@ use crate::ui::message_view::MessageViewInput;
 
 use super::model::AppModel;
 use super::msg::AppMsg;
-use super::split_reply::{set_split_shrink, split_reply_height};
+use super::split_reply::{focus_once_shown, set_split_shrink, split_reply_height};
 use super::AppModelWidgets;
 
 /// A standalone compose window (New Message, compose-to, edit-draft, or a
@@ -43,6 +43,8 @@ pub(super) struct ReaderCompose {
     /// A draft opened by selecting its row, which the list keeps selected,
     /// by (account, id).
     pub(super) list_draft: Option<(u32, u32)>,
+    /// Begun at the list in the phone layout, which comes back when it closes.
+    pub(super) from_list: bool,
 }
 
 /// A composer's id and its component.
@@ -315,6 +317,7 @@ impl AppModel {
             None => {
                 // inline → window: unparent from the revealer, then host in a window.
                 self.clear_compose_slots();
+                self.leave_phone_composer(&r);
                 self.reader_overflow_btn
                     .set_visible(self.reader_overflow_wanted());
                 let window = self.compose_window_host(&widget, id, sender);
@@ -340,8 +343,16 @@ impl AppModel {
                 r.controller.emit(ComposeInput::SetWindowed(false));
             }
         }
-        r.controller.emit(ComposeInput::FocusInitial);
+        let inline = r.window.is_none();
+        if inline {
+            focus_once_shown(&r.controller);
+        } else {
+            r.controller.emit(ComposeInput::FocusInitial);
+        }
         self.reader_compose = Some(r);
+        if inline {
+            self.show_phone_composer();
+        }
     }
 
     /// Tear down a composer by id (from a Close output or a window's close-request).
@@ -354,6 +365,9 @@ impl AppModel {
             return;
         }
         if let Some(r) = self.reader_compose.take_if(|r| r.id == id) {
+            if r.window.is_none() {
+                self.leave_phone_composer(&r);
+            }
             match r.window {
                 Some(window) => {
                     window.set_content(None::<&gtk::Widget>);
@@ -410,7 +424,12 @@ impl AppModel {
         match msg {
             AppMsg::ComposeClosed(id) => {
                 self.close_compose(id);
-                self.message_list.emit(MessageListInput::ReclaimFocus);
+                // One that was replaced is done only now, saved or not: the
+                // keyboard is the new one's, and the list's keys would act
+                // on mail with what is typed there.
+                if self.reader_compose.as_ref().is_none_or(|r| r.window.is_some()) {
+                    self.message_list.emit(MessageListInput::ReclaimFocus);
+                }
             }
 
             AppMsg::ComposeCloseRequested(id) => {

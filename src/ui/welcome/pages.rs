@@ -17,18 +17,27 @@ pub(super) fn scrolled(inner: &gtk::Box) -> gtk::ScrolledWindow {
     sw
 }
 
-/// One wizard page: vertically centered content in consistent margins.
+/// The widest a page's content gets: the window's opening width with 48
+/// pixels at each side.
+const PAGE_WIDTH: i32 = 504;
+
+/// One wizard page: vertically centered content in consistent margins,
+/// which narrow down to 18 pixels on a phone (#728).
 pub(super) fn page(content: &gtk::Box) -> gtk::Box {
     let outer = gtk::Box::new(gtk::Orientation::Vertical, 0);
     outer.set_valign(gtk::Align::Center);
     outer.set_halign(gtk::Align::Center);
     outer.set_margin_top(24);
     outer.set_margin_bottom(24);
-    outer.set_margin_start(48);
-    outer.set_margin_end(48);
+    outer.set_margin_start(18);
+    outer.set_margin_end(18);
     outer.set_hexpand(true);
     outer.set_vexpand(true);
-    outer.append(content);
+    let clamp = adw::Clamp::new();
+    clamp.set_maximum_size(PAGE_WIDTH);
+    clamp.set_tightening_threshold(PAGE_WIDTH);
+    clamp.set_child(Some(content));
+    outer.append(&clamp);
     outer
 }
 
@@ -36,6 +45,10 @@ pub(super) fn title(text: &str) -> gtk::Label {
     let l = gtk::Label::new(Some(text));
     l.add_css_class("welcome-title");
     l.set_halign(gtk::Align::Center);
+    l.set_justify(gtk::Justification::Center);
+    l.set_wrap(true);
+    // One long word is broken where a phone at large text has no room for it.
+    l.set_wrap_mode(gtk::pango::WrapMode::WordChar);
     l
 }
 
@@ -262,7 +275,11 @@ pub(super) fn build_goa_page(
     goa_status.set_justify(gtk::Justification::Center);
     goa_status.set_visible(false);
     goa_pg.append(&goa_status);
-    let goa_links = gtk::Box::new(gtk::Orientation::Horizontal, 12);
+    // One under the other where they do not fit side by side.
+    let goa_links = adw::WrapBox::new();
+    goa_links.set_child_spacing(12);
+    goa_links.set_line_spacing(12);
+    goa_links.set_align(0.5);
     goa_links.set_halign(gtk::Align::Center);
     // 4px more: a button's edge has none of a text line's leading.
     goa_links.set_margin_top(GOA_GAP + 4);
@@ -271,6 +288,8 @@ pub(super) fn build_goa_page(
     for b in [&open_goa, &rescan] {
         b.add_css_class("pill");
         b.add_css_class("welcome-secondary");
+        // Wider than a phone by itself in some languages at large text.
+        b.set_can_shrink(true);
     }
     {
         let s = sender.clone();
@@ -360,6 +379,14 @@ pub(super) fn build_personalize_page(carousel: &adw::Carousel) -> PersonalizePag
         i18n("2 lines").as_str(),
     ])));
     preview_row.set_selected(crate::config::load_preview_lines().min(2));
+    // On a phone the choice was cut to "1 l…" beside its one-line subtitle.
+    preview_row.connect_map(|row| crate::ui::preferences::widen_combo_value(row, 0));
+    preview_row.connect_selected_notify(|row| {
+        let row = row.clone();
+        gtk::glib::idle_add_local_once(move || {
+            crate::ui::preferences::widen_combo_value(&row, 0);
+        });
+    });
     let sw_avatars = adw::SwitchRow::new();
     sw_avatars.set_title(&i18n("Show sender avatars"));
     sw_avatars.set_subtitle(&i18n("Colorful initials beside each message"));
@@ -377,6 +404,8 @@ pub(super) fn build_personalize_page(carousel: &adw::Carousel) -> PersonalizePag
     let icon_hdr = gtk::Label::new(Some(i18n("Pick your app icon").as_str()));
     icon_hdr.add_css_class("welcome-section");
     icon_hdr.set_halign(gtk::Align::Start);
+    icon_hdr.set_xalign(0.0);
+    icon_hdr.set_wrap(true);
     icon_hdr.set_margin_top(6);
     pers.append(&icon_hdr);
     // With an icon set outside Hylki on the launcher (#252), nothing is

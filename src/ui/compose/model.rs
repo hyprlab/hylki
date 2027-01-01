@@ -44,6 +44,12 @@ pub(crate) struct Compose {
     /// The account the From row has picked, which decides whether
     /// `own_mail` narrows the suggestions.
     pub(super) from_account: u32,
+    /// The accounts' new ids, for each time one was removed while this was
+    /// open: a question or a body on its way still has the old ones.
+    pub(super) account_changes: Vec<super::accounts_moved::AccountIds>,
+    /// The identity the From row was left on when the accounts changed: the
+    /// row says it changed, which it did not.
+    pub(super) from_settled: Option<super::accounts_moved::IdentityKey>,
     /// What the directories answered for the recipient being typed.
     pub(super) directory_matches: Vec<Suggestion>,
     /// Bumped on every keystroke, so a slow directory's answer to an
@@ -90,6 +96,11 @@ pub(crate) struct Compose {
     /// Send and the fields chevron folds into the ⋯ menu (like the reader's
     /// header), so the window controls at the end never leave the canvas.
     pub(super) narrow: bool,
+    /// Narrower still, a phone's width with longer labels than English: the
+    /// save actions fold into the ⋯ menu too and Cancel is an icon.
+    pub(super) tight: bool,
+    /// The breakpoint of `tight`, set once the narrow header is measured.
+    pub(super) tight_fold: adw::Breakpoint,
     /// A recipient/subject field was edited since open (body edits are tracked
     /// separately by the editor itself). Used for save-if-dirty.
     pub(super) fields_dirty: bool,

@@ -364,6 +364,7 @@ impl SimpleComponent for ContactSources {
 
                     #[wrap(Some)]
                     set_child = &adw::ToolbarView {
+                        #[name = "editor_header"]
                         add_top_bar = &adw::HeaderBar {
                             set_show_end_title_buttons: true,
                             #[name = "save_btn"]
@@ -409,6 +410,13 @@ impl SimpleComponent for ContactSources {
         sender: ComponentSender<Self>,
     ) -> ComponentParts<Self> {
         let widgets = view_output!();
+        crate::ui::tight::stack_heading(&widgets.books_group);
+        crate::ui::tight::fit_slot(&widgets.editor_slot);
+        crate::ui::tight::spare_header(
+            &widgets.editor_header,
+            &widgets.save_btn,
+            &widgets.remove_btn,
+        );
         let model = ContactSources {
             sources: Vec::new(),
             books: Vec::new(),

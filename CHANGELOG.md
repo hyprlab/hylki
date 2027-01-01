@@ -1,5 +1,384 @@
 # Changelog
 
+## 2.5.0-beta.1 — 2027-01-01
+
+The first beta of 2.5.0 has every fix of 2.4.1 and makes Hylki fit a phone: the
+composer, the calendar, the welcome wizard, messages and every page of Settings,
+with large text and in every language too.
+
+- **Fixed: a new message did not show on a phone** (#728, PR #924 by Pascal
+  Garber). New Message and mailto: links opened the composer behind the list.
+  It now opens over the list with the cursor in it, and the list comes back
+  when the message is sent, saved or canceled.
+- **Fixed: messages were cut off at a phone's edge until one with remote
+  content had been opened** (#728, PR #925 by Pascal Garber), in languages with
+  longer labels than English.
+- **Fixed: Send was past the edge of a narrow composer** (#624, #728, PR #926 by
+  Pascal Garber), on a phone and in a narrow reading pane on a desktop, where
+  the window's close button could be cut off too. A composer too narrow for
+  Cancel, Save Draft and Send side by side now has Cancel as an icon, and Save
+  Draft, Save as Template and Delete Draft in its ⋯ menu.
+- **Switches are GNOME's usual size in the phone layout** (#728), easier to hit
+  with a finger. On a desktop's widths they stay smaller.
+- **Light / Dark Mode and Reader View are in the ⋯ menu on a phone** (#728), in
+  place of the switches above the subject.
+- **Fixed: the window's close button was cut off on a phone** (#728) when the
+  calendar or task panel had been dragged wide and the window then made narrow.
+- **Fixed: the calendar was wider than a phone** (#728), so Saturday, the List
+  button, the New Event form and the window's close button were cut off. The
+  arrows now sit beside the title there, a narrow week names all its days the
+  same way, and the Task Panel button, which did nothing on a phone, is gone.
+- **Fixed: large text drew the window past a phone's edge** (#728, PR #928 by
+  Pascal Garber). At a text size of 150% the closed sidebar still asked for more
+  width than the screen has, so New Message and the close button were cut off.
+- **Fixed: an open message was wider than a phone** (#728, PR #929 by Pascal
+  Garber) with large text, a long account address, or long labels such as the
+  Greek ones. The remote content bar's buttons stack where they do not fit side
+  by side, and the address is shortened in its middle.
+- **Fixed: the remote content bar squeezed its words into a narrow column** in a
+  narrow reading pane on a desktop, and with large text and long labels, such as
+  the French ones, pushed the window's close button past the edge. The buttons
+  now go under the words where there is no room beside them.
+- **Fixed: the welcome wizard was wider than a phone** (#728, PR #927 by Pascal
+  Garber), so the right side of every page and its close button were cut off. It
+  fits at large text too.
+- **Fixed: large text cut off the date above a message on a phone** (#728), and
+  could put the Unsubscribe button over the words beside it. The date now goes
+  under the recipients and the button under its text where they do not fit.
+- **Fixed: account names were cut to a few letters in Settings on a phone**
+  (#728), and to nothing at large text. Names and addresses go on to a second
+  line there, the provider's mark and the source badge are left to the account's
+  own page, and the buttons of a heading go under it.
+- **Fixed: large text made an account's page wider than a phone** (#728), so its
+  close button was cut off. A wide value or button goes under its title, and
+  Remove is an icon where both words do not fit.
+- **Fixed: an account's page cut short choices to a letter or three dots**, such
+  as Disabled under **Save a copy of sent mail in**, on a desktop too.
+- **Fixed: more Settings pages were wider than a phone at large text** (#728),
+  which cut off their close button, and squeezed titles to a letter a line.
+  Every page now fits 360 pixels at 150% text in all languages. Wide values and
+  buttons go under their title, and long titles, button words and toolbar
+  buttons' names wrap.
+- **Fixed: typing in a new message could archive or delete mail.** When a new
+  message or a mailto: link took the place of one being written, the message
+  list took the keyboard back and the letters typed next ran as its shortcuts.
+- **Fixed: Move To and a drop on a folder could move other mail than the
+  selected** (#931, reported by Dandiccf). When another folder of the account
+  had been opened and held a message with the same number on the server, that
+  message could be moved and the selected one stayed in its folder. Moves to
+  another account and of several messages picked in the reader were affected
+  too, and so were marking read and archiving from a message's own window.
+- **Fixed: after a folder was made or renamed, actions could reach another
+  folder's mail** (#931). The list on show kept naming its folder by its old
+  place among the folders, so archiving, deleting or moving a message took the
+  one with its number from the folder now in that place.
+- **Fixed: removing an account while mail was moving between two others put
+  other mail in Trash** (#930, reported by Dandiccf). The accounts after the
+  removed one get new numbers, and the moves still to come went by the old
+  ones: mail nobody had selected went to Trash, and some of it was copied into
+  a third account. The moves now go on between the same two accounts, and stop
+  if one of those is removed or switched off, with the rest left where it was.
+  Copies to another account, filters' moves and mail being imported did the
+  same.
+- **Fixed: Undo after removing an account could act on another account** (#930),
+  such as deleting a folder of the same name there. It now goes by the account
+  the action was in.
+- **Fixed: windows left open while an account was removed acted on another
+  account** (#930). A message being written could be saved over another
+  account's draft and sent from its address, Delete in a message window put
+  another account's message in Trash, and an open Empty Trash question could
+  erase another account's Trash. A message being written now keeps its own
+  account, or takes the first one left, shown in From, if its own was removed.
+  Windows and questions about an account that moved up the list are closed.
+- **Fixed: a message was lost when sent or saved after the last account was
+  removed** (#930). It now stays open.
+
+## 2.4.1 — 2027-01-01
+
+- **Fixed: typing in a new message could archive or delete mail.** When a new
+  message or a mailto: link took the place of one being written, the message
+  list took the keyboard back and the letters typed next ran as its shortcuts.
+- **Fixed: Move To and a drop on a folder could move other mail than the
+  selected** (#931, reported by Dandiccf). When another folder of the account
+  had been opened and held a message with the same number on the server, that
+  message could be moved and the selected one stayed in its folder. Moves to
+  another account and of several messages picked in the reader were affected
+  too, and so were marking read and archiving from a message's own window.
+- **Fixed: after a folder was made or renamed, actions could reach another
+  folder's mail** (#931). The list on show kept naming its folder by its old
+  place among the folders, so archiving, deleting or moving a message took the
+  one with its number from the folder now in that place.
+- **Fixed: removing an account while mail was moving between two others put
+  other mail in Trash** (#930, reported by Dandiccf). The accounts after the
+  removed one get new numbers, and the moves still to come went by the old
+  ones: mail nobody had selected went to Trash, and some of it was copied into
+  a third account. The moves now go on between the same two accounts, and stop
+  if one of those is removed or switched off, with the rest left where it was.
+  Copies to another account, filters' moves and mail being imported did the
+  same.
+- **Fixed: Undo after removing an account could act on another account** (#930),
+  such as deleting a folder of the same name there. It now goes by the account
+  the action was in.
+- **Fixed: windows left open while an account was removed acted on another
+  account** (#930). A message being written could be saved over another
+  account's draft and sent from its address, Delete in a message window put
+  another account's message in Trash, and an open Empty Trash question could
+  erase another account's Trash. A message being written now keeps its own
+  account, or takes the first one left, shown in From, if its own was removed.
+  Windows and questions about an account that moved up the list are closed.
+- **Fixed: a message was lost when sent or saved after the last account was
+  removed** (#930). It now stays open.
+
+## 2.4.0 — 2026-12-31
+
+Everything from 2.4.0-beta.1 to 2.4.0-beta.7 except Zoom meetings, which stay in
+the beta until Zoom has approved Hylki's app. People can be invited from an
+event and their answers show on it, events in Google calendars have colors, and
+the message list can be grouped by sender. Contacts of online accounts sync
+without Evolution, a PDF attachment is previewed whole, filters run with a key
+in an order you choose and can move mail into another account, and every
+shortcut is in the command palette. Big deletes on Yahoo and AOL and names of
+Outlook contacts are fixed.
+
+- **Read a whole PDF in the preview** (#880, asked for by macthecadillac). The
+  preview of an attached PDF showed its first page only. It now shows every
+  page, one under another, wide enough to read, with the page number below.
+  Scroll, drag or use the arrow keys, Page Up, Page Down, Home and End. A click
+  on a page zooms it. The preview in Attachments does the same, except for the
+  zoom.
+- **A spinner turns while a preview loads** (#880). In Attachments, a PDF or
+  picture that was not downloaded yet showed only its icon until it arrived.
+- **Fixed: one failed download in Attachments stopped every later one** there,
+  until Hylki was started again. The preview now says "No preview available",
+  and the next file downloads as usual.
+- **Fixed: ← and → did not go to the next file in the preview in Attachments**
+  after a click on a thumbnail. They moved the highlight in the grid behind it.
+- **A key for the filters** (#888, asked for by tledford4). Ctrl+Y runs
+  them over the messages you have selected, or over the open folder when fewer
+  than two are. **Apply Filters** in the command palette does the same, and
+  the key can be changed in Settings → System → Customize Shortcuts.
+- **Ctrl+Y no longer redoes a move, a delete or a star** in the main window,
+  where it now applies the filters. Redo there is Ctrl+Shift+Z. In the
+  composer and in text fields both keys still redo your typing.
+- **Every shortcut of the main window is in the command palette**, with its
+  key: moving through a conversation, reply in a window, mark as read or
+  unread, select by kind, zoom, load remote content, plain text, fullscreen,
+  the classic layout, a tag to add or remove and more. Single keys and Gmail's
+  show beside their actions while they are on.
+- **The composer's and the calendar's shortcuts are in the palette too**, at
+  the top, while you are writing or the calendar is on show: send, attach
+  files, go to Cc, bold, insert an emoji, find in the text and more in the
+  composer; new event, today, the views and search in the calendar.
+- **Fixed: typing after Ctrl+Shift+K searched everything**, not actions only.
+  The `>` it opens with was selected, so the first letter replaced it.
+- **Fixed: Esc did not close the command palette.**
+- **Filters that never run by themselves** (#888). **Run only when you apply
+  filters**, in a filter's editor, keeps it away from arriving mail, for a
+  cleanup you start yourself.
+- **Fixed: Apply Now took a minute and a half to finish** on Microsoft 365,
+  JMAP and POP3 accounts, however soon the mail was done.
+- **Contacts of your online accounts, without Evolution or GNOME Contacts**
+  (#882, asked for by mfreeman72). Where Evolution Data Server is not
+  installed, Hylki now syncs the address books of GNOME Online Accounts itself:
+  Google, Nextcloud, iCloud, WebDAV and Microsoft 365. **Add Address Book…**
+  works there too, for any CardDAV server. Contacts are read, added, changed
+  and deleted, with their photos and groups. A change made offline is sent
+  later, and a contact changed in two places is never overwritten.
+- **Fixed: Open Online Accounts did nothing on Linux Mint** (#882) and other
+  desktops without GNOME Settings. It now opens the desktop's own Online
+  Accounts app, also where GNOME Settings is installed but does not run on that
+  desktop. When there is none to open, or the Flatpak cannot start it, a
+  message says where to find it.
+- **Fixed: no contacts after removing Evolution Data Server** (#882) until you
+  logged out. It keeps running until then, and Hylki left the address books to
+  it. Hylki now takes over as soon as the package is gone.
+- **Fixed: no contacts though Evolution Data Server was not in use** (#882).
+  Hylki took it for present when it was installed but could not start, or when
+  any other app had registered itself under a faulty name. The accounts were
+  then not even listed in Settings → Accounts.
+- **Settings now says when Evolution Data Server is installed but not
+  running** (#882). It said "not installed" then too.
+- **The next messages stay in sight as you move through the list with the
+  keyboard** (PR #864, by Gabriele Monaco). The arrow keys, Page Up and Page
+  Down and the single keys keep two more rows in view past the one you reach,
+  also while you select several with Shift. A click never moves the list.
+- **Fixed: answering "This and Following" on a Google calendar answered every
+  date**. Declining a repeating meeting from one date on declined the earlier
+  dates too. On Google each date now gets the answer by itself, up to 100 dates
+  and two years ahead, and a notice says where it stopped.
+- **Colors for events in Google calendars** (#756, asked for by rsx-xp). The
+  **Color** row in the event editor was greyed out there. It now offers
+  Google's eleven event colors, which show in Google Calendar on the web and
+  on your phone too, and colors set there show in Hylki.
+- **Builds for Arch packagers** (#889 by bjesus). Each release on GitHub now has
+  a `hylki-<version>-arch-<arch>.tar.zst` for x86_64 and ARM, built against
+  Arch's own libraries, so that an Arch package can be made without compiling
+  Hylki.
+- **View Source is under View** (#887) in the menu of a message in the reading
+  pane, from a right click or its ⋯. It was under **More**.
+- **Fixed: the sidebar of a new install was half there**. Before the first
+  account was added, the account rail was missing, with Attachments, Calendars,
+  Contacts and Settings, and the button to add an account ran across its place.
+  The rail is now there from the start. The button looks like New Message.
+- **Fixed: the folder names in the sidebar flashed** (PR #891 by inryoku) when
+  an account reconnected, most visibly while you were switching folders. The
+  sidebar is no longer redrawn for that, and when it is redrawn, its text keeps
+  its brightness.
+- **Fixed: a signature that is only a picture was not saved** (#893, reported by
+  henricoetzee). It was taken for an empty one and left out, so the editor was
+  blank the next time. A signature that is only a line is kept too.
+- **Fixed: a signature imported from a file could be lost without a question**
+  when you left the account without saving. Hylki now asks, as it does after
+  typing.
+- **Installing Hylki again starts it like a new install**. Settings left over
+  from an earlier install without an account kept the older look, with every
+  button out on the reader's toolbar. They now fold into its ⋯ menu.
+- **Filters can move mail into another account** (#895, asked for by
+  tledford4). **Move to** in a filter's editor now has an **Account** row, so
+  mail from one account's Inbox can go to a folder of another account or of On
+  This Computer. The original goes to its own account's Trash. When the other
+  account can't be reached, the mail stays in the Inbox and Hylki tries again.
+- **Add to Contacts opens the complete contact form** (#894, asked for by
+  rsx-xp), with the address and the name from the message filled in. **Add
+  message text** puts the message in the note, to copy a phone number or an
+  address from. For an address that is already in Contacts, that contact opens
+  for changes.
+- **A padlock marks the address books you can't change** (#894), such as
+  Nextcloud's "Recently contacted" and Microsoft 365's "Recent Contacts": in
+  the sidebar of Contacts, on a contact's page and in Settings → Accounts.
+  Edit and Delete are greyed out for the contacts in them, and Add to Group
+  and Remove from Group for their groups.
+  Contacts, and everything that asks where to save one, no longer waits
+  5 seconds on such a book.
+- **Fixed: the note of an event or a task made from a plain-text message was
+  one long line**. It keeps the line breaks of the message.
+- **Fixed on Yahoo and AOL: part of a big delete or move came back** (#896,
+  reported by DarkStarCrashes123). Yahoo, which runs both, moves no more than
+  200 messages at a time and reports success for all of them, and Hylki sent
+  300. **Delete Folder** put only 200 in Trash and deleted the rest with the
+  folder; it now makes sure the folder is empty first.
+- **Fixed on Yahoo and AOL: a big move or delete counted "0 of 1700" for a
+  minute** (#896) and could then fail, and Trash, opened meanwhile, stayed empty
+  until all of it was done.
+- **Fixed on Yahoo and AOL: a message to someone named twice could not be sent**
+  (#896). With the same address in both To and Cc, or typed twice, Yahoo
+  answered "Recipient already specified". Each address is now given to it once.
+- **On a Yahoo or AOL account, a message the server refused is no longer tried
+  again by itself** (#896). It stays in the Outbox until you send it again or
+  delete it there, and the error is not reported each time the network comes
+  back.
+- **Hylki is now described as "A GNOME-native email client"** in the setup
+  wizard, About, the app menu and the packages.
+- **Invite people from an event** (#899, asked for by johanneskoester).
+  **Invite People…**, on an event you click or in its right-click menu, opens
+  the editor at its invitees. The address field suggests your contacts, as the
+  composer does. Saving mails the invitations.
+- **Answers to your invitations show on the event** (#899). Someone accepts or
+  declines by mail and the event shows it once Hylki has read that mail. Only
+  for calendars whose server does not do this itself.
+- **Moving a meeting asks everyone again** (#899). A new time, or other dates
+  for a repeating one, sets the people invited back to "No answer yet", and the
+  mail they get asks for an answer. A new title, place or note does not.
+- **Fixed: an invitee typed in the event editor was left out** when you saved
+  without pressing Enter first, and no invitation went to them. Something that
+  is not an address stays in the field, marked, until you correct it.
+- **Fixed: taking one person off an event could take the wrong one next**, or
+  the field that adds people.
+- **Fixed: someone taken off a meeting was not told.** They now get a
+  cancellation by mail.
+- **Fixed: inviting someone to a repeating event from one date on** sent them
+  the dates before it. Inviting someone while moving the event to another
+  calendar sent nothing.
+- **Group the message list by sender or participants** (#900, asked for by
+  johanneskoester). **Group by**, in the list's sort and filter popover,
+  offers None, Date, Sender and Participants, and each folder keeps its own.
+  Whoever's mail comes first in the sort is at the top. A conversation goes
+  under the person who started it, or under everyone who wrote in it. Your own
+  addresses are left out. The default for every folder is in Settings →
+  Message List, where Group by date was a switch.
+- **A menu on the headings of the message list** (#900), date headings too.
+  Right-click one, or hold it on a touchscreen, to mark everything under it as
+  spam, move, copy, archive, delete, tag or select it, or to collapse and
+  expand every group.
+- **Fixed: a collapsed date heading kept its old count and unread dot** when
+  mail under it was removed or read, until the list was next refreshed.
+- **Fixed: the message list's total fell by one** when a whole conversation was
+  archived, moved or deleted, not by the messages in it.
+- **Fixed: Archive, Delete and Spam on a conversation's row took only its
+  first message**, from the row's menu, its buttons and a swipe. The row went,
+  and came back later with the rest. They now take every message of the
+  conversation in that folder, and deleting one asks first. The read button and
+  the unread dot mark all of it too.
+- **Fixed: specks of old text in the message list** after switching folders or
+  removing mail.
+- **Fixed: a browser sign-in could fail before you finished it** when the browser
+  opened another connection to Hylki first.
+- **Filters can be reordered** (#895, asked for by tledford4). Drag them in
+  **Settings → Filters**. The order matters when several filters match one
+  message: all of them can tag it, mark it as read or forward it, but only the
+  first one that moves or deletes a message does so.
+- **Filters can stop the ones below them** (#895, asked for by tledford4).
+  **Stop Processing**, an action in a filter's editor, keeps every later filter
+  away from the mail it matches. On its own it leaves that mail in the Inbox.
+- **A long list scrolls while you drag a row to its edge**: filters, tags and
+  accounts, in Settings.
+- **Fixed: contacts of Outlook.com and Microsoft 365 accounts showed a phone
+  number or an address instead of their name** (#902), or the first name alone
+  when there is a middle name.
+- **Fixed: saving such a contact replaced its name in Outlook** (#902) with the
+  phone number or address Hylki showed, whatever was edited. An edit that
+  leaves the name alone now keeps every part of it, middle names and titles
+  included, in all address books.
+- **Fixed: a contact renamed in Hylki kept its old name in Outlook's list**
+  (#902).
+- **Fixed: a search could find a message by the words of a deleted one** (PR
+  #904, by Mohammad Madine), when the mail was deleted while Hylki was still
+  indexing it for search.
+- **Fixed: Settings showed too small a size for downloaded mail** (PR #903, by
+  Mohammad Madine) in languages with accents or other scripts, and with emoji.
+- **Fixed: removing downloaded mail did not free all of its space** (PR #903, by
+  Mohammad Madine) until Hylki was closed.
+- **Fixed: old mail was downloaded again after Keep downloaded mail removed it**
+  (PR #905, by Mohammad Madine), in IMAP folders that get little new mail.
+- **Mail with attachments is downloaded once, not twice** (PR #906, by Mohammad
+  Madine), on IMAP accounts. The text and the files now come from the same
+  download, both when you open a message and in the background.
+- **Fixed: some attachments in a conversation were not shown** until you opened
+  that message on its own (IMAP). They were files the server had not reported as
+  attachments.
+- **The page a browser sign-in ends on looks like hylki.app**: the same blue,
+  the large icon and white text, with a darker blue in dark mode. A sign-in
+  that was declined or failed gets the same page with a red cross.
+- **Fixed: Custom (OAuth) could not sign in to Microsoft 365 over IMAP** (#917,
+  reported by priyanshuz). The sign-in went through in the browser, then failed
+  with "status code 401". The account also stays under Custom (OAuth) when you
+  open it again, where it used to turn into a Microsoft 365 / Outlook one.
+- **Fixed: a Custom (OAuth) account on Google's sign-in lost its client ID**
+  when you opened it again and saved. It turned into a Google (Gmail) one.
+- **Fixed: Save did nothing on a Custom (OAuth) account with no email address**.
+  The address is now marked as missing.
+- **Fixed: a swipe on a touchpad skipped months in the calendar** (#920,
+  reported by rsx-xp). In the Month view a swipe now turns one month, however
+  long it is. A mouse wheel still turns one month a notch.
+- **The attachment reminder knows more German words** (#919, reported by
+  Noxis73): "anbei", "Anhänge", "beiliegend", "in der Anlage" and others. A list
+  you changed in Settings → Composing stays as it is; the button above it
+  brings in the new words.
+- **The attachment reminder works in Czech, Danish, Turkish, Japanese and
+  Chinese**. The default list had no words for them.
+- **The attachment reminder's words are easier to see and change**. Settings →
+  Composing says how many words there are, and a click on that row shows each
+  one with a button to remove it. **Add a word** adds one, or several separated
+  by commas.
+- **The words you added to the spell checker are shown the same way**, under
+  **Added Words** in Settings → Composing. Words learned from the composer's
+  menu show up there without a restart.
+- **Returned receipts**, in Settings → Composing, now says that its choice is
+  about the receipt message.
+
+- **Translations:** French (PR #901 by frenchy82), 3345 of 3361 strings
+  translated; German (PR #911 by Samuel Edlmeier), 3360 of 3361.
+
 ## 2.4.0-beta.7 — 2026-12-31
 
 Mail with attachments is downloaded once, a custom sign-in reaches Microsoft 365

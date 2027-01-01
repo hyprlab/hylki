@@ -88,7 +88,8 @@ pub(super) fn wrapper_css(
          margin-inline-start:auto;}}\
          /* Narrow pane: the meta group (folder chip, recipients chip, date)\
          drops to its own line as one unit — no mid-text wrapping — while\
-         the sender and the \u{22ef} hold the first line. */\
+         the sender and the \u{22ef} hold the first line. At large text the\
+         date goes under the chips rather than past the card's edge. */\
          @media (max-width:620px){{\
          /* Tighten the right-hand insets (card gutter + header padding)\
          so the \u{22ef} sits nearer the pane's edge — but the\
@@ -97,8 +98,8 @@ pub(super) fn wrapper_css(
          body.hylki-conv .hylki-msg-hdr{{padding:12px 10px;}}\
          .hylki-msg.hylki-folded>.hylki-fbar{{padding-inline:44px 10px;}}\
          .hylki-hdr-line{{flex-wrap:wrap;}}\
-         .hylki-hdr-meta{{order:10;flex-basis:100%;margin-inline-start:34px;\
-         justify-content:flex-start;}}\
+         .hylki-hdr-meta{{order:10;flex:0 0 calc(100% - 34px);margin-inline-start:34px;\
+         box-sizing:border-box;flex-wrap:wrap;row-gap:2px;justify-content:flex-start;}}\
          /* Below the wrapped meta line the recipients need a touch\
          more air than the wide layout's 2px. */\
          .hylki-rcpt{{margin-top:6px;}}\
@@ -140,21 +141,23 @@ pub(super) fn wrapper_css(
          .hylki-emb-open svg *{{stroke:currentColor;}}\
          .hylki-emb-open:hover{{opacity:1;background:rgba(128,128,128,0.18);}}\
          /* The Unsubscribe banner between a list message's header and\
-         body: a line of text and one button. */\
-         .hylki-tr{{display:flex;align-items:center;gap:10px;padding:8px 14px 9px;\
+         body: a line of text and one button, which goes under the text\
+         where that would be left less than 11em beside it. */\
+         .hylki-tr{{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 14px 9px;\
          font-size:0.9em;border-bottom:1px solid rgba(128,128,128,0.25);}}\
          .hylki-tr:empty{{display:none;}}\
-         .hylki-tr-text{{flex:1 1 auto;min-width:0;opacity:0.8;}}\
+         .hylki-tr-text{{flex:1 1 11em;min-width:0;overflow-wrap:break-word;opacity:0.8;}}\
          .hylki-tr-btn{{flex:none;border:none;border-radius:6px;\
          padding:3px 12px;background:color-mix(in srgb,currentColor 10%,transparent);\
          color:inherit;font:inherit;font-size:0.95em;font-weight:600;cursor:pointer;}}\
          .hylki-tr-btn:hover{{background:color-mix(in srgb,currentColor 15%,transparent);}}\
          .hylki-tr-btn:active{{background:color-mix(in srgb,currentColor 30%,transparent);}}\
-         .hylki-unsub,.hylki-mdn,.hylki-otp{{display:flex;align-items:center;gap:10px;padding:8px 14px 9px;\
+         .hylki-unsub,.hylki-mdn,.hylki-otp{{display:flex;flex-wrap:wrap;align-items:center;\
+         gap:6px 10px;padding:8px 14px 9px;\
          font-size:0.9em;border-bottom:1px solid rgba(128,128,128,0.25);}}\
          .hylki-unsub:empty,.hylki-mdn:empty,.hylki-otp:empty{{display:none;}}\
          .hylki-otp-code{{font-family:monospace;font-size:1.15em;letter-spacing:0.08em;}}\
-         .hylki-unsub-text{{flex:1 1 auto;min-width:0;opacity:0.8;}}\
+         .hylki-unsub-text{{flex:1 1 11em;min-width:0;overflow-wrap:break-word;opacity:0.8;}}\
          .hylki-unsub-btn{{flex:none;border:none;border-radius:6px;\
          padding:3px 12px;background:color-mix(in srgb,currentColor 10%,transparent);\
          color:inherit;font:inherit;font-size:0.95em;font-weight:600;cursor:pointer;}}\

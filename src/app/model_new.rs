@@ -106,6 +106,8 @@ impl AppModel {
         AppModel {
             workers: HashMap::new(),
             worker_generation: 0,
+            id_owners: Vec::new(),
+            id_changes: Vec::new(),
             mid_searches: HashMap::new(),
             tag_scan: None,
             tag_scan_gen: 0,

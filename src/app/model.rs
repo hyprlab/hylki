@@ -55,6 +55,12 @@ pub(crate) struct AppModel {
     pub(super) workers: HashMap<u32, UnboundedSender<MailRequest>>,
     /// Counts the times every worker was replaced; see `AppMsg::FromWorker`.
     pub(super) worker_generation: u64,
+    /// The address each account id belonged to when the workers were last
+    /// started, in order (see `account_ids.rs`).
+    pub(super) id_owners: Vec<String>,
+    /// Each time the accounts got new ids, with the generation of workers
+    /// that knew the old ones.
+    pub(super) id_changes: Vec<(u64, super::account_ids::NewIds)>,
     /// `mid:` lookups out at the servers (#130): the Message-ID and how many
     /// accounts have yet to answer, so a miss is reported once, at the end.
     pub(super) mid_searches: HashMap<String, usize>,

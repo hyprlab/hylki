@@ -88,14 +88,16 @@ impl AppModel {
         if !self.many_selected() {
             return Vec::new();
         }
-        if !self.selection_from_cards && self.list_slots.len() == self.list_selection.len() {
+        if !self.selection_from_cards {
             return self.rows_at(&self.list_slots);
         }
-        self.list_selection
+        // The open conversation's own copies, which know their folders.
+        self.current_thread
             .iter()
-            .filter_map(|&(account_id, id)| self.shown_copy(account_id, id))
+            .filter(|m| self.list_selection.contains(&(m.account_id, m.id)))
             // A queued message has no server flags to set.
             .filter(|m| self.outbox_item(m.account_id, m.id).is_none())
+            .cloned()
             .collect()
     }
 
@@ -113,7 +115,9 @@ impl AppModel {
             .collect()
     }
 
-    /// `shown_copy`, held to one folder.
+    /// The freshest copy of a message the window is showing: the open one,
+    /// a card of the open conversation, or its own folder's. Never by the
+    /// UID alone, which another folder's message can share (#481, #931).
     pub(super) fn shown_copy_in(
         &self,
         account_id: u32,
@@ -136,18 +140,6 @@ impl AppModel {
                     .find(same)
             })
             .cloned()
-    }
-
-    /// The freshest copy of a message the window is showing: the open one,
-    /// a card of the open conversation, or the cache's.
-    pub(super) fn shown_copy(&self, account_id: u32, id: u32) -> Option<Message> {
-        let same = |m: &&Message| m.account_id == account_id && m.id == id;
-        self.current
-            .iter()
-            .chain(self.current_thread.iter())
-            .find(same)
-            .cloned()
-            .or_else(|| self.find_cached_message(account_id, id))
     }
 
     /// The message a reply, reply-all or forward addresses: the reply
