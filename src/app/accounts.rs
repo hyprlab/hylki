@@ -424,8 +424,6 @@ impl AppModel {
                     tracing::error!("could not save config: {e}");
                 }
                 self.save_sidebar_state();
-                // The accounts come back under new numbers (#824).
-                self.read_history.clear();
                 self.reconnect_all(&sender);
             }
 

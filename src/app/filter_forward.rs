@@ -44,7 +44,7 @@ pub(super) struct SentForward {
 
 /// A forward waiting for the body or the attachments of its message.
 pub(super) struct AutoForward {
-    message: Message,
+    pub(super) message: Message,
     job: ForwardJob,
     by_hand: bool,
     started: std::time::Instant,

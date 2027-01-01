@@ -74,6 +74,17 @@
   folder's mail** (#931). The list on show kept naming its folder by its old
   place among the folders, so archiving, deleting or moving a message took the
   one with its number from the folder now in that place.
+- **Fixed: removing an account while mail was moving between two others put
+  other mail in Trash** (#930, reported by Dandiccf). The accounts after the
+  removed one get new numbers, and the moves still to come went by the old
+  ones: mail nobody had selected went to Trash, and some of it was copied into
+  a third account. The moves now go on between the same two accounts, and stop
+  if one of those is removed or switched off, with the rest left where it was.
+  Copies to another account, filters' moves and mail being imported did the
+  same.
+- **Fixed: Undo after removing an account could act on another account** (#930),
+  such as deleting a folder of the same name there. It now goes by the account
+  the action was in.
 
 ## 2.4.0 — 2026-12-31
 

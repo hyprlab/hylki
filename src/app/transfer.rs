@@ -17,6 +17,7 @@ use super::model::AppModel;
 use super::msg::AppMsg;
 use super::undo::{UndoEntry, UndoStep};
 
+mod accounts;
 mod by_filter;
 use by_filter::ByFilter;
 
@@ -404,7 +405,13 @@ impl AppModel {
         let trash = self
             .folder_path_for(t.src_account, FolderKind::Trash)
             .filter(|trash| *trash != t.src_path);
-        if trash.is_none() && t.never_erase {
+        // With no folders listed yet, as when its account only just
+        // reconnected, it is not known to have no Trash.
+        let listed = self
+            .folders
+            .get(&t.src_account)
+            .is_some_and(|f| !f.is_empty());
+        if trash.is_none() && (t.never_erase || !listed) {
             tracing::warn!("a moved message has no Trash to go to: its original stays");
             self.put_back(t);
             self.transfer_tally.done += 1;
