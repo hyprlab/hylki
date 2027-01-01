@@ -85,6 +85,15 @@
 - **Fixed: Undo after removing an account could act on another account** (#930),
   such as deleting a folder of the same name there. It now goes by the account
   the action was in.
+- **Fixed: windows left open while an account was removed acted on another
+  account** (#930). A message being written could be saved over another
+  account's draft and sent from its address, Delete in a message window put
+  another account's message in Trash, and an open Empty Trash question could
+  erase another account's Trash. A message being written now keeps its own
+  account, or takes the first one left, shown in From, if its own was removed.
+  Windows and questions about an account that moved up the list are closed.
+- **Fixed: a message was lost when sent or saved after the last account was
+  removed** (#930). It now stays open.
 
 ## 2.4.0 — 2026-12-31
 

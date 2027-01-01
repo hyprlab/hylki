@@ -1,5 +1,6 @@
 //! What the composer is told, and what it tells its host.
 
+use super::accounts_moved::AccountIds;
 use super::host::HeaderFold;
 use super::translate::TranslateHow;
 use super::types::{Field, OwnMail, SigPlace};
@@ -26,6 +27,8 @@ pub(crate) enum ComposeInput {
     ClearSendAt,
     /// A compact reply shows or hides its From/To/Subject rows (#154).
     ShowFields(bool),
+    /// An account was removed while the composer is open: the others' ids.
+    AccountsMoved(AccountIds),
     /// The pane crossed its width breakpoint: fold the toolbar into the ⋯
     /// menu, or spread it out again.
     SetFold(HeaderFold),
@@ -334,6 +337,9 @@ pub(crate) struct OutgoingFields {
     pub(super) subject: String,
     pub(super) from_account_id: u32,
     pub(super) from_alias: Option<String>,
+    /// How many times the accounts had changed when this was read (see
+    /// [`super::Compose::current_from`]).
+    pub(super) account_changes: usize,
 }
 
 #[derive(Debug)]

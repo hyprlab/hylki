@@ -39,7 +39,7 @@ pub(crate) enum Field {
 }
 
 /// One selectable "from" account in the compose window.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub(crate) struct ComposeAccount {
     pub(crate) id: u32,
     pub(crate) label: String,

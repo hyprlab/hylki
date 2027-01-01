@@ -16,7 +16,8 @@ impl AppModel {
     /// Hand `msg` to the module that handles it.
     pub(super) fn route(&mut self, msg: AppMsg, sender: ComponentSender<Self>) {
         match msg {
-            AppMsg::FromWorker { generation, msg } => {
+            AppMsg::FromWorker { generation, mut msg } => {
+                self.follow_late(generation, &mut msg);
                 if generation == self.worker_generation || super::worker_events::outlives_worker(&msg) {
                     self.route(*msg, sender);
                 }

@@ -8,6 +8,7 @@ use crate::i18n::{i18n, i18n_f};
 use crate::ui::recipient_row::RecipientRow;
 use crate::ui::rich_editor::{RichEditor, SourceKind};
 
+mod accounts_moved;
 mod assistant;
 mod assistant_edit;
 mod attachment_check;
@@ -580,6 +581,8 @@ impl Component for Compose {
             graph_directories: Default::default(),
             own_mail: Default::default(),
             from_account: 0,
+            account_changes: Vec::new(),
+            from_settled: None,
             directory_matches: Vec::new(),
             directory_generation: 0,
             directory_errors_shown: std::collections::HashSet::new(),
@@ -901,12 +904,9 @@ impl Component for Compose {
 
                 ComposeInput::CustomFrom(on) => self.on_custom_from(on, widgets),
 
-                ComposeInput::AccountChanged => {
-                    self.on_account_changed(widgets, &sender);
-                    self.load_own_keys(widgets, &sender);
-                    // Another From may have another key and preference.
-                    sender.input(ComposeInput::RecipientsChanged);
-                }
+                ComposeInput::AccountsMoved(ids) => self.on_accounts_moved(ids, widgets, &sender),
+
+                ComposeInput::AccountChanged => self.on_from_changed(widgets, &sender),
 
                 ComposeInput::OwnKeys {
                     generation,
