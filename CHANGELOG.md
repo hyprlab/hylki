@@ -36,6 +36,10 @@
 - **Fixed: large text drew the window past a phone's edge** (#728, PR #928 by
   Pascal Garber). At a text size of 150% the closed sidebar still asked for more
   width than the screen has, so New Message and the close button were cut off.
+- **Fixed: an open message was wider than a phone** (#728, PR #929 by Pascal
+  Garber) with large text, a long account address, or long labels such as the
+  Greek ones. The remote content bar's buttons stack where they do not fit side
+  by side, and the address is shortened in its middle.
 
 ## 2.4.0 — 2026-12-31
 
