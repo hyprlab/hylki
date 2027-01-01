@@ -29,6 +29,10 @@
   place of the switches above the subject.
 - **Fixed: the window's close button was cut off on a phone** (#728) when the
   calendar or task panel had been dragged wide and the window then made narrow.
+- **Fixed: the calendar was wider than a phone** (#728), so Saturday, the List
+  button, the New Event form and the window's close button were cut off. The
+  arrows now sit beside the title there, a narrow week names all its days the
+  same way, and the Task Panel button, which did nothing on a phone, is gone.
 
 ## 2.4.0 — 2026-12-31
 

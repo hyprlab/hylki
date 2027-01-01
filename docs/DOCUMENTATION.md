@@ -3981,7 +3981,7 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
   its menu.
 - The remote content bar puts its buttons under its words, so it stays
   short.
-- The attachments start folded, and the day panel is left out.
+- The attachments start folded, and the day and task panels are left out.
 - Settings opens at the main window's size, one page at a time: its list
   of categories first, each opening over it with a back button.
 - Switches are GNOME's usual size, easier to hit with a finger. Each window
@@ -3995,8 +3995,8 @@ widens.
 The other pages fit a phone too:
 
 - **Calendar**: Day, Week, Month, Year and List move to a bar along the
-  bottom edge. A narrow week names each day by its first letter or its date
-  alone.
+  bottom edge, and the arrows sit beside the title. A narrow week names its
+  days by their first letters, or by their dates alone.
 - **Contacts**: the list fills the window, and tapping a contact opens it
   over the list, with a back button, as a message opens. A new contact, an
   edit and a new message to a contact open there too.
