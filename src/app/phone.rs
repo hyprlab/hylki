@@ -36,6 +36,16 @@ pub(super) const PHONE_HEIGHT: i32 = 294;
 /// or the split's handle never pushes it past the edge.
 const PHONE_PANE_WIDTH: i32 = 320;
 
+/// The class of a window other than the main one at a phone's width: its
+/// switches are GNOME's size (see styles.css). Not the main window's own
+/// class, which says that menus open as sheets.
+const PHONE_WIDTH_CLASS: &str = "phone-width";
+/// The class of a window that has been wider than that.
+const HAD_ROOM_CLASS: &str = "had-room";
+/// The widest a window is at a phone's width: where Settings folds to one
+/// pane.
+const PHONE_WIDTH_MAX: i32 = 640;
+
 pub(crate) struct Phone {
     /// The window is in the phone layout.
     pub(super) on: bool,
@@ -99,6 +109,49 @@ pub(super) fn narrower_than(width: i32) -> adw::BreakpointCondition {
     )
 }
 
+/// Mark `window` as at a phone's width or not. A narrow window is, beside a
+/// main window in the phone layout (`phone`) or once it has been wider: a
+/// dialog that is small on a desktop too is not.
+fn mark_phone_width(window: &gtk::Window, phone: bool) {
+    let width = window.width();
+    if width > PHONE_WIDTH_MAX {
+        window.add_css_class(HAD_ROOM_CLASS);
+    }
+    // Before it is laid out the width is 0, and the main window's layout is
+    // the best guess.
+    if width <= PHONE_WIDTH_MAX && (phone || window.has_css_class(HAD_ROOM_CLASS)) {
+        window.add_css_class(PHONE_WIDTH_CLASS);
+    } else {
+        window.remove_css_class(PHONE_WIDTH_CLASS);
+    }
+}
+
+/// Keep every window marked as its width changes, those open now and those
+/// still to come. `phone` is the main window's layout.
+fn follow_widths(phone: Rc<Cell<bool>>) {
+    let each = move |model: &gtk::gio::ListModel, from: u32, count: u32| {
+        for w in (from..from + count).filter_map(|i| model.item(i).and_downcast::<gtk::Window>()) {
+            mark_phone_width(&w, phone.get());
+            let phone = phone.clone();
+            // A window realized again has a new surface.
+            w.connect_realize(move |w| {
+                let Some(surface) = w.surface() else {
+                    return;
+                };
+                let (window, phone) = (w.downgrade(), phone.clone());
+                surface.connect_layout(move |_, _, _| {
+                    if let Some(w) = window.upgrade() {
+                        mark_phone_width(&w, phone.get());
+                    }
+                });
+            });
+        }
+    };
+    let windows = gtk::Window::toplevels();
+    each(&windows, 0, windows.n_items());
+    windows.connect_items_changed(move |model, from, _, added| each(model, from, added));
+}
+
 impl AppModel {
     /// The reader's bottom bar, the way back, and the keys and mouse
     /// button that go back as a navigation view's do.
@@ -116,6 +169,7 @@ impl AppModel {
         // Alt+Left and the mouse's back button go back to the list from
         // a message; anywhere else they step back to the one read before.
         self.install_history_keys(root);
+        follow_widths(self.phone.laid_out.clone());
     }
 
     /// The reading pane in effect: the one beside the list in the phone
@@ -189,6 +243,12 @@ impl AppModel {
         } else {
             self.window
                 .remove_css_class(crate::ui::context_menu::PHONE_CLASS);
+        }
+        let windows = gtk::Window::toplevels();
+        for w in
+            (0..windows.n_items()).filter_map(|i| windows.item(i).and_downcast::<gtk::Window>())
+        {
+            mark_phone_width(&w, on);
         }
         // A composer's narrowest header has the window's controls only off a
         // phone.

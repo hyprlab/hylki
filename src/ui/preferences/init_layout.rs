@@ -258,6 +258,19 @@ impl Preferences {
             "show-end-title-buttons",
             Some(&true.to_value()),
         );
+        // Its switches are GNOME's size then (see styles.css).
+        let window = root.downgrade();
+        narrow.connect_apply(move |_| {
+            if let Some(w) = window.upgrade() {
+                w.add_css_class("one-pane");
+            }
+        });
+        let window = root.downgrade();
+        narrow.connect_unapply(move |_| {
+            if let Some(w) = window.upgrade() {
+                w.remove_css_class("one-pane");
+            }
+        });
         root.add_breakpoint(narrow);
     }
 

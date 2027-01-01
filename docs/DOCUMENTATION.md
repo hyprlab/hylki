@@ -3983,6 +3983,8 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
 - The attachments start folded, and the day panel is left out.
 - Settings opens at the main window's size, one page at a time: its list
   of categories first, each opening over it with a back button.
+- Switches are GNOME's usual size, easier to hit with a finger. Each window
+  goes by its own width: in one as wide as on a desktop they are smaller.
 
 The phone layout reads in the pane beside the list whatever **Main menu →
 Reading Pane** says: a reply or a forward opens in the reader, as it does with

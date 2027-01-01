@@ -23,16 +23,21 @@ button.focus-disable-pill:active {
 
 /* ---- Switches ---- */
 
-/* A smaller switch than libadwaita's 20px knob, everywhere. GTK sizes the
-   track from the knob (twice its width), so the knob is all that changes.
-   The hidden on/off status icons count towards that size as well, so they
-   shrink with the knob or their 16px would hold the switch at its old size. */
-switch > slider {
+/* A smaller switch than libadwaita's 20px knob, on a desktop's widths. GTK
+   sizes the track from the knob (twice its width), so the knob is all that
+   changes. The hidden on/off status icons count towards that size as well, so
+   they shrink with the knob or their 16px would hold the switch at its old
+   size.
+   At a phone's width they keep libadwaita's size, which a finger can hit: the
+   main window in its phone layout (.phone), any other window as narrow
+   (.phone-width, see app/phone.rs), and Settings folded to one pane
+   (.one-pane), which a larger text size does sooner. */
+window:not(.phone):not(.phone-width):not(.one-pane) switch > slider {
   min-width: 14px;
   min-height: 14px;
 }
 
-switch > image {
+window:not(.phone):not(.phone-width):not(.one-pane) switch > image {
   -gtk-icon-size: 14px;
 }
 

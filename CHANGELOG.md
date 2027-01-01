@@ -23,6 +23,8 @@
   the window's close button could be cut off too. A composer too narrow for
   Cancel, Save Draft and Send side by side now has Cancel as an icon, and Save
   Draft, Save as Template and Delete Draft in its ⋯ menu.
+- **Switches are GNOME's usual size in the phone layout** (#728), easier to hit
+  with a finger. On a desktop's widths they stay smaller.
 
 ## 2.4.0 — 2026-12-31
 
