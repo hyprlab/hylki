@@ -18,6 +18,11 @@
 - **Fixed: messages were cut off at a phone's edge until one with remote
   content had been opened** (#728, PR #925 by Pascal Garber), in languages with
   longer labels than English.
+- **Fixed: Send was past the edge of a narrow composer** (#624, #728, PR #926 by
+  Pascal Garber), on a phone and in a narrow reading pane on a desktop, where
+  the window's close button could be cut off too. A composer too narrow for
+  Cancel, Save Draft and Send side by side now has Cancel as an icon, and Save
+  Draft, Save as Template and Delete Draft in its ⋯ menu.
 
 ## 2.4.0 — 2026-12-31
 

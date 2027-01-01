@@ -20,6 +20,17 @@ pub(super) const COMPOSE_MIN_WIDTH: i32 = 360;
 /// Fallback fold threshold when the toolbar could not be measured at init.
 const COMPOSE_ACTIONS_BREAKPOINT: f64 = 620.0;
 
+/// How much of the header has folded away for want of width.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub(crate) enum HeaderFold {
+    /// Every button is in the header.
+    Full,
+    /// Cancel, the save buttons and Send; the rest in the ⋯ menu.
+    Narrow,
+    /// Send, and Cancel as an icon.
+    Tight,
+}
+
 /// An OpenPGP switch's tooltip, header button and menu row alike: what it
 /// does, then whether it is on, which the icon alone says only to someone
 /// who knows what its color means.
@@ -63,20 +74,17 @@ fn header_rows_width(header: &gtk::Widget) -> Option<i32> {
 /// popped out — so the editor always expands to fill whatever it is given.
 /// Inline, the compose header also stands in for the reader's (which it
 /// covers, or tops), so it takes over the GNOME window decorations — unless
-/// `decorations` is off: a split reply beneath the reader leaves the reader's
-/// own header in place, and a second set of controls mid-pane would be wrong.
-/// In a window of its own the header is the window's, close button and all.
+/// `controls` is off (see [`Compose::window_controls`]).
 pub(super) fn size_for_host(
     root: &adw::ToolbarView,
     header: &adw::HeaderBar,
     editor_holder: &gtk::Box,
-    windowed: bool,
-    decorations: bool,
+    controls: bool,
 ) {
     root.set_vexpand(true);
     editor_holder.set_vexpand(true);
     editor_holder.set_height_request(-1);
-    header.set_show_end_title_buttons(windowed || decorations);
+    header.set_show_end_title_buttons(controls);
 }
 
 /// Set the inline/window toggle button's icon + tooltip for the current host.
@@ -133,6 +141,24 @@ fn confirm_discard_dialog(
 }
 
 impl Compose {
+    /// Whether the header carries the window's controls. A split reply
+    /// beneath the reader leaves the reader's own header in place, and a
+    /// second set mid-pane would be wrong. In a window of its own the header
+    /// is the window's, close button and all. On a phone the last fold has no
+    /// room for them, and Cancel leaves the composer; a narrow pane on a
+    /// desktop has, and the window would be left without a close button.
+    pub(super) fn window_controls(&self, root: &adw::BreakpointBin) -> bool {
+        (self.windowed || self.decorations)
+            && !(self.tight && crate::ui::context_menu::sheet_wanted(root))
+    }
+
+    /// Handles [`ComposeInput::PhoneLayout`].
+    pub(super) fn on_phone_layout(&mut self, widgets: &ComposeWidgets, root: &adw::BreakpointBin) {
+        if self.tight {
+            self.on_set_fold(HeaderFold::Tight, widgets, root);
+        }
+    }
+
     /// Where the cursor starts: in To while the message is addressed to
     /// nobody, in Subject once it is addressed but untitled, and in the body
     /// when both are filled in, which is every reply. A new message used to
@@ -251,26 +277,38 @@ impl Compose {
         row.grab_focus();
     }
 
-    /// Handles [`ComposeInput::SetNarrow`].
-    pub(super) fn on_set_narrow(
+    /// Handles [`ComposeInput::SetFold`].
+    pub(super) fn on_set_fold(
         &mut self,
-        narrow: bool,
+        fold: HeaderFold,
         widgets: &ComposeWidgets,
         root: &adw::BreakpointBin,
     ) {
-        self.narrow = narrow;
+        self.narrow = fold != HeaderFold::Full;
+        self.tight = fold == HeaderFold::Tight;
         self.dress_format_buttons();
-        // Folded, the header is as narrow as it gets: the pane goes
-        // no narrower, so a small window stops shrinking rather than
-        // cutting Send off at its edge. Unfolded, the floor drops
-        // back, or the pane could never get narrow enough to fold.
+        size_for_host(
+            &widgets.toolbar_root,
+            &widgets.header,
+            &widgets.editor_holder,
+            self.window_controls(root),
+        );
+        // Folded all the way, the header is as narrow as it gets: the pane
+        // goes no narrower, so a small window stops shrinking rather than
+        // cutting Send off at its edge. Before that the floor stays down, or
+        // the pane could never get narrow enough to fold.
         let (root, header) = (root.clone(), widgets.header.clone());
+        let tight = self.tight_fold.clone();
         gtk::glib::idle_add_local_once(move || {
-            let floor = if narrow {
-                header
-                    .measure(gtk::Orientation::Horizontal, -1)
-                    .0
-                    .max(COMPOSE_MIN_WIDTH)
+            let width = header.measure(gtk::Orientation::Horizontal, -1).0;
+            tracing::debug!("compose fold: {fold:?} header needs {width}");
+            // What the narrow header needs depends on the language and the
+            // text size: below it, the next step.
+            if fold == HeaderFold::Narrow && root.current_breakpoint().as_ref() != Some(&tight) {
+                tight.set_condition(Some(&max_width(f64::from(width - 1))));
+            }
+            let floor = if fold == HeaderFold::Tight {
+                width.max(COMPOSE_MIN_WIDTH)
             } else {
                 COMPOSE_MIN_WIDTH
             };
@@ -289,9 +327,30 @@ impl Compose {
             MenuEntry::new(&label, move || s.input_sender().emit(msg()))
                 .icon(format!("{icon}-symbolic"))
         };
-        // Save Draft, Save as Template and Delete Draft are not here:
-        // the Save Draft button and its arrow stay in the header at
-        // any width.
+        // Save Draft and what its arrow holds are here only while the
+        // header has no room for them.
+        let mut save = Vec::new();
+        if self.tight {
+            save.push(entry(
+                if self.template {
+                    i18n("Save Template")
+                } else {
+                    i18n("Save Draft")
+                },
+                "document-save",
+                || ComposeInput::SaveDraft,
+            ));
+            if !self.template {
+                save.push(entry(i18n("Save as Template"), "document-save-as", || {
+                    ComposeInput::SaveAsTemplate
+                }));
+            }
+            if !self.template && self.draft_origin.is_some() {
+                save.push(entry(i18n("Delete Draft"), "user-trash", || {
+                    ComposeInput::DeleteDraft
+                }));
+            }
+        }
         let mut attach = vec![entry(i18n("Attach files"), "mail-attachment", || {
             ComposeInput::AttachFiles
         })];
@@ -359,7 +418,7 @@ impl Compose {
             btn,
             (btn.width() / 2) as f64,
             btn.height() as f64,
-            vec![attach, pgp, host],
+            vec![save, attach, pgp, host],
         );
     }
 
@@ -375,27 +434,35 @@ impl Compose {
     }
 
     /// Handles [`ComposeInput::SetDecorations`].
-    pub(super) fn on_set_decorations(&mut self, on: bool, widgets: &ComposeWidgets) {
+    pub(super) fn on_set_decorations(
+        &mut self,
+        on: bool,
+        widgets: &ComposeWidgets,
+        root: &adw::BreakpointBin,
+    ) {
         self.decorations = on;
         size_for_host(
             &widgets.toolbar_root,
             &widgets.header,
             &widgets.editor_holder,
-            self.windowed,
-            on,
+            self.window_controls(root),
         );
     }
 
     /// Handles [`ComposeInput::SetWindowed`].
-    pub(super) fn on_set_windowed(&mut self, windowed: bool, widgets: &ComposeWidgets) {
+    pub(super) fn on_set_windowed(
+        &mut self,
+        windowed: bool,
+        widgets: &ComposeWidgets,
+        root: &adw::BreakpointBin,
+    ) {
         self.windowed = windowed;
         set_toggle_icon(&widgets.toggle_btn, windowed);
         size_for_host(
             &widgets.toolbar_root,
             &widgets.header,
             &widgets.editor_holder,
-            windowed,
-            self.decorations,
+            self.window_controls(root),
         );
         // A compact reply grows its field rows back in a window (and
         // sheds them again if it returns inline).
@@ -454,6 +521,7 @@ impl Compose {
 pub(super) fn fold_on_first_map(
     root: &adw::BreakpointBin,
     widgets: &ComposeWidgets,
+    model: &Compose,
     sender: &ComponentSender<Compose>,
 ) {
     // Fold the toolbar once the pane is narrower than the full row (as
@@ -462,7 +530,7 @@ pub(super) fn fold_on_first_map(
     // window controls it carries inline only exist (and measure) with
     // one. A later host move changes that by a few dozen pixels; the
     // first host's threshold is kept, which only ever folds early.
-    let s = sender.clone();
+    let tight = model.tight_fold.clone();
     let header: gtk::Widget = widgets.header.clone().upcast();
     let measured = std::rc::Rc::new(std::cell::Cell::new(false));
     root.connect_map(move |root| {
@@ -484,15 +552,30 @@ pub(super) fn fold_on_first_map(
         } else {
             need as f64 + 24.0
         };
-        let bp = adw::Breakpoint::new(adw::BreakpointCondition::new_length(
-            adw::BreakpointConditionLengthType::MaxWidth,
-            threshold,
-            adw::LengthUnit::Px,
-        ));
-        let s1 = s.clone();
-        bp.connect_apply(move |_| s1.input_sender().emit(ComposeInput::SetNarrow(true)));
-        let s2 = s.clone();
-        bp.connect_unapply(move |_| s2.input_sender().emit(ComposeInput::SetNarrow(false)));
-        root.add_breakpoint(bp);
+        // The last one added wins where both match.
+        root.add_breakpoint(adw::Breakpoint::new(max_width(threshold)));
+        root.add_breakpoint(tight.clone());
     });
+    let (s, tight) = (sender.input_sender().clone(), model.tight_fold.clone());
+    root.connect_current_breakpoint_notify(move |root| {
+        s.emit(ComposeInput::SetFold(match root.current_breakpoint() {
+            None => HeaderFold::Full,
+            Some(b) if b == tight => HeaderFold::Tight,
+            Some(_) => HeaderFold::Narrow,
+        }));
+    });
+}
+
+/// The breakpoint of [`HeaderFold::Tight`], which matches nothing until the
+/// narrow header has been measured.
+pub(super) fn tight_fold() -> adw::Breakpoint {
+    adw::Breakpoint::new(max_width(0.0))
+}
+
+fn max_width(px: f64) -> adw::BreakpointCondition {
+    adw::BreakpointCondition::new_length(
+        adw::BreakpointConditionLengthType::MaxWidth,
+        px,
+        adw::LengthUnit::Px,
+    )
 }

@@ -2287,7 +2287,9 @@ composer shows a new message at, on screen only: Same as reading pane zoom, the
 default, follows **Settings → Reading → Default zoom**. **Settings →
 Composing → Composer appearance** draws the text of a new message light,
 dark or as the system is, on screen only; the Light / Dark Mode switch in
-the toolbar starts from it. When the composer is narrow, the
+the toolbar starts from it. A composer too narrow for its buttons folds them
+into its ⋯ menu, at the narrowest Save Draft and what its arrow holds as well,
+so Send stays on screen. When the composer is narrow, the
 toolbar wraps onto a second row, the chevron staying beside the tools it
 shows wherever the row has room for it.
 

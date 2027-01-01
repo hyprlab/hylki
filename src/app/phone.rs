@@ -190,6 +190,12 @@ impl AppModel {
             self.window
                 .remove_css_class(crate::ui::context_menu::PHONE_CLASS);
         }
+        // A composer's narrowest header has the window's controls only off a
+        // phone.
+        if let Some(r) = &self.reader_compose {
+            r.controller
+                .emit(crate::ui::compose::ComposeInput::PhoneLayout);
+        }
         // A message being written in the reader stays on screen.
         self.phone.reading = on && self.reader_compose.is_some();
         // Over an empty reader it closes to the list, as on a window opened
