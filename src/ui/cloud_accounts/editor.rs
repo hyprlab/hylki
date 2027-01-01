@@ -82,6 +82,7 @@ impl EditorRows {
             }
         });
         kind.set_factory(Some(&factory));
+        kind.set_list_factory(Some(&factory));
         kind.set_selected(account.service_index().unwrap_or(0) as u32);
         // The service's mark over the form, following the picker.
         let header_mark = gtk::Image::new();

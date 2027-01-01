@@ -148,6 +148,8 @@ impl SimpleComponent for CloudAccounts {
                                     #[name = "empty"]
                                     gtk::Label {
                                         set_label: &i18n("No cloud accounts yet."),
+                                        set_wrap: true,
+                                        set_justify: gtk::Justification::Center,
                                         add_css_class: "dim-label",
                                         set_margin_top: 12,
                                     },
@@ -165,10 +167,12 @@ impl SimpleComponent for CloudAccounts {
 
                     #[wrap(Some)]
                     set_child = &adw::ToolbarView {
+                        #[name = "editor_header"]
                         add_top_bar = &adw::HeaderBar {
                             // The window's close button lives here while the
                             // editor is up (the shared header hides).
                             set_show_end_title_buttons: true,
+                            #[name = "save_btn"]
                             pack_end = &gtk::Button {
                                 set_label: &i18n("Save"),
                                 add_css_class: "suggested-action",
@@ -214,6 +218,14 @@ impl SimpleComponent for CloudAccounts {
             mark.set_tooltip_text(Some(service.name));
             widgets.brands.append(&mark);
         }
+        // The text beside them names them all.
+        crate::ui::tight::hide(&widgets.brands);
+        crate::ui::tight::fit_slot(&widgets.editor_slot);
+        crate::ui::tight::spare_header(
+            &widgets.editor_header,
+            &widgets.save_btn,
+            &widgets.remove_btn,
+        );
         let mut model = CloudAccounts {
             accounts: cloud::load_accounts(),
             probed: std::collections::HashSet::new(),

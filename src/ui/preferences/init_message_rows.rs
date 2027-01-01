@@ -187,8 +187,7 @@ impl Preferences {
         p.paste_plain_row.set_active(init.paste_plain);
         p.return_paragraph_row.set_active(init.return_paragraph);
         // "Always collapsed" in full, not ellipsized beside the description.
-        p.toolbar_row
-            .set_factory(Some(&crate::ui::accounts::non_ellipsizing_factory()));
+        no_truncate(&p.toolbar_row);
         p.toolbar_row.set_selected(u32::from(init.toolbar_expanded));
         p.compose_format_row.set_model(Some(&gtk::StringList::new(&[
             &i18n("Rich text"),

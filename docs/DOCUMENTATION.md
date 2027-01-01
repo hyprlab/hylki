@@ -3986,6 +3986,7 @@ Hylki shows one pane at a time. The window goes down to 360 pixels wide.
   of categories first, each opening over it with a back button.
   The account lists leave out the badge that says where an account comes from,
   and the mail accounts their provider's mark, so the names have room.
+  A choice or button too wide to stand beside its title goes under it.
 - Switches are GNOME's usual size, easier to hit with a finger. Each window
   goes by its own width: in one as wide as on a desktop they are smaller.
 

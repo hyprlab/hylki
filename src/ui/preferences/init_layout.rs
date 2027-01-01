@@ -27,6 +27,7 @@ impl Preferences {
                     PrefInput::EditAccountEncryption(email)
                 }
             });
+        crate::ui::tight::fit(pgp.widget());
         self.slot("openpgp").set_child(Some(pgp.widget()));
         self.pgp_keys = Some(pgp);
     }
@@ -50,6 +51,7 @@ impl Preferences {
                     PrefInput::CloudEditorOpen(open)
                 }
             });
+        crate::ui::tight::fit(cloud.widget());
         self.slot("cloud").set_child(Some(cloud.widget()));
         self.cloud = Some(cloud);
     }
@@ -60,8 +62,9 @@ impl Preferences {
             return;
         }
         self.translation_built = true;
-        self.slot("translation")
-            .set_child(Some(&crate::ui::translation_page::build()));
+        let page = crate::ui::translation_page::build();
+        crate::ui::tight::fit(&page);
+        self.slot("translation").set_child(Some(&page));
     }
 
     /// Settings → Calendars (#715). Its first switch is Settings → Sidebar
@@ -96,6 +99,7 @@ impl Preferences {
                 }),
             },
         );
+        crate::ui::tight::fit(&calendar);
         self.slot("calendar").set_child(Some(&calendar));
         self.calendar_accounts = Some(accounts);
         self.calendar_switch = Some(calendar_switch);
@@ -120,6 +124,7 @@ impl Preferences {
                 enabled: init.contacts_enabled,
             })
             .forward(view.inner.input_sender(), PrefInput::Contacts);
+        crate::ui::tight::fit(contacts.widget());
         self.slot("contacts").set_child(Some(contacts.widget()));
         self.contacts = Some(contacts);
         self.bind_footer_switches();

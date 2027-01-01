@@ -206,6 +206,7 @@ where
             .map(|last| last.as_ref().group.clone().upcast())
             .unwrap_or_else(|| self.anchor.clone());
         self.page_box.insert_child_after(&c.group, Some(&after));
+        crate::ui::tight::fit(&c.group);
         {
             let conds = self.conds.clone();
             let page_box = self.page_box.clone();

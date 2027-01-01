@@ -4,8 +4,8 @@
 
 use super::account_list::importable_goa_accounts;
 use super::form::{
-    age_labels, auto_empty_labels, left_justify_wrapping_labels, row_matches, value_factory,
-    wrap_subtitle, CLEAN_LISTS_DAYS,
+    age_labels, auto_empty_labels, left_justify_wrapping_labels, row_matches, wrap_subtitle,
+    CLEAN_LISTS_DAYS,
 };
 use super::reorder::scroll_at_edges;
 use super::*;
@@ -226,20 +226,21 @@ pub(super) fn prepare_editor_page(
         .sync_create()
         .build();
     let form = &widgets.form;
-    // Every row with a value or buttons that can be too wide for a phone.
+    // Folder names can be long: the values are cut short past a width.
     for row in crate::ui::tight::all::<adw::ComboRow>(form.page.upcast_ref()) {
         if row != form.provider_row {
             // The list that drops down keeps the look it has.
             if row.list_factory().is_none() {
                 row.set_list_factory(row.factory().as_ref());
             }
-            row.set_factory(Some(&value_factory()));
+            row.set_factory(Some(&crate::ui::tight::value_factory(Some(
+                crate::ui::tight::VALUE_WIDTH,
+            ))));
+        } else if row.list_factory().is_none() {
+            row.set_list_factory(row.factory().as_ref());
         }
-        crate::ui::tight::stack_row(&row);
     }
-    for row in [&form.circle_row, &form.emoji_row, &form.picture_row] {
-        crate::ui::tight::stack_row(row);
-    }
+    crate::ui::tight::fit(&form.page);
     // The bar tells as much at two thirds of its width.
     crate::ui::tight::follow(&form.quota_bar, |bar, tight| {
         bar.set_width_request(if tight { 100 } else { 160 });
@@ -248,11 +249,7 @@ pub(super) fn prepare_editor_page(
         &widgets.editor_header,
         &widgets.save_btn,
         &widgets.remove_btn,
-        "user-trash-symbolic",
     );
-    for group in [&widgets.form.aliases_group, &widgets.form.signatures_group] {
-        crate::ui::tight::stack_heading(group);
-    }
     // Long enough for the hint, short enough that the combo's own value
     // is not what gets shortened instead.
     wrap_subtitle(&widgets.form.folder_sent_copy_row, 34);

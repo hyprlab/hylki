@@ -90,6 +90,13 @@ impl ChipZones {
         chip.append(&image);
         let text = gtk::Label::new(Some(&i18n(label)));
         text.add_css_class("caption");
+        // A long name holds a phone's page wider than its screen.
+        text.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+        text.set_justify(gtk::Justification::Center);
+        crate::ui::tight::follow(&text, |text, tight| {
+            text.set_wrap(tight);
+            text.set_max_width_chars(if tight { 22 } else { -1 });
+        });
         chip.append(&text);
         self.draggable(&chip, key, true);
         chip
@@ -172,7 +179,10 @@ pub(super) fn zone_column(title: &str, hint: &str) -> gtk::Box {
     hint.add_css_class("caption");
     hint.set_halign(gtk::Align::Start);
     hint.set_valign(gtk::Align::Baseline);
+    hint.set_wrap(true);
+    hint.set_xalign(0.0);
     heading.append(&hint);
+    crate::ui::tight::stack_line(&heading, &hint);
     column.append(&heading);
     column
 }

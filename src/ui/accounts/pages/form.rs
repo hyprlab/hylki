@@ -59,7 +59,6 @@ pub(in crate::ui::accounts) struct EditorForm {
     pub(in crate::ui::accounts) gravatar_row: adw::SwitchRow,
     pub(in crate::ui::accounts) mode_glyph_btn: gtk::ToggleButton,
     pub(in crate::ui::accounts) mode_picture_btn: gtk::ToggleButton,
-    pub(in crate::ui::accounts) circle_row: adw::ActionRow,
     pub(in crate::ui::accounts) emoji_row: adw::ActionRow,
     pub(in crate::ui::accounts) emoji_clear_btn: gtk::Button,
     /// Whether the emoji shown is in one color, `None` with no emoji: the
@@ -474,7 +473,6 @@ impl EditorForm {
                     // What the circle shows (#162): initials or
                     // an emoji, or a picture. The row below
                     // follows the choice.
-                    #[name = "circle_row"]
                     adw::ActionRow {
                         set_title: &i18n("Circle shows"),
                         add_suffix = &gtk::Box {
@@ -937,7 +935,6 @@ impl EditorForm {
             gravatar_row,
             mode_glyph_btn,
             mode_picture_btn,
-            circle_row,
             emoji_row,
             emoji_clear_btn,
             emoji_style,

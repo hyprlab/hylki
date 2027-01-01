@@ -59,6 +59,11 @@
   Remove is an icon where both words do not fit.
 - **Fixed: an account's page cut short choices to a letter or three dots**, such
   as Disabled under **Save a copy of sent mail in**, on a desktop too.
+- **Fixed: more Settings pages were wider than a phone at large text** (#728),
+  which cut off their close button, and squeezed titles to a letter a line.
+  Every page now fits 360 pixels at 150% text in all languages. Wide values and
+  buttons go under their title, and long titles, button words and toolbar
+  buttons' names wrap.
 
 ## 2.4.0 — 2026-12-31
 

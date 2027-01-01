@@ -146,6 +146,7 @@ impl Preferences {
         };
         view.ready.set(ready);
         self.init = Some(init);
+        crate::ui::tight::fit(&page);
         // In the stack hidden, until `show_only` shows it.
         page.set_visible(false);
         stack.add_named(&page, Some(id));

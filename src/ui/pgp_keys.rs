@@ -239,6 +239,7 @@ impl Component for PgpKeys {
                                 connect_clicked => PgpKeysInput::Fetch,
                             },
                         },
+                        #[name = "search_line"]
                         gtk::Box {
                             set_spacing: 6,
                             set_margin_bottom: 12,
@@ -249,6 +250,7 @@ impl Component for PgpKeys {
                                     sender.input(PgpKeysInput::SearchOthers(e.text().to_string()));
                                 },
                             },
+                            #[name = "show_filter"]
                             gtk::DropDown {
                                 set_valign: gtk::Align::Center,
                                 set_model: Some(&KeyShow::choices()),
@@ -347,6 +349,7 @@ impl Component for PgpKeys {
             }
             widgets.page_bin.add_breakpoint(narrow);
         }
+        crate::ui::tight::stack_line(&widgets.search_line, &widgets.show_filter);
 
         // The composer and the reader change what this page lists while the
         // Settings window sits hidden, so each visit reads it again.
@@ -503,6 +506,14 @@ impl Component for PgpKeys {
                     self.show_keys(own, others, &sender);
                     self.show_accepted(accepted, &sender);
                     self.show_extra(extra, &sender);
+                    for list in [
+                        &self.own_list,
+                        &self.others_list,
+                        &self.accepted_list,
+                        &self.smime_list,
+                    ] {
+                        crate::ui::tight::fit(list);
+                    }
                 }
                 return;
             }
