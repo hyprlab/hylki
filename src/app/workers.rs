@@ -315,6 +315,7 @@ impl AppModel {
     /// Spawn one worker per configured account (or a single mock worker when no
     /// account is configured).
     fn spawn_workers(&mut self, sender: &ComponentSender<Self>) {
+        self.id_owners = self.config.iter().map(|c| c.email.clone()).collect();
         self.message_list
             .emit(MessageListInput::SetOwnAddresses(self.own_addresses()));
         // account_id is the config index + 1 (a load-bearing invariant), so we keep
@@ -375,6 +376,7 @@ impl AppModel {
     /// Tear down all workers and reconnect from the current config.
     pub(super) fn reconnect_all(&mut self, sender: &ComponentSender<Self>) {
         self.workers.clear();
+        self.follow_account_ids();
         // What the workers dropped here have yet to say goes unheard.
         self.worker_generation += 1;
         self.folders.clear();
@@ -401,8 +403,8 @@ impl AppModel {
         // Without this the list stayed empty until another folder was
         // clicked and the first one clicked again.
         self.sidebar.emit(SidebarInput::Reannounce);
-        // Account ids can shift with the accounts changed: what is left of a
-        // sweeping change is not sent on to whoever holds its id now.
+        // What is left of a sweeping change stays undone: the chunks the old
+        // workers hold are never answered for.
         self.drop_sweeps();
         self.unified_boot_requested.clear();
         self.claim_cached_accounts();
@@ -411,6 +413,8 @@ impl AppModel {
         self.list_accounts_from_cache();
         self.rebuild_sidebar();
         self.spawn_workers(sender);
+        self.stop_cut_off_transfers();
+        self.stop_cut_off_import(sender);
     }
 
     /// Spin the header's Refresh while any account syncs (the rail's own

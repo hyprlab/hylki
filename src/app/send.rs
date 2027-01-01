@@ -277,6 +277,15 @@ impl AppModel {
             (o.account_id, o.message.clone(), o.sent_path.clone())
         };
         let (account_id, message, sent_path) = request;
+        // Its account was removed or switched off during the delay: nothing
+        // would ever answer for it. Its copy is in the account's Outbox.
+        if !self.workers.contains_key(&account_id) {
+            self.self_sender.emit(AppMsg::SendDone {
+                ticket,
+                sent: false,
+            });
+            return;
+        }
         self.send_to(
             account_id,
             MailRequest::Send {
