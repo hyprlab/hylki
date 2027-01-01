@@ -73,6 +73,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.4.1" date="2027-01-01">
+      <description>
+        <p>Fixes for mail that could go to the wrong place. Move To and a drop on a folder move only the mail you selected, and removing an account no longer makes moves, Undo or open windows act on another account's mail. Typing in a new message no longer runs the message list's shortcuts.</p>
+      </description>
+    </release>
     <release version="2.4.0" date="2026-12-31">
       <description>
         <p>Invite people from an event and see their answers on it, color events in Google calendars, and group the message list by sender. Contacts of online accounts sync without Evolution, a PDF attachment is previewed whole, and filters can be put in order, run with a key and move mail into another account. Fixes big deletes on Yahoo and AOL and the names of Outlook contacts.</p>

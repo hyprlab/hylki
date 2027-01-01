@@ -12,9 +12,6 @@
   Garber). New Message and mailto: links opened the composer behind the list.
   It now opens over the list with the cursor in it, and the list comes back
   when the message is sent, saved or canceled.
-- **Fixed: typing in a new message could archive or delete mail.** When a new
-  message or a mailto: link took the place of one being written, the message
-  list took the keyboard back and the letters typed next ran as its shortcuts.
 - **Fixed: messages were cut off at a phone's edge until one with remote
   content had been opened** (#728, PR #925 by Pascal Garber), in languages with
   longer labels than English.
@@ -64,6 +61,12 @@
   Every page now fits 360 pixels at 150% text in all languages. Wide values and
   buttons go under their title, and long titles, button words and toolbar
   buttons' names wrap.
+
+## 2.4.1 — 2027-01-01
+
+- **Fixed: typing in a new message could archive or delete mail.** When a new
+  message or a mailto: link took the place of one being written, the message
+  list took the keyboard back and the letters typed next ran as its shortcuts.
 - **Fixed: Move To and a drop on a folder could move other mail than the
   selected** (#931, reported by Dandiccf). When another folder of the account
   had been opened and held a message with the same number on the server, that
