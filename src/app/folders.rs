@@ -1,7 +1,7 @@
 //! Folder lists: special-folder roles, where sent copies go, unread counts
 //! across a re-listing, and keys that follow a renamed folder.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 
 use relm4::prelude::*;
 
@@ -12,11 +12,48 @@ use crate::ui::notifications::NotifyInput;
 use crate::ui::sidebar::SidebarInput;
 use crate::worker::MailRequest;
 
+use super::conversation::BodyKey;
 use super::events_folders::renumber;
 use super::hierarchy::follow_rename;
 use super::model::AppModel;
 use super::sidebar::folder_key;
 use super::undo::UndoStep;
+
+/// A message to move, as the list and the reader name it: its account,
+/// folder, UID, and the id it goes by there.
+pub(super) type MoveItem = (u32, u32, u32, u32);
+
+/// The rows of `items` among the lists held for each (account, folder), by
+/// account, folder and UID. Each comes from its own folder: a UID names a
+/// different message in every folder, and a look by account and UID alone
+/// moved mail nobody had selected (#931). A row takes the id its item has,
+/// which for a conversation's card from another folder is not the list's.
+///
+/// One pass over each folder: one a message held the window for minutes
+/// when thousands were dragged.
+fn rows_of<'a>(
+    items: &[MoveItem],
+    lists: impl Fn(&(u32, u32)) -> [Option<&'a [Message]>; 2],
+) -> HashMap<BodyKey, Message> {
+    let mut wanted: HashMap<(u32, u32), HashMap<u32, u32>> = HashMap::new();
+    for &(account_id, folder_id, uid, id) in items {
+        wanted
+            .entry((account_id, folder_id))
+            .or_default()
+            .insert(uid, id);
+    }
+    let mut out = HashMap::with_capacity(items.len());
+    for (folder, uids) in &wanted {
+        for m in lists(folder).into_iter().flatten().flatten() {
+            let Some(&id) = uids.get(&m.uid) else {
+                continue;
+            };
+            out.entry((folder.0, folder.1, m.uid))
+                .or_insert_with(|| Message { id, ..m.clone() });
+        }
+    }
+    out
+}
 
 /// Apply an account's manual special-folder assignments (#82) over the
 /// auto-detected kinds (see [`crate::models::assign_folder_roles`]), then
@@ -437,7 +474,9 @@ impl AppModel {
                 }
             }
         }
-        self.renumber_lists(account_id, &ids);
+        if self.renumber_lists(account_id, &ids) {
+            self.refresh_list_display();
+        }
     }
 
     /// The shared optimistic machinery behind both folder moves and renames:
@@ -658,45 +697,13 @@ impl AppModel {
         self.hierarchy(account_id)?.child("", leaf)
     }
 
-    /// Find a cached message by (account, id) for drag-and-drop moves.
-    pub(super) fn find_cached_message(&self, account_id: u32, id: u32) -> Option<Message> {
-        for ((aid, _), msgs) in self.message_cache.iter() {
-            if *aid == account_id {
-                if let Some(m) = msgs.iter().find(|m| m.id == id) {
-                    return Some(m.clone());
-                }
-            }
-        }
-        self.unified_slices
-            .iter()
-            .filter(|((a, _), _)| *a == account_id)
-            .flat_map(|(_, msgs)| msgs.iter())
-            .find(|m| m.id == id)
-            .cloned()
-    }
-
-    /// [`find_cached_message`](Self::find_cached_message) for many messages:
-    /// one pass over the caches, where one a message held the window for
-    /// minutes when thousands were dragged.
-    pub(super) fn find_cached_messages(
-        &self,
-        keys: &HashSet<(u32, u32)>,
-    ) -> HashMap<(u32, u32), Message> {
-        let accounts: HashSet<u32> = keys.iter().map(|k| k.0).collect();
-        let mut out = HashMap::with_capacity(keys.len());
-        let cached = self.message_cache.iter().map(|(k, l)| (k, &**l));
-        for ((account_id, _), msgs) in cached.chain(self.unified_slices.iter()) {
-            if !accounts.contains(account_id) {
-                continue;
-            }
-            for m in msgs {
-                let key = (*account_id, m.id);
-                if keys.contains(&key) {
-                    out.entry(key).or_insert_with(|| m.clone());
-                }
-            }
-        }
-        out
+    /// The held rows of messages named by [`MoveItem`]: see [`rows_of`].
+    pub(super) fn held_rows(&self, items: &[MoveItem]) -> HashMap<BodyKey, Message> {
+        rows_of(items, |key| {
+            let cached = self.message_cache.get(key).map(|c| &***c);
+            let slice = self.unified_slices.get(key).map(Vec::as_slice);
+            [cached, slice]
+        })
     }
 
     /// The IMAP folder path a message lives in (its account's folder by id).
@@ -758,6 +765,26 @@ mod tests {
             total: 0,
             childless: false,
         }
+    }
+
+    /// #931: the Inbox, Sent and Archive each hold UIDs 1 to 3, and a move
+    /// of the Inbox's takes the Inbox's.
+    #[test]
+    fn a_row_is_looked_up_in_its_own_folder() {
+        use crate::app::test_support::msg;
+        let lists: HashMap<(u32, u32), Vec<Message>> = [(1, 1), (1, 3), (1, 4), (2, 1)]
+            .into_iter()
+            .map(|(a, f)| ((a, f), (1..=3).map(|uid| msg(a, f, uid)).collect()))
+            .collect();
+        // The third is a conversation's card, under an id of its own.
+        let items = [(1, 1, 1, 1), (1, 1, 2, 2), (1, 3, 1, 900), (1, 5, 1, 1)];
+        let rows = rows_of(&items, |k| [None, lists.get(k).map(Vec::as_slice)]);
+        let at = |a, f, uid| rows.get(&(a, f, uid)).map(|m| (m.folder_id, m.uid, m.id));
+        assert_eq!(at(1, 1, 1), Some((1, 1, 1)));
+        assert_eq!(at(1, 1, 2), Some((1, 2, 2)));
+        assert_eq!(at(1, 3, 1), Some((3, 1, 900)));
+        assert_eq!(at(1, 5, 1), None, "its folder holds no such row");
+        assert_eq!(rows.len(), 3);
     }
 
     #[test]
