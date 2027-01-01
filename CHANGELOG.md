@@ -47,6 +47,9 @@
 - **Fixed: the welcome wizard was wider than a phone** (#728, PR #927 by Pascal
   Garber), so the right side of every page and its close button were cut off. It
   fits at large text too.
+- **Fixed: large text cut off the date above a message on a phone** (#728), and
+  could put the Unsubscribe button over the words beside it. The date now goes
+  under the recipients and the button under its text where they do not fit.
 
 ## 2.4.0 — 2026-12-31
 
