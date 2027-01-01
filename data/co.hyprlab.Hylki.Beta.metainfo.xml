@@ -63,6 +63,11 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="2.5.0-beta.1" date="2027-01-01" type="development">
+      <description>
+        <p>Hylki fits a phone: new messages show, Send stays on screen, and the calendar, the welcome wizard and every page of Settings keep to the width of the screen, with large text too. Move To moves only the mail you selected, and removing an account no longer makes moves, Undo or open windows act on another account's mail.</p>
+      </description>
+    </release>
     <release version="2.4.0-beta.7" date="2026-12-31" type="development">
       <description>
         <p>Mail with attachments is downloaded once instead of twice. A custom sign-in reaches Microsoft 365 over IMAP, a touchpad swipe turns one month at a time in the calendar, and the attachment reminder knows more German words and five more languages. Its words and the ones added to the spell checker are now lists in Settings.</p>
