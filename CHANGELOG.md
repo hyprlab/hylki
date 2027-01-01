@@ -33,6 +33,9 @@
   button, the New Event form and the window's close button were cut off. The
   arrows now sit beside the title there, a narrow week names all its days the
   same way, and the Task Panel button, which did nothing on a phone, is gone.
+- **Fixed: large text drew the window past a phone's edge** (#728, PR #928 by
+  Pascal Garber). At a text size of 150% the closed sidebar still asked for more
+  width than the screen has, so New Message and the close button were cut off.
 
 ## 2.4.0 — 2026-12-31
 

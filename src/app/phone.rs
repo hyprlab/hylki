@@ -37,6 +37,9 @@ pub(super) const PHONE_HEIGHT: i32 = 294;
 /// The reader's floor in the phone layout. Under the window's, so a border
 /// or the split's handle never pushes it past the edge.
 const PHONE_PANE_WIDTH: i32 = 320;
+/// The widest the sidebar's drawer opens: some of the page beneath it stays
+/// in sight, to tap and close it.
+pub(super) const PHONE_DRAWER_WIDTH: f64 = 320.0;
 
 /// The class of a window other than the main one at a phone's width: its
 /// switches are GNOME's size (see styles.css). Not the main window's own
