@@ -94,7 +94,8 @@
   the copy changes.
 
 - **Translations:** German (PR #923 by Samuel Edlmeier), 3381 of 3385 strings
-  translated; French (PR #936 by frenchy82), 3381 of 3385.
+  translated; French (PR #936 by frenchy82), 3381 of 3385, with
+  the search box in Settings → Filters reworded.
 - **Fixed: typing in a new message could archive or delete mail on a phone**
   (#728, PR #934 by Pascal Garber), or in any narrow window. While the composer
   opened, took another's place or changed its layout, the letters typed ran as

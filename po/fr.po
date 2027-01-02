@@ -10933,7 +10933,7 @@ msgid "{folder} in {account}"
 msgstr "{folder} dans {account}"
 
 msgid "Search filters"
-msgstr "Filtres de recherche"
+msgstr "Rechercher des filtres"
 
 msgid ""
 "Filters run on each Inbox as it syncs. The first one that moves or deletes a "
