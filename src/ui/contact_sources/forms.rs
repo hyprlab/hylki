@@ -1,7 +1,7 @@
 //! The widgets the pages are built from: headers, the name and books
 //! groups, and the CardDAV and LDAP forms.
 
-use std::cell::Cell;
+use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -54,12 +54,46 @@ fn given_name(typed: &str, own: &str) -> Option<String> {
     (!typed.is_empty() && typed != own).then(|| typed.to_string())
 }
 
+/// Keeps the name typed in a row, if it is not kept yet.
+pub(super) type KeepName = Rc<dyn Fn()>;
+
+/// Keep what is typed in `row` as the name of `id` in Hylki: by its apply
+/// button or Return, and by the page's Save, which calls what this returns
+/// (#935).
+fn keeps_name(
+    row: &adw::EntryRow,
+    id: &str,
+    own: &str,
+    sender: relm4::Sender<ContactSourcesInput>,
+) -> KeepName {
+    row.set_show_apply_button(true);
+    let kept = RefCell::new(row.text().to_string());
+    let (id, own, typed_in) = (id.to_string(), own.to_string(), row.downgrade());
+    let keep: KeepName = Rc::new(move || {
+        let Some(row) = typed_in.upgrade() else {
+            return;
+        };
+        let typed = row.text().to_string();
+        if *kept.borrow() == typed {
+            return;
+        }
+        let _ = sender.send(ContactSourcesInput::Rename {
+            id: id.clone(),
+            name: given_name(&typed, &own),
+        });
+        kept.replace(typed);
+    });
+    let apply = keep.clone();
+    row.connect_apply(move |_| apply());
+    keep
+}
+
 /// The name the account goes by in Hylki: here, and under its address
 /// books in Contacts. GNOME and Evolution keep theirs.
 pub(super) fn name_group(
     source: &Source,
     sender: relm4::Sender<ContactSourcesInput>,
-) -> adw::PreferencesGroup {
+) -> (adw::PreferencesGroup, KeepName) {
     let group = adw::PreferencesGroup::new();
     let own = [("own", source.own_title.as_str())];
     // No other app shows an account Hylki syncs itself.
@@ -78,16 +112,9 @@ pub(super) fn name_group(
     let row = adw::EntryRow::new();
     row.set_title(&i18n("Name"));
     row.set_text(&source.title);
-    row.set_show_apply_button(true);
-    let (s, id, own) = (sender, source.id.clone(), source.own_title.clone());
-    row.connect_apply(move |r| {
-        let _ = s.send(ContactSourcesInput::Rename {
-            id: id.clone(),
-            name: given_name(&r.text(), &own),
-        });
-    });
+    let keep = keeps_name(&row, &source.id, &source.own_title, sender);
     group.add(&row);
-    group
+    (group, keep)
 }
 
 /// A source's address books, each with its name in Hylki and its own
@@ -95,7 +122,8 @@ pub(super) fn name_group(
 pub(super) fn books_group(
     source: &Source,
     sender: relm4::Sender<ContactSourcesInput>,
-) -> adw::PreferencesGroup {
+) -> (adw::PreferencesGroup, Vec<KeepName>) {
+    let mut names = Vec::new();
     let group = adw::PreferencesGroup::new();
     group.set_title(&i18n("Address books"));
     group.set_description(Some(&i18n(
@@ -105,14 +133,7 @@ pub(super) fn books_group(
         let row = adw::EntryRow::new();
         row.set_title(&gtk::glib::markup_escape_text(&book.name));
         row.set_text(book.shown());
-        row.set_show_apply_button(true);
-        let (s, uid, own) = (sender.clone(), book.uid.clone(), book.name.clone());
-        row.connect_apply(move |r| {
-            let _ = s.send(ContactSourcesInput::Rename {
-                id: uid.clone(),
-                name: given_name(&r.text(), &own),
-            });
-        });
+        names.push(keeps_name(&row, &book.uid, &book.name, sender.clone()));
         let switch = gtk::Switch::new();
         switch.set_valign(gtk::Align::Center);
         switch.set_active(book.on);
@@ -132,7 +153,7 @@ pub(super) fn books_group(
         row.add_suffix(&switch);
         group.add(&row);
     }
-    group
+    (group, names)
 }
 
 /// The add page's dropdown of what can be added, with its mark.

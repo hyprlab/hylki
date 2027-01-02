@@ -99,6 +99,10 @@
   (#728, PR #934 by Pascal Garber), or in any narrow window. While the composer
   opened, took another's place or changed its layout, the letters typed ran as
   shortcuts. They no longer do, and one that opens keeps the cursor.
+- **Fixed: a new name for an address book was lost on Save** (#935, reported by
+  MalteKiefer). On an account's page in Settings → Contacts, a name typed for the
+  account or one of its address books was only kept after Return or the row's
+  apply button. Save now keeps it too.
 
 ## 2.4.1 — 2027-01-01
 

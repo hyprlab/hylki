@@ -186,7 +186,9 @@ impl ContactSources {
         self.remove_btn.set_visible(removable);
         let page = gtk::Box::new(gtk::Orientation::Vertical, 24);
         page.append(&source_header(&source));
-        page.append(&name_group(&source, sender.input_sender().clone()));
+        let (group, name) = name_group(&source, sender.input_sender().clone());
+        page.append(&group);
+        let mut names = vec![name];
         if let Some(why) = &source.paused {
             let note = adw::PreferencesGroup::new();
             note.set_description(Some(why));
@@ -224,12 +226,24 @@ impl ContactSources {
             }
             Kind::Other => None,
         };
-        if let Some((widget, save)) = form {
+        let save = form.map(|(widget, save)| {
             page.append(&widget);
-            *self.save_action.borrow_mut() = Some(save);
-        }
+            save
+        });
         if !source.books.is_empty() {
-            page.append(&books_group(&source, sender.input_sender().clone()));
+            let (group, books) = books_group(&source, sender.input_sender().clone());
+            page.append(&group);
+            names.extend(books);
+        }
+        if let Some(save) = save {
+            // Save closes the page, so it keeps the names typed on it too.
+            *self.save_action.borrow_mut() = Some(Rc::new(move || {
+                let saved = save();
+                if saved {
+                    names.iter().for_each(|keep| keep());
+                }
+                saved
+            }));
         }
         self.save_btn
             .set_visible(self.save_action.borrow().is_some());
