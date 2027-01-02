@@ -73,6 +73,11 @@
   Searching the text of messages for 银行 found it only at the start of a
   sentence, not in 您的银行账户. Mail already downloaded is gone through again
   in the background after the update, newest first.
+- **Choose who keeps a new CardDAV account** (#932, asked for by MalteKiefer).
+  **Add Address Book…** has a **Kept by** row where Evolution Data Server is
+  installed. With Evolution Data Server, as before, GNOME Contacts and Evolution
+  show the address books too. With Hylki no other app does, and the account has
+  no calendars.
 - **Fixed: photos of iCloud contacts were missing** (#932, reported by
   MalteKiefer), in Contacts and as sender pictures, where Evolution Data Server
   3.61.1 or later keeps the account. It leaves out photos that are on another

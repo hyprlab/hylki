@@ -1,6 +1,7 @@
 //! The widgets the pages are built from: headers, the name and books
 //! groups, and the CardDAV and LDAP forms.
 
+use std::cell::Cell;
 use std::rc::Rc;
 
 use adw::prelude::*;
@@ -159,6 +160,50 @@ pub(super) fn kind_picker(
     b.upcast()
 }
 
+/// Who keeps the account: chosen for a new one (#932), told for one that is
+/// there. `None` without Evolution Data Server, which leaves no choice.
+fn keeper_row(account: &Account) -> Option<adw::ComboRow> {
+    if !crate::contacts::eds_present() {
+        return None;
+    }
+    let row = adw::ComboRow::new();
+    row.set_title(&i18n("Kept by"));
+    // The list keeps its tick on the one chosen.
+    row.set_list_factory(row.factory().as_ref());
+    row.set_factory(Some(&crate::ui::tight::value_factory(None)));
+    row.set_model(Some(&gtk::StringList::new(&[
+        &i18n("Evolution Data Server"),
+        &i18n("Hylki"),
+    ])));
+    row.set_selected(u32::from(account.own));
+    row.set_sensitive(account.uid.is_empty());
+    let tell = |row: &adw::ComboRow| {
+        row.set_subtitle(&match kept_here(row) {
+            true => i18n("No other app shows it."),
+            false => i18n("GNOME Contacts and Evolution show it too."),
+        });
+    };
+    tell(&row);
+    row.connect_selected_notify(tell);
+    Some(row)
+}
+
+/// Whether the choice in [`keeper_row`] is Hylki.
+fn kept_here(row: &adw::ComboRow) -> bool {
+    row.selected() == 1
+}
+
+/// The Calendars switch of an account Hylki keeps (`own`) is off and stays
+/// so: only Evolution Data Server syncs calendars.
+fn follow_keeper(calendars: &adw::SwitchRow, own: bool, on: bool) {
+    calendars.set_subtitle(&match own {
+        true => i18n("Online calendars need Evolution Data Server."),
+        false => i18n("Its calendars show in Calendar."),
+    });
+    calendars.set_sensitive(!own);
+    calendars.set_active(on && !own);
+}
+
 /// The CardDAV form: a new account for the add page's `kind`, or the
 /// account itself; and what Save does with it.
 pub(super) fn carddav_form(
@@ -191,12 +236,19 @@ pub(super) fn carddav_form(
     // The same account's calendars (#715), which EDS finds on the server.
     let calendars = adw::SwitchRow::new();
     calendars.set_title(&i18n("Calendars"));
-    if account.own {
-        calendars.set_subtitle(&i18n("Online calendars need Evolution Data Server."));
-        calendars.set_sensitive(false);
-    } else {
-        calendars.set_subtitle(&i18n("Its calendars show in Calendar."));
-        calendars.set_active(account.calendars);
+    let keeper = keeper_row(&account);
+    follow_keeper(&calendars, account.own, account.calendars);
+    if let Some(row) = &keeper {
+        // What was chosen for the calendars comes back with Evolution.
+        let (calendars, chosen) = (calendars.clone(), Cell::new(account.calendars));
+        row.connect_selected_notify(move |row| {
+            let own = kept_here(row);
+            if own {
+                chosen.set(calendars.is_active());
+            }
+            follow_keeper(&calendars, own, chosen.get());
+        });
+        server.add(row);
     }
     server.add(&calendars);
 
@@ -277,6 +329,9 @@ pub(super) fn carddav_form(
         a.url = address;
         a.user = user.text().trim().to_string();
         a.calendars = calendars.is_active();
+        if let Some(row) = keeper.as_ref().filter(|_| new) {
+            a.own = kept_here(row);
+        }
         let _ = sender.send(ContactSourcesInput::SaveCardDav {
             account: a,
             password: pass.text().to_string(),

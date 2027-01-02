@@ -1301,11 +1301,18 @@ form asks for:
 - **Username** and **Password**. A service that signs in with two steps
   wants an app password made for Hylki: iCloud, Fastmail, and Nextcloud with
   two-factor sign-in among them.
+- **Kept by**: who signs in and syncs the address books. Evolution Data Server
+  is chosen to begin with, and then GNOME Contacts and Evolution show them too.
+  With Hylki no other app does, and there are no calendars, which need
+  Evolution Data Server. An account stays with whoever it was added to: to
+  change that, remove it and add it again. The choice is there only where
+  Evolution Data Server is.
 - **Calendars**, on by default: the account's calendars are kept too, over
   CalDAV, and show in [Calendar](#calendar). iCloud, Fastmail and Yahoo keep
   calendars on a server of their own, which Hylki fills in; on other servers
   Evolution Data Server finds them on the same one. Without Evolution Data
-  Server the switch is greyed out: online calendars need it.
+  Server, or with the account kept by Hylki, the switch is greyed out: online
+  calendars need it.
 
 Saving looks for the address books and says how many it found, or why it
 found none (a password the server refused, a server it could not reach). The
@@ -1318,7 +1325,9 @@ Google and Microsoft 365 address books are added in GNOME Online Accounts
 instead, which **Add Address Book…** points to: Google takes no password over
 CardDAV, and Microsoft 365 has no CardDAV.
 
-Where Evolution Data Server is installed it keeps the account. It is the
+Where Evolution Data Server is installed it keeps the account, unless **Kept
+by** is set to Hylki, which then syncs it as it does [without
+Evolution](#address-books-without-evolution). Evolution Data Server is the
 service GNOME Contacts and Evolution keep their address books in, and an
 account is one of Evolution's own collection accounts there: one set up in
 Evolution is listed here as well, and one added here shows in Evolution and
