@@ -13,7 +13,6 @@ use std::sync::Arc;
 use relm4::prelude::*;
 
 use super::data::Undo;
-use super::organizer::is_guest;
 use super::{CalendarOutput, CalendarPage};
 use crate::calendar::answer::{self, Answer};
 use crate::calendar::edit::{Change, Scope};
@@ -49,7 +48,7 @@ impl CalendarPage {
             && self.backend == Backend::Eds
             && cal.kind == CalKind::Remote
             && !crate::calendar::server_invites(&cal.uid)
-            && is_guest(m, Some(cal), &self.ctx.borrow().me)
+            && self.is_guest(m, &cal.uid)
     }
 
     /// Whether an answer for `occ` over `scope` has to be given to each

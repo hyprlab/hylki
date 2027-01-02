@@ -17,7 +17,7 @@ use super::online::Saving;
 use super::quick::{self, NewEvent};
 use super::side::SideAct;
 use super::{find_occ, CalendarInput, CalendarOutput, CalendarPage};
-use crate::calendar::answer;
+use crate::calendar::{answer, copy};
 use crate::calendar::edit::{self, Change, Draft, Scope, Span};
 use crate::calendar::model::{Comp, Occ, OccKey};
 use crate::calendar::prefs::View;
@@ -450,11 +450,17 @@ impl CalendarPage {
     pub(super) fn apply_edit(&mut self, occ: &Occ, master: Option<Arc<Comp>>, draft: &Draft, scope: Scope, sender: &ComponentSender<Self>) {
         let cal = occ.key.calendar.clone();
         let (draft, _) = &self.asking_again(occ, master.as_deref(), draft, scope);
+        let copied = self.is_guest(&occ.comp, &cal) && self.cal(&cal).is_some_and(|c| c.address.is_none());
         let Some(l) = self.loaded.get_mut(&cal) else {
             return;
         };
         let before = store::whole(&l.book, &occ.key.uid);
-        let changes = edit::edit(occ, master.as_deref(), draft, scope, &mut l.zones);
+        let mut changes = edit::edit(occ, master.as_deref(), draft, scope, &mut l.zones);
+        // A series split in two has a new name, which only the mark ties to
+        // the meeting it is a copy of.
+        if copied {
+            copy::mark_changes(&mut changes);
+        }
         let mut undo = vec![Change::Remove { uid: occ.key.uid.clone() }];
         undo.extend(before.into_iter().map(Change::Create));
         // A split series made a new one, which undoing removes.
@@ -474,6 +480,8 @@ impl CalendarPage {
     pub(super) fn move_calendar(&mut self, occ: &Occ, draft: &Draft, from: &str, to: &str, sender: &ComponentSender<Self>) {
         let master = self.master(&occ.key);
         let (draft, moved) = &self.asking_again(occ, master.as_deref(), draft, Scope::All);
+        let copied = self.is_guest(&occ.comp, from);
+        let to_address = self.cal(to).is_some_and(|c| c.address.is_some());
         let Some(l) = self.loaded.get_mut(from) else {
             return;
         };
@@ -499,6 +507,10 @@ impl CalendarPage {
                     None => nodes.push(n),
                 }
             }
+        }
+        // Without an address the new calendar can't tell whose meeting it is.
+        for n in &mut nodes {
+            copy::mark(n, copied && !to_address);
         }
         let uid = occ.key.uid.clone();
         self.write(to, nodes.into_iter().map(Change::Create).collect(), None, sender);
@@ -588,6 +600,7 @@ impl CalendarPage {
             return;
         }
         let cal = occ.key.calendar.clone();
+        let guest = self.is_guest(&occ.comp, &cal);
         let Some(l) = self.loaded.get_mut(&cal) else {
             return;
         };
@@ -595,8 +608,6 @@ impl CalendarPage {
         let changes = edit::remove(occ, master.as_deref(), scope, &mut l.zones);
         let mut undo = vec![Change::Remove { uid: occ.key.uid.clone() }];
         undo.extend(before.iter().cloned().map(Change::Create));
-        let me = self.ctx.borrow().me.clone();
-        let guest = super::organizer::is_guest(&occ.comp, self.cal(&cal), &me);
         let organized = !occ.comp.attendees.is_empty() && !guest && scope == Scope::All;
         self.ctx.borrow_mut().selected = None;
         self.write(&cal, changes, Some(Undo { calendar: cal.clone(), changes: undo, dropped: None }), sender);

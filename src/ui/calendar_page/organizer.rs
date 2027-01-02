@@ -6,8 +6,9 @@
 
 use std::collections::HashMap;
 
+use crate::calendar::copy;
 use crate::calendar::model::Comp;
-use crate::calendar::store::CalInfo;
+use crate::calendar::store::{CalInfo, Loaded};
 use crate::models::InvitePerson;
 
 use super::CalendarPage;
@@ -35,9 +36,9 @@ pub(super) fn organizer_for(senders: &[InvitePerson], cal: Option<&CalInfo>) -> 
 
 /// Whether `comp`, kept in `cal`, is a meeting someone else organizes:
 /// its organizer is not the calendar's own address, or, in a calendar
-/// that has none, not one of the user's. The calendar's address counts
-/// most: the user's other addresses may well invite this one.
-pub(super) fn is_guest(comp: &Comp, cal: Option<&CalInfo>, me: &[String]) -> bool {
+/// that has none, not one of the user's, unless it is a copy. The calendar's
+/// address counts most: the user's other addresses may well invite this one.
+fn is_guest(comp: &Comp, cal: Option<&CalInfo>, me: &[String]) -> bool {
     match cal.and_then(|c| c.address.as_deref()) {
         Some(address) => {
             !comp.attendees.is_empty()
@@ -46,8 +47,20 @@ pub(super) fn is_guest(comp: &Comp, cal: Option<&CalInfo>, me: &[String]) -> boo
                     .as_ref()
                     .is_some_and(|o| !o.email.eq_ignore_ascii_case(address))
         }
-        None => comp.invited(me),
+        None => comp.invited(me) || copy::is_copy(comp),
     }
+}
+
+/// Whether the calendar its organizer's address belongs to, one of `cals`,
+/// has `comp` too: one in a calendar without an address is then a copy,
+/// whether or not it says so (#933).
+fn kept_by_organizer(comp: &Comp, cals: &[CalInfo], loaded: &HashMap<String, Loaded>) -> bool {
+    let Some(org) = comp.organizer.as_ref().filter(|_| !comp.attendees.is_empty()) else {
+        return false;
+    };
+    cals.iter()
+        .filter(|c| c.address.as_deref().is_some_and(|a| a.eq_ignore_ascii_case(&org.email)))
+        .any(|c| loaded.get(&c.uid).is_some_and(|l| l.book.series.contains_key(&comp.uid)))
 }
 
 /// The user's addresses: their mail identities and the addresses their
@@ -64,6 +77,15 @@ pub(super) fn with_calendars(mut me: Vec<String>, cals: &[CalInfo]) -> Vec<Strin
 }
 
 impl CalendarPage {
+    /// Whether `comp`, in the calendar `uid`, is a meeting kept by someone
+    /// else, or by another of the user's calendars: nobody is mailed about
+    /// a change to it.
+    pub(super) fn is_guest(&self, comp: &Comp, uid: &str) -> bool {
+        let cal = self.cal(uid);
+        is_guest(comp, cal, &self.ctx.borrow().me)
+            || cal.is_none_or(|c| c.address.is_none()) && kept_by_organizer(comp, &self.calendars, &self.loaded)
+    }
+
     /// The organizer of a meeting made in the calendar `uid`.
     pub(super) fn organizer(&self, uid: &str) -> Option<InvitePerson> {
         organizer_for(&self.senders, self.calendars.iter().find(|c| c.uid == uid))
@@ -157,5 +179,37 @@ mod tests {
         assert!(!is_guest(&meeting("b@gmail.com"), Some(&cal(Some("b@gmail.com"))), &me));
         assert!(!is_guest(&meeting("a@icloud.com"), Some(&cal(None)), &me));
         assert!(is_guest(&meeting("x@example.com"), Some(&cal(None)), &me));
+    }
+
+    /// #933: a copy of the user's own meeting, in a calendar on this
+    /// computer.
+    #[test]
+    fn a_copy_of_ones_own_meeting_is_a_guests() {
+        let me = ["a@icloud.com".to_string(), "b@gmail.com".to_string()];
+        let mut node = meeting("a@icloud.com").node;
+        copy::mark(&mut node, true);
+        let marked = Comp::read(&node).unwrap();
+        assert!(is_guest(&marked, Some(&cal(None)), &me));
+        // Where the organizer's own calendar has it, it is the meeting.
+        assert!(!is_guest(&marked, Some(&cal(Some("a@icloud.com"))), &me));
+    }
+
+    /// One accepted before copies were marked is known by the meeting in
+    /// the organizer's calendar.
+    #[test]
+    fn a_meeting_the_organizers_calendar_has_is_kept_there() {
+        let m = meeting("a@icloud.com");
+        let held = |address: Option<&str>, uid: &str| {
+            let text = format!("BEGIN:VEVENT\nUID:{uid}\nDTSTART:20261218T150000Z\nEND:VEVENT\n");
+            let l = Loaded {
+                book: crate::calendar::model::Book::read(&[text], &mut Default::default()),
+                ..Default::default()
+            };
+            kept_by_organizer(&m, &[cal(address)], &HashMap::from([("c".to_string(), l)]))
+        };
+        assert!(held(Some("A@iCloud.com"), "m"));
+        assert!(!held(Some("A@iCloud.com"), "other"));
+        assert!(!held(Some("b@gmail.com"), "m"));
+        assert!(!held(None, "m"));
     }
 }

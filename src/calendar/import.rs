@@ -3,9 +3,10 @@
 
 use std::sync::Arc;
 
+use super::copy;
 use super::edit::{new_uid, Change};
 use super::model::{Book, Comp, Occ};
-use super::store::{apply, Backend, CalInfo};
+use super::store::{apply, load, Backend, CalInfo};
 use super::time::Zones;
 use super::tree::Node;
 
@@ -15,6 +16,8 @@ pub(crate) struct IcsFile {
     /// The events, series masters and changed occurrences alike.
     parts: Vec<Node>,
     zones: Vec<Node>,
+    /// An invitation: its meeting is kept by whoever sent it.
+    invitation: bool,
 }
 
 /// One event or series of a file, for showing before it is added.
@@ -31,8 +34,10 @@ impl IcsFile {
         let mut file = IcsFile {
             parts: Vec::new(),
             zones: Vec::new(),
+            invitation: false,
         };
         for node in Node::parse_all(text) {
+            file.invitation |= node.text("METHOD").eq_ignore_ascii_case("REQUEST");
             let parts = if node.name == "VCALENDAR" {
                 node.children
             } else {
@@ -56,6 +61,13 @@ impl IcsFile {
             }
         }
         (!file.parts.is_empty()).then_some(file)
+    }
+
+    /// The same file, known to be an invitation: the mail it came in may be
+    /// all that says so.
+    pub(crate) fn invited(mut self) -> IcsFile {
+        self.invitation = true;
+        self
     }
 
     /// The events, the earliest first, a series once.
@@ -98,8 +110,24 @@ impl IcsFile {
         if backend == Backend::Eds {
             super::eds_cal::add_zones(cal, &self.zones);
         }
-        let changes: Vec<Change> = self.parts.iter().cloned().map(Change::Create).collect();
+        // A calendar with an address tells its own meetings from others'.
+        let parts = if self.invitation && cal.address.is_none() {
+            self.as_copies(&load(backend, cal)?.book)
+        } else {
+            self.parts.clone()
+        };
+        let changes: Vec<Change> = parts.into_iter().map(Change::Create).collect();
         apply(backend, cal, &changes)
+    }
+
+    /// The events as copies of meetings kept elsewhere, but for those
+    /// `there` has as meetings of its own.
+    fn as_copies(&self, there: &Book) -> Vec<Node> {
+        let mut parts = self.parts.clone();
+        for p in &mut parts {
+            copy::mark(p, copy::would_be(there, &p.text("UID")));
+        }
+        parts
     }
 }
 
@@ -119,6 +147,24 @@ mod tests {
         assert_eq!(node.lines, ["UID:a@b", "SUMMARY:Termin", "X-NOTE:kept"]);
         assert_eq!(node.children.len(), 1);
         assert_eq!(node.children[0].text("TRIGGER"), "-PT15M");
+    }
+
+    /// #933: what an invitation adds is a copy, whoever organizes it.
+    #[test]
+    fn an_invitation_adds_copies_but_not_of_what_is_kept_here() {
+        let text = "BEGIN:VCALENDAR\nMETHOD:REQUEST\nBEGIN:VEVENT\nUID:a\nEND:VEVENT\n\
+            BEGIN:VEVENT\nUID:b\nEND:VEVENT\nEND:VCALENDAR\n";
+        let file = IcsFile::read(Backend::Files, text).unwrap();
+        assert!(file.invitation);
+        let here = Book::read(&["BEGIN:VEVENT\nUID:b\nEND:VEVENT\n".to_string()], &mut Zones::default());
+        let marked = |there: &Book| -> Vec<bool> {
+            file.as_copies(there).iter().map(|n| copy::is_copy(&Comp::read(n).unwrap())).collect()
+        };
+        assert_eq!(marked(&Book::default()), [true, true]);
+        assert_eq!(marked(&here), [true, false]);
+        // A calendar saved to a file and read back is the user's own.
+        let saved = IcsFile::read(Backend::Files, &text.replace("METHOD:REQUEST\n", "")).unwrap();
+        assert!(!saved.invitation && saved.invited().invitation);
     }
 
     #[test]

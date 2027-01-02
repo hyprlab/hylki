@@ -121,9 +121,7 @@ impl CalendarPage {
     /// The editor's switch for `draft`: the service's name, and whether the
     /// event has a meeting made here. `None` leaves the switch out.
     pub(super) fn online_choice(&self, draft: &Draft, existing: Option<&Occ>) -> Option<(&'static str, bool)> {
-        let guest = existing.is_some_and(|o| {
-            super::organizer::is_guest(&o.comp, self.cal(&o.key.calendar), &self.ctx.borrow().me)
-        });
+        let guest = existing.is_some_and(|o| self.is_guest(&o.comp, &o.key.calendar));
         if guest {
             return None;
         }
@@ -367,23 +365,24 @@ impl CalendarPage {
     /// Tell the service what changed here about the meetings of the events
     /// in `calendar`, now that the change is written.
     pub(super) fn tell_meetings(&mut self, calendar: &str, sender: &ComponentSender<Self>) {
-        let me = self.ctx.borrow().me.clone();
         for kept in crate::config::load_online_meetings().meetings {
             let all: Vec<&Arc<Comp>> = self.loaded.values().flat_map(|l| users(&l.book, &kept)).collect();
             let Some(uid) = owner(&all).map(|c| c.uid.clone()) else {
                 continue;
             };
-            let cal = self.calendars.iter().find(|c| c.uid == calendar).cloned();
-            let Some(l) = self.loaded.get_mut(calendar) else {
+            let Some(l) = self.loaded.get(calendar) else {
                 return;
             };
             let here = users(&l.book, &kept);
             let Some(comp) = owner(&here).filter(|c| c.uid == uid).cloned() else {
                 continue;
             };
-            if super::organizer::is_guest(&comp, cal.as_ref(), &me) {
+            if self.is_guest(&comp, calendar) {
                 continue;
             }
+            let Some(l) = self.loaded.get_mut(calendar) else {
+                return;
+            };
             let plan = Plan::of(&comp, &mut l.zones);
             if plan == Plan::last(&kept) {
                 continue;

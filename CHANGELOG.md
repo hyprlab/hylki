@@ -85,6 +85,13 @@
   those itself, for accounts already set up too.
 - **Fixed: the password of a CardDAV account set up in Evolution was not found**
   when Hylki took the account over on a computer without Evolution Data Server.
+- **Fixed: changing your own copy of a meeting mailed everyone invited** (#933,
+  reported by Dandiccf). When one of your accounts invited another and the
+  event was accepted into a calendar on this computer, deleting that copy sent
+  a cancellation to all guests, and moving or editing it sent them a new
+  invitation, though the meeting itself had not changed. A meeting you were
+  invited to did the same once moved to a calendar on this computer. Now only
+  the copy changes.
 
 - **Translations:** German (PR #923 by Samuel Edlmeier), 3381 of 3381 strings
   translated.

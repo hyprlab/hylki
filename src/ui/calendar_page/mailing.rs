@@ -4,7 +4,6 @@
 
 use relm4::prelude::*;
 
-use super::organizer::is_guest;
 use super::{CalendarOutput, CalendarPage};
 use crate::calendar::edit::{self, Change, Draft, Scope, Span};
 use crate::calendar::model::{Comp, Occ};
@@ -130,8 +129,7 @@ impl CalendarPage {
     /// can change and organizes, with an address to invite them from.
     pub(super) fn can_invite(&self, occ: &Occ) -> bool {
         let cal = &occ.key.calendar;
-        let ctx = self.ctx.borrow();
-        ctx.can_change(occ) && !is_guest(&occ.comp, self.cal(cal), &ctx.me) && self.organizer(cal).is_some()
+        self.ctx.borrow().can_change(occ) && !self.is_guest(&occ.comp, cal) && self.organizer(cal).is_some()
     }
 
     /// An event in words: its name, when, where and the notes.
@@ -152,7 +150,7 @@ impl CalendarPage {
     pub(super) fn asking_again(&mut self, occ: &Occ, master: Option<&Comp>, draft: &Draft, scope: Scope) -> (Draft, bool) {
         let mut draft = draft.clone();
         let cal = &occ.key.calendar;
-        if is_guest(&occ.comp, self.cal(cal), &self.ctx.borrow().me) {
+        if self.is_guest(&occ.comp, cal) {
             return (draft, false);
         }
         let moved = self
@@ -168,7 +166,7 @@ impl CalendarPage {
     /// The mails `changes` to `occ`, in `calendar`, call for: none for a
     /// meeting someone else organizes.
     pub(super) fn mails_for(&self, calendar: &str, occ: &Occ, master: Option<&Comp>, draft: &Draft, changes: &[Change]) -> Vec<Mailing> {
-        if is_guest(&occ.comp, self.cal(calendar), &self.ctx.borrow().me) {
+        if self.is_guest(&occ.comp, calendar) {
             return Vec::new();
         }
         mailings(occ, master, draft, changes, |d| self.in_words(d))

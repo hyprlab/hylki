@@ -307,6 +307,7 @@ fn add_invite(ics: &str, status: Option<&str>, me: &[String], names: AccountName
     };
     crate::calendar::import::IcsFile::read(backend, &text)
         .ok_or_else(|| i18n("The file holds no events."))?
+        .invited()
         .add_to(backend, cal)?;
     Ok(cal.full_name())
 }

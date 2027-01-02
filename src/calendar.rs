@@ -8,6 +8,7 @@
 
 pub(crate) mod accounts;
 pub(crate) mod answer;
+pub(crate) mod copy;
 mod demo;
 mod eds;
 mod eds_cal;
