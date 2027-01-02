@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Kept on this computer"
+msgstr ""
+
+msgid "Switched off, a calendar is gone from the calendar's list too."
+msgstr ""
+
+msgid "Shown from {place}"
+msgstr ""
+
 msgid "Add Account"
 msgstr ""
 

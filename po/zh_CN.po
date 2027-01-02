@@ -6004,14 +6004,26 @@ msgstr "使用此地址簿"
 msgid "Address book"
 msgstr "地址簿"
 
-msgid "Server"
-msgstr "服务器"
+msgid "Kept by"
+msgstr "保存于"
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "其日历会显示在“日历”中。"
+
+msgid "Server"
+msgstr "服务器"
 
 msgid "Sign-in"
 msgstr "登录"
@@ -7681,9 +7693,6 @@ msgstr "Sequoia 证书库"
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr "保存于"
 
 msgid "User IDs"
 msgstr "用户 ID"

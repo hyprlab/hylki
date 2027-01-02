@@ -13,6 +13,15 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "gpgsm was not found. Install it to sign and encrypt mail with S/MIME."
+msgstr ""
+
+msgid "No certificate of your own"
+msgstr ""
+
+msgid "Import one with gpgsm --import."
+msgstr ""
+
 msgid "Other People’s Certificates"
 msgstr ""
 
@@ -311,15 +320,4 @@ msgid "The picture could not be read."
 msgstr ""
 
 msgid "Could Not Print"
-msgstr ""
-
-msgid "Remove Link"
-msgstr ""
-
-msgid "Could not read the task lists: {e}"
-msgstr ""
-
-#. Never narrower than All Tasks: the panel is held wide enough for it
-#. and every button beside it, and a longer name shortens instead.
-msgid "All Tasks"
 msgstr ""

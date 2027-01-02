@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Remove Key"
+msgstr ""
+
+msgid "Replace"
+msgstr ""
+
+msgid "{key} is already the key for “{action}”. Press Return to replace it, or press another key."
+msgstr ""
+
 msgid "Restore the Default Shortcuts?"
 msgstr ""
 
@@ -313,13 +322,4 @@ msgid "Show Error"
 msgstr ""
 
 msgid "Downloads"
-msgstr ""
-
-msgid "Music"
-msgstr ""
-
-msgid "Videos"
-msgstr ""
-
-msgid "Projects"
 msgstr ""

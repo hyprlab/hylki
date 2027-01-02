@@ -6407,14 +6407,26 @@ msgstr "Používat tento adresář"
 msgid "Address book"
 msgstr "Adresář"
 
-msgid "Server"
-msgstr "Server"
+msgid "Kept by"
+msgstr "Uloženo v"
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "Jeho kalendáře se zobrazují v Kalendáři."
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Sign-in"
 msgstr "Přihlášení"
@@ -8198,9 +8210,6 @@ msgstr "Úložiště certifikátů Sequoia"
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr "Uloženo v"
 
 msgid "User IDs"
 msgstr "Uživatelská ID"

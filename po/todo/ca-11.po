@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Mark as unread from this message on"
+msgstr ""
+
+msgid "Show the plain text or the formatted text"
+msgstr ""
+
+msgid "Load remote content"
+msgstr ""
+
+msgid "Apply filters to the folder or the selected messages"
+msgstr ""
+
 msgid "Preview before printing"
 msgstr ""
 
@@ -319,16 +331,4 @@ msgid "{name} asked for a read receipt."
 msgstr ""
 
 msgid "{name} asked for a read receipt, to be sent to {addr}."
-msgstr ""
-
-msgid "Send Receipt"
-msgstr ""
-
-msgid "Tells the sender you opened this message"
-msgstr ""
-
-msgid "Ignore"
-msgstr ""
-
-msgid "Sends nothing and stops asking"
 msgstr ""

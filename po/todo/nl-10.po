@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Music"
+msgstr ""
+
+msgid "Videos"
+msgstr ""
+
+msgid "Projects"
+msgstr ""
+
 msgid "Envelope"
 msgstr ""
 
@@ -325,13 +334,4 @@ msgid "Encrypt when possible"
 msgstr ""
 
 msgid "When every recipient has a certificate."
-msgstr ""
-
-msgid "Certificates come with signed mail. An organization’s LDAP directory can have more, for example at {address}. It is told the addresses you write to."
-msgstr ""
-
-msgid "Certificate directory"
-msgstr ""
-
-msgid "Display name"
 msgstr ""

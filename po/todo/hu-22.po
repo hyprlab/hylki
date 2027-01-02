@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Suggest only from this account"
+msgstr ""
+
+msgid "Suggestions come from the directory and this account’s mail only."
+msgstr ""
+
+msgid "Show sensitivity label names"
+msgstr ""
+
 msgid "Shows a label’s name when a message gives only its ID."
 msgstr ""
 
@@ -312,13 +321,4 @@ msgid "Off shows the icons alone."
 msgstr ""
 
 msgid "Show Light / Dark Mode switch"
-msgstr ""
-
-msgid "Shown in the message header and the composer."
-msgstr ""
-
-msgid "Fonts and Colors"
-msgstr ""
-
-msgid "The font below replaces the sender’s."
 msgstr ""

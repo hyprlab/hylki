@@ -14,6 +14,19 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "No message here passes the filters."
+msgstr ""
+
+#. The scope button beside it says where it looks.
+msgid "Search…"
+msgstr ""
+
+msgid "Searching the server…"
+msgstr ""
+
+msgid "Has Attachments"
+msgstr ""
+
 msgid "Addressed to Me"
 msgstr ""
 
@@ -320,16 +333,4 @@ msgid "Offline: there is no network connection, so mail is not being checked or 
 msgstr ""
 
 msgid "Wrong passphrase. Try again."
-msgstr ""
-
-msgid "Enter the passphrase of your key to decrypt this message."
-msgstr ""
-
-msgid "Enter the passphrase of your key to sign this message."
-msgstr ""
-
-msgid "Passphrase Needed"
-msgstr ""
-
-msgid "Unlock"
 msgstr ""

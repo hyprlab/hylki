@@ -216,6 +216,18 @@ msgstr ""
 msgid "Rename a book here, or switch it off to leave it out."
 msgstr ""
 
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
@@ -315,16 +327,4 @@ msgid "Collapse every message of the conversation"
 msgstr ""
 
 msgid "Open every conversation in the list"
-msgstr ""
-
-msgid "Fold every conversation in the list"
-msgstr ""
-
-msgid "Go back to the message read before"
-msgstr ""
-
-msgid "Go forward again"
-msgstr ""
-
-msgid "Star or remove star"
 msgstr ""

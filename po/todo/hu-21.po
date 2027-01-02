@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "“{folder}” is left out of search: {reason}"
+msgstr ""
+
+msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
+msgstr ""
+
+msgid "could not reach the server"
+msgstr ""
+
 msgid "This message was moved or deleted on the server."
 msgstr ""
 
@@ -321,13 +330,4 @@ msgid "Search the organization directory"
 msgstr ""
 
 msgid "Suggests people from your organization as you type."
-msgstr ""
-
-msgid "Suggest only from this account"
-msgstr ""
-
-msgid "Suggestions come from the directory and this account’s mail only."
-msgstr ""
-
-msgid "Show sensitivity label names"
 msgstr ""

@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Show message totals"
+msgstr ""
+
+msgid "Beside each folder's unread count."
+msgstr ""
+
+msgid "Show unread counts on Trash and Junk"
+msgstr ""
+
 msgid "A count turns gray once you have looked at the folder."
 msgstr ""
 
@@ -316,13 +325,4 @@ msgid "Warning"
 msgstr ""
 
 msgid "Question"
-msgstr ""
-
-msgid "Symbols"
-msgstr ""
-
-msgid "App language ({language})"
-msgstr ""
-
-msgid "✓ {email} added"
 msgstr ""

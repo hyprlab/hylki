@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Add and remove stars"
+msgstr ""
+
+msgid "Add and remove tags"
+msgstr ""
+
+msgid "Move and archive"
+msgstr ""
+
 msgid "See open conversation"
 msgstr ""
 
@@ -306,13 +315,4 @@ msgstr ""
 
 #. Not "On This Computer": that names an account kind.
 msgid "Stored Mail"
-msgstr ""
-
-msgid "Encrypt stored mail"
-msgstr ""
-
-msgid "Encrypt Stored Mail?"
-msgstr ""
-
-msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
 msgstr ""

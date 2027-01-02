@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Send Receipt"
+msgstr ""
+
+msgid "Tells the sender you opened this message"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Sends nothing and stops asking"
+msgstr ""
+
 msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 
@@ -113,9 +125,6 @@ msgid "Sequoia’s key store"
 msgstr ""
 
 msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
 msgstr ""
 
 msgid "User IDs"
@@ -307,14 +316,4 @@ msgid "Under the text"
 msgstr ""
 
 msgid "F11 switches fullscreen on and off."
-msgstr ""
-
-#. Above every group, as it is about them all.
-msgid "Click an action to give it a single key, or one held with Ctrl or Alt. The arrow keys, the number keys for tags and the composer’s keys are not editable."
-msgstr ""
-
-msgid "Restore Default"
-msgstr ""
-
-msgid "Press a key for “{action}”. Backspace removes {key}."
 msgstr ""

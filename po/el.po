@@ -6568,14 +6568,26 @@ msgstr "Χρήση αυτού του καταλόγου διευθύνσεων"
 msgid "Address book"
 msgstr "Βιβλίο διευθύνσεων"
 
-msgid "Server"
-msgstr "Διακομιστής"
+msgid "Kept by"
+msgstr "Διατηρείται από"
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "Τα ημερολόγιά του εμφανίζονται στην εφαρμογή Ημερολόγιο."
+
+msgid "Server"
+msgstr "Διακομιστής"
 
 msgid "Sign-in"
 msgstr "Σύνδεση"
@@ -8370,9 +8382,6 @@ msgstr "Χώρος αποθήκευσης πιστοποιητικών του Se
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr "Διατηρείται από"
 
 msgid "User IDs"
 msgstr "Αναγνωριστικά χρηστών"

@@ -17,6 +17,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Position"
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
+msgid "Off, only the chevron or a double click folds an account."
+msgstr ""
+
 msgid "Show unread counts on Trash and Junk"
 msgstr ""
 

@@ -5954,13 +5954,25 @@ msgstr ""
 msgid "Address book"
 msgstr ""
 
-msgid "Server"
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
 msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
+msgstr ""
+
+msgid "Server"
 msgstr ""
 
 msgid "Sign-in"
@@ -7632,9 +7644,6 @@ msgid "Sequoia’s certificate store"
 msgstr ""
 
 msgid "GnuPG"
-msgstr ""
-
-msgid "Kept by"
 msgstr ""
 
 msgid "User IDs"

@@ -6281,14 +6281,26 @@ msgstr "このアドレス帳を使用"
 msgid "Address book"
 msgstr "アドレス帳"
 
-msgid "Server"
-msgstr "サーバー"
+msgid "Kept by"
+msgstr "管理元"
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "このサーバーのカレンダーは「カレンダー」に表示されます。"
+
+msgid "Server"
+msgstr "サーバー"
 
 msgid "Sign-in"
 msgstr "サインイン"
@@ -7996,9 +8008,6 @@ msgstr "Sequoia の証明書ストア"
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr "管理元"
 
 msgid "User IDs"
 msgstr "ユーザー ID"

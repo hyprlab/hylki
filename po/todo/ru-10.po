@@ -13,6 +13,17 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "Remove Link"
+msgstr ""
+
+msgid "Could not read the task lists: {e}"
+msgstr ""
+
+#. Never narrower than All Tasks: the panel is held wide enough for it
+#. and every button beside it, and a longer name shortens instead.
+msgid "All Tasks"
+msgstr ""
+
 msgid "Next due {date}"
 msgstr ""
 
@@ -321,13 +332,4 @@ msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved
 msgstr ""
 
 msgid "This server does not store tags, so they are kept on this computer only."
-msgstr ""
-
-msgid "Could not tag messages: {e}"
-msgstr ""
-
-msgid "Could not update messages: {e}"
-msgstr ""
-
-msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
 msgstr ""

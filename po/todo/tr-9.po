@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Only when sorted newest first."
+msgstr ""
+
+msgid "Show all senders"
+msgstr ""
+
+msgid "Off shows only who wrote last."
+msgstr ""
+
 msgid "Show attached messages in full"
 msgstr ""
 
@@ -314,13 +323,4 @@ msgid "Travel"
 msgstr ""
 
 msgid "Food"
-msgstr ""
-
-msgid "Nature"
-msgstr ""
-
-msgid "Activities"
-msgstr ""
-
-msgid "Games"
 msgstr ""

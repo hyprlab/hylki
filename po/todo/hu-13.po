@@ -84,6 +84,18 @@ msgstr ""
 msgid "Use this address book"
 msgstr ""
 
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
@@ -311,16 +323,4 @@ msgid "Members"
 msgstr ""
 
 msgid "No email address"
-msgstr ""
-
-msgid "No one is in this group yet."
-msgstr ""
-
-msgid "Changed in the app it came from"
-msgstr ""
-
-msgid "Its members are listed by contact, which cannot be edited here."
-msgstr ""
-
-msgid "Saving moves the group to this address book, with its people, and removes it from {book}."
 msgstr ""

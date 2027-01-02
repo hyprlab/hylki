@@ -6266,14 +6266,26 @@ msgstr "Brug denne adressebog"
 msgid "Address book"
 msgstr "Adressebog"
 
-msgid "Server"
-msgstr "Server"
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr "Dens kalendere vises i Kalender."
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Sign-in"
 msgstr "Login"
@@ -8013,9 +8025,6 @@ msgstr ""
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr ""
 
 msgid "User IDs"
 msgstr ""

@@ -16,6 +16,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
+msgid "In the keyring. Whoever can unlock that can use the key."
+msgstr ""
+
+msgid "issued by {issuer}"
+msgstr ""
+
+msgid "Paste the fingerprint they gave you"
+msgstr ""
+
+msgid "The fingerprints match."
+msgstr ""
+
 msgid "The fingerprints do not match. Do not trust this key."
 msgstr ""
 
@@ -47,9 +59,6 @@ msgid "Sequoia’s key store"
 msgstr ""
 
 msgid "Sequoia’s certificate store"
-msgstr ""
-
-msgid "Kept by"
 msgstr ""
 
 msgid "User IDs"
@@ -317,13 +326,4 @@ msgid "People"
 msgstr ""
 
 msgid "Heart"
-msgstr ""
-
-msgid "Smile"
-msgstr ""
-
-msgid "Network"
-msgstr ""
-
-msgid "Globe"
 msgstr ""

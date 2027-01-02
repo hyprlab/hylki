@@ -94,6 +94,18 @@ msgstr[1] ""
 msgid "Send Unencrypted"
 msgstr ""
 
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
@@ -310,16 +322,4 @@ msgid "Unlock"
 msgstr ""
 
 msgid "Remember passphrase"
-msgstr ""
-
-msgid "In the keyring. Whoever can unlock that can use the key."
-msgstr ""
-
-msgid "issued by {issuer}"
-msgstr ""
-
-msgid "Paste the fingerprint they gave you"
-msgstr ""
-
-msgid "The fingerprints match."
 msgstr ""

@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Look up recipients’ keys"
+msgstr ""
+
+msgid "Each recipient’s domain (WKD) learns that you write to them."
+msgstr ""
+
+msgid "Also ask a keyserver"
+msgstr ""
+
 msgid "keys.openpgp.org learns who you write to."
 msgstr ""
 
@@ -310,13 +319,4 @@ msgid "Prepare messages"
 msgstr ""
 
 msgid "Each opens in a window for you to check and send."
-msgstr ""
-
-msgid "Add and remove stars"
-msgstr ""
-
-msgid "Add and remove tags"
-msgstr ""
-
-msgid "Move and archive"
 msgstr ""

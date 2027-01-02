@@ -70,6 +70,18 @@ msgstr ""
 msgid "Use this address book"
 msgstr ""
 
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
@@ -308,16 +320,4 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Import Mail"
-msgstr ""
-
-msgid "Add Files…"
-msgstr ""
-
-msgid ".eml, .msg and mbox files"
-msgstr ""
-
-msgid "Add Folders…"
-msgstr ""
-
-msgid "Maildir folders, or folders of mail files"
 msgstr ""

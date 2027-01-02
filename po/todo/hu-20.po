@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Show or hide favorites"
+msgstr ""
+
+msgid "Show or hide labels"
+msgstr ""
+
+msgid "Labels ({len})"
+msgstr ""
+
 msgid "Labels"
 msgstr ""
 
@@ -317,13 +326,4 @@ msgid "Could not renew the sign-in for {email} ({reason}). Hylki tries again at 
 msgstr ""
 
 msgid "This account may not send from {address}. Your organization gives that right in Exchange."
-msgstr ""
-
-msgid "“{folder}” is left out of search: {reason}"
-msgstr ""
-
-msgid "This account has no IMAP server. Exchange accounts from Online Accounts cannot be used here: remove it and add it as an IMAP or Microsoft 365 account."
-msgstr ""
-
-msgid "could not reach the server"
 msgstr ""

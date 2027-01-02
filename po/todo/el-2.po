@@ -66,6 +66,15 @@ msgstr ""
 msgid "Could not sign in: {e}"
 msgstr ""
 
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 

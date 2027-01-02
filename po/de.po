@@ -6539,8 +6539,17 @@ msgstr "Adressbuch verwenden"
 msgid "Address book"
 msgstr "Adressbuch"
 
-msgid "Server"
-msgstr "Server"
+msgid "Kept by"
+msgstr "Aufbewahrt von"
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr "Online-Kalender erfordern den »Evolution Data Server«."
@@ -6548,6 +6557,9 @@ msgstr "Online-Kalender erfordern den »Evolution Data Server«."
 # Kontext prüfen
 msgid "Its calendars show in Calendar."
 msgstr "Dessen Kalender werden in »Kalender« angezeigt."
+
+msgid "Server"
+msgstr "Server"
 
 msgid "Sign-in"
 msgstr "Anmelden"
@@ -8332,9 +8344,6 @@ msgstr "Sequoia-Zertifikatsspeicher"
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr "Aufbewahrt von"
 
 msgid "User IDs"
 msgstr "Benutzer-IDs"

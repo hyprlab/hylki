@@ -6112,14 +6112,26 @@ msgstr ""
 msgid "Address book"
 msgstr "Llibreta d'adreces"
 
-msgid "Server"
-msgstr "Servidor"
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
 msgid "Its calendars show in Calendar."
 msgstr ""
+
+msgid "Server"
+msgstr "Servidor"
 
 msgid "Sign-in"
 msgstr "Inici de sessió"
@@ -7846,9 +7858,6 @@ msgstr ""
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr ""
 
 msgid "User IDs"
 msgstr ""

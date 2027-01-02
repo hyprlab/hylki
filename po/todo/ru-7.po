@@ -175,6 +175,18 @@ msgstr ""
 msgid "Use this address book"
 msgstr ""
 
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
@@ -314,16 +326,4 @@ msgid "Go forward again"
 msgstr ""
 
 msgid "Switch to the message read before, and back"
-msgstr ""
-
-msgid "Reply in a window"
-msgstr ""
-
-msgid "Reply to all in a window"
-msgstr ""
-
-msgid "Star or remove star"
-msgstr ""
-
-msgid "Mark as unread from this message on"
 msgstr ""

@@ -6483,14 +6483,26 @@ msgstr "Utiliser ce carnet d’adresses"
 msgid "Address book"
 msgstr "Carnet d’adresses"
 
-msgid "Server"
-msgstr "Serveur"
+msgid "Kept by"
+msgstr "Conservé par"
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
 
 msgid "Online calendars need Evolution Data Server."
 msgstr "Les agendas en ligne nécessitent Evolution Data Server."
 
 msgid "Its calendars show in Calendar."
 msgstr "Ses agendas apparaissent dans Agenda."
+
+msgid "Server"
+msgstr "Serveur"
 
 msgid "Sign-in"
 msgstr "Connexion"
@@ -8278,9 +8290,6 @@ msgstr "Magasin de certificats de Sequoia"
 
 msgid "GnuPG"
 msgstr "GnuPG"
-
-msgid "Kept by"
-msgstr "Conservé par"
 
 msgid "User IDs"
 msgstr "Identifiants utilisateur"

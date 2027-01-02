@@ -14,6 +14,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "New Contacts"
+msgstr ""
+
+msgid "Save new contacts in"
+msgstr ""
+
+msgid "Unless another is picked when the contact is made."
+msgstr ""
+
+msgid "In Mail"
+msgstr ""
+
 msgid "Show names from Contacts"
 msgstr ""
 
@@ -339,16 +351,4 @@ msgid "{sender}, {subject}, {date}"
 msgstr ""
 
 msgid "Icon"
-msgstr ""
-
-msgid "In place of the folder icon."
-msgstr ""
-
-msgid "Emoji…"
-msgstr ""
-
-msgid "Symbol…"
-msgstr ""
-
-msgid "Move down the list without opening"
 msgstr ""

@@ -16,6 +16,15 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Encrypt stored mail"
+msgstr ""
+
+msgid "Encrypt Stored Mail?"
+msgstr ""
+
+msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
+msgstr ""
+
 msgid "Encrypt"
 msgstr ""
 
@@ -316,12 +325,3 @@ msgid "Its subtask is deleted too."
 msgid_plural "Its {n} subtasks are deleted too."
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "Show or hide favorites"
-msgstr ""
-
-msgid "Show or hide labels"
-msgstr ""
-
-msgid "Labels ({len})"
-msgstr ""

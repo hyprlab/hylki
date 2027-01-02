@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Nature"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "Games"
+msgstr ""
+
 msgid "Bell"
 msgstr ""
 
@@ -324,13 +333,4 @@ msgid "Kept on this computer"
 msgstr ""
 
 msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
-
-msgid "Shown from {place}"
-msgstr ""
-
-msgid "Add Account"
-msgstr ""
-
-msgid "Google and Microsoft 365 sign in through GNOME Online Accounts. Add the account there with Calendar on, and its calendars show here."
 msgstr ""

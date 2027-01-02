@@ -14,6 +14,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Symbols"
+msgstr ""
+
+msgid "App language ({language})"
+msgstr ""
+
+msgid "✓ {email} added"
+msgstr ""
+
 msgid "✓ {email} connected and added"
 msgstr ""
 
@@ -324,13 +333,4 @@ msgid "Set up in Evolution"
 msgstr ""
 
 msgid "Evolution Data Server keeps it; its sign-in is changed in Evolution."
-msgstr ""
-
-msgid "Kept on this computer"
-msgstr ""
-
-msgid "Switched off, a calendar is gone from the calendar's list too."
-msgstr ""
-
-msgid "Shown from {place}"
 msgstr ""

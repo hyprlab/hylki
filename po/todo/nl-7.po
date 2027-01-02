@@ -109,6 +109,18 @@ msgstr ""
 msgid "Use this address book"
 msgstr ""
 
+msgid "Kept by"
+msgstr ""
+
+msgid "Evolution Data Server"
+msgstr ""
+
+msgid "No other app shows it."
+msgstr ""
+
+msgid "GNOME Contacts and Evolution show it too."
+msgstr ""
+
 msgid "Online calendars need Evolution Data Server."
 msgstr ""
 
@@ -306,16 +318,4 @@ msgid "Reset the message zoom"
 msgstr ""
 
 msgid "Show the status bar (also: long-press Refresh)"
-msgstr ""
-
-msgid "The number keys add and remove tags."
-msgstr ""
-
-msgid "With Gmail keys, g and * start a two-key shortcut."
-msgstr ""
-
-msgid "Only a letter or a symbol can be a single-key shortcut."
-msgstr ""
-
-msgid "This key is not editable."
 msgstr ""

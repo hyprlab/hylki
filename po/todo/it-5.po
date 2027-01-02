@@ -17,6 +17,18 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 50.0\n"
 
+msgid "Fold every conversation in the list"
+msgstr ""
+
+msgid "Go back to the message read before"
+msgstr ""
+
+msgid "Go forward again"
+msgstr ""
+
+msgid "Star or remove star"
+msgstr ""
+
 msgid "Apply filters to the folder or the selected messages"
 msgstr ""
 
@@ -196,9 +208,6 @@ msgstr ""
 msgid "Sequoia’s certificate store"
 msgstr ""
 
-msgid "Kept by"
-msgstr ""
-
 msgid "User IDs"
 msgstr ""
 
@@ -311,13 +320,4 @@ msgid "Show actions in the message list"
 msgstr ""
 
 msgid "Only on hover"
-msgstr ""
-
-msgid "Position"
-msgstr ""
-
-msgid "Mail on this computer is encrypted at the next start, which can take a few minutes. Earlier versions cannot open it: turn this off and restart before going back to one."
-msgstr ""
-
-msgid "Off, only the chevron or a double click folds an account."
 msgstr ""
