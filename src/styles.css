@@ -1026,17 +1026,33 @@ button.account-trouble {
 .account-header.rail-account-heading button.account-trouble {
   margin-right: 0;
 }
+/* The 2px ring the unread dots have, in the shape of the triangle: a shadow of
+   it in the sidebar's color, moved 2px each way round. */
 .account-trouble-mark {
   -gtk-icon-size: 13px;
-  background-color: @sidebar_bg_color;
-  border-radius: 9999px;
-  padding: 2px 2px 3px;
-  margin-right: -7px;
-  margin-bottom: -5px;
+  -gtk-icon-shadow:
+    2px 0 @sidebar_bg_color,
+    1.85px 0.77px @sidebar_bg_color,
+    1.41px 1.41px @sidebar_bg_color,
+    0.77px 1.85px @sidebar_bg_color,
+    0 2px @sidebar_bg_color,
+    -0.77px 1.85px @sidebar_bg_color,
+    -1.41px 1.41px @sidebar_bg_color,
+    -1.85px 0.77px @sidebar_bg_color,
+    -2px 0 @sidebar_bg_color,
+    -1.85px -0.77px @sidebar_bg_color,
+    -1.41px -1.41px @sidebar_bg_color,
+    -0.77px -1.85px @sidebar_bg_color,
+    0 -2px @sidebar_bg_color,
+    0.77px -1.85px @sidebar_bg_color,
+    1.41px -1.41px @sidebar_bg_color,
+    1.85px -0.77px @sidebar_bg_color;
+  margin-right: -5px;
+  margin-bottom: -2px;
 }
 .account-trouble-mark:dir(rtl) {
   margin-right: 0;
-  margin-left: -7px;
+  margin-left: -5px;
 }
 .account-trouble-popover {
   padding: 8px;
