@@ -61,6 +61,11 @@
   Every page now fits 360 pixels at 150% text in all languages. Wide values and
   buttons go under their title, and long titles, button words and toolbar
   buttons' names wrap.
+- **Fixed: search missed words in mail written without spaces** (PR #908 by
+  Mohammad Madine), such as Chinese, Japanese, Thai, Lao, Khmer and Burmese.
+  Searching the text of messages for 银行 found it only at the start of a
+  sentence, not in 您的银行账户. Mail already downloaded is gone through again
+  in the background after the update, newest first.
 
 ## 2.4.1 — 2027-01-01
 

@@ -249,11 +249,13 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
 - [**Mohammad Madine**](https://github.com/madmoh) ([#903](https://github.com/hyprlab/hylki/pull/903),
   [#904](https://github.com/hyprlab/hylki/pull/904),
   [#905](https://github.com/hyprlab/hylki/pull/905),
-  [#906](https://github.com/hyprlab/hylki/pull/906)):
+  [#906](https://github.com/hyprlab/hylki/pull/906),
+  [#908](https://github.com/hyprlab/hylki/pull/908)):
   a search that no longer finds a message by the words of a deleted one, the
   true size of downloaded mail, with its space freed when it is removed, old
-  mail that is no longer downloaded again after that, and one download for a
-  message and its attachments.
+  mail that is no longer downloaded again after that, one download for a
+  message and its attachments, and a search that finds words in languages
+  written without spaces.
 - [**Pascal Garber**](https://github.com/JumpLink) ([#924](https://github.com/hyprlab/hylki/pull/924),
   [#925](https://github.com/hyprlab/hylki/pull/925),
   [#926](https://github.com/hyprlab/hylki/pull/926),
