@@ -16,97 +16,6 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.10\n"
 
-msgid "Group by"
-msgstr ""
-
-msgctxt "group by"
-msgid "None"
-msgstr ""
-
-msgctxt "group by"
-msgid "Date"
-msgstr ""
-
-msgctxt "group by"
-msgid "Sender"
-msgstr ""
-
-msgctxt "group by"
-msgid "Participants"
-msgstr ""
-
-msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
-
-msgid "Zoom did not say whose account it is."
-msgstr ""
-
-msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
-
-msgid "the answer had no meeting in it"
-msgstr ""
-
-msgid "the meeting no longer exists"
-msgstr ""
-
-msgid "Join {service} Meeting: {link}"
-msgstr ""
-
-msgid "Meeting ID: {id}"
-msgstr ""
-
-msgid "Passcode: {code}"
-msgstr ""
-
-msgid "Stop Processing"
-msgstr ""
-
-msgid "stops later filters"
-msgstr ""
-
-msgid "Filters below this one skip the message."
-msgstr ""
-
-msgid "Invite People…"
-msgstr ""
-
-msgid "{service} meeting"
-msgstr ""
-
-msgid "Creating the {service} meeting…"
-msgstr ""
-
-msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
-
-msgid "The event was not saved. Could not create the {service} meeting: {e}"
-msgstr ""
-
-msgid "its account is no longer connected"
-msgstr ""
-
-msgid "Online Meetings"
-msgstr ""
-
-msgid "{service} public client ID"
-msgstr ""
-
-msgid "The ID is from an app you create at {site}."
-msgstr ""
-
-msgid "Disconnect"
-msgstr ""
-
-msgid "Connect…"
-msgstr ""
-
-msgid "Could not sign in: {e}"
-msgstr ""
-
 msgid "Evolution Data Server"
 msgstr ""
 
@@ -116,28 +25,5 @@ msgstr ""
 msgid "GNOME Contacts and Evolution show it too."
 msgstr ""
 
-msgid "LDAP directories need Evolution Data Server, which is not running."
-msgstr ""
-
-msgid "Select Group"
-msgstr ""
-
-msgid "Collapse All Groups"
-msgstr ""
-
-msgid "Expand All Groups"
-msgstr ""
-
-msgid "{n} word"
-msgid_plural "{n} words"
-msgstr[0] ""
-msgstr[1] ""
-
 msgid "Show Error"
-msgstr ""
-
-msgid "Filters run on each Inbox as it syncs. The first one that moves or deletes a message wins: drag to reorder."
-msgstr ""
-
-msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""

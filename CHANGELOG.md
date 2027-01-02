@@ -93,8 +93,8 @@
   invited to did the same once moved to a calendar on this computer. Now only
   the copy changes.
 
-- **Translations:** German (PR #923 by Samuel Edlmeier), 3381 of 3381 strings
-  translated.
+- **Translations:** German (PR #923 by Samuel Edlmeier), 3381 of 3385 strings
+  translated; French (PR #936 by frenchy82), 3381 of 3385.
 - **Fixed: typing in a new message could archive or delete mail on a phone**
   (#728, PR #934 by Pascal Garber), or in any narrow window. While the composer
   opened, took another's place or changed its layout, the letters typed ran as

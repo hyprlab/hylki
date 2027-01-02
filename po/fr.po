@@ -1319,7 +1319,7 @@ msgid "Sort by"
 msgstr "Trier par"
 
 msgid "Group by"
-msgstr ""
+msgstr "Grouper par"
 
 msgid "Use for All Folders"
 msgstr "Utiliser pour tous les dossiers"
@@ -2592,19 +2592,19 @@ msgstr "Spam"
 
 msgctxt "group by"
 msgid "None"
-msgstr ""
+msgstr "Aucun"
 
 msgctxt "group by"
 msgid "Date"
-msgstr ""
+msgstr "Date"
 
 msgctxt "group by"
 msgid "Sender"
-msgstr ""
+msgstr "Expéditeur"
 
 msgctxt "group by"
 msgid "Participants"
-msgstr ""
+msgstr "Participants"
 
 msgid "Replied"
 msgstr "Répondu"
@@ -3569,28 +3569,28 @@ msgstr ""
 "approuver Hylki pour tous à l’adresse {link}"
 
 msgid "sign in to Zoom again in Settings → Calendars"
-msgstr ""
+msgstr "reconnectez-vous à Zoom dans Paramètres → Agendas"
 
 msgid "Zoom did not say whose account it is."
-msgstr ""
+msgstr "Zoom n’a pas indiqué à qui appartient le compte."
 
 msgid "The sign-in could not be saved to the keyring: {e}"
-msgstr ""
+msgstr "La connexion n’a pas pu être enregistrée dans le trousseau : {e}"
 
 msgid "the answer had no meeting in it"
-msgstr ""
+msgstr "la réponse ne contenait aucune réunion"
 
 msgid "the meeting no longer exists"
-msgstr ""
+msgstr "la réunion n’existe plus"
 
 msgid "Join {service} Meeting: {link}"
-msgstr ""
+msgstr "Rejoindre la réunion {service} : {link}"
 
 msgid "Meeting ID: {id}"
-msgstr ""
+msgstr "ID de la réunion : {id}"
 
 msgid "Passcode: {code}"
-msgstr ""
+msgstr "Code d’accès : {code}"
 
 msgid "The service’s answer could not be read."
 msgstr "La réponse du service n’a pas pu être lue."
@@ -3664,7 +3664,7 @@ msgid "Move to"
 msgstr "Déplacer vers"
 
 msgid "Stop Processing"
-msgstr ""
+msgstr "Arrêter le traitement"
 
 msgid "forwards to {to}"
 msgstr "transfère à {to}"
@@ -3676,7 +3676,7 @@ msgid "deleted for good"
 msgstr "supprimé définitivement"
 
 msgid "stops later filters"
-msgstr ""
+msgstr "arrête les filtres suivants"
 
 #. Mail and folders.
 msgid "Folder"
@@ -3698,7 +3698,7 @@ msgid "Permanently deletes the message."
 msgstr "Supprime définitivement le message."
 
 msgid "Filters below this one skip the message."
-msgstr ""
+msgstr "Les filtres situés sous celui-ci ignorent le message."
 
 msgid "Bring this folder back to the sidebar"
 msgstr "Ramener ce dossier dans la barre latérale"
@@ -4896,7 +4896,7 @@ msgid "Decline"
 msgstr "Refuser"
 
 msgid "Invite People…"
-msgstr ""
+msgstr "Inviter des personnes…"
 
 msgid "Email Attendees"
 msgstr "Envoyer un e-mail aux participants"
@@ -4958,7 +4958,7 @@ msgid "Location"
 msgstr "Lieu"
 
 msgid "{service} meeting"
-msgstr ""
+msgstr "Réunion {service}"
 
 msgid "Time zone"
 msgstr "Fuseau horaire"
@@ -5182,19 +5182,21 @@ msgid "Open Settings"
 msgstr "Ouvrir les Paramètres"
 
 msgid "Creating the {service} meeting…"
-msgstr ""
+msgstr "Création de la réunion {service}…"
 
 msgid "Could not update the {service} meeting of “{title}”: {e}"
-msgstr ""
+msgstr "Impossible de mettre à jour la réunion {service} de « {title} » : {e}"
 
 msgid "Could not delete the {service} meeting of “{title}”: {e}"
-msgstr ""
+msgstr "Impossible de supprimer la réunion {service} de « {title} » : {e}"
 
 msgid "The event was not saved. Could not create the {service} meeting: {e}"
 msgstr ""
+"L’événement n’a pas été enregistré. Impossible de créer la réunion "
+"{service} : {e}"
 
 msgid "its account is no longer connected"
-msgstr ""
+msgstr "son compte n’est plus connecté"
 
 msgid "Previous Day"
 msgstr "Jour précédent"
@@ -5437,28 +5439,28 @@ msgid "No events in the next 60 days."
 msgstr "Aucun événement dans les 60 prochains jours."
 
 msgid "Online Meetings"
-msgstr ""
+msgstr "Réunions en ligne"
 
 msgid "{service} public client ID"
-msgstr ""
+msgstr "ID client public {service}"
 
 msgid "The ID is from an app you create at {site}."
-msgstr ""
+msgstr "L’ID provient d’une application que vous créez sur {site}."
 
 msgid "Connected as {who}."
 msgstr "Connecté en tant que {who}."
 
 msgid "Disconnect"
-msgstr ""
+msgstr "Déconnecter"
 
 msgid "Connect…"
-msgstr ""
+msgstr "Connecter…"
 
 msgid "Waiting for the sign-in in your browser…"
 msgstr "En attente de la connexion dans votre navigateur…"
 
 msgid "Could not sign in: {e}"
-msgstr ""
+msgstr "Impossible de se connecter : {e}"
 
 msgid "{n} hour"
 msgid_plural "{n} hours"
@@ -6583,6 +6585,8 @@ msgstr "Ajouter un carnet d’adresses"
 
 msgid "LDAP directories need Evolution Data Server, which is not running."
 msgstr ""
+"Les annuaires LDAP nécessitent Evolution Data Server, qui n’est pas en cours "
+"d’exécution."
 
 msgid ""
 "LDAP directories need the evolution-data-server package, which is not "
@@ -7681,13 +7685,13 @@ msgid "Untagged"
 msgstr "Sans tag"
 
 msgid "Select Group"
-msgstr ""
+msgstr "Sélectionner le groupe"
 
 msgid "Collapse All Groups"
-msgstr ""
+msgstr "Replier tous les groupes"
 
 msgid "Expand All Groups"
-msgstr ""
+msgstr "Déplier tous les groupes"
 
 msgid "Customize Columns…"
 msgstr "Personnaliser les colonnes…"
@@ -9751,8 +9755,8 @@ msgstr "Ajouter un mot"
 
 msgid "{n} word"
 msgid_plural "{n} words"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} mot"
+msgstr[1] "{n} mots"
 
 msgid "Other Font…"
 msgstr "Autre police…"
@@ -10935,6 +10939,9 @@ msgid ""
 "Filters run on each Inbox as it syncs. The first one that moves or deletes a "
 "message wins: drag to reorder."
 msgstr ""
+"Les filtres s’exécutent sur chaque boîte de réception lors de la "
+"synchronisation. Le premier qui déplace ou supprime un message l’emporte : "
+"faites glisser pour réordonner."
 
 msgid "Add Filter…"
 msgstr "Ajouter un filtre…"
@@ -11389,6 +11396,8 @@ msgstr "Leurs agendas ne sont pas encore ajoutés."
 
 msgid "Calendar accounts need Evolution Data Server, which is not running."
 msgstr ""
+"Les comptes d’agenda nécessitent Evolution Data Server, qui n’est pas en "
+"cours d’exécution."
 
 msgid "Calendar accounts need Evolution Data Server, which is not installed."
 msgstr ""
