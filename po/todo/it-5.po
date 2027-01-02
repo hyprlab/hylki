@@ -115,9 +115,6 @@ msgstr ""
 msgid "Started by {name}"
 msgstr ""
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
 msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
 msgstr ""
 
@@ -137,6 +134,9 @@ msgid "Tells the organizer you will not be there"
 msgstr ""
 
 msgid "Generate a key of your own first (Settings → Encryption): trusting a key means signing it with yours."
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 
 msgid "The sender’s key was taken from the message."

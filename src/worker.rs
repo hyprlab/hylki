@@ -46,6 +46,7 @@ mod preview;
 mod reconcile;
 mod render;
 pub(crate) mod send_journal;
+mod server_trip;
 mod smtp;
 mod strip;
 mod summary;
@@ -83,6 +84,7 @@ pub(crate) use render::attachments::{attachments_of, extract_attachments_of, gue
 pub(crate) use render::body::{extract_body, extract_plain, plain_document, wrap_plain};
 pub(crate) use render::body::{is_plain_version, PLAIN_VERSION_MARK};
 pub(crate) use render::{render_attached, render_raw, set_prefer_plain, NO_REMOTE_MARK};
+pub(crate) use server_trip::ServerTrip;
 pub(crate) use summary::summary_from_raw;
 pub(crate) use tls::is_hostname_mismatch;
 

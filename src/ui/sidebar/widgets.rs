@@ -134,12 +134,13 @@ pub(super) fn slide_tree_row(row: &gtk::ListBoxRow, rev: &gtk::Revealer, hidden:
 /// A row in the "All Inboxes" sub-list: a small account pill, the account name,
 /// and that inbox's unread badge. In the compact rail only the pill is shown
 /// (centred), with the unread count as a corner chip. Returns the badge for
-/// in-place updates.
+/// in-place updates. `marked` puts the account's warning (#915) on its pill.
 pub(super) fn build_unified_inbox_row(
     section: &SectionData,
     inbox: &Folder,
     collapsed: bool,
     inset: bool,
+    marked: bool,
 ) -> (gtk::ListBoxRow, gtk::Label) {
     // Show the account's configured label (defaults to its email) so accounts are
     // easy to tell apart in the All Inboxes view.
@@ -180,8 +181,13 @@ pub(super) fn build_unified_inbox_row(
         .upcast(),
     };
     circle.append(&glyph);
+    let lead = gtk::Overlay::new();
+    lead.set_child(Some(&circle));
+    if marked {
+        super::trouble::add_to_circle(&lead, section);
+    }
 
-    build_unified_sub_row(&circle, label, label, inbox.unread, collapsed, inset, true)
+    build_unified_sub_row(&lead, label, label, inbox.unread, collapsed, inset, true)
 }
 
 /// A row nested under "All Inboxes": `lead` (the account's pill), `title`,

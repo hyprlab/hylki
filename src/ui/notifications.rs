@@ -27,8 +27,9 @@ const TRANSIENT_SECS: u64 = 5;
 struct Notification {
     id: u32,
     text: String,
-    /// Connection/sync error — cleared automatically once connectivity returns.
-    connectivity: bool,
+    /// The account whose connection or sync failed: cleared once its server
+    /// answers.
+    connection_of: Option<u32>,
 }
 
 /// One expandable card.
@@ -148,7 +149,8 @@ pub(crate) enum NotifyInput {
     Push {
         text: String,
         error: bool,
-        connectivity: bool,
+        /// The account this is a connection or sync error of.
+        connection_of: Option<u32>,
     },
     /// An error that keeps the bar down, whole, until the user closes it: a
     /// send that failed (#802). Also adds a card.
@@ -157,8 +159,9 @@ pub(crate) enum NotifyInput {
     CloseHeld,
     /// Updates the ongoing-activity text without auto-showing anything.
     SetStatus(String),
-    /// Connectivity restored: drop any connection/sync error cards.
-    ClearConnectivity,
+    /// The account's server answered: drop its connection error. `None` is
+    /// the network back, for every account's.
+    ClearConnectivity(Option<u32>),
     /// The network went down or came back. Never shows the bar by itself:
     /// the Refresh button turns orange, and the bar, once opened, says why
     /// (#442).
@@ -511,9 +514,9 @@ impl NotificationCenter {
             NotifyInput::Push {
                 text,
                 error,
-                connectivity,
-            } => self.on_push(text, error, connectivity, false, sender),
-            NotifyInput::Hold(text) => self.on_push(text, true, false, true, sender),
+                connection_of,
+            } => self.on_push(text, error, connection_of, false, sender),
+            NotifyInput::Hold(text) => self.on_push(text, true, None, true, sender),
             NotifyInput::CloseHeld => self.on_close_held(),
             NotifyInput::SetStatus(text) => {
                 self.status_text = text;
@@ -521,7 +524,7 @@ impl NotificationCenter {
             NotifyInput::SetOffline(offline) => {
                 self.offline = offline;
             }
-            NotifyInput::ClearConnectivity => self.on_clear_connectivity(sender),
+            NotifyInput::ClearConnectivity(of) => self.on_clear_connectivity(of, sender),
             NotifyInput::CollapseTransient(epoch) => self.on_collapse_transient(epoch),
             NotifyInput::TogglePanel => self.on_toggle_panel(),
             NotifyInput::ToggleBar => self.on_toggle_bar(),
@@ -543,10 +546,16 @@ impl NotificationCenter {
         self.transient_visible || self.panel_open
     }
 
-    /// Remove every connectivity-flagged error card (newest-first indices).
-    fn remove_connectivity_cards(&mut self) {
+    /// Remove the connection error card `of` an account, or every account's
+    /// (newest-first indices).
+    fn remove_connectivity_cards(&mut self, of: Option<u32>) {
         let to_remove: Vec<usize> = (0..self.ids.len())
-            .filter(|&i| self.cards.get(i).is_some_and(|c| c.note.connectivity))
+            .filter(|&i| {
+                self.cards
+                    .get(i)
+                    .and_then(|c| c.note.connection_of)
+                    .is_some_and(|id| of.is_none_or(|of| of == id))
+            })
             .collect();
         if to_remove.is_empty() {
             return;

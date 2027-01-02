@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
+msgstr ""
+
 msgid "Plain Text"
 msgstr ""
 

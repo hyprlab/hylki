@@ -8,8 +8,13 @@ use crate::i18n::i18n_f;
 use crate::models::{Folder, FolderKind};
 use crate::worker::folders::number_folders;
 use crate::worker::jmap::index::JmapState;
-use crate::worker::jmap::wire::{args, call, jmap_call, JmapSession, CAP_CORE, CAP_MAIL};
-use crate::worker::{blocking, chip_counts_all, moved_sent, snoozed_counts, WorkerEvent};
+use crate::worker::jmap::wire::{
+    args, call, jmap_call, refuses_sign_in, JmapSession, CAP_CORE, CAP_MAIL,
+};
+use crate::worker::server_trip::trip_failed;
+use crate::worker::{
+    blocking, chip_counts_all, moved_sent, snoozed_counts, ServerTrip, WorkerEvent,
+};
 
 /// One mailbox, flattened out of the tree.
 pub(super) struct JmapFolder {
@@ -153,12 +158,14 @@ pub(super) async fn refresh_jmap_folders(
             if let Some(c) = cache {
                 c.save_folders(account_id, &folders);
             }
+            emit(WorkerEvent::Server(ServerTrip::Reached));
             emit(WorkerEvent::Folders(folders));
         }
-        Err(e) => emit(WorkerEvent::net_error(i18n_f(
-            "Could not list folders: {e}",
-            &[("e", &e)],
-        ))),
+        Err(e) => trip_failed(
+            emit,
+            refuses_sign_in(&e),
+            i18n_f("Could not list folders: {e}", &[("e", &e)]),
+        ),
     }
 }
 

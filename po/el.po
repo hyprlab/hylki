@@ -1351,6 +1351,9 @@ msgstr "Ταξινόμηση"
 msgid "New Message from Template…"
 msgstr "Νέο μήνυμα από πρότυπο…"
 
+msgid "the connection to the server was restarted"
+msgstr "έγινε επανεκκίνηση της σύνδεσης με τον διακομιστή"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1403,9 +1406,6 @@ msgstr[0] ""
 "Δεν ήταν δυνατή η εισαγωγή ενός μηνύματος στον λογαριασμό {account}: {error}"
 msgstr[1] ""
 "Δεν ήταν δυνατή η εισαγωγή {n} μηνυμάτων στον λογαριασμό {account}: {error}"
-
-msgid "the connection to the server was restarted"
-msgstr "έγινε επανεκκίνηση της σύνδεσης με τον διακομιστή"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1959,6 +1959,12 @@ msgstr "Ημερολόγιο"
 msgid "Back"
 msgstr "Πίσω"
 
+msgid "Light / Dark Mode"
+msgstr "Φωτεινή / σκοτεινή λειτουργία"
+
+msgid "Reader View"
+msgstr "Προβολή ανάγνωσης"
+
 msgid "New Message Instead"
 msgstr "Νέο μήνυμα αντί αυτού"
 
@@ -2186,6 +2192,9 @@ msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] "Λήφθηκε {n} από {total} μήνυμα…"
 msgstr[1] "Λήφθηκαν {n} από {total} μηνύματα…"
+
+msgid "No accounts yet"
+msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
 
 msgid "Remove Account?"
 msgstr "Αφαίρεση λογαριασμού;"
@@ -6119,9 +6128,6 @@ msgstr ""
 "Εμφάνιση του συντάκτη σε φωτεινή ή σκοτεινή λειτουργία. Η εμφάνιση του "
 "απεσταλμένου μηνύματος δεν επηρεάζεται."
 
-msgid "Light / Dark Mode"
-msgstr "Φωτεινή / σκοτεινή λειτουργία"
-
 msgid "Writing in {format}"
 msgstr "Σύνταξη σε {format}"
 
@@ -6168,6 +6174,12 @@ msgstr "Αποθήκευση προχείρου"
 
 msgid "Keep Editing"
 msgstr "Συνέχεια επεξεργασίας"
+
+msgid "Save as Template"
+msgstr "Αποθήκευση ως πρότυπο"
+
+msgid "Delete Draft"
+msgstr "Διαγραφή προχείρου"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Μεταφόρτωση στον χώρο αποθήκευσης cloud και κοινοποίηση συνδέσμου"
@@ -6465,14 +6477,8 @@ msgid "Keep a copy in Templates to start new messages from"
 msgstr ""
 "Διατήρηση αντιγράφου στα Πρότυπα για τη δημιουργία νέων μηνυμάτων από αυτό"
 
-msgid "Save as Template"
-msgstr "Αποθήκευση ως πρότυπο"
-
 msgid "Move this draft to Trash"
 msgstr "Μετακίνηση αυτού του προχείρου στον Κάδο"
-
-msgid "Delete Draft"
-msgstr "Διαγραφή προχείρου"
 
 msgid "Send options"
 msgstr "Επιλογές αποστολής"
@@ -7902,17 +7908,6 @@ msgstr "Επιλέξτε ένα μήνυμα από τη λίστα για να 
 msgid "Show Message"
 msgstr "Εμφάνιση μηνύματος"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-"Το απομακρυσμένο περιεχόμενο έχει αποκλειστεί για την προστασία του "
-"απορρήτου σας."
-
-msgid "Load"
-msgstr "Φόρτωση"
-
-msgid "Always Allow Sender"
-msgstr "Να επιτρέπεται πάντα αυτός ο αποστολέας"
-
 msgid "No matches"
 msgstr "Δεν υπάρχουν αντιστοιχίες"
 
@@ -7931,9 +7926,6 @@ msgid ""
 msgstr ""
 "Η Προβολή ανάγνωσης εμφανίζει μόνο το κείμενο, χωρίς τη διάταξη, τα χρώματα "
 "και τις γραμματοσειρές του αποστολέα."
-
-msgid "Reader View"
-msgstr "Προβολή ανάγνωσης"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -8141,6 +8133,17 @@ msgstr "Παράβλεψη"
 
 msgid "Sends nothing and stops asking"
 msgstr "Δεν αποστέλλει τίποτα και σταματά τις ερωτήσεις"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+"Το απομακρυσμένο περιεχόμενο έχει αποκλειστεί για την προστασία του "
+"απορρήτου σας."
+
+msgid "Load"
+msgstr "Φόρτωση"
+
+msgid "Always Allow Sender"
+msgstr "Να επιτρέπεται πάντα αυτός ο αποστολέας"
 
 msgid "Trust This Key?"
 msgstr "Να θεωρηθεί έμπιστο αυτό το κλειδί;"
@@ -10125,23 +10128,11 @@ msgstr "Προσθήκη φακέλου"
 msgid "Show or hide sub-folders"
 msgstr "Εμφάνιση ή απόκρυψη υποφακέλων"
 
-msgid "Mark Inbox as Read"
-msgstr "Σήμανση Εισερχομένων ως αναγνωσμένων"
-
-msgid "New Folder…"
-msgstr "Νέος φάκελος…"
+msgid "Follow Settings: {sort}"
+msgstr "Ακολούθηση ρυθμίσεων: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Επαναφορά σειράς φακέλων"
-
-msgid "Account Settings…"
-msgstr "Ρυθμίσεις λογαριασμού…"
-
-msgid "Remove Account…"
-msgstr "Αφαίρεση λογαριασμού…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Ακολούθηση ρυθμίσεων: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Αφαίρεση από τα Αγαπημένα"
@@ -10154,6 +10145,9 @@ msgstr "Επεξεργασία φίλτρου…"
 
 msgid "Delete Old Messages…"
 msgstr "Διαγραφή παλιών μηνυμάτων…"
+
+msgid "New Folder…"
+msgstr "Νέος φάκελος…"
 
 msgid "Rename Folder…"
 msgstr "Μετονομασία φακέλου…"
@@ -10173,14 +10167,23 @@ msgstr "Άδειασμα ανεπιθύμητων…"
 msgid "Edit Tag…"
 msgstr "Επεξεργασία ετικέτας…"
 
+msgid "Mark Inbox as Read"
+msgstr "Σήμανση Εισερχομένων ως αναγνωσμένων"
+
+msgid "Account Settings…"
+msgstr "Ρυθμίσεις λογαριασμού…"
+
+msgid "Remove Account…"
+msgstr "Αφαίρεση λογαριασμού…"
+
 msgid "Add account"
 msgstr "Προσθήκη λογαριασμού"
 
-msgid "No accounts yet"
-msgstr "Δεν υπάρχουν ακόμη λογαριασμοί"
-
 msgid "Add first account"
 msgstr "Προσθήκη πρώτου λογαριασμού"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Εμφάνιση κάθε φακέλου εισερχομένων"

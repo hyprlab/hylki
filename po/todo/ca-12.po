@@ -14,10 +14,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-msgid "Ignore"
+msgid "Remote content is blocked to protect your privacy."
 msgstr ""
 
-msgid "Sends nothing and stops asking"
+msgid "Always Allow Sender"
 msgstr ""
 
 msgid "The sender’s key was taken from the message."

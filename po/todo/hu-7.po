@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Encrypted with S/MIME; could not be decrypted"
+msgstr ""
+
 msgid "Encrypted, and signed by {signer}, whose certificate is not for the sender’s address {addr}"
 msgstr ""
 
@@ -311,7 +314,4 @@ msgid "Separate alternatives with commas."
 msgstr ""
 
 msgid "Only for a Microsoft 365 / Outlook account added here, not one from GNOME Online Accounts."
-msgstr ""
-
-msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
 msgstr ""

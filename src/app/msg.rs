@@ -1401,6 +1401,11 @@ pub(crate) enum AppMsg {
         account_id: u32,
         read: crate::worker::KeyringRead,
     },
+    /// How an account's trip to its server went (#915).
+    ServerTrip {
+        account_id: u32,
+        trip: crate::worker::ServerTrip,
+    },
     /// Reconnect every account: a saved edit changed a secret, which the
     /// keyring said after the save.
     ReconnectAccounts,

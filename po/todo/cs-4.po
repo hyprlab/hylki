@@ -17,6 +17,9 @@ msgstr ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Downloads"
 msgstr ""
 

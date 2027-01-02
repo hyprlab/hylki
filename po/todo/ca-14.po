@@ -162,6 +162,9 @@ msgstr ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Downloads"
 msgstr ""
 
@@ -322,7 +325,4 @@ msgid "App language ({language})"
 msgstr ""
 
 msgid "✓ {email} added"
-msgstr ""
-
-msgid "✓ {email} connected and added"
 msgstr ""

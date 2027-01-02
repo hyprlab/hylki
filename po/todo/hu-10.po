@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Tentative"
+msgstr ""
+
 msgid "Cancelled"
 msgstr ""
 
@@ -342,7 +345,4 @@ msgid "Subscriptions"
 msgstr ""
 
 msgid "Online"
-msgstr ""
-
-msgid "New Calendar…"
 msgstr ""

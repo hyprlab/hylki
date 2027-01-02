@@ -1319,6 +1319,9 @@ msgstr "Сортировать"
 msgid "New Message from Template…"
 msgstr "Новое сообщение из шаблона…"
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1367,9 +1370,6 @@ msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1921,6 +1921,12 @@ msgstr "Календарь"
 msgid "Back"
 msgstr ""
 
+msgid "Light / Dark Mode"
+msgstr "Светлый/Темный режим"
+
+msgid "Reader View"
+msgstr "Режим чтения"
+
 msgid "New Message Instead"
 msgstr "Написать новое письмо"
 
@@ -2147,6 +2153,9 @@ msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
+
+msgid "No accounts yet"
+msgstr "Учётные записи пока не добавлены"
 
 msgid "Remove Account?"
 msgstr "Удалить учётную запись?"
@@ -5868,9 +5877,6 @@ msgid ""
 "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
 
-msgid "Light / Dark Mode"
-msgstr "Светлый/Темный режим"
-
 msgid "Writing in {format}"
 msgstr "Формат письма: {format}"
 
@@ -5915,6 +5921,12 @@ msgstr "Сохранить черновик"
 
 msgid "Keep Editing"
 msgstr "Продолжить редактирование"
+
+msgid "Save as Template"
+msgstr "Сохранить как шаблон"
+
+msgid "Delete Draft"
+msgstr "Удалить черновик"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Загрузить в облачное хранилище и поделиться ссылкой"
@@ -6186,14 +6198,8 @@ msgstr "Другие способы сохранения"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "Сохранять копию в «Шаблонах» для создания новых сообщений"
 
-msgid "Save as Template"
-msgstr "Сохранить как шаблон"
-
 msgid "Move this draft to Trash"
 msgstr "Переместить этот черновик в «Корзину»"
-
-msgid "Delete Draft"
-msgstr "Удалить черновик"
 
 msgid "Send options"
 msgstr "Варианты отправки"
@@ -7605,15 +7611,6 @@ msgstr "Выберите сообщение из списка, чтобы про
 msgid "Show Message"
 msgstr "Показать сообщение"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Load"
-msgstr "Загрузить"
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "No matches"
 msgstr "Совпадений не найдено"
 
@@ -7630,9 +7627,6 @@ msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-
-msgid "Reader View"
-msgstr "Режим чтения"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7844,6 +7838,15 @@ msgstr "Игнорировать"
 
 msgid "Sends nothing and stops asking"
 msgstr "Ничего не отправляет и перестает спрашивать"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Load"
+msgstr "Загрузить"
+
+msgid "Always Allow Sender"
+msgstr ""
 
 msgid "Trust This Key?"
 msgstr "Отметить этот ключ как доверенный?"
@@ -9732,23 +9735,11 @@ msgstr "Добавить папку"
 msgid "Show or hide sub-folders"
 msgstr "Показать или скрыть вложенные папки"
 
-msgid "Mark Inbox as Read"
-msgstr "Отметить входящие как прочитанные"
-
-msgid "New Folder…"
-msgstr "Создать папку…"
+msgid "Follow Settings: {sort}"
+msgstr "Из параметров: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Сбросить порядок папок"
-
-msgid "Account Settings…"
-msgstr "Параметры учётной записи…"
-
-msgid "Remove Account…"
-msgstr "Удалить учётную запись…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Из параметров: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Удалить из избранного"
@@ -9761,6 +9752,9 @@ msgstr "Редактировать фильтр…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Создать папку…"
 
 msgid "Rename Folder…"
 msgstr "Переименовать папку…"
@@ -9780,14 +9774,23 @@ msgstr "Очистить спам…"
 msgid "Edit Tag…"
 msgstr "Редактировать метку…"
 
+msgid "Mark Inbox as Read"
+msgstr "Отметить входящие как прочитанные"
+
+msgid "Account Settings…"
+msgstr "Параметры учётной записи…"
+
+msgid "Remove Account…"
+msgstr "Удалить учётную запись…"
+
 msgid "Add account"
 msgstr "Добавить учётную запись"
 
-msgid "No accounts yet"
-msgstr "Учётные записи пока не добавлены"
-
 msgid "Add first account"
 msgstr "Добавить первую учётную запись"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Показывать каждую папку «Входящие»"

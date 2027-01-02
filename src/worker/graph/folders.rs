@@ -9,7 +9,10 @@ use crate::worker::folders::number_folders;
 use crate::worker::graph::chores::emit_graph_body_hits;
 use crate::worker::graph::http::{graph_get_json, graph_paged, graph_send_json, graph_token};
 use crate::worker::graph::index::{graph_load_folder, GraphState};
-use crate::worker::{blocking, chip_counts_all, moved_sent, snoozed_counts, WorkerEvent};
+use crate::worker::server_trip::trip_failed;
+use crate::worker::{
+    blocking, chip_counts_all, moved_sent, snoozed_counts, ServerTrip, WorkerEvent,
+};
 
 /// One Graph mail folder, flattened out of the tree.
 pub(super) struct GraphFolder {
@@ -288,12 +291,14 @@ pub(super) async fn refresh_graph_folders(
             if let Some(c) = cache {
                 c.save_folders(account_id, &folders);
             }
+            emit(WorkerEvent::Server(ServerTrip::Reached));
             emit(WorkerEvent::Folders(folders));
         }
-        Err(e) => emit(WorkerEvent::net_error(i18n_f(
-            "Could not list folders: {e}",
-            &[("e", &(e).to_string())],
-        ))),
+        Err(e) => trip_failed(
+            emit,
+            false,
+            i18n_f("Could not list folders: {e}", &[("e", &(e).to_string())]),
+        ),
     }
 }
 

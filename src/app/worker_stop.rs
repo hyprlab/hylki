@@ -91,6 +91,9 @@ impl AppModel {
                 &[("account", &label)],
             ),
         };
+        if !restart {
+            self.on_account_stopped(account_id, text.clone());
+        }
         sender.input(AppMsg::Error {
             account_id,
             text,

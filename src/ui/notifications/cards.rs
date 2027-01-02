@@ -8,7 +8,7 @@ impl NotificationCenter {
         &mut self,
         text: String,
         error: bool,
-        connectivity: bool,
+        connection_of: Option<u32>,
         held: bool,
         sender: &ComponentSender<Self>,
     ) {
@@ -24,9 +24,9 @@ impl NotificationCenter {
         }
 
         if error {
-            // Keep at most one connectivity error card around.
-            if connectivity {
-                self.remove_connectivity_cards();
+            // Keep at most one connection error card per account around.
+            if connection_of.is_some() {
+                self.remove_connectivity_cards(connection_of);
             }
             let id = self.next_id;
             self.next_id += 1;
@@ -34,7 +34,7 @@ impl NotificationCenter {
             self.cards.guard().push_front(Notification {
                 id,
                 text,
-                connectivity,
+                connection_of,
             });
             let _ = sender.output(NotifyOutput::CountChanged(self.ids.len()));
         }
@@ -51,9 +51,13 @@ impl NotificationCenter {
         });
     }
 
-    pub(super) fn on_clear_connectivity(&mut self, sender: &ComponentSender<Self>) {
+    pub(super) fn on_clear_connectivity(
+        &mut self,
+        of: Option<u32>,
+        sender: &ComponentSender<Self>,
+    ) {
         let before = self.ids.len();
-        self.remove_connectivity_cards();
+        self.remove_connectivity_cards(of);
         if self.ids.len() != before {
             if self.ids.is_empty() {
                 self.panel_open = false;

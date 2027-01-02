@@ -28,6 +28,9 @@ msgstr ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Show each smart folder"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "This account has no IMAP server. Exchange accounts from Online Accounts c
 msgstr ""
 
 msgid "could not reach the server"
-msgstr ""
-
-msgid "This message was moved or deleted on the server."
 msgstr ""

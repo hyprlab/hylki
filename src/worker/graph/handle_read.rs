@@ -15,7 +15,8 @@ use crate::worker::ids::hash_uid;
 use crate::worker::index_queue::IndexQueue;
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, files_found};
-use crate::worker::{blocking, render_raw, WorkerEvent};
+use crate::worker::server_trip::trip_failed;
+use crate::worker::{blocking, render_raw, ServerTrip, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> GraphWorker<E> {
     /// How many messages a folder holds (#676): its `totalItemCount`.
@@ -166,6 +167,7 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
         };
         match graph_sync_folder(&token, account_id, folder_id, &path, cache.as_ref(), state).await {
             Ok((messages, complete)) => {
+                emit(WorkerEvent::Server(ServerTrip::Reached));
                 let unread = state.chip_count(folder_id, &messages);
                 emit_graph_body_hits(&token, account, folder_id, &path, &messages, state, emit)
                     .await;
@@ -187,10 +189,11 @@ impl<E: Fn(WorkerEvent)> GraphWorker<E> {
                 }
             }
             Err(e) => {
-                emit(WorkerEvent::net_error(i18n_f(
-                    "Could not fetch mail: {e}",
-                    &[("e", &(e).to_string())],
-                )));
+                trip_failed(
+                    emit,
+                    false,
+                    i18n_f("Could not fetch mail: {e}", &[("e", &(e).to_string())]),
+                );
                 emit(WorkerEvent::BackfillDone { folder_id });
             }
         }

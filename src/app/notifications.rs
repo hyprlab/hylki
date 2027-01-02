@@ -46,7 +46,7 @@ impl AppModel {
         self.notifications.emit(NotifyInput::Push {
             text,
             error: false,
-            connectivity: false,
+            connection_of: None,
         });
     }
 
@@ -55,7 +55,7 @@ impl AppModel {
         self.notifications.emit(NotifyInput::Push {
             text,
             error: true,
-            connectivity: false,
+            connection_of: None,
         });
     }
 
@@ -371,7 +371,7 @@ impl AppModel {
                     NotifyInput::Push {
                         text,
                         error: true,
-                        connectivity,
+                        connection_of: connectivity.then_some(account_id),
                     }
                 });
             }

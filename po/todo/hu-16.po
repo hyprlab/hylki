@@ -22,12 +22,6 @@ msgstr ""
 msgid "Show Message"
 msgstr ""
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "Show this message in light or dark mode. Other messages are not affected."
 msgstr ""
 
@@ -127,6 +121,12 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Always Allow Sender"
 msgstr ""
 
 msgid "The sender’s key was taken from the message."

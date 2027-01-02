@@ -3,7 +3,10 @@
 //! Tags sections.
 
 use super::dnd::folder_drop_target;
-use super::menus::{attach_tag_context_menu, folder_menu_items, show_sidebar_menu};
+use super::menus::{
+    attach_tag_context_menu, folder_menu_items, show_sidebar_menu, show_sidebar_menu_at,
+};
+use super::trouble::Trouble;
 use super::types::{
     chevron_icon, row_icon, row_title, select_msg, toggle_msg, InboxRef, KindWidgets,
     SectionWidgets, UnifiedRow,
@@ -13,6 +16,7 @@ use super::widgets::{
     style_badge, total_label, tree_indent, with_unread_overlay, ROW_LEFT_INSET,
 };
 use super::*;
+use crate::ui::context_menu::MenuAnchor;
 
 impl Sidebar {
     /// One row of the unified section — All Inboxes, Starred / Sent /
@@ -506,6 +510,8 @@ impl Sidebar {
     ) {
         let is_inbox = kind == FolderKind::Inbox;
         let counted = self.counts_unread(kind);
+        // With the accounts hidden, their inboxes wear their warnings.
+        let mut troubles: HashMap<u32, Trouble> = HashMap::new();
         for section in sections {
             // Most accounts keep a star as a flag, with no Starred
             // folder (#482): theirs is a row with no path, which
@@ -529,8 +535,17 @@ impl Sidebar {
                 None => continue,
             };
             let aid = section.account.id;
-            let (row, badge) =
-                build_unified_inbox_row(section, folder, self.collapsed, self.chevrons_left);
+            let marked = is_inbox && !self.show_accounts;
+            let (row, badge) = build_unified_inbox_row(
+                section,
+                folder,
+                self.collapsed,
+                self.chevrons_left,
+                marked,
+            );
+            if let Some(t) = Trouble::of(section).filter(|_| marked) {
+                troubles.insert(aid, t);
+            }
             // A message dropped here moves to that account's folder
             // (the app declines mail from other accounts, #23).
             if !folder.path.is_empty() {
@@ -625,7 +640,13 @@ impl Sidebar {
                     i18n_noop("Account Settings…"),
                     CtxAction::OpenAccountSettings(r.account_id),
                 ));
-                show_sidebar_menu(&sub_w, x, y, items, &cs);
+                let mut sections = Vec::new();
+                if let Some(t) = troubles.get(&r.account_id) {
+                    let at = gtk::gdk::Rectangle::new(x as i32, y as i32, 1, 1);
+                    sections.push(t.clone().menu_items(sub_w.upcast_ref(), Some(at), &cs));
+                }
+                sections.push(items.into_iter().map(|(l, a)| (l, a.into())).collect());
+                show_sidebar_menu_at(&sub_w, MenuAnchor::Point(x, y), sections, &cs);
             }
         });
         crate::ui::context_menu::hold_for_menu(sub, &click);

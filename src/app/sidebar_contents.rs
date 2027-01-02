@@ -302,7 +302,9 @@ impl AppModel {
             .iter()
             .any(|r| r.account_email.eq_ignore_ascii_case(&account.email));
         let gmail = self.gmail_labels(account.id);
+        let trouble = self.troubles.shown(account.id).map(str::to_string);
         Some(SectionData {
+            trouble,
             gmail,
             in_unified: self.in_unified(account.id),
             has_filters,

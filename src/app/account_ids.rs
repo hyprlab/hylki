@@ -13,6 +13,7 @@ use relm4::ComponentController;
 
 use crate::config::AccountConfig;
 use crate::ui::compose::ComposeInput;
+use crate::ui::notifications::NotifyInput;
 use crate::worker::OutgoingMessage;
 
 use super::model::AppModel;
@@ -130,6 +131,10 @@ impl AppModel {
             ids.follow_message(message);
         }
         self.forget_by_account_id();
+        self.troubles.follow(&ids);
+        // The cards name their account by the old id.
+        self.notifications
+            .emit(NotifyInput::ClearConnectivity(None));
         self.follow_on_screen(ids.on_screen(self.id_owners.len(), self.config.len()));
         // Their buttons name the message by the old id.
         for id in 1..=self.accounts.iter().map(|a| a.id).max().unwrap_or(0) {

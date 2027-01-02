@@ -349,6 +349,7 @@ pub(super) fn map_event(account_id: u32, event: WorkerEvent) -> AppMsg {
         WorkerEvent::CopyProgress { left } => AppMsg::CopyProgress { left },
         WorkerEvent::SentFiledHere => AppMsg::SentFiledHere,
         WorkerEvent::Keyring(read) => AppMsg::KeyringRead { account_id, read },
+        WorkerEvent::Server(trip) => AppMsg::ServerTrip { account_id, trip },
         WorkerEvent::Error {
             text,
             connectivity,

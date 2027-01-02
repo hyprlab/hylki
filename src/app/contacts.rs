@@ -278,7 +278,7 @@ impl AppModel {
                 self.notifications.emit(NotifyInput::Push {
                     text,
                     error,
-                    connectivity: false,
+                    connection_of: None,
                 });
             }
             AppMsg::ContactPhotosChanged => {
@@ -644,7 +644,7 @@ impl AppModel {
                     self.notifications.emit(NotifyInput::Push {
                         text,
                         error,
-                        connectivity: false,
+                        connection_of: None,
                     });
                 } else {
                     self.notifications.emit(NotifyInput::SetStatus(text));

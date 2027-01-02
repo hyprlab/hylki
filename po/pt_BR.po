@@ -1343,6 +1343,9 @@ msgstr "Ordenar"
 msgid "New Message from Template…"
 msgstr "Nova mensagem a partir de um modelo…"
 
+msgid "the connection to the server was restarted"
+msgstr "a conexão com o servidor foi reiniciada"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1392,9 +1395,6 @@ msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] "Não foi possível importar uma mensagem para {account}: {error}"
 msgstr[1] "Não foi possível importar {n} mensagens para {account}: {error}"
-
-msgid "the connection to the server was restarted"
-msgstr "a conexão com o servidor foi reiniciada"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1946,6 +1946,12 @@ msgstr "Calendário"
 msgid "Back"
 msgstr "Voltar"
 
+msgid "Light / Dark Mode"
+msgstr "Modo claro / escuro"
+
+msgid "Reader View"
+msgstr "Modo de leitura"
+
 msgid "New Message Instead"
 msgstr "Criar uma nova mensagem"
 
@@ -2174,6 +2180,9 @@ msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] "Obtida {n} de {total} mensagem…"
 msgstr[1] "Obtidas {n} de {total} mensagens…"
+
+msgid "No accounts yet"
+msgstr "Ainda não existem contas"
 
 msgid "Remove Account?"
 msgstr "Remover conta?"
@@ -5990,9 +5999,6 @@ msgid ""
 msgstr ""
 "Mostrar o editor no modo claro ou escuro. A mensagem enviada não é afetada."
 
-msgid "Light / Dark Mode"
-msgstr "Modo claro / escuro"
-
 msgid "Writing in {format}"
 msgstr "Escrevendo em {format}"
 
@@ -6037,6 +6043,12 @@ msgstr "Salvar rascunho"
 
 msgid "Keep Editing"
 msgstr "Continuar editando"
+
+msgid "Save as Template"
+msgstr "Salvar como modelo"
+
+msgid "Delete Draft"
+msgstr "Excluir rascunho"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Enviar para o armazenamento na nuvem e compartilhar um link"
@@ -6322,14 +6334,8 @@ msgstr "Mais formas de salvar"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "Manter uma cópia em Modelos para criar novas mensagens a partir dela"
 
-msgid "Save as Template"
-msgstr "Salvar como modelo"
-
 msgid "Move this draft to Trash"
 msgstr "Mover este rascunho para a Lixeira"
-
-msgid "Delete Draft"
-msgstr "Excluir rascunho"
 
 msgid "Send options"
 msgstr "Opções de envio"
@@ -7739,15 +7745,6 @@ msgstr "Escolha uma mensagem da lista para lê-la aqui."
 msgid "Show Message"
 msgstr "Mostrar mensagem"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr "O conteúdo remoto está bloqueado para proteger a sua privacidade."
-
-msgid "Load"
-msgstr "Carregar"
-
-msgid "Always Allow Sender"
-msgstr "Permitir sempre este remetente"
-
 msgid "No matches"
 msgstr "Sem correspondências"
 
@@ -7766,9 +7763,6 @@ msgid ""
 msgstr ""
 "A visualização de leitura mostra somente o texto, sem o layout, as cores e "
 "as fontes do remetente."
-
-msgid "Reader View"
-msgstr "Modo de leitura"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7975,6 +7969,15 @@ msgstr "Ignorar"
 
 msgid "Sends nothing and stops asking"
 msgstr "Não envia a confirmação e deixa de perguntar"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr "O conteúdo remoto está bloqueado para proteger a sua privacidade."
+
+msgid "Load"
+msgstr "Carregar"
+
+msgid "Always Allow Sender"
+msgstr "Permitir sempre este remetente"
 
 msgid "Trust This Key?"
 msgstr "Confiar nesta chave?"
@@ -9911,23 +9914,11 @@ msgstr "Adicionar pasta"
 msgid "Show or hide sub-folders"
 msgstr "Mostrar ou ocultar subpastas"
 
-msgid "Mark Inbox as Read"
-msgstr "Marcar a Caixa de entrada como lida"
-
-msgid "New Folder…"
-msgstr "Nova pasta…"
+msgid "Follow Settings: {sort}"
+msgstr "Seguir as configurações: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Restaurar a ordem das pastas"
-
-msgid "Account Settings…"
-msgstr "Configurações da conta…"
-
-msgid "Remove Account…"
-msgstr "Remover conta…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Seguir as configurações: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Remover dos favoritos"
@@ -9940,6 +9931,9 @@ msgstr "Editar filtro…"
 
 msgid "Delete Old Messages…"
 msgstr "Excluir mensagens antigas…"
+
+msgid "New Folder…"
+msgstr "Nova pasta…"
 
 msgid "Rename Folder…"
 msgstr "Renomear pasta…"
@@ -9959,14 +9953,23 @@ msgstr "Esvaziar spam…"
 msgid "Edit Tag…"
 msgstr "Editar etiqueta…"
 
+msgid "Mark Inbox as Read"
+msgstr "Marcar a Caixa de entrada como lida"
+
+msgid "Account Settings…"
+msgstr "Configurações da conta…"
+
+msgid "Remove Account…"
+msgstr "Remover conta…"
+
 msgid "Add account"
 msgstr "Adicionar conta"
 
-msgid "No accounts yet"
-msgstr "Ainda não existem contas"
-
 msgid "Add first account"
 msgstr "Adicionar a primeira conta"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Mostrar cada caixa de entrada"

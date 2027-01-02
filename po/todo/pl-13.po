@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
+msgstr ""
+
 msgid "Encrypted with S/MIME. The subject is not encrypted."
 msgstr ""
 
@@ -84,9 +87,6 @@ msgid "More ways to save"
 msgstr ""
 
 msgid "Keep a copy in Templates to start new messages from"
-msgstr ""
-
-msgid "Save as Template"
 msgstr ""
 
 msgid "Send options"

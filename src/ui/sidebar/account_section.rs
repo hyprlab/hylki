@@ -2,7 +2,7 @@
 //! custom folders under a Folders heading, and Add Folder.
 
 use super::dnd::{attach_folder_list_drop, folder_drag_source, folder_drop_target, with_drop_line};
-use super::menus::{attach_folder_context_menu, folder_sort_menu};
+use super::menus::{attach_account_menu, attach_folder_context_menu, folder_sort_menu};
 use super::tree::{hidden_by_collapse, is_main_row, nests_in_inbox, path_is_under};
 use super::types::chevron_icon;
 use super::widgets::{
@@ -148,6 +148,9 @@ impl Sidebar {
             .map(|f| f.unread)
             .unwrap_or(0);
         let (circle_overlay, circle_badge) = with_unread_overlay(&circle, inbox_unread);
+        if self.collapsed {
+            trouble::add_to_circle(&circle_overlay, section);
+        }
         circle_overlay.set_halign(gtk::Align::Center);
         circle_overlay.set_hexpand(false);
         // Folded for the rail (Settings → Sidebar → Icon rail) reads as
@@ -188,10 +191,10 @@ impl Sidebar {
             hbox.append(&circle_overlay);
             hbox.set_halign(gtk::Align::Center);
             if self.account_click_folds {
-                header.set_tooltip_text(Some(&name_str));
+                header.set_tooltip_text(Some(&trouble::with_error(name_str, section)));
             } else {
                 let tip = format!("{name_str}\n{}", i18n("Long-press to expand or collapse"));
-                header.set_tooltip_text(Some(&tip));
+                header.set_tooltip_text(Some(&trouble::with_error(tip, section)));
             }
         } else {
             hbox.append(&circle_overlay);
@@ -214,6 +217,7 @@ impl Sidebar {
                 vbox.append(&email);
             }
             hbox.append(&vbox);
+            trouble::add_to_header(&header, &hbox, section, sender);
             if self.chevrons_left {
                 chevron.set_pixel_size(15);
                 chev_btn.add_css_class("row-disclosure-chevron");
@@ -356,7 +360,11 @@ impl Sidebar {
             email.add_css_class("account-email");
             vbox.append(&email);
         }
-        header.set_child(Some(&vbox));
+        vbox.set_hexpand(true);
+        let hbox = gtk::Box::new(gtk::Orientation::Horizontal, 6);
+        hbox.append(&vbox);
+        trouble::add_to_header(&header, &hbox, section, sender);
+        header.set_child(Some(&hbox));
         attach_account_menu(&header, section, true, false, sender);
         attach_drop_hover(&header, section.account.id, sender);
         let chevron = gtk::Image::from_icon_name(chevron_icon(true));
@@ -854,82 +862,6 @@ pub(super) fn account_circle(section: &SectionData, name_str: &str, size: i32) -
     };
     circle.append(&glyph);
     circle
-}
-
-/// Right-click an account, its header or its circle in the account rail:
-/// act on the account or its inbox. `hold` adds a long press for touch.
-/// `beside` opens the menu to the right of the circle, pointing at it, in
-/// place of at the click.
-pub(super) fn attach_account_menu(
-    header: &impl IsA<gtk::Widget>,
-    section: &SectionData,
-    hold: bool,
-    beside: bool,
-    sender: &ComponentSender<Sidebar>,
-) {
-    let id = section.account.id;
-    let inbox_id = section
-        .folders
-        .iter()
-        .find(|f| f.kind == FolderKind::Inbox)
-        .map(|f| f.id);
-    let own_order = !section.folder_order.is_empty();
-    let top_level = section.hierarchy.top_level;
-    let click = gtk::GestureClick::new();
-    click.set_button(gtk::gdk::BUTTON_SECONDARY);
-    let cs = sender.clone();
-    let header_w = header.clone().upcast::<gtk::Widget>();
-    click.connect_pressed(move |_, _, x, y| {
-        let mut items: Vec<(&str, CtxAction)> = Vec::new();
-        if let Some(fid) = inbox_id {
-            items.push((
-                i18n_noop("Mark Inbox as Read"),
-                CtxAction::MarkFolderRead {
-                    account_id: id,
-                    folder_id: fid,
-                },
-            ));
-            items.push((
-                i18n_noop("Refresh"),
-                CtxAction::RefreshFolder {
-                    account_id: id,
-                    folder_id: fid,
-                },
-            ));
-        }
-        if top_level {
-            items.push((
-                i18n_noop("New Folder…"),
-                CtxAction::NewFolder {
-                    account_id: id,
-                    parent: String::new(),
-                },
-            ));
-        }
-        if own_order {
-            items.push((
-                i18n_noop("Reset Folder Order"),
-                CtxAction::ResetFolderOrder(id),
-            ));
-        }
-        items.push((
-            i18n_noop("Account Settings…"),
-            CtxAction::OpenAccountSettings(id),
-        ));
-        items.push((i18n_noop("Remove Account…"), CtxAction::RemoveAccount(id)));
-        let anchor = beside
-            .then(|| super::account_rail::item_rect(&header_w))
-            .flatten()
-            .map_or(
-                crate::ui::context_menu::MenuAnchor::Point(x, y),
-                crate::ui::context_menu::MenuAnchor::Beside,
-            );
-        super::menus::show_sidebar_menu_at(&header_w, anchor, items, &cs);
-    });
-    if hold {
-        crate::ui::context_menu::hold_for_menu(header, &click);
-    }
-    header.add_controller(click);
 }
 
 /// While dragging a message, hovering the account header for 500ms

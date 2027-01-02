@@ -8,6 +8,13 @@
   puts the link and the passcode in the event, before the invitations go out.
   The meeting is renamed, moved and deleted with its event. Events that repeat
   keep one link.
+- **A warning on accounts that are not syncing** (#915, asked for by rsx-xp).
+  An orange triangle shows on the account in the sidebar when its sign-in is
+  refused, or when its server cannot be reached twice in a row. Click it, or
+  choose **Show Error** in the account's menu, to read the error, try again or
+  open the account's settings.
+- **Fixed: one account's connection error hid another's in the status bar.**
+  Each account now has its own, which stays until that account connects again.
 - **Fixed: a new message did not show on a phone** (#728, PR #924 by Pascal
   Garber). New Message and mailto: links opened the composer behind the list.
   It now opens over the list with the cursor in it, and the list comes back

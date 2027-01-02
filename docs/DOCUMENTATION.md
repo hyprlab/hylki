@@ -4277,6 +4277,21 @@ Gravatar pictures. New mail still arrives, and whatever you open is
 fetched. It all resumes once the connection is no longer metered. Stored as
 `metered_save_data` in `privacy.toml`.
 
+### Accounts that are not syncing
+
+An account Hylki cannot get mail for has an orange warning triangle in the
+sidebar: at the end of its name, or on the corner of its circle in the account
+rail and the collapsed sidebar. With **Accounts** hidden from the sidebar it is
+on the account's row under All Inboxes. Hover over the account to read the
+error. A click on the triangle beside the name, or **Show Error** in the
+account's menu, shows it with **Retry** and **Account Settings…**.
+
+A refused sign-in shows at once. Any other failure shows when the next try, 30
+seconds later or more, fails too, so a short interruption does not. The
+triangle goes as soon as the account's server answers. A network that is down
+turns the Refresh button orange instead, and mail that could not be sent is in
+the Outbox.
+
 ### Notifications
 
 A new-mail notification opens the message when clicked. When it is about a

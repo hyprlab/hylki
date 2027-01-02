@@ -16,10 +16,12 @@ use crate::worker::jmap::messages::{jmap_get_messages, jmap_query_ids};
 use crate::worker::jmap::ops::{jmap_fetch_raw, jmap_old_ids};
 use crate::worker::jmap::push::{jmap_deliver_body, serve_cached};
 use crate::worker::jmap::wire::{
-    args, call, jmap_call, jmap_session, jmap_storage_quota, CAP_CORE, CAP_MAIL, CAP_QUOTA,
+    args, call, jmap_call, jmap_session, jmap_storage_quota, refuses_sign_in, CAP_CORE, CAP_MAIL,
+    CAP_QUOTA,
 };
 use crate::worker::render::attachments::attachments_of;
-use crate::worker::{blocking, WorkerEvent};
+use crate::worker::server_trip::trip_failed;
+use crate::worker::{blocking, ServerTrip, WorkerEvent};
 
 impl<E: Fn(WorkerEvent)> JmapWorker<E> {
     /// Find a message by its Message-ID: the cache, then a header filter on the server.
@@ -266,6 +268,7 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
         };
         match jmap_sync_folder(&s, account_id, folder_id, &path, cache.as_ref(), state).await {
             Ok((messages, complete)) => {
+                emit(WorkerEvent::Server(ServerTrip::Reached));
                 let unread = state.chip_count(folder_id, &messages);
                 emit_jmap_body_hits(&s, account, folder_id, &path, &messages, state, emit).await;
                 emit(WorkerEvent::Messages {
@@ -284,10 +287,11 @@ impl<E: Fn(WorkerEvent)> JmapWorker<E> {
                 }
             }
             Err(e) => {
-                emit(WorkerEvent::net_error(i18n_f(
-                    "Could not fetch mail: {e}",
-                    &[("e", &e)],
-                )));
+                trip_failed(
+                    emit,
+                    refuses_sign_in(&e),
+                    i18n_f("Could not fetch mail: {e}", &[("e", &e)]),
+                );
                 emit(WorkerEvent::BackfillDone { folder_id });
             }
         }

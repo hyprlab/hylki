@@ -160,6 +160,8 @@ pub(crate) struct AppModel {
     /// When each account's worker last panicked, to stop restarting one
     /// that keeps doing so (#684).
     pub(super) worker_stops: HashMap<u32, Vec<std::time::Instant>>,
+    /// The accounts whose mail is not coming in (#915).
+    pub(super) troubles: super::account_trouble::Troubles,
     /// Same idea over the contacts view's detail pane: composing from a
     /// contact slides down right there instead of yanking the mail view back.
     pub(super) contacts_compose_revealer: gtk::Revealer,

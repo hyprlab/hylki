@@ -1324,6 +1324,9 @@ msgstr "Sortér"
 msgid "New Message from Template…"
 msgstr "Ny meddelelse fra skabelon…"
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1369,9 +1372,6 @@ msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1917,6 +1917,12 @@ msgstr "Kalender"
 msgid "Back"
 msgstr "Tilbage"
 
+msgid "Light / Dark Mode"
+msgstr "Lys/mørk tilstand"
+
+msgid "Reader View"
+msgstr "Læsevisning"
+
 msgid "New Message Instead"
 msgstr "Ny meddelelse i stedet"
 
@@ -2141,6 +2147,9 @@ msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "No accounts yet"
+msgstr "Ingen konti endnu"
 
 msgid "Remove Account?"
 msgstr "Fjern konto?"
@@ -5848,9 +5857,6 @@ msgstr ""
 "Vis editoren i lys eller mørk tilstand. Den afsendte meddelelse påvirkes "
 "ikke."
 
-msgid "Light / Dark Mode"
-msgstr "Lys/mørk tilstand"
-
 msgid "Writing in {format}"
 msgstr "Skriver i {format}"
 
@@ -5895,6 +5901,12 @@ msgstr "Gem kladde"
 
 msgid "Keep Editing"
 msgstr "Fortsæt redigering"
+
+msgid "Save as Template"
+msgstr "Gem som skabelon"
+
+msgid "Delete Draft"
+msgstr "Slet kladde"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Upload til cloudlager, og del et link"
@@ -6165,14 +6177,8 @@ msgstr "Flere muligheder for at gemme"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "Gem en kopi i Skabeloner som grundlag for nye meddelelser"
 
-msgid "Save as Template"
-msgstr "Gem som skabelon"
-
 msgid "Move this draft to Trash"
 msgstr "Flyt denne kladde til papirkurven"
-
-msgid "Delete Draft"
-msgstr "Slet kladde"
 
 msgid "Send options"
 msgstr "Afsendelsesindstillinger"
@@ -7559,15 +7565,6 @@ msgstr "Vælg en meddelelse fra listen for at læse den her."
 msgid "Show Message"
 msgstr "Vis meddelelse"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr "Eksternt indhold er blokeret for at beskytte dit privatliv."
-
-msgid "Load"
-msgstr "Indlæs"
-
-msgid "Always Allow Sender"
-msgstr "Tillad altid afsender"
-
 msgid "No matches"
 msgstr "Ingen match"
 
@@ -7586,9 +7583,6 @@ msgid ""
 msgstr ""
 "Læsevisning viser kun teksten, uden afsenderens layout, farver og "
 "skrifttyper."
-
-msgid "Reader View"
-msgstr "Læsevisning"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7794,6 +7788,15 @@ msgstr "Ignorer"
 
 msgid "Sends nothing and stops asking"
 msgstr "Sender intet og spørger ikke igen"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr "Eksternt indhold er blokeret for at beskytte dit privatliv."
+
+msgid "Load"
+msgstr "Indlæs"
+
+msgid "Always Allow Sender"
+msgstr "Tillad altid afsender"
 
 msgid "Trust This Key?"
 msgstr "Betro denne nøgle?"
@@ -9698,23 +9701,11 @@ msgstr "Tilføj mappe"
 msgid "Show or hide sub-folders"
 msgstr "Vis eller skjul undermapper"
 
-msgid "Mark Inbox as Read"
-msgstr "Markér indbakke som læst"
-
-msgid "New Folder…"
-msgstr "Ny mappe…"
+msgid "Follow Settings: {sort}"
+msgstr "Følg indstillinger: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Nulstil mapperækkefølge"
-
-msgid "Account Settings…"
-msgstr "Kontoindstillinger…"
-
-msgid "Remove Account…"
-msgstr "Fjern konto…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Følg indstillinger: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Fjern fra favoritter"
@@ -9727,6 +9718,9 @@ msgstr "Rediger filter…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Ny mappe…"
 
 msgid "Rename Folder…"
 msgstr "Omdøb mappe…"
@@ -9746,14 +9740,23 @@ msgstr "Tøm spammappe…"
 msgid "Edit Tag…"
 msgstr "Rediger mærkat…"
 
+msgid "Mark Inbox as Read"
+msgstr "Markér indbakke som læst"
+
+msgid "Account Settings…"
+msgstr "Kontoindstillinger…"
+
+msgid "Remove Account…"
+msgstr "Fjern konto…"
+
 msgid "Add account"
 msgstr "Tilføj konto"
 
-msgid "No accounts yet"
-msgstr "Ingen konti endnu"
-
 msgid "Add first account"
 msgstr "Tilføj første konto"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Vis hver indbakke"

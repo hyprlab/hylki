@@ -227,6 +227,9 @@ msgstr ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Setting up takes about a minute."
 msgstr ""
 

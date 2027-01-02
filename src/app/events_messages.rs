@@ -9,7 +9,6 @@ use relm4::prelude::*;
 use crate::desktop::notify::MailNotice;
 use crate::models::{FolderKind, Message};
 use crate::ui::message_list::MessageListInput;
-use crate::ui::notifications::NotifyInput;
 use crate::worker::MailRequest;
 
 use super::conversation::{body_key, next_after_vanish};
@@ -182,7 +181,6 @@ impl AppModel {
         messages: Vec<Message>,
         sender: ComponentSender<Self>,
     ) {
-        self.notifications.emit(NotifyInput::ClearConnectivity);
         let (messages, filed) = self.prepare_listed(account_id, folder_id, messages);
         self.carry_moved_bodies(account_id, &messages);
         self.follow_renumbered(account_id, folder_id, &messages);

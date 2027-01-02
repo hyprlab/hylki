@@ -140,7 +140,7 @@ impl AppModel {
                 let _ = notifications.send(NotifyInput::Push {
                     text: i18n_f("Could not save the message: {e}", &[("e", &e.to_string())]),
                     error: true,
-                    connectivity: false,
+                    connection_of: None,
                 });
             }
         });

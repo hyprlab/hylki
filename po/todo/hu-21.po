@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "This message was moved or deleted on the server."
+msgstr ""
+
 msgid "Message sent, but saving it to Sent failed: {e}. A copy is kept and saved there at the next connection."
 msgstr ""
 
@@ -327,7 +330,4 @@ msgid "Suggestions come from the directory and this account’s mail only."
 msgstr ""
 
 msgid "Show sensitivity label names"
-msgstr ""
-
-msgid "Shows a label’s name when a message gives only its ID."
 msgstr ""

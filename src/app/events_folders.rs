@@ -7,7 +7,6 @@ use relm4::prelude::*;
 
 use crate::config;
 use crate::models::{Folder, Message};
-use crate::ui::notifications::NotifyInput;
 use crate::worker::MailRequest;
 
 use super::folders::{fit_to_account, keep_known_totals, merged_unread, same_folder_list};
@@ -296,7 +295,6 @@ impl AppModel {
         folders: Vec<Folder>,
         sender: ComponentSender<Self>,
     ) {
-        self.notifications.emit(NotifyInput::ClearConnectivity);
         // Defence in depth against a wedged session's empty LIST (the
         // worker filters these too): never trade a real folder list
         // for nothing.

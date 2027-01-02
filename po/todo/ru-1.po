@@ -275,6 +275,9 @@ msgstr ""
 msgid "Group by"
 msgstr ""
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid "No account here takes imported mail. Add On This Computer in Settings → Accounts."
 msgstr ""
 
@@ -313,9 +316,6 @@ msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "it holds no messages"
 msgstr ""

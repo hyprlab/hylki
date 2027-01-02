@@ -38,6 +38,7 @@ mod refresh;
 mod selection;
 mod totals;
 mod tree;
+mod trouble;
 mod types;
 mod unified;
 mod unified_ring;

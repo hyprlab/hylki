@@ -1302,6 +1302,9 @@ msgstr "Sortuj"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1350,9 +1353,6 @@ msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1897,6 +1897,12 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+msgid "Light / Dark Mode"
+msgstr ""
+
+msgid "Reader View"
+msgstr "Widok czytania"
+
 msgid "New Message Instead"
 msgstr "Nowa wiadomość"
 
@@ -2106,6 +2112,9 @@ msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
+
+msgid "No accounts yet"
+msgstr "Brak kont"
 
 msgid "Remove Account?"
 msgstr "Czy usunąć konto?"
@@ -5711,9 +5720,6 @@ msgid ""
 "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
 
-msgid "Light / Dark Mode"
-msgstr ""
-
 msgid "Writing in {format}"
 msgstr "Tryb pisania: {format}"
 
@@ -5758,6 +5764,12 @@ msgstr "Zapisz szkic"
 
 msgid "Keep Editing"
 msgstr "Wróć do pisania"
+
+msgid "Save as Template"
+msgstr ""
+
+msgid "Delete Draft"
+msgstr "Usuń szkic"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Prześlij do chmury i udostępnij odnośnik"
@@ -6021,14 +6033,8 @@ msgstr ""
 msgid "Keep a copy in Templates to start new messages from"
 msgstr ""
 
-msgid "Save as Template"
-msgstr ""
-
 msgid "Move this draft to Trash"
 msgstr "Przenieś ten szkic do kosza"
-
-msgid "Delete Draft"
-msgstr "Usuń szkic"
 
 msgid "Send options"
 msgstr ""
@@ -7393,15 +7399,6 @@ msgstr "Wybierz wiadomość z listy, aby ją tu przeczytać."
 msgid "Show Message"
 msgstr ""
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Load"
-msgstr "Wczytaj"
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "No matches"
 msgstr "Brak wyników"
 
@@ -7416,9 +7413,6 @@ msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-
-msgid "Reader View"
-msgstr "Widok czytania"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7627,6 +7621,15 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Load"
+msgstr "Wczytaj"
+
+msgid "Always Allow Sender"
 msgstr ""
 
 msgid "Trust This Key?"
@@ -9479,23 +9482,11 @@ msgstr "Dodaj katalog"
 msgid "Show or hide sub-folders"
 msgstr "Wyświetl lub ukryj podkatalogi"
 
-msgid "Mark Inbox as Read"
-msgstr "Oznacz skrzynkę odbiorczą jako przeczytaną"
-
-msgid "New Folder…"
-msgstr "Nowy katalog…"
+msgid "Follow Settings: {sort}"
+msgstr "Zgodnie z ustawieniami: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Przywróć kolejność katalogów"
-
-msgid "Account Settings…"
-msgstr "Ustawienia konta…"
-
-msgid "Remove Account…"
-msgstr "Usuń konto…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Zgodnie z ustawieniami: {sort}"
 
 msgid "Remove from Favorites"
 msgstr ""
@@ -9508,6 +9499,9 @@ msgstr "Modyfikuj filtr…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Nowy katalog…"
 
 msgid "Rename Folder…"
 msgstr "Zmień nazwę katalogu…"
@@ -9527,14 +9521,23 @@ msgstr "Opróżnij katalog spamu…"
 msgid "Edit Tag…"
 msgstr "Modyfikuj etykietę…"
 
+msgid "Mark Inbox as Read"
+msgstr "Oznacz skrzynkę odbiorczą jako przeczytaną"
+
+msgid "Account Settings…"
+msgstr "Ustawienia konta…"
+
+msgid "Remove Account…"
+msgstr "Usuń konto…"
+
 msgid "Add account"
 msgstr "Dodaj konto"
 
-msgid "No accounts yet"
-msgstr "Brak kont"
-
 msgid "Add first account"
 msgstr "Dodaj pierwsze konto"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Wyświetl poszczególne skrzynki odbiorcze"

@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Shows a label’s name when a message gives only its ID."
+msgstr ""
+
 msgid "Also in the right-click menu of its Folders heading."
 msgstr ""
 
@@ -318,7 +321,4 @@ msgid "Fonts and Colors"
 msgstr ""
 
 msgid "The font below replaces the sender’s."
-msgstr ""
-
-msgid "Ignores the sender’s colors. Pictures stay; links use the accent color."
 msgstr ""

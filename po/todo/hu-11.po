@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "New Calendar…"
+msgstr ""
+
 msgid "Subscribe to Calendar…"
 msgstr ""
 
@@ -332,7 +335,4 @@ msgid "An AI agent prepared this message. Check who it goes to before you send i
 msgstr ""
 
 msgid "It has no recipients yet."
-msgstr ""
-
-msgid "Bcc, hidden from the others:"
 msgstr ""

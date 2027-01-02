@@ -208,6 +208,8 @@ pub(crate) struct SectionData {
     pub(crate) in_unified: bool,
     /// A Gmail account, whose own folders are labels and say so (#374).
     pub(crate) gmail: bool,
+    /// Why the account's mail is not coming in, while it is not (#915).
+    pub(crate) trouble: Option<String>,
 }
 
 /// Initial state for the sidebar.

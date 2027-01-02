@@ -10,6 +10,7 @@ use crate::models::MailboxQuota;
 use crate::worker::auth::sign_in_password_blocking;
 use crate::worker::jmap::index::JmapState;
 use crate::worker::jmap::ops::crlf_line_endings;
+use crate::worker::server_trip::trip_failed;
 use crate::worker::{blocking, WorkerEvent};
 
 pub(super) const CAP_CORE: &str = "urn:ietf:params:jmap:core";
@@ -102,6 +103,11 @@ pub(super) fn jmap_err(e: ureq::Error) -> String {
     }
 }
 
+/// Whether [`jmap_err`]'s words are a refused sign-in's.
+pub(super) fn refuses_sign_in(e: &str) -> bool {
+    e.contains("(401)")
+}
+
 /// The JMAP conversation for the console: method names in, verdict out (the
 /// credentials travel in a header and are never logged).
 pub(super) fn jmap_wire(what: &str) {
@@ -146,7 +152,7 @@ pub(super) fn jmap_connect(account: &AccountConfig) -> Result<JmapSession, Strin
     let v = if base.len() > origin.len() {
         match fetch_session(&base, &origin, &auth) {
             Ok(v) if v["apiUrl"].is_string() => v,
-            Err(e) if e.contains("(401)") => return Err(e),
+            Err(e) if refuses_sign_in(&e) => return Err(e),
             _ => fetch_session(&well_known, &origin, &auth)?,
         }
     } else {
@@ -461,10 +467,11 @@ pub(super) async fn jmap_session(
             Some(s)
         }
         Err(e) => {
-            emit(WorkerEvent::net_error(i18n_f(
-                "Could not reach the JMAP server: {e}",
-                &[("e", &e)],
-            )));
+            trip_failed(
+                emit,
+                refuses_sign_in(&e),
+                i18n_f("Could not reach the JMAP server: {e}", &[("e", &e)]),
+            );
             None
         }
     }

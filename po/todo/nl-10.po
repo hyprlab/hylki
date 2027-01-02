@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Envelope"
+msgstr ""
+
 msgid "Paper plane"
 msgstr ""
 
@@ -331,7 +334,4 @@ msgid "Certificate directory"
 msgstr ""
 
 msgid "Display name"
-msgstr ""
-
-msgid "Incoming protocol"
 msgstr ""

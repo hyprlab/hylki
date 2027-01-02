@@ -132,6 +132,9 @@ msgstr ""
 msgid "Could Not Print"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Setting up takes about a minute."
 msgstr ""
 

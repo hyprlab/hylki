@@ -1268,6 +1268,9 @@ msgstr "排序"
 msgid "New Message from Template…"
 msgstr "从模板新建邮件…"
 
+msgid "the connection to the server was restarted"
+msgstr "与服务器的连接已重启"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1310,9 +1313,6 @@ msgstr "正在导入 {done}/{total} 封邮件…"
 msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] "{n} 封邮件无法导入到 {account}：{error}"
-
-msgid "the connection to the server was restarted"
-msgstr "与服务器的连接已重启"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1847,6 +1847,12 @@ msgstr "日历"
 msgid "Back"
 msgstr "返回"
 
+msgid "Light / Dark Mode"
+msgstr "浅色 / 深色模式"
+
+msgid "Reader View"
+msgstr "阅读视图"
+
 msgid "New Message Instead"
 msgstr "改为新建邮件"
 
@@ -2043,6 +2049,9 @@ msgstr[0] "正在获取 {n} 封待保存的邮件…"
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] "已获取 {n}/{total} 封邮件…"
+
+msgid "No accounts yet"
+msgstr "还没有账户"
 
 msgid "Remove Account?"
 msgstr "移除账户？"
@@ -5591,9 +5600,6 @@ msgid ""
 "Show the editor in light or dark mode. The message sent is not affected."
 msgstr "以浅色或深色模式显示编辑器。不影响发送的邮件。"
 
-msgid "Light / Dark Mode"
-msgstr "浅色 / 深色模式"
-
 msgid "Writing in {format}"
 msgstr "正在以{format}撰写"
 
@@ -5636,6 +5642,12 @@ msgstr "保存草稿"
 
 msgid "Keep Editing"
 msgstr "继续编辑"
+
+msgid "Save as Template"
+msgstr "另存为模板"
+
+msgid "Delete Draft"
+msgstr "删除草稿"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "上传到云存储并分享链接"
@@ -5907,14 +5919,8 @@ msgstr "更多保存方式"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "在模板中保留副本，以便据此撰写新邮件"
 
-msgid "Save as Template"
-msgstr "另存为模板"
-
 msgid "Move this draft to Trash"
 msgstr "将此草稿移到垃圾箱"
-
-msgid "Delete Draft"
-msgstr "删除草稿"
 
 msgid "Send options"
 msgstr "发送选项"
@@ -7242,15 +7248,6 @@ msgstr "从列表中选择一封邮件在此处阅读。"
 msgid "Show Message"
 msgstr "显示邮件"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr "为保护你的隐私，远程内容已被阻止。"
-
-msgid "Load"
-msgstr "加载"
-
-msgid "Always Allow Sender"
-msgstr "始终允许发件人"
-
 msgid "No matches"
 msgstr "无匹配结果"
 
@@ -7265,9 +7262,6 @@ msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr "仅显示邮件的文字，不含发件人的布局、颜色和字体。"
-
-msgid "Reader View"
-msgstr "阅读视图"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7466,6 +7460,15 @@ msgstr "忽略"
 
 msgid "Sends nothing and stops asking"
 msgstr "不发送任何内容，并且不再询问"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr "为保护你的隐私，远程内容已被阻止。"
+
+msgid "Load"
+msgstr "加载"
+
+msgid "Always Allow Sender"
+msgstr "始终允许发件人"
 
 msgid "Trust This Key?"
 msgstr "信任此密钥？"
@@ -9323,23 +9326,11 @@ msgstr "添加文件夹"
 msgid "Show or hide sub-folders"
 msgstr "显示或隐藏子文件夹"
 
-msgid "Mark Inbox as Read"
-msgstr "将收件箱标记为已读"
-
-msgid "New Folder…"
-msgstr "新建文件夹…"
+msgid "Follow Settings: {sort}"
+msgstr "跟随设置：{sort}"
 
 msgid "Reset Folder Order"
 msgstr "重置文件夹顺序"
-
-msgid "Account Settings…"
-msgstr "账户设置…"
-
-msgid "Remove Account…"
-msgstr "移除账户…"
-
-msgid "Follow Settings: {sort}"
-msgstr "跟随设置：{sort}"
 
 msgid "Remove from Favorites"
 msgstr "从收藏中移除"
@@ -9352,6 +9343,9 @@ msgstr "编辑过滤规则…"
 
 msgid "Delete Old Messages…"
 msgstr "删除旧邮件…"
+
+msgid "New Folder…"
+msgstr "新建文件夹…"
 
 msgid "Rename Folder…"
 msgstr "重命名文件夹…"
@@ -9371,14 +9365,23 @@ msgstr "清空垃圾邮件…"
 msgid "Edit Tag…"
 msgstr "编辑标签…"
 
+msgid "Mark Inbox as Read"
+msgstr "将收件箱标记为已读"
+
+msgid "Account Settings…"
+msgstr "账户设置…"
+
+msgid "Remove Account…"
+msgstr "移除账户…"
+
 msgid "Add account"
 msgstr "添加账户"
 
-msgid "No accounts yet"
-msgstr "还没有账户"
-
 msgid "Add first account"
 msgstr "添加第一个账户"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "分别显示每个收件箱"

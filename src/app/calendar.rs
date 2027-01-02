@@ -333,7 +333,7 @@ impl AppModel {
                 let _ = notices.send(crate::ui::notifications::NotifyInput::Push {
                     text,
                     error,
-                    connectivity: false,
+                    connection_of: None,
                 });
             }
             let _ = page.send(CalendarInput::Reload);
@@ -396,7 +396,7 @@ impl AppModel {
                         &[("calendar", &name), ("e", &e)],
                     ),
                     error: true,
-                    connectivity: false,
+                    connection_of: None,
                 });
             }
         });

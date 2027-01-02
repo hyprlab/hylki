@@ -39,12 +39,12 @@ impl AppModel {
                 Ok(()) => NotifyInput::Push {
                     text: saved(&path),
                     error: false,
-                    connectivity: false,
+                    connection_of: None,
                 },
                 Err(e) => NotifyInput::Push {
                     text: i18n_f("Export failed: {e}", &[("e", &(e).to_string())]),
                     error: true,
-                    connectivity: false,
+                    connection_of: None,
                 },
             });
         });
@@ -110,7 +110,7 @@ impl AppModel {
                                 Err(e) => NotifyInput::Push {
                                     text: i18n_f("Could not export contacts: {e}", &[("e", &e)]),
                                     error: true,
-                                    connectivity: false,
+                                    connection_of: None,
                                 },
                             });
                         });

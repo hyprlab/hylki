@@ -255,6 +255,9 @@ msgstr ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Downloads"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Activities"
 msgstr ""
 
 msgid "Games"
-msgstr ""
-
-msgid "Bell"
 msgstr ""

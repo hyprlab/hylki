@@ -1305,6 +1305,9 @@ msgstr "Sorteren"
 msgid "New Message from Template…"
 msgstr "Nieuw bericht van sjabloon…"
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1350,9 +1353,6 @@ msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1901,6 +1901,12 @@ msgstr "Kalender"
 msgid "Back"
 msgstr ""
 
+msgid "Light / Dark Mode"
+msgstr "Lichte/donkere modus"
+
+msgid "Reader View"
+msgstr "Leesweergave"
+
 msgid "New Message Instead"
 msgstr "Nieuw bericht in plaats daarvan"
 
@@ -2117,6 +2123,9 @@ msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "No accounts yet"
+msgstr "Nog geen accounts"
 
 msgid "Remove Account?"
 msgstr "Account verwijderen?"
@@ -5805,9 +5814,6 @@ msgstr ""
 "Toon de editor in lichte of donkere modus. Het verzonden bericht wordt niet "
 "beïnvloed."
 
-msgid "Light / Dark Mode"
-msgstr "Lichte/donkere modus"
-
 msgid "Writing in {format}"
 msgstr "Schrijven in {format}"
 
@@ -5853,6 +5859,12 @@ msgstr "Concept opslaan"
 
 msgid "Keep Editing"
 msgstr "Blijf bewerken"
+
+msgid "Save as Template"
+msgstr "Opslaan als sjabloon"
+
+msgid "Delete Draft"
+msgstr "Concept verwijderen"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Upload naar cloudopslag en deel een link"
@@ -6123,14 +6135,8 @@ msgstr "Meer manieren om te besparen"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "Bewaar een kopie in Sjablonen om nieuwe berichten mee te starten"
 
-msgid "Save as Template"
-msgstr "Opslaan als sjabloon"
-
 msgid "Move this draft to Trash"
 msgstr "Verplaats dit concept naar de prullenbak"
-
-msgid "Delete Draft"
-msgstr "Concept verwijderen"
 
 msgid "Send options"
 msgstr "Opties verzenden"
@@ -7520,15 +7526,6 @@ msgstr "Kies een bericht uit de lijst om het hier te lezen."
 msgid "Show Message"
 msgstr "Toon bericht"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Load"
-msgstr "Laden"
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "No matches"
 msgstr "Niets gevonden"
 
@@ -7545,9 +7542,6 @@ msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-
-msgid "Reader View"
-msgstr "Leesweergave"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7753,6 +7747,15 @@ msgstr "Negeer"
 
 msgid "Sends nothing and stops asking"
 msgstr "Stuurt niets en stopt met vragen"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Load"
+msgstr "Laden"
+
+msgid "Always Allow Sender"
+msgstr ""
 
 msgid "Trust This Key?"
 msgstr "Deze sleutel vertrouwen?"
@@ -9644,23 +9647,11 @@ msgstr "Map toevoegen"
 msgid "Show or hide sub-folders"
 msgstr "Toon of verberg submappen"
 
-msgid "Mark Inbox as Read"
-msgstr "Markeer Postvak IN als gelezen"
-
-msgid "New Folder…"
-msgstr "Nieuwe map…"
+msgid "Follow Settings: {sort}"
+msgstr "Volg Instellingen: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Mapvolgorde opnieuw instellen"
-
-msgid "Account Settings…"
-msgstr "Accountinstellingen…"
-
-msgid "Remove Account…"
-msgstr "Account verwijderen…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Volg Instellingen: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Verwijderen uit Favorieten"
@@ -9673,6 +9664,9 @@ msgstr "Filter bewerken…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Nieuwe map…"
 
 msgid "Rename Folder…"
 msgstr "Map hernoemen…"
@@ -9692,14 +9686,23 @@ msgstr "Spammap legen…"
 msgid "Edit Tag…"
 msgstr "Tag bewerken…"
 
+msgid "Mark Inbox as Read"
+msgstr "Markeer Postvak IN als gelezen"
+
+msgid "Account Settings…"
+msgstr "Accountinstellingen…"
+
+msgid "Remove Account…"
+msgstr "Account verwijderen…"
+
 msgid "Add account"
 msgstr "Account toevoegen"
 
-msgid "No accounts yet"
-msgstr "Nog geen accounts"
-
 msgid "Add first account"
 msgstr "Eerste account toevoegen"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Toon elke inbox"

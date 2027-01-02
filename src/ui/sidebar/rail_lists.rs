@@ -112,7 +112,7 @@ impl Sidebar {
                 continue;
             };
             let aid = section.account.id;
-            let (row, badge) = build_unified_inbox_row(section, inbox, true, false);
+            let (row, badge) = build_unified_inbox_row(section, inbox, true, false, false);
             row.add_controller(folder_drop_target(aid, inbox.path.clone(), sender));
             self.rail_list_badges.push(((aid, inbox.id), badge));
             // The row under All Inboxes, which the sidebar has only while

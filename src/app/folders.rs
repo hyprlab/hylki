@@ -392,7 +392,7 @@ impl AppModel {
             me.notifications.emit(NotifyInput::Push {
                 text: text.to_string(),
                 error: true,
-                connectivity: false,
+                connection_of: None,
             });
         };
         let h = self.hierarchy_for_change(account_id)?;

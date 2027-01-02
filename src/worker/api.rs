@@ -906,6 +906,8 @@ pub(crate) enum WorkerEvent {
     /// How a read of the account's password from the keyring went, when
     /// that is news for the user (#573).
     Keyring(KeyringRead),
+    /// How signing in, or listing or syncing a folder, went (#915).
+    Server(crate::worker::ServerTrip),
     /// `connectivity` marks connection/sync errors that should auto-clear once
     /// a later connect or sync succeeds.
     /// `stays` keeps the status bar down until it is closed: the reason a

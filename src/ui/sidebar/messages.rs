@@ -410,6 +410,8 @@ pub(crate) enum CtxAction {
     /// Open Settings → Accounts with this account's editor up.
     OpenAccountSettings(u32),
     RemoveAccount(u32),
+    /// Ask the server again for an account whose mail is not coming in (#915).
+    RetryAccount(u32),
     /// Create a new custom folder under this account: inside `parent`, or
     /// at the top level when it is empty (#554).
     NewFolder {

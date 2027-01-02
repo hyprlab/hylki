@@ -276,6 +276,9 @@ msgstr[1] ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Downloads"
 msgstr ""
 
@@ -323,7 +326,4 @@ msgid "Network"
 msgstr ""
 
 msgid "Globe"
-msgstr ""
-
-msgid "Airplane"
 msgstr ""

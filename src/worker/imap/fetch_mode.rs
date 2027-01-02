@@ -122,6 +122,18 @@ pub(super) fn step_fetch_mode(account_id: u32, use_envelope: &mut bool) -> bool 
     true
 }
 
+/// An IMAP server's NO or BAD in its own words, in place of the library's
+/// `no response: code: None, info: Some("…")`. `None` for any other text.
+fn server_words(text: &str) -> Option<String> {
+    let start = ["no response: code: ", "bad response: code: "]
+        .iter()
+        .find_map(|m| text.find(m))?;
+    let (_, info) = text[start..].split_once(", info: Some(\"")?;
+    let (said, rest) = info.rsplit_once("\")")?;
+    let said = said.replace("\\\"", "\"").replace("\\\\", "\\");
+    Some(format!("{}{said}{rest}", &text[..start]))
+}
+
 /// A worker error with a parser dump made readable. When a server's reply
 /// cannot be read, the IMAP parser's error carries the whole reply twice,
 /// as a byte array and as text: ten thousand numbers for one message's
@@ -129,6 +141,9 @@ pub(super) fn step_fetch_mode(account_id: u32, use_envelope: &mut bool) -> bool 
 /// `AppMsg::Error`); this is what the person sees instead.
 pub(crate) fn readable_error(text: &str) -> String {
     const MARK: &str = " during parsing of \"";
+    if let Some(said) = server_words(text) {
+        return said;
+    }
     let Some(start) = text.find("Error(Error { input: [") else {
         return text.to_string();
     };
@@ -188,6 +203,21 @@ mod fetch_mode_tests {
         );
         assert!(!out.contains("Received:"), "{out}");
         assert!(!out.contains("42, 32"), "{out}");
+    }
+
+    #[test]
+    fn readable_error_gives_the_servers_words() {
+        assert_eq!(
+            readable_error("Connection failed: no response: code: None, info: Some(\"[AUTHENTICATIONFAILED] Authentication failed.\")"),
+            "Connection failed: [AUTHENTICATIONFAILED] Authentication failed."
+        );
+        assert_eq!(
+            readable_error("Could not move: bad response: code: Some(Alert), info: Some(\"No \\\"Old\\\" here\"), sorry"),
+            "Could not move: No \"Old\" here, sorry"
+        );
+        // Nothing said: left as it is.
+        let bare = "Connection failed: no response: code: None, info: None";
+        assert_eq!(readable_error(bare), bare);
     }
 
     #[test]

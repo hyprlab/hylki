@@ -95,7 +95,7 @@ pub(super) fn install_scheme_css(window: &impl IsA<gtk::Widget>) {
              .message-list:not(:focus-within):not(:backdrop) > row:selected .row-hover-actions button:not(.star-active) {{ \
                color: @window_fg_color; }}\
              .remote-alert image {{ color: {shield}; }}\
-             .refresh-offline {{ color: {offline}; }}\
+             .refresh-offline, .account-trouble, .account-trouble-mark {{ color: {offline}; }}\
              .rail-edge-marker {{ background-color: {marker}; }}\
              .inline-compose-surface, .compose-pane {{ background-color: {page}; }}\
              .reader-split > separator {{ background-color: {page}; }}\

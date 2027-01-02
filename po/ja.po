@@ -1305,6 +1305,9 @@ msgstr "並べ替え"
 msgid "New Message from Template…"
 msgstr "テンプレートから新規メッセージを作成…"
 
+msgid "the connection to the server was restarted"
+msgstr "サーバーに再接続しました"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1353,9 +1356,6 @@ msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 "{account} にメッセージを {n} 件インポートできませんでした（{error}）"
-
-msgid "the connection to the server was restarted"
-msgstr "サーバーに再接続しました"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1896,6 +1896,12 @@ msgstr "カレンダー"
 msgid "Back"
 msgstr "戻る"
 
+msgid "Light / Dark Mode"
+msgstr "ライト／ダークモード"
+
+msgid "Reader View"
+msgstr "リーダービュー"
+
 msgid "New Message Instead"
 msgstr "新規メッセージに切り替え"
 
@@ -2106,6 +2112,9 @@ msgstr[0] "保存するメッセージを {n} 件取得中…"
 msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] "メッセージを {total} 件中 {n} 件取得しました…"
+
+msgid "No accounts yet"
+msgstr "アカウントはまだありません"
 
 msgid "Remove Account?"
 msgstr "アカウントを削除しますか？"
@@ -5850,9 +5859,6 @@ msgstr ""
 "エディターをライトモードまたはダークモードで表示します。送信するメッセージに"
 "は影響しません。"
 
-msgid "Light / Dark Mode"
-msgstr "ライト／ダークモード"
-
 msgid "Writing in {format}"
 msgstr "{format}で作成中"
 
@@ -5898,6 +5904,12 @@ msgstr "下書きを保存"
 
 msgid "Keep Editing"
 msgstr "編集を続ける"
+
+msgid "Save as Template"
+msgstr "テンプレートとして保存"
+
+msgid "Delete Draft"
+msgstr "下書きを削除"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "クラウドストレージにアップロードしてリンクを共有"
@@ -6181,14 +6193,8 @@ msgstr "その他の保存方法"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "新しいメッセージのひな型としてテンプレートに保存"
 
-msgid "Save as Template"
-msgstr "テンプレートとして保存"
-
 msgid "Move this draft to Trash"
 msgstr "この下書きをごみ箱に移動"
-
-msgid "Delete Draft"
-msgstr "下書きを削除"
 
 msgid "Send options"
 msgstr "送信オプション"
@@ -7540,15 +7546,6 @@ msgstr "一覧からメッセージを選ぶと、ここで読めます。"
 msgid "Show Message"
 msgstr "メッセージを表示"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr "プライバシー保護のため、外部コンテンツをブロックしています。"
-
-msgid "Load"
-msgstr "読み込む"
-
-msgid "Always Allow Sender"
-msgstr "この差出人を常に許可"
-
 msgid "No matches"
 msgstr "一致なし"
 
@@ -7567,9 +7564,6 @@ msgid ""
 msgstr ""
 "リーダービューでは差出人が設定したレイアウト、色、フォントを使わず、テキスト"
 "だけを表示します。"
-
-msgid "Reader View"
-msgstr "リーダービュー"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7771,6 +7765,15 @@ msgstr "無視"
 
 msgid "Sends nothing and stops asking"
 msgstr "何も送信せず、このメッセージではもう確認しません"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr "プライバシー保護のため、外部コンテンツをブロックしています。"
+
+msgid "Load"
+msgstr "読み込む"
+
+msgid "Always Allow Sender"
+msgstr "この差出人を常に許可"
 
 msgid "Trust This Key?"
 msgstr "この鍵を信頼しますか？"
@@ -9698,23 +9701,11 @@ msgstr "フォルダーを追加"
 msgid "Show or hide sub-folders"
 msgstr "サブフォルダーの表示を切り替え"
 
-msgid "Mark Inbox as Read"
-msgstr "受信トレイを既読にする"
-
-msgid "New Folder…"
-msgstr "新しいフォルダー…"
+msgid "Follow Settings: {sort}"
+msgstr "設定に従う：{sort}"
 
 msgid "Reset Folder Order"
 msgstr "フォルダーの並び順をリセット"
-
-msgid "Account Settings…"
-msgstr "アカウント設定…"
-
-msgid "Remove Account…"
-msgstr "アカウントを削除…"
-
-msgid "Follow Settings: {sort}"
-msgstr "設定に従う：{sort}"
 
 msgid "Remove from Favorites"
 msgstr "お気に入りから削除"
@@ -9727,6 +9718,9 @@ msgstr "フィルターを編集…"
 
 msgid "Delete Old Messages…"
 msgstr "古いメッセージを削除…"
+
+msgid "New Folder…"
+msgstr "新しいフォルダー…"
 
 msgid "Rename Folder…"
 msgstr "フォルダー名を変更…"
@@ -9746,14 +9740,23 @@ msgstr "迷惑メールフォルダーを空にする…"
 msgid "Edit Tag…"
 msgstr "タグを編集…"
 
+msgid "Mark Inbox as Read"
+msgstr "受信トレイを既読にする"
+
+msgid "Account Settings…"
+msgstr "アカウント設定…"
+
+msgid "Remove Account…"
+msgstr "アカウントを削除…"
+
 msgid "Add account"
 msgstr "アカウントを追加"
 
-msgid "No accounts yet"
-msgstr "アカウントはまだありません"
-
 msgid "Add first account"
 msgstr "最初のアカウントを追加"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "各受信トレイを表示"

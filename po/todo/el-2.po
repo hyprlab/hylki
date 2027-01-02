@@ -104,6 +104,9 @@ msgid_plural "{n} words"
 msgstr[0] ""
 msgstr[1] ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Setting up takes about a minute."
 msgstr ""
 

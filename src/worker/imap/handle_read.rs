@@ -30,7 +30,8 @@ use crate::worker::imap::{BODY_FETCH_BATCH, FIRST_PAGE, SCAN_CHUNK, SCAN_SPLIT_B
 use crate::worker::preempt::{interrupt_read_for_reader, take_attachment_load};
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, render_with_attachments};
-use crate::worker::{is_system_keyword, MailRequest, WorkerEvent};
+use crate::worker::server_trip::trip_failed;
+use crate::worker::{is_system_keyword, MailRequest, ServerTrip, WorkerEvent};
 
 impl<E: Emit> ImapWorker<E> {
     /// A folder's list (`LoadMessages`, or a quiet `SyncFolder` when
@@ -73,12 +74,19 @@ impl<E: Emit> ImapWorker<E> {
             return After::Skip;
         };
         match result {
-            Ok(messages) => self.on_listed(folder_id, &path, messages, background).await,
+            Ok(messages) => {
+                (self.emit)(WorkerEvent::Server(ServerTrip::Reached));
+                self.on_listed(folder_id, &path, messages, background).await;
+            }
             Err(e) => {
-                (self.emit)(WorkerEvent::net_error(i18n_f(
-                    "Could not load {path}: {e}",
-                    &[("path", &(path).to_string()), ("e", &(e).to_string())],
-                )));
+                trip_failed(
+                    &self.emit,
+                    false,
+                    i18n_f(
+                        "Could not load {path}: {e}",
+                        &[("path", &(path).to_string()), ("e", &(e).to_string())],
+                    ),
+                );
                 // The load failed, so nothing more is on its way for
                 // this folder: end its index (#218) rather than leave
                 // the list spinning on a backfill that will not run.

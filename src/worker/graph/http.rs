@@ -8,6 +8,7 @@ use crate::config::AccountConfig;
 use crate::i18n::i18n_f;
 use crate::services::graph_api::bearer;
 use crate::worker::auth::{fetch_oauth_token_checked, TokenError};
+use crate::worker::server_trip::trip_failed;
 use crate::worker::WorkerEvent;
 
 pub(super) use crate::services::graph_api::GRAPH_BASE;
@@ -257,7 +258,10 @@ pub(super) async fn graph_token(
         Ok(t) => Some(t),
         Err(err) => {
             let email = account.email.as_str();
-            emit(WorkerEvent::net_error(match err {
+            // GNOME Online Accounts does not say why it has no token, and has
+            // none for a moment at login too.
+            let refused = account.goa_id.is_none() && matches!(err, TokenError::SignInAgain(_));
+            let text = match err {
                 _ if account.goa_id.is_some() => i18n_f(
                     "GNOME Online Accounts could not provide a sign-in token for {email}. Open Settings → Online Accounts and sign in again.",
                     &[("email", email)],
@@ -275,7 +279,8 @@ pub(super) async fn graph_token(
                     "Could not renew the sign-in for {email} ({reason}). Hylki tries again at the next sync.",
                     &[("email", email), ("reason", &reason)],
                 ),
-            }));
+            };
+            trip_failed(emit, refused, text);
             None
         }
     }

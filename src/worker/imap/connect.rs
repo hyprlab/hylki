@@ -6,15 +6,16 @@ use tokio::net::TcpStream;
 use crate::cache::Cache;
 use crate::config::AccountConfig;
 use crate::i18n::{i18n, i18n_f};
-use crate::worker::auth::{fetch_oauth_token_checked, oauth_user, sign_in_password};
+use crate::worker::auth::{fetch_oauth_token_checked, oauth_user, sign_in_password, TokenError};
 use crate::worker::imap::folders::list_folder_metadata;
 use crate::worker::imap::gmail::note_gmail_account;
 use crate::worker::imap::namespace::read_hierarchy;
 use crate::worker::imap::stream::ImapIo;
 use crate::worker::imap::wire::identify;
 use crate::worker::imap::ImapSession;
+use crate::worker::server_trip::{refused_for_now, trip_failed, SignInRefused};
 use crate::worker::tls::{is_loopback_host, tls_connector};
-use crate::worker::{forget_access_token, offline_text, WorkerEvent};
+use crate::worker::{forget_access_token, offline_text, ServerTrip, WorkerEvent};
 
 /// Connect, announce the account, and list folders, updating the cache. Emits a
 /// fresh `Folders` event only when the listing differs from the cache (so an
@@ -55,6 +56,7 @@ pub(super) async fn connect_and_list(
                 // 3501). Keep whatever the cache has instead of wiping it.
                 Ok(folders) if folders.is_empty() => {}
                 Ok(folders) => {
+                    emit(WorkerEvent::Server(ServerTrip::Reached));
                     note_gmail_account(account_id, account, &folders);
                     // How the folders nest, before the folders themselves,
                     // so the sidebar draws them by it (#554).
@@ -95,18 +97,20 @@ pub(super) async fn connect_and_list(
                         emit(WorkerEvent::Folders(folders));
                     }
                 }
-                Err(e) => emit(WorkerEvent::net_error(i18n_f(
-                    "Could not list folders: {e}",
-                    &[("e", &(e).to_string())],
-                ))),
+                Err(e) => trip_failed(
+                    emit,
+                    false,
+                    i18n_f("Could not list folders: {e}", &[("e", &(e).to_string())]),
+                ),
             }
             Some(session)
         }
         Err(e) => {
-            emit(WorkerEvent::net_error(i18n_f(
-                "Connection failed: {e}",
-                &[("e", &(e).to_string())],
-            )));
+            trip_failed(
+                emit,
+                e.is::<SignInRefused>(),
+                i18n_f("Connection failed: {e}", &[("e", &(e).to_string())]),
+            );
             None
         }
     };
@@ -255,7 +259,14 @@ async fn connect_inner(
             Ok(t) => t,
             Err(e) => {
                 tracing::warn!(target: "hylki::imap", "< no OAuth token: {e} (AUTHENTICATE XOAUTH2)");
-                return Err(format!("could not get an OAuth token: {e}").into());
+                let text = format!("could not get an OAuth token: {e}");
+                // GNOME Online Accounts does not say why it has no token.
+                return Err(match e {
+                    TokenError::SignInAgain(_) if account.goa_id.is_none() => {
+                        SignInRefused(text).into()
+                    }
+                    _ => text.into(),
+                });
             }
         };
         let auth = XOAuth2 {
@@ -289,7 +300,12 @@ async fn connect_inner(
                 super::login_pace::note_refusal(account, &e.to_string());
             }
         }
-        r?
+        match r {
+            Err(e @ async_imap::error::Error::No(_)) if !refused_for_now(&e.to_string()) => {
+                return Err(SignInRefused(e.to_string()).into());
+            }
+            r => r?,
+        }
     };
     session.as_mut().set_yahoo(account.is_yahoo());
     // Before any folder opens: NetEase refuses SELECT until it has seen ID.

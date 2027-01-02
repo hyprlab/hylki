@@ -254,6 +254,86 @@ pub(super) fn attach_folder_context_menu(
     list.add_controller(click);
 }
 
+/// Right-click an account, its header or its circle in the account rail:
+/// act on the account or its inbox. `hold` adds a long press for touch.
+/// `beside` opens the menu to the right of the circle, pointing at it, in
+/// place of at the click.
+pub(super) fn attach_account_menu(
+    header: &impl IsA<gtk::Widget>,
+    section: &SectionData,
+    hold: bool,
+    beside: bool,
+    sender: &ComponentSender<Sidebar>,
+) {
+    let id = section.account.id;
+    let inbox_id = section
+        .folders
+        .iter()
+        .find(|f| f.kind == FolderKind::Inbox)
+        .map(|f| f.id);
+    let own_order = !section.folder_order.is_empty();
+    let top_level = section.hierarchy.top_level;
+    let trouble = trouble::Trouble::of(section);
+    let click = gtk::GestureClick::new();
+    click.set_button(gtk::gdk::BUTTON_SECONDARY);
+    let cs = sender.clone();
+    let header_w = header.clone().upcast::<gtk::Widget>();
+    click.connect_pressed(move |_, _, x, y| {
+        let mut sections = Vec::new();
+        if let Some(t) = trouble.clone() {
+            let at = trouble::pointing(&header_w, beside);
+            sections.push(t.menu_items(&header_w, at, &cs));
+        }
+        let mut items: Vec<(&str, CtxAction)> = Vec::new();
+        if let Some(fid) = inbox_id {
+            items.push((
+                i18n_noop("Mark Inbox as Read"),
+                CtxAction::MarkFolderRead {
+                    account_id: id,
+                    folder_id: fid,
+                },
+            ));
+            items.push((
+                i18n_noop("Refresh"),
+                CtxAction::RefreshFolder {
+                    account_id: id,
+                    folder_id: fid,
+                },
+            ));
+        }
+        if top_level {
+            items.push((
+                i18n_noop("New Folder…"),
+                CtxAction::NewFolder {
+                    account_id: id,
+                    parent: String::new(),
+                },
+            ));
+        }
+        if own_order {
+            items.push((
+                i18n_noop("Reset Folder Order"),
+                CtxAction::ResetFolderOrder(id),
+            ));
+        }
+        items.push((
+            i18n_noop("Account Settings…"),
+            CtxAction::OpenAccountSettings(id),
+        ));
+        items.push((i18n_noop("Remove Account…"), CtxAction::RemoveAccount(id)));
+        let anchor = beside
+            .then(|| super::account_rail::item_rect(&header_w))
+            .flatten()
+            .map_or(MenuAnchor::Point(x, y), MenuAnchor::Beside);
+        sections.push(items.into_iter().map(|(l, a)| (l, a.into())).collect());
+        show_sidebar_menu_at(&header_w, anchor, sections, &cs);
+    });
+    if hold {
+        crate::ui::context_menu::hold_for_menu(header, &click);
+    }
+    header.add_controller(click);
+}
+
 /// Pop up a right-click context menu of `items` anchored at (x, y) in
 /// `parent`, styled to GNOME HIG (sized to content, no scrollbar).
 pub(super) fn show_sidebar_menu(
@@ -263,7 +343,29 @@ pub(super) fn show_sidebar_menu(
     items: Vec<(&str, CtxAction)>,
     sender: &ComponentSender<Sidebar>,
 ) {
-    show_sidebar_menu_at(parent, MenuAnchor::Point(x, y), items, sender);
+    let items = items.into_iter().map(|(l, a)| (l, a.into())).collect();
+    show_sidebar_menu_at(parent, MenuAnchor::Point(x, y), vec![items], sender);
+}
+
+/// What an entry of a sidebar menu does.
+#[derive(Clone)]
+pub(super) enum Pick {
+    /// Something the app does.
+    App(CtxAction),
+    /// Something the sidebar shows itself.
+    Here(std::rc::Rc<dyn Fn()>),
+}
+
+impl Pick {
+    pub(super) fn here(f: impl Fn() + 'static) -> Self {
+        Pick::Here(std::rc::Rc::new(f))
+    }
+}
+
+impl From<CtxAction> for Pick {
+    fn from(action: CtxAction) -> Self {
+        Pick::App(action)
+    }
 }
 
 /// [`show_sidebar_menu`] at either kind of anchor: an item in the account
@@ -271,31 +373,35 @@ pub(super) fn show_sidebar_menu(
 pub(super) fn show_sidebar_menu_at(
     parent: &impl IsA<gtk::Widget>,
     anchor: MenuAnchor,
-    items: Vec<(&str, CtxAction)>,
+    sections: Vec<Vec<(&str, Pick)>>,
     sender: &ComponentSender<Sidebar>,
 ) {
     // The pick goes out once the menu has closed: an action that rebuilds
     // the sidebar would otherwise take the menu's parent list away while
     // the menu is still closing, and GTK, handing focus back to it, gives
     // it to the first list instead (see `rebuild_normal`).
-    let chosen: std::rc::Rc<std::cell::RefCell<Option<CtxAction>>> = Default::default();
-    let entries = items
-        .into_iter()
-        .map(|(label, action)| {
-            let chosen = chosen.clone();
-            MenuEntry::new(i18n(label), move || {
-                *chosen.borrow_mut() = Some(action.clone());
-            })
+    let chosen: std::rc::Rc<std::cell::RefCell<Option<Pick>>> = Default::default();
+    let entry = |(label, pick): (&str, Pick)| {
+        let chosen = chosen.clone();
+        MenuEntry::new(i18n(label), move || {
+            *chosen.borrow_mut() = Some(pick.clone());
         })
+    };
+    let entries = sections
+        .into_iter()
+        .map(|items| items.into_iter().map(entry).collect())
         .collect();
     let popover =
-        crate::ui::context_menu::show_context_menu_anchored(parent, anchor, None, vec![entries]);
+        crate::ui::context_menu::show_context_menu_anchored(parent, anchor, None, entries);
     let s = sender.clone();
     popover.connect_closed(move || {
-        if let Some(action) = chosen.borrow_mut().take() {
+        if let Some(pick) = chosen.borrow_mut().take() {
             let s = s.clone();
-            gtk::glib::idle_add_local_once(move || {
-                let _ = s.output(SidebarOutput::Context(action));
+            gtk::glib::idle_add_local_once(move || match pick {
+                Pick::App(action) => {
+                    let _ = s.output(SidebarOutput::Context(action));
+                }
+                Pick::Here(show) => show(),
             });
         }
     });

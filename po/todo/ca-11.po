@@ -265,12 +265,6 @@ msgstr ""
 msgid "Show Message"
 msgstr ""
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "Reader View shows the text alone, without the sender’s layout, colors and fonts."
 msgstr ""
 
@@ -331,4 +325,10 @@ msgid "Send Receipt"
 msgstr ""
 
 msgid "Tells the sender you opened this message"
+msgstr ""
+
+msgid "Ignore"
+msgstr ""
+
+msgid "Sends nothing and stops asking"
 msgstr ""

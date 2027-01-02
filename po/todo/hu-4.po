@@ -308,11 +308,11 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+msgid "Light / Dark Mode"
+msgstr ""
+
 msgid "Could not load the formatted message."
 msgstr ""
 
 msgid "Forwarded message"
-msgstr ""
-
-msgid "Subject: {subject}"
 msgstr ""

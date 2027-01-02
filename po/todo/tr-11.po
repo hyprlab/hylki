@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+msgid "Looking for calendars on {name}…"
+msgstr ""
+
 msgid "No calendars were found on {name} yet."
 msgstr ""
 

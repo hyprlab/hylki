@@ -42,6 +42,7 @@ macro_rules! pref {
 mod about;
 mod account_ids;
 mod account_rail;
+mod account_trouble;
 mod accounts;
 mod actions;
 mod assistant;

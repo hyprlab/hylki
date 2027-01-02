@@ -154,6 +154,9 @@ msgstr ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Show each smart folder"
 msgstr ""
 
@@ -320,7 +323,4 @@ msgid "Question"
 msgstr ""
 
 msgid "Symbols"
-msgstr ""
-
-msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
 msgstr ""

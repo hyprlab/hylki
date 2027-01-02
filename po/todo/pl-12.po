@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "The upload dialog can change them for one message."
+msgstr ""
+
 msgid "No Microsoft 365 account in GNOME Online Accounts yet. Add one in Settings → Online Accounts."
 msgstr ""
 
@@ -175,9 +178,6 @@ msgstr ""
 msgid "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
 
-msgid "Light / Dark Mode"
-msgstr ""
-
 msgid "Switch to Plain Text?"
 msgstr ""
 
@@ -194,6 +194,9 @@ msgid "Its changes have not been saved. Save them to the template, or discard th
 msgstr ""
 
 msgid "Save Template"
+msgstr ""
+
+msgid "Save as Template"
 msgstr ""
 
 msgid "They prefer encrypted mail."
@@ -323,7 +326,4 @@ msgid "Sign with S/MIME"
 msgstr ""
 
 msgid "Encrypt with S/MIME"
-msgstr ""
-
-msgid "Encrypted and signed with S/MIME. The subject is not encrypted."
 msgstr ""

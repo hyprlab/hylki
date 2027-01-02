@@ -397,6 +397,7 @@ impl AppModel {
             | AppMsg::Sent { .. }
             | AppMsg::Unsent { .. }) => self.on_send(msg, sender),
             AppMsg::WorkerStopped { account_id } => self.worker_stopped(account_id, &sender),
+            AppMsg::ServerTrip { account_id, trip } => self.on_server_trip(account_id, trip),
             msg @ (AppMsg::FillUnifiedSlices
             | AppMsg::Preload
             | AppMsg::PrebuildViews

@@ -14,6 +14,9 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+msgid "Uses a translation service under your own key. A message’s text is sent only when you translate it."
+msgstr ""
+
 msgid "Region (empty for a global resource)"
 msgstr ""
 
@@ -341,7 +344,4 @@ msgid "Certificate directory"
 msgstr ""
 
 msgid "Managed by GNOME Online Accounts. Its address, servers and password are changed in Settings → Online Accounts."
-msgstr ""
-
-msgid "Storage"
 msgstr ""

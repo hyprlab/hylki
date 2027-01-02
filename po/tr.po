@@ -1304,6 +1304,9 @@ msgstr "Sırala"
 msgid "New Message from Template…"
 msgstr "Şablondan Yeni İleti…"
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1349,9 +1352,6 @@ msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1897,6 +1897,12 @@ msgstr "Takvim"
 msgid "Back"
 msgstr ""
 
+msgid "Light / Dark Mode"
+msgstr "Açık / Koyu Mod"
+
+msgid "Reader View"
+msgstr "Okuyucu Görünümü"
+
 msgid "New Message Instead"
 msgstr "Bunun Yerine Yeni İleti Oluştur"
 
@@ -2113,6 +2119,9 @@ msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "No accounts yet"
+msgstr "Henüz hesap yok"
 
 msgid "Remove Account?"
 msgstr "Hesap Kaldırılsın mı?"
@@ -5809,9 +5818,6 @@ msgstr ""
 "Düzenleyiciyi açık veya koyu modda görüntüle. Gönderilen ileti bu ayardan "
 "etkilenmez."
 
-msgid "Light / Dark Mode"
-msgstr "Açık / Koyu Mod"
-
 msgid "Writing in {format}"
 msgstr "{format} biçiminde yazılıyor"
 
@@ -5858,6 +5864,12 @@ msgstr "Taslağı Kaydet"
 
 msgid "Keep Editing"
 msgstr "Düzenlemeye Devam Et"
+
+msgid "Save as Template"
+msgstr "Şablon Olarak Kaydet"
+
+msgid "Delete Draft"
+msgstr "Taslağı Sil"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Bulut depolama alanına yükle ve bağlantıyı paylaş"
@@ -6128,14 +6140,8 @@ msgstr "Diğer Kaydetme Seçenekleri"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "Yeni iletiler oluşturmak için Şablonlar'da bir kopyasını sakla"
 
-msgid "Save as Template"
-msgstr "Şablon Olarak Kaydet"
-
 msgid "Move this draft to Trash"
 msgstr "Bu taslağı Çöp Kutusu'na taşı"
-
-msgid "Delete Draft"
-msgstr "Taslağı Sil"
 
 msgid "Send options"
 msgstr "Gönderme seçenekleri"
@@ -7523,15 +7529,6 @@ msgstr "Burada okumak için listeden bir ileti seçin."
 msgid "Show Message"
 msgstr "İletiyi Göster"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Load"
-msgstr "Yükle"
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "No matches"
 msgstr "Eşleşme Yok"
 
@@ -7547,9 +7544,6 @@ msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-
-msgid "Reader View"
-msgstr "Okuyucu Görünümü"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7753,6 +7747,15 @@ msgstr "Yoksay"
 
 msgid "Sends nothing and stops asking"
 msgstr "Hiçbir şey göndermez ve tekrar sormaz"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Load"
+msgstr "Yükle"
+
+msgid "Always Allow Sender"
+msgstr ""
 
 msgid "Trust This Key?"
 msgstr "Bu anahtara güvenilsin mi?"
@@ -9629,23 +9632,11 @@ msgstr "Klasör Ekle"
 msgid "Show or hide sub-folders"
 msgstr "Alt klasörleri göster veya gizle"
 
-msgid "Mark Inbox as Read"
-msgstr "Gelen Kutusunu Okundu İşaretle"
-
-msgid "New Folder…"
-msgstr "Yeni Klasör…"
+msgid "Follow Settings: {sort}"
+msgstr "Ayarları İzle: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Klasör Sırasını Sıfırla"
-
-msgid "Account Settings…"
-msgstr "Hesap Ayarları…"
-
-msgid "Remove Account…"
-msgstr "Hesabı Kaldır…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Ayarları İzle: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Sık Kullanılanlardan Kaldır"
@@ -9658,6 +9649,9 @@ msgstr "Süzgeci Düzenle…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Yeni Klasör…"
 
 msgid "Rename Folder…"
 msgstr "Klasörü Yeniden Adlandır…"
@@ -9677,14 +9671,23 @@ msgstr "Gereksizleri Boşalt…"
 msgid "Edit Tag…"
 msgstr "Etiketi Düzenle…"
 
+msgid "Mark Inbox as Read"
+msgstr "Gelen Kutusunu Okundu İşaretle"
+
+msgid "Account Settings…"
+msgstr "Hesap Ayarları…"
+
+msgid "Remove Account…"
+msgstr "Hesabı Kaldır…"
+
 msgid "Add account"
 msgstr "Hesap ekle"
 
-msgid "No accounts yet"
-msgstr "Henüz hesap yok"
-
 msgid "Add first account"
 msgstr "İlk hesabı ekle"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Her gelen kutusunu göster"

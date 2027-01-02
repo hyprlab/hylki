@@ -1285,6 +1285,9 @@ msgstr "Ordena"
 msgid "New Message from Template…"
 msgstr "Missatge nou a partir d'una plantilla…"
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1330,9 +1333,6 @@ msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1879,6 +1879,12 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+msgid "Light / Dark Mode"
+msgstr "Mode clar / fosc"
+
+msgid "Reader View"
+msgstr "Vista de lector"
+
 msgid "New Message Instead"
 msgstr "Millor un missatge nou"
 
@@ -2088,6 +2094,9 @@ msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "No accounts yet"
+msgstr "Encara no hi ha comptes"
 
 msgid "Remove Account?"
 msgstr "Vols eliminar el compte?"
@@ -5703,9 +5712,6 @@ msgid ""
 "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
 
-msgid "Light / Dark Mode"
-msgstr "Mode clar / fosc"
-
 msgid "Writing in {format}"
 msgstr "S'està escrivint en {format}"
 
@@ -5749,6 +5755,12 @@ msgstr "Desa l'esborrany"
 
 msgid "Keep Editing"
 msgstr "Continua editant"
+
+msgid "Save as Template"
+msgstr "Desa com a plantilla"
+
+msgid "Delete Draft"
+msgstr "Suprimeix l'esborrany"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Puja a l'emmagatzematge al núvol i comparteix un enllaç"
@@ -6013,14 +6025,8 @@ msgstr "Més maneres de desar"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "Conserva una còpia a Plantilles per començar missatges nous"
 
-msgid "Save as Template"
-msgstr "Desa com a plantilla"
-
 msgid "Move this draft to Trash"
 msgstr "Mou aquest esborrany a la paperera"
-
-msgid "Delete Draft"
-msgstr "Suprimeix l'esborrany"
 
 msgid "Send options"
 msgstr ""
@@ -7397,15 +7403,6 @@ msgstr "Tria un missatge de la llista per llegir-lo aquí."
 msgid "Show Message"
 msgstr ""
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Load"
-msgstr "Carrega"
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "No matches"
 msgstr "No hi ha coincidències"
 
@@ -7422,9 +7419,6 @@ msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-
-msgid "Reader View"
-msgstr "Vista de lector"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7627,6 +7621,15 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Load"
+msgstr "Carrega"
+
+msgid "Always Allow Sender"
 msgstr ""
 
 msgid "Trust This Key?"
@@ -9506,23 +9509,11 @@ msgstr "Afegeix una carpeta"
 msgid "Show or hide sub-folders"
 msgstr "Mostra o amaga les subcarpetes"
 
-msgid "Mark Inbox as Read"
-msgstr "Marca la bústia d'entrada com a llegida"
-
-msgid "New Folder…"
-msgstr "Carpeta nova…"
+msgid "Follow Settings: {sort}"
+msgstr "Segueix els paràmetres: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Restableix l'ordre de carpetes"
-
-msgid "Account Settings…"
-msgstr "Paràmetres del compte…"
-
-msgid "Remove Account…"
-msgstr "Elimina el compte…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Segueix els paràmetres: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Treu de preferits"
@@ -9535,6 +9526,9 @@ msgstr "Edita el filtre…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Carpeta nova…"
 
 msgid "Rename Folder…"
 msgstr "Canvia el nom de la carpeta…"
@@ -9554,14 +9548,23 @@ msgstr "Buida la brossa…"
 msgid "Edit Tag…"
 msgstr "Edita l'etiqueta…"
 
+msgid "Mark Inbox as Read"
+msgstr "Marca la bústia d'entrada com a llegida"
+
+msgid "Account Settings…"
+msgstr "Paràmetres del compte…"
+
+msgid "Remove Account…"
+msgstr "Elimina el compte…"
+
 msgid "Add account"
 msgstr "Afegeix un compte"
 
-msgid "No accounts yet"
-msgstr "Encara no hi ha comptes"
-
 msgid "Add first account"
 msgstr "Afegeix el primer compte"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Mostra cada bústia d'entrada"

@@ -325,17 +325,18 @@ impl Sidebar {
             let circle = account_circle(section, &name, RAIL_CIRCLE);
             let unread = inbox_unread(section);
             let (overlay, badge) = with_unread_overlay(&circle, unread);
+            super::trouble::add_to_circle(&overlay, section);
             self.rail_badges.insert(id, badge);
             let tip = if section.account.is_local() || name == section.account.email {
                 name.clone()
             } else {
                 format!("{name}\n{}", section.account.email)
             };
-            let row = rail_row(&overlay, &tip);
+            let row = rail_row(&overlay, &super::trouble::with_error(tip, section));
             // The account's menu, as its header has in the classic layout;
             // a touch held opens the account's list instead when it has one.
             let hold_menu = !self.rail_hold_opens_list();
-            super::account_section::attach_account_menu(&row, section, hold_menu, true, sender);
+            super::menus::attach_account_menu(&row, section, hold_menu, true, sender);
             self.hold_for_rail_list(&row, RailScope::Account(id), sender);
             list.append(&row);
             self.rail_rows.push((RailScope::Account(id), row));

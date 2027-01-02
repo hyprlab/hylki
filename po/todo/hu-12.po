@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Bcc, hidden from the others:"
+msgstr ""
+
 msgid "In Bcc: the other recipients will not see this address"
 msgstr ""
 
@@ -97,9 +100,6 @@ msgstr ""
 msgid "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
 
-msgid "Light / Dark Mode"
-msgstr ""
-
 msgid "Switch to Plain Text?"
 msgstr ""
 
@@ -116,6 +116,9 @@ msgid "Its changes have not been saved. Save them to the template, or discard th
 msgstr ""
 
 msgid "Save Template"
+msgstr ""
+
+msgid "Save as Template"
 msgstr ""
 
 msgid "They prefer encrypted mail."
@@ -313,7 +316,4 @@ msgid "Save to Templates"
 msgstr ""
 
 msgid "More ways to save"
-msgstr ""
-
-msgid "Keep a copy in Templates to start new messages from"
 msgstr ""

@@ -163,6 +163,7 @@ impl AppModel {
             merges: Default::default(),
             send_ticket: 0,
             worker_stops: HashMap::new(),
+            troubles: Default::default(),
             reader_split: {
                 let p = gtk::Paned::new(gtk::Orientation::Vertical);
                 // The separator itself is styled invisible — painted the

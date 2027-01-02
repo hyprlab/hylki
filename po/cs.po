@@ -1353,6 +1353,9 @@ msgstr "Seřadit"
 msgid "New Message from Template…"
 msgstr "Nová zpráva ze šablony…"
 
+msgid "the connection to the server was restarted"
+msgstr "připojení k serveru bylo restartováno"
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1401,9 +1404,6 @@ msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
-
-msgid "the connection to the server was restarted"
-msgstr "připojení k serveru bylo restartováno"
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1951,6 +1951,12 @@ msgstr "Kalendář"
 msgid "Back"
 msgstr "Zpět"
 
+msgid "Light / Dark Mode"
+msgstr "Světlý / tmavý režim"
+
+msgid "Reader View"
+msgstr "Režim čtení"
+
 msgid "New Message Instead"
 msgstr "Místo toho nová zpráva"
 
@@ -2189,6 +2195,9 @@ msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] "Načteno {n} z {total} zprávy…"
 msgstr[1] "Načteno {n} z {total} zpráv…"
 msgstr[2] "Načteno {n} z {total} zpráv…"
+
+msgid "No accounts yet"
+msgstr "Zatím žádné účty"
 
 msgid "Remove Account?"
 msgstr "Odebrat účet?"
@@ -5977,9 +5986,6 @@ msgstr ""
 "Zobrazit editor ve světlém nebo tmavém režimu. Odeslaná zpráva tím nebude "
 "ovlivněna."
 
-msgid "Light / Dark Mode"
-msgstr "Světlý / tmavý režim"
-
 msgid "Writing in {format}"
 msgstr "Psaní ve formátu {format}"
 
@@ -6024,6 +6030,12 @@ msgstr "Uložit koncept"
 
 msgid "Keep Editing"
 msgstr "Pokračovat v úpravách"
+
+msgid "Save as Template"
+msgstr "Uložit jako šablonu"
+
+msgid "Delete Draft"
+msgstr "Smazat koncept"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Nahrát do cloudového úložiště a sdílet odkaz"
@@ -6305,14 +6317,8 @@ msgstr "Další možnosti uložení"
 msgid "Keep a copy in Templates to start new messages from"
 msgstr "Uložit kopii do šablon jako základ pro nové zprávy"
 
-msgid "Save as Template"
-msgstr "Uložit jako šablonu"
-
 msgid "Move this draft to Trash"
 msgstr "Přesunout tento koncept do koše"
-
-msgid "Delete Draft"
-msgstr "Smazat koncept"
 
 msgid "Send options"
 msgstr "Možnosti odeslání"
@@ -7734,15 +7740,6 @@ msgstr "Vyberte ze seznamu zprávu, kterou chcete přečíst."
 msgid "Show Message"
 msgstr "Zobrazit zprávu"
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr "Vzdálený obsah je zablokován na ochranu vašeho soukromí."
-
-msgid "Load"
-msgstr "Načíst"
-
-msgid "Always Allow Sender"
-msgstr "Vždy povolit odesílatele"
-
 msgid "No matches"
 msgstr "Žádné shody"
 
@@ -7761,9 +7758,6 @@ msgid ""
 msgstr ""
 "Režim čtení zobrazí pouze samotný text bez rozvržení, barev a písem "
 "odesílatele."
-
-msgid "Reader View"
-msgstr "Režim čtení"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7977,6 +7971,15 @@ msgstr "Ignorovat"
 
 msgid "Sends nothing and stops asking"
 msgstr "Nic neodešle a přestane se ptát"
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr "Vzdálený obsah je zablokován na ochranu vašeho soukromí."
+
+msgid "Load"
+msgstr "Načíst"
+
+msgid "Always Allow Sender"
+msgstr "Vždy povolit odesílatele"
 
 msgid "Trust This Key?"
 msgstr "Důvěřovat tomuto klíči?"
@@ -9890,23 +9893,11 @@ msgstr "Přidat složku"
 msgid "Show or hide sub-folders"
 msgstr "Zobrazit nebo skrýt podsložky"
 
-msgid "Mark Inbox as Read"
-msgstr "Označit doručenou poštu jako přečtenou"
-
-msgid "New Folder…"
-msgstr "Nová složka…"
+msgid "Follow Settings: {sort}"
+msgstr "Podle nastavení: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Obnovit pořadí složek"
-
-msgid "Account Settings…"
-msgstr "Nastavení účtu…"
-
-msgid "Remove Account…"
-msgstr "Odebrat účet…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Podle nastavení: {sort}"
 
 msgid "Remove from Favorites"
 msgstr "Odebrat z oblíbených"
@@ -9919,6 +9910,9 @@ msgstr "Upravit filtr…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Nová složka…"
 
 msgid "Rename Folder…"
 msgstr "Přejmenovat složku…"
@@ -9938,14 +9932,23 @@ msgstr "Vyprázdnit nevyžádanou poštu…"
 msgid "Edit Tag…"
 msgstr "Upravit štítek…"
 
+msgid "Mark Inbox as Read"
+msgstr "Označit doručenou poštu jako přečtenou"
+
+msgid "Account Settings…"
+msgstr "Nastavení účtu…"
+
+msgid "Remove Account…"
+msgstr "Odebrat účet…"
+
 msgid "Add account"
 msgstr "Přidat účet"
 
-msgid "No accounts yet"
-msgstr "Zatím žádné účty"
-
 msgid "Add first account"
 msgstr "Přidat první účet"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Zobrazit každou doručenou poštu"

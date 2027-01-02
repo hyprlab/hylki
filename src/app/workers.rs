@@ -377,6 +377,12 @@ impl AppModel {
     pub(super) fn reconnect_all(&mut self, sender: &ComponentSender<Self>) {
         self.workers.clear();
         self.follow_account_ids();
+        let config = &self.config;
+        self.troubles.keep(|id| {
+            config
+                .get((id as usize).wrapping_sub(1))
+                .is_some_and(|c| c.enabled)
+        });
         // What the workers dropped here have yet to say goes unheard.
         self.worker_generation += 1;
         self.folders.clear();
@@ -513,6 +519,7 @@ impl AppModel {
                 if !crate::desktop::power::online() {
                     return;
                 }
+                self.troubles.forget_unshown();
                 self.reconnect_workers(&sender);
                 super::contacts::sync_own_contact_books(&sender);
                 // The network monitor can lag the wake by a moment and call a
@@ -526,7 +533,9 @@ impl AppModel {
             AppMsg::NetworkBack => {
                 self.show_network_state();
                 // Errors from while it was down say nothing about now.
-                self.notifications.emit(NotifyInput::ClearConnectivity);
+                self.notifications
+                    .emit(NotifyInput::ClearConnectivity(None));
+                self.troubles.forget_unshown();
                 self.reconnect_workers(&sender);
                 super::contacts::sync_own_contact_books(&sender);
                 // What waited in the Outbox goes now. An IMAP account sends

@@ -379,6 +379,7 @@ impl AppModel {
                     ));
                 }
             }
+            CtxAction::RetryAccount(account_id) => self.retry_account(account_id, &sender),
             CtxAction::RemoveAccount(account_id) => {
                 self.confirm_remove_account(account_id, &sender);
             }

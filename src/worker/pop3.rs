@@ -24,11 +24,12 @@ use crate::worker::outbox::{
 use crate::worker::pop3::client::Pop3;
 use crate::worker::render::attachments::attachments_of;
 use crate::worker::render::{body_cacheable, files_found};
+use crate::worker::server_trip::{refused_for_now, trip_failed, SignInRefused};
 use crate::worker::smtp::{send_smtp, smtp_refused};
 use crate::worker::strip::strip_refused;
 use crate::worker::{
     answered_copies, render_raw, summary_from_raw, FlushWhat, MailRequest, OutgoingMessage,
-    WorkerEvent,
+    ServerTrip, WorkerEvent,
 };
 
 pub(super) mod client;
@@ -492,6 +493,7 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
         emit(WorkerEvent::Status(i18n("Syncing…")));
         match pop3_sync(account_id, account, folder_id, cache.as_ref()).await {
             Ok(messages) => {
+                emit(WorkerEvent::Server(ServerTrip::Reached));
                 let unread = messages.iter().filter(|m| m.unread).count() as u32;
                 // What the account holds here: POP3 indexes no more than
                 // POP3_LIMIT, and the total says what the list can show.
@@ -510,10 +512,11 @@ impl<E: Fn(WorkerEvent)> Pop3Worker<E> {
                 emit(WorkerEvent::BackfillDone { folder_id });
             }
             Err(e) => {
-                emit(WorkerEvent::net_error(i18n_f(
-                    "Could not fetch mail: {e}",
-                    &[("e", &(e).to_string())],
-                )));
+                trip_failed(
+                    emit,
+                    e.is::<SignInRefused>(),
+                    i18n_f("Could not fetch mail: {e}", &[("e", &(e).to_string())]),
+                );
                 emit(WorkerEvent::BackfillDone { folder_id });
             }
         }
@@ -724,10 +727,17 @@ async fn pop3_sync(
     account: &AccountConfig,
     inbox_id: u32,
     cache: Option<&Cache>,
-) -> Result<Vec<Message>, String> {
+) -> Result<Vec<Message>, Box<dyn std::error::Error>> {
     let mut pop = Pop3::connect(account).await?;
-    pop.login(&account.username, &sign_in_password(account, false).await?)
-        .await?;
+    let password = sign_in_password(account, false).await?;
+    if let Err(e) = pop.login(&account.username, &password).await {
+        // Answered with -ERR, and not a connection that broke.
+        return Err(if e.starts_with("-ERR") && !refused_for_now(&e) {
+            SignInRefused(e).into()
+        } else {
+            e.into()
+        });
+    }
     let mut entries = pop.uidl().await?;
     // Newest first; bound how many we index. Older mail an offline period
     // (#536) downloaded stays while the server has it.

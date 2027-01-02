@@ -16,6 +16,9 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Gtranslator 51.0\n"
 
+msgid "Asks Microsoft for access. Some organizations need an administrator to approve it."
+msgstr ""
+
 msgid "Off returns it to the import list. It stays in GNOME Online Accounts."
 msgstr ""
 
@@ -326,7 +329,4 @@ msgid "Group file versions"
 msgstr ""
 
 msgid "File"
-msgstr ""
-
-msgid "Sort and filter attachments"
 msgstr ""

@@ -1274,6 +1274,9 @@ msgstr "Rendezés"
 msgid "New Message from Template…"
 msgstr ""
 
+msgid "the connection to the server was restarted"
+msgstr ""
+
 msgid ""
 "No account here takes imported mail. Add On This Computer in Settings → "
 "Accounts."
@@ -1319,9 +1322,6 @@ msgid "One message could not be imported to {account}: {error}"
 msgid_plural "{n} messages could not be imported to {account}: {error}"
 msgstr[0] ""
 msgstr[1] ""
-
-msgid "the connection to the server was restarted"
-msgstr ""
 
 msgid "Sending {n} message…"
 msgid_plural "Sending {n} messages…"
@@ -1865,6 +1865,12 @@ msgstr ""
 msgid "Back"
 msgstr ""
 
+msgid "Light / Dark Mode"
+msgstr ""
+
+msgid "Reader View"
+msgstr "Olvasó nézet"
+
 msgid "New Message Instead"
 msgstr "Inkább új üzenet"
 
@@ -2065,6 +2071,9 @@ msgid "Fetched {n} of {total} message…"
 msgid_plural "Fetched {n} of {total} messages…"
 msgstr[0] ""
 msgstr[1] ""
+
+msgid "No accounts yet"
+msgstr "Még nincsenek fiókok"
 
 msgid "Remove Account?"
 msgstr "Eltávolítja a fiókot?"
@@ -5615,9 +5624,6 @@ msgid ""
 "Show the editor in light or dark mode. The message sent is not affected."
 msgstr ""
 
-msgid "Light / Dark Mode"
-msgstr ""
-
 msgid "Writing in {format}"
 msgstr "{format} formátumben írás"
 
@@ -5662,6 +5668,12 @@ msgstr "Piszkozat mentése"
 
 msgid "Keep Editing"
 msgstr "Szerkesztés folytatása"
+
+msgid "Save as Template"
+msgstr ""
+
+msgid "Delete Draft"
+msgstr "Piszkozat törlése"
 
 msgid "Upload to cloud storage and share a link"
 msgstr "Feltöltés felhőtárhelyre és hivatkozás megosztása"
@@ -5924,14 +5936,8 @@ msgstr ""
 msgid "Keep a copy in Templates to start new messages from"
 msgstr ""
 
-msgid "Save as Template"
-msgstr ""
-
 msgid "Move this draft to Trash"
 msgstr "Piszkozat áthelyezése a Kukába"
-
-msgid "Delete Draft"
-msgstr "Piszkozat törlése"
 
 msgid "Send options"
 msgstr ""
@@ -7270,15 +7276,6 @@ msgstr "Válasszon ki egy üzenetet a listából az itteni olvasásához."
 msgid "Show Message"
 msgstr ""
 
-msgid "Remote content is blocked to protect your privacy."
-msgstr ""
-
-msgid "Load"
-msgstr "Betöltés"
-
-msgid "Always Allow Sender"
-msgstr ""
-
 msgid "No matches"
 msgstr "Nincs találat"
 
@@ -7293,9 +7290,6 @@ msgid ""
 "Reader View shows the text alone, without the sender’s layout, colors and "
 "fonts."
 msgstr ""
-
-msgid "Reader View"
-msgstr "Olvasó nézet"
 
 #. Dimming comes from the cover's own foreground, which
 #. is picked for the message theme — `dim-label` would
@@ -7498,6 +7492,15 @@ msgid "Ignore"
 msgstr ""
 
 msgid "Sends nothing and stops asking"
+msgstr ""
+
+msgid "Remote content is blocked to protect your privacy."
+msgstr ""
+
+msgid "Load"
+msgstr "Betöltés"
+
+msgid "Always Allow Sender"
 msgstr ""
 
 msgid "Trust This Key?"
@@ -9344,23 +9347,11 @@ msgstr "Mappa hozzáadása"
 msgid "Show or hide sub-folders"
 msgstr "Almappák megjelenítése vagy elrejtése"
 
-msgid "Mark Inbox as Read"
-msgstr "Beérkezett megjelölése olvasottként"
-
-msgid "New Folder…"
-msgstr "Új mappa…"
+msgid "Follow Settings: {sort}"
+msgstr "Beállítások követése: {sort}"
 
 msgid "Reset Folder Order"
 msgstr "Mappa sorrendjének visszaállítása"
-
-msgid "Account Settings…"
-msgstr "Fiókbeállítások…"
-
-msgid "Remove Account…"
-msgstr "Fiók eltávolítása…"
-
-msgid "Follow Settings: {sort}"
-msgstr "Beállítások követése: {sort}"
 
 msgid "Remove from Favorites"
 msgstr ""
@@ -9373,6 +9364,9 @@ msgstr "Szűrő szerkesztése…"
 
 msgid "Delete Old Messages…"
 msgstr ""
+
+msgid "New Folder…"
+msgstr "Új mappa…"
 
 msgid "Rename Folder…"
 msgstr "Mappa átnevezése…"
@@ -9392,14 +9386,23 @@ msgstr "Levélszemét kiürítése…"
 msgid "Edit Tag…"
 msgstr "Címke szerkesztése…"
 
+msgid "Mark Inbox as Read"
+msgstr "Beérkezett megjelölése olvasottként"
+
+msgid "Account Settings…"
+msgstr "Fiókbeállítások…"
+
+msgid "Remove Account…"
+msgstr "Fiók eltávolítása…"
+
 msgid "Add account"
 msgstr "Fiók hozzáadása"
 
-msgid "No accounts yet"
-msgstr "Még nincsenek fiókok"
-
 msgid "Add first account"
 msgstr "Első fiók hozzáadása"
+
+msgid "Show Error"
+msgstr ""
 
 msgid "Show each inbox"
 msgstr "Minden beérkezett megjelenítése"

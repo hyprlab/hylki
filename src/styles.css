@@ -1013,6 +1013,35 @@ button.update-indicator:active {
   margin-left: -14px;
 }
 
+/* An account whose mail is not coming in (#915): the triangle at the end of
+   its header, or on its circle's corner where there is no room for that.
+   Orange as Refresh is offline (app/theme.rs). */
+button.account-trouble {
+  min-width: 24px;
+  min-height: 24px;
+  padding: 2px;
+  margin-left: -6px;
+  margin-right: -6px;
+}
+.account-header.rail-account-heading button.account-trouble {
+  margin-right: 0;
+}
+.account-trouble-mark {
+  -gtk-icon-size: 13px;
+  background-color: @sidebar_bg_color;
+  border-radius: 9999px;
+  padding: 2px 2px 3px;
+  margin-right: -7px;
+  margin-bottom: -5px;
+}
+.account-trouble-mark:dir(rtl) {
+  margin-right: 0;
+  margin-left: -7px;
+}
+.account-trouble-popover {
+  padding: 8px;
+}
+
 /* ---- Message list ---- */
 
 /* The boxes above and below the rows that hold search and the bulk bar,

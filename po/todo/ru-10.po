@@ -76,6 +76,9 @@ msgstr ""
 msgid "Delete Old Messages…"
 msgstr ""
 
+msgid "Show Error"
+msgstr ""
+
 msgid "Downloads"
 msgstr ""
 
@@ -328,9 +331,3 @@ msgstr ""
 
 msgid "Gmail keeps a copy of every message in All Mail, so the attachment cannot be removed there"
 msgstr ""
-
-msgid "Could not move {len} message: {e}"
-msgid_plural "Could not move {len} messages: {e}"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
