@@ -67,6 +67,9 @@
   sentence, not in 您的银行账户. Mail already downloaded is gone through again
   in the background after the update, newest first.
 
+- **Translations:** German (PR #923 by Samuel Edlmeier), 3381 of 3381 strings
+  translated.
+
 ## 2.4.1 — 2027-01-01
 
 - **Fixed: typing in a new message could archive or delete mail.** When a new

@@ -9816,8 +9816,8 @@ msgstr "Wort hinzufügen"
 
 msgid "{n} word"
 msgid_plural "{n} words"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "{n} Wort"
+msgstr[1] "{n} Wörter"
 
 msgid "Other Font…"
 msgstr "Andere Schriftart…"
