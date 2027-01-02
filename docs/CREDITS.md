@@ -261,10 +261,11 @@ shows. Want to join them? See [CONTRIBUTING.md](CONTRIBUTING.md).
   [#926](https://github.com/hyprlab/hylki/pull/926),
   [#927](https://github.com/hyprlab/hylki/pull/927),
   [#928](https://github.com/hyprlab/hylki/pull/928),
-  [#929](https://github.com/hyprlab/hylki/pull/929)):
-  a new message that shows on a phone, messages that fit its width, Send kept
-  on screen in a narrow composer, a welcome wizard for a narrow screen, and a
-  window and a reader that fit a phone at large text.
+  [#929](https://github.com/hyprlab/hylki/pull/929),
+  [#934](https://github.com/hyprlab/hylki/pull/934)):
+  a new message that shows on a phone and keeps what is typed in it, messages
+  that fit its width, Send kept on screen in a narrow composer, a welcome wizard
+  for a narrow screen, and a window and a reader that fit a phone at large text.
 
 ## Reports, design and ideas
 

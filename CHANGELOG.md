@@ -95,6 +95,10 @@
 
 - **Translations:** German (PR #923 by Samuel Edlmeier), 3381 of 3381 strings
   translated.
+- **Fixed: typing in a new message could archive or delete mail on a phone**
+  (#728, PR #934 by Pascal Garber), or in any narrow window. While the composer
+  opened, took another's place or changed its layout, the letters typed ran as
+  shortcuts. They no longer do, and one that opens keeps the cursor.
 
 ## 2.4.1 — 2027-01-01
 
