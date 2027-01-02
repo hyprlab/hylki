@@ -409,26 +409,31 @@ impl AppModel {
 /// Give a composer that has just been put over the pane the cursor once it
 /// is on screen, which a phone's page only now brings it to: a field that is
 /// not drawn takes none. A narrow composer also leaves the screen for a
-/// frame as its breakpoint folds the toolbar, and loses the cursor again, so
-/// it is given each time the composer comes up while it opens.
+/// moment as its breakpoint folds the toolbar, often within one frame, and
+/// the cursor falls to the pane around it, where letters are shortcuts. So
+/// it is given again whenever that has happened while the composer opens.
 pub(super) fn focus_once_shown(controller: &Controller<Compose>) {
-    const OPENING: std::time::Duration = std::time::Duration::from_millis(500);
+    const OPENING: std::time::Duration = std::time::Duration::from_secs(1);
     let compose = controller.sender().clone();
-    let shown = std::cell::Cell::new(false);
     let since = std::cell::Cell::new(None::<std::time::Instant>);
     controller.widget().add_tick_callback(move |bin, _| {
-        let now = bin.child().is_some_and(|c| c.is_mapped());
-        if now && !shown.get() {
-            compose.emit(ComposeInput::FocusInitial);
-            if since.get().is_none() {
-                since.set(Some(std::time::Instant::now()));
-            }
+        if !bin.child().is_some_and(|c| c.is_mapped()) {
+            return gtk::glib::ControlFlow::Continue;
         }
-        shown.set(now);
-        if now && since.get().is_some_and(|t| t.elapsed() > OPENING) {
-            gtk::glib::ControlFlow::Break
-        } else {
-            gtk::glib::ControlFlow::Continue
+        let lost = match bin.root().and_then(|r| r.focus()) {
+            Some(focus) => bin.is_ancestor(&focus),
+            None => true,
+        };
+        if since.get().is_none() || lost {
+            compose.emit(ComposeInput::FocusInitial);
+        }
+        match since.get() {
+            Some(t) if t.elapsed() > OPENING => gtk::glib::ControlFlow::Break,
+            Some(_) => gtk::glib::ControlFlow::Continue,
+            None => {
+                since.set(Some(std::time::Instant::now()));
+                gtk::glib::ControlFlow::Continue
+            }
         }
     });
 }
