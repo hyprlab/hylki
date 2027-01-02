@@ -351,9 +351,9 @@ impl DavBook<'_> {
         else {
             return Ok(None);
         };
-        let bytes = match self.http.picture(&url, signed, MAX_PHOTO) {
+        let bytes = match linked_photo(self.http, &self.url, &url, signed) {
             // About the picture alone: the account is signed in.
-            Err(Failure::SignIn(_)) => self.http.picture(&url, false, MAX_PHOTO)?,
+            Err(Failure::SignIn(_)) => linked_photo(self.http, &self.url, &url, false)?,
             r => r?,
         };
         Ok(Some((bytes, address)))
@@ -602,10 +602,23 @@ impl Remote for DavBook<'_> {
     }
 }
 
+/// The photo at `photo`, named by a card of `book`, signed in to as
+/// [`photo_access`] says.
+pub(super) fn linked_photo(
+    http: &Http,
+    book: &Url,
+    photo: &Url,
+    signed: bool,
+) -> Result<Vec<u8>, Failure> {
+    http.picture(photo, signed, MAX_PHOTO, &|next| {
+        photo_access(book, next) == Some(true)
+    })
+}
+
 /// Whether a photo a card names is fetched, and signed in or not. Only one
 /// the address book's own service keeps is: any other address may be a
 /// stranger's, there to learn who opens the card.
-fn photo_access(book: &Url, photo: &Url) -> Option<bool> {
+pub(super) fn photo_access(book: &Url, photo: &Url) -> Option<bool> {
     if photo.scheme() != "https" && photo.origin() != book.origin() {
         return None;
     }

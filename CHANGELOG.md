@@ -73,6 +73,13 @@
   Searching the text of messages for 银行 found it only at the start of a
   sentence, not in 您的银行账户. Mail already downloaded is gone through again
   in the background after the update, newest first.
+- **Fixed: photos of iCloud contacts were missing** (#932, reported by
+  MalteKiefer), in Contacts and as sender pictures, where Evolution Data Server
+  3.61.1 or later keeps the account. It leaves out photos that are on another
+  server than the address book, as iCloud's and Google's are. Hylki now downloads
+  those itself, for accounts already set up too.
+- **Fixed: the password of a CardDAV account set up in Evolution was not found**
+  when Hylki took the account over on a computer without Evolution Data Server.
 
 - **Translations:** German (PR #923 by Samuel Edlmeier), 3381 of 3381 strings
   translated.

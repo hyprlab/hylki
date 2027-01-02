@@ -610,7 +610,7 @@ fn cache_gravatar_retry(key: String) {
 
 /// Only hand known raster formats to GdkPixbuf. In particular, an address-book
 /// entry cannot smuggle an SVG with external references into the decoder.
-fn supported_raster(bytes: &[u8]) -> bool {
+pub(crate) fn supported_raster(bytes: &[u8]) -> bool {
     bytes.starts_with(b"\x89PNG\r\n\x1a\n")
         || bytes.starts_with(&[0xff, 0xd8, 0xff])
         || bytes.starts_with(b"GIF87a")

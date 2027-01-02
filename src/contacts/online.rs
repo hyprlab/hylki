@@ -26,6 +26,7 @@ mod dav;
 mod graph;
 mod graph_card;
 mod http;
+pub(super) mod linked;
 mod store;
 mod sync;
 mod xml;

@@ -53,6 +53,8 @@ impl Failure {
 }
 
 pub(super) enum SignIn {
+    /// Nobody: only what is there for everyone.
+    None,
     /// An access token, from GNOME Online Accounts.
     Token(String),
     Password {
@@ -149,6 +151,16 @@ impl Http {
     /// Send a request signed in, and give the answer whatever its status,
     /// but for one that is about the sign-in or about coming back later.
     pub(super) fn send(&self, url: &Url, req: &Request) -> Result<Answer, Failure> {
+        self.send_within(url, req, &|_| true)
+    }
+
+    /// [`Http::send`], sent on by the server only to where `within` allows.
+    fn send_within(
+        &self,
+        url: &Url,
+        req: &Request,
+        within: &dyn Fn(&Url) -> bool,
+    ) -> Result<Answer, Failure> {
         let mut url = url.clone();
         let mut tried_challenge = false;
         for _ in 0..=MAX_REDIRECTS {
@@ -162,7 +174,7 @@ impl Http {
                         .header("Location")
                         .and_then(|l| url.join(l).ok())
                         .ok_or_else(|| Failure::Refused(http_error(status, "")))?;
-                    if !may_follow(&url, &next) {
+                    if !may_follow(&url, &next) || !within(&next) {
                         return Err(Failure::Refused(i18n_f(
                             "The server sent Hylki on to {address}, which is not secure.",
                             &[("address", next.as_str())],
@@ -214,10 +226,18 @@ impl Http {
     }
 
     /// A picture from an address a card names: `signed` for one kept by the
-    /// address book's own server. Redirects are not followed.
-    pub(super) fn picture(&self, url: &Url, signed: bool, max: u64) -> Result<Vec<u8>, Failure> {
+    /// address book's own service, which may send Hylki on to where `within`
+    /// allows. The sign-in goes along, and the address is only as good as
+    /// whoever wrote the card. Else redirects are not followed.
+    pub(super) fn picture(
+        &self,
+        url: &Url,
+        signed: bool,
+        max: u64,
+        within: &dyn Fn(&Url) -> bool,
+    ) -> Result<Vec<u8>, Failure> {
         let answer = if signed {
-            self.send(url, &Request::new("GET"))?
+            self.send_within(url, &Request::new("GET"), within)?
         } else {
             let resp = self.once(url, &Request::new("GET"), None)?;
             let status = resp.status();
@@ -278,6 +298,7 @@ impl Http {
     fn authorization(&self, method: &str, url: &Url) -> Option<String> {
         let tls = url.scheme() == "https";
         match &self.sign_in {
+            SignIn::None => None,
             // The tests' server speaks plain HTTP on this computer.
             SignIn::Token(t) => {
                 (tls || cfg!(test) && url.port() == Some(18_082)).then(|| format!("Bearer {t}"))
@@ -300,7 +321,7 @@ impl Http {
     /// Take up how the server asks to be signed in to; `sent` when a sign-in
     /// was sent and turned down. Whether to try again.
     fn take_challenge(&self, challenges: &[String], sent: bool) -> bool {
-        if matches!(self.sign_in, SignIn::Token(_)) {
+        if !matches!(self.sign_in, SignIn::Password { .. }) {
             return false;
         }
         let mut scheme = self.scheme.borrow_mut();

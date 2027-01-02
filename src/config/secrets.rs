@@ -384,12 +384,44 @@ pub(crate) fn has_eds_password(uid: &str) -> bool {
 }
 
 /// EDS's password for the source `uid`, for an account Hylki takes over
-/// where EDS is no longer installed (#882).
+/// where EDS is no longer installed (#882), and for the photos EDS leaves
+/// out (#932).
 pub(crate) fn load_eds_password(uid: &str) -> Option<String> {
     let uid = uid.to_owned();
-    on_keyring_thread(move || eds_entry(&uid, "").and_then(|e| get_from(&e)))
-        .ok()
-        .filter(|p| !p.is_empty())
+    on_keyring_thread(move || {
+        eds_entry(&uid, "")
+            .and_then(|e| get_from(&e))
+            .ok()
+            .or_else(|| saved_by_evolution(&uid))
+    })
+    .filter(|p| !p.is_empty())
+}
+
+/// The password Evolution or GNOME Contacts saved for a source: it lacks the
+/// attributes the keyring crate finds its items by. One that is locked is
+/// left alone, as nobody asked for it.
+fn saved_by_evolution(uid: &str) -> Option<String> {
+    let find = || {
+        futures::executor::block_on(async {
+            let service = oo7::dbus::Service::new().await?;
+            for collection in service.collections().await? {
+                for item in collection.search_items(&[("e-source-uid", uid)]).await? {
+                    if !item.is_locked().await? {
+                        return Ok(Some(item.secret().await?));
+                    }
+                }
+            }
+            Ok::<_, oo7::dbus::Error>(None)
+        })
+    };
+    // Twice, for the reason [`get_from`] gives.
+    match find().or_else(|_| find()) {
+        Ok(secret) => String::from_utf8(secret?.as_bytes().to_vec()).ok(),
+        Err(e) => {
+            tracing::debug!("the keyring could not be searched for {uid}: {e}");
+            None
+        }
+    }
 }
 
 pub(crate) fn delete_eds_password(uid: &str) {
@@ -546,5 +578,15 @@ mod tests {
         assert!(!is_bad_session(&keyring::Error::NoStorageAccess(
             "message decryption failed".into()
         )));
+    }
+
+    /// In a sealed keyring (`temp/i932/keyring.sh`) that holds `pw-eds` as
+    /// Evolution saves it, for the source `HYLKI_LIVE_EDS` names.
+    #[test]
+    #[ignore]
+    fn live_password_saved_by_evolution() {
+        let uid = std::env::var("HYLKI_LIVE_EDS").unwrap();
+        assert_eq!(load_eds_password(&uid).as_deref(), Some("pw-eds"));
+        assert_eq!(load_eds_password("no-such-source"), None);
     }
 }

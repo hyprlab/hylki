@@ -142,8 +142,9 @@ pub(super) fn vcard_display_name(vcard: &str) -> Option<String> {
 }
 
 /// Decode an embedded vCard PHOTO. Handles both Nextcloud's escaped data URI
-/// form and the conventional `PHOTO;ENCODING=b` form. Remote PHOTO URLs are
-/// deliberately not fetched, both for privacy and to avoid tracking.
+/// form and the conventional `PHOTO;ENCODING=b` form. Nothing is fetched here,
+/// both for privacy and to avoid tracking: a link is answered from what
+/// [`super::online::linked`] fetched from the book's own service.
 #[cfg(test)]
 pub(super) fn vcard_photo(vcard: &str) -> Option<Vec<u8>> {
     vcard_photo_with(vcard, true)
@@ -151,7 +152,7 @@ pub(super) fn vcard_photo(vcard: &str) -> Option<Vec<u8>> {
 
 /// [`vcard_photo`], optionally refusing `file://` photos. The local Hylki book
 /// holds vCards from arbitrary `.vcf` files, which must not be able to point
-/// at files EDS keeps.
+/// at files EDS keeps, nor at the photos fetched for EDS's books.
 pub(crate) fn vcard_photo_with(vcard: &str, allow_files: bool) -> Option<Vec<u8>> {
     use base64::Engine as _;
 
@@ -185,7 +186,13 @@ pub(crate) fn vcard_photo_with(vcard: &str, allow_files: bool) -> Option<Vec<u8>
             }
             continue;
         } else {
-            // Never fetch http(s) or other remote PHOTO URIs implicitly.
+            let address = unescape_vcard_text(raw_value.trim());
+            if let Some(bytes) = allow_files
+                .then(|| super::online::linked::kept(&address))
+                .flatten()
+            {
+                return Some(bytes);
+            }
             continue;
         };
 

@@ -1329,6 +1329,14 @@ open, so they stay up to date on desktops with no GNOME Contacts to do it,
 and opening Contacts fetches what changed if that was more than five minutes
 ago. The refresh button does so at once while Contacts is open.
 
+iCloud and Google keep contact photos on another server than the address book,
+and Evolution Data Server leaves those out since version 3.61.1. Hylki
+downloads them itself, with the account's own sign-in, and only from iCloud's
+servers for an iCloud address book and Google's for a Google one. A photo linked
+from anywhere else is not downloaded. They are kept in
+`~/.cache/hylki/contact-photos/` for as long as a contact uses them, and other
+apps do not see them. On a metered connection they wait.
+
 ### Address books without Evolution
 
 On a desktop without Evolution Data Server, such as Linux Mint without GNOME

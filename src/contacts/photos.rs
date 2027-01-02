@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex, OnceLock};
-use std::time::{Duration, SystemTime};
+use std::time::{Duration, Instant, SystemTime};
 
 use super::read::{open_book_db, EdsLayout, LAYOUTS, LOCAL_BOOKS};
 use super::registry::registry_books;
@@ -38,6 +38,8 @@ static PHOTO_WATCH_STARTED: OnceLock<()> = OnceLock::new();
 type PhotoChangeCallback = Box<dyn Fn() + Send + Sync + 'static>;
 static PHOTO_CHANGE_CALLBACKS: OnceLock<Mutex<Vec<PhotoChangeCallback>>> = OnceLock::new();
 const PHOTO_REFRESH_INTERVAL: Duration = Duration::from_secs(30);
+/// How long a server that did not give a linked photo is left alone.
+const LINKED_RETRY: Duration = Duration::from_secs(15 * 60);
 
 fn new_photo_index() -> Arc<Mutex<ContactPhotoIndex>> {
     Arc::new(Mutex::new(ContactPhotoIndex {
@@ -88,30 +90,62 @@ fn start_photo_load() {
     });
 }
 
+/// The state of the photos that cards only link to
+/// ([`super::online::linked`]): the address books whose links were followed,
+/// and when to try again where that did not work.
+#[derive(Default)]
+struct LinkedPhotos {
+    followed: Option<DbFingerprint>,
+    retry: Option<Instant>,
+}
+
+impl LinkedPhotos {
+    /// Fetch them if the address books changed since, or it is time to try
+    /// again. They are fetched ahead, so a metered connection waits (#442).
+    fn follow(&mut self) {
+        if std::env::var_os("HYLKI_DEMO").is_some() || !crate::desktop::power::fetches_ahead() {
+            return;
+        }
+        let now = photo_db_fingerprint();
+        let waited = self.retry.is_some_and(|at| at <= Instant::now());
+        if self.followed.as_ref() == Some(&now) && !waited {
+            return;
+        }
+        let outcome = super::online::linked::fetch(&local_changed);
+        self.followed = Some(now);
+        self.retry = (outcome == super::online::linked::Outcome::Later)
+            .then(|| Instant::now() + LINKED_RETRY);
+    }
+}
+
 fn start_photo_watcher() {
     PHOTO_WATCH_STARTED.get_or_init(|| {
         let index = CONTACT_PHOTOS.get_or_init(new_photo_index).clone();
         let _ = std::thread::Builder::new()
             .name("eds-photo-watch".into())
-            .spawn(move || loop {
-                std::thread::sleep(PHOTO_REFRESH_INTERVAL);
-                let fingerprint = photo_db_fingerprint();
-                let changed = {
-                    let current = index.lock().unwrap_or_else(|p| p.into_inner());
-                    fingerprint != current.fingerprint
-                };
-                if !changed {
-                    continue;
+            .spawn(move || {
+                let mut linked = LinkedPhotos::default();
+                loop {
+                    linked.follow();
+                    std::thread::sleep(PHOTO_REFRESH_INTERVAL);
+                    let fingerprint = photo_db_fingerprint();
+                    let changed = {
+                        let current = index.lock().unwrap_or_else(|p| p.into_inner());
+                        fingerprint != current.fingerprint
+                    };
+                    if !changed {
+                        continue;
+                    }
+                    // Scan outside the lock. UI lookups continue using the previous
+                    // immutable snapshot until the replacement is ready.
+                    let (photos, stable_fingerprint) = load_stable_photo_index();
+                    let mut current = index.lock().unwrap_or_else(|p| p.into_inner());
+                    current.photos = photos;
+                    current.fingerprint = stable_fingerprint;
+                    current.generation = current.generation.wrapping_add(1).max(1);
+                    drop(current);
+                    notify_photo_change();
                 }
-                // Scan outside the lock. UI lookups continue using the previous
-                // immutable snapshot until the replacement is ready.
-                let (photos, stable_fingerprint) = load_stable_photo_index();
-                let mut current = index.lock().unwrap_or_else(|p| p.into_inner());
-                current.photos = photos;
-                current.fingerprint = stable_fingerprint;
-                current.generation = current.generation.wrapping_add(1).max(1);
-                drop(current);
-                notify_photo_change();
             });
     });
 }
